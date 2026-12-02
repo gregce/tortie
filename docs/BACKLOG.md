@@ -45729,6 +45729,141 @@ The five questions, with their defaults, are 146 §14: (1) build it knowing Goog
 - No phone change, no new door route.
 - No release.
 
+## Phase 376 — "that person should be able to just join" — Shared Projects, the research and rulings before the door admits a Mac (operator, 2026-12-01; research 147 §9.8 to §9.10) QUEUED 2026-12-01
+
+**Subject.** `docs(research): how a Mac joins a shared project by a link`
+
+**First body line.** `Phase 376: research 148, the invite, the join link and the measures Shared Projects needs`
+
+**Semver.** None. It ships `docs/research/148-shared-projects-invite-and-link.md` and changes no shipping byte.
+
+**Tier 3, research lane.** It decides how a device reaches his sessions with no Allow, which changes a rule the pairing code states (`src/main/pocket/pairing.ts:37-39`, "there is no bearer token"), and it measures through his real Tailscale Funnel and his second Mac.
+
+**Charter.** His words of 30 November and 1 December 2026, given with a brief he wrote for this build: a way to let 2 or more people run his kind of orchestrator on 1 codebase from different Macs, and then, of the invite, "say 24 hrs or until canceled since it depends on another person", "i don't want the person sending the link to confirm the code the other receipient has, after its sent, that person should be able to just join.", "it should be a link you open in tortie i think OR opens tortie directly. look at how the vscode scheme does this in its source, it should not go through tortie.sh", and "press the button yeah" (no key goes with the link). Research 147 (`docs/research/147-several-orchestrators-on-one-codebase.md`, untracked by his rule until he says otherwise) is the design; its §9.10 is the invite and the link, and where it and his brief differ the brief wins. Shared Projects is built as 5 phases on his word of 2026-12-01 ("each goal can and should be consolidated into the most minimal set of phases necessary"): this one, Phase 377, then the Sessions, Orchestrator and live-screen entries written below, which are not queued. **Batch 2 waits for his yes on this document's rulings on the invite and on the join link.**
+
+### What the tree says (read 2026-12-01 at `c97649d9`)
+
+- **The window.** `POCKET_PAIRING_WINDOW_MS` is 3 minutes (`src/main/pocket/pairing.ts:1263`); the window is held in memory (`:1402`) and its secret zeroed at Allow and at close (`:1752`, `:1759`); `open` (`:1453`) composes the 8-field code (`:1474-1483`), `present` (`:1524`) takes a sealed presentation, `allow` (`:1681`) lets the device in.
+- **The confirmation.** The door's execution fields (`PocketExecutionFields`, `:236`) include every allowed phone with its client key (`phones`, `:270`), so adding a device moves the hash and the door reads as changed until a person confirms; `confirmPocketDoor` (`:630`) is the one writer, and only the narrowing at `:679-683` writes with no press.
+- **The unsigned route.** `POST /pair` is the one route a device with no certificate reaches, inside a window, 4,096 bytes at most (`src/main/pocket/route-ledger.ts:64`).
+- **THE CAP.** A launch argument opens 1 folder as a project tab and can do nothing else (`src/main/index.ts:292-298`); arrivals from outside wait for a window in `src/main/shell/pending.ts:38-62`. No `tortie` scheme is declared (`electron-builder.yml:377`'s `extendInfo` names folder types only) and nothing in `src/` listens for `open-url`.
+- **The client.** Only `build/p316/node-phone.mjs` speaks to the door from TypeScript, and it dials 127.0.0.1 alone (`:769`); `signAsPhone` and `sealPresentationAsPhone` are marked for tests only (`pairing.ts:2052-2083`).
+
+### What it settles
+
+1. **The invite's consent.** The lines he reads when he presses Share, what the door's hash covers while an invite is open and after a join, so that a join adds a device with no second press and the door does not read as changed; and how Cancel puts the record back to its hash before Share.
+2. **The join link and THE CAP.** Whether a `tortie://join` link passes THE CAP. The default ruling: a link only opens a sheet, sends nothing and starts nothing before Join. VS Code's handling (`microsoft/vscode` at `e3d4468e`, `src/vs/platform/url/electron-main/electronUrlListener.ts:61-130`, `src/mainImpl.ts:627-642`, `build/lib/electron.ts:246-249`) read at its source, and Electron's `open-url` and `setAsDefaultProtocolClient` read at the version Tortie ships (45.3.4).
+3. **The `pair` route for 24 hours.** Its limits were set for 3 minutes: a hostile client against the shipping door on loopback, as `conformance:pocket:hostile` drives it, measures what an open window costs over a long time (connections, bodies, rate limits, memory).
+4. **The delay through Funnel.** A `screen` read and a `keys` write's round trip, dialled from his second Mac at the PUBLIC address (never the tailnet name, which `src/main/pocket/public-name.ts:144` answers with a tailnet address), middle value and slowest of at least 20 each, the path of every number said.
+5. **Funnel's limits against a first clone** of a shared folder: Tailscale's written limits, and a throughput measure through the same Funnel.
+6. **Which chat apps make a `tortie://` link clickable.** Public documentation and source where it exists; a by-hand test in Messages, Slack and two more apps is his, listed in the document's last section, because no agent can press a link in his chat apps.
+7. **Two copies of Tortie.** Whether 2 copies, each on its own profile and tmux socket, run on 1 Mac at once, and whether a copy runs on his second Mac on a scratch profile there, so that later phases can prove a join across 2 Macs.
+8. **The new principle**, in 2 sentences: a project he marks as shared may have a second person; a paired device may belong to a person who is not the Mac's owner.
+
+### The attack, before the document is written
+
+Adversaries try each against the invite's design: a second Mac uses the link after the first; 2 Macs present in the same second; a web page fires the link with no person involved; a person in a group chat opens a link meant for another; the Mac relaunches while an invite is open; he cancels while a Mac is presenting; the clock moves across the 24 hours.
+
+### How it is proved
+
+Research lane: investigators on disjoint questions, an adversary each that tries to refute with sources and runs of its own, a judge, one document. Every measured number names its path (loopback, tailnet, or Funnel by public address) and the machine and build it came from.
+
+**His second Mac** is used on his word of 2026-12-01, for every phase of Shared Projects until he says stop, under every rule of `DEVELOPMENT.md` "Talking to a real machine": nothing there that this phase did not make is touched (his Tortie, its sessions, his sign-ins and files); any copy of Tortie started there runs on a scratch profile and a scratch socket; no real key or sign-in of his is sent there; at the end, what was left there is listed and removed. Its address is never written into the repository.
+
+**Funnel** is measured only through a scratch door of the phase's own, published by a foreground `tailscale funnel --tcp=<port> --proxy-protocol=2 tcp://127.0.0.1:<port>` child on a public port his own configuration does not use (read first with `tailscale serve status --json`), ended in a `finally`, with the status read again after and compared; his own Tortie's door and serve entries are never touched. When no free public port exists, the measure is owed and the document says so.
+
+### What is NOT in this phase
+
+- No code in `src/`, no change to the phone or its frozen sets, no new route.
+- No commit of research 147, and no commit of research 148 before he has read its rulings on the invite and the join link.
+- No release.
+
+## Phase 377 — "the ability to just connect to other macs and watch / use sessions" — Shared Projects, a device has its own limits (operator, 2026-12-01; research 147 §9.10) QUEUED 2026-12-01
+
+**Subject.** `feat(pocket): hold a device to one project and one level`
+
+**First body line.** `Phase 377: a paired device can be held to the Claude Code sessions of one project`
+
+**Semver.** None visible: nothing new on screen and no CHANGELOG item. It rides the Sessions phase's minor.
+
+**Tier 3.** It changes who may read and write through the door, and every later phase of Shared Projects is unsafe without it. A phone must be answered byte for byte as before.
+
+**Charter.** His words of 1 December 2026: "we should build this in two flavors, the ability to just connect to other macs and watch / use sessions + the more advanced orchestrator mode that pairs the repos, workflow files, git repos, etc.", "it should be read and write not watch and type", "I think this should only work for claude code sessions", and "yeah leave those out... re: the other options for sessions" (a paired Mac gets 4 of the phone's 8 writes). Research 147 §9.10's two levels are the design. It runs beside Phase 376 because it needs none of its answers.
+
+### What the tree says (read 2026-12-01 at `c97649d9`)
+
+- **A stored device** is `PocketPhoneFields` (`src/main/pocket/pairing.ts:191`), at most `DOOR_PINS_MAX` 64 (`src/main/pocket/door/wire.ts:66`), every one inside the door's hash (`pairing.ts:270`, `:485-501`).
+- **A read never learns which device asked.** The write path hands `verifiedPhone` to `deps.write` (`src/main/pocket/server.ts:226`); the read path calls `deps.answer(route, query, closing)` with no device (`:235`).
+- **The served routes are 1 set for the whole door** (`deps.routeServed(request.route)`, `server.ts:191`; `allowedRoutesFor`, `src/main/pocket/allowed-routes.ts:56`). The 6 signed reads are `blocked`, `session`, `turns`, `sessions`, `screen`, `scrollback` (`src/main/pocket/route-ledger.ts:65-70`); the 8 writes are `end`, `choose`, `say`, `keys`, `start`, `remove`, `paste`, `rename` (`:71-78`).
+- **The `sessions` filters are the device's choice.** `asked.agent` and `asked.machine` come from the query (`src/main/pocket/routes.ts:2078-2082`); no project filter exists. `screen` (`:2258`) takes any session id, a shell's included.
+- **Two of the four writes already refuse most of it.** `choose` and `say` refuse any session not Claude Code or Codex, and any session on another machine (`src/main/reply/gate.ts:27`, `:41`). `keys` and `paste` take any session.
+- **Claude Code's id is `'claude'`** (`src/main/agents/registry.ts:622`, `:777`); each session records its agent.
+
+### The mechanism
+
+1. **A scope on a stored device**: a project and a level, and the agent always `'claude'`. A device with no scope is a phone and is answered exactly as today.
+2. **The scope lives on the Mac that owns the sessions.** No query, header or body from the device can widen it, and the Mac that asks is never trusted to filter.
+3. **A read learns which device asked**, as a write already does, through the same verified channel.
+4. **`sessions` keeps only the sessions inside the scope**, whatever `agent` or `machine` the query names; **every other read and write refuses a session outside it** with the very answer a session that does not exist gets, so a device cannot tell the two apart.
+5. **The levels are 1 list of routes each**, declared once: Read is the 6 reads; Read and write adds `choose`, `say`, `keys` and `paste`; `start`, `end`, `remove` and `rename` are offered to a scoped device at no level. A later change of mind is a change to that list.
+6. **Served routes are asked for a device**, not only for the door.
+7. **No phone's door reads as changed after the upgrade**: a missing scope does not move the hash, and the spec says exactly how the hash covers a scope when one exists.
+8. **No device is given a scope by this phase.** Phase 377 adds the mechanism and its tests; the Sessions phase adds the invite that writes one.
+
+### The proof, run rather than read
+
+- **The parent.** The frozen phone requests are answered byte for byte as at `c97649d9`, `gate:onlyadd` green, and a scratch profile with a node phone paired at the parent opened at HEAD reads its door as confirmed (never his own profile).
+- **A scoped device on Read, attacked**, through the shipping door on loopback with a hostile client of the verifier's own: it lists only the Claude Code sessions of its project; a session of another project by id, a shell of its own project, a Codex session and a session on another machine each get the missing-session answer; each of the 8 writes is refused; a widened query moves nothing.
+- **A scoped device on Read and write**: the 4 writes land inside the scope and are refused outside it; the other 4 are refused everywhere.
+- **A relaunch** keeps the scope.
+- **Gates**: `conformance:pocket`, `conformance:pocket:hostile`, `gate:onlyadd`, `gate:contract` (and the baseline moved only by named lines), `ablation:p313` widened by one arm per new rule, each red on the rule that owns it.
+
+### What is NOT in this phase
+
+- No invite, no link, no client on the Mac, no screen or Settings row, no change to the phone app.
+- No new route and no change to any route's body.
+- No device written with a scope outside tests.
+- No release.
+
+## Shared Projects, Sessions — G2 to G5: "being able to see the other persons threads for that shared project and to be able to interact with them, just like if you were on a phone" (operator, 2026-12-01) NOT QUEUED; a number when it is queued, after Phases 376 and 377 land and he says yes to Phase 376's rulings
+
+**What he can do after it.** He chooses Share Project on a tab and copies a `tortie://join` link that lasts 24 hours or until he cancels it. The first Mac that opens it presses Join and lists his Claude Code sessions of that project in a tab with no folder, each with the machine badge. The second person opens one and reads its live screen and scrolls back; a strip says Read only. A notice on his Mac names the Mac that joined, with Remove. He sets that Mac to Read and write in Settings, Shared Projects; the second person can then type, paste, press keys and answer a question, and his session's header names who wrote and when.
+
+**The four goals in it, with what each stands on.**
+
+- **G2, share by a link.** An invite, a second kind of pairing window, sealed on disk (`PocketStore`, `src/main/pocket/pairing.ts:794`), lasting 24 hours and surviving a relaunch; his press on Share is the confirmation, bound by hash as Phase 376 rules; the link carries the 8 fields of the pairing code (`:1474-1483`); the share sheet with the steps card's status rows (`src/renderer/settings/phone-section.css`); Share Project in the tab's menu (`src/renderer/app/Titlebar.tsx:201-213`, `ProjectRail.tsx:199-211`) and the File menu (`src/main/menu.ts`); the join notice with Remove (`src/main/notice/index.ts:78`, `src/renderer/app/Toasts.tsx:135-160`); a Shared with section in `src/renderer/app/SessionDock.tsx`; a Shared Projects page in Settings (`SECTIONS`, `src/renderer/settings/SettingsApp.tsx:67`, before `diagnostics`, with `settings-sections.test.ts` moved); the time a Mac joined kept on disk (in memory today, `src/main/pocket/ipc.ts:512`).
+- **G3, join by a link.** The `tortie` scheme in `electron-builder.yml`'s `extendInfo` with `assert:doctypes` holding it; an `open-url` listener from the first moment and a typed slot of its own beside `src/main/shell/pending.ts`, VS Code's 500 ms retry as the model; the join sheet that sends nothing before Join; Join a Shared Project in the plus menu (`src/renderer/app/project-menu.ts:45`) and the File menu; a client for the door in main under a new `src/main/sharing/`, its signing and sealing moved into 1 module the tests and the client share (today `pairing.ts:2052-2083` and `build/p316/node-phone.mjs`); the joining sheet's status rows; a project tab that lives on another Mac (`Project.machineId`, `src/shared/types.ts:545`) and its sessions through `remoteSessions()` (`src/main/machines/remote-sessions.ts:1362`, merged at `src/main/sessions/core.ts:3449`), each carrying a `machine` because the renderer lists such a session only under that machine's project (`src/renderer/state/layout.ts:402-406`).
+- **G4, read a session.** A pane that draws the door's grid (`PocketScreen`, `src/shared/ipc/pocket.ts:2150`; drawing rules in `ios/Tortie/Screens/ScreenGrid.swift`) and scrolls back (`PocketScrollbackAnswer`, `:2260`), because the local pane (`src/renderer/terminal/TerminalPane.tsx`) draws a byte stream; the spec chooses between a small grid component and writing the grid into the terminal component, by a measure; the Read only strip and the not-answering strip beside `UnreachableBar` (`src/renderer/app/TerminalRegion.tsx:249`); opening such a session as a third source in `attachSessionAdmitted` (`src/main/sessions/core.ts:4106`).
+- **G5, write to a session.** The level switch per Mac in Settings, raised by a confirmation and lowered by the narrowing that needs none; the 4 writes through Phase 377's list; input in the pane sent as `say`, `keys`, `paste` and `choose` (the steps in `build/p316/node-phone.mjs:444-610`); the mark in his header with the Mac's name and the time, from the device the write path already knows (`src/main/pocket/server.ts:226`).
+
+**What must hold.** The link never gives Read and write and never a key; its secret is spent at the first join; it is never in a log, the manifest, a crash report or an argv; a phone pairs with its 3-minute window and Allow exactly as at the parent; the Mac that owns the sessions enforces every limit; only Claude Code sessions are shared, and the glyph says so; the screens hold no more words than his brief counts (86 on Sessions' 3 setup sheets).
+
+**The proof it will need.** Phase 376's attack run against the real door on loopback (1 Mac joins, the second is refused, a cancelled or expired link is refused, the clock moved across 24 hours); a planted secret searched for in every file, log, `ps` and IPC answer, found only in the sealed store and on the sheet; the door's record unchanged by an open invite and by a join, and back to its hash after Cancel; the link cold and warm with 0 connections before Join and nothing started; the client against a second profile's door, a wrong key and a 2-minute clock refused; the pane's text equal to `tmux capture-pane` on the owner's side for 5 screens; 100 key presses on Read sending 0 requests; each of the 4 writes landing exactly; a join across his 2 Macs through the public address, the path of each number said.
+
+**Tier 3**, minor, one or two CHANGELOG items under Added. **Not in it**: Orchestrator mode, any key, any of `start`, `end`, `remove`, `rename`, writing to a shell, the iPhone app. A release only on his word.
+
+## Shared Projects, Orchestrator — G6 to G10: "the more advanced orchestrator mode that pairs the repos, workflow files, git repos, etc." (operator, 2026-12-01) NOT QUEUED; a number when it is queued, after the Sessions phase lands
+
+**What he can do after it.** He chooses Orchestrator on the share sheet. Tortie makes a small shared folder for the project and keeps its hub copy on his Mac, reached through the door. The second person presses Join, and Tortie brings the folder and clones the code with progress, each status row done, running or next; they press Start and their orchestrator starts as his does. Each list shows the other Mac's sessions and who holds each phase, and a take on one Mac is refused on the other. When a Mac joins, the notice has Send keys; his press seals the builder keys he chose to that Mac. His Mac reads, and with the second person's switch writes, the second orchestrator through the same one pairing; the second person installs nothing more.
+
+**The five goals in it.**
+
+- **G6, the shared folder and its hub.** A table of shared projects in the manifest (after migration 015, `src/main/manifest/schema.ts:459-471`; version 20 to 21 at `:732`); a folder with a state half and a rules half, ignored by the project's git, the project's repository untouched; 1 hub, which accepts a push only on top of its tip, through `runGit` (`src/main/git/exec.ts:59`); 2 door routes, one to pull and one to push, added only (`src/main/pocket/door/table.ts`, `gate:onlyadd`), their limits set from Phase 376's measure; sync on a timer and at once on "pull now" through a held request; a local turn so that several agents on 1 Mac commit in order, designed in the spec. Tortie runs nothing from the folder.
+- **G7, the team in the list.** The other Mac's sessions as a section, a Phases section with who holds each (`MachineBadge`), the release row and the other Mac's setup line, all read from the state half on `onRepoChanged` (`src/main/watcher/bus.ts:48`); a file that does not parse is dropped whole and named.
+- **G8, the second Mac sets itself up.** The folder through the door, the code cloned over https by `CloneEngine` (`src/main/projects/clone.ts:410`, `CloneSink` `:378`); the setup sheet's 6 rows; Start using the confirmed setting that turns permission prompts off (`src/main/agents/flags.ts:133-160`, `src/renderer/settings/LaunchDefaultsSection.tsx:686-700`), its line kept on the sheet; the first version of the rules accepted by hash (`ConfirmRecord`, `src/main/config/confirm-record.ts:43`; `executionHash`, `src/main/config/confirm.ts:258`); a changed rule asks for Accept and the old copy stays until then. Tortie installs no tool.
+- **G9, Send keys.** Its spec step opens with its own research, because the sealed store holds vendor sign-ins only (`src/main/credentials/vault.ts`, `isSlotName` `:102`): every place a key could be read (`ps`, the tmux environment, logs, crash reports) is found before anything moves. A chooser of key names (`src/renderer/settings/EnvPickerSheet.tsx`, `src/shared/launch-env.ts:79`); a second family of slots; keys sealed to the joined device's exchange key and fetched on a request it already holds, after his press; given to sessions at start through `paneEnvFor` (`src/main/sessions/launch-plan.ts:355`); a second button on the notice (1 action today, `src/renderer/state/notices-slice.ts:15`); the hand-over composed outside `src/main/pocket/` (`build/assert-import-boundaries.mjs:290-292`). Remove cannot take a sent key back, and the sentence says so.
+- **G10, his Mac reads the second Mac's sessions, through the 1 pairing** (his question of 2026-12-01, "if a pairing connection is made, everything can read and write to itself?"; the default he has not yet said yes to). The second Mac holds 1 request open to his door; his asks go down it and the answers come up as signed writes, composed by the door's own composers on the second Mac and held to Phase 377's limits there, with his Mac 1 row in its list. No listener opens on the second Mac and it needs no Tailscale.
+
+**What must hold.** Each Mac enforces its own limits; a phone is answered as before; nothing runs from the folder; no key in a link, the folder, a log, the manifest or a crash report; refusal 8 (a person accepts each version of the rules by its hash, and Start is a press).
+
+**The proof it will need.** 2 clones racing the same take 200 times, 1 accepted each time, then the same through the 2 routes; a clone that missed 50 commits catching up; the project repository's status and refs unchanged; the setup from a fresh profile with only Join and Start pressed; a planted key found only in the 2 sealed stores and the session's environment; a second device refused the keys; both ways at once with Phase 377's attacks passing in each direction; no listening socket on the second profile; the delay from his key to the changed screen across his 2 Macs, the path said.
+
+**Tier 3**, minor. **Not in it**: moving a project's own working files into the folder, any tool install, any access to the project's remote, a third Mac. A release only on his word.
+
+## Shared Projects, a live screen — G11: "just like if you were on a phone" (operator, 2026-12-01) NOT QUEUED, and built only if a measure asks for it
+
+**What it changes.** The pane of the Sessions phase shows each byte as it is drawn, so typed words echo at once: a route carrying a session's bytes from a tmux viewer client (research 139 §6.2), the client's side of that stream, and the bytes drawn in the local pane (`src/renderer/terminal/TerminalPane.tsx`). **When to build it**: Phase 376 measures the delay through Funnel; this is queued only if that delay, or his own use of the Sessions phase's writes, shows the grid too slow to type into, the rule research 139 made for the phone. Tier 3, minor. Not in it: any change to the phone app, though the route would serve it.
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47136,3 +47271,5 @@ cycle rather than only the evening it was written.
 - 2026-11-25, **HIS WORD ON THE NEXT RELEASE: "ok after we land that cut a small version release please"**: once 375 lands, release it with 374.1, and sync tortie.sh and his tortiedotsh copy as for 0.117.0. 375 is minor by its entry (an Added item), so it ships as 0.118.0.
 - 2026-11-25, **PHASE 375 LANDED, `efcf1b9c` — the Antigravity card names its login** (one CHANGELOG item, linked; Tier 3; `wf_256998e3-252`). The card reads `Login: <address>` and Settings then Agents, Logins has a read-only Antigravity line; no Choose, no Remove. The script keeps the address agy's payload carries only when it is a plain ASCII address of at most 254 characters. Lens B's one major (blank-line payloads made the join quadratic, past agy's 300 ms) was fixed once and the reverify approved with a differential fuzzer of its own (27,000 runs, 0 mismatches). The contract gained one channel, `usage:account` (the commit body says the type's lines alone; it is that channel). The build took the spec's three defaults: the Settings line only once a session has reported the account; an address with accents, another script or a quote is not shown; running sessions name the account at their next status update after the update. **0.118.0 NEXT**, on his word.
 - 2026-11-25, **0.118.0 PUBLISHED as Latest, `9781436c` (tag `v0.118.0`) — the Antigravity card says whose plan it is**, on his word ("ok after we land that cut a small version release please"). It carries 375 and 374.1; 2 items, both linked. A fresh install of the skills CLI matched its pin before the tag; the release run (45713481005) and gates (45713478097) passed the first time. The draft's ZIP, read on this Mac: sha512 equal to `latest-mac.yml`'s, 0.118.0, `com.itavero.tortie`, `codesign --verify --deep --strict` OK, accepted as Notarized Developer ID (4GRQMF5T5U), stapled, arm64 only, framework 45.3.4, LSMinimumSystemVersion 13.0. Notes are the CHANGELOG entry verbatim; the latest download serves `version: 0.118.0`. No phone build. tortie.sh refreshed through its own workflow.
+- 2026-12-01, **PHASE 376 QUEUED AND STARTED — Shared Projects, the research and rulings before the door admits a Mac** ("that person should be able to just join"; research lane, Tier 3; research 148). It settles the invite's consent and hash, the join link against THE CAP, the `pair` route over 24 hours, the delay and limits through Funnel measured from his second Mac by the public address, two copies of Tortie, and the new principle. Shared Projects is 5 phases on his word ("each goal can and should be consolidated into the most minimal set of phases necessary"): 376, 377, then Sessions (G2 to G5), Orchestrator (G6 to G10) and a live screen (G11, only if a measure asks), the last three written above and not queued. **Batch 2 waits for his yes on 376's rulings on the invite and the join link.** His second Mac may be used for every phase of Shared Projects until he says stop.
+- 2026-12-01, **PHASE 377 QUEUED AND STARTED — Shared Projects, a device has its own limits** ("the ability to just connect to other macs and watch / use sessions"; Tier 3, no visible change), beside 376: a stored device can be held to the Claude Code sessions of one project at Read or at Read and write (the 6 reads, then `choose`, `say`, `keys`, `paste`), every limit enforced on the Mac that owns the sessions, a phone answered byte for byte as before.
