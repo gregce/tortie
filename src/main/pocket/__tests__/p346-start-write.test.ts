@@ -43,7 +43,7 @@ vi.mock('../../log', async (importOriginal) => {
   };
 });
 
-const { createPocketWriteHandler, parseStartBody, startAnswer, START_RATE_MAX, START_RATE_WINDOW_MS } = await import('../writes');
+const { createPocketWriteHandler, phoneWriteDevice, parseStartBody, startAnswer, START_RATE_MAX, START_RATE_WINDOW_MS } = await import('../writes');
 const { POCKET_ROUTES } = await import('../door/table');
 const { POCKET_WRITE_BODY_CAPS } = await import('../door/limits');
 const { POCKET_WRITE_SENTENCES } = await import('@shared/ipc/pocket');
@@ -169,7 +169,7 @@ function rig(): Rig {
       self.routesAsked.push(id);
       return self.served.has(id);
     },
-    writes,
+    device: () => phoneWriteDevice(writes),
     now: () => self.clock
   });
   return self;
@@ -396,7 +396,8 @@ describe('the last check (§3.3 step 4)', () => {
     const handle = createPocketWriteHandler({
       shuttingDown: () => (asked.push('shuttingDown'), false),
       stillPaired: () => (asked.push('stillPaired'), true),
-      routeServed: () => (asked.push('routeServed'), true)
+      routeServed: () => (asked.push('routeServed'), true),
+      device: () => phoneWriteDevice(undefined)
     });
     expect(await handle(START, startBody(), 'phone-a', OPEN)).toEqual({ status: 404, body: null });
     expect(asked).toEqual([]);

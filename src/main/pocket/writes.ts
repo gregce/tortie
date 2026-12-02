@@ -18,6 +18,17 @@
  * its busy, its malformed and its recorded answer included, because the frozen
  * phones read `PocketWriteAnswer`'s verb and reasons as closed sets.
  *
+ * WHICH DEVICE SIGNED (Phase 377, build/p377/SPEC.md D11): the handler's
+ * first statement asks `deps.device(verifiedPhone)` for the writes that device
+ * reaches, what it sees and what its level serves. A phone's
+ * ({@link phoneWriteDevice}) is the host's writes, every session seen and
+ * every route served, so a phone is answered byte for byte as before. A device
+ * held to one project and one level reaches `./device-writes.ts`'s
+ * `scopedPocketWrites`, which hands the phone's own verbs the id nobody has in
+ * place of a session outside the scope, so each refusal is that verb's own
+ * bytes in its own order. An id no longer stored ({@link NO_WRITE_DEVICE}) has
+ * no writes. Nothing here reads a scope.
+ *
  * `start` (Phase 346) names no session, so it takes the seven steps in a
  * branch of its own ({@link writeStart} inside the handler's factory) that
  * shares the ledger map, the per-phone count, the phone's claim and the one
@@ -58,7 +69,13 @@
  *     under a fresh nonce, and recorded only at the act both would pass step
  *     2. The claim is released in a `finally`, and a pending entry that never
  *     acted is dropped there too, so a refusal at the last check leaves
- *     nothing behind.
+ *     nothing behind. Since Phase 377 (build/p377/SPEC.md D12) the session's
+ *     claim is asked, made and released only for a session the device SEES
+ *     (`const seen = device.sees(session)`, asked once, right after the parse):
+ *     a phone sees every session, so nothing moves for it, and a held device's
+ *     write on a session outside its scope never acts (its verb is handed the
+ *     id nobody has, D10), so it needs no claim, and a phone's write in flight
+ *     there is never told to it as `busy`. The phone's own claim is unchanged.
  *  4. **The last check, then the act, with NOTHING between**: the quit, this
  *     door instance stopping, the signing phone still paired, and (Phase
  *     333.12, build/p33312/SPEC.md §5.7, D8) the verb's route still one a
@@ -68,7 +85,12 @@
  *     the verb asks it AGAIN in its own final synchronous check immediately
  *     before the one keystroke or paste; a verb that finds it false answers
  *     `refused` `stopped`, 200, with nothing typed. Phase 337's `keys` reads
- *     before it types too, and is handed the same `still`.
+ *     before it types too, and is handed the same `still`. Since Phase 377
+ *     (build/p377/SPEC.md D8) a fifth ask follows the fourth, in both places
+ *     and in the start's branch: `device.serves(verb)`, the route still served
+ *     to THIS device's level, so a level lowered while a verb reads is seen at
+ *     its last check. A phone's device serves every route, and `routeServed`
+ *     gates it exactly as before.
  *  5. **The act**, wrapped so it cannot throw past this point (`endSettled`,
  *     `replySettled`, since Phase 348 `removeSettled` and `pasteSettled`, and
  *     since Phase 349 `renameSettled`). From here every answer is a 200 marked
@@ -239,10 +261,52 @@ export interface PocketWriteDeps {
    * does not compile, rather than acting on a route nobody allowed.
    */
   routeServed(id: PocketWriteRouteId): boolean;
-  /** Absent: every write is refused 404 `route` before anything (the push seam, tests). */
-  writes?: PocketWrites;
+  /**
+   * PHASE 377 (build/p377/SPEC.md D11): the writes the verified device reaches,
+   * what it sees and what its level serves, read once per write, as the
+   * handler's first statement. A phone's is {@link phoneWriteDevice} over the
+   * host's writes; an id no longer stored is {@link NO_WRITE_DEVICE}; a scoped
+   * device's hands its verbs `./device-writes.ts`'s {@link scopedPocketWrites}.
+   * REQUIRED, as `routeServed` is: a host that forgot it does not compile,
+   * rather than handing a held device the phone's writes. A device with no
+   * writes (the push seam, tests) is refused 404 `route` before anything.
+   */
+  device(phoneId: string): PocketWriteDevice;
   now?(): number;
 }
+
+/**
+ * PHASE 377 (build/p377/SPEC.md D11): the writes one verified device reaches,
+ * what it sees, and what its level serves. `sees` is asked once per write,
+ * right after the parse (D12); `serves` is the fifth ask of the last check and
+ * of `still`, after `routeServed` (D8).
+ */
+export interface PocketWriteDevice {
+  readonly writes: PocketWrites | undefined;
+  sees(sessionId: string): boolean;
+  serves(id: PocketWriteRouteId): boolean;
+}
+
+/**
+ * A phone's device (D11): today's writes, every session seen, every route
+ * served, because `routeServed` already gates a phone's route exactly as at
+ * the parent. So a phone's write path asks nothing new that could answer it
+ * differently.
+ */
+export function phoneWriteDevice(writes: PocketWrites | undefined): PocketWriteDevice {
+  return { writes, sees: () => true, serves: () => true };
+}
+
+/**
+ * An id no longer stored (D11): no writes, so every write is `404 route`
+ * before anything is read, as a host with no writes answers today; it sees
+ * nothing and is served nothing, so no ask can widen it.
+ */
+export const NO_WRITE_DEVICE: PocketWriteDevice = Object.freeze({
+  writes: undefined,
+  sees: (): boolean => false,
+  serves: (): boolean => false
+});
 
 /** The write path `./server.ts` hands a verified write to. */
 export type PocketWriteHandler = (
@@ -1058,10 +1122,15 @@ export function createPocketWriteHandler(deps: PocketWriteDeps): PocketWriteHand
   };
 
   return async function write(route, body, verifiedPhone, door): Promise<DoorAnswer> {
-    const writes = deps.writes;
-    // A host with no writes (the push seam, the tests), a read, or an id not in
-    // the closed write list answers every write the way it answers a route it
-    // does not have, before anything is read.
+    // PHASE 377 (D11): the device this write was signed by, asked once, and
+    // the writes it reaches: a phone's are the host's, a scoped device's name
+    // a session outside its scope to the verb as the id nobody has.
+    const device = deps.device(verifiedPhone);
+    const writes = device.writes;
+    // A device with no writes (the push seam, the tests, an id no longer
+    // stored), a read, or an id not in the closed write list answers every
+    // write the way it answers a route it does not have, before anything is
+    // read.
     if (writes === undefined || route.reads || !isWriteRoute(route.id)) {
       return { status: 404, body: null };
     }
@@ -1069,7 +1138,7 @@ export function createPocketWriteHandler(deps: PocketWriteDeps): PocketWriteHand
     // PHASE 346: a start names no session, so it takes its own branch of the
     // same seven steps, sharing the ledger, the per-phone count, the phone's
     // claim and the log line.
-    if (verb === 'start') return writeStart(writes, body, verifiedPhone, door);
+    if (verb === 'start') return writeStart(device, writes, body, verifiedPhone, door);
 
     // STEP 1. The strict parse.
     // By the verb (Phase 318; Phase 337's keys; Phase 348's remove and paste;
@@ -1096,6 +1165,12 @@ export function createPocketWriteHandler(deps: PocketWriteDeps): PocketWriteHand
       };
     }
     const session = parsed.session;
+    // PHASE 377 (D12): whether this device sees the session, asked ONCE. A
+    // phone sees every session. A scoped device's write on a session it does
+    // not see claims nothing of the session, so a phone's write in flight
+    // there is never told to it as `busy`; its verb is handed the id nobody
+    // has and so never acts (D10).
+    const seen = device.sees(session);
 
     // STEP 2. The ledger.
     const at = now();
@@ -1124,11 +1199,12 @@ export function createPocketWriteHandler(deps: PocketWriteDeps): PocketWriteHand
     // 348: an End and a Remove, or keys and a paste, never overlap on one
     // session; Phase 349: nor a rename and any other write), and the pending
     // entry.
-    if (phonesInFlight.has(verifiedPhone) || sessionsInFlight.has(session)) {
+    // Phase 377 (D12): the session's claim only for a session this device sees.
+    if (phonesInFlight.has(verifiedPhone) || (seen && sessionsInFlight.has(session))) {
       return { status: 200, body: doorAnswer(verb, parsed.write, 'busy', null, POCKET_WRITE_SENTENCES.busy) };
     }
     phonesInFlight.add(verifiedPhone);
-    sessionsInFlight.add(session);
+    if (seen) sessionsInFlight.add(session);
     const pending: LedgerEntry = { phone: verifiedPhone, state: 'pending', body: '', acted: false, at };
     ledger.set(key, pending);
     perPhone.set(verifiedPhone, (perPhone.get(verifiedPhone) ?? 0) + 1);
@@ -1136,12 +1212,13 @@ export function createPocketWriteHandler(deps: PocketWriteDeps): PocketWriteHand
     // handed to a verb that reads the session before it types, which asks them
     // AGAIN immediately before its one keystroke or paste. Building it asks
     // nothing. Phase 333.12 (D8) adds the fourth: the verb's route still served.
+    // Phase 377 (D8) adds the fifth: still served to THIS device's level.
     const still: PocketStillAllowed = (): boolean =>
-      !deps.shuttingDown() && !door.stopping() && deps.stillPaired(verifiedPhone) && deps.routeServed(verb);
+      !deps.shuttingDown() && !door.stopping() && deps.stillPaired(verifiedPhone) && deps.routeServed(verb) && device.serves(verb);
     try {
       // STEP 4. The last check, and STEP 5, the act, started in the very next
       // statement: no await and no other statement sits between the two.
-      if (deps.shuttingDown() || door.stopping() || !deps.stillPaired(verifiedPhone) || !deps.routeServed(verb)) return { status: 404, body: null };
+      if (deps.shuttingDown() || door.stopping() || !deps.stillPaired(verifiedPhone) || !deps.routeServed(verb) || !device.serves(verb)) return { status: 404, body: null };
       const acting: Promise<Acted> = parsed.verb === 'end'
         ? endSettled(() => writes.end({ sessionId: parsed.session, batch: parsed.batch })).then(answeredAs('end', parsed.write))
         : parsed.verb === 'choose'
@@ -1189,7 +1266,7 @@ export function createPocketWriteHandler(deps: PocketWriteDeps): PocketWriteHand
       return { status: 200, body: answer, acted: true };
     } finally {
       phonesInFlight.delete(verifiedPhone);
-      sessionsInFlight.delete(session);
+      if (seen) sessionsInFlight.delete(session);
       // A pending entry that never acted leaves nothing behind.
       if (pending.state === 'pending' && ledger.get(key) === pending) forget(key, pending);
     }
@@ -1218,6 +1295,7 @@ export function createPocketWriteHandler(deps: PocketWriteDeps): PocketWriteHand
    * first in this file and the start's branch after it.
    */
   async function writeStart(
+    device: PocketWriteDevice,
     writes: PocketWrites,
     body: Buffer,
     verifiedPhone: string,
@@ -1267,13 +1345,14 @@ export function createPocketWriteHandler(deps: PocketWriteDeps): PocketWriteHand
     const pending: LedgerEntry = { phone: verifiedPhone, state: 'pending', body: '', acted: false, at };
     ledger.set(key, pending);
     perPhone.set(verifiedPhone, (perPhone.get(verifiedPhone) ?? 0) + 1);
-    // THE SAME FOUR ASKS AS THE LAST CHECK BELOW, handed to the act, which asks
-    // them once more after its reads and immediately before the create.
+    // THE SAME FIVE ASKS AS THE LAST CHECK BELOW (the fifth, Phase 377 D8, the
+    // device's own level), handed to the act, which asks them once more after
+    // its reads and immediately before the create.
     const still: PocketStillAllowed = (): boolean =>
-      !deps.shuttingDown() && !door.stopping() && deps.stillPaired(verifiedPhone) && deps.routeServed('start');
+      !deps.shuttingDown() && !door.stopping() && deps.stillPaired(verifiedPhone) && deps.routeServed('start') && device.serves('start');
     try {
       // STEP 4. The last check, and STEP 5, the act, in the very next statement.
-      if (deps.shuttingDown() || door.stopping() || !deps.stillPaired(verifiedPhone) || !deps.routeServed('start')) return { status: 404, body: null };
+      if (deps.shuttingDown() || door.stopping() || !deps.stillPaired(verifiedPhone) || !deps.routeServed('start') || !device.serves('start')) return { status: 404, body: null };
       const acting = startSettled(() => writes.start({ project: parsed.project, agent: parsed.agent }, still));
       // The act, awaited. It cannot throw past here, and from here every
       // answer is a 200 marked `acted`.

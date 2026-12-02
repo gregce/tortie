@@ -106,6 +106,8 @@ function deps(over: Partial<PocketHandlerDeps> = {}): PocketHandlerDeps {
     verify: () => ({ ok: true, phoneId: 'phone-a' }),
     stillPaired: () => true,
     routeServed: () => true,
+    // Phase 377 (D8): every device is served what the door serves, as a phone is.
+    deviceServes: () => true,
     answer: async () => ({ rows: [] }),
     ...over
   };
@@ -609,6 +611,7 @@ describe('end to end on the shipping pairing and verifier', () => {
       },
       stillPaired: (id) => phones.some((p) => p.id === id),
       routeServed: () => true,
+      deviceServes: () => true,
       answer: async (route) => ({ route: route.id })
     });
 
@@ -700,6 +703,7 @@ describe('end to end on the shipping pairing and verifier', () => {
       },
       stillPaired: (id) => phones.some((p) => p.id === id),
       routeServed: () => true,
+      deviceServes: () => true,
       answer: async () => null,
       write: async (route, bytes, phone) => {
         writes.push(`${route.id} ${phone} ${bytes.toString('utf8')}`);

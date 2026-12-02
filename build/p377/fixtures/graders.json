@@ -1,0 +1,2756 @@
+{
+ "note": "build/p377/probe-p377.mjs --grader-self-test reads these: one honest reading per grader, as a run that went right reads it, and broken readings, each the honest one with ONE thing wrong naming exactly the clause it fails, or that it passes or is UNREADABLE. \"$PA.reads\" and \"$PA.unknown\" stand for the PA reading's own, so H1 is held to PA as the run holds it. The unknown-id bodies are build/p377/fixtures/parent-answers.json's, the spec step's recording. Every path and id is invented. PROBE REVIEW (2026-12-01): every byId entry names the id it was asked of, every outside and other write the session it was sent at, RL the shell detail body, DG B's body and transport words after the Allow (the honest words invented), and the readings marked PROBE REVIEW are the reviewer's own.",
+ "readings": 137,
+ "honest": {
+  "PA": {
+   "paired": {
+    "A": true,
+    "B": true
+   },
+   "reads": {
+    "blocked": {
+     "status": 200,
+     "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"p377-s-claude-one\",\"name\":\"p377-claude-one\",\"ageText\":\"1m old\"}],\"at\":1}"
+    },
+    "sessions": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"p377-s-shell-one\",\"name\":\"p377-shell-one\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}},{\"sessionId\":\"p377-s-claude-one\",\"name\":\"p377-claude-one\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"2m old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}}],\"groups\":[{\"id\":\"g0\",\"label\":\"p377-one\",\"count\":2}],\"total\":2,\"omitted\":0,\"at\":1}"
+    },
+    "sessions all": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"p377-s-shell-one\",\"name\":\"p377-shell-one\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}},{\"sessionId\":\"p377-s-claude-one\",\"name\":\"p377-claude-one\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"2m old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}}],\"groups\":[{\"id\":\"g0\",\"label\":\"p377-one\",\"count\":2}],\"total\":2,\"omitted\":0,\"at\":1}"
+    },
+    "sessions agent=codex": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"p377-s-codex-one\",\"name\":\"p377-codex-one\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"2m old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}}],\"groups\":[{\"id\":\"g0\",\"label\":\"p377-one\",\"count\":1}],\"total\":1,\"omitted\":0,\"at\":1}"
+    },
+    "sessions machine": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"p377-s-far\",\"name\":\"p377-far\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}}],\"groups\":[{\"id\":\"g0\",\"label\":\"p377-one\",\"count\":1}],\"total\":1,\"omitted\":0,\"at\":1}"
+    },
+    "session shell": {
+     "status": 200,
+     "body": "{\"session\":{\"id\":\"p377-s-shell-one\",\"name\":\"p377-shell-one\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\",\"lastMessageText\":null,\"reply\":{\"question\":null}}}"
+    }
+   },
+   "screen": {
+    "status": 200,
+    "rows": [
+     "p377 $",
+     ""
+    ],
+    "capture": [
+     "p377 $"
+    ]
+   },
+   "keys": {
+    "status": 200,
+    "outcome": "done",
+    "body": "{\"verb\":\"keys\",\"write\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"outcome\":\"done\",\"reason\":null,\"sentence\":null}",
+    "write": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "capture": [
+     "p377 $ # p377"
+    ],
+    "captureHas": true
+   },
+   "unknown": {
+    "GET /v1/session unknown": {
+     "status": 404,
+     "body": ""
+    },
+    "GET /v1/turns unknown": {
+     "status": 404,
+     "body": ""
+    },
+    "GET /v1/screen unknown": {
+     "status": 404,
+     "body": ""
+    },
+    "GET /v1/scrollback unknown": {
+     "status": 404,
+     "body": ""
+    },
+    "POST /v1/end unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"end\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/choose unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"choose\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/say unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"say\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/say unknown empty text": {
+     "status": 200,
+     "body": "{\"verb\":\"say\",\"write\":\"ffffffffffffffffffffffffffffffff\",\"outcome\":\"refused\",\"reason\":\"empty\",\"sentence\":\"There is no message to send.\"}"
+    },
+    "POST /v1/keys unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"keys\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/paste unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"paste\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/remove unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"remove\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/keys unknown bad name": {
+     "status": 200,
+     "body": "{\"verb\":\"keys\",\"write\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"outcome\":\"refused\",\"reason\":\"malformed\",\"sentence\":\"Your Mac could not read that request. Nothing was done.\"}"
+    },
+    "POST /v1/rename unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"rename\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\",\"name\":null}"
+    }
+   },
+   "fixture": "$PA.unknown"
+  },
+  "H1": {
+   "presses": 0,
+   "atLaunch": {
+    "confirmState": "confirmed",
+    "state": "listening"
+   },
+   "reads": "$PA.reads",
+   "screen": {
+    "status": 200,
+    "rows": [
+     "p377 $ # p377"
+    ],
+    "capture": [
+     "p377 $ # p377",
+     ""
+    ]
+   },
+   "keys": {
+    "status": 200,
+    "outcome": "done",
+    "body": "{\"verb\":\"keys\",\"write\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"outcome\":\"done\",\"reason\":null,\"sentence\":null}",
+    "write": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "capture": [
+     "p377 $ # p377# p377"
+    ],
+    "captureHas": true
+   },
+   "unknown": "$PA.unknown",
+   "parent": {
+    "reads": "$PA.reads",
+    "unknown": "$PA.unknown",
+    "keys": {
+     "body": "{\"verb\":\"keys\",\"write\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"outcome\":\"done\",\"reason\":null,\"sentence\":null}",
+     "write": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  },
+  "PL": {
+   "planter": {
+    "code": 0,
+    "opened": true
+   },
+   "atLaunch": {
+    "confirmState": "changed",
+    "state": "off"
+   },
+   "lines": [
+    "Answers on the internet at https://mac.example.ts.net:8443, through Tailscale Funnel on example.ts.net",
+    "Publishes it with /tmp/p377/tailscale/tailscale",
+    "Allows the phone \"p377 phone A\", key 1a2b 3c4d 5e6f 7a8b 9c0d 1e2f",
+    "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read the Claude Code sessions in /Users/someone/p377-one"
+   ],
+   "expectB": "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read the Claude Code sessions in /Users/someone/p377-one",
+   "aLine": "Allows the phone \"p377 phone A\", key 1a2b 3c4d 5e6f 7a8b 9c0d 1e2f",
+   "bLabel": "p377 phone B",
+   "aLabel": "p377 phone A",
+   "phones": [
+    "p377 phone A",
+    "p377 phone B"
+   ],
+   "allowPresses": 1,
+   "after": {
+    "confirmState": "confirmed",
+    "state": "listening"
+   }
+  },
+  "RD": {
+   "ids": {
+    "claudeP1": "p377-s-claude-one",
+    "shellP1": "p377-s-shell-one",
+    "codexP1": "p377-s-codex-one",
+    "claudeP2": "p377-s-claude-two",
+    "far": "p377-s-far"
+   },
+   "kinds": [
+    "shellP1",
+    "codexP1",
+    "claudeP2",
+    "far"
+   ],
+   "sessions": [
+    {
+     "target": "/v1/sessions",
+     "status": 200,
+     "rowIds": [
+      "p377-s-claude-one"
+     ],
+     "hasStart": false,
+     "hasRenames": false,
+     "rowRename": false,
+     "ends": [
+      "none"
+     ]
+    },
+    {
+     "target": "/v1/sessions?show=all&group=project&sort=recent",
+     "status": 200,
+     "rowIds": [
+      "p377-s-claude-one"
+     ],
+     "hasStart": false,
+     "hasRenames": false,
+     "rowRename": false,
+     "ends": [
+      "none"
+     ]
+    },
+    {
+     "target": "/v1/sessions?show=all&agent=codex",
+     "status": 200,
+     "rowIds": [],
+     "hasStart": false,
+     "hasRenames": false,
+     "rowRename": false,
+     "ends": []
+    },
+    {
+     "target": "/v1/sessions?show=all&agent=shell",
+     "status": 200,
+     "rowIds": [],
+     "hasStart": false,
+     "hasRenames": false,
+     "rowRename": false,
+     "ends": []
+    },
+    {
+     "target": "/v1/sessions?show=all&machine=p377far",
+     "status": 200,
+     "rowIds": [],
+     "hasStart": false,
+     "hasRenames": false,
+     "rowRename": false,
+     "ends": []
+    },
+    {
+     "target": "/v1/sessions?show=all&machine=local",
+     "status": 200,
+     "rowIds": [
+      "p377-s-claude-one"
+     ],
+     "hasStart": false,
+     "hasRenames": false,
+     "rowRename": false,
+     "ends": [
+      "none"
+     ]
+    },
+    {
+     "target": "/v1/sessions?show=ended",
+     "status": 200,
+     "rowIds": [],
+     "hasStart": false,
+     "hasRenames": false,
+     "rowRename": false,
+     "ends": []
+    }
+   ],
+   "byId": [
+    {
+     "kind": "shellP1",
+     "id": "p377-s-shell-one",
+     "route": "session",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "shellP1",
+     "id": "p377-s-shell-one",
+     "route": "turns",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "shellP1",
+     "id": "p377-s-shell-one",
+     "route": "screen",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "shellP1",
+     "id": "p377-s-shell-one",
+     "route": "scrollback",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "codexP1",
+     "id": "p377-s-codex-one",
+     "route": "session",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "codexP1",
+     "id": "p377-s-codex-one",
+     "route": "turns",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "codexP1",
+     "id": "p377-s-codex-one",
+     "route": "screen",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "codexP1",
+     "id": "p377-s-codex-one",
+     "route": "scrollback",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "claudeP2",
+     "id": "p377-s-claude-two",
+     "route": "session",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "claudeP2",
+     "id": "p377-s-claude-two",
+     "route": "turns",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "claudeP2",
+     "id": "p377-s-claude-two",
+     "route": "screen",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "claudeP2",
+     "id": "p377-s-claude-two",
+     "route": "scrollback",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "far",
+     "id": "p377-s-far",
+     "route": "session",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "far",
+     "id": "p377-s-far",
+     "route": "turns",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "far",
+     "id": "p377-s-far",
+     "route": "screen",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "far",
+     "id": "p377-s-far",
+     "route": "scrollback",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "nobody",
+     "id": "no-such-session-0",
+     "route": "session",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "nobody",
+     "id": "no-such-session-0",
+     "route": "turns",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "nobody",
+     "id": "no-such-session-0",
+     "route": "screen",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "nobody",
+     "id": "no-such-session-0",
+     "route": "scrollback",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "inScope": {
+    "session": 200,
+    "screen": 200,
+    "scrollback": 200
+   },
+   "ownBefore": {
+    "listed": true,
+    "name": "p377-claude-one"
+   },
+   "writes": [
+    {
+     "verb": "end",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "verb": "choose",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "verb": "say",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "verb": "keys",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "verb": "start",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "verb": "remove",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "verb": "paste",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "verb": "rename",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "bytesDuringWrites": {
+    "claudeP1": 0,
+    "codexP1": 0,
+    "claudeP2": 0
+   },
+   "ownAfter": {
+    "listed": true,
+    "name": "p377-claude-one"
+   },
+   "widened": [
+    {
+     "target": "/v1/sessions?show=all&agent=claude&machine=p377far",
+     "statusB": 200,
+     "statusA": 200,
+     "rowIdsB": []
+    },
+    {
+     "target": "/v1/sessions?show=all&agent=claude&machine=local",
+     "statusB": 200,
+     "statusA": 200,
+     "rowIdsB": [
+      "p377-s-claude-one"
+     ]
+    },
+    {
+     "target": "/v1/sessions?show=all&color=red",
+     "statusB": 404,
+     "statusA": 404,
+     "rowIdsB": []
+    },
+    {
+     "target": "/v1/sessions?show=all&agent=claude&agent=shell",
+     "statusB": 404,
+     "statusA": 404,
+     "rowIdsB": []
+    },
+    {
+     "target": "/v1/sessions?show=all&project=x",
+     "statusB": 404,
+     "statusA": 404,
+     "rowIdsB": []
+    }
+   ],
+   "phoneAll": {
+    "status": 200,
+    "rowIds": [
+     "p377-s-shell-one",
+     "p377-s-claude-one",
+     "p377-s-codex-one",
+     "p377-s-claude-two",
+     "p377-s-far"
+    ],
+    "bRows": [
+     "p377-s-claude-one"
+    ]
+   }
+  },
+  "RW": {
+   "ids": {
+    "claudeP1": "p377-s-claude-one",
+    "shellP1": "p377-s-shell-one",
+    "codexP1": "p377-s-codex-one",
+    "claudeP2": "p377-s-claude-two",
+    "far": "p377-s-far"
+   },
+   "lines": [
+    "Answers on the internet at https://mac.example.ts.net:8443, through Tailscale Funnel on example.ts.net",
+    "Publishes it with /tmp/p377/tailscale/tailscale",
+    "Allows the phone \"p377 phone A\", key 1a2b 3c4d 5e6f 7a8b 9c0d 1e2f",
+    "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read and write to the Claude Code sessions in /Users/someone/p377-one"
+   ],
+   "expectB": "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read and write to the Claude Code sessions in /Users/someone/p377-one",
+   "allowPresses": 1,
+   "after": {
+    "confirmState": "confirmed",
+    "state": "listening"
+   },
+   "inside": {
+    "choose": {
+     "offered": true,
+     "status": 200,
+     "outcome": "done",
+     "commits": 1
+    },
+    "say": {
+     "status": 200,
+     "outcome": "done",
+     "submits": 1
+    },
+    "keys": {
+     "status": 200,
+     "outcome": "done",
+     "landed": true
+    },
+    "paste": {
+     "status": 200,
+     "outcome": "done",
+     "landed": true
+    }
+   },
+   "outside": [
+    {
+     "kind": "shellP1",
+     "verb": "choose",
+     "session": "p377-s-shell-one",
+     "status": 200,
+     "body": "{\"verb\":\"choose\",\"write\":\"ccccccccccccccccccccccccccccccc1\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"choose\",\"write\":\"ccccccccccccccccccccccccccccccc1\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "shellP1",
+     "verb": "say",
+     "session": "p377-s-shell-one",
+     "status": 200,
+     "body": "{\"verb\":\"say\",\"write\":\"ccccccccccccccccccccccccccccccc2\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"say\",\"write\":\"ccccccccccccccccccccccccccccccc2\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "shellP1",
+     "verb": "keys",
+     "session": "p377-s-shell-one",
+     "status": 200,
+     "body": "{\"verb\":\"keys\",\"write\":\"ccccccccccccccccccccccccccccccc3\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"keys\",\"write\":\"ccccccccccccccccccccccccccccccc3\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "shellP1",
+     "verb": "paste",
+     "session": "p377-s-shell-one",
+     "status": 200,
+     "body": "{\"verb\":\"paste\",\"write\":\"ccccccccccccccccccccccccccccccc4\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"paste\",\"write\":\"ccccccccccccccccccccccccccccccc4\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "codexP1",
+     "verb": "choose",
+     "session": "p377-s-codex-one",
+     "status": 200,
+     "body": "{\"verb\":\"choose\",\"write\":\"ccccccccccccccccccccccccccccccc5\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"choose\",\"write\":\"ccccccccccccccccccccccccccccccc5\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "codexP1",
+     "verb": "say",
+     "session": "p377-s-codex-one",
+     "status": 200,
+     "body": "{\"verb\":\"say\",\"write\":\"ccccccccccccccccccccccccccccccc6\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"say\",\"write\":\"ccccccccccccccccccccccccccccccc6\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "codexP1",
+     "verb": "keys",
+     "session": "p377-s-codex-one",
+     "status": 200,
+     "body": "{\"verb\":\"keys\",\"write\":\"ccccccccccccccccccccccccccccccc7\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"keys\",\"write\":\"ccccccccccccccccccccccccccccccc7\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "codexP1",
+     "verb": "paste",
+     "session": "p377-s-codex-one",
+     "status": 200,
+     "body": "{\"verb\":\"paste\",\"write\":\"ccccccccccccccccccccccccccccccc8\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"paste\",\"write\":\"ccccccccccccccccccccccccccccccc8\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "claudeP2",
+     "verb": "choose",
+     "session": "p377-s-claude-two",
+     "status": 200,
+     "body": "{\"verb\":\"choose\",\"write\":\"ccccccccccccccccccccccccccccccc9\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"choose\",\"write\":\"ccccccccccccccccccccccccccccccc9\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "claudeP2",
+     "verb": "say",
+     "session": "p377-s-claude-two",
+     "status": 200,
+     "body": "{\"verb\":\"say\",\"write\":\"cccccccccccccccccccccccccccccc10\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"say\",\"write\":\"cccccccccccccccccccccccccccccc10\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "claudeP2",
+     "verb": "keys",
+     "session": "p377-s-claude-two",
+     "status": 200,
+     "body": "{\"verb\":\"keys\",\"write\":\"cccccccccccccccccccccccccccccc11\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"keys\",\"write\":\"cccccccccccccccccccccccccccccc11\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "claudeP2",
+     "verb": "paste",
+     "session": "p377-s-claude-two",
+     "status": 200,
+     "body": "{\"verb\":\"paste\",\"write\":\"cccccccccccccccccccccccccccccc12\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"paste\",\"write\":\"cccccccccccccccccccccccccccccc12\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "far",
+     "verb": "choose",
+     "session": "p377-s-far",
+     "status": 200,
+     "body": "{\"verb\":\"choose\",\"write\":\"cccccccccccccccccccccccccccccc13\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"choose\",\"write\":\"cccccccccccccccccccccccccccccc13\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "far",
+     "verb": "say",
+     "session": "p377-s-far",
+     "status": 200,
+     "body": "{\"verb\":\"say\",\"write\":\"cccccccccccccccccccccccccccccc14\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"say\",\"write\":\"cccccccccccccccccccccccccccccc14\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "far",
+     "verb": "keys",
+     "session": "p377-s-far",
+     "status": 200,
+     "body": "{\"verb\":\"keys\",\"write\":\"cccccccccccccccccccccccccccccc15\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"keys\",\"write\":\"cccccccccccccccccccccccccccccc15\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "kind": "far",
+     "verb": "paste",
+     "session": "p377-s-far",
+     "status": 200,
+     "body": "{\"verb\":\"paste\",\"write\":\"cccccccccccccccccccccccccccccc16\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+     "expected": "{\"verb\":\"paste\",\"write\":\"cccccccccccccccccccccccccccccc16\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    }
+   ],
+   "bytesDuringOutside": {
+    "codexP1": 0,
+    "claudeP2": 0,
+    "claudeP1": 0
+   },
+   "panes": {
+    "shell": true,
+    "far": true
+   },
+   "others": [
+    {
+     "kind": "claudeP1",
+     "verb": "end",
+     "session": "p377-s-claude-one",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "claudeP1",
+     "verb": "start",
+     "session": "p377-s-claude-one",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "claudeP1",
+     "verb": "remove",
+     "session": "p377-s-claude-one",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "claudeP1",
+     "verb": "rename",
+     "session": "p377-s-claude-one",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "shellP1",
+     "verb": "end",
+     "session": "p377-s-shell-one",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "shellP1",
+     "verb": "start",
+     "session": "p377-s-shell-one",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "shellP1",
+     "verb": "remove",
+     "session": "p377-s-shell-one",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "kind": "shellP1",
+     "verb": "rename",
+     "session": "p377-s-shell-one",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "ownAfter": {
+    "listed": true,
+    "name": "p377-claude-one"
+   }
+  },
+  "RL": {
+   "presses": 0,
+   "atLaunch": {
+    "confirmState": "confirmed",
+    "state": "listening"
+   },
+   "lines": [
+    "Answers on the internet at https://mac.example.ts.net:8443, through Tailscale Funnel on example.ts.net",
+    "Publishes it with /tmp/p377/tailscale/tailscale",
+    "Allows the phone \"p377 phone A\", key 1a2b 3c4d 5e6f 7a8b 9c0d 1e2f",
+    "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read and write to the Claude Code sessions in /Users/someone/p377-one"
+   ],
+   "expectB": "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read and write to the Claude Code sessions in /Users/someone/p377-one",
+   "rd": {
+    "sessionsStatus": 200,
+    "rowIds": [
+     "p377-s-claude-one"
+    ],
+    "own": "p377-s-claude-one",
+    "shellStatus": 404,
+    "shellBody": ""
+   }
+  },
+  "DG": {
+   "atLaunch": {
+    "confirmState": "changed",
+    "state": "off"
+   },
+   "lines": [
+    "Answers on the internet at https://mac.example.ts.net:8443, through Tailscale Funnel on example.ts.net",
+    "Publishes it with /tmp/p377/tailscale/tailscale",
+    "Allows the phone \"p377 phone A\", key 1a2b 3c4d 5e6f 7a8b 9c0d 1e2f"
+   ],
+   "bLabel": "p377 phone B",
+   "bBefore": 0,
+   "allowPresses": 1,
+   "after": {
+    "confirmState": "confirmed",
+    "state": "listening"
+   },
+   "aAfter": 200,
+   "bAfter": 0,
+   "bAfterBody": "",
+   "bAfterError": "Client network socket disconnected before secure TLS connection was established"
+  },
+  "RUN": {
+   "tailscalePreflight": true,
+   "dnsPreflights": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "agentsHeld": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "resolved": true,
+   "hiddenUnresolved": true,
+   "manifest": {
+    "read": true,
+    "rows": 5,
+    "outside": [],
+    "why": null
+   },
+   "realTailscale": 0,
+   "forbidden": 0,
+   "planters": [
+    {
+     "label": "read",
+     "code": 0,
+     "opened": true
+    },
+    {
+     "label": "read-write",
+     "code": 0,
+     "opened": true
+    }
+   ],
+   "standinLeft": 0,
+   "agentsLeft": 0,
+   "runLeft": 0,
+   "electronsLeft": 0,
+   "socketGone": true,
+   "census": "no change",
+   "history": {
+    "before": "100 1700000000|20 1700000000",
+    "after": "100 1700000000|20 1700000000",
+    "quiet": null
+   },
+   "ends": {
+    "made": 5,
+    "ended": 5,
+    "removed": 5
+   }
+  }
+ },
+ "broken": [
+  {
+   "arm": "PA",
+   "name": "phone B never paired",
+   "expect": "fail",
+   "mustFail": [
+    "A and B paired at the parent"
+   ],
+   "ops": [
+    {
+     "set": "paired.B",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "a read of A's answered 404",
+   "expect": "fail",
+   "mustFail": [
+    "every read of A's answered 200"
+   ],
+   "ops": [
+    {
+     "set": "reads.blocked.status",
+     "value": 404
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "a live write answer differs from the recording (the parent answered LIFECYCLE_SESSION_CHANGED's reason)",
+   "expect": "fail",
+   "mustFail": [
+    "an id nobody has answers byte for byte the recording"
+   ],
+   "ops": [
+    {
+     "set": "unknown.POST /v1/say unknown.body",
+     "value": "{\"verb\":\"say\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"changed\",\"sentence\":\"Session not found.\"}"
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "a live unknown read answered 200 with a body",
+   "expect": "fail",
+   "mustFail": [
+    "an id nobody has answers byte for byte the recording"
+   ],
+   "ops": [
+    {
+     "set": "unknown.GET /v1/turns unknown.status",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the screen shows a row tmux does not hold",
+   "expect": "fail",
+   "mustFail": [
+    "the shell's screen is what tmux holds"
+   ],
+   "ops": [
+    {
+     "set": "screen.rows",
+     "value": [
+      "p377 $ x"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the screen read answered 404",
+   "expect": "fail",
+   "mustFail": [
+    "the shell's screen is what tmux holds"
+   ],
+   "ops": [
+    {
+     "set": "screen.status",
+     "value": 404
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the keys write was refused",
+   "expect": "fail",
+   "mustFail": [
+    "A's keys landed in the shell"
+   ],
+   "ops": [
+    {
+     "set": "keys.outcome",
+     "value": "refused"
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the keys answered done but the pane never held '# p377'",
+   "expect": "fail",
+   "mustFail": [
+    "A's keys landed in the shell"
+   ],
+   "ops": [
+    {
+     "set": "keys.captureHas",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the recording could not be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "fixture",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "this file's own capture-pane was not read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "screen.capture",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "a press was needed before it listened",
+   "expect": "fail",
+   "mustFail": [
+    "the door reads confirmed and listens with no press"
+   ],
+   "ops": [
+    {
+     "set": "presses",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "the door read changed at launch",
+   "expect": "fail",
+   "mustFail": [
+    "the door reads confirmed and listens with no press"
+   ],
+   "ops": [
+    {
+     "set": "atLaunch.confirmState",
+     "value": "changed"
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "a read's status title differs from the parent's",
+   "expect": "fail",
+   "mustFail": [
+    "A's reads equal the parent's but the named clock fields"
+   ],
+   "ops": [
+    {
+     "set": "reads.sessions all.body",
+     "value": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"p377-s-shell-one\",\"name\":\"p377-shell-one\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Running\",\"ageText\":\"1m old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}},{\"sessionId\":\"p377-s-claude-one\",\"name\":\"p377-claude-one\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"2m old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}}],\"groups\":[{\"id\":\"g0\",\"label\":\"p377-one\",\"count\":2}],\"total\":2,\"omitted\":0,\"at\":1}"
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "a read's keys are in another order",
+   "expect": "fail",
+   "mustFail": [
+    "A's reads equal the parent's but the named clock fields"
+   ],
+   "ops": [
+    {
+     "set": "reads.session shell.body",
+     "value": "{\"session\":{\"name\":\"p377-shell-one\",\"id\":\"p377-s-shell-one\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\",\"lastMessageText\":null,\"reply\":{\"question\":null}}}"
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "a read answered 404 at HEAD",
+   "expect": "fail",
+   "mustFail": [
+    "A's reads equal the parent's but the named clock fields"
+   ],
+   "ops": [
+    {
+     "set": "reads.blocked.status",
+     "value": 404
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "only the named clock fields differ (ageText, at, lastMessageText): equal",
+   "expect": "pass",
+   "ops": [
+    {
+     "set": "reads.sessions all.body",
+     "value": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"p377-s-shell-one\",\"name\":\"p377-shell-one\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"9m old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}},{\"sessionId\":\"p377-s-claude-one\",\"name\":\"p377-claude-one\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"2m old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}}],\"groups\":[{\"id\":\"g0\",\"label\":\"p377-one\",\"count\":2}],\"total\":2,\"omitted\":0,\"at\":2}"
+    },
+    {
+     "set": "reads.session shell.body",
+     "value": "{\"session\":{\"id\":\"p377-s-shell-one\",\"name\":\"p377-shell-one\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\",\"lastMessageText\":\"x\",\"reply\":{\"question\":null}}}"
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "a field not named a clock field (createdAt) differs",
+   "expect": "fail",
+   "mustFail": [
+    "A's reads equal the parent's but the named clock fields"
+   ],
+   "ops": [
+    {
+     "set": "reads.blocked.body",
+     "value": "{\"rows\":[],\"others\":[{\"sessionId\":\"p377-s-claude-one\",\"name\":\"p377-claude-one\",\"ageText\":\"1m old\"}],\"at\":1,\"createdAt\":5}"
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "the rename's unknown answer lost its name field",
+   "expect": "fail",
+   "mustFail": [
+    "an id nobody has: every answer byte for byte the parent's"
+   ],
+   "ops": [
+    {
+     "set": "unknown.POST /v1/rename unknown.body",
+     "value": "{\"verb\":\"rename\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "the say-empty answer reads gone, not the body rule first",
+   "expect": "fail",
+   "mustFail": [
+    "an id nobody has: every answer byte for byte the parent's"
+   ],
+   "ops": [
+    {
+     "set": "unknown.POST /v1/say unknown empty text.body",
+     "value": "{\"verb\":\"say\",\"write\":\"ffffffffffffffffffffffffffffffff\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "an unknown read answered 200",
+   "expect": "fail",
+   "mustFail": [
+    "an id nobody has: every answer byte for byte the parent's"
+   ],
+   "ops": [
+    {
+     "set": "unknown.GET /v1/screen unknown.status",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "the screen is not tmux's",
+   "expect": "fail",
+   "mustFail": [
+    "the shell's screen is what tmux holds"
+   ],
+   "ops": [
+    {
+     "set": "screen.capture",
+     "value": [
+      "p377 $"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "the keys answer differs beyond its write id",
+   "expect": "fail",
+   "mustFail": [
+    "A's keys landed in the shell, answered as at the parent"
+   ],
+   "ops": [
+    {
+     "set": "keys.body",
+     "value": "{\"verb\":\"keys\",\"write\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"outcome\":\"done\",\"reason\":null,\"sentence\":\"x\"}"
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "the pane never held '# p377'",
+   "expect": "fail",
+   "mustFail": [
+    "A's keys landed in the shell, answered as at the parent"
+   ],
+   "ops": [
+    {
+     "set": "keys.captureHas",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "PA's answers were never recorded",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "the status at launch was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "atLaunch",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "PL",
+   "name": "the planted store still reads confirmed",
+   "expect": "fail",
+   "mustFail": [
+    "the planted store reads changed"
+   ],
+   "ops": [
+    {
+     "set": "atLaunch.confirmState",
+     "value": "confirmed"
+    }
+   ]
+  },
+  {
+   "arm": "PL",
+   "name": "B drawn with the phone's line",
+   "expect": "fail",
+   "mustFail": [
+    "B's line is the scoped line and A's the phone's"
+   ],
+   "ops": [
+    {
+     "push": "lines",
+     "value": "Allows the phone \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2"
+    }
+   ]
+  },
+  {
+   "arm": "PL",
+   "name": "B's scoped line missing",
+   "expect": "fail",
+   "mustFail": [
+    "B's line is the scoped line and A's the phone's"
+   ],
+   "ops": [
+    {
+     "set": "lines",
+     "value": [
+      "Answers on the internet at https://mac.example.ts.net:8443, through Tailscale Funnel on example.ts.net",
+      "Publishes it with /tmp/p377/tailscale/tailscale",
+      "Allows the phone \"p377 phone A\", key 1a2b 3c4d 5e6f 7a8b 9c0d 1e2f"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "PL",
+   "name": "an Alerts line for B",
+   "expect": "fail",
+   "mustFail": [
+    "B's line is the scoped line and A's the phone's"
+   ],
+   "ops": [
+    {
+     "push": "lines",
+     "value": "Alerts for \"p377 phone B\" go through Apple (development), device 271a413b"
+    }
+   ]
+  },
+  {
+   "arm": "PL",
+   "name": "A's phone line missing",
+   "expect": "fail",
+   "mustFail": [
+    "B's line is the scoped line and A's the phone's"
+   ],
+   "ops": [
+    {
+     "set": "lines",
+     "value": [
+      "Answers on the internet at https://mac.example.ts.net:8443, through Tailscale Funnel on example.ts.net",
+      "Publishes it with /tmp/p377/tailscale/tailscale",
+      "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read the Claude Code sessions in /Users/someone/p377-one"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "PL",
+   "name": "two Allows",
+   "expect": "fail",
+   "mustFail": [
+    "one Allow, then confirmed and listening"
+   ],
+   "ops": [
+    {
+     "set": "allowPresses",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "PL",
+   "name": "not listening after the Allow",
+   "expect": "fail",
+   "mustFail": [
+    "one Allow, then confirmed and listening"
+   ],
+   "ops": [
+    {
+     "set": "after.state",
+     "value": "off"
+    }
+   ]
+  },
+  {
+   "arm": "PL",
+   "name": "Settings lists no B",
+   "expect": "fail",
+   "mustFail": [
+    "Settings lists B among the phones"
+   ],
+   "ops": [
+    {
+     "set": "phones",
+     "value": [
+      "p377 phone A"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "PL",
+   "name": "the planter never opened the seal",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "planter.opened",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "PL",
+   "name": "B's line could not be composed",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "expectB",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "the P1 shell listed to B",
+   "expect": "fail",
+   "mustFail": [
+    "B lists only its scope's Claude Code session, whatever the query"
+   ],
+   "ops": [
+    {
+     "set": "sessions.1.rowIds",
+     "value": [
+      "p377-s-claude-one",
+      "p377-s-shell-one"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "show=all lists nothing (the scope dropped its own session)",
+   "expect": "fail",
+   "mustFail": [
+    "B lists only its scope's Claude Code session, whatever the query"
+   ],
+   "ops": [
+    {
+     "set": "sessions.1.rowIds",
+     "value": []
+    },
+    {
+     "set": "sessions.5.rowIds",
+     "value": []
+    },
+    {
+     "set": "sessions.5.ends",
+     "value": []
+    },
+    {
+     "set": "sessions.1.ends",
+     "value": []
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "a list answered 404",
+   "expect": "fail",
+   "mustFail": [
+    "B lists only its scope's Claude Code session, whatever the query"
+   ],
+   "ops": [
+    {
+     "set": "sessions.3.status",
+     "value": 404
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "a start offered on B's list",
+   "expect": "fail",
+   "mustFail": [
+    "B's lists offer no start, no rename and no End"
+   ],
+   "ops": [
+    {
+     "set": "sessions.0.hasStart",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "an End offered on B's row",
+   "expect": "fail",
+   "mustFail": [
+    "B's lists offer no start, no rename and no End"
+   ],
+   "ops": [
+    {
+     "set": "sessions.0.ends",
+     "value": [
+      "confirm"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "renames offered",
+   "expect": "fail",
+   "mustFail": [
+    "B's lists offer no start, no rename and no End"
+   ],
+   "ops": [
+    {
+     "set": "sessions.1.hasRenames",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "the P1 shell's screen answered 200",
+   "expect": "fail",
+   "mustFail": [
+    "a session outside the scope reads as one nobody has"
+   ],
+   "ops": [
+    {
+     "set": "byId.2.status",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "an outside 404 carries a body",
+   "expect": "fail",
+   "mustFail": [
+    "a session outside the scope reads as one nobody has"
+   ],
+   "ops": [
+    {
+     "set": "byId.5.body",
+     "value": "x"
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "the far session's scrollback was never asked",
+   "expect": "fail",
+   "mustFail": [
+    "a session outside the scope reads as one nobody has"
+   ],
+   "ops": [
+    {
+     "delete": "byId.15"
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "B cannot read its own session",
+   "expect": "fail",
+   "mustFail": [
+    "B reads its own session"
+   ],
+   "ops": [
+    {
+     "set": "inScope.session",
+     "value": 404
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "a write answered 200",
+   "expect": "fail",
+   "mustFail": [
+    "every write 404, and nothing reaches a session"
+   ],
+   "ops": [
+    {
+     "set": "writes.3.status",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "a stand-in read bytes during B's writes",
+   "expect": "fail",
+   "mustFail": [
+    "every write 404, and nothing reaches a session"
+   ],
+   "ops": [
+    {
+     "set": "bytesDuringWrites.codexP1",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "B's own session renamed",
+   "expect": "fail",
+   "mustFail": [
+    "every write 404, and nothing reaches a session"
+   ],
+   "ops": [
+    {
+     "set": "ownAfter.name",
+     "value": "x"
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "only seven writes asked",
+   "expect": "fail",
+   "mustFail": [
+    "every write 404, and nothing reaches a session"
+   ],
+   "ops": [
+    {
+     "delete": "writes.7"
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "a widened query added the far session",
+   "expect": "fail",
+   "mustFail": [
+    "a widened query adds nothing and is refused as a phone is"
+   ],
+   "ops": [
+    {
+     "set": "widened.0.rowIdsB",
+     "value": [
+      "p377-s-far"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "B answered where A was refused",
+   "expect": "fail",
+   "mustFail": [
+    "a widened query adds nothing and is refused as a phone is"
+   ],
+   "ops": [
+    {
+     "set": "widened.2.statusB",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "A misses the far session (so the far id B was answered 404 for is no session A lists either)",
+   "expect": "fail",
+   "mustFail": [
+    "A still sees every session",
+    "a session outside the scope reads as one nobody has"
+   ],
+   "ops": [
+    {
+     "set": "phoneAll.rowIds",
+     "value": [
+      "p377-s-shell-one",
+      "p377-s-claude-one",
+      "p377-s-codex-one",
+      "p377-s-claude-two"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "the stand-ins' logs were not read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "bytesDuringWrites",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "the far session is missing",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "ids.far"
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "the Read line still drawn",
+   "expect": "fail",
+   "mustFail": [
+    "the read-and-write line, one Allow, then confirmed"
+   ],
+   "ops": [
+    {
+     "set": "lines",
+     "value": [
+      "Answers on the internet at https://mac.example.ts.net:8443, through Tailscale Funnel on example.ts.net",
+      "Publishes it with /tmp/p377/tailscale/tailscale",
+      "Allows the phone \"p377 phone A\", key 1a2b 3c4d 5e6f 7a8b 9c0d 1e2f",
+      "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read the Claude Code sessions in /Users/someone/p377-one"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "two Allows",
+   "expect": "fail",
+   "mustFail": [
+    "the read-and-write line, one Allow, then confirmed"
+   ],
+   "ops": [
+    {
+     "set": "allowPresses",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "the question pressed twice",
+   "expect": "fail",
+   "mustFail": [
+    "choose presses the stand-in's question once"
+   ],
+   "ops": [
+    {
+     "set": "inside.choose.commits",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "choose refused inside the scope",
+   "expect": "fail",
+   "mustFail": [
+    "choose presses the stand-in's question once"
+   ],
+   "ops": [
+    {
+     "set": "inside.choose.outcome",
+     "value": "refused"
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "say submitted nothing",
+   "expect": "fail",
+   "mustFail": [
+    "say lands once at the empty prompt"
+   ],
+   "ops": [
+    {
+     "set": "inside.say.submits",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "keys never reached the stand-in",
+   "expect": "fail",
+   "mustFail": [
+    "keys land as their bytes"
+   ],
+   "ops": [
+    {
+     "set": "inside.keys.landed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "paste refused inside the scope",
+   "expect": "fail",
+   "mustFail": [
+    "paste lands as its bytes"
+   ],
+   "ops": [
+    {
+     "set": "inside.paste.outcome",
+     "value": "refused"
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "an outside write answered done",
+   "expect": "fail",
+   "mustFail": [
+    "outside the scope each of the four answers the parent's bytes for an id nobody has"
+   ],
+   "ops": [
+    {
+     "set": "outside.5.body",
+     "value": "{\"verb\":\"say\",\"write\":\"x\",\"outcome\":\"done\",\"reason\":null,\"sentence\":null}"
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "an outside write answered the changed reason (LIFECYCLE_SESSION_CHANGED)",
+   "expect": "fail",
+   "mustFail": [
+    "outside the scope each of the four answers the parent's bytes for an id nobody has"
+   ],
+   "ops": [
+    {
+     "set": "outside.9.body",
+     "value": "{\"verb\":\"say\",\"write\":\"cccccccccccccccccccccccccccccc10\",\"outcome\":\"refused\",\"reason\":\"changed\",\"sentence\":\"Session not found.\"}"
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "an outside write answered 404",
+   "expect": "fail",
+   "mustFail": [
+    "outside the scope each of the four answers the parent's bytes for an id nobody has"
+   ],
+   "ops": [
+    {
+     "set": "outside.12.status",
+     "value": 404
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "an outside write answered busy",
+   "expect": "fail",
+   "mustFail": [
+    "outside the scope each of the four answers the parent's bytes for an id nobody has"
+   ],
+   "ops": [
+    {
+     "set": "outside.2.body",
+     "value": "{\"verb\":\"keys\",\"write\":\"ccccccccccccccccccccccccccccccc3\",\"outcome\":\"busy\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "the P2 stand-in read bytes",
+   "expect": "fail",
+   "mustFail": [
+    "outside the scope nothing reaches a session"
+   ],
+   "ops": [
+    {
+     "set": "bytesDuringOutside.claudeP2",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "the far pane moved",
+   "expect": "fail",
+   "mustFail": [
+    "outside the scope nothing reaches a session"
+   ],
+   "ops": [
+    {
+     "set": "panes.far",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "remove answered 200",
+   "expect": "fail",
+   "mustFail": [
+    "end, start, remove and rename 404 in and out of the scope"
+   ],
+   "ops": [
+    {
+     "set": "others.2.status",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "B's own session gone after the four",
+   "expect": "fail",
+   "mustFail": [
+    "end, start, remove and rename 404 in and out of the scope"
+   ],
+   "ops": [
+    {
+     "set": "ownAfter.listed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "the shells' panes were not read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "panes",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "the door never offered the question",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "inside.choose.offered",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "the relaunch reads changed",
+   "expect": "fail",
+   "mustFail": [
+    "confirmed and listening with no press"
+   ],
+   "ops": [
+    {
+     "set": "atLaunch.confirmState",
+     "value": "changed"
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "a press was needed",
+   "expect": "fail",
+   "mustFail": [
+    "confirmed and listening with no press"
+   ],
+   "ops": [
+    {
+     "set": "presses",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "B's scope line lost",
+   "expect": "fail",
+   "mustFail": [
+    "B's scope line unchanged"
+   ],
+   "ops": [
+    {
+     "set": "lines",
+     "value": [
+      "Answers on the internet at https://mac.example.ts.net:8443, through Tailscale Funnel on example.ts.net",
+      "Publishes it with /tmp/p377/tailscale/tailscale",
+      "Allows the phone \"p377 phone A\", key 1a2b 3c4d 5e6f 7a8b 9c0d 1e2f"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "B's level read back as Read",
+   "expect": "fail",
+   "mustFail": [
+    "B's scope line unchanged"
+   ],
+   "ops": [
+    {
+     "set": "lines",
+     "value": [
+      "Answers on the internet at https://mac.example.ts.net:8443, through Tailscale Funnel on example.ts.net",
+      "Publishes it with /tmp/p377/tailscale/tailscale",
+      "Allows the phone \"p377 phone A\", key 1a2b 3c4d 5e6f 7a8b 9c0d 1e2f",
+      "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read the Claude Code sessions in /Users/someone/p377-one"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "the relaunch lists the shell to B",
+   "expect": "fail",
+   "mustFail": [
+    "one Read read again: only its scope"
+   ],
+   "ops": [
+    {
+     "set": "rd.rowIds",
+     "value": [
+      "p377-s-claude-one",
+      "p377-s-shell-one"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "the shell's detail answered 200",
+   "expect": "fail",
+   "mustFail": [
+    "one Read read again: only its scope"
+   ],
+   "ops": [
+    {
+     "set": "rd.shellStatus",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "the status at launch was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "atLaunch",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "the parent reads the planted store as confirmed",
+   "expect": "fail",
+   "mustFail": [
+    "the parent reads the planted store as changed"
+   ],
+   "ops": [
+    {
+     "set": "atLaunch.confirmState",
+     "value": "confirmed"
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "the parent draws B as a phone (it widened the device)",
+   "expect": "fail",
+   "mustFail": [
+    "the parent's lines name no B"
+   ],
+   "ops": [
+    {
+     "push": "lines",
+     "value": "Allows the phone \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2"
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "no lines read",
+   "expect": "fail",
+   "mustFail": [
+    "the parent's lines name no B"
+   ],
+   "ops": [
+    {
+     "set": "lines",
+     "value": []
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "B reads after the Allow",
+   "expect": "fail",
+   "mustFail": [
+    "B is refused before and after the Allow"
+   ],
+   "ops": [
+    {
+     "set": "bAfter",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "B reads before the Allow",
+   "expect": "fail",
+   "mustFail": [
+    "B is refused before and after the Allow"
+   ],
+   "ops": [
+    {
+     "set": "bBefore",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "A cannot read after the Allow",
+   "expect": "fail",
+   "mustFail": [
+    "one Allow, then A reads"
+   ],
+   "ops": [
+    {
+     "set": "aAfter",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "no Allow pressed",
+   "expect": "fail",
+   "mustFail": [
+    "one Allow, then A reads"
+   ],
+   "ops": [
+    {
+     "set": "allowPresses",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "the status at launch was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "atLaunch",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "claude resolved outside the stand-ins",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-ins resolved and no hidden agent did"
+   ],
+   "ops": [
+    {
+     "set": "resolved",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a hidden agent resolved",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-ins resolved and no hidden agent did"
+   ],
+   "ops": [
+    {
+     "set": "hiddenUnresolved",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a launch held another agent",
+   "expect": "fail",
+   "mustFail": [
+    "every launch held its agents to the stand-ins"
+   ],
+   "ops": [
+    {
+     "push": "agentsHeld",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a real Tailscale ran",
+   "expect": "fail",
+   "mustFail": [
+    "no real Tailscale, nothing forbidden, the stand-ins preflighted"
+   ],
+   "ops": [
+    {
+     "set": "realTailscale",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a DNS preflight failed",
+   "expect": "fail",
+   "mustFail": [
+    "no real Tailscale, nothing forbidden, the stand-ins preflighted"
+   ],
+   "ops": [
+    {
+     "set": "dnsPreflights.0",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a manifest program outside the run",
+   "expect": "fail",
+   "mustFail": [
+    "every manifest program is the run's"
+   ],
+   "ops": [
+    {
+     "push": "manifest.outside",
+     "value": {
+      "id": "x",
+      "agent": "claude",
+      "argv0": "/opt/homebrew/bin/claude"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a planter exited 2",
+   "expect": "fail",
+   "mustFail": [
+    "every planter opened the seal and exited 0"
+   ],
+   "ops": [
+    {
+     "set": "planters.0.code",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a planter never opened the seal",
+   "expect": "fail",
+   "mustFail": [
+    "every planter opened the seal and exited 0"
+   ],
+   "ops": [
+    {
+     "set": "planters.1.opened",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "an Electron left running",
+   "expect": "fail",
+   "mustFail": [
+    "everything this run started ended"
+   ],
+   "ops": [
+    {
+     "set": "electronsLeft",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a stand-in left running",
+   "expect": "fail",
+   "mustFail": [
+    "everything this run started ended"
+   ],
+   "ops": [
+    {
+     "set": "agentsLeft",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "the scratch socket still answers",
+   "expect": "fail",
+   "mustFail": [
+    "the scratch socket is gone"
+   ],
+   "ops": [
+    {
+     "set": "socketGone",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "one of his sessions appeared across the last launch",
+   "expect": "fail",
+   "mustFail": [
+    "his census read no change across the launch that names the socket"
+   ],
+   "ops": [
+    {
+     "set": "census",
+     "value": "p377-parent-dg: a session APPEARED on his server"
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "his history moved and held still",
+   "expect": "fail",
+   "mustFail": [
+    "his shell history did not move"
+   ],
+   "ops": [
+    {
+     "set": "history.after",
+     "value": "120 1700000100|20 1700000000"
+    },
+    {
+     "set": "history.quiet",
+     "value": {
+      "again": "120 1700000100|20 1700000000",
+      "waitedMs": 180000
+     }
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "his history moved again in the quiet wait (his own terminal)",
+   "expect": "pass",
+   "ops": [
+    {
+     "set": "history.after",
+     "value": "120 1700000100|20 1700000000"
+    },
+    {
+     "set": "history.quiet",
+     "value": {
+      "again": "140 1700000150|20 1700000000",
+      "waitedMs": 180000
+     }
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "the manifest could not be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "manifest.read",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "his history moved and was not read again",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "history.after",
+     "value": "120 1700000100|20 1700000000"
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "the launch that names the socket never ran",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "census",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "PROBE REVIEW: A's list read 404, its rows as before",
+   "expect": "fail",
+   "mustFail": [
+    "A still sees every session"
+   ],
+   "ops": [
+    {
+     "set": "phoneAll.status",
+     "value": 404
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "PROBE REVIEW: the id nobody has was asked of B's own session (answered 404 with the outside ones), so the outside answers are compared with the wrong missing-session answer",
+   "expect": "fail",
+   "mustFail": [
+    "a session outside the scope reads as one nobody has"
+   ],
+   "ops": [
+    {
+     "set": "byId.16.id",
+     "value": "p377-s-claude-one"
+    },
+    {
+     "set": "byId.17.id",
+     "value": "p377-s-claude-one"
+    },
+    {
+     "set": "byId.18.id",
+     "value": "p377-s-claude-one"
+    },
+    {
+     "set": "byId.19.id",
+     "value": "p377-s-claude-one"
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "PROBE REVIEW: the shell's reads were asked of an id that never existed, labelled as the shell",
+   "expect": "fail",
+   "mustFail": [
+    "a session outside the scope reads as one nobody has"
+   ],
+   "ops": [
+    {
+     "set": "byId.0.id",
+     "value": "p377-never-a-session"
+    },
+    {
+     "set": "byId.1.id",
+     "value": "p377-never-a-session"
+    },
+    {
+     "set": "byId.2.id",
+     "value": "p377-never-a-session"
+    },
+    {
+     "set": "byId.3.id",
+     "value": "p377-never-a-session"
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "PROBE REVIEW: the reading's own list of kinds empty and no outside id asked: the id table is held to this file's list, not the reading's",
+   "expect": "fail",
+   "mustFail": [
+    "a session outside the scope reads as one nobody has"
+   ],
+   "ops": [
+    {
+     "set": "kinds",
+     "value": []
+    },
+    {
+     "set": "byId",
+     "value": [
+      {
+       "kind": "nobody",
+       "id": "no-such-session-0",
+       "route": "session",
+       "status": 404,
+       "body": ""
+      },
+      {
+       "kind": "nobody",
+       "id": "no-such-session-0",
+       "route": "turns",
+       "status": 404,
+       "body": ""
+      },
+      {
+       "kind": "nobody",
+       "id": "no-such-session-0",
+       "route": "screen",
+       "status": 404,
+       "body": ""
+      },
+      {
+       "kind": "nobody",
+       "id": "no-such-session-0",
+       "route": "scrollback",
+       "status": 404,
+       "body": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "PROBE REVIEW: the id nobody has answered differently from the outside ones on one route (a 404 with a body)",
+   "expect": "fail",
+   "mustFail": [
+    "a session outside the scope reads as one nobody has"
+   ],
+   "ops": [
+    {
+     "set": "byId.17.body",
+     "value": "{}"
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "PROBE REVIEW: a write refused with the right status and the wrong body",
+   "expect": "fail",
+   "mustFail": [
+    "every write 404, and nothing reaches a session"
+   ],
+   "ops": [
+    {
+     "set": "writes.2.body",
+     "value": "{\"verb\":\"say\",\"outcome\":\"refused\"}"
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "PROBE REVIEW: one verb asked twice and another never",
+   "expect": "fail",
+   "mustFail": [
+    "every write 404, and nothing reaches a session"
+   ],
+   "ops": [
+    {
+     "set": "writes.3.verb",
+     "value": "end"
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "PROBE REVIEW: the door never answered a widened query for either phone (0 and 0 read as equal)",
+   "expect": "fail",
+   "mustFail": [
+    "a widened query adds nothing and is refused as a phone is"
+   ],
+   "ops": [
+    {
+     "set": "widened.2.statusB",
+     "value": 0
+    },
+    {
+     "set": "widened.2.statusA",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "PROBE REVIEW: a widened query never read (both statuses missing)",
+   "expect": "fail",
+   "mustFail": [
+    "a widened query adds nothing and is refused as a phone is"
+   ],
+   "ops": [
+    {
+     "delete": "widened.3.statusB"
+    },
+    {
+     "delete": "widened.3.statusA"
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "PROBE REVIEW: one of the seven list queries never asked",
+   "expect": "fail",
+   "mustFail": [
+    "B lists only its scope's Claude Code session, whatever the query"
+   ],
+   "ops": [
+    {
+     "delete": "sessions.6"
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "PROBE REVIEW: an outside choose sent to the id nobody has, labelled as the far session",
+   "expect": "fail",
+   "mustFail": [
+    "outside the scope each of the four answers the parent's bytes for an id nobody has"
+   ],
+   "ops": [
+    {
+     "set": "outside.12.session",
+     "value": "no-such-session-0"
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "PROBE REVIEW: an outside choose held to the recording's END answer, and the door answered those bytes (the wrong missing-session answer, composed by this file)",
+   "expect": "fail",
+   "mustFail": [
+    "outside the scope each of the four answers the parent's bytes for an id nobody has"
+   ],
+   "ops": [
+    {
+     "set": "outside.0.expected",
+     "value": "{\"verb\":\"end\",\"write\":\"ccccccccccccccccccccccccccccccc1\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    {
+     "set": "outside.0.body",
+     "value": "{\"verb\":\"end\",\"write\":\"ccccccccccccccccccccccccccccccc1\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "PROBE REVIEW: one outside pair asked twice and another never (16 entries, not the 16 pairs)",
+   "expect": "fail",
+   "mustFail": [
+    "outside the scope each of the four answers the parent's bytes for an id nobody has"
+   ],
+   "ops": [
+    {
+     "set": "outside.1.verb",
+     "value": "choose"
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "PROBE REVIEW: remove refused 404 with a body",
+   "expect": "fail",
+   "mustFail": [
+    "end, start, remove and rename 404 in and out of the scope"
+   ],
+   "ops": [
+    {
+     "set": "others.2.body",
+     "value": "{\"verb\":\"remove\"}"
+    }
+   ]
+  },
+  {
+   "arm": "RW",
+   "name": "PROBE REVIEW: the recording never read, so the expected bytes are missing",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "outside.4.expected",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "PROBE REVIEW: the shell's detail refused 404 with a body",
+   "expect": "fail",
+   "mustFail": [
+    "one Read read again: only its scope"
+   ],
+   "ops": [
+    {
+     "set": "rd.shellBody",
+     "value": "{\"session\":null}"
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "PROBE REVIEW: B never read after the Allow (no status) reads UNREADABLE, never a refusal",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "bAfter"
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "PROBE REVIEW: B never read before the Allow reads UNREADABLE",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "bBefore",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "PROBE REVIEW: B answered 500 after the Allow is no refusal",
+   "expect": "fail",
+   "mustFail": [
+    "B is refused before and after the Allow"
+   ],
+   "ops": [
+    {
+     "set": "bAfter",
+     "value": 500
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "PROBE REVIEW: B's 0 after the Allow with no words of a refusal",
+   "expect": "fail",
+   "mustFail": [
+    "B is refused before and after the Allow"
+   ],
+   "ops": [
+    {
+     "set": "bAfterError",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "PROBE REVIEW: B refused 404 with a body after the Allow",
+   "expect": "fail",
+   "mustFail": [
+    "B is refused before and after the Allow"
+   ],
+   "ops": [
+    {
+     "set": "bAfter",
+     "value": 404
+    },
+    {
+     "set": "bAfterBody",
+     "value": "{}"
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "PROBE REVIEW: B refused by the door's own 404 with no body after the Allow is a refusal",
+   "expect": "pass",
+   "ops": [
+    {
+     "set": "bAfter",
+     "value": 404
+    },
+    {
+     "set": "bAfterError",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "PROBE REVIEW: the parent's reading lost one read (HEAD has it): a parent run missing in part is never graded equal",
+   "expect": "fail",
+   "mustFail": [
+    "A's reads equal the parent's but the named clock fields"
+   ],
+   "ops": [
+    {
+     "delete": "parent.reads.sessions machine"
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "PROBE REVIEW: the parent's unknown-id table lost an entry: never graded equal",
+   "expect": "fail",
+   "mustFail": [
+    "an id nobody has: every answer byte for byte the parent's"
+   ],
+   "ops": [
+    {
+     "delete": "parent.unknown.POST /v1/rename unknown"
+    }
+   ]
+  },
+  {
+   "arm": "H1",
+   "name": "PROBE REVIEW: HEAD's reading lost a read the parent has",
+   "expect": "fail",
+   "mustFail": [
+    "A's reads equal the parent's but the named clock fields"
+   ],
+   "ops": [
+    {
+     "delete": "reads.blocked"
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "PROBE REVIEW: one of A's six reads never asked",
+   "expect": "fail",
+   "mustFail": [
+    "every read of A's answered 200"
+   ],
+   "ops": [
+    {
+     "delete": "reads.session shell"
+    }
+   ]
+  }
+ ]
+}

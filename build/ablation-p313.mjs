@@ -351,6 +351,46 @@
  * `PS4a`, `Z7t` and `Z7y` follow the list and the record's copy to their
  * new spellings.
  *
+ * PHASE 377 ADDED FORTY-ONE (build/p377/SPEC.md §7.2, §7.3), 874 entries
+ * in all, at the end of the table, for a paired device held to one project and
+ * one level: `DS1a` to `DS9b`, at least one per DS rule and the SPEC's own
+ * §7.3 list (end added to read-write, servedForDevice answering the level's
+ * list, the agent compared with startsWith, the project case-folded,
+ * phoneRowOf keeping a scoped row, scopedPhones always written, a scope
+ * written in savePhones, the scope element always appended, the label v4,
+ * either of server.ts's device asks removed, the read handed three
+ * arguments, a read not handed the device, no device answered through the
+ * phone's set, the sessions unfiltered, pasteAllowed passed through, the
+ * session's claim asked regardless of seen, device.serves dropped from
+ * still, the real id handed through, the push skip removed), and eight more:
+ * seven where a vitest row's "red without it" names an edit no §7.3 arm makes
+ * (`DS1c` keys at Read, `DS2c` the machine test dropped, `DS6c` a held device
+ * through the phone's set, `DS6d` deviceServes answering the door's set,
+ * `DS6e` writeDevice handing the phone's writes, `DS7c` the sessions read
+ * once, `DS8d` a still unwrapped), `DS8e` (the claim made for a session the
+ * device does not see, which its release never lets go) and `DS9b` (the
+ * renderer naming the device routes). Every arm whose edit is a §7.1 row's
+ * must also redden `devices`, one more driven check, the phase's four vitest
+ * files in the clone, this harness's own tag as `unit` is. And ten for the
+ * clauses the phase moved in existing rules: `Z13b` (the read handed the id
+ * the request carries), `X9p` (writes back beside the device), `Y2f` and
+ * `Y2g` (the fifth ask out of order, and out of the last check), `X4x` and
+ * `X4y` (the phone's claim under seen, a second short circuit on the
+ * session's), `NS8p` and `NS8q` (the start's still and last check without the
+ * device's ask) and `X5z` and `X5zb` (the wrapper reaching another verb, a
+ * second implementation). Twelve arms were RE-ANCHORED on lines the phase
+ * rewrote, each keeping its intent and the rule that owns it: `A4b` (the
+ * door's ask now follows the device's in refusal 7), `X4a` (the session's
+ * claim under seen), `X9a` and `X9b` (device in place of writes), `Y2a`,
+ * `Y2d` and `Y2e` (still and the last check have a fifth ask), `Z13a` (the
+ * read has a fourth argument), `NS8a` (the start's last check has a fifth),
+ * `X1j` (writeStart takes the device) and `X4w` and `X4r` (the session's ask
+ * under seen). The integrator re-anchored `M2c` on the phone's own tuple (its
+ * multi-line anchor is now the held row's tuple alone), took `hostile` out of
+ * `AR5c`'s list (refusal 7's device ask is the door's set again for a phone,
+ * so the drive cannot see the one ask removed) and added `AR5e`, both asks
+ * out, which the hostile client's PR6 drive must see.
+ *
  * An ablation that leaves the check green is a hole in the check. An ablation
  * that reddens only rules OTHER than its own is a finding about the check
  * rather than about the build, and it is printed as one.
@@ -418,6 +458,8 @@
  *   P313_ONLY=Z12a,Z12b,Z12c,Z12d,Z12e,Z12f,Z12g,Z12h,Z12i,Z12j,Z12k,Z7x,Z8x,Z9h node build/ablation-p313.mjs  every Z12 arm and Phase 368's seven
  *   P313_ONLY=Z7t,Z7y,Z7z,Z7v,Z7u,Y15x node build/ablation-p313.mjs  Phase 325.1's six
  *   P313_ONLY=PS4a,PS4f,Y15t node build/ablation-p313.mjs  the arms its second ruled round moved or added
+ *   P313_ONLY=DS1a,DS1b,DS2a,DS3a,DS3b,DS4a,DS5a,DS5b,DS6b,DS7a,DS8a,DS8b,DS8c,DS9 node build/ablation-p313.mjs  some of Phase 377's
+ *   P313_ONLY=A4b,X4a,X9a,X9b,Y2a,Y2d,Y2e,Z13a,NS8a,X1j,X4w,X4r node build/ablation-p313.mjs  the twelve Phase 377 re-anchored
  *   P313_ALLOW_RED_BASE=1 node build/ablation-p313.mjs
  *   P313_SCRATCH=/private/var/tmp/<dir> node build/ablation-p313.mjs  the clone under that directory
  */
@@ -515,6 +557,10 @@ const SESSION_NAMES = 'src/shared/session-names.ts';
 const SHARED_CELLS = 'src/shared/cells.ts';
 const SHARED_CELL_WIDTHS = 'src/shared/cell-widths.ts';
 const REMOTE_SESSIONS = 'src/main/machines/remote-sessions.ts';
+// PHASE 377: a paired device's scope and levels, its reads and its writes.
+const DEVICE_SCOPE = 'src/main/pocket/device-scope.ts';
+const DEVICE_ROUTES = 'src/main/pocket/device-routes.ts';
+const DEVICE_WRITES = 'src/main/pocket/device-writes.ts';
 
 /**
  * The checks this harness runs inside the clone, in order. Each prints its
@@ -565,7 +611,12 @@ const CHECKS = [
   // PHASE 350 (build/p350/SPEC.md §7.2): the page offer, the door's copy, the
   // parse of a lone page and the shipping keys verb's grace, DRIVEN by the Mac
   // builder's two files. `[p313 pages]` is this harness's own tag, as `unit` is.
-  ['pages', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/screen/__tests__/p350-pages.test.ts', 'src/main/pocket/__tests__/p350-pages-wire.test.ts'], { tag: 'pages', relative: true }]
+  ['pages', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/screen/__tests__/p350-pages.test.ts', 'src/main/pocket/__tests__/p350-pages-wire.test.ts'], { tag: 'pages', relative: true }],
+  // PHASE 377 (build/p377/SPEC.md §7.1, §7.3): the phase's four vitest files,
+  // DRIVEN in the clone, for the arms whose edit is a row's "red without it":
+  // the store, the reads, the host and the writes. `[p313 devices]` is this
+  // harness's own tag, as `unit` is.
+  ['devices', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p377-scope-store.test.ts', 'src/main/pocket/__tests__/p377-device-reads.test.ts', 'src/main/pocket/__tests__/p377-host.test.ts', 'src/main/pocket/__tests__/p377-device-writes.test.ts'], { tag: 'devices', relative: true }]
 ];
 
 /**
@@ -1218,8 +1269,10 @@ const ABLATIONS = [
     file: SERVER,
     // PHASE 333.12 put the route's ask between the phone's and the door's;
     // the arm still takes the door's ask out, re-anchored on its new neighbour.
-    from: "    if (!deps.routeServed(route.id)) return refuse('route');\n    if (closing()) return refuse('shutdown');",
-    to: "    if (!deps.routeServed(route.id)) return refuse('route');",
+    // PHASE 377 put the device's ask after the route's (build/p377/SPEC.md D8),
+    // so the door's ask now follows that one; re-anchored again, same intent.
+    from: "    if (!deps.deviceServes(verifiedPhone, route.id)) return refuse('route');\n    if (closing()) return refuse('shutdown');",
+    to: "    if (!deps.deviceServes(verifiedPhone, route.id)) return refuse('route');",
     needs: ['gate']
   },
   {
@@ -1560,8 +1613,11 @@ const ABLATIONS = [
     name: 'a phone’s client key leaves the hash',
     why: 'the key its handshake completes with is part of what the person allowed.',
     file: PAIRING,
-    from: '        p.clientKey,\n',
-    to: '',
+    // PHASE 377 (the integrator): re-anchored on the phone's own tuple. The
+    // multi-line `p.clientKey,` it matched is now the HELD row's tuple alone,
+    // and taking the key out there reddened DS4 and left M2 green.
+    from: '[p.id, p.label, p.signingKey, p.exchangeKey, p.clientKey, p.pushToken, p.pushEnvironment]',
+    to: '[p.id, p.label, p.signingKey, p.exchangeKey, p.pushToken, p.pushEnvironment]',
     needs: ['gate']
   },
   {
@@ -2388,7 +2444,9 @@ const ABLATIONS = [
     name: 'no claim per session',
     why: 'two phones could end one session at once.',
     file: WRITES,
-    from: '    sessionsInFlight.add(session);\n',
+    // PHASE 377 (build/p377/SPEC.md D12): the session's claim is made under
+    // seen; the arm still takes the claim out, guard and all.
+    from: '    if (seen) sessionsInFlight.add(session);\n',
     to: '',
     needs: ['gate']
   },
@@ -2631,8 +2689,10 @@ const ABLATIONS = [
     name: 'the write path handed a way to drop a phone (the unpair the fix round took out)',
     why: 'a write route that reaches a phone’s removal is the unpair this phase built and took out: the phone waited on it before it could forget a Mac that did not answer.',
     file: IPC,
-    from: '      stillPaired: (phoneId) => this.stillPaired(phoneId),\n      ...(deps.writes !== undefined ? { writes: deps.writes } : {}),',
-    to: '      stillPaired: (phoneId) => this.stillPaired(phoneId),\n      unpairSigningPhone: (phoneId: string) => this.removePhone(phoneId),\n      ...(deps.writes !== undefined ? { writes: deps.writes } : {}),',
+    // PHASE 377 (build/p377/SPEC.md D11): the write path is handed the
+    // device in place of the writes; the arm plants the removal beside it.
+    from: '      device: (phoneId) => this.writeDevice(phoneId),',
+    to: '      unpairSigningPhone: (phoneId: string) => this.removePhone(phoneId),\n      device: (phoneId) => this.writeDevice(phoneId),',
     needs: ['gate']
   },
   {
@@ -2641,8 +2701,10 @@ const ABLATIONS = [
     name: 'the write path’s deps grow a member',
     why: 'the write path is handed exactly the quit, stillPaired, the writes and the clock; a fifth member is a door into something else, and the last one was a phone’s removal.',
     file: WRITES,
-    from: '  writes?: PocketWrites;\n',
-    to: '  writes?: PocketWrites;\n  forgetPhone?(phoneId: string): void;\n',
+    // PHASE 377 (build/p377/SPEC.md D11): device took writes' place in the
+    // deps; the arm grows the member beside it.
+    from: '  device(phoneId: string): PocketWriteDevice;\n',
+    to: '  device(phoneId: string): PocketWriteDevice;\n  forgetPhone?(phoneId: string): void;\n',
     needs: ['gate']
   },
   {
@@ -2976,10 +3038,11 @@ const ABLATIONS = [
     name: 'still forgets to ask whether the phone is still paired',
     why: 'a press reads the screen before it types; a phone Removed on the Mac during that read would type through a still that does not ask (D5).',
     file: WRITES,
-    // PHASE 333.12 added a fourth ask after this one; the arm still takes the
-    // phone's ask out and leaves the other three.
-    from: /(\n\s*)!deps\.shuttingDown\(\) && !door\.stopping\(\) && deps\.stillPaired\(verifiedPhone\) && deps\.routeServed\(verb\);/,
-    to: (m, sp) => `${sp}!deps.shuttingDown() && !door.stopping() && deps.routeServed(verb);`,
+    // PHASE 333.12 added a fourth ask after this one, and PHASE 377 a fifth
+    // (build/p377/SPEC.md D8); the arm still takes the phone's ask out and
+    // leaves the other four.
+    from: /(\n\s*)!deps\.shuttingDown\(\) && !door\.stopping\(\) && deps\.stillPaired\(verifiedPhone\) && deps\.routeServed\(verb\) && device\.serves\(verb\);/,
+    to: (m, sp) => `${sp}!deps.shuttingDown() && !door.stopping() && deps.routeServed(verb) && device.serves(verb);`,
     needs: ['gate']
   },
   {
@@ -3990,8 +4053,10 @@ const ABLATIONS = [
     name: 'the read handed a closing that never closes',
     why: 'a held poll ends when the quit starts or the door stops; a closing that is always false holds it past the stop’s join.',
     file: SERVER,
-    from: 'const body = await deps.answer(route, queryOf(request.target), closing);',
-    to: 'const body = await deps.answer(route, queryOf(request.target), () => false);',
+    // PHASE 377 (build/p377/SPEC.md D9): the read is handed the verified
+    // device fourth; the arm still swaps the closing alone.
+    from: 'const body = await deps.answer(route, queryOf(request.target), closing, verifiedPhone);',
+    to: 'const body = await deps.answer(route, queryOf(request.target), () => false, verifiedPhone);',
     needs: ['gate']
   },
   {
@@ -5727,11 +5792,27 @@ const ABLATIONS = [
   {
     n: 'AR5c',
     rule: 'AR5',
-    alsoRed: ['hostile', 'served'],
+    // PHASE 377 (the integrator): `hostile` left this arm's list. Refusal 7
+    // now asks deviceServes right after the door's set, and for a phone that
+    // is the door's set again, so the hostile client's PR6 drive still sees
+    // nothing leave with this one ask removed. AR5, DS5 and the served vitest
+    // read the line; AR5e below takes both asks out and the drive goes red.
+    alsoRed: ['DS5', 'served'],
     name: 'refusal 7 stops asking the served set',
     why: 'an answer composed for a route no longer served would still leave (D8; hostile PR6).',
     file: SERVER,
     from: "    if (!deps.routeServed(route.id)) return refuse('route');\n",
+    to: '',
+    needs: ['gate', 'served']
+  },
+  {
+    n: 'AR5e',
+    rule: 'AR5',
+    alsoRed: ['DS5', 'hostile', 'served'],
+    name: 'refusal 7 stops asking the served set, of the door and of the device',
+    why: 'PHASE 377 (the integrator): with both asks gone an answer composed for a route no longer served leaves, which the hostile client\'s PR6 drive must see (D8; build/p377/SPEC.md D8 (b)).',
+    file: SERVER,
+    from: "    if (!deps.routeServed(route.id)) return refuse('route');\n    if (!deps.deviceServes(verifiedPhone, route.id)) return refuse('route');\n",
     to: '',
     needs: ['gate', 'hostile', 'served']
   },
@@ -6093,8 +6174,10 @@ const ABLATIONS = [
     name: 'still forgets the fourth ask, the route still served',
     why: 'a press reads the screen before it types; a route withdrawn during that read would type through a still that does not ask (build/p33312/SPEC.md D8).',
     file: WRITES,
-    from: ' && deps.routeServed(verb);',
-    to: ';',
+    // PHASE 377 (build/p377/SPEC.md D8): the device's ask follows it now; the
+    // arm still takes the fourth ask out and leaves the fifth.
+    from: ' && deps.routeServed(verb) && device.serves(verb);',
+    to: ' && device.serves(verb);',
     needs: ['gate', 'served']
   },
   {
@@ -6104,8 +6187,10 @@ const ABLATIONS = [
     name: 'the last check forgets the fourth ask',
     why: 'the door process’s copy of the served set can lag main’s; a write on a withdrawn route would act (build/p33312/SPEC.md D8; hostile PR5).',
     file: WRITES,
-    from: ' || !deps.routeServed(verb)) return { status: 404, body: null };',
-    to: ') return { status: 404, body: null };',
+    // PHASE 377 (build/p377/SPEC.md D8): the device's ask follows it now; the
+    // arm still takes the fourth ask out and leaves the fifth.
+    from: ' || !deps.routeServed(verb) || !device.serves(verb)) return { status: 404, body: null };',
+    to: ' || !device.serves(verb)) return { status: 404, body: null };',
     needs: ['gate', 'served', 'hostile']
   },
   // -------------------------------------------------------------------------
@@ -6860,8 +6945,10 @@ const ABLATIONS = [
     name: 'the start’s last check no longer asks whether start is served',
     why: 'D2, his answer 10: a start a person has not allowed is never acted, however it reached the write path.',
     file: WRITES,
-    from: "!deps.stillPaired(verifiedPhone) || !deps.routeServed('start')) return { status: 404, body: null };",
-    to: '!deps.stillPaired(verifiedPhone)) return { status: 404, body: null };',
+    // PHASE 377 (build/p377/SPEC.md D8): the device's ask follows it now; the
+    // arm still takes the door-wide ask out and leaves the device's.
+    from: "!deps.stillPaired(verifiedPhone) || !deps.routeServed('start') || !device.serves('start')) return { status: 404, body: null };",
+    to: "!deps.stillPaired(verifiedPhone) || !device.serves('start')) return { status: 404, body: null };",
     needs: ['gate']
   },
   {
@@ -6992,7 +7079,8 @@ const ABLATIONS = [
     name: 'the start no longer handed to its own branch',
     why: '§3.3: a start names no session; through the four verbs’ path its body would be parsed as a session write.',
     file: WRITES,
-    from: "    if (verb === 'start') return writeStart(writes, body, verifiedPhone, door);\n",
+    // PHASE 377 (build/p377/SPEC.md §4.3): writeStart takes the device too.
+    from: "    if (verb === 'start') return writeStart(device, writes, body, verifiedPhone, door);\n",
     to: '',
     needs: ['gate']
   },
@@ -7874,8 +7962,9 @@ const ABLATIONS = [
     name: 'a Remove that skips the session’s in-flight claim',
     why: '§4.2 step 3: one write is in flight per session ACROSS verbs, so an End and a Remove never overlap on one session; a Remove that skips the check acts on a session an End is still ending.',
     file: WRITES,
-    from: '    if (phonesInFlight.has(verifiedPhone) || sessionsInFlight.has(session)) {',
-    to: "    if (phonesInFlight.has(verifiedPhone) || (verb !== 'remove' && sessionsInFlight.has(session))) {",
+    // PHASE 377 (build/p377/SPEC.md D12): the session's ask sits under seen.
+    from: '    if (phonesInFlight.has(verifiedPhone) || (seen && sessionsInFlight.has(session))) {',
+    to: "    if (phonesInFlight.has(verifiedPhone) || (verb !== 'remove' && seen && sessionsInFlight.has(session))) {",
     needs: ['gate', 'hostile']
   },
   {
@@ -8736,8 +8825,9 @@ const ABLATIONS = [
     name: 'a rename that skips the session’s in-flight claim',
     why: '§4.2 step 3: one write is in flight per session ACROSS verbs, so an End and a rename never overlap on one session; a rename that skips the check renames a session an End is still ending.',
     file: WRITES,
-    from: '    if (phonesInFlight.has(verifiedPhone) || sessionsInFlight.has(session)) {',
-    to: "    if (phonesInFlight.has(verifiedPhone) || (verb !== 'rename' && sessionsInFlight.has(session))) {",
+    // PHASE 377 (build/p377/SPEC.md D12): the session's ask sits under seen.
+    from: '    if (phonesInFlight.has(verifiedPhone) || (seen && sessionsInFlight.has(session))) {',
+    to: "    if (phonesInFlight.has(verifiedPhone) || (verb !== 'rename' && seen && sessionsInFlight.has(session))) {",
     needs: ['gate', 'hostile']
   },
   {
@@ -9291,8 +9381,443 @@ const ABLATIONS = [
     from: '      name = await loadWords(run, PASTE_BUFFER_PREFIX, input.text);',
     to: "      name = await loadWords(run, PASTE_BUFFER_PREFIX, `${input.text.replace(LINE_FEED, '\\r')}`);",
     needs: ['gate']
+  },
+  // -------------------------------------------------------------------------
+  // PHASE 377 (build/p377/SPEC.md §7.2, §7.3): a paired device has its own
+  // limits. One arm per DS rule at least, each the SPEC's own §7.3 edit, and
+  // the arms whose edit is the same as a vitest row's "red without it" (§7.1)
+  // must also redden `devices`, which runs the phase's four vitest files in
+  // the clone. Then one arm per clause the phase moved in an existing rule.
+  // -------------------------------------------------------------------------
+  {
+    n: 'DS1a',
+    rule: 'DS1',
+    alsoRed: ['devices'],
+    name: 'end added to the read-write level',
+    why: 'D7 and his "leave those out": a level is one declared list, and End is in neither. A device held to a project at read-write would end its sessions (row A8).',
+    file: DEVICE_SCOPE,
+    from: "    'keys',\n    'paste'\n  ])",
+    to: "    'keys',\n    'paste',\n    'end'\n  ])",
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS1b',
+    rule: 'DS1',
+    alsoRed: ['devices'],
+    name: 'servedForDevice answers the level’s list rather than the door’s set narrowed by it',
+    why: 'D7: a level only ever NARROWS what the door serves; answering the level’s own list serves a held device paste on a door whose Allow never named it (row A9).',
+    file: DEVICE_SCOPE,
+    from: '  return Object.freeze(doorServed.filter((id) => level.includes(id)));',
+    to: '  return level;',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS1c',
+    rule: 'DS1',
+    alsoRed: ['devices'],
+    name: 'keys added to the read level',
+    why: 'D7: a device at Read types nothing; keys in its list is a read device that types (row C1).',
+    file: DEVICE_SCOPE,
+    from: "'sessions', 'screen', 'scrollback']),",
+    to: "'sessions', 'screen', 'scrollback', 'keys']),",
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS2a',
+    rule: 'DS2',
+    alsoRed: ['devices'],
+    name: 'the scope’s agent compared with startsWith',
+    why: 'D1, his "only work for claude code sessions": the agent is the literal claude by ===, and a scope that says claudex or "claude " is not Claude Code (row A4).',
+    file: DEVICE_SCOPE,
+    from: '  if (agent !== POCKET_DEVICE_AGENT) return null;',
+    to: '  if (!String(agent).startsWith(POCKET_DEVICE_AGENT)) return null;',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS2b',
+    rule: 'DS2',
+    alsoRed: ['devices'],
+    name: 'the project compared case-folded',
+    why: 'D1 and conformance:samefolder rule 23: a folder is compared by ===, never folded. On a case-sensitive volume /p1 and /P1 are two projects, and a fold shares the other one (row A10).',
+    file: DEVICE_SCOPE,
+    from: '    session.projectPath === scope.project',
+    to: '    session.projectPath.toLowerCase() === scope.project.toLowerCase()',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS2c',
+    rule: 'DS2',
+    alsoRed: ['devices'],
+    name: 'the session’s machine no longer asked',
+    why: 'D1: a scope is a folder on THIS Mac; without the machine test a session on another machine in a folder of the same name is inside it (row A10).',
+    file: DEVICE_SCOPE,
+    from: '    session.machine === undefined &&\n',
+    to: '',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS3a',
+    rule: 'DS3',
+    alsoRed: ['devices'],
+    name: 'phoneRowOf keeps a row under phones that carries a scope',
+    why: 'D4, §0.1 item 4: a scoped row read from phones is a FULL PHONE, everything the door serves, which is what 0.118.0 would make of it (row A7).',
+    file: PAIRING,
+    from: "  if (Object.prototype.hasOwnProperty.call(row, 'scope')) return null;\n",
+    to: '',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS3b',
+    rule: 'DS3',
+    alsoRed: ['devices'],
+    name: 'scopedPhones written always, an empty list when there is no held device',
+    why: 'D3: a store with no held device is sealed as JSON.stringify(store), byte for byte the parent’s; an empty key moves every phone-only store’s bytes (row A6).',
+    file: PAIRING,
+    from: '  if (scoped.length === 0) return store;\n',
+    to: '',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS3c',
+    rule: 'DS3',
+    name: 'a scope written by savePhones',
+    why: 'D16: nothing in the shipping app writes a scope; a later phase’s invite writes one through a person’s Allow, never a press that keeps rows as it read them.',
+    file: IPC,
+    from: 'if (!this.writeStore({ ...store, phones: [...phones] })) return false;',
+    to: "if (!this.writeStore({ ...store, phones: phones.map((p) => ({ ...p, scope: { project: '/', level: 'read' as const, agent: 'claude' as const } })) })) return false;",
+    needs: ['gate']
+  },
+  {
+    n: 'DS4a',
+    rule: 'DS4',
+    alsoRed: ['devices'],
+    name: 'an element appended to every phone’s tuple, null for no scope',
+    why: 'D5, §0.1 item 5: a store with no held device hashes to the parent’s ad177978…; an element for "no scope" moves every phone’s hash and asks every person again after the update (row A1).',
+    file: PAIRING,
+    from: '? [p.id, p.label, p.signingKey, p.exchangeKey, p.clientKey, p.pushToken, p.pushEnvironment]',
+    to: '? [p.id, p.label, p.signingKey, p.exchangeKey, p.clientKey, p.pushToken, p.pushEnvironment, null]',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS4b',
+    rule: 'DS4',
+    name: 'the algorithm label moved to v4',
+    why: 'D5: the label stays v3 so no stored phone’s record reads changed; a new label asks every person again for nothing they can see.',
+    file: PAIRING,
+    from: "= 'sha256-pocket-exec-v3'",
+    to: "= 'sha256-pocket-exec-v4'",
+    needs: ['gate']
+  },
+  {
+    n: 'DS4c',
+    rule: 'DS4',
+    alsoRed: ['devices'],
+    name: 'a held device drawn with the phone’s line as well as its own',
+    why: 'D6, §5: the lines are exactly the hashed facts; a held device drawn as "Allows the phone" says it reaches everything (row A3).',
+    file: PAIRING,
+    from: '      lines.push(scopedDeviceLine(phone, phone.scope));\n      continue;\n',
+    to: '      lines.push(scopedDeviceLine(phone, phone.scope));\n',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS5a',
+    rule: 'DS5',
+    alsoRed: ['devices'],
+    name: 'the device’s ask after the signature removed',
+    why: 'D8 (a): a held device’s write reaches the write path, and its read is composed, before anyone asks whether its level serves the route (row B7).',
+    file: SERVER,
+    from: "    // path and before a read is composed. A phone's answer is the door's.\n    if (!deps.deviceServes(verifiedPhone, route.id)) return refuse('route');\n",
+    to: "    // path and before a read is composed. A phone's answer is the door's.\n",
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS5b',
+    rule: 'DS5',
+    alsoRed: ['devices'],
+    name: 'refusal 7’s device ask removed',
+    why: 'D8 (b): a level lowered while a read was composed still sends the answer (row B7).',
+    file: SERVER,
+    from: "    if (!deps.routeServed(route.id)) return refuse('route');\n    if (!deps.deviceServes(verifiedPhone, route.id)) return refuse('route');\n",
+    to: "    if (!deps.routeServed(route.id)) return refuse('route');\n",
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS5c',
+    rule: 'DS5',
+    alsoRed: ['Z13'],
+    name: 'the read handed three arguments',
+    why: 'D9: a read that does not know which device asked answers a held device as a phone.',
+    file: SERVER,
+    from: 'const body = await deps.answer(route, queryOf(request.target), closing, verifiedPhone);',
+    to: 'const body = await deps.answer(route, queryOf(request.target), closing);',
+    needs: ['gate']
+  },
+  {
+    n: 'DS6a',
+    rule: 'DS6',
+    name: 'one read not handed the device',
+    why: 'D9: a read handed no id answers 404, or, once someone "fixes" that, a held device the phone’s whole list.',
+    file: IPC,
+    from: 'return routes.blocked(phoneId);',
+    to: 'return routes.blocked();',
+    needs: ['gate']
+  },
+  {
+    n: 'DS6b',
+    rule: 'DS6',
+    alsoRed: ['devices'],
+    name: 'no device answered through the phone’s set',
+    why: 'D9: fail closed. A read for no id or an id no longer stored answers null; through the phone’s set it answers everything (row B8).',
+    file: DEVICE_ROUTES,
+    from: '    if (phoneId === undefined) return null;\n',
+    to: '    if (phoneId === undefined) return phone;\n',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS6c',
+    rule: 'DS6',
+    alsoRed: ['devices'],
+    name: 'a held device answered through the phone’s set',
+    why: 'D9, D10: a held device reads every session the phone does (row B3).',
+    file: DEVICE_ROUTES,
+    from: '    if (device.scope === undefined) return phone;\n    return createPocketRoutes(scopedPocketFacts(deps.facts, device.scope, deps.served(phoneId)));',
+    to: '    return phone;',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS6d',
+    rule: 'DS6',
+    alsoRed: ['devices'],
+    name: 'deviceServes answers the door’s set for every device',
+    why: 'D8: a held device at Read would be served keys, paste and every write the door serves (row B9).',
+    file: IPC,
+    from: '    return this.deviceRoutes(phoneId).includes(id);',
+    to: '    return this.routeServed(id);',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS6e',
+    rule: 'DS6',
+    alsoRed: ['devices'],
+    name: 'writeDevice hands a held device the phone’s writes',
+    why: 'D11: a held device at read-write would type into any session on this Mac, its scope read by nothing (row C2).',
+    file: IPC,
+    from: 'scopedPocketWrites(this.deps.writes, sees)',
+    to: 'this.deps.writes',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS7a',
+    rule: 'DS7',
+    alsoRed: ['devices'],
+    name: 'a held device’s sessions unfiltered',
+    why: 'D10: a held device lists every session on this Mac (row B2).',
+    file: DEVICE_ROUTES,
+    from: 'sessions: () => facts.sessions().filter((s) => sessionInScope(s, scope)),',
+    to: 'sessions: () => facts.sessions(),',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS7b',
+    rule: 'DS7',
+    alsoRed: ['devices'],
+    name: 'pasteAllowed passed through to a held device',
+    why: 'D13: a device at Read is told it may paste, an offer its level does not serve (row B6).',
+    file: DEVICE_ROUTES,
+    from: "pasteAllowed: () => served.includes('paste') && facts.pasteAllowed?.() === true,",
+    to: 'pasteAllowed: facts.pasteAllowed?.bind(facts),',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS7c',
+    rule: 'DS7',
+    alsoRed: ['devices'],
+    name: 'a held device’s sessions read once, when its facts are built',
+    why: 'D15: a session that left the scope while a screen poll was held would still be answered (row B5).',
+    file: DEVICE_ROUTES,
+    from: '    sessions: () => facts.sessions().filter((s) => sessionInScope(s, scope)),',
+    to: '    sessions: ((list) => () => list)(facts.sessions().filter((s) => sessionInScope(s, scope))),',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS8a',
+    rule: 'DS8',
+    alsoRed: ['devices', 'hostile'],
+    name: 'the session’s claim asked whether or not the device sees it',
+    why: 'D12: a phone’s write in flight on a session outside a held device’s scope answers that device busy, which tells it the session exists (row C4, hostile SD9).',
+    file: WRITES,
+    from: '(seen && sessionsInFlight.has(session))',
+    to: 'sessionsInFlight.has(session)',
+    needs: ['gate', 'devices', 'hostile']
+  },
+  {
+    n: 'DS8e',
+    rule: 'DS8',
+    name: 'the session’s claim made whether or not the device sees it',
+    why: 'D12: a claim made for a session the device does not see is never released (its release is under seen), so the session reads busy to every phone after one held device’s write. Only DS8 reads it; no driven row writes that session a second time.',
+    file: WRITES,
+    from: '    if (seen) sessionsInFlight.add(session);\n',
+    to: '    sessionsInFlight.add(session);\n',
+    needs: ['gate']
+  },
+  {
+    n: 'DS8b',
+    rule: 'DS8',
+    alsoRed: ['Y2', 'devices'],
+    name: 'device.serves dropped from still',
+    why: 'D8: a level lowered while a verb reads the session still types (row C5, hostile SD11).',
+    file: WRITES,
+    from: '!deps.shuttingDown() && !door.stopping() && deps.stillPaired(verifiedPhone) && deps.routeServed(verb) && device.serves(verb);',
+    to: '!deps.shuttingDown() && !door.stopping() && deps.stillPaired(verifiedPhone) && deps.routeServed(verb);',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS8c',
+    rule: 'DS8',
+    alsoRed: ['devices'],
+    name: 'the real id handed through to the phone’s verbs',
+    why: 'D10: a held device at read-write types into a session outside its scope, or is told LIFECYCLE_SESSION_CHANGED for one the manifest holds (row C3).',
+    file: DEVICE_WRITES,
+    from: '(sees(sessionId) ? sessionId : POCKET_NO_SESSION)',
+    to: 'sessionId',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS8d',
+    rule: 'DS8',
+    alsoRed: ['devices'],
+    name: 'a message’s still handed on unwrapped',
+    why: 'D15: a session that leaves the scope while the message is read is typed into anyway (row C6).',
+    file: DEVICE_WRITES,
+    from: 'writes.say({ sessionId: handed(input.sessionId), text: input.text }, held(still, input.sessionId))',
+    to: 'writes.say({ sessionId: handed(input.sessionId), text: input.text }, still)',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS9',
+    rule: 'DS9',
+    alsoRed: ['devices'],
+    name: 'the push skip removed',
+    why: 'D14: his sessions’ names go to Apple only for a phone he paired, never for a device held to one project (row B9).',
+    file: IPC,
+    from: '      if (phone.scope !== undefined) continue;\n',
+    to: '',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'DS9b',
+    rule: 'DS9',
+    name: 'the renderer names the device routes',
+    why: 'D20: the scope and the levels live in src/main/pocket/ alone; the contract does not move in this phase.',
+    file: PHONE_SECTION,
+    from: "import { gmuxBridge } from '../bridge';",
+    to: "import { gmuxBridge } from '../bridge';\nconst P377_DEVICE = 'main/pocket/device-scope';\nvoid P377_DEVICE;",
+    needs: ['gate']
+  },
+  // The clauses Phase 377 moved in existing rules.
+  {
+    n: 'Z13b',
+    rule: 'Z13',
+    name: 'the read handed the id the request carries rather than the one verified',
+    why: 'D9: the device a read is composed for is the one its signature was verified for, never what the request says it is.',
+    file: SERVER,
+    from: 'const body = await deps.answer(route, queryOf(request.target), closing, verifiedPhone);',
+    to: 'const body = await deps.answer(route, queryOf(request.target), closing, request.channel);',
+    needs: ['gate']
+  },
+  {
+    n: 'X9p',
+    rule: 'X9',
+    name: 'the write path’s deps regain writes beside the device',
+    why: 'D11: the write path reaches writes only through the verified device; a second way in hands a held device the phone’s writes.',
+    file: WRITES,
+    from: '  device(phoneId: string): PocketWriteDevice;\n',
+    to: '  device(phoneId: string): PocketWriteDevice;\n  writes?: PocketWrites;\n',
+    needs: ['gate']
+  },
+  {
+    n: 'Y2f',
+    rule: 'Y2',
+    name: 'still asks the device before the door-wide route',
+    why: 'D8: the device’s ask is the fifth and last, after the door-wide one, the order of the last check.',
+    file: WRITES,
+    from: ' && deps.routeServed(verb) && device.serves(verb);',
+    to: ' && device.serves(verb) && deps.routeServed(verb);',
+    needs: ['gate']
+  },
+  {
+    n: 'Y2g',
+    rule: 'Y2',
+    alsoRed: ['devices'],
+    name: 'the last check forgets the fifth ask',
+    why: 'D8: a level lowered between the claim and the act acts anyway (row C5).',
+    file: WRITES,
+    from: ' || !deps.routeServed(verb) || !device.serves(verb)) return { status: 404, body: null };',
+    to: ' || !deps.routeServed(verb)) return { status: 404, body: null };',
+    needs: ['gate', 'devices']
+  },
+  {
+    n: 'X4x',
+    rule: 'X4',
+    name: 'the phone’s claim made only when the device sees the session',
+    why: 'D12 lets the SESSION’s claim sit under seen; the phone’s is made for every write, or two writes of one device overlap on a session it does not see.',
+    file: WRITES,
+    from: '    phonesInFlight.add(verifiedPhone);\n    if (seen) sessionsInFlight.add(session);',
+    to: '    if (seen) phonesInFlight.add(verifiedPhone);\n    if (seen) sessionsInFlight.add(session);',
+    needs: ['gate']
+  },
+  {
+    n: 'X4y',
+    rule: 'X4',
+    name: 'the session’s claim asked under a second short circuit',
+    why: 'D12: seen is the one short circuit allowed on a claim; any other is a write that skips the claim for a reason nobody reviewed.',
+    file: WRITES,
+    from: '(seen && sessionsInFlight.has(session))',
+    to: '(seen && verifiedPhone.length > 0 && sessionsInFlight.has(session))',
+    needs: ['gate']
+  },
+  {
+    n: 'NS8p',
+    rule: 'NS8',
+    name: 'the start’s still forgets the device’s ask',
+    why: 'D8, §4.3: the start’s still asks what its last check asks, the device’s level after the door-wide route.',
+    file: WRITES,
+    from: "&& deps.routeServed('start') && device.serves('start');",
+    to: "&& deps.routeServed('start');",
+    needs: ['gate']
+  },
+  {
+    n: 'NS8q',
+    rule: 'NS8',
+    name: 'the start’s last check forgets the device’s ask',
+    why: 'D8: no level serves start; without the device’s ask a held device’s start reaches the act whenever the door serves start.',
+    file: WRITES,
+    from: " || !deps.routeServed('start') || !device.serves('start')) return { status: 404, body: null };",
+    to: " || !deps.routeServed('start')) return { status: 404, body: null };",
+    needs: ['gate']
+  },
+  {
+    n: 'X5z',
+    rule: 'X5',
+    name: 'the wrapper’s keys hands the phone’s say',
+    why: 'D10: the wrapper hands each member to the SAME member of the phone’s writes and implements none; a member that reaches another verb is a verb of its own.',
+    file: DEVICE_WRITES,
+    from: '      writes.keys(\n',
+    to: '      writes.say(\n',
+    needs: ['gate']
+  },
+  {
+    n: 'X5zb',
+    rule: 'X5',
+    name: 'a second implementation of PocketWrites beside the wrapper',
+    why: 'X5: PocketWrites is implemented once, in pocket-writes.ts, beside the one wrapper; a second is a door reaching verbs nobody reviewed.',
+    file: DEVICE_WRITES,
+    from: 'export function scopedPocketWrites(',
+    to: 'export function phoneWrites(writes: PocketWrites): PocketWrites {\n  return writes;\n}\n\nexport function scopedPocketWrites(',
+    needs: ['gate']
   }
 ];
+
 
 // ---------------------------------------------------------------------------
 // The clone, and the checks run inside it

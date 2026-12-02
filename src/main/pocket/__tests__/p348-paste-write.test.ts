@@ -35,7 +35,7 @@ vi.mock('../../log', async (importOriginal) => {
   return { ...real, getLog: () => ({ error: capture, warn: capture, info: capture, debug: capture }) };
 });
 
-const { createPocketWriteHandler, parsePasteBody, pasteAnswer } = await import('../writes');
+const { createPocketWriteHandler, phoneWriteDevice, parsePasteBody, pasteAnswer } = await import('../writes');
 const { POCKET_ROUTES } = await import('../door/table');
 const { POCKET_WRITE_BODY_CAPS } = await import('../door/limits');
 const { doorRequestOf } = await import('../door/wire');
@@ -130,7 +130,7 @@ function rig(): Rig {
     shuttingDown: () => self.quitting,
     stillPaired: () => self.paired,
     routeServed: (id) => self.served.has(id),
-    writes,
+    device: () => phoneWriteDevice(writes),
     now: () => 2_000_000
   });
   return self;

@@ -97,6 +97,25 @@
  * confirm made after the start in flight last read the gate is queued when
  * that start ends (D17), because that start did not open for it.
  *
+ * ## A device has its own limits (Phase 377, build/p377/SPEC.md D8, D9, D11, D14)
+ *
+ * A stored device row may carry a scope: one project's folder on this Mac, a
+ * level, and the agent, always Claude Code (`./device-scope.ts`). A row with
+ * none is a phone and is answered exactly as before. Which device asked is
+ * known only once the signature holds, and only by the verified id; the
+ * scope is then read from the sealed store by that id, never from anything
+ * the device sent. Four private methods answer for it, each reading the store
+ * fresh: the row ({@link PocketHost.deviceOf}), the routes it is served now,
+ * the door's set narrowed by its level and none for an id no longer stored
+ * ({@link PocketHost.deviceRoutes}), whether one route serves it
+ * ({@link PocketHost.deviceServes}), and the writes it reaches
+ * ({@link PocketHost.writeDevice}). The handler asks the third after the
+ * signature and in refusal 7; the reads are handed the verified id and
+ * answered by `./device-routes.ts`; the write path is handed the fourth. A
+ * held device is never a push destination. NOTHING HERE WRITES A SCOPE: every
+ * row the pairing makes has none, and every press that writes the store keeps
+ * the rows it read (D16).
+ *
  * ## What this module does not do
  *
  * It reads no credential and names neither `main/credentials/` nor
@@ -178,6 +197,9 @@ import {
   updatePocketDoor
 } from './bind';
 import { allowedRoutesFor, proposedRoutes, servedRoutesOf, waitingRoutesOf } from './allowed-routes';
+import { createDeviceRoutes } from './device-routes';
+import { servedForDevice, sessionInScope } from './device-scope';
+import { scopedPocketWrites } from './device-writes';
 import type { DoorPin, DoorSpawner } from './door/wire';
 import {
   FUNNEL_PORTS,
@@ -247,14 +269,18 @@ import {
   type NameVerdict
 } from './public-name';
 import {
-  createPocketRoutes,
   pocketRouteIds,
   type PocketFacts,
   type PocketRoute,
   type PocketWrites
 } from './routes';
 import { createPocketHandler } from './server';
-import { createPocketWriteHandler } from './writes';
+import {
+  NO_WRITE_DEVICE,
+  createPocketWriteHandler,
+  phoneWriteDevice,
+  type PocketWriteDevice
+} from './writes';
 import { issueClientCertificate, pocketTlsMaterial } from './tls';
 
 const pocketLog = getLog('pocket');
@@ -646,13 +672,23 @@ export class PocketHost {
       phones: () => this.fields().phones,
       ...(deps.now !== undefined ? { now: deps.now } : {})
     });
-    const routes = createPocketRoutes(deps.facts);
+    // PHASE 377 (build/p377/SPEC.md D9): the reads, answered for the device
+    // that asked. A phone's go through the one `createPocketRoutes(facts)`
+    // this host has always made; a held device's over its scope's facts; an
+    // id no longer stored answers nothing.
+    const routes = createDeviceRoutes({
+      facts: deps.facts,
+      device: (phoneId) => this.deviceOf(phoneId),
+      served: (phoneId) => this.deviceRoutes(phoneId)
+    });
     // THE ONE WRITE PATH (Phase 317, SPEC §5.3.4). Its last check asks the
     // same three things refusal 7 asks, with nothing awaited before the act.
     const write = createPocketWriteHandler({
       shuttingDown: () => pocketShutdownStarted(),
       stillPaired: (phoneId) => this.stillPaired(phoneId),
-      ...(deps.writes !== undefined ? { writes: deps.writes } : {}),
+      // PHASE 377 (D11): the writes THIS device reaches, what it sees and
+      // what its level serves. A phone's are the host's writes, as before.
+      device: (phoneId) => this.writeDevice(phoneId),
       ...(deps.now !== undefined ? { now: deps.now } : {}),
       // PHASE 333.12 (D8): the last check asks this too, because the door
       // process's copy of the served set can lag main's.
@@ -664,6 +700,9 @@ export class PocketHost {
       // `route` before anything of the request is read, and again before a
       // read's answer leaves.
       routeServed: (id) => this.routeServed(id),
+      // PHASE 377 (D8): served to THIS device, asked once the signature holds
+      // and again in refusal 7. A phone's answer is routeServed's.
+      deviceServes: (phoneId, id) => this.deviceServes(phoneId, id),
       pairingWindowOpen: () => this.pairing.windowOpen(),
       // RESEARCH 136 (Phase 316.5): a `pending` answer says whether this Mac
       // can send an alert, so the phone asks iOS for alerts only when it can.
@@ -692,44 +731,51 @@ export class PocketHost {
       // answers no, which refuses.
       stillPaired: (phoneId) => this.stillPaired(phoneId),
       write,
-      answer: async (route: PocketRoute, query, closing) => {
+      answer: async (route: PocketRoute, query, closing, phoneId) => {
         // The closed table, answered. There is no default arm: a route id this
         // switch does not name cannot exist, because `POCKET_ROUTES` is the
-        // only producer of the type.
+        // only producer of the type. PHASE 377 (D9): every read is handed the
+        // id the signature was verified for, LAST, so it is answered over that
+        // device's own scope; this arrow names nothing but its parameters and
+        // `routes` (`gate:onlyadd` R5 drives it cut out of this file).
         switch (route.id) {
           case 'blocked':
-            return routes.blocked();
+            return routes.blocked(phoneId);
           case 'session': {
             const id = query.get('id');
-            return id === null ? null : await routes.session(id);
+            return id === null ? null : await routes.session(id, phoneId);
           }
           case 'turns': {
             const id = query.get('id');
             return id === null
               ? null
-              : await routes.turns(id, {
-                  limit: query.get('limit'),
-                  from: query.get('from'),
-                  to: query.get('to')
-                });
+              : await routes.turns(
+                  id,
+                  {
+                    limit: query.get('limit'),
+                    from: query.get('from'),
+                    to: query.get('to')
+                  },
+                  phoneId
+                );
           }
           case 'sessions':
             // Phase 316.7: the whole query goes to the route, which reads its
             // five closed parameters and refuses anything else with null.
-            return routes.sessions(query);
+            return routes.sessions(query, phoneId);
           case 'screen':
             // Phase 337: the whole query goes to the route, which reads `id`
             // and `since` and refuses anything else with null, and `closing`
             // with it, so a held poll ends the moment the quit starts or this
             // door stops (build/p337/SPEC.md D3).
-            return routes.screen(query, closing);
+            return routes.screen(query, closing, phoneId);
           case 'scrollback':
             // Phase 337.1: the whole query goes to the route, which reads its
             // six names and refuses anything else with null, and `closing`
             // with it, so a page waiting its turn or its read answers at once
             // when the quit starts or this door stops (build/p3371/SPEC.md
             // D14, §Attack B3).
-            return routes.scrollback(query, closing);
+            return routes.scrollback(query, closing, phoneId);
           case 'pair':
             // Answered in `./server.ts`, because presenting reads nothing of
             // main's state and must not reach this composer at all.
@@ -895,6 +941,59 @@ export class PocketHost {
   /** Is this route one a person allowed? Main's one answer, asked three times (D8). */
   private routeServed(id: PocketRouteId): boolean {
     return this.servedRoutes().includes(id);
+  }
+
+  // -------------------------------------------------------------------------
+  // A device's own limits (Phase 377, build/p377/SPEC.md D8, D9, D11)
+  // -------------------------------------------------------------------------
+
+  /**
+   * The stored row this verified id names, read fresh, or null when it was
+   * removed, is unknown, or the store cannot be read. A row with no scope is a
+   * phone. NOTHING THE DEVICE SENT IS READ HERE: the scope is the Mac's own.
+   */
+  private deviceOf(phoneId: string): PocketPhoneFields | null {
+    return this.readStore()?.phones.find((p) => p.id === phoneId) ?? null;
+  }
+
+  /**
+   * The routes this device is served now: the door's served set for a phone,
+   * that set narrowed by its level's one declared list for a held device
+   * (`servedForDevice`), and none for an id no longer stored. Never wider than
+   * {@link servedRoutes}.
+   */
+  private deviceRoutes(phoneId: string): readonly PocketRouteId[] {
+    const row = this.deviceOf(phoneId);
+    if (row === null) return [];
+    return servedForDevice(this.servedRoutes(), row.scope);
+  }
+
+  /** Is this route served to THIS device? Asked after the signature, in refusal 7, and by the write path (D8). */
+  private deviceServes(phoneId: string, id: PocketRouteId): boolean {
+    return this.deviceRoutes(phoneId).includes(id);
+  }
+
+  /**
+   * The writes one verified device reaches (D11). An id no longer stored
+   * reaches none, so its write is refused `route` before anything is read. A
+   * phone reaches the host's writes, every session seen and every route its
+   * door serves. A held device reaches the host's writes through
+   * `scopedPocketWrites`, which hands a session it does not see to the phone's
+   * own verbs as the id nobody has; what it sees is read fresh, from the core's
+   * list, at each ask (D10, D15).
+   */
+  private writeDevice(phoneId: string): PocketWriteDevice {
+    const row = this.deviceOf(phoneId);
+    if (row === null) return NO_WRITE_DEVICE;
+    const scope = row.scope;
+    if (scope === undefined) return phoneWriteDevice(this.deps.writes);
+    const sees = (sessionId: string): boolean =>
+      this.deps.facts.sessions().some((s) => s.id === sessionId && sessionInScope(s, scope));
+    return {
+      writes: this.deps.writes === undefined ? undefined : scopedPocketWrites(this.deps.writes, sees),
+      sees,
+      serves: (id) => this.deviceServes(phoneId, id)
+    };
   }
 
   /**
@@ -2659,6 +2758,9 @@ export class PocketHost {
     const dead = new Set(store.deadPushTokens);
     const out: PocketPushDestination[] = [];
     for (const phone of fields.phones) {
+      // PHASE 377 (D14): a held device is never a push destination. Its
+      // sessions' names go to Apple only for a phone he paired.
+      if (phone.scope !== undefined) continue;
       if (phone.pushToken.length === 0 || phone.pushEnvironment === '') continue;
       const tokenDigest = pushTokenDigest(phone.pushToken);
       if (dead.has(tokenDigest)) continue;

@@ -2014,6 +2014,25 @@ export const CHECKS = [
     'probe:p375',
     `${NEEDS.electron}; a built parent checkout (P375_PARENT_CHECKOUT) and clang for the stand-in's launcher; an arm whose input is absent reads UNREADABLE`
   ),
+  // PHASE 377 (build/p377/SPEC.md §8): a paired device held to one project and
+  // one level. Electrons through build/electron-run.mjs ONE AT A TIME and never
+  // at once, the parent first (P377_PARENT_CHECKOUT, a built fa76ffd4,
+  // required), on ONE scratch profile, HOME and ZDOTDIR with HISTFILE=/dev/null
+  // and SHELL=/bin/sh and the socket gmux-p377…, inside
+  // build/with-scratch-machine.mjs's loopback machine (quiet shell, scratch far
+  // home, none of his keys). The door is published through the Tailscale
+  // stand-in, the DNS stand-in runs in the probe's own process, the phones are
+  // build/p316/node-phone.mjs, `claude` and `codex` are build/p318/stand-in.mjs
+  // under their bare names, every other probed registry row is hidden through
+  // build/hidden-agents.mjs and `agents:list` read back, and the scope is
+  // planted by a scratch app the probe writes (--use-mock-keychain), so no
+  // agent runs, no token is spent and nothing leaves the Mac.
+  // `--grader-self-test` grades build/p377/fixtures/graders.json; it,
+  // `--preflight` and `--list-graders` start nothing.
+  electron(
+    'probe:p377',
+    `${NEEDS.electron}; a built parent checkout (P377_PARENT_CHECKOUT) and the loopback scratch machine; an arm whose input is absent reads UNREADABLE`
+  ),
   // PHASE 364 (build/p364/SPEC.md §8): the diagnostic Tortie he will run as his
   // everyday app, beside the normal app it must leave unchanged. Electrons
   // through build/electron-run.mjs ONE AT A TIME and never at once, each launch

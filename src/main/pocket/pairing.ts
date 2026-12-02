@@ -120,6 +120,37 @@
  * wall, because the wall is what makes "no route may read a credential"
  * structural rather than remembered, and it names the residual it costs.
  *
+ * ## A device held to one project (Phase 377)
+ *
+ * A stored row may carry a SCOPE (`./device-scope.ts`, build/p377/SPEC.md D1):
+ * the folder of one project on this Mac, a level, and the agent, always
+ * Claude Code. A row with no scope is a phone, read, hashed, drawn and served
+ * exactly as before that phase. Four rules keep it so, and a later round must
+ * not undo any of them:
+ *
+ *   - ON DISK a scoped row lives under its own key, `scopedPhones`, and never
+ *     under `phones` (D3). 0.118.0's reader copies a `phones` row's seven
+ *     fields and drops any other key, so a scope written there would read as
+ *     a FULL PHONE after a downgrade; an unknown top-level key is never read
+ *     there and is dropped at its next write, so a downgrade loses the device
+ *     and never widens it. A `phones` row that carries a `scope` key is
+ *     therefore dropped whole (D4), and a store with no scoped row is written
+ *     as `JSON.stringify(store)`, byte for byte the parent's.
+ *   - A scoped row is dropped WHOLE for a scope that does not parse, a push
+ *     token, or an id or client key a row read before it already holds, with
+ *     one warning word and no value (D4); it is never a push destination.
+ *   - THE HASH appends `[project, level, agent]` to a scoped row's tuple and
+ *     to no other (D5), under the same algorithm label, so a store with no
+ *     scoped row hashes to the parent's hash and no phone's door asks again
+ *     after the update; a scoped row moves the hash, so planting or changing
+ *     one reads `changed` until a person allows lines that say it.
+ *   - THE LINES draw a scoped row as ONE line naming its level and folder
+ *     (D6), in the same sorted place, and no Alerts line.
+ *
+ * NOTHING IN THE SHIPPING APP WRITES A SCOPE (D16): every row the pairing
+ * makes has none, and every caller keeps rows as it read them. Tests plant
+ * one through {@link writePocketStore}.
+ *
  * ## What this module does not do
  *
  * It spawns nothing and it has no import that could. It opens no socket, binds
@@ -159,6 +190,7 @@ import {
 } from '@shared/ipc/pocket';
 import { openSealedText, sealText } from '../config/seal';
 import { allowedRoutesOf } from './allowed-routes';
+import { pocketDeviceScopeOf, type PocketDeviceScope } from './device-scope';
 import { isP256SpkiDer } from './tls';
 import { DOOR_PINS_MAX } from './door/wire';
 import {
@@ -223,6 +255,14 @@ export interface PocketPhoneFields {
    * Apple, and the host is chosen from this field per destination.
    */
   readonly pushEnvironment: '' | 'development' | 'production';
+  /**
+   * PHASE 377 (build/p377/SPEC.md D1, D3, D16): what this device is held to,
+   * or ABSENT, which is a phone and reaches everything the door serves. Read
+   * only from the store's `scopedPhones` ({@link readPocketStore}), whole or
+   * not at all; hashed only when present ({@link canonicalPocketText}). No
+   * shipping path writes one.
+   */
+  readonly scope?: PocketDeviceScope;
 }
 
 /**
@@ -303,18 +343,27 @@ const NORMALIZE: Normalizers = {
   routes: (v) => [...v].sort(),
   // Sorted by the derived id, and every field of every phone is emitted. A
   // phone whose client key or label moved is a different agreement.
+  // PHASE 377 (build/p377/SPEC.md D5): a row with no scope is the parent's
+  // 7-tuple EXACTLY, so no phone's hash moves; a scoped row appends its scope
+  // as `[project, level, agent]`, so a scope planted or changed is a different
+  // agreement. Never an element for "no scope", which would move every hash.
   phones: (v) =>
     [...v]
       .sort((a, b) => (a.id < b.id ? -1 : 1))
-      .map((p) => [
-        p.id,
-        p.label,
-        p.signingKey,
-        p.exchangeKey,
-        p.clientKey,
-        p.pushToken,
-        p.pushEnvironment
-      ]),
+      .map((p) =>
+        p.scope === undefined
+          ? [p.id, p.label, p.signingKey, p.exchangeKey, p.clientKey, p.pushToken, p.pushEnvironment]
+          : [
+              p.id,
+              p.label,
+              p.signingKey,
+              p.exchangeKey,
+              p.clientKey,
+              p.pushToken,
+              p.pushEnvironment,
+              [p.scope.project, p.scope.level, p.scope.agent]
+            ]
+      ),
   pushAlerts: (v) => v
 };
 
@@ -454,6 +503,20 @@ function clauseListOf(clauses: readonly string[]): string {
   return `${clauses.slice(0, -1).join(', ')} and ${last}`;
 }
 
+/**
+ * PHASE 377 (build/p377/SPEC.md §5, D6): the one line a scoped device draws,
+ * its hashed facts in words. The agent is always Claude Code (D1), so its
+ * name is the line's own; the level is the scope's, in his two words.
+ */
+function scopedDeviceLine(phone: PocketPhoneFields, scope: PocketDeviceScope): string {
+  const reach = scope.level === 'read' ? 'read' : 'read and write to';
+  return `Allows "${phone.label}", key ${pairFingerprint(
+    phone.signingKey,
+    phone.exchangeKey,
+    phone.clientKey
+  )}, to ${reach} the Claude Code sessions in ${scope.project}`;
+}
+
 /** Read the door as the lines a person is asked to agree to. Pure. */
 export function describePocketDoor(
   fields: PocketExecutionFields
@@ -483,6 +546,13 @@ export function describePocketDoor(
       : 'Tells your phone nothing through Apple'
   );
   for (const phone of [...fields.phones].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    // PHASE 377 (build/p377/SPEC.md D6): a scoped device is ONE line, in the
+    // same sorted place, naming its level and its folder, and never an Alerts
+    // line (it holds no token, D4). A row with no scope is the parent's.
+    if (phone.scope !== undefined) {
+      lines.push(scopedDeviceLine(phone, phone.scope));
+      continue;
+    }
     lines.push(
       `Allows the phone "${phone.label}", key ${pairFingerprint(
         phone.signingKey,
@@ -909,7 +979,9 @@ export function readPocketStore(): {
   /**
    * How many phone rows were dropped WHOLE on this read (Phase 330): every row
    * with no valid client key, which is every row Phase 316 wrote. The sheet
-   * says those phones must pair again.
+   * says those phones must pair again. Rows under `phones` alone (Phase 377):
+   * a scoped row dropped is one warning word, never this count, whose
+   * sentence is about Phase 316's rows.
    */
   droppedPhones: number;
 } {
@@ -939,10 +1011,14 @@ export function readPocketStore(): {
     }
     const rows: readonly unknown[] = Array.isArray(parsed.phones) ? parsed.phones : [];
     const phones = phoneRowsOf(rows);
+    // PHASE 377 (build/p377/SPEC.md D3, D4): the devices held to a scope, read
+    // AFTER the phones and only from their own key, which 0.118.0 never reads.
+    // One list in memory, phones first; `droppedPhones` stays the phones'.
+    const scoped = scopedPhoneRowsOf((parsed as { scopedPhones?: unknown }).scopedPhones, phones);
     return {
       store: {
         identity: parsed.identity,
-        phones,
+        phones: scoped.length === 0 ? phones : [...phones, ...scoped],
         // A port that is not one the door may publish on is no choice at all.
         // Phase 316's `port` (8823) is not read: the phone is never told a
         // local port again.
@@ -1037,6 +1113,11 @@ export function nameTargetOf(fields: PocketExecutionFields): PocketNameConfirmed
  */
 function phoneRowOf(row: unknown): PocketPhoneFields | null {
   if (row === null || typeof row !== 'object') return null;
+  // PHASE 377 (build/p377/SPEC.md D4): a row under `phones` that carries a
+  // scope is dropped WHOLE, before anything else is read of it. Read as a
+  // phone it would reach everything, which is wider than the scope it names;
+  // a scoped row is read only from `scopedPhones`, by scopedPhoneRowOf.
+  if (Object.prototype.hasOwnProperty.call(row, 'scope')) return null;
   const p = row as Record<string, unknown>;
   const whole =
     typeof p['id'] === 'string' &&
@@ -1075,6 +1156,60 @@ function phoneRowsOf(rows: readonly unknown[]): PocketPhoneFields[] {
   for (const row of rows) {
     const phone = phoneRowOf(row);
     if (phone !== null) out.push(phone);
+  }
+  return out;
+}
+
+/**
+ * Why a scoped row was dropped (Phase 377, build/p377/SPEC.md D4): a WORD, and
+ * never a value, because a row can carry a folder, a label or a key. `row` is
+ * a row whose seven phone fields are not whole (phoneRowOf's checks), `scope`
+ * a scope that does not parse, `push` a row carrying a push token or
+ * environment, `repeat` an id or client key a row read before it holds.
+ */
+type ScopedDrop = 'row' | 'scope' | 'push' | 'repeat';
+
+/**
+ * One row of `scopedPhones`, or why it is dropped WHOLE (Phase 377, D2, D4).
+ * The row's seven phone fields go through {@link phoneRowOf} with its `scope`
+ * key taken off, so a scoped row is held to every rule a phone is; then its
+ * scope, whole or not at all ({@link pocketDeviceScopeOf}); then THE PUSH
+ * RULE: a scoped device is never a push destination (D14), so a row carrying
+ * a token or an environment is not one Tortie wrote, and is dropped.
+ */
+function scopedPhoneRowOf(row: unknown): PocketPhoneFields | ScopedDrop {
+  if (row === null || typeof row !== 'object' || Array.isArray(row)) return 'row';
+  const { scope: rawScope, ...rest } = row as Record<string, unknown>;
+  const phone = phoneRowOf(rest);
+  if (phone === null) return 'row';
+  const scope = pocketDeviceScopeOf(rawScope);
+  if (scope === null) return 'scope';
+  if (phone.pushToken !== '' || phone.pushEnvironment !== '') return 'push';
+  return { ...phone, scope };
+}
+
+/**
+ * Every row of `scopedPhones` that is whole, after `phones` (Phase 377, D3,
+ * D4). Not an array is no rows. A row whose id or client key repeats one read
+ * before it, a phone's or an earlier scoped row's, is dropped: one device
+ * must never be two, and a client key is the door's pin. Each drop is ONE
+ * warning naming its word.
+ */
+function scopedPhoneRowsOf(raw: unknown, phones: readonly PocketPhoneFields[]): PocketPhoneFields[] {
+  if (!Array.isArray(raw)) return [];
+  const ids = new Set(phones.map((p) => p.id));
+  const clientKeys = new Set(phones.map((p) => p.clientKey));
+  const out: PocketPhoneFields[] = [];
+  for (const row of raw as readonly unknown[]) {
+    let read = scopedPhoneRowOf(row);
+    if (typeof read !== 'string' && (ids.has(read.id) || clientKeys.has(read.clientKey))) read = 'repeat';
+    if (typeof read === 'string') {
+      pocketLog.warn(`a held device row was dropped: ${read}`);
+      continue;
+    }
+    ids.add(read.id);
+    clientKeys.add(read.clientKey);
+    out.push(read);
   }
   return out;
 }
@@ -1127,12 +1262,36 @@ function presentedPush(inner: Record<string, unknown>): PushFields | null {
 }
 
 /**
+ * The store as it is sealed (Phase 377, build/p377/SPEC.md D3). With no
+ * scoped row it is the store ITSELF, so the plaintext is `JSON.stringify` of
+ * what the parent was handed, byte for byte. With one, `phones` holds the rows
+ * with no scope and `scopedPhones`, straight after it, the rows with one: an
+ * older Tortie never reads that key, so a downgrade drops a scoped device
+ * rather than reading it as a phone. The key is written only when it holds a
+ * row.
+ */
+function onDiskStoreOf(store: PocketStore): PocketStore | Record<string, unknown> {
+  const scoped = store.phones.filter((p) => p.scope !== undefined);
+  if (scoped.length === 0) return store;
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(store)) {
+    if (key === 'phones') {
+      out['phones'] = store.phones.filter((p) => p.scope === undefined);
+      out['scopedPhones'] = scoped;
+    } else if (key !== 'scopedPhones') {
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
+/**
  * Write the whole store, sealed. False when the keystore could not seal it, and
  * in that case nothing is written at all: a store the next load would refuse
  * would make the product lie about which phones it allows.
  */
 export function writePocketStore(store: PocketStore): boolean {
-  const sealed = sealText(POCKET_STORE_SEAL_PREFIX, JSON.stringify(store));
+  const sealed = sealText(POCKET_STORE_SEAL_PREFIX, JSON.stringify(onDiskStoreOf(store)));
   if (sealed === undefined) return false;
   const path = pocketStorePath();
   // OWNER ONLY, on the directory and on the file. The payload is safeStorage
@@ -1651,6 +1810,10 @@ export class PocketPairing {
     const fields = this.deps.fieldsNow();
     const w = this.window;
     if (w === null || w.presented === null) return fields;
+    // The phone a window makes has NO scope (Phase 377, build/p377/SPEC.md
+    // D16, D17): a held device that presents here again with a new client key
+    // is replaced, by its id, by a phone, and only through his Allow over
+    // lines that say "Allows the phone …".
     const phone: PocketPhoneFields = {
       id: phoneIdOf(w.presented.signingKey),
       label: w.presented.label,

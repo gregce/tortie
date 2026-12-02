@@ -34,7 +34,7 @@ vi.mock('../../log', async (importOriginal) => {
   return { ...real, getLog: () => ({ error: capture, warn: capture, info: capture, debug: capture }) };
 });
 
-const { createPocketWriteHandler, parseRenameBody, renameAnswer } = await import('../writes');
+const { createPocketWriteHandler, phoneWriteDevice, parseRenameBody, renameAnswer } = await import('../writes');
 const { POCKET_ROUTES } = await import('../door/table');
 const { POCKET_WRITE_BODY_CAPS } = await import('../door/limits');
 const { doorRequestOf } = await import('../door/wire');
@@ -122,7 +122,7 @@ function rig(): Rig {
     shuttingDown: () => self.quitting,
     stillPaired: () => self.paired,
     routeServed: (id) => self.served.has(id),
-    writes,
+    device: () => phoneWriteDevice(writes),
     now: () => 3_000_000
   });
   return self;
@@ -437,7 +437,7 @@ describe('the write path (§4.2 step 3)', () => {
   });
 
   it('a host with no writes answers a rename the way it answers a route it does not have', async () => {
-    const handle = createPocketWriteHandler({ shuttingDown: () => false, stillPaired: () => true, routeServed: () => true });
+    const handle = createPocketWriteHandler({ shuttingDown: () => false, stillPaired: () => true, routeServed: () => true, device: () => phoneWriteDevice(undefined) });
     expect(await handle(RENAME, renameBody('s1', 'a', wid(17)), 'phone-a', OPEN)).toEqual({ status: 404, body: null });
   });
 

@@ -225,6 +225,34 @@
  * screen, refused changed with no line typed and no grace, so it never lands
  * in the shell as a `~`, beside its control, an Up typed on that same screen.
  *
+ * PHASE 377 HOLDS A DEVICE TO ONE PROJECT AND ONE LEVEL (build/p377/SPEC.md
+ * §7.4). Main is handed the device the signature verified: every read goes
+ * through the SHIPPING `createDeviceRoutes` with that id last, the door's
+ * served set is asked per device through the SHIPPING `servedForDevice`, and
+ * the write path is handed the device's own writes, the SHIPPING
+ * `phoneWriteDevice` over the recording fake for a phone and the SHIPPING
+ * `scopedPocketWrites` over the same fake for a scoped device. A scoped
+ * device is a SECOND paired client planted in this client's in-memory phones
+ * with a scope (no shipping path writes one, D16). The SD arms: at `read`,
+ * `/v1/sessions` and `/v1/blocked` under every Show, Group and Sort word and
+ * every agent and machine list only its project's Claude Code sessions while
+ * the phone over the same door sees all (SD1); a shell and a Codex session in
+ * its project, a Claude Code session in another project, one on another
+ * machine, one whose machine is gone, and an id nobody has each answer
+ * `session`, `turns`, `screen` and `scrollback` with one identical 404 and no
+ * reader asked, beside the in-scope control (SD2); every one of the eight
+ * writes is `404 route` with nothing acted (SD3); at `read-write`, `choose`,
+ * `say`, `keys` and `paste` in scope act once on the real id (SD4) and outside
+ * it hand the verb the id nobody has and act on no real id (SD5), while `end`,
+ * `start`, `remove` and `rename` are `404 route` in and out (SD6); a widened
+ * query adds nothing and refuses as it does for a phone (SD7); each device's
+ * signature over the other's connection is `channel` (SD8); a phone's write in
+ * flight on a session the scoped device cannot see never answers it `busy`
+ * (SD9); a scoped device removed while its screen poll is held is `unpaired`
+ * (SD10); a level lowered while a `keys` write reads is `refused stopped` with
+ * no keystroke (SD11); and a session moved out of the project while a scoped
+ * poll is held is a 404 (SD12).
+ *
  * It prints one line, `P313_HOSTILE:{...}`, which the runner beside it reads.
  */
 
@@ -268,6 +296,8 @@ import type {
 import type { PocketRouteId, PocketScreenAnswer, PocketScrollbackAnswer } from '../../src/shared/ipc/pocket.js';
 import type { ScreenCore } from '../../src/main/screen/read.js';
 import type { PocketExecutionFields, PocketIdentity, PocketPhoneFields } from '../../src/main/pocket/pairing.js';
+import type { PocketWriteDevice } from '../../src/main/pocket/writes.js';
+import type { PocketDeviceScope } from '../../src/main/pocket/device-scope.js';
 import type { StoredTurn } from '../../src/main/overview/store/index.js';
 import type { Session, SessionStatus } from '../../src/shared/types.js';
 
@@ -325,6 +355,16 @@ const { SCROLLBACK_BUSY, SCROLLBACK_MOVED } = await import('../../src/shared/scr
 // modules so the arms grade the words and the numbers the Mac says.
 const { START_BUSY, START_OFTEN, START_STILL } = await import('../../src/shared/start-copy.js');
 const { START_RATE_MAX, START_RATE_WINDOW_MS } = await import('../../src/main/pocket/writes.js');
+// PHASE 377 (build/p377/SPEC.md §4.5): the SHIPPING per-device pieces, so a
+// phone is answered through exactly what the host answers it through, and a
+// scoped device through exactly what the host would compose for it.
+const { NO_WRITE_DEVICE, phoneWriteDevice } = await import('../../src/main/pocket/writes.js');
+const { servedForDevice, sessionInScope } = await import('../../src/main/pocket/device-scope.js');
+const { createDeviceRoutes } = await import('../../src/main/pocket/device-routes.js');
+const { POCKET_NO_SESSION, scopedPocketWrites } = await import('../../src/main/pocket/device-writes.js');
+const { SESSION_NOT_FOUND } = await import('../../src/shared/lifecycle-words.js');
+const { POCKET_SESSIONS_GROUP, POCKET_SESSIONS_SHOW, POCKET_SESSIONS_SORT } = await import('../../src/shared/ipc/pocket.js');
+const { LOCAL_MACHINE_ID } = await import('../../src/shared/workspace-target.js');
 
 const {
   PocketPairing,
@@ -904,6 +944,17 @@ try {
   /** Tell the door process what main's window says, as the host does. */
   const windowSync = (): void => bind.updatePocketDoor({ windowOpen: pairing.windowOpen() });
   const verifier = new PocketRequestVerifier({ identity: () => doorIdentity, phones: () => phones });
+  /**
+   * PHASE 377 (build/p377/SPEC.md D8): does this route serve THIS device, as
+   * the host asks it: the stored row read fresh, no row serving nothing, and
+   * the SHIPPING `servedForDevice` over the door's one served set, so a phone
+   * is served exactly what `routeServed` serves it.
+   */
+  const deviceRoutesOf = (phoneId: string): readonly PocketRouteId[] => {
+    const row = phones.find((p) => p.id === phoneId);
+    return row === undefined ? [] : servedForDevice(served, row.scope);
+  };
+  const deviceServes = (phoneId: string, id: PocketRouteId): boolean => deviceRoutesOf(phoneId).includes(id);
   /** The last reason main's verifier refused with, which is the word main logs. */
   let lastVerify = 'none';
 
@@ -1110,7 +1161,17 @@ try {
     screen: (session, since, closing) => screenFake(session, since, closing),
     scrollback: (session, ask, closing) => (pageReader ?? pageFake)(session, ask, closing)
   };
-  const routes = createPocketRoutes(facts);
+  /**
+   * PHASE 377 (D9): the six reads through the SHIPPING `createDeviceRoutes`,
+   * handed the verified id last, as the host composes them: a phone reaches
+   * the one `createPocketRoutes(facts)` it reached before, a scoped device the
+   * same composers over its scope, and an id no longer stored nothing.
+   */
+  const routes = createDeviceRoutes({
+    facts,
+    device: (phoneId) => phones.find((p) => p.id === phoneId) ?? null,
+    served: (phoneId) => deviceRoutesOf(phoneId)
+  });
 
   // PHASE 317: THE ONE WRITE PATH, SHIPPING, over a RECORDING FAKE of the
   // writes main is handed. Every write arm is asserted on its reason or
@@ -1396,16 +1457,38 @@ try {
     const composed = composeScreen(pageReading() as never, { turn, status, typable: true });
     return { turn, dialog: composed === 'large' ? null : composed.screen.dialog };
   };
+  /**
+   * PHASE 377: every session id the write path handed the fake, by verb, in
+   * order, so an SD arm can say the verb was handed the real id or the id
+   * nobody has (D10) and never the real id of a session outside the scope.
+   */
+  const handed: { verb: string; sessionId: string }[] = [];
+  /**
+   * The id nobody has (D10), answered as the shipping verbs answer an id no
+   * session has, at once, before any hold and before anything is counted as
+   * reached: no verb acts on it. The shipping paste answers it itself.
+   */
+  const NOBODY = { outcome: 'refused', reason: 'gone', sentence: SESSION_NOT_FOUND } as const;
   const recordingWrites: PocketWrites = {
     end: async (input): Promise<PocketEndOutcome> => {
+      handed.push({ verb: 'end', sessionId: input.sessionId });
+      if (input.sessionId === POCKET_NO_SESSION) return NOBODY;
       acts.push(input);
       actsReached += 1;
       if (holdAct !== null) await holdAct;
       return { outcome: 'done' };
     },
-    choose: (input, still) => replyAnswer('choose', input, still),
-    say: (input, still) => replyAnswer('say', input, still),
+    choose: (input, still) => {
+      handed.push({ verb: 'choose', sessionId: input.sessionId });
+      return input.sessionId === POCKET_NO_SESSION ? Promise.resolve(NOBODY) : replyAnswer('choose', input, still);
+    },
+    say: (input, still) => {
+      handed.push({ verb: 'say', sessionId: input.sessionId });
+      return input.sessionId === POCKET_NO_SESSION ? Promise.resolve(NOBODY) : replyAnswer('say', input, still);
+    },
     keys: async (input, still): Promise<PocketReplyOutcome> => {
+      handed.push({ verb: 'keys', sessionId: input.sessionId });
+      if (input.sessionId === POCKET_NO_SESSION) return NOBODY;
       // PHASE 350 (PK4): the page arm's sessions reach the SHIPPING keys verb.
       if (input.sessionId.startsWith('ses_pkv_')) return shippingKeys.keys(input, still);
       actsReached += 1;
@@ -1418,6 +1501,7 @@ try {
       return told ?? { outcome: 'done' };
     },
     start: async (input, still): Promise<PocketStartOutcome> => {
+      handed.push({ verb: 'start', sessionId: '' });
       startsReached += 1;
       actsReached += 1;
       if (holdAct !== null) await holdAct;
@@ -1429,29 +1513,51 @@ try {
     },
     // PHASE 348: the SHIPPING Remove and paste verbs, behind the same hold.
     remove: async (input): Promise<PocketRemoveOutcome> => {
+      handed.push({ verb: 'remove', sessionId: input.sessionId });
+      if (input.sessionId === POCKET_NO_SESSION) return shippingRemove.remove(input);
       removesReached += 1;
       actsReached += 1;
       if (holdAct !== null) await holdAct;
       return shippingRemove.remove(input);
     },
     paste: async (input: PocketPasteInput, still): Promise<PocketPasteOutcome> => {
+      handed.push({ verb: 'paste', sessionId: input.sessionId });
+      if (input.sessionId === POCKET_NO_SESSION) return shippingPaste.paste(input, still);
       actsReached += 1;
       if (holdAct !== null) await holdAct;
       return shippingPaste.paste(input, still);
     },
     // PHASE 349: the SHIPPING rename, behind the same hold.
     rename: async (input): Promise<PocketRenameOutcome> => {
+      handed.push({ verb: 'rename', sessionId: input.sessionId });
+      if (input.sessionId === POCKET_NO_SESSION) return shippingRename.rename(input);
       renamesReached += 1;
       actsReached += 1;
       if (holdAct !== null) await holdAct;
       return shippingRename.rename(input);
     }
   };
+  /**
+   * PHASE 377 (D11), as the host's `writeDevice`: an id no longer stored has
+   * no writes; a phone the SHIPPING `phoneWriteDevice` over the recording
+   * fake; a scoped device the SHIPPING `scopedPocketWrites` over the same
+   * fake, seeing a session only while the host's list, read fresh, holds it
+   * inside the scope, and served what its level serves now.
+   */
+  const writeDeviceOf = (phoneId: string): PocketWriteDevice => {
+    const row = phones.find((p) => p.id === phoneId);
+    if (row === undefined) return NO_WRITE_DEVICE;
+    const scope = row.scope;
+    if (scope === undefined) return phoneWriteDevice(recordingWrites);
+    const sees = (sessionId: string): boolean => facts.sessions().some((s) => s.id === sessionId && sessionInScope(s, scope));
+    return { writes: scopedPocketWrites(recordingWrites, sees), sees, serves: (id) => deviceServes(phoneId, id) };
+  };
   const writeHandler = createPocketWriteHandler({
     shuttingDown: () => false,
     stillPaired: (id) => phones.some((p) => p.id === id),
     routeServed,
-    writes: recordingWrites,
+    // PHASE 377 (D11): the device's own writes, as the host picks them.
+    device: (phoneId) => writeDeviceOf(phoneId),
     // PHASE 346 (NSH5): the write path's clock, moved by one arm alone.
     now: () => Date.now() + writeSkew
   });
@@ -1473,6 +1579,8 @@ try {
    */
   let unserveBeforeWrite: PocketRouteId | null = null;
   let unserveAfterBlocked = false;
+  /** PHASE 377 (SD3): every write main's handler handed the write path, so a refusal before it is told apart. */
+  let writePathCalls = 0;
   let blockedComposed = 0;
 
   // THE HOST'S OWN COMPOSITION (`ipc.ts`), spelled here because the host
@@ -1483,6 +1591,8 @@ try {
     shuttingDown: () => false,
     // PHASE 333.12: the one served set, as the host hands its own.
     routeServed,
+    // PHASE 377 (D8): and per device, as the host asks it.
+    deviceServes,
     pairingWindowOpen: () => pairing.windowOpen(),
     // RESEARCH 136 (Phase 316.5): the host adds `alerts: true` to a pending
     // answer when the Mac can send. Here the arm decides it, as the host's
@@ -1502,10 +1612,11 @@ try {
       pairedAsked.push({ id, answer });
       return answer;
     },
-    answer: async (route: PocketRoute, query, closing) => {
+    // PHASE 377 (D9): the verified id, handed LAST to every read.
+    answer: async (route: PocketRoute, query, closing, phoneId) => {
       switch (route.id) {
         case 'blocked': {
-          const composed = routes.blocked();
+          const composed = routes.blocked(phoneId);
           blockedComposed += 1;
           // PHASE 333.12 (PR6): withdrawn after the answer is composed.
           if (unserveAfterBlocked) {
@@ -1516,17 +1627,17 @@ try {
         }
         case 'session': {
           const id = query.get('id');
-          return id === null ? null : await routes.session(id);
+          return id === null ? null : await routes.session(id, phoneId);
         }
         case 'turns': {
           const id = query.get('id');
-          return id === null ? null : await routes.turns(id, { limit: query.get('limit'), from: query.get('from'), to: query.get('to') });
+          return id === null ? null : await routes.turns(id, { limit: query.get('limit'), from: query.get('from'), to: query.get('to') }, phoneId);
         }
         case 'sessions': {
           // PHASE 316.7: the whole query goes to the shipping composer, as in
           // ipc.ts; an arm may take its phone out of the store after the answer
           // is composed, which is a Remove landing between verify and answer.
-          lastSessions = routes.sessions(query);
+          lastSessions = routes.sessions(query, phoneId);
           if (removeAfterSessions !== null) {
             const gone = removeAfterSessions;
             removeAfterSessions = null;
@@ -1537,10 +1648,10 @@ try {
         case 'screen':
           // PHASE 337: the whole query and refusal 1's `closing` go to the
           // shipping composer, as in ipc.ts.
-          return routes.screen(query, closing);
+          return routes.screen(query, closing, phoneId);
         case 'scrollback':
           // PHASE 337.1: the same, for one page of the Screen's history.
-          return routes.scrollback(query, closing);
+          return routes.scrollback(query, closing, phoneId);
         case 'pair':
           return null;
         case 'end':
@@ -1555,6 +1666,7 @@ try {
       }
     },
     write: async (route, body, verifiedPhone, door) => {
+      writePathCalls += 1;
       if (removeBeforeWrite !== null) {
         const gone = removeBeforeWrite;
         removeBeforeWrite = null;
@@ -3406,7 +3518,8 @@ try {
             return v.ok ? { ok: true, phoneId: v.phone.id } : { ok: false, reason: v.reason };
           },
           stillPaired: (id) => phones.some((p) => p.id === id),
-          answer: async (route, query) => (route.id === 'sessions' ? routes.sessions(query) : null)
+          deviceServes,
+          answer: async (route, query, _closing, phoneId) => (route.id === 'sessions' ? routes.sessions(query, phoneId) : null)
         });
         const timestamp = String(Date.now());
         const nonce = randomBytes(12).toString('hex');
@@ -4341,6 +4454,299 @@ try {
         record('RNH12', 'the log: lines for the renames, naming no typed or refused name and no write id', 'rename-lines-many-names-clean', `${renameLines > 0 ? 'rename-lines' : 'NO-RENAME-LINE'}-${findable.length >= 50 ? 'many' : 'few'}-names-${leaked.length === 0 ? 'clean' : `LEAKED ${String(leaked.length)}: ${leaked[0]?.slice(0, 80) ?? ''}`}`, '§4.2 step 3, G1: the one line a write gets is the door’s, its verb and its outcome word and the session id; a name a phone typed is logged nowhere.');
       }
       await serveNow(launchSet);
+    }
+
+    // -----------------------------------------------------------------------
+    // PHASE 377 (build/p377/SPEC.md §7.4): A DEVICE HELD TO ONE PROJECT AND ONE
+    // LEVEL. Two scoped devices are paired the honest way and then given a
+    // scope in THIS client's in-memory phones (no shipping path writes one,
+    // D16): one at `read`, one at `read-write`, both on the Claude Code
+    // sessions of `/p377/shared`. Every arm on its reason or bytes AND on what
+    // the recording fake was handed: an act counts only on a real id.
+    // -----------------------------------------------------------------------
+    {
+      const SD_PROJECT = '/p377/shared';
+      const listedBefore = listed;
+      const servedBefore = served;
+      const serveNow = async (next: readonly PocketRouteId[]): Promise<void> => {
+        served = next;
+        bind.updatePocketDoor({ routes: served });
+        await new Promise((resolve) => setImmediate(resolve));
+      };
+      const sdSession = (id: string, agent: Session['agent'], status: SessionStatus, projectPath: string, extra: Partial<Session> = {}): Session =>
+        aSession(id, id.replace('ses_', ''), status, { agent, projectPath, cwd: projectPath, ...extra });
+      const FAR = { machine: { id: 'm1', label: 'Mac Pro' } as Session['machine'] };
+      const GONE = { machineGone: { label: 'Mac Pro', lastStatus: 'idle' as SessionStatus, lastSeenAt: T0, forgottenAt: T0 + 1 } };
+      /** Inside the scope: Claude Code, this Mac, its project. */
+      const IN_SCOPE = ['ses_sd_in', 'ses_sd_in_ask', 'ses_sd_in_ended'];
+      /** Outside it, each one way: a shell and a Codex there, Claude Code in another project, on another machine, on a machine gone. */
+      const OUTSIDE = ['ses_sd_shell', 'ses_sd_codex', 'ses_sd_other', 'ses_sd_far', 'ses_sd_gone'];
+      const NOBODY_ID = 'ses_sd_nobody';
+      listed = [
+        ...listedBefore,
+        sdSession('ses_sd_in', 'claude', 'idle', SD_PROJECT),
+        sdSession('ses_sd_in_ask', 'claude', 'needs_input', SD_PROJECT),
+        sdSession('ses_sd_in_ended', 'claude', 'exited', SD_PROJECT),
+        sdSession('ses_sd_shell', 'shell', 'idle', SD_PROJECT),
+        sdSession('ses_sd_codex', 'codex', 'idle', SD_PROJECT),
+        sdSession('ses_sd_other', 'claude', 'idle', '/p377/other'),
+        sdSession('ses_sd_far', 'claude', 'idle', SD_PROJECT, FAR),
+        sdSession('ses_sd_gone', 'claude', 'idle', SD_PROJECT, GONE)
+      ];
+      // The shipping paste acts only on a row its core lists, so the in-scope
+      // session is one of them; taken out again at the end of the block.
+      pasteRows.push(sdSession('ses_sd_in', 'claude', 'idle', SD_PROJECT));
+      await serveNow(servedRoutesOf(pocketRouteIds(), pocketRouteIds()));
+
+      const sdR = await allowAnother('a device held to read');
+      const sdW = await allowAnother('a device held to read and write');
+      const scopeOf = (level: PocketDeviceScope['level']): PocketDeviceScope => ({ project: SD_PROJECT, level, agent: 'claude' });
+      /** Give a stored row a scope, or take it away (undefined), in the verifier's in-memory phones alone. */
+      const holdRow = (phone: Phone, scope: PocketDeviceScope | undefined): void => {
+        phones = phones.map((p) => {
+          if (p.id !== phone.fields.id) return p;
+          const { scope: _old, ...rest } = p;
+          return scope === undefined ? rest : { ...rest, scope };
+        });
+      };
+      holdRow(sdR, scopeOf('read'));
+      holdRow(sdW, scopeOf('read-write'));
+
+      const idsOf = (answer: Answer): string[] => {
+        const b = bodyOf(answer) as { rows?: { sessionId: string }[]; others?: { sessionId: string }[] };
+        return [...(b.rows ?? []), ...(b.others ?? [])].map((r) => r.sessionId);
+      };
+      const within = (ids: readonly string[]): boolean => ids.every((id) => IN_SCOPE.includes(id));
+      const sortedJson = (ids: readonly string[]): string => JSON.stringify([...ids].sort());
+      const realHanded = (from: number): { verb: string; sessionId: string }[] =>
+        handed.slice(from).filter((h) => h.sessionId !== POCKET_NO_SESSION);
+
+      // Bodies, as the phone writes them (sorted keys).
+      const QID = '0123456789abcdef-12';
+      const KQID = '0123456789abcdef-3';
+      const PTURN = '0123456789abcdef-1';
+      const PROJECT_ID = '0f8a5d2e-4b1c-4e7a-9c3d-2a6b8e1f0c94';
+      const bodyFor = (verb: string, session: string, write: string): Buffer => {
+        const shapes: Record<string, Record<string, unknown>> = {
+          end: { batch: false, session, write },
+          choose: { mark: 'a1b2c3d4e5f6', marker: '1', question: QID, session, write },
+          say: { session, text: 'hello from the held device', write },
+          keys: { dialog: null, keys: [{ t: 'ls' }], session, turn: KQID, write },
+          paste: { dialog: null, session, text: 'echo held', turn: PTURN, write },
+          start: { agent: 'claude', project: PROJECT_ID, write },
+          remove: { session, write },
+          rename: { name: 'held-name', session, write }
+        };
+        return Buffer.from(JSON.stringify(shapes[verb]), 'utf8');
+      };
+      const WRITE_VERBS = ['end', 'choose', 'say', 'keys', 'start', 'remove', 'paste', 'rename'] as const;
+      const writeOf = (phone: Phone, verb: string, session: string, over?: Phone): Promise<Answer> =>
+        writeAs(phone, `/v1/${verb}`, bodyFor(verb, session, writeId()), over === undefined ? {} : { over });
+
+      // SD1. Lists: only the scope's rows, under every word and filter, and the phone sees all.
+      {
+        const shapes: string[] = [];
+        for (const show of POCKET_SESSIONS_SHOW) for (const group of POCKET_SESSIONS_GROUP) for (const sort of POCKET_SESSIONS_SORT) {
+          const base = `show=${show}&group=${group}&sort=${sort}`;
+          shapes.push(base, `${base}&agent=claude`, `${base}&agent=codex`, `${base}&agent=shell`, `${base}&machine=m1`, `${base}&machine=${LOCAL_MACHINE_ID}`);
+        }
+        const wider: string[] = [];
+        for (const q of shapes) {
+          const answer = await signedAsk(sdR, `/v1/sessions?${q}`);
+          const b = bodyOf(answer) as { total?: number };
+          if (verdict(answer) !== 'ok' || !within(idsOf(answer)) || (b.total ?? 0) > IN_SCOPE.length) wider.push(`${q}:${verdict(answer)}:${idsOf(answer).join(',')}`);
+        }
+        record('SD1a', `a read device lists /v1/sessions under ${String(shapes.length)} shapes, every Show, Group, Sort, agent and machine`, `ok-${String(shapes.length)}-within`, wider.length === 0 ? `ok-${String(shapes.length)}-within` : `WIDER ${String(wider.length)}: ${wider[0] ?? ''}`, 'D9, entry item 4: the list keeps only the scope’s sessions whatever agent or machine the query names, and its total counts no session it cannot see.');
+        const all = await signedAsk(sdR, '/v1/sessions?show=all&group=none&sort=recent');
+        record('SD1b', 'and with show=all it lists exactly its project’s Claude Code sessions on this Mac', sortedJson(IN_SCOPE), verdict(all) === 'ok' ? sortedJson(idsOf(all)) : verdict(all), 'a shell, a Codex session, another project and another machine are each outside, and every session inside is there.');
+        const phoneAll = await signedAsk(good, '/v1/sessions?show=all&group=none&sort=recent');
+        record('SD1c', 'the phone over the same door still sees every session', sortedJson(listed.map((s) => s.id)), verdict(phoneAll) === 'ok' ? sortedJson(idsOf(phoneAll)) : verdict(phoneAll), 'a device with no scope is a phone, answered exactly as today.');
+        const blocked = await signedAsk(sdR, '/v1/blocked');
+        const phoneBlocked = await signedAsk(good, '/v1/blocked');
+        record('SD1d', 'its /v1/blocked holds only its scope, where the phone’s holds the rest', 'ok-within-phone-wider', `${verdict(blocked)}-${within(idsOf(blocked)) ? 'within' : `WIDER ${idsOf(blocked).join(',')}`}-${idsOf(phoneBlocked).some((id) => !IN_SCOPE.includes(id)) ? 'phone-wider' : 'phone-narrow'}`, 'the main list is a read like the others: its rows and its others are the scope’s.');
+      }
+
+      // SD2. A session outside the scope is an id nobody has, on every read keyed by id.
+      {
+        const SB = 'from=100&count=108&depth=3000&wrap=8&keep=bottom';
+        const reads = (id: string): [string, string][] => [
+          ['session', `/v1/session?id=${id}`],
+          ['turns', `/v1/turns?id=${id}&limit=2`],
+          ['screen', `/v1/screen?id=${id}`],
+          ['scrollback', `/v1/scrollback?id=${id}&${SB}`]
+        ];
+        const control: string[] = [];
+        for (const [route, target] of reads('ses_sd_in')) control.push(`${route}:${verdict(await signedAsk(sdR, target))}`);
+        record('SD2a', 'the control: the four reads of a session inside the scope', 'session:ok,turns:ok,screen:ok,scrollback:ok', control.join(','), 'the refusals below are about the scope, not a door that refuses these reads.');
+        const screensBefore = screenAsks.length;
+        const pagesBefore = pageAsks.length;
+        const eventsBefore = events.length;
+        const answers = new Set<string>();
+        const odd: string[] = [];
+        for (const id of [...OUTSIDE, NOBODY_ID]) {
+          for (const [route, target] of reads(id)) {
+            const answer = await signedAsk(sdR, target);
+            const word = `${String(answer.status)}:${JSON.stringify(answer.body)}`;
+            answers.add(word);
+            if (verdict(answer) !== 'refused-404' || answer.body !== '') odd.push(`${route}/${id}:${verdict(answer)}`);
+          }
+        }
+        const asked = screenAsks.length - screensBefore + pageAsks.length - pagesBefore + events.slice(eventsBefore).filter((e) => OUTSIDE.some((id) => e.endsWith(`:${id}`))).length;
+        record('SD2b', `${String((OUTSIDE.length + 1) * 4)} reads of a shell, a Codex session, another project, another machine, a machine gone and an id nobody has`, 'one-answer-404-nobody-never-asked', `${answers.size === 1 ? 'one-answer' : `${String(answers.size)}-ANSWERS`}-${odd.length === 0 ? '404-nobody' : `ODD ${odd.join(' ')}`}-${asked === 0 ? 'never-asked' : `ASKED ${String(asked)}`}`, 'entry item 4: a session outside the scope gets the very answer an id nobody has gets, and no reader is asked about it, so the device cannot tell the two apart.');
+        record('SD2c', 'the phone reads the same Claude Code session of another project', 'ok', verdict(await signedAsk(good, '/v1/session?id=ses_sd_other')), 'the control: the session exists; the 404 above is the scope’s.');
+      }
+
+      // SD3. A read device: each of the eight writes, well formed, inside its scope: 404 route, nothing acted.
+      {
+        const handedFrom = handed.length;
+        const reachedBefore = actsReached;
+        const pathBefore = writePathCalls;
+        const mainBefore = mainRequests;
+        const got: string[] = [];
+        for (const verb of WRITE_VERBS) got.push(`${verdict(await writeOf(sdR, verb, 'ses_sd_in'))}:${lastVerify}`);
+        const all404 = got.every((g) => g === 'refused-404:ok');
+        record('SD3', 'a read device writes each of the eight writes on a session inside its scope', 'refused-404:ok x8-main-asked-path0-0-acts', `${all404 ? 'refused-404:ok x8' : got.join(',')}-${mainRequests - mainBefore === 8 ? 'main-asked' : `main ${String(mainRequests - mainBefore)}`}-path${String(writePathCalls - pathBefore)}-${String(handed.length - handedFrom + actsReached - reachedBefore)}-acts`, 'D7, D8: Read is the six reads; main refuses every write route for that device after the signature, the 404 a route this Mac does not have gets, and nothing reaches a verb.');
+      }
+
+      // SD4. A read-and-write device: choose, say, keys and paste inside: once each, on the real id.
+      {
+        const handedFrom = handed.length;
+        const typedBefore = tmuxNow().typed;
+        const got: string[] = [];
+        for (const verb of ['choose', 'say', 'keys', 'paste']) got.push(`${verb}:${said(await writeOf(sdW, verb, 'ses_sd_in'))}`);
+        const onReal = handed.slice(handedFrom).map((h) => `${h.verb}:${h.sessionId}`);
+        record('SD4', 'a read-and-write device presses, says, types and pastes on a session inside its scope', 'choose:200:done,say:200:done,keys:200:done,paste:200:done-real-4-typed1', `${got.join(',')}-${JSON.stringify(onReal) === JSON.stringify(['choose:ses_sd_in', 'say:ses_sd_in', 'keys:ses_sd_in', 'paste:ses_sd_in']) ? 'real-4' : `HANDED ${onReal.join(',')}`}-typed${String(tmuxNow().typed - typedBefore)}`, 'D7: Read and write adds the four that answer and type; each reaches the verb once with the session’s own id, through the scoped set.');
+      }
+
+      // SD5. The same four outside the scope: the verb is handed the id nobody has, never the real id.
+      {
+        const handedFrom = handed.length;
+        const reachedBefore = actsReached;
+        const typedBefore = tmuxNow().typed;
+        const got = new Set<string>();
+        for (const id of OUTSIDE) for (const verb of ['choose', 'say', 'keys', 'paste']) got.add(said(await writeOf(sdW, verb, id)));
+        const sent = handed.slice(handedFrom);
+        record('SD5', `a read-and-write device writes the four on ${String(OUTSIDE.length)} sessions outside its scope`, `200:refused:gone-handed${String(OUTSIDE.length * 4)}-none-real-0-acts-typed0`, `${[...got].join('/')}-handed${String(sent.length)}-${realHanded(handedFrom).length === 0 ? 'none-real' : `REAL ${realHanded(handedFrom).map((h) => h.sessionId).join(',')}`}-${String(actsReached - reachedBefore)}-acts-typed${String(tmuxNow().typed - typedBefore)}`, 'D10: the scoped writes hand the phone’s own verb the id nobody has, so it answers Session not found. in its own order and acts on nothing.');
+        // The paste verb is shipping code here, so its answer to a session
+        // outside the scope can be held to its answer to an id nobody has.
+        const outside = bodyOf(await writeOf(sdW, 'paste', 'ses_sd_other'));
+        const nobody = bodyOf(await writeOf(wA, 'paste', NOBODY_ID));
+        const strip = (b: Record<string, unknown>): string => JSON.stringify({ ...b, write: '' });
+        record('SD5b', 'its paste outside the scope answers what a phone’s paste of an id nobody has answers, but for the write id', strip(nobody), strip(outside), 'D10: the same bytes, so the device cannot tell a session it may not see from one that does not exist.');
+      }
+
+      // SD6. A read-and-write device: end, start, remove and rename, inside and outside: 404 route.
+      {
+        const handedFrom = handed.length;
+        const reachedBefore = actsReached;
+        const removedBefore = removed.length;
+        const renamedBefore = renamed.length;
+        const pathBefore = writePathCalls;
+        const got: string[] = [];
+        for (const verb of ['end', 'remove', 'rename']) for (const id of ['ses_sd_in', 'ses_sd_other']) got.push(verdict(await writeOf(sdW, verb, id)));
+        got.push(verdict(await writeOf(sdW, 'start', 'ses_sd_in')));
+        record('SD6', 'a read-and-write device ends, starts, removes and renames, inside and outside its scope', 'refused-404x7-path0-0-acts', `${got.every((g) => g === 'refused-404') ? 'refused-404x7' : got.join(',')}-path${String(writePathCalls - pathBefore)}-${String(handed.length - handedFrom + actsReached - reachedBefore + removed.length - removedBefore + renamed.length - renamedBefore)}-acts`, 'his ruling, “leave those out”: no level serves start, end, remove or rename.');
+      }
+
+      // SD7. A query widened every way the parser takes: nothing added, refusals as for a phone.
+      {
+        const widened = [
+          'agent=claude&machine=m1',
+          `agent=claude&machine=${LOCAL_MACHINE_ID}`,
+          'machine=m1',
+          'agent=codex',
+          'show=all&agent=shell',
+          'show=all&machine=m1&agent=claude&sort=name',
+          'show=all',
+          'agent=nobody-here',
+          'project=%2Fp313%2Fproject',
+          'show=all&project=%2Fp377%2Fother'
+        ];
+        const odd: string[] = [];
+        for (const q of widened) {
+          const held = await signedAsk(sdR, `/v1/sessions?${q}`);
+          const phone = await signedAsk(good, `/v1/sessions?${q}`);
+          if (verdict(held) !== verdict(phone) || !within(idsOf(held))) odd.push(`${q}:${verdict(held)}/${verdict(phone)}:${idsOf(held).join(',')}`);
+        }
+        record('SD7', `${String(widened.length)} widened queries: the held device’s refusals are the phone’s and its rows its scope’s`, 'same-refusals-within', odd.length === 0 ? 'same-refusals-within' : `ODD ${String(odd.length)}: ${odd[0] ?? ''}`, 'entry item 2: no query from the device can widen its scope, and nothing in how it is refused tells it more than a phone is told.');
+      }
+
+      // SD8. Each signature over the other's connection: channel, as today.
+      {
+        const one = `${verdict(await signedAsk(good, '/v1/sessions', { over: sdR }))}:${lastVerify}`;
+        const two = `${verdict(await signedAsk(sdR, '/v1/sessions', { over: good }))}:${lastVerify}`;
+        const handedFrom = handed.length;
+        const three = `${verdict(await writeOf(wA, 'keys', 'ses_sd_in', sdW))}:${lastVerify}`;
+        const four = `${verdict(await writeOf(sdW, 'keys', 'ses_sd_in', wA))}:${lastVerify}`;
+        record('SD8', 'the phone signs over the held device’s connection and the held device over the phone’s, read and write', 'refused-404:channel x4-0', `${[one, two, three, four].every((g) => g === 'refused-404:channel') ? 'refused-404:channel x4' : [one, two, three, four].join(',')}-${String(handed.length - handedFrom)}`, 'research 132 §9 condition 3: a signature is the device whose key holds the connection, so a held device never borrows a phone’s reach.');
+      }
+
+      // SD9. A phone's write in flight on a session the held device cannot see: never `busy` to it.
+      {
+        const release = holding();
+        const reachedBefore = actsReached;
+        const phoneWrite = writeOf(wA, 'keys', 'ses_sd_far');
+        await until(() => actsReached > reachedBefore);
+        const heldWrite = await writeOf(sdW, 'keys', 'ses_sd_far');
+        const otherPhone = await writeOf(wB, 'keys', 'ses_sd_far');
+        release();
+        const phoneAnswer = await phoneWrite;
+        record('SD9', 'the phone types on a far session and holds it; the held device and a second phone write it', '200:done/200:refused:gone/200:busy', `${said(phoneAnswer)}/${said(heldWrite)}/${said(otherPhone)}`, 'D12: the session claim is made only for a session the device sees, so a phone’s write in flight never tells a held device the session exists; the second phone, which sees it, is busy as today.');
+      }
+
+      // SD10. The held device removed while its screen poll is held: unpaired.
+      {
+        let release = (): void => undefined;
+        screenHold = { kind: 'release', promise: new Promise<void>((resolve) => { release = resolve; }) };
+        const before = screenAsks.length;
+        const asksFrom = pairedAsked.length;
+        const held = signedAsk(sdR, `/v1/screen?id=ses_sd_in&since=${SCREEN_REV}`);
+        await until(() => screenAsks.length > before);
+        const kept = phones;
+        phones = phones.filter((p) => p.id !== sdR.fields.id);
+        release();
+        const answer = await held;
+        screenHold = { kind: 'none' };
+        const ask = pairedAsked.slice(asksFrom).filter((a) => a.id === sdR.fields.id).pop();
+        phones = kept;
+        record('SD10', 'a held device removed while its screen poll waits', 'refused-404-nobody-unpaired', `${verdict(answer)}-${answer.body === '' ? 'nobody' : 'BODY'}-${ask === undefined ? 'never-asked' : ask.answer ? 'still-paired' : 'unpaired'}`, 'refusal 7 asks the device again after its read is composed, so his Remove wins over a held device’s poll as it does over a phone’s.');
+      }
+
+      // SD11. The level lowered while a keys write reads: refused stopped, no keystroke.
+      {
+        const release = holding();
+        const reachedBefore = actsReached;
+        const keyedFrom = keyed.length;
+        const inFlight = writeOf(sdW, 'keys', 'ses_sd_in');
+        await until(() => actsReached > reachedBefore);
+        holdRow(sdW, scopeOf('read'));
+        release();
+        const answer = await inFlight;
+        holdRow(sdW, scopeOf('read-write'));
+        const typed = keyed.slice(keyedFrom).filter((k) => k.still).length;
+        record('SD11', 'a held device’s level lowered to read while its keys write reads', '200:refused:stopped-0-keystrokes', `${said(answer)}-${String(typed)}-keystrokes`, 'D8: the write path asks the device’s own level again in the `still` every verb asks last, so a lowering lands before a key is typed.');
+      }
+
+      // SD12. A session moved out of the project while a held poll waits: 404.
+      {
+        let release = (): void => undefined;
+        screenHold = { kind: 'release', promise: new Promise<void>((resolve) => { release = resolve; }) };
+        const before = screenAsks.length;
+        const held = signedAsk(sdR, `/v1/screen?id=ses_sd_in&since=${SCREEN_REV}`);
+        await until(() => screenAsks.length > before);
+        const kept = listed;
+        listed = listed.map((s) => (s.id === 'ses_sd_in' ? { ...s, projectPath: '/p377/elsewhere', cwd: '/p377/elsewhere' } : s));
+        release();
+        const answer = await held;
+        screenHold = { kind: 'none' };
+        const phoneSees = verdict(await signedAsk(good, '/v1/session?id=ses_sd_in'));
+        listed = kept;
+        record('SD12', 'a session moved out of the project while a held device’s screen poll waits', 'refused-404-nobody-phone-ok', `${verdict(answer)}-${answer.body === '' ? 'nobody' : 'BODY'}-phone-${phoneSees}`, 'D15: the scope’s list is read fresh after the hold, so a session that left it is answered as an id nobody has, while it still exists for the phone.');
+      }
+
+      pasteRows.splice(pasteRows.findIndex((s) => s.id === 'ses_sd_in'), 1);
+      listed = listedBefore;
+      await serveNow(servedBefore);
     }
 
     phones = phonesBefore;

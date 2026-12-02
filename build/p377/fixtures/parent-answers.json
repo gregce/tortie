@@ -1,0 +1,78 @@
+[gmux-pocket] the phone's end: refused {"session":"no-such-session-0"}
+[gmux-pocket] the phone's choose: refused {"session":"no-such-session-0"}
+[gmux-pocket] the phone's say: refused {"session":"no-such-session-0"}
+[gmux-pocket] the phone's say: refused {"session":"no-such-session-0"}
+[gmux-pocket] the phone's keys: refused {"session":"no-such-session-0"}
+[gmux-pocket] the phone's paste: refused {"session":"no-such-session-0"}
+[gmux-pocket] the phone's remove: refused {"session":"no-such-session-0"}
+[gmux-pocket] the phone's rename: refused {"session":"no-such-session-0"}
+{
+ "GET /v1/blocked": {
+  "status": 200,
+  "body": "{\"rows\":[{\"sessionId\":\"s-claude-p2\",\"name\":\"name-s-claude-p2\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Agent claude\",\"statusLabel\":\"needs_input\",\"statusTitle\":\"Needs_input\",\"statusDot\":\"dot\",\"question\":null,\"choices\":[],\"blockedSince\":1799999940000,\"seenAtWake\":false,\"ageText\":\"1m\",\"end\":{\"state\":\"none\"}}],\"others\":[{\"sessionId\":\"s-claude-far\",\"name\":\"name-s-claude-far\",\"project\":\"p1\",\"machine\":\"far\",\"agent\":\"claude\",\"agentLabel\":\"Agent claude\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"dot\",\"question\":null,\"choices\":[],\"blockedSince\":1799996400000,\"seenAtWake\":false,\"ageText\":\"1h\",\"end\":{\"state\":\"none\"}},{\"sessionId\":\"s-claude-p1\",\"name\":\"name-s-claude-p1\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Agent claude\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"dot\",\"question\":null,\"choices\":[],\"blockedSince\":1799996400000,\"seenAtWake\":false,\"ageText\":\"1h\",\"end\":{\"state\":\"none\"}},{\"sessionId\":\"s-codex-p1\",\"name\":\"name-s-codex-p1\",\"project\":\"p1\",\"machine\":null,\"agent\":\"codex\",\"agentLabel\":\"Agent codex\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"dot\",\"question\":null,\"choices\":[],\"blockedSince\":1799996400000,\"seenAtWake\":false,\"ageText\":\"1h\",\"end\":{\"state\":\"none\"}},{\"sessionId\":\"s-shell-p1\",\"name\":\"name-s-shell-p1\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"Agent shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"dot\",\"question\":null,\"choices\":[],\"blockedSince\":1799996400000,\"seenAtWake\":false,\"ageText\":\"1h\",\"end\":{\"state\":\"none\"}}],\"othersOmitted\":0,\"at\":1800000000000,\"emptyLine\":\"Nothing needs you.\",\"ageNote\":\"\"}"
+ },
+ "GET /v1/sessions": {
+  "status": 200,
+  "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"s-claude-p1\",\"name\":\"name-s-claude-p1\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"1h old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}},{\"sessionId\":\"s-codex-p1\",\"name\":\"name-s-codex-p1\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"1h old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}},{\"sessionId\":\"s-shell-p1\",\"name\":\"name-s-shell-p1\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"1h old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}},{\"sessionId\":\"s-claude-far\",\"name\":\"name-s-claude-far\",\"group\":1,\"machine\":\"far\",\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"1h old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}},{\"sessionId\":\"s-claude-p2\",\"name\":\"name-s-claude-p2\",\"group\":2,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Needs_input\",\"ageText\":\"1m\",\"waiting\":true,\"question\":null,\"end\":{\"state\":\"none\"}}],\"groups\":[{\"id\":\"s-mYgPJRVEWrhLDr\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"LHNZHgn9zaR4oaHK\",\"label\":\"p1\",\"machine\":\"far\",\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"f8HNHnlG8jsobYuw\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":true,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Agent claude\"},{\"id\":\"codex\",\"label\":\"Agent codex\"},{\"id\":\"shell\",\"label\":\"Agent shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null},{\"id\":\"m1\",\"label\":\"far\"}],\"total\":5,\"omitted\":0,\"at\":1800000000000,\"ageNote\":\"\"}"
+ },
+ "GET /v1/sessions agent=codex": {
+  "status": 200,
+  "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"codex\",\"machine\":null},\"rows\":[{\"sessionId\":\"s-codex-p1\",\"name\":\"name-s-codex-p1\",\"group\":0,\"machine\":null,\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"1h old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}}],\"groups\":[{\"id\":\"s-mYgPJRVEWrhLDr\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Agent claude\"},{\"id\":\"codex\",\"label\":\"Agent codex\"},{\"id\":\"shell\",\"label\":\"Agent shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null},{\"id\":\"m1\",\"label\":\"far\"}],\"total\":5,\"omitted\":0,\"at\":1800000000000,\"ageNote\":\"\"}"
+ },
+ "GET /v1/sessions machine=m1": {
+  "status": 200,
+  "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":\"m1\"},\"rows\":[{\"sessionId\":\"s-claude-far\",\"name\":\"name-s-claude-far\",\"group\":0,\"machine\":\"far\",\"statusDot\":\"dot\",\"statusTitle\":\"Idle\",\"ageText\":\"1h old\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}}],\"groups\":[{\"id\":\"LHNZHgn9zaR4oaHK\",\"label\":\"p1\",\"machine\":\"far\",\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Agent claude\"},{\"id\":\"codex\",\"label\":\"Agent codex\"},{\"id\":\"shell\",\"label\":\"Agent shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null},{\"id\":\"m1\",\"label\":\"far\"}],\"total\":5,\"omitted\":0,\"at\":1800000000000,\"ageNote\":\"\"}"
+ },
+ "GET /v1/session unknown": {
+  "status": 404,
+  "body": null
+ },
+ "GET /v1/turns unknown": {
+  "status": 404,
+  "body": null
+ },
+ "GET /v1/screen unknown": {
+  "status": 404,
+  "body": null
+ },
+ "GET /v1/scrollback unknown": {
+  "status": 404,
+  "body": null
+ },
+ "POST /v1/end unknown": {
+  "status": 200,
+  "body": "{\"verb\":\"end\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+ },
+ "POST /v1/choose unknown": {
+  "status": 200,
+  "body": "{\"verb\":\"choose\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+ },
+ "POST /v1/say unknown": {
+  "status": 200,
+  "body": "{\"verb\":\"say\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+ },
+ "POST /v1/say unknown empty text": {
+  "status": 200,
+  "body": "{\"verb\":\"say\",\"write\":\"ffffffffffffffffffffffffffffffff\",\"outcome\":\"refused\",\"reason\":\"empty\",\"sentence\":\"There is no message to send.\"}"
+ },
+ "POST /v1/keys unknown": {
+  "status": 200,
+  "body": "{\"verb\":\"keys\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+ },
+ "POST /v1/paste unknown": {
+  "status": 200,
+  "body": "{\"verb\":\"paste\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+ },
+ "POST /v1/remove unknown": {
+  "status": 200,
+  "body": "{\"verb\":\"remove\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+ },
+ "POST /v1/keys unknown bad name": {
+  "status": 200,
+  "body": "{\"verb\":\"keys\",\"write\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"outcome\":\"refused\",\"reason\":\"malformed\",\"sentence\":\"Your Mac could not read that request. Nothing was done.\"}"
+ },
+ "POST /v1/rename unknown": {
+  "status": 200,
+  "body": "{\"verb\":\"rename\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\",\"name\":null}"
+ }
+}

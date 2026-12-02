@@ -62,6 +62,7 @@ const {
   KEYS_LOG_QUIET_MS,
   parseEndBody,
   parseKeysBody,
+  phoneWriteDevice,
   POCKET_WRITE_LEDGER_MAX,
   POCKET_WRITE_LEDGER_MS,
   POCKET_WRITE_LEDGER_PER_PHONE
@@ -198,10 +199,12 @@ function rig(over: { writes?: false } = {}): Rig {
       return self.served.has(id);
     },
     now: () => self.clock,
-    ...(over.writes === false
-      ? {}
-      : {
-          writes: {
+    // Phase 377 (build/p377/SPEC.md D11): a phone's device over these writes.
+    device: () =>
+      phoneWriteDevice(
+        over.writes === false
+          ? undefined
+          : {
             end: (input: { sessionId: string; batch: boolean }) => {
               self.asked.push('end');
               self.ends.push(input);
@@ -244,7 +247,7 @@ function rig(over: { writes?: false } = {}): Rig {
               return { outcome: 'failed', sentence: 'not in this test' };
             }
           }
-        })
+      )
   };
   (self as { handle: Rig['handle'] }).handle = createPocketWriteHandler(deps);
   return self;
@@ -413,13 +416,13 @@ describe('step 4, the last check, then the act with nothing between', () => {
         return true;
       },
       routeServed: () => true,
-      writes: {
+      device: () => phoneWriteDevice({
         ...doneWrites,
         end: async () => {
           seenAtAct = flipped;
           return { outcome: 'done' };
         }
-      }
+      })
     };
     const handle = createPocketWriteHandler(deps);
     await handle(END, endBody('s1', wid(1)), 'phone-a', OPEN);
@@ -835,7 +838,7 @@ describe('Phase 318, steps 4 to 6: the last check, `still`, the act and the outc
           return true;
         },
         routeServed: () => true,
-        writes: {
+        device: () => phoneWriteDevice({
           ...doneWrites,
           choose: async () => {
             seenAtAct = flipped;
@@ -845,7 +848,7 @@ describe('Phase 318, steps 4 to 6: the last check, `still`, the act and the outc
             seenAtAct = flipped;
             return { outcome: 'done' };
           }
-        }
+        })
       });
       const body = route === CHOOSE ? chooseBody('s1', wid(1)) : sayBody('s1', wid(1));
       await handle(route, body, 'phone-a', OPEN);
@@ -918,13 +921,13 @@ describe('Phase 318, steps 4 to 6: the last check, `still`, the act and the outc
         return paired.has(phone);
       },
       routeServed: () => true,
-      writes: {
+      device: () => phoneWriteDevice({
         ...doneWrites,
         say: async (_input, still) => {
           handed = still;
           return { outcome: 'done' };
         }
-      }
+      })
     });
     await handle(SAY, sayBody('s1', wid(1)), 'phone-z', OPEN);
     asked.length = 0;

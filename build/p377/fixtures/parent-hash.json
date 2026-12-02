@@ -1,0 +1,60 @@
+{
+ "why": "Phase 377 (build/p377/SPEC.md §0.1 item 5, §2.1, D5, row A1): the door fields below, hashed, read as text and drawn as lines by the parent fa76ffd4 (hash-at.mts, sb.sh, exit 0 at the parent and at this tree before any change, outputs byte-identical). A store with no scoped row must hash and draw exactly this.",
+ "fields": {
+  "funnelProgram": "/Applications/Tailscale.app/Contents/MacOS/Tailscale",
+  "tailnet": "example.ts.net",
+  "publicName": "mac.example.ts.net",
+  "publicPort": 8443,
+  "bindAtLaunch": true,
+  "routes": [
+   "blocked",
+   "choose",
+   "end",
+   "keys",
+   "pair",
+   "say",
+   "screen",
+   "scrollback",
+   "session",
+   "sessions",
+   "turns"
+  ],
+  "phones": [
+   {
+    "id": "p377phone10000000000000000000000",
+    "label": "Phone 1",
+    "signingKey": "sign1",
+    "exchangeKey": "xchg1",
+    "clientKey": "client1",
+    "pushToken": "",
+    "pushEnvironment": ""
+   },
+   {
+    "id": "p377phone20000000000000000000000",
+    "label": "Phone 2",
+    "signingKey": "sign2",
+    "exchangeKey": "xchg2",
+    "clientKey": "client2",
+    "pushToken": "abababababababababababababababababababababababababababababababab",
+    "pushEnvironment": "development"
+   }
+  ],
+  "pushAlerts": true
+ },
+ "hash": "ad177978dc497e48032b185957788339f2cf6be9dab6bbd82633adb83c0ed6ca",
+ "emptyHash": "82727952298e2f78ed5d4ee87120a996754d5a666f5cc9dd05894b7892100f2d",
+ "algorithm": "sha256-pocket-exec-v3",
+ "textLength": 599,
+ "text": "sha256-pocket-exec-v3\n[[\"id\",\"pocket:door\"],[\"bindAtLaunch\",true],[\"funnelProgram\",\"/Applications/Tailscale.app/Contents/MacOS/Tailscale\"],[\"phones\",[[\"p377phone10000000000000000000000\",\"Phone 1\",\"sign1\",\"xchg1\",\"client1\",\"\",\"\"],[\"p377phone20000000000000000000000\",\"Phone 2\",\"sign2\",\"xchg2\",\"client2\",\"abababababababababababababababababababababababababababababababab\",\"development\"]]],[\"publicName\",\"mac.example.ts.net\"],[\"publicPort\",8443],[\"pushAlerts\",true],[\"routes\",[\"blocked\",\"choose\",\"end\",\"keys\",\"pair\",\"say\",\"screen\",\"scrollback\",\"session\",\"sessions\",\"turns\"]],[\"tailnet\",\"example.ts.net\"]]",
+ "lines": [
+  "Answers on the internet at https://mac.example.ts.net:8443, through Tailscale Funnel on example.ts.net",
+  "Publishes it with /Applications/Tailscale.app/Contents/MacOS/Tailscale",
+  "Starts answering when Tortie starts",
+  "Answers these and nothing else: blocked, choose, end, keys, pair, say, screen, scrollback, session, sessions, turns",
+  "Lets an allowed phone end a session, answer a numbered question, send a session one message and type into any session as you would at this Mac",
+  "Tells your phone through Apple when a session starts waiting on you, never what it asks, and nothing while this Mac sleeps",
+  "Allows the phone \"Phone 1\", key 9d8a 3c1f 23f8 93b1 a61a 3ae7",
+  "Allows the phone \"Phone 2\", key e086 d455 10b1 937a b4f3 8b78",
+  "Alerts for \"Phone 2\" go through Apple (development), device 271a413b"
+ ]
+}

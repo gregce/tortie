@@ -2608,7 +2608,8 @@ async function clauseR2(sets) {
           // PHASE 349 (build/p349/SPEC.md D21): a rename answers the name it stored, so build 13's set replays.
           rename: async (input) => (calls.push({ verb: 'rename', input }), { outcome: 'done', name: input.name })
         };
-        const handler = writesMod.createPocketWriteHandler({ shuttingDown: () => false, stillPaired: () => true, routeServed: (id) => served.includes(id), writes, now: () => Number(r.timestamp) });
+        // PHASE 377 (build/p377/SPEC.md D11): the write path is handed the device's own writes; the frozen phone is a phone.
+        const handler = writesMod.createPocketWriteHandler({ shuttingDown: () => false, stillPaired: () => true, routeServed: (id) => served.includes(id), device: () => writesMod.phoneWriteDevice(writes), now: () => Number(r.timestamp) });
         const answer = await quietly(() => handler(route, Buffer.from(r.body ?? '', 'utf8'), parties.phone.id, { stopping: () => false }));
         let body = null;
         try {
@@ -2938,6 +2939,8 @@ async function clauseR5(sets) {
       const handle = serverMod.createPocketHandler({
         shuttingDown: () => false,
         routeServed: (id) => launch.served.includes(id),
+        // PHASE 377 (build/p377/SPEC.md D8): served per device; the frozen phone is a phone, so the launch door's set.
+        deviceServes: (_phone, id) => launch.served.includes(id),
         pairingWindowOpen: () => false,
         present: () => {
           throw new Error('a read is never a presentation');

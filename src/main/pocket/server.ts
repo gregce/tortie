@@ -31,7 +31,8 @@
  *    composed the handler asks again, with nothing awaited between the asking
  *    and the return: has the quit begun, is the phone this request was
  *    VERIFIED for still paired (`unpaired` if not), is the route still one a
- *    person allowed (Phase 333.12, `route` if not), and has the door instance
+ *    person allowed (Phase 333.12, `route` if not), is it still served to the
+ *    device it was verified for (Phase 377, `route` if not), and has the door instance
  *    that ACCEPTED the request begun to stop. The last is asked of the door
  *    `./bind.ts` hands the handler, by generation, never of the module's
  *    current door; `./bind.ts` asks it once more before the post.
@@ -63,6 +64,21 @@
  * the two, and after the act NOTHING replaces the answer, because a 404 tells
  * the phone nothing was done. A host with no write path refuses every write
  * `route`, as it refuses a route it does not have.
+ *
+ * ## A device's own limits (Phase 377, build/p377/SPEC.md D8, D9)
+ *
+ * A paired device may be held to the Claude Code sessions of one project at
+ * one level (`./device-scope.ts`). The door-wide served set is still asked
+ * first, before the pairing arm and the signature, so a waiting route spends
+ * no nonce. Once the signature holds, main knows WHICH device asked, and asks
+ * {@link PocketHandlerDeps.deviceServes} whether the route serves THAT device:
+ * as the statement right after the verified id is taken, before a write
+ * reaches its path, and again in refusal 7, right after the door-wide ask, so
+ * a level lowered while an answer was composed sends nothing. Both refuse
+ * `route`, the same 404 as a route this Mac does not have. For a phone it is
+ * the door-wide answer exactly, so no phone's answer moves. A read is handed
+ * the verified id as its fourth argument, so the composer answers over that
+ * device's scope; a write is handed it already.
  *
  * ## What this module does not do
  *
@@ -118,6 +134,14 @@ export interface PocketHandlerDeps {
    */
   routeServed(id: PocketRouteId): boolean;
   /**
+   * PHASE 377 (build/p377/SPEC.md D8): does this route serve THIS device: the
+   * door's served set for a phone, narrowed by its level for a scoped device,
+   * false for an id no longer stored? Asked as the statement after the
+   * verified id is taken and again in refusal 7, right after
+   * {@link routeServed}. REQUIRED.
+   */
+  deviceServes(phoneId: string, id: PocketRouteId): boolean;
+  /**
    * Answer one of the reads. Null means there is nothing to answer.
    *
    * `closing` (Phase 337, build/p337/SPEC.md §5.3.1, D3) is the very refusal 1
@@ -125,8 +149,11 @@ export interface PocketHandlerDeps {
    * stopping, handed to a read that may hold the request (the Screen's long
    * poll), so a held poll answers at once when either starts rather than
    * outliving the door's stop join. Asking it reads state; it changes nothing.
+   *
+   * `phoneId` (Phase 377, build/p377/SPEC.md D9) is the id the signature was
+   * VERIFIED for, so the read is composed over that device's own scope.
    */
-  answer(route: PocketRoute, query: URLSearchParams, closing: () => boolean): Promise<unknown | null>;
+  answer(route: PocketRoute, query: URLSearchParams, closing: () => boolean, phoneId: string): Promise<unknown | null>;
   /**
    * THE ONE WRITE PATH (Phase 317): `./writes.ts`'s handler, handed a write
    * whose signature held, with the phone it was verified for and the door that
@@ -216,6 +243,9 @@ export function createPocketHandler(deps: PocketHandlerDeps): DoorRequestHandler
     if (!verdict.ok) return refuse(verdict.reason);
     /** The phone this request was verified for, asked about again at refusal 7. */
     const verifiedPhone = verdict.phoneId;
+    // PHASE 377 (D8): served to THIS device, asked before a write reaches its
+    // path and before a read is composed. A phone's answer is the door's.
+    if (!deps.deviceServes(verifiedPhone, route.id)) return refuse('route');
 
     if (!route.reads) {
       // A WRITE goes to the one write path and its answer leaves as it is: the
@@ -232,16 +262,20 @@ export function createPocketHandler(deps: PocketHandlerDeps): DoorRequestHandler
     // PHASE 337: the read is handed `closing`, the same two asks refusal 1
     // makes above, so a held screen poll ends the moment the quit starts or
     // this door instance stops (build/p337/SPEC.md D3).
-    const body = await deps.answer(route, queryOf(request.target), closing);
+    // Phase 377 (D9): and the device it was verified for, so a held device's
+    // read is composed over its own scope.
+    const body = await deps.answer(route, queryOf(request.target), closing, verifiedPhone);
     // REFUSAL 7. Nothing is awaited from here to the return, so the answer that
     // leaves is one the person had not withdrawn by the time it left. The phone
     // is asked before the door, so a Remove — which also stops the door — is
     // refused for the reason that is true of it. Phase 333.12 (D8): the route
     // is asked again too, so a route no longer served by the time its answer
-    // was composed sends nothing.
+    // was composed sends nothing. Phase 377 (D8): and asked of THIS device,
+    // so a level lowered while the answer was composed sends nothing.
     if (deps.shuttingDown()) return refuse('shutdown');
     if (!deps.stillPaired(verifiedPhone)) return refuse('unpaired');
     if (!deps.routeServed(route.id)) return refuse('route');
+    if (!deps.deviceServes(verifiedPhone, route.id)) return refuse('route');
     if (closing()) return refuse('shutdown');
     if (body === null) return refuse('route');
     return { status: 200, body: JSON.stringify(body) };

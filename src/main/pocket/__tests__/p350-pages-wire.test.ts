@@ -33,7 +33,7 @@ vi.mock('../../log', async (importOriginal) => {
   return { ...real, getLog: () => ({ error: quiet, warn: quiet, info: quiet, debug: quiet }) };
 });
 
-const { createPocketWriteHandler, parseKeysBody } = await import('../writes');
+const { createPocketWriteHandler, phoneWriteDevice, parseKeysBody } = await import('../writes');
 const { POCKET_ROUTES } = await import('../door/table');
 const { POCKET_WRITE_BODY_CAPS } = await import('../door/limits');
 const { POCKET_ROUTE_LEDGER } = await import('../route-ledger');
@@ -87,7 +87,7 @@ function rig(): { handle: ReturnType<typeof createPocketWriteHandler>; keyed: Po
     shuttingDown: () => false,
     stillPaired: () => true,
     routeServed: () => true,
-    writes,
+    device: () => phoneWriteDevice(writes),
     now: () => 2_000_000
   });
   return { handle, keyed };

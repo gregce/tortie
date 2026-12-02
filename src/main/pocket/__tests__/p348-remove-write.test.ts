@@ -33,7 +33,7 @@ vi.mock('../../log', async (importOriginal) => {
   return { ...real, getLog: () => ({ error: capture, warn: capture, info: capture, debug: capture }) };
 });
 
-const { createPocketWriteHandler, parseRemoveBody, removeAnswer } = await import('../writes');
+const { createPocketWriteHandler, phoneWriteDevice, parseRemoveBody, removeAnswer } = await import('../writes');
 const { POCKET_ROUTES } = await import('../door/table');
 const { POCKET_WRITE_BODY_CAPS } = await import('../door/limits');
 const { doorRequestOf } = await import('../door/wire');
@@ -110,7 +110,7 @@ function rig(): Rig {
       self.asked.push(id);
       return self.served.has(id);
     },
-    writes,
+    device: () => phoneWriteDevice(writes),
     now: () => 1_000_000
   });
   return self;

@@ -268,7 +268,9 @@ const pairing = await import('../../src/main/pocket/pairing.ts');
 const tls = await import('../../src/main/pocket/tls.ts');
 const { createPocketHandler } = await import('../../src/main/pocket/server.ts');
 const { createPocketRoutes, readSessionsQuery, readScreenQuery, readScrollbackQuery, matchPocketRoute, screenLive, pocketWriteRouteIds, pocketRouteIds } = await import('../../src/main/pocket/routes.ts');
-const { parseKeysBody, createPocketWriteHandler } = await import('../../src/main/pocket/writes.ts');
+// PHASE 377 (build/p377/SPEC.md D11): a write path is handed the device's own
+// writes; a phone's is the shipping `phoneWriteDevice`, so no vector moves.
+const { parseKeysBody, createPocketWriteHandler, phoneWriteDevice } = await import('../../src/main/pocket/writes.ts');
 const { readPocketTurns, pocketTurnOf } = await import('../../src/main/pocket/facts.ts');
 const { statusVisual } = await import('../../src/shared/status-words.ts');
 const { POCKET_ROUTE_IDS } = await import('../../src/shared/ipc/pocket.ts');
@@ -1184,6 +1186,8 @@ const pairAnswerOf = async (present, presentation) => {
     present,
     verify: () => ({ ok: false, reason: 'unpaired' }),
     stillPaired: () => false,
+    // PHASE 377 (D8): served per device; the vectors pair no scoped device.
+    deviceServes: (_phone, id) => routeServed(id),
     answer: async () => null
   });
   const answer = await handle({ route: 'pair', presentation }, { stopping: () => false });
@@ -1525,7 +1529,7 @@ async function writeVector(name, path, body, outcome) {
     shuttingDown: () => false,
     stillPaired: () => true,
     routeServed,
-    writes: { end: verb('end'), choose: verb('choose'), say: verb('say'), keys: verb('keys') },
+    device: () => phoneWriteDevice({ end: verb('end'), choose: verb('choose'), say: verb('say'), keys: verb('keys') }),
     now: () => T
   });
   // Step 7's one log line goes to the console outside Electron, naming the
@@ -1585,7 +1589,7 @@ async function startVector(name, body, acts, second = null) {
     shuttingDown: () => false,
     stillPaired: () => true,
     routeServed: (id) => id === 'start' || routeServed(id),
-    writes: { end: verb(), choose: verb(), say: verb(), keys: verb(), start },
+    device: () => phoneWriteDevice({ end: verb(), choose: verb(), say: verb(), keys: verb(), start }),
     now: () => T
   });
   const consoleLog = console.log;
@@ -1663,7 +1667,7 @@ async function phoneWriteVector(name, path, body, outcome) {
     shuttingDown: () => false,
     stillPaired: () => true,
     routeServed: (id) => id === 'remove' || id === 'paste' || routeServed(id),
-    writes: { end: other(), choose: other(), say: other(), keys: other(), start: other(), remove: verb('remove'), paste: verb('paste') },
+    device: () => phoneWriteDevice({ end: other(), choose: other(), say: other(), keys: other(), start: other(), remove: verb('remove'), paste: verb('paste') }),
     now: () => T
   });
   const consoleLog = console.log;
@@ -1802,7 +1806,7 @@ async function renameVector(name, body, { fails = false, second = null } = {}) {
     shuttingDown: () => false,
     stillPaired: () => true,
     routeServed: (id) => id === 'rename' || routeServed(id),
-    writes: { end: other(), choose: other(), say: other(), keys: other(), start: other(), remove: other(), paste: other(), rename: (input) => verb.rename(input) },
+    device: () => phoneWriteDevice({ end: other(), choose: other(), say: other(), keys: other(), start: other(), remove: other(), paste: other(), rename: (input) => verb.rename(input) }),
     now: () => T
   });
   const consoleLog = console.log;

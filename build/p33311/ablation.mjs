@@ -202,7 +202,7 @@ const APP = 'ios/Tortie/App/TortieApp.swift';
 /** PairedScreenDoor's third kept line, and the line a K arm adds after it. */
 const SIDE = '    private let side = DoorLine(keeps: true)\n';
 const DOOR = 'final class PairedScreenDoor: ScreenDoor {\n';
-const SESSION = { file: 'src/main/pocket/ipc.ts', find: 'return id === null ? null : await routes.session(id);', to: 'return id === null || !/^[0-9a-f-]+$/.test(id) ? null : await routes.session(id);' };
+const SESSION = { file: 'src/main/pocket/ipc.ts', find: 'return id === null ? null : await routes.session(id, phoneId);', to: 'return id === null || !/^[0-9a-f-]+$/.test(id) ? null : await routes.session(id, phoneId);' };
 /** The route ledger's end row given another clause (R8g, R8gh, Phase 333.12): an edit, never an append. */
 const LEDGER_END_CLAUSE = { file: 'src/main/pocket/route-ledger.ts', find: "clause: 'end a session'", to: "clause: 'end any session'" };
 
@@ -338,8 +338,8 @@ const ARMS = [
   // gate, conformance:pocket and the pocket vitest. A condition in an arm is
   // invisible to text; driven, each answers that old phone's request 404.
   { id: 'R5b', clause: 'R5', what: "|| query.get('v') === null in the turns arm (the verifier's M9b)", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return id === null\n              ? null\n              : await routes.turns(', to: "return id === null || query.get('v') === null\n              ? null\n              : await routes.turns(" }] },
-  { id: 'R5c', clause: 'R5', what: "query.get('v') === null ? null : in the blocked arm, the phone's main list (the verifier's M9e)", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.blocked();', to: "return query.get('v') === null ? null : routes.blocked();" }] },
-  { id: 'R5d', clause: 'R5', what: "|| query.get('v') === null in the session arm (the verifier's M9d)", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return id === null ? null : await routes.session(id);', to: "return id === null || query.get('v') === null ? null : await routes.session(id);" }] },
+  { id: 'R5c', clause: 'R5', what: "query.get('v') === null ? null : in the blocked arm, the phone's main list (the verifier's M9e)", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.blocked(phoneId);', to: "return query.get('v') === null ? null : routes.blocked(phoneId);" }] },
+  { id: 'R5d', clause: 'R5', what: "|| query.get('v') === null in the session arm (the verifier's M9d)", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return id === null ? null : await routes.session(id, phoneId);', to: "return id === null || query.get('v') === null ? null : await routes.session(id, phoneId);" }] },
   { id: 'R5e', clause: 'R5', what: 'the turns arm reads sid where the old phone sends id', edits: [{ file: 'src/main/pocket/ipc.ts', find: "case 'turns': {\n            const id = query.get('id');", to: "case 'turns': {\n            const id = query.get('sid');" }] },
   { id: 'R5f', clause: 'R5', what: "server.ts's pair arm sends an allowed phone's certificate as certificate, not cert", edits: [{ file: 'src/main/pocket/server.ts', find: "return JSON.stringify({ state: 'allowed', cert: answer.cert });", to: "return JSON.stringify({ state: 'allowed', certificate: answer.cert });" }] },
   { id: 'R6', clause: 'R6', what: 'phoneIdOf hashes a different slice', edits: [{ file: 'src/main/pocket/pairing.ts', find: '    .slice(0, 32);', to: '    .slice(1, 33);' }] },
@@ -375,9 +375,9 @@ const ARMS = [
   // Phase 333.11.1 (SPEC-1 §5.1). Every way the launch phone asks, replayed:
   // a read arm of main's switch that refuses one is red on R5 ...
   { id: 'V1', clause: 'R5', what: "the turns arm refuses a query with no to (the phone's newest page sends none)", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return id === null\n              ? null\n              : await routes.turns(', to: "return id === null || query.get('to') === null\n              ? null\n              : await routes.turns(" }] },
-  { id: 'V2', clause: 'R5', what: "the screen arm refuses a query with no since (the phone's first read sends none)", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.screen(query, closing);', to: "return query.get('since') === null ? null : routes.screen(query, closing);" }] },
-  { id: 'V3', clause: 'R5', what: 'the sessions arm refuses a query with no agent (SessionsQuery.standard sends none)', edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.sessions(query);', to: "return query.get('agent') === null ? null : routes.sessions(query);" }] },
-  { id: 'V4', clause: 'R5', what: "the sessions arm refuses show=active, the phone's default word", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.sessions(query);', to: "return query.get('show') === 'active' ? null : routes.sessions(query);" }] },
+  { id: 'V2', clause: 'R5', what: "the screen arm refuses a query with no since (the phone's first read sends none)", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.screen(query, closing, phoneId);', to: "return query.get('since') === null ? null : routes.screen(query, closing, phoneId);" }] },
+  { id: 'V3', clause: 'R5', what: 'the sessions arm refuses a query with no agent (SessionsQuery.standard sends none)', edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.sessions(query, phoneId);', to: "return query.get('agent') === null ? null : routes.sessions(query, phoneId);" }] },
+  { id: 'V4', clause: 'R5', what: "the sessions arm refuses show=active, the phone's default word", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.sessions(query, phoneId);', to: "return query.get('show') === 'active' ? null : routes.sessions(query, phoneId);" }] },
   // ... and the same narrowing in the shipping query readers and write
   // parsers is red on R2.
   { id: 'V9', clause: 'R2', what: 'readSessionsQuery refuses show=active', edits: [{ file: 'src/main/pocket/routes.ts', find: "  const show = closedWord(query.get('show'), POCKET_SESSIONS_SHOW, POCKET_SESSIONS_DEFAULT.show);", to: "  const show = query.get('show') === 'active' ? undefined : closedWord(query.get('show'), POCKET_SESSIONS_SHOW, POCKET_SESSIONS_DEFAULT.show);" }] },
@@ -560,16 +560,16 @@ const ARMS = [
   { id: 'C5', control: true, what: 'the Mac raises PER_SOURCE_MAX to 8', edits: [{ file: 'src/main/pocket/door/limits.ts', find: 'export const PER_SOURCE_MAX = 4;', to: 'export const PER_SOURCE_MAX = 8;' }] },
   // The fix round: R5 drives the arms rather than banning a new name, so main
   // may read a query name an old phone never sends.
-  { id: 'C6', control: true, what: 'the blocked arm reads an optional query name no old phone sends', edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.blocked();', to: "return query.get('v') === 'later' ? null : routes.blocked();" }] },
+  { id: 'C6', control: true, what: 'the blocked arm reads an optional query name no old phone sends', edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.blocked(phoneId);', to: "return query.get('v') === 'later' ? null : routes.blocked(phoneId);" }] },
   // Phase 333.11.1: the replay reaches no further than the launch phone.
   { id: 'Z0', control: true, what: 'nothing planted', edits: [] },
   // The fix round: an optional line set to nil makes no line (the
   // verifier's KV2), so honest code written that way leaves P0 green.
   { id: 'K5n', control: true, what: 'an optional DoorLine set to nil beside the three kept lines, which makes no line', edits: [{ file: APP, find: SIDE, to: `${SIDE}    private var spare: DoorLine? = nil\n` }] },
   { id: 'V5', control: true, what: 'the turns arm refuses a query with no limit, which the phone always sends', edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return id === null\n              ? null\n              : await routes.turns(', to: "return id === null || query.get('limit') === null\n              ? null\n              : await routes.turns(" }] },
-  { id: 'V6', control: true, what: 'the sessions arm refuses a query missing show, group or sort, which the phone always sends', edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.sessions(query);', to: "return query.get('show') === null || query.get('group') === null || query.get('sort') === null ? null : routes.sessions(query);" }] },
-  { id: 'V7', control: true, what: 'the sessions arm refuses show=archived, which the phone never sends', edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.sessions(query);', to: "return query.get('show') === 'archived' ? null : routes.sessions(query);" }] },
-  { id: 'V8', control: true, what: 'the scrollback arm refuses a query with no keep, which the phone always sends', edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.scrollback(query, closing);', to: "return query.get('keep') === null ? null : routes.scrollback(query, closing);" }] },
+  { id: 'V6', control: true, what: 'the sessions arm refuses a query missing show, group or sort, which the phone always sends', edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.sessions(query, phoneId);', to: "return query.get('show') === null || query.get('group') === null || query.get('sort') === null ? null : routes.sessions(query, phoneId);" }] },
+  { id: 'V7', control: true, what: 'the sessions arm refuses show=archived, which the phone never sends', edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.sessions(query, phoneId);', to: "return query.get('show') === 'archived' ? null : routes.sessions(query, phoneId);" }] },
+  { id: 'V8', control: true, what: 'the scrollback arm refuses a query with no keep, which the phone always sends', edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.scrollback(query, closing, phoneId);', to: "return query.get('keep') === null ? null : routes.scrollback(query, closing, phoneId);" }] },
   { id: 'G2', control: true, what: 'the Mac raises POCKET_WRITE_BODY_CAPS.say to 65_536', edits: [{ file: 'src/main/pocket/door/limits.ts', find: 'say: 32_768', to: 'say: 65_536' }] },
   // PHASE 333.12 (build/p33312/SPEC.md §6.4): R7, a launch-shaped store keeps
   // the eleven's hash and serves the launch routes; R8, the route ledger only

@@ -63,7 +63,7 @@ const { createDoorListener } = await import('../door/listener');
 const { POCKET_ROUTES } = await import('../door/table');
 const { toDoorOf } = await import('../door/wire');
 const { createPocketHandler } = await import('../server');
-const { createPocketWriteHandler } = await import('../writes');
+const { createPocketWriteHandler, phoneWriteDevice } = await import('../writes');
 const { POCKET_TLS_SEAL_PREFIX, ensureDoorIdentity, issueClientCertificate } = await import('../tls');
 type DoorAdmission = import('../bind').DoorAdmission;
 type DoorRequestHandler = import('../bind').DoorRequestHandler;
@@ -552,6 +552,9 @@ function recordingHandler(served: (id: PocketRouteId) => boolean, over: Partial<
       asked.push(`routeServed:${id}`);
       return served(id);
     },
+    // Phase 377 (D8): a phone's device is served what the door serves. Not
+    // recorded, so this file's orders are the door-wide asks they were.
+    deviceServes: (_phone, id) => served(id),
     answer: async () => {
       asked.push('answer');
       return { rows: [] };
@@ -672,7 +675,7 @@ describe('S6: the last check refuses a route that stopped being served, before t
         asked.push(id);
         return served;
       },
-      writes: {
+      device: () => phoneWriteDevice({
         // Phase 346's start, which this test never reaches.
         start: async () => ({ outcome: 'failed', sentence: 'not in this test' }),
         // Phase 348's Remove and paste, and Phase 349's rename, which this test never reaches.
@@ -686,7 +689,7 @@ describe('S6: the last check refuses a route that stopped being served, before t
           return { outcome: 'done' };
         },
         keys: async () => ({ outcome: 'done' })
-      }
+      })
     };
     const write = createPocketWriteHandler(deps);
     const id = 'b'.repeat(32);
@@ -714,7 +717,7 @@ describe('S6: the last check refuses a route that stopped being served, before t
       shuttingDown: () => false,
       stillPaired: () => true,
       routeServed,
-      writes: {
+      device: () => phoneWriteDevice({
         // Phase 346's start, which this test never reaches.
         start: async () => ({ outcome: 'failed', sentence: 'not in this test' }),
         // Phase 348's Remove and paste, and Phase 349's rename, which this test never reaches.
@@ -728,7 +731,7 @@ describe('S6: the last check refuses a route that stopped being served, before t
           return { outcome: 'done' };
         },
         keys: async () => ({ outcome: 'done' })
-      }
+      })
     });
     const handle = createPocketHandler({
       shuttingDown: () => false,
@@ -737,6 +740,8 @@ describe('S6: the last check refuses a route that stopped being served, before t
       verify: () => ({ ok: true, phoneId: 'phone-a' }),
       stillPaired: () => true,
       routeServed,
+      // Phase 377 (D8): a phone's device, served everything; this test counts the door-wide asks.
+      deviceServes: () => true,
       answer: async () => null,
       write
     });
@@ -760,7 +765,7 @@ describe('S7: `still` sees a route stop being served after the claim', () => {
       shuttingDown: () => false,
       stillPaired: () => true,
       routeServed: () => served,
-      writes: {
+      device: () => phoneWriteDevice({
         // Phase 346's start, which this test never reaches.
         start: async () => ({ outcome: 'failed', sentence: 'not in this test' }),
         // Phase 348's Remove and paste, and Phase 349's rename, which this test never reaches.
@@ -777,7 +782,7 @@ describe('S7: `still` sees a route stop being served after the claim', () => {
           return { outcome: 'done' };
         },
         keys: async () => ({ outcome: 'done' })
-      }
+      })
     });
     const inFlight = write(SAY, sayBody('d'.repeat(32)), 'phone-a', OPEN);
     await new Promise((resolve) => setImmediate(resolve));

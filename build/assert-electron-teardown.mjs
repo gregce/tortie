@@ -730,13 +730,20 @@ const HELPER = 'electron-run.mjs';
  * Antigravity's hidden before every launch and `agents:list` read back, `agy`
  * a compiled stand-in under its bare name replaying made-up addresses, and
  * every stand-in ended by pid in its `finally`.
+ * PHASE 377 RAISED IT BY ONE (197 TO 198), for build/p377/probe-p377.mjs
+ * (`probe:p377`), a paired device held to one project and one level: the
+ * parent's Electron FIRST (`P377_PARENT_CHECKOUT`, required), then HEAD's, one
+ * at a time on ONE scratch profile inside the loopback scratch machine, the
+ * scope planted by a scratch app the probe writes (`--use-mock-keychain`),
+ * every probed registry row but the stand-ins hidden and `agents:list` read
+ * back, and every stand-in ended by pid in its `finally`.
  *
  * RAISE IT WHEN YOU ADD ONE, in the same commit, and that is not optional
  * bookkeeping. Adding a probe cannot turn this gate red, so a floor left where
  * it was is a floor that would let the probe you just added be deleted again in
  * silence, which is the drift this constant replaced a hand list to stop.
  */
-const HELPER_USER_FLOOR = 197;
+const HELPER_USER_FLOOR = 198;
 
 /**
  * This file is not a helper user, and it reads as one to its own scanner.
