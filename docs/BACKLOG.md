@@ -45729,7 +45729,7 @@ The five questions, with their defaults, are 146 §14: (1) build it knowing Goog
 - No phone change, no new door route.
 - No release.
 
-## Phase 376 — "that person should be able to just join" — Shared Projects, the research and rulings before the door admits a Mac (operator, 2026-12-01; research 147 §9.8 to §9.10) QUEUED 2026-12-01
+## Phase 376 — "that person should be able to just join" — Shared Projects, the research and rulings before the door admits a Mac (operator, 2026-12-01; research 147 §9.8 to §9.10) QUEUED 2026-12-01, LANDED 2026-12-02 `993bce4e`
 
 **Subject.** `docs(research): how a Mac joins a shared project by a link`
 
@@ -45825,7 +45825,44 @@ Research lane: investigators on disjoint questions, an adversary each that tries
 - No device written with a scope outside tests.
 - No release.
 
-## Shared Projects, Sessions — G2 to G5: "being able to see the other persons threads for that shared project and to be able to interact with them, just like if you were on a phone" (operator, 2026-12-01) NOT QUEUED; a number when it is queued, after Phases 376 and 377 land and he says yes to Phase 376's rulings
+## Phase 378 — "being able to see the other persons threads for that shared project and to be able to interact with them, just like if you were on a phone" — Shared Projects, Sessions: share a project by a link, join it, read and write its sessions (operator, 2026-12-01; research 148 §3, §4 and §13.2) QUEUED 2026-12-02
+
+Written on 2026-12-01 as the unqueued Sessions entry (G2 to G5) and edited in place when queued, as his rule allows. The four goals and what each stands on are kept below as written; the house fields, his rulings and the parts research 148 added come first.
+
+**Subject.** `feat(sharing): share a project's Claude Code sessions with another Mac by a link`
+
+**First body line.** `Phase 378: Shared Projects, share a project by a link and read and write its sessions from another Mac`
+
+**Semver.** Minor. One or two CHANGELOG items under Added, written under `## Unreleased` by the phase commit and linked by the follow-up.
+
+**Tier 3.** It admits a second Mac to his sessions with no Allow (the first writer that widens the door without a press, `fulfil()`), it carries a bearer secret in a link, it types into his sessions from another Mac, and a phone must be answered byte for byte as before.
+
+**Charter.** His words of 1 December 2026: "that person should be able to just join", "the ability to just connect to other macs and watch / use sessions", "it should be read and write not watch and type", "I think this should only work for claude code sessions". His yes of 2 December 2026 ("yes lets go!") to research 148's invite ruling (§3), link ruling (§4) and its five defaults (§12): the first holder of the link joins, as its stated cost, with the notice and its Remove as the check; the scheme stays `tortie`; an invite lasts 24 hours, cert-less admission closes at the join after its 10-minute re-serve, and the existing 32-connection lockout is an entry of its own (below, not in this phase); the Orchestrator's way back starts at the join (that phase's, not this one's); only release and diagnostic builds declare the scheme. Phase 377 (`0e1636ce`) is the device scope this phase writes for the first time. His brief for this build, read only and never committed, counts the words on its screens.
+
+**Menus.** Share Project… in a project tab's menu and the File menu; Join a Shared Project… in the plus menu and the File menu; a Shared Projects page in Settings. The brief says what changed in the menus in the commit body.
+
+**What research 148 adds to the mechanism (§13.2), each binding.**
+
+- The invite ruling (§3) and the link ruling (§4) whole: the hashed share line naming the folder and the end minute he read; `fulfil()` as the join's only writer with no press, its one accepted shape and its 12 refused widenings; first presenter wins on main's one thread; a joined Mac stored under its own key and never handed to `savePhones`; served routes its stored copy intersected with today's list for its level; the 16-byte secret sealed while open, never in a log, record, manifest, crash report or argv, and its own HKDF info; Cancel a subtraction back to the record byte for byte.
+- The window timer that re-arms (`src/main/pocket/ipc.ts:2161`), the sweep on read and on wake, cert-less admission closed at the join after a 10-minute re-serve of the same certificate, one request per cert-less socket, an over-cap body cut at the cap.
+- `allow()` counting Macs and open invites; Share refused at 8 open invites or 64 phones, Macs and invites in all (`DOOR_PINS_MAX`).
+- `removePhone` forgetting the door only when no phone, Mac or invite is left; the join notice latched per device, logging only the label and the project; the label held to `src/shared/session-names.ts`.
+- The link's grammar of §4.3, its slot of §4.2 (a newer link never replaces an open sheet), the `open-url` listener in `will-finish-launching` checking the scheme first, no `app.focus({steal:true})` on an arrival, Join never the default and no key arming it for a moment after the sheet draws; the paste path through the same parser; `CFBundleURLTypes` in `electron-builder.yml`'s `extendInfo` with `assert:doctypes` widened to hold it; `setAsDefaultProtocolClient` never called, pinned by a gate; probe, rehearsal and `package:dir` copies declaring no scheme.
+- The client keeps its connection open (a new one through Funnel costs about 170 to 205 ms) and lives within `PER_SOURCE_MAX` 4 lines per public address: about 3 sessions watched live and 1 line kept for keys.
+- **The proof of G3 changes.** No test runs `open tortie://` on either Mac. A test emits `open-url` in main through the inspector and reads Info.plist for the scheme.
+- The proofs follow research 148 §7: harness launches, scratch `TMUX_TMPDIR` and `TMPDIR`, profile paths that are not prefixes of each other, Funnel on public 10000 only, and a client that dials the public address. His second Mac is allowed by his word of 2026-12-01 for every phase of Shared Projects, under DEVELOPMENT.md's "Talking to a real machine": nothing there touched that this phase did not make, no real key or sign-in of his sent, the path of each number said, and what was left there listed and removed at the end.
+
+**What is NOT in this phase.**
+
+- No Orchestrator mode, no shared folder or hub, no Send keys, no key of any kind, no way back from the joined Mac to his.
+- None of `start`, `end`, `remove` or `rename` for a joined Mac; no shell, Codex or other agent's session; no Read and write from the link itself (raised only by his press in Settings).
+- No live byte stream (G11); the pane draws the door's grid.
+- No fix to the door's 32-connection lockout with no window open: its own entry below.
+- No change to the iPhone app or its frozen sets but what `gate:onlyadd` allows by adding.
+- No `open tortie://` run by any test, no `setAsDefaultProtocolClient`, and no release.
+
+**The four goals as written on 2026-12-01.**
+
 
 **What he can do after it.** He chooses Share Project on a tab and copies a `tortie://join` link that lasts 24 hours or until he cancels it. The first Mac that opens it presses Join and lists his Claude Code sessions of that project in a tab with no folder, each with the machine badge. The second person opens one and reads its live screen and scrolls back; a strip says Read only. A notice on his Mac names the Mac that joined, with Remove. He sets that Mac to Read and write in Settings, Shared Projects; the second person can then type, paste, press keys and answer a question, and his session's header names who wrote and when.
 
@@ -45863,6 +45900,16 @@ Research lane: investigators on disjoint questions, an adversary each that tries
 ## Shared Projects, a live screen — G11: "just like if you were on a phone" (operator, 2026-12-01) NOT QUEUED, and built only if a measure asks for it
 
 **What it changes.** The pane of the Sessions phase shows each byte as it is drawn, so typed words echo at once: a route carrying a session's bytes from a tmux viewer client (research 139 §6.2), the client's side of that stream, and the bytes drawn in the local pane (`src/renderer/terminal/TerminalPane.tsx`). **When to build it**: Phase 376 measures the delay through Funnel; this is queued only if that delay, or his own use of the Sessions phase's writes, shows the grid too slow to type into, the rule research 139 made for the phone. Tier 3, minor. Not in it: any change to the phone app, though the route would serve it.
+
+## The door's 32 connections can be held with no window open (research 148 §5 and §13.5, written 2026-12-02) NOT QUEUED
+
+**What is wrong today, at `fa76ffd4`.** The door's cap of 32 connections is spent at TCP accept (`server.maxConnections` in `src/main/pocket/door/listener.ts`), before the PROXY header and TLS, so the door cannot tell a phone from an attacker when it spends a slot. Research 148 ran it on loopback with a client of its own: with no pairing window open, 8 IPv4 addresses holding 4 stalled handshakes each let 4 of 42 fresh pinned dials in; 8 IPv6 sources in one /64 let 1 of 42 in. A phone line already open kept reading (42 of 42). So anyone who can reach his public name can keep a new phone, or a Mac reopening its line, from connecting, for as long as they hold the slots. A forward rate limit does not touch it, and no rule after the handshake can reserve a slot.
+
+**What it would change.** Its own spec decides: a per-source share of the 32 taken before TLS (from the PROXY v2 source, read only in `door/limits.ts`), a short deadline for a handshake that has not finished, IPv6 counted by /64 if Funnel carries it, and the cost to an honest phone behind a shared address measured beside the parent.
+
+**Why it is its own entry.** It exists without Shared Projects and is not that work's to fix (his yes of 2026-12-02 to research 148's third default). Phase 378 makes an open invite no cheaper to hold than today's window and closes cert-less admission at the join; this entry is the rest.
+
+**Tier 3** when queued: it changes who reaches the door. Not in it: any change to what a paired phone or Mac may do once connected.
 
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
@@ -47275,3 +47322,7 @@ cycle rather than only the evening it was written.
 - 2026-12-01, **PHASE 377 QUEUED AND STARTED — Shared Projects, a device has its own limits** ("the ability to just connect to other macs and watch / use sessions"; Tier 3, no visible change), beside 376: a stored device can be held to the Claude Code sessions of one project at Read or at Read and write (the 6 reads, then `choose`, `say`, `keys`, `paste`), every limit enforced on the Mac that owns the sessions, a phone answered byte for byte as before.
 - 2026-12-01, **376's DOCUMENT WRITTEN, research 148, UNCOMMITTED; TO HIM** (`wf_f4088146-ced`; five investigators each attacked, a judge, one document). Its invite and link rulings and five questions wait for his yes before batch 2. Measured: a signed keys write through Funnel 70 to 73 ms middle from his second Mac by the public address (11 ms over the tailnet), a screen read 118 to 125 ms, a new connection about 180 ms, one stream 7 to 16 Mbit/s and about 22 in total; the pair route's own bounds held through a 38-minute flood, and the door's 32-connection cap is a lockout that exists today with no window open. Nothing left on his second Mac; no Funnel child left here. 377 is building beside it.
 - 2026-12-01, **PHASE 377 LANDED, `0e1636ce` — a paired device can be held to the Claude Code sessions of one project** (Tier 3, no visible change, no CHANGELOG item: no shipping path writes a scope until the Sessions phase). A phone-only store is byte for byte 0.118.0's and its confirm hash unchanged; scoped rows live under `scopedPhones`; the contract baseline did not move. Both lenses approved with no fix round; lens B's two ablations that left every gate green (the scope and the level read once when a write began) are now caught by its own test, adopted. Stated, not fixed: a level-unlisted route is told from an unserved one only by timing, with its nonce spent; a session leaving the scope mid-write is refused with the phone's sentence. **Batch 2 still waits for his yes on 376's rulings.**
+- 2026-12-02, **HIS YES TO 376's RULINGS: "yes lets go!"**, after the user experience was explained to him: the invite ruling, the link ruling and research 148's five defaults stand as written (the first holder joins, as its stated cost; the `tortie` scheme; 24 hours with cert-less admission closed at the join; the Orchestrator's way back from the join; only release and diagnostic builds declare the scheme).
+- 2026-12-02, **PHASE 376 LANDED, `993bce4e` — research 148, how a Mac joins a shared project by a link**, committed on his word with research 147 beside it. No shipping byte changed.
+- 2026-12-02, **THE DOOR'S 32-CONNECTION LOCKOUT WRITTEN, NOT QUEUED** (research 148 §5): with no window open, 8 addresses holding stalled handshakes keep new dials out today. Its own entry, above this log, on his third default.
+- 2026-12-02, **PHASE 378 QUEUED AND STARTING — Shared Projects, Sessions** (G2 to G5; Tier 3, minor): Share Project makes a `tortie://join` link good for 24 hours; the first Mac to open it and press Join lists his Claude Code sessions of that project, reads them, and, once he sets it to Read and write in Settings, types into them. Builders in parallel on disjoint files. The Orchestrator phase follows when it lands.
