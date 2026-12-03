@@ -45825,7 +45825,7 @@ Research lane: investigators on disjoint questions, an adversary each that tries
 - No device written with a scope outside tests.
 - No release.
 
-## Phase 378 — "being able to see the other persons threads for that shared project and to be able to interact with them, just like if you were on a phone" — Shared Projects, Sessions: share a project by a link, join it, read and write its sessions (operator, 2026-12-01; research 148 §3, §4 and §13.2) QUEUED 2026-12-02
+## Phase 378 — "being able to see the other persons threads for that shared project and to be able to interact with them, just like if you were on a phone" — Shared Projects, Sessions: share a project by a link, join it, read and write its sessions (operator, 2026-12-01; research 148 §3, §4 and §13.2) QUEUED 2026-12-02, LANDED 2026-12-02 `52545d27`
 
 Written on 2026-12-01 as the unqueued Sessions entry (G2 to G5) and edited in place when queued, as his rule allows. The four goals and what each stands on are kept below as written; the house fields, his rulings and the parts research 148 added come first.
 
@@ -45879,7 +45879,39 @@ Written on 2026-12-01 as the unqueued Sessions entry (G2 to G5) and edited in pl
 
 **Tier 3**, minor, one or two CHANGELOG items under Added. **Not in it**: Orchestrator mode, any key, any of `start`, `end`, `remove`, `rename`, writing to a shell, the iPhone app. A release only on his word.
 
-## Shared Projects, Orchestrator — G6 to G10: "the more advanced orchestrator mode that pairs the repos, workflow files, git repos, etc." (operator, 2026-12-01) NOT QUEUED; a number when it is queued, after the Sessions phase lands
+## Phase 379 — "the more advanced orchestrator mode that pairs the repos, workflow files, git repos, etc." — Shared Projects, Orchestrator: the shared folder and its hub, the team in the list, the second Mac sets itself up, Send keys and the way back (operator, 2026-12-01; research 147 §9.8 to §9.10, research 148 §13.3) QUEUED 2026-12-02
+
+Written on 2026-12-01 as the unqueued Orchestrator entry (G6 to G10) and edited in place when queued, as his rule allows. The five goals and what each stands on are kept below as written; the house fields and what Phase 378 and research 148 hand it come first.
+
+**Subject.** `feat(sharing): run one project's orchestrator from two Macs`
+
+**First body line.** `Phase 379: Shared Projects, Orchestrator: the shared folder and its hub, the team in the list, setup, Send keys and the way back`
+
+**Semver.** Minor. CHANGELOG items under Added, written under `## Unreleased` by the phase commit and linked by the follow-up.
+
+**Tier 3.** It clones code onto another Mac, starts agents there on a confirmed setting that turns permission prompts off, seals his builder keys to another Mac, opens a way for his Mac to read and write the second Mac's sessions through one pairing, and a phone must be answered byte for byte as before.
+
+**Charter.** His words of 1 December 2026: "we should build this in two flavors, the ability to just connect to other macs and watch / use sessions + the more advanced orchestrator mode that pairs the repos, workflow files, git repos, etc.", and his question "if a pairing connection is made, everything can read and write to itself?". His yes of 2 December 2026 ("yes lets go!") to research 148's fourth default: the way back starts at the join, and the join sheet says "You give". His brief's batches 4 to 6 (G6; then G7 and G8; then G9 and G10), consolidated into this one phase on his word ("each goal can and should be consolidated into the most minimal set of phases necessary") and built in parallel on disjoint files ("also parallelize as much as possible"). His brief names what waits on him, and none of it holds the build: he chooses which key names a builder gets before G9's first real use (the build and its proofs use made-up names), and he tries Orchestrator with a second person at its release point. Phase 378 (`52545d27`) is the link, the join, the client and the pane this phase builds on.
+
+**What Phase 378 and research 148 hand it, each binding.**
+
+- The joining Mac's client holds at most 3 lines and 2 held screen polls to one door (`SHARE_LINES_MAX`, `SHARE_POLLS_MAX` in `src/main/sharing/client.ts`), so a phone behind the same public address always has the fourth of `PER_SOURCE_MAX`. The pull and push routes and G10's held request live inside those 3 lines; the spec budgets them.
+- The pull and push routes page: no answer exceeds 2 MiB, a source has 4 connections, and the nonce memory bounds about 34 to 68 signed requests a second (research 148 §13.3). A first clone of a 50 MB folder takes about 20 to 60 s through Funnel, and the code itself comes from the project's remote over https, never through the door.
+- The join sheet shows "You give" when the share is an Orchestrator (research 148 question 4).
+- G10's delay from his key to the changed screen across his 2 Macs is owed, with its path said. Phase 378 measured the read pane through Funnel at a median of 116 ms from a key to its echo (p90 193 ms), which is why the live screen (G11) stays unqueued.
+- **Carried from Phase 378's stated list**, because this phase changes the same lists: the session manager on a joining Mac lists a shared session with End, Remove and Rename, which main refuses; a write mark (`<Mac> wrote HH:MM`) is lost when the window reloads; `targetOfRootKey` (`src/shared/workspace-target.ts`) splits a shared root at the wrong colon.
+- The proofs follow research 148 §7 and Phase 378's probe: harness launches, scratch `TMUX_TMPDIR` and `TMPDIR`, profile paths that are not prefixes of each other, Funnel on public 10000 only, a client that dials the public address, and his second Mac under DEVELOPMENT.md's "Talking to a real machine", by his word of 2026-12-01 for every phase of Shared Projects: nothing there touched that this phase did not make, no real key or sign-in of his sent (Send keys is proved with made-up values), the path of each number said, and what was left there listed and removed at the end.
+
+**What is NOT in this phase.**
+
+- Moving a project's own working files into the shared folder; any tool install; any access to the project's remote but a clone over https; a third Mac.
+- A real key of his sent anywhere; a key in a link, the folder, a log, the manifest, a crash report or an argv.
+- The live byte stream (G11) and the door's 32-connection lockout (its own entry).
+- Any change to the iPhone app or its frozen sets but what `gate:onlyadd` allows by adding.
+- A release: only on his word.
+
+**The five goals as written on 2026-12-01.**
+
 
 **What he can do after it.** He chooses Orchestrator on the share sheet. Tortie makes a small shared folder for the project and keeps its hub copy on his Mac, reached through the door. The second person presses Join, and Tortie brings the folder and clones the code with progress, each status row done, running or next; they press Start and their orchestrator starts as his does. Each list shows the other Mac's sessions and who holds each phase, and a take on one Mac is refused on the other. When a Mac joins, the notice has Send keys; his press seals the builder keys he chose to that Mac. His Mac reads, and with the second person's switch writes, the second orchestrator through the same one pairing; the second person installs nothing more.
 
@@ -47326,3 +47358,5 @@ cycle rather than only the evening it was written.
 - 2026-12-02, **PHASE 376 LANDED, `993bce4e` — research 148, how a Mac joins a shared project by a link**, committed on his word with research 147 beside it. No shipping byte changed.
 - 2026-12-02, **THE DOOR'S 32-CONNECTION LOCKOUT WRITTEN, NOT QUEUED** (research 148 §5): with no window open, 8 addresses holding stalled handshakes keep new dials out today. Its own entry, above this log, on his third default.
 - 2026-12-02, **PHASE 378 QUEUED AND STARTING — Shared Projects, Sessions** (G2 to G5; Tier 3, minor): Share Project makes a `tortie://join` link good for 24 hours; the first Mac to open it and press Join lists his Claude Code sessions of that project, reads them, and, once he sets it to Read and write in Settings, types into them. Builders in parallel on disjoint files. The Orchestrator phase follows when it lands.
+- 2026-12-02, **PHASE 378 LANDED, `52545d27` — Shared Projects, Sessions: share a project's Claude Code sessions with another Mac by a link** (one CHANGELOG item, linked; Tier 3; `wf_d61d2bac-d26`). Share Project… makes a 24-hour link; the first Mac to open it and press Join lists and reads his Claude Code sessions of that project, and types into them once he sets it to Read and write in Settings, Shared Projects. The first build died at 01:53 in a kernel panic on his Mac (launchd SIGBUS, no memory pressure, cause unknown) and restarted fresh at 13:41 from the spec. Three lenses found two majors (a joined Mac could become an unscoped phone through the phone window; a digit on a question went as keys, not choose) and three minors; the fix ran once and the reverify approved. Through real Funnel from his second Mac: join to list 0.6 s typical, a screen read 70 ms, a key to its echo 116 ms (p90 193). Stated, not fixed, and carried into 379: the session manager offers End, Remove and Rename on a shared session; a write mark is lost on reload; `targetOfRootKey`'s colon. **The Sessions release point (his brief): he tries Sessions with a second Mac, from Share to Remove, and says the word for a release.**
+- 2026-12-02, **PHASE 379 QUEUED AND STARTING — Shared Projects, Orchestrator** (G6 to G10; Tier 3, minor): the shared folder and its hub, the team in the list, the second Mac setting itself up, Send keys and the way back through the one pairing, built in parallel on disjoint files. His brief holds nothing of it for him but the key names before G9's first real use.
