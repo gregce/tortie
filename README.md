@@ -179,6 +179,14 @@ You need an Apple silicon Mac running Tortie 0.111.1 or later, awake with Tortie
 
 Works with Macs and with Ubuntu 22.04 and 24.04 and Debian 12 and 13, on the tmux they ship (3.2a or newer). The machine needs ssh, and on a Mac, Remote Login turned on.
 
+### Shared projects
+
+- **Share a project's Claude Code sessions with another Mac.** Right-click the tab of a project on your Mac, choose Share Project…, press Make link and send the link. The first Mac to open it and press Join gets a tab listing those sessions, and can read each one's screen and scroll back through it. The link then stops working. Unused, it stops after 24 hours or when you cancel it.
+- **Read, or read and write.** The other Mac starts at Read. Set it to Read and write in Settings, then Shared Projects, and it can type, paste and answer questions in those sessions too. Your session shows which Mac wrote to it and when.
+- **Only those sessions.** Shells and other agents' sessions are not shared. The other Mac sees no file tree, search or Git in its tab, and neither level lets it start, end, rename or remove a session. When a Mac joins, your Mac tells you, with a Remove button that cuts it off at once.
+
+Both Macs need Tortie 0.119.0 or later. Your Mac must be awake with Tortie open, signed in to Tailscale and published in Settings, then Phone, but it does not need a paired iPhone. The other Mac needs no Tailscale. A release of Tortie opens the link when it is clicked, and any build can paste it into Join a Shared Project… in the File menu.
+
 ## What Tortie does not do
 
 - It does not touch your own tmux server or `~/.tmux.conf`, on this Mac or on a machine you add.
