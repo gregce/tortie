@@ -28,8 +28,8 @@
  * Every connection is made HERE, by {@link PinnedAgent}'s own
  * `createConnection`, and handed to the HTTP client only after the TLS
  * handshake completed and the door's key hashed to the link's `fp`. A door with
- * another key is destroyed with not one byte of a request written to it (row C2
- * holds it: the wrong door counts no application data). TLS 1.3 only, the
+ * another key is closed with not one byte of a request written to it (rows C2
+ * and L2d hold it: the wrong door counts no application data). TLS 1.3 only, the
  * public name as SNI and as `Host` (`<name>:<port>`), as the phone sends them.
  *
  * ## Few lines, kept open
@@ -50,8 +50,25 @@
  *   - an idle line is closed by this Mac after {@link SHARE_IDLE_LINE_MS}, a
  *     second before the door would close it, so a write is never written into a
  *     line the door is closing;
- *   - a closed line counts against the four for {@link SHARE_LINE_GRACE_MS}
- *     more, because the door counts it until it has seen the close.
+ *   - a line is given back only once the door has closed it (Phase 378.3,
+ *     build/p3783/SPEC.md), because the door counts it until then.
+ *
+ * ## A line is given back once the door has closed it
+ *
+ * The door counts a line from its connection until it has seen it close, and
+ * a busy Mac can see a close later than any guess (the 0.119.0 release run:
+ * a line given back 250 ms after this Mac closed it was still counted, so the
+ * door counted four). So this Mac never destroys a line the door can count:
+ * every way it closes one, the idle close, a line handed over to a request
+ * that waits, a client closed, an answer abandoned, the pin's refusal and an
+ * answer that said `Connection: close`, goes through {@link retireLine}, which
+ * half-closes it (TLS's close_notify, then a FIN; no request byte) and keeps
+ * reading until the door's own close comes back. Only the line's close gives
+ * its place back, and a half-closed line closes only when the door closed it
+ * or {@link SHARE_LINE_CLOSE_MS} passed. Never sooner than
+ * {@link SHARE_LINE_GRACE_MS} after it began to close, as before this phase;
+ * and a line that is closing is never handed to a request, nor pooled or
+ * destroyed by Node when an answer on it ends.
  *
  * ## Never retried, asked once more
  *
@@ -105,6 +122,7 @@ import {
 import { hostname } from 'node:os';
 import { Agent as HttpsAgent, request as httpsRequest } from 'node:https';
 import type { RequestOptions } from 'node:https';
+import type { Socket } from 'node:net';
 import type { Duplex } from 'node:stream';
 import { connect as tlsConnect, type TLSSocket } from 'node:tls';
 
@@ -150,8 +168,19 @@ export const SHARE_CONNECT_MS = 10_000;
 export const SHARE_REQUEST_MS = 20_000;
 /** How long a read waits before it is asked once more on a new line. */
 export const SHARE_READ_AGAIN_MS = 150;
-/** How long after a line closes it counts against the door's four. */
+/**
+ * The least a closing line still counts against the door's four, from the
+ * moment this Mac began to close it (or saw it closed, when the door closed it
+ * first): before Phase 378.3 the whole rule, now a floor beside the door's own
+ * close, so no line is given back sooner than it was.
+ */
 export const SHARE_LINE_GRACE_MS = 250;
+/**
+ * The most a line this Mac closes waits for the door's own close before it is
+ * cut and given back (Phase 378.3): the door lets an idle line live this long,
+ * so a door that has not answered a close by then is not answering.
+ */
+export const SHARE_LINE_CLOSE_MS = KEEP_ALIVE_TIMEOUT_MS;
 /** The `/v1/sessions` target this client reads: every Claude Code session the scope holds, the phone's spelling. */
 export const SHARE_SESSIONS_TARGET = '/v1/sessions?show=all&group=project&sort=recent';
 /** The variable a harness launch dials loopback with (D33). Never read outside a harness launch. */
@@ -243,9 +272,10 @@ class ShareDialError extends Error {
 
 /**
  * The lines open to ONE door from this whole Mac, across every join to it. A
- * line is taken before a connection is made and given back when it closes.
- * One past {@link SHARE_LINES_MAX} waits, and asks an idle kept line of any join
- * to that door to close.
+ * line is taken before a connection is made and given back once it has closed
+ * the way the door can see ({@link retireLine}). One past
+ * {@link SHARE_LINES_MAX} waits, and asks an idle kept line of any join to that
+ * door to close.
  */
 export class DoorLines {
   private open = 0;
@@ -307,6 +337,64 @@ interface PinnedTarget {
   readonly lines: DoorLines;
 }
 
+// ---------------------------------------------------------------------------
+// A line closes the way the door can see (Phase 378.3)
+// ---------------------------------------------------------------------------
+
+/** One line's close: whether the door can count it, when it began to close, and the bound. */
+interface LineClose {
+  /** The TCP connection was made, so the door can have counted the line. */
+  connected: boolean;
+  /** When this Mac half-closed the line; null until it did. */
+  since: number | null;
+  /** Cuts the line when the door has not closed it within {@link SHARE_LINE_CLOSE_MS}. */
+  bound: ReturnType<typeof setTimeout> | null;
+}
+
+/** Every line {@link connectPinned} made, by its socket. */
+const lineCloses = new WeakMap<object, LineClose>();
+
+/** Is this one of this module's lines, half-closed and waiting for the door? */
+function isClosing(socket: unknown): boolean {
+  if (typeof socket !== 'object' || socket === null) return false;
+  return (lineCloses.get(socket)?.since ?? null) !== null;
+}
+
+/**
+ * THE ONE WAY THIS MAC CLOSES A LINE IT IS DONE WITH (Phase 378.3,
+ * build/p3783/SPEC.md D1). The line is taken out of its agent's idle lines
+ * first, so no request is handed a line that is closing (D4), then
+ * half-closed: TLS's close_notify and a FIN, and no request byte, while the
+ * line is still read. Its place is given back by its close alone
+ * ({@link connectPinned}), and a half-closed line closes when the door has
+ * closed it (its FIN or a reset, or bytes Node will not keep on an idle line),
+ * or when {@link SHARE_LINE_CLOSE_MS} has passed and the line is cut (D3). A
+ * line that never connected is destroyed at once, since the door never counted
+ * it; anything that is not this module's line is destroyed, as before.
+ */
+function retireLine(socket: Duplex, agent: HttpsAgent | null): void {
+  if (agent !== null) {
+    for (const list of Object.values(agent.freeSockets)) {
+      const at = list?.indexOf(socket as Socket) ?? -1;
+      if (at !== -1) list?.splice(at, 1);
+    }
+  }
+  const line = lineCloses.get(socket);
+  if (line === undefined) {
+    socket.destroy();
+    return;
+  }
+  if (line.since !== null || socket.destroyed) return;
+  line.since = Date.now();
+  if (!line.connected) {
+    socket.destroy();
+    return;
+  }
+  line.bound = setTimeout(() => socket.destroy(), SHARE_LINE_CLOSE_MS);
+  line.bound.unref();
+  socket.end();
+}
+
 /** One pinned TLS 1.3 connection, handed over only once the pin held. */
 function connectPinned(target: PinnedTarget): Promise<TLSSocket> {
   return target.lines.take().then(
@@ -323,17 +411,31 @@ function connectPinned(target: PinnedTarget): Promise<TLSSocket> {
           rejectUnauthorized: false,
           ...(target.identity === null ? {} : { cert: target.identity.certPem, key: target.identity.keyPem })
         });
-        // The line is given back a moment AFTER the connection closes, whatever
-        // closed it: the door counts it until it has seen the close, so a
-        // line taken at once could be one more than this Mac leaves it.
+        const line: LineClose = { connected: false, since: null, bound: null };
+        lineCloses.set(socket, line);
+        socket.once('connect', () => {
+          line.connected = true;
+        });
+        // An answer that said `Connection: close` ends its line the way the
+        // door can see, not by Node's own end-then-destroy (D1).
+        socket.destroySoon = (): void => retireLine(socket, null);
+        // THE LINE'S PLACE IS GIVEN BACK BY ITS CLOSE ALONE (D1, D2): for a
+        // line this Mac half-closed, that is the door's own close or the bound,
+        // and never sooner than SHARE_LINE_GRACE_MS after the close began, as
+        // before this phase; for one the door closed first, that long after.
         socket.once('close', () => {
-          setTimeout(give, SHARE_LINE_GRACE_MS).unref();
+          if (line.bound !== null) clearTimeout(line.bound);
+          const wait = (line.since ?? Date.now()) + SHARE_LINE_GRACE_MS - Date.now();
+          if (wait > 0) setTimeout(give, wait).unref();
+          else give();
         });
         const fail = (fault: ShareFault): void => {
           if (settled) return;
           settled = true;
           clearTimeout(timer);
-          socket.destroy();
+          // The pin's refusal (a handshake the door completed and counted) and a
+          // handshake that never finished close the way the door can see too.
+          retireLine(socket, null);
           reject(new ShareDialError(fault));
         };
         const timer = setTimeout(() => fail('dial'), SHARE_CONNECT_MS);
@@ -371,10 +473,21 @@ class PinnedAgent extends HttpsAgent {
     target.lines.agents.add(this);
     // A line this join just finished with is closed at once while another
     // join's request waits for one of the door's four, so the wait is one
-    // answer long rather than an idle timeout long.
+    // answer long rather than an idle timeout long. Only a line Node put among
+    // the idle ones: one it handed to this join's next request is in use.
     this.on('free', (socket: Duplex) => {
-      if (target.lines.hasWaiting()) socket.destroy();
+      if (target.lines.hasWaiting() && this.isIdle(socket)) retireLine(socket, this);
     });
+  }
+
+  /**
+   * A line that is closing never comes back to this agent (D4): when an answer
+   * on it ends, Node would pool it, or destroy it since it is half-closed,
+   * which hides the door's close. Its close gives its place back.
+   */
+  override emit(event: string | symbol, ...args: unknown[]): boolean {
+    if (event === 'free' && isClosing(args[0])) return false;
+    return super.emit(event, ...args);
   }
 
   override createConnection(
@@ -383,10 +496,22 @@ class PinnedAgent extends HttpsAgent {
   ): Duplex | null | undefined {
     if (callback === undefined) return null;
     connectPinned(this.target).then(
-      (socket) => callback(null, socket),
+      (socket) => {
+        // An idle kept line is closed the way the door can see (D1): this
+        // listener runs before the agent's own, which would destroy it.
+        socket.on('timeout', () => {
+          if (this.isIdle(socket)) retireLine(socket, this);
+        });
+        callback(null, socket);
+      },
       (err: unknown) => callback(err instanceof Error ? err : new ShareDialError('dial'), undefined as unknown as Duplex)
     );
     return undefined;
+  }
+
+  /** Is this line among this agent's idle kept lines? */
+  private isIdle(socket: Duplex): boolean {
+    return Object.values(this.freeSockets).some((list) => list?.includes(socket as Socket) === true);
   }
 
   /** Close one idle kept line, for a request waiting on the door's gate. */
@@ -394,7 +519,7 @@ class PinnedAgent extends HttpsAgent {
     for (const list of Object.values(this.freeSockets)) {
       const socket = list?.[0];
       if (socket !== undefined) {
-        socket.destroy();
+        retireLine(socket, this);
         return true;
       }
     }
@@ -403,11 +528,14 @@ class PinnedAgent extends HttpsAgent {
 
   /** Close every idle kept line, so the next request has a new one. */
   dropIdle(): void {
-    for (const list of Object.values(this.freeSockets)) for (const socket of list ?? []) socket.destroy();
+    for (const list of Object.values(this.freeSockets)) for (const socket of [...(list ?? [])]) retireLine(socket, this);
   }
 
+  /** Close every line, idle or in use, each the way the door can see. */
   close(): void {
-    this.destroy();
+    for (const set of [this.freeSockets, this.sockets]) {
+      for (const list of Object.values(set)) for (const socket of [...(list ?? [])]) retireLine(socket, this);
+    }
     this.target.lines.agents.delete(this);
   }
 }
@@ -437,11 +565,19 @@ function exchange(
   return new Promise((done) => {
     let settled = false;
     let sent = false;
+    let abandoned = false;
     const finish = (value: DoorExchange): void => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
       done(value);
+    };
+    /** This request is given up: a line it holds closes the way the door can see (D1). */
+    const abandon = (): void => {
+      if (abandoned) return;
+      abandoned = true;
+      if (req.socket === null) req.destroy();
+      else retireLine(req.socket, agent);
     };
     const req = httpsRequest(
       {
@@ -457,9 +593,10 @@ function exchange(
         const chunks: Buffer[] = [];
         let bytes = 0;
         res.on('data', (chunk: Buffer) => {
+          if (abandoned) return;
           bytes += chunk.length;
           if (bytes > DOOR_ANSWER_MAX_BYTES) {
-            req.destroy();
+            abandon();
             finish({ ok: false, fault: 'large', sent: true });
             return;
           }
@@ -479,7 +616,7 @@ function exchange(
       else finish({ ok: false, fault: sent ? 'lost' : 'dial', sent });
     });
     const timer = setTimeout(() => {
-      req.destroy();
+      abandon();
       finish({ ok: false, fault: sent ? 'lost' : 'dial', sent });
     }, timeoutMs);
     if (body !== null) req.write(body);
@@ -932,9 +1069,9 @@ export class ShareClient {
 
   /**
    * One signed GET. A read whose line broke, or whose line could not be made,
-   * is asked once more on a NEW line a moment later: the door counts a line
-   * against this Mac's four until it has seen the close, which comes a little
-   * after this Mac's own count gives the line back.
+   * is asked once more on a NEW line a moment later, the idle lines closed
+   * first, since a line that broke is seldom the only one; each of them, and
+   * the broken one, gives its place back once the door has closed it.
    */
   private async read(target: string): Promise<DoorExchange> {
     if (this.closed || this.agent === null || this.dial === null) return { ok: false, fault: this.closed ? 'closed' : 'nodial', sent: false };
