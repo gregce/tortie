@@ -46012,6 +46012,24 @@ Written on 2026-12-01 as the unqueued Orchestrator entry (G6 to G10) and edited 
 - Any change to the Phone page's content or the Machines page's content.
 - Orchestrator's surfaces (Phase 379).
 
+## Phase 378.3 — "i think you should cut 119 with sessions" — Shared Projects, Sessions: a joining Mac never holds a fourth line at the door, even while one closes (the 0.119.0 release run, 2026-12-03) QUEUED 2026-12-03
+
+**Subject.** `fix(sharing): give a line back only once the door has closed it`
+
+**First body line.** `Phase 378.3: a joining Mac never holds a fourth line at the door, even while one closes`
+
+**Semver.** None of its own: it fixes Phase 378's unreleased item, so its commit link joins `52545d27` and `b7ed8aac` on that one CHANGELOG item, and the `v0.119.0` tag moves to the release commit after it.
+
+**Tier 2, with a measurement under load and an attack.** It is invisible to a person until a phone and a joined Mac behind one public address dial at the same moment; no state moves.
+
+**Charter.** The 0.119.0 release run (47078697099, tag `v0.119.0` at `3293d242`) stopped in `npm test` on GitHub's macOS 15 runner: `src/main/sharing/__tests__/p378-client.test.ts` row C4 read `expected 4 to be less than or equal to 3` at line 570, the door's own count of the joining client's lines through the stand-in Funnel, while the client's own count read at most 3. No draft was made and nothing was published. The client gives a line back `SHARE_LINE_GRACE_MS` (250 ms) after its socket closes (`src/main/sharing/client.ts:154`, `:329-331`), a guess at when the door has seen the close; on a busy Mac the door saw it later, so for a moment the door counted a fourth line and a phone behind the same address could have been refused: the minor Phase 378's fix round closed (lens 3) returns under load. His word of 2 December 2026, "cut 119 with sessions", stands behind it.
+
+**The mechanism.** The spec decides between, and measures, a line given back only once the door's own close has been seen (an ended line waits for the door's FIN, never a timer alone) and a longer grace, and takes the one that holds the C4 invariant on a loaded Mac with no scenario slower than the parent beyond what it names; a line's slot is never freed before the door can have let it go.
+
+**The proof, run rather than read.** C4 driven many times under a measured event-loop delay of its own, the door's count never past 3, beside the parent's build reproducing the 4; the joining client's reads, keys and polls no slower than the parent's beyond the named cost; `probe:p378`'s arms beside the parent; the gates `typecheck`, `build`, `npm test`, `conformance:pocket`, `conformance:pocket:hostile`.
+
+**What is NOT in this phase.** Any change to the door, its per-source limit or a phone's bytes; the three direction marks (Phase 379); 378.2's Settings work; the release itself, which follows once this lands, the tag moved by the main session.
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47433,3 +47451,4 @@ cycle rather than only the evening it was written.
 - 2026-12-02, **PHASE 378.1 QUEUED AND STARTING — a joining Mac draws no name it cannot trust** (Tier 2, the security review's medium on `52545d27`), on his "did u test everything? it probably just makes sense to release it if so": the fix lands before any Sessions release, beside Phase 379, which keeps building.
 - 2026-12-02, **HIS WORD: CUT 0.119.0 WITH SESSIONS WHILE ORCHESTRATOR BUILDS** ("i think you should cut 119 with sessions as we build orchecstrator please. do that and update all the docs on tortiedotsh, etc"), given after the untested items were named (a join from a Mac outside his tailnet, a real click on a link, the review's name fix, which is 378.1). Then, on the door sharing a page with Phone ("a bit of a confusing conflation"): release first, fix next. **PHASE 378.2 QUEUED, AFTER 0.119.0**: Phone stays its own page, a Remote Access group holds Machines and Shared Projects, and Share turns the connection on in place.
 - 2026-12-03, **PHASE 378.1 LANDED, `b7ed8aac` — a joining Mac draws no override, isolate or control character from the other Mac's names** (Tier 2, `wf_984b2622-ef1`; no CHANGELOG item of its own: its link sits beside `52545d27` on Phase 378's item). One holder in main cuts every name a door sends to 120 units and holds it to the name rule; a refused label keeps the last good name, a refused row name shows its last good name or "A session", and no session hides; the strip sentences are written out and capped; the window gets only the session id, its held name and the reply offer. The verifier approved by a hostile door of its own (0 of 4,624 strings the window could see hold a refused unit, against 659 at the parent), a fuzz, a drawing measure and two more. Landing battery green (24,604 tests). Stated, and carried to Phase 379 with the security review's names item, which this phase did: the three direction marks (U+200E, U+200F, U+061C) pass the shared name rule and can still move characters beside them (x-123 drawn x-132). **At 379's landing, keep 378.1's `src/main/sharing/held-text.ts`**: 379's builders started from `68e59e0b`, before it.
+- 2026-12-03, **THE 0.119.0 RELEASE RUN STOPPED IN `npm test`, NOTHING PUBLISHED; PHASE 378.3 QUEUED AND STARTING**: on GitHub's runner, Phase 378's C4 saw the door count a fourth line from the joining client for a moment (the client gives a line back 250 ms after closing it, and the door saw the close later). Fixed properly before the release, not re-run to green; the `v0.119.0` tag moves to the release commit after the fix.
