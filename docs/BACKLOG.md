@@ -45944,6 +45944,37 @@ Written on 2026-12-01 as the unqueued Orchestrator entry (G6 to G10) and edited 
 
 **Tier 3** when queued: it changes who reaches the door. Not in it: any change to what a paired phone or Mac may do once connected.
 
+## Phase 378.1 — "it probably just makes sense to release it if so" — Shared Projects, Sessions: a joining Mac draws no name it cannot trust (operator, 2026-12-02; the security review of `52545d27`) QUEUED 2026-12-02
+
+**Subject.** `fix(sharing): hold every name from another Mac's door to the name rule`
+
+**First body line.** `Phase 378.1: a joining Mac draws no bidi or control character from the other Mac's names`
+
+**Semver.** None of its own: it fixes Phase 378's unreleased item, so the follow-up adds its commit link beside `52545d27` on that one CHANGELOG item.
+
+**Tier 2, with a hostile fixture and an attack.** Nothing changes for a person who is not attacked and no state moves; the gates are the evidence, beside one app run (`probe:p378`'s arms beside the parent) and two independent methods: a hostile door of the verifier's own, and an attack on the rule.
+
+**Charter.** The automated security review of `52545d27` on 2 December 2026, MEDIUM: the joining Mac stores the project label a door sends after `slice(0, 256)` with no name rule (`src/main/sharing/sessions.ts:375-377`), and `sessionsAnswerHolds` and `sessionAnswerHolds` (`src/main/sharing/client.ts:803`, `:824`) accept any name up to 1,000 units, so the Mac that shared can draw a bidi override or a control character in the joining Mac's tab and session rows and make one name read as another. The link's name (`src/main/sharing/link.ts:328`), the joiner's own label (`client.ts:539`) and his notice's label (`src/main/pocket/invites.ts:241`) already pass `sessionNameRefusal` (`src/shared/session-names.ts:116`). His words of 2 December 2026, "did u test everything? it probably just makes sense to release it if so", and the running log's promise that this fix lands on its own before a Sessions release.
+
+**The mechanism.**
+
+1. Every name the joining Mac takes from a door, the sessions answer's group labels and row names and the session page's name, passes `sessionNameRefusal` and its cap before it is stored or drawn.
+2. A refused name never empties a list and never hides a session: the project's tab keeps its last good name (the link's name at first), and a row whose name is refused draws a fallback the spec names.
+3. Every other string from a door that the joining Mac draws in its own chrome (a row's status title, a waiting question) carries no bidi control, no C0 or C1 control and no line mark but what its drawing already allows; the spec says which rule and why.
+4. Nothing changes on the Mac that shares, and no phone's byte moves.
+
+**The proof, run rather than read.**
+
+- Vitest rows over the shipping client and the sessions merge, fed by a hostile fixture of bidi overrides, isolates, C0 and C1 controls, line marks and half surrogates in the label, every row name, the page name, the status title and the question, each row with an ablation that turns it red.
+- The verifier's own hostile door, not the phase's, through the shipping client: nothing it sends reaches the joining Mac's store or a drawn string with a refused unit, and an honest name is drawn as before.
+- `probe:p378`'s arms beside the parent, all passing; the gates `typecheck`, `build`, `npm test`, `conformance:pocket`, `conformance:pocket:hostile` and `conformance:terminal`.
+
+**What is NOT in this phase.**
+
+- The other items carried into Phase 379: the session manager's End, Remove and Rename on a shared session, a write mark lost on reload, `targetOfRootKey`'s colon.
+- Any change to the Mac that shares, a door's answer or a phone's bytes.
+- The release: it follows on his word once this lands.
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47362,3 +47393,4 @@ cycle rather than only the evening it was written.
 - 2026-12-02, **PHASE 378 LANDED, `52545d27` — Shared Projects, Sessions: share a project's Claude Code sessions with another Mac by a link** (one CHANGELOG item, linked; Tier 3; `wf_d61d2bac-d26`). Share Project… makes a 24-hour link; the first Mac to open it and press Join lists and reads his Claude Code sessions of that project, and types into them once he sets it to Read and write in Settings, Shared Projects. The first build died at 01:53 in a kernel panic on his Mac (launchd SIGBUS, no memory pressure, cause unknown) and restarted fresh at 13:41 from the spec. Three lenses found two majors (a joined Mac could become an unscoped phone through the phone window; a digit on a question went as keys, not choose) and three minors; the fix ran once and the reverify approved. Through real Funnel from his second Mac: join to list 0.6 s typical, a screen read 70 ms, a key to its echo 116 ms (p90 193). Stated, not fixed, and carried into 379: the session manager offers End, Remove and Rename on a shared session; a write mark is lost on reload; `targetOfRootKey`'s colon. **The Sessions release point (his brief): he tries Sessions with a second Mac, from Share to Remove, and says the word for a release.**
 - 2026-12-02, **PHASE 379 QUEUED AND STARTING — Shared Projects, Orchestrator** (G6 to G10; Tier 3, minor): the shared folder and its hub, the team in the list, the second Mac setting itself up, Send keys and the way back through the one pairing, built in parallel on disjoint files. His brief holds nothing of it for him but the key names before G9's first real use.
 - 2026-12-02, **A SECURITY REVIEW OF `52545d27` FOUND ONE MEDIUM, CARRIED INTO 379**: the joining Mac draws the project label and session names an owner's door sends without the name rule (bidi and control characters could spoof a name). Nothing is released; if he asks for a Sessions release before 379 lands, the fix lands first on its own.
+- 2026-12-02, **PHASE 378.1 QUEUED AND STARTING — a joining Mac draws no name it cannot trust** (Tier 2, the security review's medium on `52545d27`), on his "did u test everything? it probably just makes sense to release it if so": the fix lands before any Sessions release, beside Phase 379, which keeps building.
