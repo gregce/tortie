@@ -19,6 +19,9 @@
  * the client is asked with the owner's own id, and every answer is handed back
  * under the id the window knows. A write to a session this Mac holds no open
  * join for answers a refusal and sends nothing; no write is retried (D29).
+ * Since Phase 378.1 (build/p3781/SPEC.md D5) the session page is handed back
+ * as its held name and its reply offer alone (`sharedPageOf`), and every
+ * sentence an answer carries was written out by the client (D6).
  *
  * Every argument the window sends is checked for its type and its bound before
  * anything is asked, and a value that is not one is refused as no session or
@@ -33,7 +36,6 @@ import type {
   PocketScreenAnswer,
   PocketScrollbackAnswer,
   PocketScrollbackKeep,
-  PocketSessionAnswer,
   PocketSessionWriteId,
   PocketWriteAnswer
 } from '@shared/ipc/pocket';
@@ -44,6 +46,7 @@ import {
   EVT_SHARING_WROTE,
   type SharedArrival,
   type SharedOwnerStatus,
+  type SharedSessionPage,
   type SharedShareDraft,
   type SharedShareResult
 } from '@shared/ipc/sharing';
@@ -59,6 +62,7 @@ import {
   onSharedJoinsChanged,
   openSharedProject,
   sharedJoins,
+  sharedPageOf,
   sharedTargetOf,
   stopJoinShared
 } from './sessions';
@@ -179,11 +183,13 @@ export function registerSharingIpc(ipcMain: IpcMain, deps: SharingIpcDeps): void
     if (isId(id)) openSharedProject(id);
   });
   handle(ipcMain, 'sharing:leave', (_e, id) => (isId(id) ? leaveSharedProject(id) : sharedJoins()));
-  handle(ipcMain, 'sharing:session', async (_e, sessionId): Promise<PocketSessionAnswer | null> => {
+  // The page as the window is handed it: its held name and its reply offer,
+  // nothing else of the door's (Phase 378.1, D5; `sharedPageOf`).
+  handle(ipcMain, 'sharing:session', async (_e, sessionId): Promise<SharedSessionPage | null> => {
     const target = isId(sessionId) && isSharedSessionId(sessionId) ? sharedTargetOf(sessionId) : null;
     if (target === null) return null;
     const answer = await target.client.session(target.ownerId);
-    return answer === null ? null : { ...answer, session: { ...answer.session, sessionId } };
+    return answer === null ? null : sharedPageOf(sessionId, answer);
   });
   handle(ipcMain, 'sharing:screen', async (_e, input): Promise<PocketScreenAnswer | null> => {
     const sessionId = input?.sessionId;

@@ -21,21 +21,25 @@
  * an arrival hands the renderer the fields it draws and an opaque handle (D20).
  * The client's private keys and certificate stay in its sealed store (D30).
  *
- * The door's own answers (`PocketSessionAnswer`, `PocketScreenAnswer`,
- * `PocketScrollbackAnswer`, `PocketWriteAnswer`) are carried through as the
- * owner's door composed them, so the joining Mac draws exactly what a phone
- * would be handed (`src/shared/ipc/pocket.ts`). A read or write that could not
- * reach the owner answers `null` (a read) or a refusal (a write), and the client
- * never retries a write (D29).
+ * The door's own answers (`PocketScreenAnswer`, `PocketScrollbackAnswer`,
+ * `PocketWriteAnswer`) are carried through in the shapes the owner's door
+ * composed (`src/shared/ipc/pocket.ts`), held first in main, because the door
+ * is whoever wrote the link (Phase 378.1, build/p3781/SPEC.md D1 to D6): every
+ * name a door sends (the project's, a session's) reaches the window held by the
+ * one name rule, the sentence each answer carries is written out by
+ * `visibleName` and cut to 1,000 units, and a session's page is
+ * {@link SharedSessionPage}, its held name and its reply offer alone. A read or
+ * write that could not reach the owner answers `null` (a read) or a refusal (a
+ * write), and the client never retries a write (D29).
  */
 
 import type { SharedLevel } from '../shared-projects';
 import type {
   PocketKeyItem,
+  PocketReplyOffer,
   PocketScreenAnswer,
   PocketScrollbackAnswer,
   PocketScrollbackKeep,
-  PocketSessionAnswer,
   PocketWriteAnswer
 } from './pocket';
 
@@ -129,6 +133,30 @@ export interface SharedJoin {
   level: SharedLevel | null;
 }
 
+/**
+ * A shared session's reply offer as the window is handed it (Phase 378.1, D5):
+ * the door's question id, mark and pressable markers, which a press echoes
+ * byte for byte, and whether a message may go. Never the door's command: no
+ * surface draws it, so main sets it null.
+ */
+export type SharedReplyOffer = Omit<PocketReplyOffer, 'command'> & { command: null };
+
+/**
+ * A shared session's page as the window is handed it (Phase 378.1, D5): the
+ * window's own id, the page's name held by the one name rule (else the list's
+ * held name, else `A session`), the reply offer when the door sent one, and the
+ * door's `at` (0 when it is not a finite number). Every other field of the
+ * door's page is dropped in main, so a reload or a second window never sees it.
+ */
+export interface SharedSessionPage {
+  session: {
+    sessionId: string;
+    name: string;
+    reply?: SharedReplyOffer;
+  };
+  at: number;
+}
+
 export type SharedJoinStep = 'finding' | 'join' | 'sessions' | 'done' | 'refused' | 'stopped';
 
 /**
@@ -198,8 +226,8 @@ export interface SharingInvokeChannelMap {
   'sharing:openJoin': { req: [id: string]; res: void };
   /** Leave: delete this Mac's keys for that join (D30). His Mac still lists it until he removes it. */
   'sharing:leave': { req: [id: string]; res: SharedJoin[] };
-  /** One session's conversation page, as the owner's door answers it; null when it could not reach it. */
-  'sharing:session': { req: [sessionId: string]; res: PocketSessionAnswer | null };
+  /** One session's page, its held name and its reply offer alone (Phase 378.1, D5); null when it could not reach it. */
+  'sharing:session': { req: [sessionId: string]; res: SharedSessionPage | null };
   /** A held screen poll (D29, D36); null when the owner did not answer. */
   'sharing:screen': {
     req: [input: { sessionId: string; since: string | null }];
@@ -294,7 +322,7 @@ export interface GmuxSharingExtras {
     joins(): Promise<SharedJoin[]>;
     openJoin(id: string): Promise<void>;
     leave(id: string): Promise<SharedJoin[]>;
-    session(sessionId: string): Promise<PocketSessionAnswer | null>;
+    session(sessionId: string): Promise<SharedSessionPage | null>;
     screen(input: { sessionId: string; since: string | null }): Promise<PocketScreenAnswer | null>;
     scrollback(input: {
       sessionId: string;

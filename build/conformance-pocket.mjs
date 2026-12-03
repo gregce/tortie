@@ -394,6 +394,13 @@
  * its query is a hex word and no address). Two hundred and eleven rules in
  * all.
  *
+ * PHASE 378.1 HOLDS EVERY NAME A JOINING MAC TAKES FROM A DOOR (build/p3781/
+ * SPEC.md D11): the project's label, each row's name and the session page's
+ * name pass the one name rule in ONE new caller, src/main/sharing/held-text.ts,
+ * which RN9's table names beside Phase 378's four. No rule joined and no other
+ * moved; the behaviour is the vitest rows of p3781-held-names.test.ts. Two
+ * hundred and eleven rules in all.
+ *
  * HOW IT READS. The source, parsed with the TypeScript compiler's own parser,
  * so a comment, a string and a call are each read as what they are. A rule
  * that could be satisfied by a word in a comment is not a rule, and three of
@@ -679,7 +686,7 @@ const RULES = [
   ['RN6', 'build/p349/SPEC.md §4.3 step 4', 'THE FIRST AWAIT: in createPocketWrites’s rename, renameVerdict( precedes the one first await, which is core.renameSession( handed trimmedSessionName( of the name; and DRIVEN over a fake core: a padded name renamed trimmed, once, on a live or ended row on this Mac and a live row on another machine, and nothing called for an ended far row, a refused name, an id nothing lists or a core that has not booted'],
   ['RN7', 'build/p349/SPEC.md §4.3 step 4', 'CODES ONLY: nothing in the rename’s path reads a .message; a caught value is read through isGmuxError( alone; SESSION_NOT_FOUND and INVALID_INPUT are asked for by code; and DRIVEN: SESSION_NOT_FOUND gone, INVALID_INPUT changed, a plain error and another code failed with RENAME_FAILED, and no error’s text in any answer'],
   ['RN8', 'build/p349/SPEC.md §4.3 step 4, D8; CLAUDE.md refusal 5', 'NOTHING ELSE: rename, renameOffer, renameVerdict, renameTargetVerdict, renameOfferOf and everything they reach set no status, call no noteUserInput(, kill nothing, remove nothing, start nothing, log nothing, name no machine’s verb (no execOn(, remoteRename( or sendToMachine() and name no owner check'],
-  ['RN9', 'build/p349/SPEC.md D5, §4.3 step 1, §5.1', 'THE ONE RULE: sessionNameRefusal, trimmedSessionName and SESSION_NAME_MAX_UNITS (120) are declared once, in src/shared/session-names.ts; each of the three sentences is declared as a constant ONCE, there, beside the Mac’s own throw of the first in renameSessionAdmitted, byte for byte; on the Mac the door’s verb alone calls the rule for a session’s name (since Phase 378 it also holds a joining Mac’s label and an invite’s or a link’s project name, in invites.ts and pairing.ts on his Mac and client.ts and link.ts on the Mac that joins, each still calling it); the rule reads one code unit at a time and no pattern; and DRIVEN over D5’s cases in their order (empty, long before character, every refused range and its edges, a valid pair, a lone half), trimmedSessionName ECMAScript’s own trim'],
+  ['RN9', 'build/p349/SPEC.md D5, §4.3 step 1, §5.1', 'THE ONE RULE: sessionNameRefusal, trimmedSessionName and SESSION_NAME_MAX_UNITS (120) are declared once, in src/shared/session-names.ts; each of the three sentences is declared as a constant ONCE, there, beside the Mac’s own throw of the first in renameSessionAdmitted, byte for byte; on the Mac the door’s verb alone calls the rule for a session’s name (since Phase 378 it also holds a joining Mac’s label and an invite’s or a link’s project name, in invites.ts and pairing.ts on his Mac and client.ts and link.ts on the Mac that joins, and since Phase 378.1 the names a joining Mac takes from a door, in src/main/sharing/held-text.ts, each still calling it); the rule reads one code unit at a time and no pattern; and DRIVEN over D5’s cases in their order (empty, long before character, every refused range and its edges, a valid pair, a lone half), trimmedSessionName ECMAScript’s own trim'],
   ['RN10', 'build/p349/SPEC.md §4.2 steps 5 and 6, §4.3 step 7, D14', 'THE OFFERS AND THE FAR LOG: rename: true is set exactly twice, by rowOf and the Sessions row composer, each as ...(facts.renameOffer?.(session) === true ? { rename: true } : {}); renames: true once, in the Sessions answer, right before start and never inside pocketStartOf; PocketFacts.renameOffer and .renames are optional; capabilities.ts asks pocketHost?.renameAllowed() === true before pocketWrites.renameOffer(; PocketHost.renameAllowed is return this.routeServed(\'rename\') alone; facts.ts passes both through; and remoteRename’s two warnings read a caught error as gmuxErrorPayloadOf(err)?.code and nothing else, no .message and no name'],
   // PHASE 377 (build/p377/SPEC.md §7.2): a paired device has its own limits.
   ['DS1', 'build/p377/SPEC.md D7; build/p378/SPEC.md D2, D16', 'THE LEVELS: POCKET_LEVEL_ROUTES is declared once under src/, in src/main/pocket/device-scope.ts, an Object.freeze of exactly the two keys read and read-write, each an Object.freeze of an array literal of string literals equal to D7’s lists in order (read: blocked, session, turns, sessions, screen, scrollback; read-write: those six then choose, say, keys, paste); no other production file keys a list of routes by a level’s word (since Phase 378 the word itself travels) or declares a route list of a level’s shape; servedForDevice is declared once and, DRIVEN, answers the door’s set itself for no scope and otherwise, since Phase 378, that set ∩ the level’s list ∩ the scope’s stored copy, in the door’s order, frozen, never wider'],
@@ -19555,14 +19562,19 @@ function rnRuleRule() {
   // the sessions (src/main/pocket/invites.ts, and pairing.ts's isInviteName,
   // which the share line and the link draw), and on the Mac that joins the
   // label it sends (src/main/sharing/client.ts) and the name a link carries
-  // (src/main/sharing/link.ts). Each named caller must still call it, so the
+  // (src/main/sharing/link.ts). MOVED BY PHASE 378.1 (build/p3781/SPEC.md
+  // D11): the names a joining Mac takes from a door, the project's label,
+  // each row's name and the session page's name, are held in ONE place,
+  // src/main/sharing/held-text.ts, which sessions.ts and store.ts ask and
+  // never the rule itself. Each named caller must still call it, so the
   // table never names a file that stopped.
   const RN9_CALLERS = new Map([
     [POCKET_WRITES_FILE, ['sessionNameRefusal', 'trimmedSessionName']],
     [join(DOMAIN, 'invites.ts'), ['sessionNameRefusal', 'trimmedSessionName']],
     [join(DOMAIN, 'pairing.ts'), ['sessionNameRefusal', 'trimmedSessionName']],
     [join(ROOT, 'src', 'main', 'sharing', 'client.ts'), ['sessionNameRefusal']],
-    [join(ROOT, 'src', 'main', 'sharing', 'link.ts'), ['sessionNameRefusal', 'trimmedSessionName']]
+    [join(ROOT, 'src', 'main', 'sharing', 'link.ts'), ['sessionNameRefusal', 'trimmedSessionName']],
+    [join(ROOT, 'src', 'main', 'sharing', 'held-text.ts'), ['sessionNameRefusal', 'trimmedSessionName']]
   ]);
   const rn9Seen = new Set();
   for (const name of ['sessionNameRefusal', 'trimmedSessionName']) {
@@ -19570,7 +19582,7 @@ function rnRuleRule() {
       for (const c of callsOf(file).filter((n) => calleeName(n) === name)) {
         checked(id);
         rn9Seen.add(file);
-        if (!(RN9_CALLERS.get(file) ?? []).includes(name)) fail(id, `${where(file, c)} calls ${name}(; on the Mac the door's verb alone reads the rule for a session's name (src/main/sessions/pocket-writes.ts), and since Phase 378 a joining Mac's label and an invite's or a link's project name (invites.ts and pairing.ts on his Mac, client.ts and link.ts on the Mac that joins); the Mac's own rename keeps its rules (§4.3 step 1, §12)`);
+        if (!(RN9_CALLERS.get(file) ?? []).includes(name)) fail(id, `${where(file, c)} calls ${name}(; on the Mac the door's verb alone reads the rule for a session's name (src/main/sessions/pocket-writes.ts), and since Phase 378 a joining Mac's label and an invite's or a link's project name (invites.ts and pairing.ts on his Mac, client.ts and link.ts on the Mac that joins), and since Phase 378.1 the names a joining Mac takes from a door (src/main/sharing/held-text.ts); the Mac's own rename keeps its rules (§4.3 step 1, §12)`);
       }
     }
   }

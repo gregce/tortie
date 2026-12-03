@@ -68,6 +68,17 @@
  * no control character but the tab: an answer that does not hold is no answer
  * ({@link screenAnswerHolds} and its three siblings).
  *
+ * THE WORDS IT CARRIES ARE HELD TOO (Phase 378.1, build/p3781/SPEC.md D4, D6).
+ * The three sentences the strip draws whole, the screen's, a page's and a
+ * write's, are written out by `heldSentence` (`./held-text.ts`) where this
+ * client reads each answer, inside the poll, so the window never receives the
+ * door's own spelling: every character with no glyph of its own drawn as its
+ * code, a half of a pair made U+FFFD, and 1,000 units at most. And a NAME is
+ * never a reason to refuse an answer: the row names, the group labels and the
+ * page's name are read as `unknown` and held by the one name rule in
+ * `./sessions.ts`, because a refused answer keeps the last list and hides
+ * every session the door adds. Every other shape check stands.
+ *
  * ## The harness dial (D33)
  *
  * Only under `isHarnessLaunch(process.env)`, `GMUX_HARNESS_SHARE_DIAL=
@@ -114,6 +125,7 @@ import { SHARE_PAIRING_INFOS, pairingBindingOf, sealPresentationWith, signReques
 import { KEEP_ALIVE_TIMEOUT_MS, PER_SOURCE_MAX } from '../pocket/door/limits';
 import { DOOR_ANSWER_MAX_BYTES, type DoorSignatureHeaders } from '../pocket/door/wire';
 import { phoneIdOf } from '../pocket/pairing';
+import { heldSentence } from './held-text';
 import type { SharedDeviceKeys } from './store';
 
 // ---------------------------------------------------------------------------
@@ -670,8 +682,15 @@ export function writeAnswerOf(reply: DoorReply): PocketWriteAnswer | null {
     if (reason !== null && typeof reason !== 'string') return null;
     if (sentence !== null && typeof sentence !== 'string') return null;
     // The paste answers its own verb (Phase 348); the pane reads the outcome
-    // and the sentence, which every write answer carries alike.
-    return { verb: verb as PocketSessionWriteId, write, outcome: outcome as PocketWriteOutcome, reason: reason as PocketWriteAnswer['reason'], sentence };
+    // and the sentence, which every write answer carries alike. The sentence
+    // is the strip's whole text, so it is written out and cut (D6).
+    return {
+      verb: verb as PocketSessionWriteId,
+      write,
+      outcome: outcome as PocketWriteOutcome,
+      reason: reason as PocketWriteAnswer['reason'],
+      sentence: heldSentence(sentence)
+    };
   } catch {
     return null;
   }
@@ -799,30 +818,38 @@ export function scrollbackAnswerHolds(raw: unknown): raw is PocketScrollbackAnsw
   return rows.every((row) => rowHolds(row, styles, wrap));
 }
 
-/** A `/v1/sessions` answer whose rows this Mac can list: ids, names and groups of the shapes the door composes. */
+/**
+ * A `/v1/sessions` answer whose rows this Mac can list: ids and groups of the
+ * shapes the door composes. A row's name and a group's label are NOT judged
+ * here (Phase 378.1, D4): each is held by the one name rule in `./sessions.ts`,
+ * so a name never refuses the answer and hides the sessions it lists.
+ */
 export function sessionsAnswerHolds(raw: unknown): raw is PocketSessionsAnswer {
   const a = objectOf(raw);
   if (a === null || !Array.isArray(a['rows']) || !Array.isArray(a['groups'])) return false;
   const groups = a['groups'];
   if (groups.length > 2_000 || a['rows'].length > 2_000) return false;
-  if (!groups.every((g) => { const o = objectOf(g); return o !== null && typeof o['label'] === 'string' && o['label'].length <= 1_000; })) return false;
+  if (!groups.every((g) => objectOf(g) !== null)) return false;
   if (a['level'] !== undefined && a['level'] !== 'read' && a['level'] !== 'read-write') return false;
   return a['rows'].every((row) => {
     const r = objectOf(row);
     if (r === null || typeof r['sessionId'] !== 'string' || !SESSION_ID.test(r['sessionId'])) return false;
-    if (typeof r['name'] !== 'string' || r['name'].length > 1_000) return false;
     if (typeof r['statusDot'] !== 'string' || typeof r['statusTitle'] !== 'string' || r['statusTitle'].length > 200) return false;
     if (typeof r['waiting'] !== 'boolean' || !isTextOrNull(r['question'])) return false;
     return isWhole(r['group'], 0, groups.length - 1);
   });
 }
 
-/** A `/v1/session` page: the session it names, and a reply offer of the shape the door composes when it carries one. */
+/**
+ * A `/v1/session` page: the session it names, and a reply offer of the shape
+ * the door composes when it carries one. Its name is NOT judged here (Phase
+ * 378.1, D4): `sharedPageOf` in `./sessions.ts` holds it by the one name rule.
+ */
 export function sessionAnswerHolds(raw: unknown): raw is PocketSessionAnswer {
   const a = objectOf(raw);
   const s = a === null ? null : objectOf(a['session']);
   if (s === null || typeof s['sessionId'] !== 'string' || !SESSION_ID.test(s['sessionId'])) return false;
-  if (typeof s['name'] !== 'string' || s['name'].length > 1_000 || !isTextOrNull(s['question'])) return false;
+  if (!isTextOrNull(s['question'])) return false;
   if (s['reply'] === undefined) return true;
   const r = objectOf(s['reply']);
   if (r === null || typeof r['canSay'] !== 'boolean' || !isTextOrNull(r['command'])) return false;
@@ -953,7 +980,11 @@ export class ShareClient {
     const target = `/v1/screen?id=${queryValue(ownerId)}${since === null ? '' : `&since=${queryValue(since)}`}`;
     const held = this.heldPolls.get(target);
     if (held !== undefined) return held;
-    const poll = this.withPollSlot(async () => jsonOf(await this.read(target), screenAnswerHolds)).finally(() => {
+    // The sentence is written out inside the poll, so a shared poll is held once (D6).
+    const poll = this.withPollSlot(async () => {
+      const answer = jsonOf(await this.read(target), screenAnswerHolds);
+      return answer === null ? null : { ...answer, sentence: heldSentence(answer.sentence) };
+    }).finally(() => {
       this.heldPolls.delete(target);
     });
     this.heldPolls.set(target, poll);
@@ -979,7 +1010,9 @@ export class ShareClient {
     const target =
       `/v1/scrollback?id=${queryValue(ownerId)}&from=${queryValue(String(ask.from))}&count=${queryValue(String(ask.count))}` +
       `&depth=${queryValue(String(ask.depth))}&wrap=${queryValue(String(ask.wrap))}&keep=${queryValue(ask.keep)}`;
-    return jsonOf(await this.read(target), scrollbackAnswerHolds);
+    const answer = jsonOf(await this.read(target), scrollbackAnswerHolds);
+    // A page refused says the door's sentence in the strip, written out (D6).
+    return answer === null ? null : { ...answer, sentence: heldSentence(answer.sentence) };
   }
 
   /**

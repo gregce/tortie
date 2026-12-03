@@ -33,6 +33,13 @@
  * what this file writes is dropped WHOLE with one warning word and no value,
  * never partly merged. The private keys are inside the seal and nowhere else:
  * no log line here names a field of a row.
+ *
+ * ONE FIELD IS HELD RATHER THAN CHECKED (Phase 378.1, build/p3781/SPEC.md D8):
+ * the project's name, which a door's label wrote and a `52545d27` build
+ * stored as the door spelled it. It is read through the one name rule
+ * (`./held-text.ts`); a name that does not pass reads as the link's own name,
+ * recovered from the folder token, else the From, and the row is kept, because
+ * its keys are the join. Nothing is written back.
  */
 
 import { chmodSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
@@ -40,6 +47,7 @@ import { dirname, join } from 'node:path';
 import { app } from 'electron';
 import { openSealedText, sealText } from '../config/seal';
 import { getLog } from '../log';
+import { sharedNameOf } from './held-text';
 
 const sharingLog = getLog('sharing');
 
@@ -80,7 +88,7 @@ export interface SharedJoinRecord {
   readonly dx: string;
   /** The Mac's own name for itself, the first label of `host` (what the link says). */
   readonly from: string;
-  /** The project's name: the link's `n`, then the sessions answer's group label. */
+  /** The project's name: the link's `n`, then the sessions answer's group label, each held by the one name rule. */
   readonly name: string;
   /**
    * The tab's folder TOKEN. The owner's door never tells a device the folder
@@ -147,7 +155,21 @@ function deviceOf(raw: unknown): SharedDeviceKeys | null {
   };
 }
 
-/** One row, read field by field, or null to drop it whole. */
+/**
+ * The name a join's row is read with (Phase 378.1, D8): the stored name held
+ * by the one name rule; else the link's own name, recovered from the folder
+ * token (`<name> on <From>`, fixed at Join from the link's held name) when it
+ * ends so and the rest passes; else the From. Never a reason to drop the row.
+ */
+function heldJoinNameOf(name: unknown, folder: string, from: string): string {
+  const held = sharedNameOf(name);
+  if (held !== null) return held;
+  const tail = ` on ${from}`;
+  const linkName = folder.endsWith(tail) ? sharedNameOf(folder.slice(0, folder.length - tail.length)) : null;
+  return linkName ?? from;
+}
+
+/** One row, read field by field, or null to drop it whole. Its name is held, never a reason to drop it (D8). */
 export function sharedJoinOf(raw: unknown): SharedJoinRecord | null {
   if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const r = raw as Record<string, unknown>;
@@ -156,7 +178,7 @@ export function sharedJoinOf(raw: unknown): SharedJoinRecord | null {
   if (r['port'] !== 8443 && r['port'] !== 10000) return null;
   if (!isB64u(r['fp'], 64) || Buffer.from(r['fp'] as string, 'base64url').length !== 32) return null;
   if (!isB64u(r['dk'], 256) || !isB64u(r['dx'], 256)) return null;
-  if (!isText(r['from'], 63) || !isText(r['name'], 256) || !isText(r['folder'], 512) || !isText(r['label'], 64)) return null;
+  if (!isText(r['from'], 63) || !isText(r['folder'], 512) || !isText(r['label'], 64)) return null;
   if (typeof r['open'] !== 'boolean') return null;
   const joinedAt = r['joinedAt'];
   if (typeof joinedAt !== 'number' || !Number.isSafeInteger(joinedAt) || joinedAt <= 0) return null;
@@ -170,7 +192,7 @@ export function sharedJoinOf(raw: unknown): SharedJoinRecord | null {
     dk: r['dk'] as string,
     dx: r['dx'] as string,
     from: r['from'],
-    name: r['name'],
+    name: heldJoinNameOf(r['name'], r['folder'], r['from']),
     folder: r['folder'],
     label: r['label'],
     open: r['open'],

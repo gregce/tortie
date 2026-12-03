@@ -30,6 +30,29 @@
  * nothing: its client is closed. The level the owner holds this Mac to is read
  * from the answer's `level` (D31) and from nothing else.
  *
+ * ## Names (Phase 378.1, build/p3781/SPEC.md D1 to D5, D7)
+ *
+ * The owner's door is whoever wrote the link, so no name it sends is kept or
+ * drawn as it sent it. The project's name (the answer's first group label),
+ * every row's name and the session page's name pass `sharedNameOf`
+ * (`./held-text.ts`, the one name rule after the cut) BEFORE anything here
+ * keeps them, and a name that does not pass never empties a list or hides a
+ * session:
+ *
+ *   - a label that does not pass leaves the project's name as it was (the
+ *     link's name at first), and a held label is written to the joins file
+ *     only when it differs from the name stored, so a long or padded label is
+ *     written once, never on every read (D3);
+ *   - a row whose name does not pass reads as the last name this run held for
+ *     it, else `A session`, and stays listed with its status (D4); the client
+ *     no longer refuses a whole answer for a name, which would keep the last
+ *     list and hide every session the door adds;
+ *   - a row is kept as its id, its held name and the three status fields
+ *     `sharedStatusOf` reads as keys, and nothing else: a row's question and
+ *     its status title never reach the window (D7);
+ *   - the session page reaches the window as its held name and its reply
+ *     offer alone, the command dropped, through {@link sharedPageOf} (D5).
+ *
  * ## Join (D21, D34): the one place anything is sent
  *
  * `sharing:join` claims the link from the slot (`./arrival.ts`, the one way its
@@ -51,8 +74,8 @@
 
 import { createHash } from 'node:crypto';
 
-import type { PocketSessionsRow } from '@shared/ipc/pocket';
-import type { SharedJoin, SharedJoinProgress, SharedJoinStep } from '@shared/ipc/sharing';
+import type { PocketSessionAnswer, PocketSessionsRow } from '@shared/ipc/pocket';
+import type { SharedJoin, SharedJoinProgress, SharedJoinStep, SharedReplyOffer, SharedSessionPage } from '@shared/ipc/sharing';
 import { MACHINE_COLORS, type MachineColor } from '@shared/machines';
 import { SHARED_MACHINE_PREFIX, isSharedMachineId, isSharedSessionId, type SharedLevel } from '@shared/shared-projects';
 import type { CreateSessionInput, Project, Session, SessionStatus } from '@shared/types';
@@ -68,6 +91,7 @@ import {
   type ShareClientJoin,
   type ShareDoor
 } from './client';
+import { SHARE_SESSION_NAME_FALLBACK, sharedNameOf } from './held-text';
 import { JOIN_LINK_EXPIRED, JOIN_LINK_LATE_MS, JOIN_LINK_OWN, JOIN_LINK_SPENT, JOIN_LINK_WRONG_KEY, type JoinLink } from './link';
 import {
   EMPTY_SHARED_STORE,
@@ -190,10 +214,25 @@ export function sharedStatusOf(row: Pick<PocketSessionsRow, 'statusDot' | 'statu
 // The state
 // ---------------------------------------------------------------------------
 
+/**
+ * One row of an open join's list, as kept (D4, D7): the owner's own id, the
+ * name held by the one name rule (else its last good name, else `A session`),
+ * and the three fields `sharedStatusOf` reads as keys into main's own table.
+ * Nothing else of the door's row is kept: its question and its status title
+ * reach no window.
+ */
+interface SharedRow {
+  readonly sessionId: string;
+  readonly name: string;
+  readonly statusDot: string;
+  readonly statusTitle: string;
+  readonly waiting: boolean;
+}
+
 /** What one open join's last list said. */
 interface Listed {
-  readonly rows: readonly PocketSessionsRow[];
-  /** The group label the answer gave, the project's name as the owner draws it. */
+  readonly rows: readonly SharedRow[];
+  /** The answer's first group label held by the one name rule, or null when it did not pass (D3). */
   readonly label: string | null;
   readonly level: SharedLevel | null;
   readonly answering: boolean;
@@ -252,6 +291,13 @@ const listed = new Map<string, Listed>();
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
 const reading = new Set<string>();
 const firstSeen = new Map<string, number>();
+/**
+ * The last name the one name rule passed for each shared session this run, by
+ * its shared id (D4): what a row reads as when the door's next name for it
+ * does not pass. Pruned with the row, as `firstSeen` is; a relaunch starts
+ * with none.
+ */
+const lastGoodNames = new Map<string, string>();
 const attempts = new Map<string, Attempt>();
 const changeListeners = new Set<() => void>();
 const joinsListeners = new Set<(joins: SharedJoin[]) => void>();
@@ -339,8 +385,29 @@ function drawnOf(l: Listed | undefined): string {
     l.answering,
     l.level,
     l.label,
-    l.rows.map((r) => [r.sessionId, r.name, r.statusDot, r.statusTitle, r.waiting, r.question])
+    l.rows.map((r) => [r.sessionId, r.name, r.statusDot, r.statusTitle, r.waiting])
   ]);
+}
+
+/**
+ * THE ROWS OF ONE ANSWER, AS KEPT (D4, D7). Each name is read as `unknown`,
+ * because the client no longer judges it, and held by the one name rule; one
+ * that does not pass reads as the last name held for that session this run,
+ * else `A session`. Every row the door listed stays listed.
+ */
+function heldRowsOf(joinId: string, rows: readonly PocketSessionsRow[]): SharedRow[] {
+  return rows.map((row): SharedRow => {
+    const id = sharedSessionIdOf(joinId, row.sessionId);
+    const name = sharedNameOf(row.name as unknown);
+    if (name !== null) lastGoodNames.set(id, name);
+    return {
+      sessionId: row.sessionId,
+      name: name ?? lastGoodNames.get(id) ?? SHARE_SESSION_NAME_FALLBACK,
+      statusDot: row.statusDot,
+      statusTitle: row.statusTitle,
+      waiting: row.waiting
+    };
+  });
 }
 
 /** Read one open join's list once, keep what it says, and say so if anything moved. */
@@ -364,18 +431,19 @@ async function readList(joinId: string): Promise<void> {
             wait: Math.min(SHARE_LIST_QUIET_MS, (before?.wait ?? SHARE_LIST_EVERY_MS) * 2)
           }
         : {
-            rows: answer.rows,
-            label: answer.groups[0]?.label ?? null,
+            rows: heldRowsOf(joinId, answer.rows),
+            label: sharedNameOf(answer.groups[0]?.label as unknown),
             level: answer.level ?? null,
             answering: true,
             wait: SHARE_LIST_EVERY_MS
           };
     listed.set(joinId, next);
-    // The project's name follows the owner's own label once it answers (D30).
-    if (next.label !== null && next.label.length > 0 && next.label !== still.name) {
-      const label = next.label.slice(0, 256);
-      withJoin(joinId, (j) => ({ ...j, name: label }));
-    }
+    // The project's name follows the owner's own label once it answers (D30),
+    // held by the one name rule: a label that does not pass leaves the name it
+    // had, and the joins file is written only when the held label differs
+    // from the name stored, so it is written once and never on every read (D3).
+    const label = next.label;
+    if (label !== null && label !== still.name) withJoin(joinId, (j) => ({ ...j, name: label }));
     if (drawnOf(before) !== drawnOf(next)) {
       notifySessions();
       notifyJoins();
@@ -456,6 +524,7 @@ export function resetSharedProjectsForTests(): void {
   disposeSharedProjects();
   attempts.clear();
   firstSeen.clear();
+  lastGoodNames.clear();
   changeListeners.clear();
   joinsListeners.clear();
   store = EMPTY_SHARED_STORE;
@@ -494,6 +563,7 @@ export function sharedSessions(): Session[] {
       }
       out.push({
         id,
+        // Held when the list was read (D4): never the door's own spelling.
         name: row.name,
         tmuxName: '',
         projectPath: join.folder,
@@ -516,6 +586,7 @@ export function sharedSessions(): Session[] {
     }
   }
   for (const id of [...firstSeen.keys()]) if (!kept.has(id)) firstSeen.delete(id);
+  for (const id of [...lastGoodNames.keys()]) if (!kept.has(id)) lastGoodNames.delete(id);
   return out;
 }
 
@@ -583,6 +654,35 @@ export function sharedTargetOf(sessionId: string): { client: ShareClient; ownerI
   const join = joinOf(parts.joinId);
   if (join === null || !join.open) return null;
   return { client: clientFor(join), ownerId: parts.ownerId };
+}
+
+/** The name the list holds for a shared session (D4), or null when the list lists none. */
+function listedNameOf(sessionId: string): string | null {
+  const parts = sharedSessionPartsOf(sessionId);
+  if (parts === null) return null;
+  return listed.get(parts.joinId)?.rows.find((r) => r.sessionId === parts.ownerId)?.name ?? null;
+}
+
+/**
+ * THE SESSION PAGE AS THE WINDOW IS HANDED IT (D5): the window's own id, the
+ * page's name held by the one name rule (else the list's held name for that
+ * session, else `A session`), the door's `at` when it is a finite number (else
+ * 0), and, when the door sent one, a NEW reply offer of exactly its question,
+ * mark and pressable markers (the shapes the client held, copied, because a
+ * press echoes them byte for byte), whether a message may go, and no command.
+ * Every other field of the door's page is dropped here, in main, so a reload
+ * or a second window never sees it: the pane reads the offer alone.
+ */
+export function sharedPageOf(sessionId: string, answer: PocketSessionAnswer): SharedSessionPage {
+  const page = answer.session;
+  const name = sharedNameOf(page.name as unknown) ?? listedNameOf(sessionId) ?? SHARE_SESSION_NAME_FALLBACK;
+  const offered = page.reply;
+  const reply: SharedReplyOffer | undefined =
+    offered === undefined
+      ? undefined
+      : { question: offered.question, mark: offered.mark, pressable: [...offered.pressable], command: null, canSay: offered.canSay };
+  const at = typeof answer.at === 'number' && Number.isFinite(answer.at) ? answer.at : 0;
+  return { session: reply === undefined ? { sessionId, name } : { sessionId, name, reply }, at };
 }
 
 // ---------------------------------------------------------------------------
