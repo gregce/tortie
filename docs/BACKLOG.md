@@ -45975,6 +45975,43 @@ Written on 2026-12-01 as the unqueued Orchestrator entry (G6 to G10) and edited 
 - Any change to the Mac that shares, a door's answer or a phone's bytes.
 - The release: it follows on his word once this lands.
 
+## Phase 378.2 — "I want to keep Phone but we should use Remote Access for Shared Projects and Machines to bucket them" — Shared Projects: a Remote Access group for Machines and Shared Projects, and sharing turns its own connection on (operator, 2026-12-02) QUEUED 2026-12-02, after 0.119.0
+
+**Subject.** `feat(settings): Remote Access holds Machines and Shared Projects, and sharing turns its connection on`
+
+**First body line.** `Phase 378.2: a Remote Access group in Settings, and Share turns the connection on in place`
+
+**Semver.** A Changed item under `## Unreleased`, shipping in the release after 0.119.0.
+
+**Tier 2, with an attack on the confirm path.** It moves where a surface sits and where a press starts the door, and no state, hash or route changes; the gates and one app run are the evidence, and the attack is that no second way to confirm or start the door exists.
+
+**Charter.** His questions of 2 December 2026, before 0.119.0: "is there a reason while doing this relies on having the phone door open? i mean i understand the intent but its a bit of a confusing conflation?" and "i realize we need to have the tunnel open, but why isn't there a separate settings page for sharing projects?". His answers the same evening: release 0.119.0 first and fix this next ("Release now, fix next"), and "I want to keep Phone but we should use Remote Access for Shared Projects and Machines to bucket them". One connection stays: the door is Tortie's one way in from the internet, a joined Mac is a Phase 377 device on it, and a second door would double the surface that is tested (research 148 §13.2, Phase 378's D-rules). What changes is where it is set up and named.
+
+**What the tree says (read 2026-12-02 at `f298a887`).**
+
+- The Settings rail is one flat list with no groups (`SECTIONS`, `src/renderer/settings/SettingsApp.tsx`), its order pinned by `src/renderer/settings/__tests__/settings-sections.test.ts`: Machines (`id: 'machines'`) sits mid list, Phone (`id: 'phone'`) then Shared Projects (`id: 'shared-projects'`) just before Diagnostics, which stays last.
+- With the door off, Share and the Shared Projects page say `Turn on the door in Phone first.` with `Open Phone` (`NEEDS_DOOR`, `BTN_OPEN_PHONE`, `src/renderer/sharing/sharing-copy.ts:89-90`).
+- The door's setup and its confirmation live on the Phone page (`src/renderer/settings/PhoneSection.tsx`, the steps card `src/renderer/settings/phone/StepsCard.tsx` and `steps.ts`), held by `conformance:pocket`'s SU and AF rules and `conformance:phonecopy`'s word ledger.
+
+**The mechanism.**
+
+1. Phone stays its own row and page, unchanged.
+2. The rail gains a group named Remote Access holding Machines and Shared Projects, in that order; their pages do not change but for the door below. Diagnostics stays last.
+3. With the door off, Share Project… and the Shared Projects page offer to turn the connection on where they are: the same steps, the same Allow and the same confirm hash as the Phone page, through the same main-side calls; nothing on the share surfaces says Phone.
+4. The words say once, in the fewest words, that sharing and the iPhone use the same connection.
+
+**The proof, run rather than read.**
+
+- One app run beside the parent: the rail drawn with the group, every other page's rectangles and words equal; with the door off, Share turns it on in place with one Allow and the door's record and hash equal to a door turned on through Phone; the Phone page equal to the parent's.
+- The attack: no second confirm writer, no second start of the door process, no press that confirms without the Allow face (`conformance:pocket` Q2 and the SU rules, read again); a menu deep link to `#phone` still lands on Phone.
+- Gates: `typecheck`, `build`, `npm test`, `conformance:pocket`, `conformance:pocket:hostile`, `conformance:phonecopy`, `conformance:machines` (it reads every file under `src/renderer/settings/`).
+
+**What is NOT in this phase.**
+
+- A second door, listener or Funnel port; any change to the door's hash, lines, routes or a phone's bytes.
+- Any change to the Phone page's content or the Machines page's content.
+- Orchestrator's surfaces (Phase 379).
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47394,3 +47431,4 @@ cycle rather than only the evening it was written.
 - 2026-12-02, **PHASE 379 QUEUED AND STARTING — Shared Projects, Orchestrator** (G6 to G10; Tier 3, minor): the shared folder and its hub, the team in the list, the second Mac setting itself up, Send keys and the way back through the one pairing, built in parallel on disjoint files. His brief holds nothing of it for him but the key names before G9's first real use.
 - 2026-12-02, **A SECURITY REVIEW OF `52545d27` FOUND ONE MEDIUM, CARRIED INTO 379**: the joining Mac draws the project label and session names an owner's door sends without the name rule (bidi and control characters could spoof a name). Nothing is released; if he asks for a Sessions release before 379 lands, the fix lands first on its own.
 - 2026-12-02, **PHASE 378.1 QUEUED AND STARTING — a joining Mac draws no name it cannot trust** (Tier 2, the security review's medium on `52545d27`), on his "did u test everything? it probably just makes sense to release it if so": the fix lands before any Sessions release, beside Phase 379, which keeps building.
+- 2026-12-02, **HIS WORD: CUT 0.119.0 WITH SESSIONS WHILE ORCHESTRATOR BUILDS** ("i think you should cut 119 with sessions as we build orchecstrator please. do that and update all the docs on tortiedotsh, etc"), given after the untested items were named (a join from a Mac outside his tailnet, a real click on a link, the review's name fix, which is 378.1). Then, on the door sharing a page with Phone ("a bit of a confusing conflation"): release first, fix next. **PHASE 378.2 QUEUED, AFTER 0.119.0**: Phone stays its own page, a Remote Access group holds Machines and Shared Projects, and Share turns the connection on in place.
