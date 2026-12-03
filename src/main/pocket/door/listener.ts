@@ -64,6 +64,30 @@
  *   request, and it is cut when the answer is out. A removed phone's
  *   in-flight READ is cut with no byte, as it always was.
  *
+ * ## A connection with no certificate, since a Mac can join by a link (Phase
+ * ## 378, build/p378/SPEC.md D12; research 148 §5)
+ *
+ * An invite keeps `/pair` open for a day, not three minutes, so a socket that
+ * presented no certificate is held to three rules a paired phone's is not:
+ *
+ * - **The door holds the deadline itself.** It is admitted only while main's
+ *   last word says a window is open AND, when main named one, before
+ *   `windowUntil` (the latest of the phone's window, an open invite's end and
+ *   a join's re-serve), read from this process's own clock at the handshake
+ *   and again at refusal 4. A main that is busy, or a message that is late,
+ *   never stretches the window past the moment main said.
+ * - **One request, then close.** Its answer, whatever it is, goes out with
+ *   `Connection: close`, and the socket ends once that answer is out. A
+ *   second request on it is never read, forwarded or answered: it is cut at
+ *   once. So a socket cannot keep a slot of the door's 32 by sending a refused
+ *   request every few seconds, which is what an open window let a stranger do
+ *   at the parent (research 148 §5). The phone already sends one request per
+ *   connection to `/pair`, `Connection: close`, so nothing it reads moves.
+ * - **A body over the cap is CUT at the cap**, the socket destroyed with the
+ *   word `oversized`, rather than drained to its end for up to 15 seconds. A
+ *   paired phone's over-cap body keeps today's drain and 404, so no answer a
+ *   phone reads moves.
+ *
  * ## Two things measured rather than assumed
  *
  * - **An `http.Server` that never listens does not enforce `headersTimeout`
@@ -169,6 +193,13 @@ export interface DoorListenerStats {
   readonly open: number;
   /** Messages from main that did not validate, dropped whole. */
   readonly droppedMessages: number;
+  /**
+   * Requests a certificate-less socket's parser produced after its first
+   * (Phase 378, D12). Each cut its socket at once: none was read, forwarded
+   * or answered. A client that waits for its answer never gets this far,
+   * because the socket closed with that answer.
+   */
+  readonly secondRequestsCut: number;
 }
 
 export interface DoorListenerOptions {
@@ -204,6 +235,8 @@ interface Admitted {
   revoked: boolean;
   /** Its requests forwarded to main whose route is a WRITE and not yet answered. */
   writes: number;
+  /** Requests its parser produced (Phase 378, D12): a socket with no certificate carries one. */
+  requests: number;
 }
 
 function unrefTimer(timer: ReturnType<typeof setTimeout>): ReturnType<typeof setTimeout> {
@@ -258,8 +291,13 @@ function presentationOfBody(body: Buffer): DoorPresentation | null {
  * Read at most `cap` bytes. Null when there were more, and in that case the
  * bytes already read are dropped rather than returned: half a body that parses
  * is a body somebody else chose the shape of.
+ *
+ * `cut` (Phase 378, build/p378/SPEC.md D12) answers null the moment the cap is
+ * passed, rather than draining the rest until the body ends; the caller then
+ * destroys the socket. Asked for a connection with no certificate alone: a
+ * paired phone's over-cap body is drained and refused 404 exactly as before.
  */
-function readCapped(req: IncomingMessage, cap: number): Promise<Buffer | null> {
+function readCapped(req: IncomingMessage, cap: number, cut: boolean): Promise<Buffer | null> {
   return new Promise((resolve) => {
     const chunks: Buffer[] = [];
     let size = 0;
@@ -270,6 +308,7 @@ function readCapped(req: IncomingMessage, cap: number): Promise<Buffer | null> {
       if (size > cap) {
         over = true;
         chunks.length = 0;
+        if (cut) resolve(null);
         return;
       }
       chunks.push(chunk);
@@ -295,6 +334,12 @@ export function createDoorListener(
   let generation = 0;
   let host = { name: '', port: 0 };
   let windowOpen = false;
+  /**
+   * The epoch millisecond certificate-less admission ends, whatever main says
+   * after (Phase 378, D12), or null: main named none, and its word alone
+   * decides, as before that phase.
+   */
+  let windowUntil: number | null = null;
   /** spkiSha256 → phoneId. */
   let pins = new Map<string, string>();
   /**
@@ -321,7 +366,7 @@ export function createDoorListener(
   let sequence = 0;
 
   const refused = Object.fromEntries(DOOR_REFUSAL_WORDS.map((w) => [w, 0])) as Record<DoorRefusalWord, number>;
-  const counts = { connections: 0, handedToTls: 0, handedBuffered: 0, handshakes: 0, parserSockets: 0, parserRequests: 0, forwarded: 0, writesCut: 0, droppedMessages: 0 };
+  const counts = { connections: 0, handedToTls: 0, handedBuffered: 0, handshakes: 0, parserSockets: 0, parserRequests: 0, forwarded: 0, writesCut: 0, droppedMessages: 0, secondRequestsCut: 0 };
   /** One post per word per process, so a flood is one line in main's log. */
   const said = new Set<DoorRefusalWord>();
 
@@ -346,6 +391,12 @@ export function createDoorListener(
     noteRefusal(word);
     sendPocket(res, 404, null);
   };
+
+  /**
+   * Has the window's own deadline passed (Phase 378, D12)? Read from this
+   * process's clock, so a late or lost message from main never stretches it.
+   */
+  const deadlinePassed = (): boolean => windowUntil !== null && Date.now() >= windowUntil;
 
   /**
    * A revoked socket (Phase 317): cut it now unless it is answering a write
@@ -456,13 +507,15 @@ export function createDoorListener(
       }
       channel = phoneId;
     } else {
-      if (!windowOpen) {
+      // PHASE 378 (D12): and only before the window's own deadline, whatever
+      // main last said.
+      if (!windowOpen || deadlinePassed()) {
         refuseSocket(tlsSocket, 'no-certificate');
         return;
       }
       channel = null;
     }
-    const state: Admitted = { channel, spki, busy: 0, wait: null, revoked: false, writes: 0 };
+    const state: Admitted = { channel, spki, busy: 0, wait: null, revoked: false, writes: 0, requests: 0 };
     admitted.set(tlsSocket, state);
     tlsSocket.once('close', () => {
       if (state.wait !== null) clearTimeout(state.wait);
@@ -511,12 +564,19 @@ export function createDoorListener(
     if (!route.reads && (url.search !== '' || raw.includes('?'))) return refuseRequest(res, 'route');
     // REFUSAL 4. `/pair` is dead outside a window a person opened, and a
     // connection that presented no certificate reaches `/pair` and nothing else.
-    if (route.windowOnly && !windowOpen) return refuseRequest(res, 'window');
+    // Phase 378 (D12): and past the window's own deadline.
+    if (route.windowOnly && (!windowOpen || deadlinePassed())) return refuseRequest(res, 'window');
     if (state.channel === null && route.id !== 'pair') return refuseRequest(res, 'route');
     // REFUSAL 5. Capped and dropped WHOLE, inside the request's own bound.
+    // Phase 378 (D12): a connection with no certificate is CUT at the cap, its
+    // socket destroyed, rather than drained to the body's end.
     const requestTimer = unrefTimer(setTimeout(() => tlsSocket.destroy(), timings.requestMs));
-    const body = await readCapped(req, bodyCapOf(route));
+    const body = await readCapped(req, bodyCapOf(route), state.channel === null);
     clearTimeout(requestTimer);
+    if (body === null && state.channel === null) {
+      refuseSocket(tlsSocket, 'oversized');
+      return;
+    }
     if (body === null) return refuseRequest(res, 'oversized');
     if (shuttingDown) return refuseRequest(res, 'shutdown');
     // Revoked while its body was read: nothing of it is forwarded.
@@ -599,11 +659,29 @@ export function createDoorListener(
     const tlsSocket = req.socket as TLSSocket;
     const state = admitted.get(tlsSocket);
     if (state !== undefined) {
+      state.requests += 1;
+      // PHASE 378 (D12): A SOCKET WITH NO CERTIFICATE CARRIES ONE REQUEST. A
+      // second one (pipelined behind the first, since the first's answer closes
+      // the socket) is never read, forwarded or answered: the socket is cut now.
+      if (state.channel === null && state.requests > 1) {
+        counts.secondRequestsCut += 1;
+        req.on('error', () => undefined);
+        tlsSocket.destroy();
+        return;
+      }
       state.busy += 1;
       if (state.wait !== null) {
         clearTimeout(state.wait);
         state.wait = null;
       }
+    }
+    // PHASE 378 (D12): and its one answer, whichever it is, says
+    // `Connection: close` and ends the socket once it is out. Node writes the
+    // header and ends the socket for a response that will not keep it alive;
+    // the second line ends it here too, whatever Node decides.
+    if (state?.channel === null) {
+      res.shouldKeepAlive = false;
+      res.once('finish', () => tlsSocket.destroySoon());
     }
     req.on('error', () => undefined);
     const done = new Promise<void>((resolve) => {
@@ -689,9 +767,15 @@ export function createDoorListener(
     }
   };
 
-  const applyWindow = (open: boolean): void => {
+  /**
+   * Main's word on the window, and (Phase 378, D12) its own deadline, which a
+   * word without one clears. A window shut, or one whose deadline has already
+   * passed, cuts every socket that presented no certificate at once.
+   */
+  const applyWindow = (open: boolean, until: number | null): void => {
     windowOpen = open;
-    if (open) return;
+    windowUntil = until;
+    if (open && !deadlinePassed()) return;
     for (const [tlsSocket, state] of admitted) {
       if (state.spki === null) tlsSocket.destroy();
     }
@@ -747,6 +831,8 @@ export function createDoorListener(
         generation = message.generation;
         host = { name: message.host.name, port: message.host.port };
         windowOpen = message.windowOpen;
+        // Phase 378 (D12): the deadline main named, or none.
+        windowUntil = message.windowUntil ?? null;
         pins = new Map(message.pins.map((p) => [p.spkiSha256, p.phoneId]));
         served = new Set(message.routes);
         start(message.tls);
@@ -754,7 +840,7 @@ export function createDoorListener(
       }
       case 'update':
         if (message.pins !== undefined) applyPins(message.pins);
-        if (message.windowOpen !== undefined) applyWindow(message.windowOpen);
+        if (message.windowOpen !== undefined) applyWindow(message.windowOpen, message.windowUntil ?? null);
         // Phase 333.12 (D7): the served set replaced whole. No socket is cut;
         // the next request on any of them is asked against the new set.
         if (message.routes !== undefined) served = new Set(message.routes);
@@ -795,7 +881,8 @@ export function createDoorListener(
     forwarded: counts.forwarded,
     writesCut: counts.writesCut,
     open: admitted.size,
-    droppedMessages: counts.droppedMessages
+    droppedMessages: counts.droppedMessages,
+    secondRequestsCut: counts.secondRequestsCut
   });
 
   return { receive, kill, stats };

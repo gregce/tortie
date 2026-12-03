@@ -1333,6 +1333,17 @@ export const CHECKS = [
   // build, right after conformance:ios, whose rule j has already held
   // vectors.json to the shipping TypeScript.
   pure('gate:onlyadd'),
+  // PHASE 378 (build/p378/SPEC.md D25). The `tortie` URL scheme is declared by
+  // the release and diagnostic lanes alone: electron-builder.yml names no
+  // CFBundleURLTypes, the release lane's own config declares exactly the one
+  // entry, only the release job and the diagnostic packager name it, no
+  // file under src/ or build/ names setAsDefaultProtocolClient or lsregister
+  // or hands `open` a `tortie:` string, no log call in the sharing domain names
+  // the link or its secret, and both configs resolved by electron-builder's
+  // own reader keep every document type. It resolves those configs in
+  // process, spawns nothing, writes nothing, and runs its ablations on every
+  // invocation. It runs inside npm run build.
+  pure('gate:urlscheme'),
   pure('gate:menu-glyphs'),
   pure('gate:menu-accelerators'),
   // PHASE 351. Every Mach-O file in a packaged app holds arm64 code (issue
@@ -2032,6 +2043,30 @@ export const CHECKS = [
   electron(
     'probe:p377',
     `${NEEDS.electron}; a built parent checkout (P377_PARENT_CHECKOUT) and the loopback scratch machine; an arm whose input is absent reads UNREADABLE`
+  ),
+  // PHASE 378 (build/p378/SPEC.md §10): a project shared by a link from one
+  // scratch Tortie to a second, the link arriving by an `open-url` EVENT
+  // emitted in main (never `open`, `lsregister`, an Apple Event or
+  // `setAsDefaultProtocolClient`), the second copy joining, reading and, once
+  // raised, writing his Claude Code sessions through the real door. Electrons
+  // through build/electron-run.mjs, the parent first (P378_PARENT_CHECKOUT, a
+  // built aef94984, required), then TWO copies of HEAD AT ONCE as research 148
+  // §7 allows (owner and joiner, profile paths neither a prefix of the other,
+  // each its own HOME and ZDOTDIR with HISTFILE=/dev/null and SHELL=/bin/sh,
+  // TMPDIR, TMUX_TMPDIR and socket gmux-p378o… or gmux-p378j…). The owner's
+  // door is published through the Tailscale stand-in, each copy's name check
+  // asks its own DNS stand-in in the probe's process, the joiner dials through
+  // a relay of the probe's own on 127.0.0.1 (GMUX_HARNESS_SHARE_DIAL), the
+  // phone is build/p316/node-phone.mjs, `claude` and `codex` are
+  // build/p318/stand-in.mjs (build/p337/key-recorder.mjs behind one) under
+  // their bare names, every other probed registry row is hidden through
+  // build/hidden-agents.mjs and `agents:list` read back, so no agent runs, no
+  // token is spent and nothing leaves the Mac. `--grader-self-test` grades
+  // build/p378/fixtures/graders.json; it, `--preflight` and `--list-graders`
+  // start nothing.
+  electron(
+    'probe:p378',
+    `${NEEDS.electron}; a built parent checkout (P378_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
   ),
   // PHASE 364 (build/p364/SPEC.md §8): the diagnostic Tortie he will run as his
   // everyday app, beside the normal app it must leave unchanged. Electrons

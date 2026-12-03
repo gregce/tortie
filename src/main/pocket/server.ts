@@ -20,7 +20,9 @@
  * 1. **The shutdown has begun**, asked AGAIN here because admission closes in
  *    main first and the door process is told a turn later.
  * 4. **`/pair` with no window**, asked again for the same reason: a window
- *    that shut in main while the door process still thought it open.
+ *    that shut in main while the door process still thought it open. Since
+ *    Phase 378 "a window" is every way a person's press holds `/pair` open,
+ *    which the next section names.
  * 6. **The signature does not hold**, for every reason `./pairing.ts` names:
  *    missing headers, an unknown phone, a phone whose client key did not
  *    complete THIS connection's handshake (`channel`), a clock outside the
@@ -48,6 +50,23 @@
  * itself: right after refusal 1, before the pairing arm and before the
  * signature is verified (so a waiting route spends no nonce), and again in
  * refusal 7. Main's answer is the one that holds.
+ *
+ * ## `/pair`: a phone's window, or a link a person made (Phase 378)
+ *
+ * The arm is unchanged: it asks {@link PocketHandlerDeps.pairingWindowOpen}
+ * and hands the presentation to {@link PocketHandlerDeps.present}. Since Phase
+ * 378 the host answers the first with the OR of everything a person's press
+ * holds open (build/p378/SPEC.md D12): the phone's pairing window, an open
+ * invite he made with Make link, or the re-serve of a join answer that was
+ * lost. And `present` asks the phone's window FIRST and hands a presentation
+ * that window refuses to the invites (D10), so a phone pairs exactly as before
+ * while a link is open, and a Mac joins through its link while the phone's
+ * window is open. Nothing on the arm awaits between the window check and the
+ * answer, so a join is written, or refused, before anything else runs. A
+ * refusal while the phone's own window is SHUT is answered as `/pair` with no
+ * window (404, refusal 4), the bytes the parent answered there, so a phone that
+ * presents late while a link is open says "The code expired" as it did (the
+ * fix round); inside the phone's window a refusal is the 200 it always was.
  *
  * EVERY REFUSAL ANSWERS THE SAME THING: 404 and no body. The reason is a WORD
  * in a bounded log and never on the wire, because a door that explains why it
@@ -103,10 +122,20 @@ const pocketLog = getLog('pocket');
 export interface PocketHandlerDeps {
   /** True from the first line of the quit's admission close. */
   shuttingDown(): boolean;
-  /** True only inside a pairing window a person opened. */
+  /**
+   * True only while a person's press holds `/pair` open: a pairing window he
+   * opened or, since Phase 378, an open invite or a lost join's re-serve.
+   */
   pairingWindowOpen(): boolean;
-  /** Hand a presentation to the pairing owner. Answers its state. */
-  present(presentation: DoorPresentation): PocketPairAnswer;
+  /**
+   * Hand a presentation to the pairing owner, the phone's window first and,
+   * when it refuses, the open invites (Phase 378). Answers its state, or NULL
+   * (Phase 378's fix round) for a refusal outside the phone's own window,
+   * which is answered as `/pair` with no window: a phone that presents after
+   * its window shut, while a link holds `/pair` open, reads the parent's
+   * answer and says the parent's sentence.
+   */
+  present(presentation: DoorPresentation): PocketPairAnswer | null;
   /**
    * Does this signed request come from an allowed phone, over that phone's own
    * connection, right now, once? The answer names the phone it verified, so
@@ -226,6 +255,10 @@ export function createPocketHandler(deps: PocketHandlerDeps): DoorRequestHandler
       // from the switch, the agreement and the key's cached id, never the key.
       const answer = deps.present(request.presentation);
       if (closing()) return refuse('shutdown');
+      // PHASE 378'S FIX ROUND (lens 1): a refusal outside the phone's own
+      // window is refusal 4's, the bytes the parent answered `/pair` with no
+      // window, never the 200 a refusal inside one answers.
+      if (answer === null) return refuse('window');
       return { status: 200, body: pairBody(answer) };
     }
 

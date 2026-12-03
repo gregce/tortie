@@ -14,6 +14,13 @@
  * Phase 16 moved this class out of `src/main/ipc.ts` VERBATIM — that file is
  * the IPC registrar it is named for, and this is the domain it was hiding.
  * The only edits are the import paths and this paragraph.
+ *
+ * PHASE 378 (build/p378/SPEC.md D30, D32). The projects this Mac JOINED by a
+ * link, and their sessions, are merged into `listProjects` and `listSessions`
+ * after everything else, from `../sharing/sessions.ts`'s memory: never a
+ * manifest row, never stamped, never attached (`attachSessionAdmitted` refuses
+ * a `share:` id right after its ticket), and a joined project's tab closes
+ * without stamping or deleting anything here.
  */
 
 import type { WebContents } from 'electron';
@@ -309,6 +316,17 @@ import {
 // another machine must never reach it. These are the same two helpers every
 // other main-side reader of a project row uses.
 import { isLocalTarget, targetOfProject } from '@shared/workspace-target';
+// PHASE 378 (build/p378/SPEC.md D30, D32). The projects this Mac JOINED by a
+// link and their sessions, which live on another Mac and reach this one through
+// that Mac's door: merged into the two lists below beside the sessions of the
+// machines this Mac signs in to, never in the manifest, never attached here.
+import { isSharedMachineId, isSharedSessionId } from '@shared/shared-projects';
+import {
+  closeSharedProject,
+  onSharedSessionsChanged,
+  sharedProjects,
+  sharedSessions
+} from '../sharing/sessions';
 
 /**
  * Scope "sessions" (Phase 35). Every error and warning from this
@@ -1009,6 +1027,13 @@ export class GmuxCore {
    */
   private unsubscribeRemote: (() => void) | null = null;
 
+  /**
+   * PHASE 378. Unsubscribes the shared-sessions listener registered in the
+   * constructor, so a joined project's list landing after teardown cannot
+   * broadcast.
+   */
+  private unsubscribeShared: (() => void) | null = null;
+
   private refreshTimer: NodeJS.Timeout | null = null;
   /**
    * True while the local machine is unreachable (Phase 67). It exists for the
@@ -1464,6 +1489,13 @@ export class GmuxCore {
           }`
         );
       }
+      this.scheduleSessionsBroadcast();
+    });
+    // PHASE 378 (build/p378/SPEC.md D30). A joined project's list moves on its
+    // own timer and never touches the manifest, exactly as a machine's poll
+    // does: one subscription, and the same coalescing broadcast. It sends
+    // nothing to any Mac.
+    this.unsubscribeShared = onSharedSessionsChanged(() => {
       this.scheduleSessionsBroadcast();
     });
     // Phase 13.7: a depth change has to reach the live server the moment it
@@ -3485,7 +3517,14 @@ export class GmuxCore {
       return stampRecordLocations(withClosedFolderRecords(out, (m, p) => this.manifest.closedRemoteFolder(m, p)));
     };
     try {
-      const list = compose();
+      // PHASE 378 (build/p378/SPEC.md D30). Then the sessions of the projects
+      // this Mac JOINED, as each owner's door last listed them, AFTER both
+      // stamps: a joined session's record is on another Mac and its folder is a
+      // token, so neither a stat nor a manifest read is ever made for one. Its
+      // id (`share:<joinId>:<id>`) cannot meet a manifest row's, so one row per
+      // id holds by construction. (Merged here rather than inside `compose`,
+      // so compose's own return reads as it did; the integrator's.)
+      const list = [...compose(), ...sharedSessions()];
       // A copy is kept, never the answer itself, so a caller that sorts or
       // splices the array it was handed cannot change what a stopped list
       // answers later (the fix round).
@@ -4112,6 +4151,14 @@ export class GmuxCore {
     // any await, so a detach or a newer attach for the same session makes a
     // waited attach below spawn nothing.
     const ticket = this.attachTickets.take(sessionId);
+    // PHASE 378 (build/p378/SPEC.md D32). A session on a Mac this one JOINED is
+    // read and written through that Mac's door by its own pane, never attached:
+    // no pty, no sign in, no list of any server is made for it. Refused here,
+    // the statement after the ticket (`conformance:farattach` holds the ticket
+    // first) and before every await and every spawn below.
+    if (isSharedSessionId(sessionId)) {
+      throw gmuxError('SESSION_NOT_FOUND', 'This session is on another Mac.', 'shared');
+    }
     // PHASE 70. A remote attach is a pty running the sign in program, carrying
     // that machine's own tmux on the far end. The composition is in
     // src/main/attach/attach-plan.ts and the target is the immutable identifier
@@ -4471,10 +4518,14 @@ export class GmuxCore {
       const projects = this.manifest.listProjects();
       // A copy is kept, for the reason listSessions keeps one (the fix round).
       this.lastCleanProjects = [...projects];
-      return projects;
+      // PHASE 378 (build/p378/SPEC.md D30). Every OPEN joined project, as a tab
+      // with no folder (`machineId` `share:<joinId>`), after the manifest's.
+      // Kept out of the copy above: it is not the manifest's, and it answers
+      // even while the session list has stopped reading.
+      return [...projects, ...sharedProjects()];
     } catch (err) {
       if (!isManifestStopped(err)) throw err;
-      return [...(this.lastCleanProjects ?? [])];
+      return [...(this.lastCleanProjects ?? []), ...sharedProjects()];
     }
   }
 
@@ -4483,6 +4534,14 @@ export class GmuxCore {
     // shutdown starts.
     if (this.shuttingDown || this.disposed) {
       throw shutdownRefusal('removeProject');
+    }
+    // PHASE 378 (build/p378/SPEC.md D30). A joined project's tab is not a
+    // manifest row: closing it keeps the join, stops asking its owner's door
+    // about it, and stamps and deletes nothing here. Its sessions leave the
+    // list with it, so the window is told at once.
+    if (isSharedMachineId(projectId)) {
+      if (closeSharedProject(projectId)) this.broadcastSessions();
+      return;
     }
     // Closing the tab also stops the repo watcher (Phase 4) — best-effort,
     // and BEFORE the row disappears so we still know the path.
@@ -4647,6 +4706,10 @@ export class GmuxCore {
     stopRemotePolls();
     this.unsubscribeRemote?.();
     this.unsubscribeRemote = null;
+    // PHASE 378. The joined projects' own reads are stopped by the ordered
+    // disposer (`disposeSharedProjects`); this is only the core's listener.
+    this.unsubscribeShared?.();
+    this.unsubscribeShared = null;
     // Phase 72. BEFORE the manifest is closed below, so nothing in the machine
     // layer holds a handle to a connection that is about to go away.
     setRemoteManifest(null);

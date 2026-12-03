@@ -253,6 +253,50 @@
  * no keystroke (SD11); and a session moved out of the project while a scoped
  * poll is held is a 404 (SD12).
  *
+ * PHASE 378 LETS A MAC JOIN BY A LINK (build/p378/SPEC.md §8.4). His press on
+ * Share is made through the SHIPPING `PocketInvites` over this client's own
+ * store, with the record the shipping `confirmPocketDoor` writes; `/pair` is
+ * composed as the host composes it (the phone's window asked first and its
+ * answer standing, the invites asked only when it refused), and the door
+ * process is told the OR of the phone's window, an open invite and a join's
+ * re-serve, with the door's own deadline beside it while an invite holds it
+ * open. A scope is five keys now (D2), so the SD arms' scope carries its stored
+ * routes and an invite id. Each Mac is a client made here: its own keys, its
+ * presentation sealed under the share infos SPELLED HERE (`SHARE_INFOS`, never
+ * imported) and its own PROXY source. The IN arms, IN3 FIRST on a link of its
+ * own (so a build that keeps an invite after its join is caught there, before
+ * the record such a build leaves refuses every later Share): an invite
+ * presentation with an alert address refused whole, the invite still open
+ * (IN10); one Mac
+ * presenting the link allowed with a certificate over its own key, written at
+ * Read for Claude Code with no alert address, and listing its folder's Claude
+ * Code session alone (IN1, IN1b); a second Mac with the used link refused byte
+ * for byte as a forged link is (IN2); three Macs at once on a fresh link, one
+ * allowed and two refused (IN3); the joined Mac's own key served the same
+ * certificate again within ten minutes, another key never, nobody after (IN5);
+ * a cancelled, an expired (the invites' clock moved 24 hours) and a forged link
+ * refused byte for byte, none left open (IN4); a phone's seal over a link's
+ * secret and a link's seal over the phone window's each refused, the window
+ * not spent (IN11); a socket with no certificate sending two requests in one
+ * write: main asked once, at most one answer (the door cuts the socket at the
+ * second, which may take the first's answer with it) and the socket ended
+ * (IN6); one sending its second only after the first answer: that answer says
+ * `Connection: close`, main asked once, one answer, the socket ended (IN6b);
+ * one sending
+ * a body over the cap that never ends cut under a second with the word
+ * `oversized` (IN7); the joined Mac's eight writes 404 at Read, and raised, the
+ * four landing on its folder's Claude Code session alone, outside it handed the
+ * id nobody has, the other four 404 (IN8a to IN8d); and a phone pairing before,
+ * during and after an invite answered exactly as row P1 recorded the parent
+ * (IN9, build/p378/fixtures/parent-phone.json).
+ *
+ * THE FIX ROUND (build/p378/SPEC.md §As built): with no phone window open a
+ * refusal at `/pair` is the parent's `/pair` with no window, 404 and no body
+ * (IN2, IN3, IN5, IN10 read it, and IN13 drives a phone that presents after its
+ * window shut while a link is open); and a Mac that joined, presenting its own
+ * signing key in a PHONE window with a fresh client key, is refused there and
+ * stays held at Read (IN12, lens 2's ESC1).
+ *
  * It prints one line, `P313_HOSTILE:{...}`, which the runner beside it reads.
  */
 
@@ -268,7 +312,7 @@ import {
   sign as signWith,
   type KeyObject
 } from 'node:crypto';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { connect as netConnect, type Socket } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -298,6 +342,8 @@ import type { ScreenCore } from '../../src/main/screen/read.js';
 import type { PocketExecutionFields, PocketIdentity, PocketPhoneFields } from '../../src/main/pocket/pairing.js';
 import type { PocketWriteDevice } from '../../src/main/pocket/writes.js';
 import type { PocketDeviceScope } from '../../src/main/pocket/device-scope.js';
+import type { PocketJoinRow, PocketStoredInvite } from '../../src/main/pocket/invites.js';
+import type { PocketStore } from '../../src/main/pocket/pairing.js';
 import type { StoredTurn } from '../../src/main/overview/store/index.js';
 import type { Session, SessionStatus } from '../../src/shared/types.js';
 
@@ -363,6 +409,10 @@ const { servedForDevice, sessionInScope } = await import('../../src/main/pocket/
 const { createDeviceRoutes } = await import('../../src/main/pocket/device-routes.js');
 const { POCKET_NO_SESSION, scopedPocketWrites } = await import('../../src/main/pocket/device-writes.js');
 const { SESSION_NOT_FOUND } = await import('../../src/shared/lifecycle-words.js');
+// PHASE 378 (build/p378/SPEC.md §8.4): the SHIPPING invites, over this client's
+// own store, the scope a join writes, and the helpers his press records with.
+const { PocketInvites } = await import('../../src/main/pocket/invites.js');
+const { raisedScopeOf, scopeRoutesFor } = await import('../../src/main/pocket/device-scope.js');
 const { POCKET_SESSIONS_GROUP, POCKET_SESSIONS_SHOW, POCKET_SESSIONS_SORT } = await import('../../src/shared/ipc/pocket.js');
 const { LOCAL_MACHINE_ID } = await import('../../src/shared/workspace-target.js');
 
@@ -375,6 +425,10 @@ const {
   POCKET_REQUEST_ALGORITHM,
   canonicalRequestText,
   clientKeyPinOf,
+  confirmPocketDoor,
+  describePocketDoor,
+  fieldsWithInvite,
+  inviteFieldsOf,
   newIdentity,
   phoneIdOf,
   signAsPhone,
@@ -817,6 +871,15 @@ async function keptLine(phone: Phone): Promise<{
 }
 
 /**
+ * The two HKDF infos of each window kind, spelled HERE from the spec (Phase
+ * 378, build/p378/SPEC.md D7) and never imported from `door-crypto.ts`: a
+ * phone's window, and a link a Mac presents. A presentation sealed under one
+ * kind's infos opens under the other's never, which IN11 drives both ways.
+ */
+const PHONE_INFOS = Object.freeze({ seal: 'tortie-pocket-pair-v1', challenge: 'tortie-pocket-challenge-v1' });
+const SHARE_INFOS = Object.freeze({ seal: 'tortie-share-pair-v1', challenge: 'tortie-share-challenge-v1' });
+
+/**
  * Seal AND SIGN a presentation the way a phone does (build/p330/SPEC.md
  * §4.7.2), spelled here from the wire format and never through the door's own
  * helper: the inner JSON with its keys sorted, sealed under a key derived from
@@ -826,7 +889,18 @@ async function keptLine(phone: Phone): Promise<{
 function sealed(
   phone: Phone,
   secret: Buffer,
-  options: { push?: Record<string, unknown>; signer?: KeyObject; ek?: string; extra?: Record<string, unknown>; dropSig?: boolean } = {}
+  options: {
+    push?: Record<string, unknown>;
+    signer?: KeyObject;
+    ek?: string;
+    extra?: Record<string, unknown>;
+    dropSig?: boolean;
+    /**
+     * PHASE 378 (D7): the two HKDF infos, spelled here: a phone's window by
+     * default, `SHARE_INFOS` for a Mac presenting a link.
+     */
+    infos?: { seal: string; challenge: string };
+  } = {}
 ): Buffer {
   const inner: Record<string, unknown> = {
     ck: phone.fields.clientKey,
@@ -836,14 +910,15 @@ function sealed(
     ...(options.push ?? {})
   };
   const sortedInner = Object.fromEntries(Object.keys(inner).sort().map((k) => [k, inner[k]]));
-  const key = Buffer.from(hkdfSync('sha256', secret, Buffer.alloc(0), 'tortie-pocket-pair-v1', 32));
+  const infos = options.infos ?? PHONE_INFOS;
+  const key = Buffer.from(hkdfSync('sha256', secret, Buffer.alloc(0), infos.seal, 32));
   const ivBytes = randomBytes(12);
   const cipher = createCipheriv('aes-256-gcm', key, ivBytes);
   const ctBytes = Buffer.concat([cipher.update(Buffer.from(JSON.stringify(sortedInner), 'utf8')), cipher.final()]);
   const iv = b64u(ivBytes);
   const ct = b64u(ctBytes);
   const tag = b64u(cipher.getAuthTag());
-  const challenge = b64u(Buffer.from(hkdfSync('sha256', secret, Buffer.alloc(0), 'tortie-pocket-challenge-v1', 32)));
+  const challenge = b64u(Buffer.from(hkdfSync('sha256', secret, Buffer.alloc(0), infos.challenge, 32)));
   const proof = `tortie-pocket-present-v1\n${challenge}\n${iv}\n${ct}\n${tag}`;
   const sig = b64u(signWith(null, Buffer.from(proof, 'utf8'), options.signer ?? phone.signPrivate));
   const outer: Record<string, unknown> = { ct, ek: options.ek ?? phone.fields.signingKey, iv, sig, tag, ...(options.extra ?? {}) };
@@ -913,6 +988,17 @@ try {
   const clock = (): number => Date.now() + skew;
   let doorPin: string | null = null;
   let doorListening = true;
+  /**
+   * PHASE 378 (build/p378/SPEC.md §6.2, §8.4): the invites his press on Share
+   * makes and the joins they make, held in THIS client's store as the host
+   * holds them in its sealed one: each open invite with its secret and the
+   * record its press replaced, and each join's observations. Empty, every arm
+   * written before this phase reads exactly as it did (D4: no invite, no row).
+   */
+  let storedInvites: PocketStoredInvite[] = [];
+  let storedJoins: PocketJoinRow[] = [];
+  /** The invites' own clock, moved by the arms that need an invite or a re-serve to end (IN4, IN5). */
+  let inviteSkew = 0;
   const fields = (): PocketExecutionFields => ({
     funnelProgram: '/p330/hostile/the-program-resolveTailscale-answered',
     tailnet: 'hostile.example',
@@ -921,7 +1007,8 @@ try {
     bindAtLaunch: false,
     routes: POCKET_ROUTES.map((r) => r.id),
     phones,
-    pushAlerts: false
+    pushAlerts: false,
+    invites: storedInvites.map((i) => inviteFieldsOf(i))
   });
   /** The door process's pins, spelled HERE from each phone's client key. */
   const pinsOf = (list: readonly PocketPhoneFields[]) => list.map((p) => ({ phoneId: p.id, spkiSha256: pinHere(p.clientKey) }));
@@ -941,8 +1028,64 @@ try {
     },
     now: clock
   });
-  /** Tell the door process what main's window says, as the host does. */
-  const windowSync = (): void => bind.updatePocketDoor({ windowOpen: pairing.windowOpen() });
+  /**
+   * PHASE 378: THE SHIPPING INVITES, over this client's store, composed as the
+   * host composes them (`ipc.ts`'s `PocketHost`): the same fields, identity,
+   * pin and certificate issuer as the phone's window, and a store write that
+   * hands the door process its pins as the host's does.
+   */
+  const invitesStore = (): PocketStore =>
+    ({
+      identity: undefined,
+      phones,
+      publicPort: PUBLIC_PORT,
+      tailnetFacts: null,
+      bindAtLaunch: false,
+      enabled: true,
+      pushAlerts: false,
+      deadPushTokens: [],
+      nameConfirmed: null,
+      allowedRoutes: null,
+      invites: storedInvites,
+      joins: storedJoins
+    }) as unknown as PocketStore;
+  const invites = new PocketInvites({
+    fields,
+    identity: () => doorIdentity,
+    store: invitesStore,
+    writeStore: (next) => {
+      phones = [...next.phones];
+      storedInvites = [...(next.invites ?? [])];
+      storedJoins = [...(next.joins ?? [])];
+      bind.updatePocketDoor({ pins: pinsOf(phones) });
+      return true;
+    },
+    publicKeyPin: () => (doorListening ? doorPin : null),
+    issueCertificate: (clientKey) => {
+      const material = tlsModule.pocketTlsMaterial();
+      return material === null ? null : tlsModule.issueClientCertificate(material.key, clientKey, clock()).toString('base64url');
+    },
+    now: () => Date.now() + inviteSkew
+  });
+  /** D12: `/pair` is alive while the phone's window, an open invite or a join's re-serve is. */
+  const certlessOpen = (): boolean => pairing.windowOpen() || invites.alive().length > 0 || invites.reservesAlive();
+  /**
+   * Tell the door process what main's window says, as the host does. Since
+   * Phase 378 the OR of the three, and, while an invite or a re-serve holds it
+   * open, the door's own deadline beside it (D12), the latest of the three. A
+   * door with no invite is told exactly what it was told before that phase.
+   */
+  const windowSync = (): void => {
+    const linked = invites.alive().length > 0 || invites.reservesAlive();
+    if (!linked) {
+      bind.updatePocketDoor({ windowOpen: pairing.windowOpen() });
+      return;
+    }
+    const deadlines = [pairing.windowDeadline(), ...invites.alive().map((i) => i.end), invites.deadline()].filter((d): d is number => typeof d === 'number');
+    bind.updatePocketDoor(deadlines.length === 0 ? { windowOpen: certlessOpen() } : { windowOpen: certlessOpen(), windowUntil: Math.max(...deadlines) });
+  };
+  // A join opens its re-serve: the door process is told, as the host's `joined` tells it.
+  invites.onJoined(() => windowSync());
   const verifier = new PocketRequestVerifier({ identity: () => doorIdentity, phones: () => phones });
   /**
    * PHASE 377 (build/p377/SPEC.md D8): does this route serve THIS device, as
@@ -1593,13 +1736,22 @@ try {
     routeServed,
     // PHASE 377 (D8): and per device, as the host asks it.
     deviceServes,
-    pairingWindowOpen: () => pairing.windowOpen(),
+    // PHASE 378 (D12): the phone's window, an open invite or a join's re-serve.
+    pairingWindowOpen: () => certlessOpen(),
     // RESEARCH 136 (Phase 316.5): the host adds `alerts: true` to a pending
     // answer when the Mac can send. Here the arm decides it, as the host's
     // `alertsCanSend()` would, and the answer goes out through the SHIPPING
     // `pairBody` behind the real door.
     present: (presentation) => {
       const answer = pairing.present(presentation);
+      // PHASE 378 (D10): the phone's window is asked first and its answer
+      // stands; only a presentation it refused is handed to the invites.
+      if (answer.state === 'refused') {
+        const joined = invites.present(presentation);
+        // THE FIX ROUND (lens 1), as the host answers it: outside the phone's
+        // own window a refusal is `/pair` with no window, the parent's 404.
+        return joined.state === 'refused' && !pairing.windowOpen() ? null : joined;
+      }
       return answer.state === 'pending' && macSends ? { state: 'pending', alerts: true } : answer;
     },
     verify: (input) => {
@@ -1983,7 +2135,12 @@ try {
       const huge = sealed(alerted, s, { push: { apt: 'ab'.repeat(5_120), ape: 'production' } });
       const before = stats().refused.oversized;
       const answer = await presentAs(huge);
-      record('17j', 'a sealed presentation carrying a 10 KB token, dropped at the door’s body cap with nothing presented', 'refused-404-oversized-waiting', `${verdict(answer)}-${stats().refused.oversized > before ? 'oversized' : 'other'}-${pairing.view().state}`, 'the door process reads at most its cap of /pair and drops the rest whole, so a token that large never reaches main.');
+      // MOVED ON PURPOSE by Phase 378 (build/p378/SPEC.md D12): a socket with no
+      // certificate whose body passes the cap is CUT there, its socket
+      // destroyed, rather than drained and answered 404, so the word is
+      // `nosocket` and no longer `refused-404`; still `oversized`, still nothing
+      // presented. A paired socket keeps the drain and the 404 (arm 9).
+      record('17j', 'a sealed presentation carrying a 10 KB token, dropped at the door’s body cap with nothing presented', 'nosocket-oversized-waiting', `${verdict(answer)}-${stats().refused.oversized > before ? 'oversized' : 'other'}-${pairing.view().state}`, 'the door process reads at most its cap of /pair and drops the rest whole, so a token that large never reaches main; since Phase 378 the socket with no certificate is cut at the cap rather than drained.');
     }
     const honestToken = createHash('sha256').update('p314-hostile-honest-token').digest('hex');
     record('17d', 'an honest token and environment, spelled in capitals', 'pending', stateOf(await presentAs(sealed(alerted, s, { push: { apt: honestToken.toUpperCase(), ape: 'development' } }))), 'a phone that asks for alerts is paired like any other.');
@@ -4500,7 +4657,11 @@ try {
 
       const sdR = await allowAnother('a device held to read');
       const sdW = await allowAnother('a device held to read and write');
-      const scopeOf = (level: PocketDeviceScope['level']): PocketDeviceScope => ({ project: SD_PROJECT, level, agent: 'claude' });
+      // PHASE 378 (build/p378/SPEC.md D2): a scope is five keys now, its level's
+      // stored routes (the shipping `scopeRoutesFor`) and the invite it came
+      // through (made up here) beside the three it had; Phase 377's three-key
+      // scope no longer parses, and `servedForDevice` reads the stored copy.
+      const scopeOf = (level: PocketDeviceScope['level']): PocketDeviceScope => ({ project: SD_PROJECT, level, agent: 'claude', routes: scopeRoutesFor(level), invite: '377'.padEnd(32, 'f') });
       /** Give a stored row a scope, or take it away (undefined), in the verifier's in-memory phones alone. */
       const holdRow = (phone: Phone, scope: PocketDeviceScope | undefined): void => {
         phones = phones.map((p) => {
@@ -4746,6 +4907,416 @@ try {
 
       pasteRows.splice(pasteRows.findIndex((s) => s.id === 'ses_sd_in'), 1);
       listed = listedBefore;
+      await serveNow(servedBefore);
+    }
+
+    // -----------------------------------------------------------------------
+    // PHASE 378 (build/p378/SPEC.md §8.4): A MAC THAT JOINS BY A LINK. His
+    // press on Share is made through the SHIPPING `PocketInvites` over this
+    // client's store, with the record his press writes (`confirmPocketDoor`);
+    // each Mac is a client this file makes (its own keys, its presentation
+    // sealed under the share infos spelled above, a PROXY source of its own);
+    // the join, the re-serve, Cancel and the expiry are the shipping code's.
+    // Every arm is graded on the bytes the door answered AND on what the
+    // store, the recording fake and the door's own counters then hold.
+    // -----------------------------------------------------------------------
+    {
+      const IN_PROJECT = '/p378/shared';
+      const J = JSON.stringify;
+      const listedBefore = listed;
+      const servedBefore = served;
+      const sendsBefore = macSends;
+      macSends = false;
+      const serveNow = async (next: readonly PocketRouteId[]): Promise<void> => {
+        served = next;
+        bind.updatePocketDoor({ routes: served });
+        await new Promise((resolve) => setImmediate(resolve));
+      };
+      const inSession = (id: string, agent: Session['agent'], projectPath: string): Session =>
+        aSession(id, id.replace('ses_', ''), 'idle', { agent, projectPath, cwd: projectPath });
+      listed = [...listedBefore, inSession('ses_in_claude', 'claude', IN_PROJECT), inSession('ses_in_shell', 'shell', IN_PROJECT), inSession('ses_in_other', 'claude', '/p378/other')];
+      pasteRows.push(inSession('ses_in_claude', 'claude', IN_PROJECT));
+      await serveNow(servedRoutesOf(pocketRouteIds(), pocketRouteIds()));
+      const phonesAtStart = new Set(phones.map((p) => p.id));
+
+      /** His agreement to the door as it stands, the shipping recorder over the lines it draws: what lets Share be made. */
+      const agreeNow = (): void => {
+        const d = describePocketDoor(fields());
+        confirmPocketDoor(fields(), { acknowledgement: POCKET_CONFIRM_ACKNOWLEDGEMENT, linesRead: d.lines, hashRead: d.hash });
+      };
+      interface Shared {
+        id: string;
+        secret: Buffer;
+      }
+      /** His press on Share then Make link, through the shipping invites; the link read back key by key. */
+      const share = (): Shared => {
+        const drafted = invites.draft(IN_PROJECT, 'shared');
+        if ('refusal' in drafted) throw new Error(`Share refused: ${drafted.refusal}`);
+        const d = describePocketDoor(fieldsWithInvite(fields(), drafted.invite));
+        const made = invites.confirm({ draft: drafted.draft, linesRead: d.lines, hashRead: d.hash });
+        if ('refusal' in made) throw new Error(`Make link refused: ${made.refusal}`);
+        windowSync();
+        const keys = Object.fromEntries(made.link.slice('tortie://join?'.length).split('&').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
+        if (keys['fp'] !== pinnedKey || keys['dx'] !== doorExchangePublic) throw new Error('the link names another door than the one this client pinned');
+        return { id: made.invite, secret: Buffer.from(String(keys['ps']), 'base64url') };
+      };
+      /** A Mac presenting a link: no certificate, its own PROXY source, sealed under the share infos. */
+      const macPresent = (mac: Phone, secret: Buffer, source: string, options: { push?: Record<string, unknown>; infos?: { seal: string; challenge: string } } = {}): Promise<Answer> =>
+        presentAs(sealed(mac, secret, { infos: SHARE_INFOS, ...options }), null, proxyHeader(source));
+      const said2 = (a: Answer): string => `${String(a.status)}:${a.body}`;
+      /** One pairing, the phone's own way, and its three answers as row P1 records them. */
+      const pairOnce = async (label: string): Promise<string> => {
+        const w = pairing.open();
+        windowSync();
+        const s = Buffer.from(String((JSON.parse(w.payload) as Record<string, unknown>)['ps']), 'base64url');
+        const phone = makePhone(label, doorExchangePublic);
+        const first = await presentAs(sealed(phone, s));
+        const v = pairing.view();
+        pairing.allow({ acknowledgement: POCKET_CONFIRM_ACKNOWLEDGEMENT, linesRead: v.lines, hashRead: v.hash ?? '' });
+        const second = await presentAs(sealed(phone, s));
+        const stranger = await presentAs(sealed(makePhone(`${label}, a stranger`, doorExchangePublic), s));
+        pairing.cancel();
+        windowSync();
+        const b = bodyOf(second);
+        return `${said2(first)}|${String(second.status)}:${Object.keys(b).sort().join(',')}:${String(b['state'])}|${said2(stranger)}`;
+      };
+      /** Row P1's own three answers (build/p378/fixtures/parent-phone.json), read from the committed recording. */
+      const P1_WANT = (() => {
+        const rec = JSON.parse(readFileSync(new URL('../p378/fixtures/parent-phone.json', import.meta.url), 'utf8')) as Record<string, { status: number; body?: string; keys?: string[]; state?: string }>;
+        const first = rec['POST /pair first'];
+        const second = rec['POST /pair allowed shape'];
+        const stranger = rec['POST /pair second presenter after allow'];
+        return `${String(first?.status)}:${String(first?.body)}|${String(second?.status)}:${(second?.keys ?? []).join(',')}:${String(second?.state)}|${String(stranger?.status)}:${String(stranger?.body)}`;
+      })();
+      const certKeyOf = (cert: unknown): string => {
+        try {
+          return b64u(new X509Certificate(Buffer.from(String(cert), 'base64url')).publicKey.export({ type: 'spki', format: 'der' }));
+        } catch {
+          return 'unparsed';
+        }
+      };
+      const deviceOf = (mac: Phone): PocketPhoneFields | undefined => phones.find((p) => p.id === mac.fields.id);
+      const NOBODY_SAYS = J({ state: 'refused' });
+      /**
+       * THE FIX ROUND (lens 1): a refusal OUTSIDE the phone's own window is
+       * `/pair` with no window, the parent's 404 with no body, so a phone that
+       * presents late while a link is open reads the parent's refusal; inside a
+       * window it is NOBODY_SAYS, the 200 it always was.
+       */
+      const NO_WINDOW = '404:';
+      /** A presenter's state as the door said it: its JSON state, or `no-window` for refusal 4's 404. */
+      const stateOf = (a: Answer): string => (said2(a) === NO_WINDOW ? 'no-window' : String(bodyOf(a)['state']));
+
+      agreeNow();
+      const pairedBefore = await pairOnce('a phone before any invite');
+
+      // IN3 runs FIRST, on a link of its own, so that a build which keeps an invite after its join is caught
+      // here, before any later Share is refused by the record such a build leaves behind.
+      // IN3. Three Macs present a fresh link at once: one is allowed, two are refused.
+      {
+        const link2 = share();
+        const trio = [makePhone('p378 mac D', doorExchangePublic), makePhone('p378 mac E', doorExchangePublic), makePhone('p378 mac F', doorExchangePublic)];
+        const answers = await Promise.all(trio.map((mac, i) => macPresent(mac, link2.secret, `198.51.100.${String(31 + i)}`)));
+        const states = answers.map(stateOf).sort();
+        record('IN3', 'three Macs present one link at once', J(['allowed', 'no-window', 'no-window']), J(states), 'D10, case J1: main’s one thread takes one presentation at a time and the FIRST that proves the link joins; the phone window’s last-wins is not copied. With no phone window open each refusal is the parent’s `/pair` with no window (the fix round).');
+      }
+
+      // IN10. An invite presentation carrying an alert address: refused WHOLE, the invite still open.
+      const link1 = share();
+      const pairedDuring = await pairOnce('a phone while an invite is open');
+      const macA = makePhone('p378 mac A', doorExchangePublic);
+      {
+        const before = phones.length;
+        const answer = await macPresent(macA, link1.secret, '198.51.100.21', { push: { apt: 'a'.repeat(64), ape: 'development' } });
+        record('IN10', 'a Mac presents the link with an alert address in its seal', `${NO_WINDOW}-open-0`, `${said2(answer)}-${invites.alive().some((i) => i.id === link1.id) ? 'open' : 'SPENT'}-${String(phones.length - before)}`, 'D10, research 148 §3.4: a joined Mac is never a push destination, so a presentation naming one is refused whole and spends nothing (with no phone window open, as `/pair` with no window: the fix round).');
+      }
+
+      // IN1. One Mac presents the link: allowed, a certificate over its own key, and its reads at Read.
+      let certA = '';
+      {
+        const answer = await macPresent(macA, link1.secret, '198.51.100.21');
+        const b = bodyOf(answer);
+        certA = String(b['cert'] ?? '');
+        const device = deviceOf(macA);
+        record('IN1', 'one Mac presents the link', 'allowed-its-key-read-claude-open-0', `${String(b['state'])}-${certKeyOf(certA) === macA.fields.clientKey ? 'its-key' : 'another-key'}-${String(device?.scope?.level)}-${String(device?.scope?.agent)}-${invites.alive().some((i) => i.id === link1.id) ? 'STILL-OPEN' : 'open'}-${String((device?.pushToken ?? '').length)}`, 'D9: the first presenter is written by `fulfil()` at Read for Claude Code in that folder, the invite spent, no alert address, and handed a certificate over the client key it sealed.');
+        // Adopted only when it was handed one: a refused Mac reads nothing below, and every arm that needs it says so.
+        if (certA !== '') macA.tlsCert = pem(Buffer.from(certA, 'base64url'));
+        const list: Answer = macA.tlsCert === null ? { status: 0, body: '', headers: {}, handshake: false, error: 'never joined' } : await signedAsk(macA, '/v1/sessions?show=all&group=none&sort=recent');
+        const ids = ((bodyOf(list) as { rows?: { sessionId: string }[] }).rows ?? []).map((r) => r.sessionId);
+        record('IN1b', 'and reads its sessions, at Read: its folder’s Claude Code session alone', 'ok-["ses_in_claude"]', `${verdict(list)}-${J(ids)}`, 'D2: the scope its join wrote is its folder’s Claude Code sessions, whatever the door holds besides.');
+      }
+
+      // IN2. A second Mac with the same link, after: refused, byte for byte a forged link's answer.
+      const macB = makePhone('p378 mac B', doorExchangePublic);
+      const macC = makePhone('p378 mac C', doorExchangePublic);
+      {
+        const before = phones.length;
+        const used = await macPresent(macB, link1.secret, '198.51.100.22');
+        const forged = await macPresent(macC, randomBytes(16), '198.51.100.23');
+        record('IN2', 'a second Mac presents the used link, and a third a forged one', `${NO_WINDOW}-same-0`, `${said2(used)}-${said2(used) === said2(forged) ? 'same' : `DIFFERS ${said2(forged)}`}-${String(phones.length - before)}`, 'research 148 §3.9: the link is spent at the first join, and its refusal says nothing a forged link’s does not (case C3); with no phone window open it is the parent’s `/pair` with no window (the fix round).');
+      }
+
+      // IN5. The re-serve: the same Mac, by its own key, within 10 minutes gets the same certificate; another key never; after 10 minutes nobody.
+      {
+        const again = await macPresent(macA, link1.secret, '198.51.100.21');
+        const other = await macPresent(macB, link1.secret, '198.51.100.22');
+        inviteSkew = 11 * 60_000;
+        windowSync();
+        const late = await macPresent(macA, link1.secret, '198.51.100.21');
+        inviteSkew = 0;
+        windowSync();
+        // `late` is not allowed by a door that answered it or cut it after the handshake; a presentation that
+        // never reached the door at all (no status, no handshake) is no refusal and reads NEVER-REACHED (the
+        // probe review: the bare `!== 'allowed'` read a broken path as the door's refusal).
+        const lateWord = bodyOf(late)['state'] === 'allowed' ? 'ALLOWED' : late.status > 0 || late.handshake ? 'not-allowed' : 'NEVER-REACHED';
+        record('IN5', 'the joined Mac asks again within 10 minutes, another key asks, and the joined Mac asks after 10 minutes', 'allowed-same-cert/no-window/not-allowed', `${String(bodyOf(again)['state'])}-${bodyOf(again)['cert'] === certA ? 'same-cert' : 'ANOTHER-CERT'}/${stateOf(other)}/${lateWord}`, 'D11: a lost answer is served again for ten minutes, to the joined key alone, and never after (another key, with no phone window open, reads `/pair` with no window: the fix round).');
+      }
+
+      // IN12. THE FIX ROUND (lens 2's ESC1): the joined Mac presents in a PHONE window with its own signing key and a fresh client key.
+      {
+        const w = pairing.open();
+        windowSync();
+        const s = Buffer.from(String((JSON.parse(w.payload) as Record<string, unknown>)['ps']), 'base64url');
+        const fresh = makePhone('p378 mac A, a fresh client key', doorExchangePublic);
+        const asPhone: Phone = { ...macA, fields: { ...macA.fields, clientKey: fresh.fields.clientKey }, tlsKey: fresh.tlsKey, tlsCert: null };
+        const answer = await presentAs(sealed(asPhone, s));
+        const view = pairing.view();
+        const allowed = pairing.allow({ acknowledgement: POCKET_CONFIRM_ACKNOWLEDGEMENT, linesRead: view.lines, hashRead: view.hash ?? '' }).allowed;
+        pairing.cancel();
+        windowSync();
+        const device = deviceOf(macA);
+        record('IN12', 'the joined Mac presents in a phone window with its own signing key and a fresh client key', `${NOBODY_SAYS}-waiting-not-allowed-read-same-key`, `${answer.body}-${view.state}-${allowed ? 'ALLOWED' : 'not-allowed'}-${String(device?.scope?.level ?? 'UNSCOPED')}-${device?.clientKey === macA.fields.clientKey ? 'same-key' : 'KEY-MOVED'}`, 'the fix round (lens 2’s ESC1; build/p377/SPEC.md D17): a held device’s key is refused in the phone window as a client key already paired is, so a joined Mac is never made a phone under lines that name only a phone; it leaves by Remove.');
+      }
+
+      // IN13. THE FIX ROUND (lens 1): a phone presenting after its window shut, while a link holds /pair open.
+      {
+        const link6 = share();
+        const w = pairing.open();
+        windowSync();
+        const s = Buffer.from(String((JSON.parse(w.payload) as Record<string, unknown>)['ps']), 'base64url');
+        pairing.cancel();
+        windowSync();
+        const late = await presentAs(sealed(makePhone('p378 phone, late', doorExchangePublic), s));
+        invites.cancel(link6.id);
+        windowSync();
+        record('IN13', 'a phone presents after its window shut while a link is open', NO_WINDOW, said2(late), 'the fix round (lens 1): outside the phone’s own window a refusal is `/pair` with no window, the 404 the parent answered there, so the phone says “The code expired” as it did, never “Your Mac did not allow this iPhone” (ios/Tortie/Door/Pairing.swift reads a 404 and a line closed before its answer alike).');
+      }
+
+      // IN4. A cancelled link, an expired one (the invites' clock moved 24 hours) and a forged one: refused, byte for byte.
+      {
+        const link3 = share();
+        const cancelled = invites.cancel(link3.id);
+        windowSync();
+        const link4 = share();
+        // A window open beside them, so each presentation reaches /pair and its refusal is the door's word, not a cut.
+        pairing.open();
+        inviteSkew = 24 * 60 * 60_000 + 3 * 60_000;
+        windowSync();
+        const a = await macPresent(makePhone('p378 mac G', doorExchangePublic), link3.secret, '198.51.100.41');
+        const b = await macPresent(makePhone('p378 mac H', doorExchangePublic), link4.secret, '198.51.100.42');
+        const c = await macPresent(makePhone('p378 mac I', doorExchangePublic), randomBytes(16), '198.51.100.43');
+        const open = invites.alive().length;
+        inviteSkew = 0;
+        pairing.cancel();
+        windowSync();
+        record('IN4', 'a cancelled, an expired and a forged link', `cancelled-${NOBODY_SAYS}-same-same-0-open`, `${cancelled}-${a.body}-${said2(a) === said2(b) ? 'same' : `DIFFERS ${said2(b)}`}-${said2(a) === said2(c) ? 'same' : `DIFFERS ${said2(c)}`}-${String(open)}-open`, 'D8, D13: Cancel and the end are subtractions, and a dead link is refused exactly as a forged one is (case C3).');
+      }
+
+      // IN11. The two kinds of window on the wire: a phone's seal over a link's secret, and a link's seal over a phone window's.
+      {
+        const link5 = share();
+        const w = pairing.open();
+        windowSync();
+        const phoneSecret = Buffer.from(String((JSON.parse(w.payload) as Record<string, unknown>)['ps']), 'base64url');
+        const phoneOverLink = await macPresent(makePhone('p378 mac J', doorExchangePublic), link5.secret, '198.51.100.44', { infos: PHONE_INFOS });
+        const linkOverPhone = await macPresent(makePhone('p378 mac K', doorExchangePublic), phoneSecret, '198.51.100.45');
+        const view = pairing.view().state;
+        pairing.cancel();
+        invites.cancel(link5.id);
+        windowSync();
+        record('IN11', 'a phone’s seal over a link’s secret, and a link’s seal over the phone window’s', `${NOBODY_SAYS}-${NOBODY_SAYS}-not-presented`, `${phoneOverLink.body}-${linkOverPhone.body}-${view === 'presented' ? 'PRESENTED' : 'not-presented'}`, 'D7: each kind has its own HKDF infos, so a presentation for one never opens, nor proves, the other, and the phone window is not spent by a Mac.');
+      }
+
+      // IN6. A socket with no certificate sends two requests: never two forwarded, never two answered, the socket ended.
+      // (a) pipelined in one write: the door cuts the socket at the second, which may take the first's answer with it;
+      // (b) one at a time, the hold of research 148 §5 (a refused request every few seconds): the first answer says
+      // `Connection: close` and the door ends the socket, so the second is never sent at all.
+      {
+        pairing.open();
+        windowSync();
+        const one = sealed(makePhone('p378 two requests', doorExchangePublic), randomBytes(16));
+        const head = (n: number): string => [`POST /pair HTTP/1.1`, `Host: ${HOST}`, 'Content-Type: application/json', `Content-Length: ${String(n)}`].join('\r\n') + '\r\n\r\n';
+        const request = Buffer.concat([Buffer.from(head(one.length)), one]);
+        /** One socket with no certificate: `first` written at once, `second` after the first answer (or never). */
+        const drive = (first: Buffer, second: Buffer | null): Promise<{ text: string; endedByDoor: boolean; secondSent: boolean }> =>
+          new Promise((resolve) => {
+            const raw = netConnect(localPort, '127.0.0.1');
+            openSockets.add(raw);
+            const chunks: Buffer[] = [];
+            let settled = false;
+            let secondSent = false;
+            const finish = (endedByDoor: boolean): void => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              raw.destroy();
+              resolve({ text: Buffer.concat(chunks).toString('utf8'), endedByDoor, secondSent });
+            };
+            const timer = setTimeout(() => finish(false), 4_000);
+            raw.on('error', () => finish(true));
+            raw.once('connect', () => {
+              raw.write(proxyHeader('198.51.100.51'));
+              const t = tlsConnect({ socket: raw, servername: NAME, minVersion: 'TLSv1.3', rejectUnauthorized: false });
+              openSockets.add(t);
+              t.on('error', () => finish(true));
+              t.on('close', () => finish(true));
+              t.on('data', (d: Buffer) => {
+                chunks.push(d);
+                if (second !== null && !secondSent && Buffer.concat(chunks).includes('\r\n\r\n')) {
+                  // The first answer's head is in: send the second at once, as a client holding the socket would.
+                  setTimeout(() => {
+                    if (!t.destroyed && t.writable) {
+                      secondSent = true;
+                      t.write(second);
+                    }
+                  }, 20);
+                }
+              });
+              t.once('secureConnect', () => t.write(first));
+            });
+          });
+        const answersIn = (text: string): number => (text.match(/HTTP\/1\.1 \d{3}/g) ?? []).length;
+        let before = stats();
+        let mainBefore = mainRequests;
+        const piped = await drive(Buffer.concat([request, request]), null);
+        let after = stats();
+        record('IN6', 'a socket with no certificate sends two requests in one write', 'main-asked-once-at-most-one-answer-ended', `main-asked-${mainRequests - mainBefore === 1 ? 'once' : String(mainRequests - mainBefore)}-${answersIn(piped.text) <= 1 ? 'at-most-one-answer' : `${String(answersIn(piped.text))}-ANSWERS`}-${piped.endedByDoor ? 'ended' : 'KEPT'}`, `D12, research 148 §5: one request per socket with no certificate, then close, so a refused request every few seconds cannot hold one of the door's 32 slots (the second cut by the door: ${String(after.secondRequestsCut - before.secondRequestsCut)}, the first answered: ${String(answersIn(piped.text))}).`);
+        before = stats();
+        mainBefore = mainRequests;
+        const held = await drive(request, request);
+        after = stats();
+        record('IN6b', 'a socket with no certificate sends a second request after the first answer', 'close-main-asked-once-one-answer-ended', `${/connection: close/i.test(held.text) ? 'close' : 'KEEP-ALIVE'}-main-asked-${mainRequests - mainBefore === 1 ? 'once' : String(mainRequests - mainBefore)}-${answersIn(held.text) === 1 ? 'one-answer' : `${String(answersIn(held.text))}-ANSWERS`}-${held.endedByDoor ? 'ended' : 'KEPT'}`, `D12: the one answer says Connection: close and the door ends the socket after it, so it cannot be held by asking again (the second sent: ${String(held.secondSent)}, cut: ${String(after.secondRequestsCut - before.secondRequestsCut)}).`);
+        pairing.cancel();
+        windowSync();
+      }
+
+      // IN7. A socket with no certificate sends a body over the cap that never ends: cut at the cap, under a second.
+      {
+        pairing.open();
+        windowSync();
+        const before = stats().refused.oversized;
+        const ms = await new Promise<number>((resolve) => {
+          const raw = netConnect(localPort, '127.0.0.1');
+          openSockets.add(raw);
+          let startedAt = 0;
+          const timer = setTimeout(() => finish(), 5_000);
+          const finish = (): void => {
+            clearTimeout(timer);
+            const took = startedAt === 0 ? -1 : Date.now() - startedAt;
+            raw.destroy();
+            resolve(took);
+          };
+          raw.on('error', () => finish());
+          raw.once('connect', () => {
+            raw.write(proxyHeader('198.51.100.52'));
+            const t = tlsConnect({ socket: raw, servername: NAME, minVersion: 'TLSv1.3', rejectUnauthorized: false });
+            openSockets.add(t);
+            t.on('error', () => finish());
+            t.on('close', () => finish());
+            t.once('secureConnect', () => {
+              t.write([`POST /pair HTTP/1.1`, `Host: ${HOST}`, 'Content-Type: application/json', 'Content-Length: 1000000'].join('\r\n') + '\r\n\r\n');
+              startedAt = Date.now();
+              // Past the cap at once, and then a trickle that never ends the body.
+              t.write(Buffer.alloc(8_192, 0x41));
+              const drip = setInterval(() => {
+                if (t.destroyed) clearInterval(drip);
+                else t.write(Buffer.alloc(64, 0x41));
+              }, 50);
+              t.once('close', () => clearInterval(drip));
+            });
+          });
+        });
+        try {
+          await until(() => stats().refused.oversized > before);
+        } catch {
+          /* read below: NO-WORD */
+        }
+        pairing.cancel();
+        windowSync();
+        record('IN7', 'a socket with no certificate sends a body over the cap that never ends', 'cut-under-1s-oversized', `${ms >= 0 && ms < 1_000 ? 'cut-under-1s' : `cut-at-${String(ms)}ms`}-${stats().refused.oversized > before ? 'oversized' : 'NO-WORD'}`, 'D12, research 148 §5: the body is cut at the cap, not drained for 15 seconds; a paired socket keeps today’s drain and 404 (arm 9).');
+      }
+
+      // IN8. The joined Mac's writes: all eight 404 at Read; raised, the four land in scope and nowhere else, the other four never.
+      {
+        const IN_QID = '0123456789abcdef-12';
+        const IN_TURN = '0123456789abcdef-3';
+        const bodyFor = (verb: string, session: string): Buffer => {
+          const write = randomBytes(16).toString('hex');
+          const shapes: Record<string, Record<string, unknown>> = {
+            end: { batch: false, session, write },
+            choose: { mark: 'a1b2c3d4e5f6', marker: '1', question: IN_QID, session, write },
+            say: { session, text: 'hello from the joined Mac', write },
+            keys: { dialog: null, keys: [{ t: 'ls' }], session, turn: IN_TURN, write },
+            paste: { dialog: null, session, text: 'echo joined', turn: '0123456789abcdef-1', write },
+            start: { agent: 'claude', project: '0f8a5d2e-4b1c-4e7a-9c3d-2a6b8e1f0c94', write },
+            remove: { session, write },
+            rename: { name: 'joined-name', session, write }
+          };
+          return Buffer.from(JSON.stringify(shapes[verb]), 'utf8');
+        };
+        const writeOf = (verb: string, session: string): Promise<Answer> => writeAs(macA, `/v1/${verb}`, bodyFor(verb, session));
+        const ALL = ['end', 'choose', 'say', 'keys', 'start', 'remove', 'paste', 'rename'] as const;
+        {
+          const handedFrom = handed.length;
+          const reachedBefore = actsReached;
+          const pathBefore = writePathCalls;
+          const got: string[] = [];
+          for (const verb of ALL) got.push(verdict(await writeOf(verb, 'ses_in_claude')));
+          record('IN8a', 'the joined Mac, at Read, writes each of the eight in its scope', 'refused-404x8-path0-0-acts', `${got.every((g) => g === 'refused-404') ? 'refused-404x8' : got.join(',')}-path${String(writePathCalls - pathBefore)}-${String(handed.length - handedFrom + actsReached - reachedBefore)}-acts`, 'D2, 377 D7: the link gives Read, and Read is the six reads.');
+        }
+        // His raise, as Settings' confirmation would write it: the shipping `raisedScopeOf`.
+        phones = phones.map((p) => (p.id === macA.fields.id && p.scope !== undefined ? { ...p, scope: raisedScopeOf(p.scope) } : p));
+        {
+          const handedFrom = handed.length;
+          const got: string[] = [];
+          for (const verb of ['choose', 'say', 'keys', 'paste']) got.push(`${verb}:${said(await writeOf(verb, 'ses_in_claude'))}`);
+          const real = handed.slice(handedFrom).map((h) => `${h.verb}:${h.sessionId}`);
+          record('IN8b', 'raised, it presses, says, types and pastes in its scope', 'choose:200:done,say:200:done,keys:200:done,paste:200:done-real-4', `${got.join(',')}-${J(real) === J(['choose:ses_in_claude', 'say:ses_in_claude', 'keys:ses_in_claude', 'paste:ses_in_claude']) ? 'real-4' : `HANDED ${real.join(',')}`}`, 'D16, 377 D7: Read and write adds the four that answer and type, each to the session’s own id.');
+        }
+        {
+          const handedFrom = handed.length;
+          const reachedBefore = actsReached;
+          const outside: string[] = [];
+          for (const id of ['ses_in_shell', 'ses_in_other']) for (const verb of ['choose', 'say', 'keys', 'paste']) outside.push(said(await writeOf(verb, id)));
+          const realOnes = handed.slice(handedFrom).filter((h) => h.sessionId !== POCKET_NO_SESSION);
+          record('IN8c', 'and the four on a shell in its folder and a Claude Code session of another folder', '200:refused:gone-none-real-0-acts', `${[...new Set(outside)].join('/')}-${realOnes.length === 0 ? 'none-real' : `REAL ${realOnes.map((h) => h.sessionId).join(',')}`}-${String(actsReached - reachedBefore)}-acts`, '377 D10: outside its scope the verb is handed the id nobody has, and acts on nothing.');
+        }
+        {
+          const pathBefore = writePathCalls;
+          const got: string[] = [];
+          for (const verb of ['end', 'start', 'remove', 'rename']) got.push(verdict(await writeOf(verb, 'ses_in_claude')));
+          record('IN8d', 'and it ends, starts, removes and renames', 'refused-404x4-path0', `${got.every((g) => g === 'refused-404') ? 'refused-404x4' : got.join(',')}-path${String(writePathCalls - pathBefore)}`, 'his ruling, “leave those out”: no level serves start, end, remove or rename.');
+        }
+      }
+
+      // IN9. A phone pairs before, during and after an invite, each answered as row P1 records the parent.
+      {
+        for (const invite of invites.alive()) invites.cancel(invite.id);
+        windowSync();
+        const pairedAfter = await pairOnce('a phone after the invites');
+        record('IN9', 'a phone pairs before, during and after an invite', `${P1_WANT}x3`, pairedBefore === pairedDuring && pairedDuring === pairedAfter ? `${pairedAfter}x3` : `${pairedBefore} / ${pairedDuring} / ${pairedAfter}`, 'the entry: a phone pairs with its window and Allow exactly as at the parent, whatever invites are open (row P1’s three answers, build/p378/fixtures/parent-phone.json).');
+      }
+
+      // Put back what the arms above this phase read.
+      phones = phones.filter((p) => phonesAtStart.has(p.id) || p.scope === undefined);
+      storedInvites = [];
+      storedJoins = [];
+      inviteSkew = 0;
+      bind.updatePocketDoor({ pins: pinsOf(phones) });
+      windowSync();
+      pasteRows.splice(pasteRows.findIndex((s) => s.id === 'ses_in_claude'), 1);
+      listed = listedBefore;
+      macSends = sendsBefore;
       await serveNow(servedBefore);
     }
 

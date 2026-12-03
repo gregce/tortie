@@ -774,6 +774,15 @@ export interface PocketSessionsAnswer {
    * reads as absent and never fails the rest of this answer (D26).
    */
   start?: PocketSessionsStart;
+  /**
+   * THE LEVEL A MAC THAT JOINED BY A LINK IS HELD TO (Phase 378,
+   * build/p378/SPEC.md D31): `read`, or `read-write` once he raised it on his
+   * Mac. PRESENT on the answer to a held device alone, as its last key, so the
+   * joined Mac draws Read only or Read and write without guessing from the
+   * offers. A PHONE NEVER RECEIVES IT: its answer is byte for byte as before.
+   * Main appends it, after `start`, which a held device is never offered.
+   */
+  level?: 'read' | 'read-write';
 }
 
 /** The answer to `GET /v1/session`. */

@@ -89,6 +89,7 @@ import {
   NewProjectModalLazy,
   RemoteProjectModalLazy,
   SavedOutputModalLazy,
+  SharingSheetsLazy,
   ShortcutsOverlayLazy
 } from './lazy-modals';
 // Phase 293. The session manager, behind its own door in its own chunk. It
@@ -381,6 +382,11 @@ export function App(): React.JSX.Element {
           the home screen, those two of them work from INSIDE a project. It
           renders null unless the clone store says it is open. */}
       <CloneRepoModalLazy />
+      {/* Phase 378. The share, join, joining and raise sheets, mounted HERE,
+          outside the no-projects branch above, because a Mac with no project
+          open must still take a link it was sent. It renders null unless the
+          sharing slice holds a sheet. */}
+      <SharingSheetsLazy />
       {/* Phase 293. The session manager, where the Past Sessions sheet stood
           since Phase 29. It is mounted HERE, outside the no-projects branch
           above, because its whole point is the sessions of projects that have

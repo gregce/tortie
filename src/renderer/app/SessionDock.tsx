@@ -21,12 +21,45 @@
  * selection and leaves the keyboard here, so the next arrow moves it again.
  * `onListKeyDown` below is the one implementation for both densities, and
  * ./session-list-keyboard.ts holds the rule and the measurement behind it.
+ *
+ * PHASE 378 (build/p378/SPEC.md D32, D44). Two things, one on each Mac.
+ *  - ON HIS MAC, a SHARED WITH section under the sessions: for the active
+ *    project on this Mac, the heading and the count, and a row for each Mac
+ *    that joined that folder by a link, with its level as a chip. Right-click
+ *    opens a NATIVE menu (`setMenu`, through `ui:popupMenu`): Read, Read and
+ *    write, Remove…. Lowering is a narrowing and needs no press; raising opens
+ *    the confirmation that draws the line it would record; Remove… asks first.
+ *    Absent when no Mac has joined, so the dock of a person who shares nothing
+ *    is the dock it was.
+ *  - ON THE SECOND MAC, a tab on a project it JOINED (`machineId` `share:…`)
+ *    offers no new session: the + and its options are not drawn and there is
+ *    no ⌘T stub, because a session there starts on his Mac or not at all.
  */
 
 import React, { useRef } from 'react';
+import type { SharedJoinedMac } from '@shared/ipc';
 import type { Session } from '@shared/types';
 import { keyDisplay } from '@shared/keymap';
+import { isLocalTarget, targetOfProject } from '@shared/workspace-target';
 import { effectiveStatusOf, useApp } from '../state/store';
+import {
+  isSharedProject,
+  lowerJoinedMac,
+  macsSharingFolder,
+  openRaiseSheet,
+  removeJoinedMac,
+  useSharing
+} from '../state/sharing-slice';
+import {
+  BTN_REMOVE,
+  LEVEL_CHIP,
+  LEVEL_LABEL,
+  MENU_REMOVE,
+  SHARED_WITH,
+  removeBody,
+  removeTitle
+} from '../sharing/sharing-copy';
+import '../sharing/sharing.css';
 import {
   DOCK_MIN,
   DOCK_RAIL_W,
@@ -253,6 +286,93 @@ function GroupDockRow({
   );
 }
 
+/**
+ * One Mac that joined his folder (D44): its label and its level, and the
+ * native menu that changes either. The ✓ marks the level it has, the way the
+ * strip's overflow menu marks the tab on screen.
+ */
+function SharedWithRow({ mac, name }: { mac: SharedJoinedMac; name: string }): React.JSX.Element {
+  const setMenu = useApp((s) => s.setMenu);
+  const setConfirm = useApp((s) => s.setConfirm);
+  const mark = (on: boolean): string => (on ? '✓ ' : '');
+  return (
+    <li
+      className="dock-shared-row"
+      data-shared-device={mac.device}
+      title={mac.label}
+      onContextMenu={(e) => {
+        e.preventDefault();
+        setMenu({
+          x: e.clientX,
+          y: e.clientY,
+          items: [
+            {
+              label: `${mark(mac.level === 'read')}${LEVEL_LABEL.read}`,
+              run: () => {
+                if (mac.level !== 'read') lowerJoinedMac(mac.device);
+              }
+            },
+            {
+              label: `${mark(mac.level === 'read-write')}${LEVEL_LABEL['read-write']}`,
+              run: () => {
+                if (mac.level !== 'read-write') openRaiseSheet(mac.device);
+              }
+            },
+            'sep',
+            {
+              label: MENU_REMOVE,
+              destructive: true,
+              run: () =>
+                setConfirm({
+                  title: removeTitle(mac.label),
+                  body: removeBody(name),
+                  confirmLabel: BTN_REMOVE,
+                  destructive: true,
+                  onConfirm: () => removeJoinedMac(mac.device)
+                })
+            }
+          ]
+        });
+      }}
+    >
+      <Codicon name="device-desktop" size="md" />
+      <span className="dock-shared-name">{mac.label}</span>
+      <span className="dock-shared-level">{LEVEL_CHIP[mac.level]}</span>
+    </li>
+  );
+}
+
+/**
+ * The Shared with section (D44): the Macs that joined the active project's
+ * folder. Null for a project on another machine or one this Mac joined, and
+ * when nobody has joined, so it costs the dock nothing then.
+ */
+function SharedWithSection({ folder, name }: { folder: string; name: string }): React.JSX.Element | null {
+  const owner = useSharing((s) => s.owner);
+  return <SharedWithList macs={macsSharingFolder(owner, folder)} name={name} />;
+}
+
+/**
+ * The section as drawn, from the Macs alone. Exported for the surfaces test,
+ * which counts its words and reads that nothing is drawn with no Mac joined.
+ */
+export function SharedWithList({ macs, name }: { macs: readonly SharedJoinedMac[]; name: string }): React.JSX.Element | null {
+  if (macs.length === 0) return null;
+  return (
+    <section className="dock-shared" aria-label={SHARED_WITH} data-slot="shared-with">
+      <div className="dock-shared-head">
+        <span>{SHARED_WITH}</span>
+        <span className="num">{macs.length}</span>
+      </div>
+      <ul className="dock-shared-list">
+        {macs.map((mac) => (
+          <SharedWithRow key={mac.device} mac={mac} name={name} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function SessionDock(): React.JSX.Element | null {
   const setActiveSession = useApp((s) => s.setActiveSession);
   const setCreateOpen = useApp((s) => s.setCreateOpen);
@@ -316,6 +436,10 @@ export function SessionDock(): React.JSX.Element | null {
   });
 
   if (!project) return null;
+  // PHASE 378. A project this Mac joined by a link, and a project whose folder
+  // is on this Mac: the two the dock draws differently (D32, D44).
+  const joined = isSharedProject(project);
+  const local = isLocalTarget(targetOfProject(project));
 
   /**
    * The list's own keys, one implementation for both densities (S4).
@@ -445,29 +569,36 @@ export function SessionDock(): React.JSX.Element | null {
             so that pair stays one object; same component, same slot, in the
             top strip (src/renderer/app/SessionStrip.tsx). */}
         <SessionsPositionButton />
-        <button
-          type="button"
-          className="icon-btn"
-          aria-label={`New session (${keyDisplay('session.new')})`}
-          title={`New session (${keyDisplay('session.new')})`}
-          onClick={() => setCreateOpen(true)}
-        >
-          <Codicon name="add" size="lg" />
-        </button>
-        <button
-          type="button"
-          className="icon-btn"
-          aria-label="New session options"
-          title="New session options"
-          onClick={(e) => openQuickCreateMenu(e.currentTarget)}
-        >
-          <Codicon name="chevron-down" size="md" />
-        </button>
+        {/* PHASE 378 (D32). A project this Mac joined starts no session here. */}
+        {joined ? null : (
+          <>
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label={`New session (${keyDisplay('session.new')})`}
+              title={`New session (${keyDisplay('session.new')})`}
+              onClick={() => setCreateOpen(true)}
+            >
+              <Codicon name="add" size="lg" />
+            </button>
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="New session options"
+              title="New session options"
+              onClick={(e) => openQuickCreateMenu(e.currentTarget)}
+            >
+              <Codicon name="chevron-down" size="md" />
+            </button>
+          </>
+        )}
       </div>
       {projectSessions.length === 0 ? (
-        <div className="dock-stub">
-          No sessions yet — press {keyDisplay('session.new')}.
-        </div>
+        joined ? null : (
+          <div className="dock-stub">
+            No sessions yet — press {keyDisplay('session.new')}.
+          </div>
+        )
       ) : (
         <ul
           ref={listRef}
@@ -517,6 +648,8 @@ export function SessionDock(): React.JSX.Element | null {
           ) : null}
         </ul>
       )}
+      {/* PHASE 378 (D44). The Macs that joined this folder, on his Mac only. */}
+      {local ? <SharedWithSection folder={project.path} name={project.name} /> : null}
       {/* Phase 181. The foot of the sessions pane, which is the placement the
           operator's own screenshots show. It draws nothing at all while both
           providers are off, which is every fresh install. */}

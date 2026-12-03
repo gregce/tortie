@@ -45,6 +45,12 @@
  * each carrying an extra 16 points is how the rightmost ones get collapsed
  * away. The marks belong on the submenu rows, which is where a person is
  * looking for them and where Phase 153's measurement did cover the round trip.
+ *
+ * PHASE 378 (build/p378/SPEC.md §9) adds two File rows after Clone
+ * Repository…, Share Project… and Join a Shared Project…, each a forward like
+ * every other row here, unaccelerated and unmarked for the reasons written at
+ * the rows. Neither starts anything: each opens a sheet in the main window
+ * whose own press is the first thing that writes or sends.
  */
 
 import { app, BrowserWindow, Menu } from 'electron';
@@ -749,6 +755,27 @@ function buildTemplate(): MenuItemConstructorOptions[] {
         // Phase 18.6. The third project verb, in the same order the + menu
         // lists them (src/renderer/app/project-menu.ts). No accelerator.
         item('Clone Repository…', 'clone-repository', undefined, 'repo-clone'),
+        // PHASE 378 (build/p378/SPEC.md §9). Shared Projects' two doors, after
+        // Clone, in the order the + menu and a tab's own menu give them. The
+        // labels are spelled here because main may not import the renderer;
+        // src/renderer/sharing/sharing-copy.ts spells them for the renderer's
+        // menus and the surfaces test holds the two spellings equal.
+        //
+        // NO ACCELERATOR on either, for the reason Clone has none. NO MARK on
+        // either, argued: the closed table in @shared/menu-codicons holds no
+        // picture for a link or a share, and borrowing `link-external` or
+        // `plug` would put another verb's picture on these rows, which is the
+        // defect build/assert-menu-glyphs.mjs exists to stop.
+        //
+        // SHARE PROJECT… IS ALWAYS ENABLED AND ALWAYS ANSWERS. The spec asks it
+        // to be enabled only while the active tab is a project on this Mac, and
+        // main does not know which tab is active: nothing pushes that here, and
+        // a row hardcoded either way would be wrong. So the row forwards, and
+        // the renderer opens the share sheet for a project on this Mac or says
+        // one sentence for anything else, the shape Edit's Format rows have.
+        // The sheet itself mints and sends nothing until its own press.
+        item('Share Project…', 'share-project'),
+        item('Join a Shared Project…', 'join-shared-project'),
         // Phase 18.6. Directly under the three verbs, which is where macOS
         // puts it. The rows are built from <userData>/recents.json at the
         // moment the menu is built, and `rebuildAppMenu()` runs on every

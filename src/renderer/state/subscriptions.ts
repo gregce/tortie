@@ -30,6 +30,18 @@
  * now points one way. The four boot FIELDS stay in the store, because they are
  * state. Nothing about what a boot does changed: the same two statements run in
  * the same order they ran in.
+ *
+ * PHASE 378 (build/p378/SPEC.md D14, D20, D30, D40). Shared Projects arrives on
+ * five events, and this file is where each one lands. On HIS Mac: the sharing
+ * status (`sharing:changed`, read once at hydration), the join notice
+ * (`sharing:joined`, a sticky info toast `<label> joined <name>.` with its one
+ * action, Remove; main latches it per device, so it is said once) and the
+ * header mark (`sharing:wrote`). On THE SECOND MAC: the joins
+ * (`sharing:joins`, which opens and closes a joined project's tab) and a link
+ * that arrived (`sharing:arrival`, a nudge with no payload: the link is PULLED
+ * with `sharing:takeArrival`, at hydration for a cold launch and on each nudge,
+ * and the slice's slot rule decides whether it is drawn). None of the five
+ * sends anything anywhere.
  */
 
 import type { StoreApi } from 'zustand';
@@ -55,6 +67,17 @@ import { gmuxBridge } from '../bridge';
 // PHASE 312. One reader for the choice field and one for the composed question,
 // beside `readHandback` below and checked for the same reason.
 import { readChoice, readQuestion } from '../choice';
+// PHASE 378. Shared Projects' events land here; the words are the copy file's.
+import type { SharedJoinedNotice } from '@shared/ipc';
+import { BTN_REMOVE, joinedNotice } from '../sharing/sharing-copy';
+import {
+  adoptJoins,
+  applyJoins,
+  applyOwnerStatus,
+  applyWroteMark,
+  offerArrival,
+  removeJoinedMac
+} from './sharing-slice';
 
 type AppStore = StoreApi<AppState>;
 
@@ -181,6 +204,12 @@ export async function hydrateAppState(store: AppStore): Promise<void> {
     // never contacts a machine and never slows the boot. Not awaited for the
     // same reason the machine states read is not.
     void readMachineAgents(store);
+    // PHASE 378. What main holds about sharing, read once: his Mac's sharing
+    // status, the projects this Mac joined, and a link that arrived before this
+    // window was there to pull it (a cold launch by a link, D20). Not awaited,
+    // for the reason the two machine reads above are not: none of it may slow
+    // the boot, and a build without the member skips all three.
+    void readSharing();
     // Phase 51: a folder passed to a cold launch (`tortie .` or a Finder
     // open while Tortie was not running). The pull is take-and-clear
     // main-side, so this and the shell-open-pending menu action can both
@@ -259,6 +288,65 @@ async function readMachineAgents(store: AppStore): Promise<void> {
   } catch {
     /* an answer that could not be read leaves the previous one alone */
   }
+}
+
+/**
+ * The sharing member, when this build's preload has one (Phase 378). Feature
+ * detected for the reason `machinesExtras` is: a build without it boots and
+ * draws exactly as before.
+ */
+function sharingExtras(): InstalledGmuxApi['sharing'] | null {
+  const gmux = gmuxBridge();
+  if (!gmux) return null;
+  const sharing = (gmux as Partial<Pick<InstalledGmuxApi, 'sharing'>>).sharing;
+  return sharing ?? null;
+}
+
+/**
+ * Read what main holds about sharing, once (Phase 378). Main's memory and its
+ * own sealed store only: no read here reaches another Mac. Failures are
+ * swallowed on the machine reads' terms: sharing is a statement about other
+ * computers and must never stop this one.
+ */
+async function readSharing(): Promise<void> {
+  const sharing = sharingExtras();
+  if (sharing === null) return;
+  await Promise.all([
+    sharing.status().then(applyOwnerStatus, () => undefined),
+    // Adopted, never switched to: the boot's project list already holds every
+    // open join's tab, and a launch keeps the tab he left in front.
+    sharing.joins().then(adoptJoins, () => undefined),
+    pullArrival()
+  ]);
+}
+
+/**
+ * Pull the link waiting in main's slot, if one is, and offer it to the join
+ * sheet (D20). The slice's slot rule decides: it never replaces a link he is
+ * looking at.
+ */
+async function pullArrival(): Promise<void> {
+  const sharing = sharingExtras();
+  if (sharing === null) return;
+  try {
+    const arrival = await sharing.takeArrival();
+    if (arrival !== null) offerArrival(arrival);
+  } catch {
+    /* a slot that could not be read leaves the window as it was */
+  }
+}
+
+/**
+ * The join notice (D14): `<label> joined <name>.`, sticky, with Remove. Main
+ * latches it per device and logs only the label and the project; this only
+ * says it. The label is the joining Mac's own, held to the session name rule in
+ * main and cut to 64 characters there.
+ */
+export function showJoinedNotice(store: AppStore, joined: SharedJoinedNotice): void {
+  store.getState().toast('info', joinedNotice(joined.label, joined.name), {
+    sticky: true,
+    action: { label: BTN_REMOVE, run: () => removeJoinedMac(joined.device) }
+  });
 }
 
 /**
@@ -837,6 +925,15 @@ export function startAppSubscriptions(store: AppStore): () => void {
       getState().applyMachineAgents(views);
     })
   );
+
+  // PHASE 378. Shared Projects' five events (this file's header says which
+  // Mac each is for). One handler each, no polling, and none sends anything.
+  const sharingApi = sharingExtras();
+  keep(sharingApi?.onChanged?.((status) => applyOwnerStatus(status)));
+  keep(sharingApi?.onJoined?.((joined) => showJoinedNotice(store, joined)));
+  keep(sharingApi?.onWrote?.((mark) => applyWroteMark(mark)));
+  keep(sharingApi?.onJoins?.((joins) => void applyJoins(joins)));
+  keep(sharingApi?.onArrival?.(() => void pullArrival()));
 
   keep(
     activityExtras.onActivityChanged?.((updates) => {

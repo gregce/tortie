@@ -34,18 +34,36 @@
  * presents and is never allowed has reached nothing: `POST /pair` is the only
  * route it can touch and it answers one word.
  *
+ * A MAC THAT JOINS BY A LINK IS ASKED THE OTHER WAY ROUND (Phase 378,
+ * build/p378/SPEC.md D5, D9; research 148 §3.9). He is asked FIRST, when he
+ * presses Make link over one hashed line naming the folder and the minute the
+ * link stops, and his press agrees ahead of time to ONE device he has not yet
+ * seen; the first Mac that proves it holds the link fills that one slot with
+ * no second press. A phone is still asked last, exactly as above.
+ *
  * ## No reusable secret crosses the wire, and there is no bearer token
  *
  * Research 127 section 10 forbids a bearer outright and section 7 records why:
  * a token in a path leaks through a `Referer` and through a log the first time
  * a person taps an outbound hand-off. So the answer was to remove the thing.
  *
+ * SINCE PHASE 378 AN INVITE'S LINK IS A ONE-USE BEARER, HELD OFF THE WIRE
+ * (D7; research 148 §3.4, §3.9). Whoever presents it first joins, at Read, for
+ * the Claude Code sessions of one folder, and the link is spent. The secret it
+ * carries never crosses the wire either: only a presentation sealed under it
+ * and signed over a challenge derived from it does, so a captured `/pair` body
+ * proves only that one presentation was made. Nothing in a path, header or
+ * query ever grants a read.
+ *
  *   - The QR carries a ONE-SHOT 128-bit secret that lives only inside the
  *     pairing window. It is used to derive an AES-GCM key under which the
  *     phone seals its presentation, so a bystander who reaches `/pair` during
  *     the window can neither read what a phone presented nor present a body of
  *     its own. It grants no read on any route. It is destroyed when the window
- *     shuts, which is what makes a photographed screen useless later.
+ *     shuts, which is what makes a photographed screen useless later. An
+ *     INVITE's secret is the exception (Phase 378, D7): it is sealed on disk in
+ *     the store for up to 24 hours, so a photographed link is good until the
+ *     first join, a Cancel or its end minute, whichever comes first.
  *   - Pairing then establishes keys EACH WAY. Both sides hold a long-lived
  *     X25519 pair and a long-lived Ed25519 pair. The X25519 pair gives a
  *     shared secret that never crosses the wire and that BINDS every later
@@ -92,7 +110,10 @@
  * IS the phone whose key completed the handshake (`channel`), so a thief needs
  * the client key AND the signing key, which is still two secrets. The client
  * key is a hashed field and it is in the six groups a person matches
- * ({@link pairFingerprint}), so the Mac trusts no key a person did not see.
+ * ({@link pairFingerprint}), so the Mac trusts no PHONE's key a person did not
+ * see. A Mac that joins through an invite is the one exception (Phase 378,
+ * D9): its three keys are trusted unseen, at Read, for the one folder his
+ * press named, and Remove takes them away.
  *
  * ## Where the record lives, and why it is TWO answers rather than one
  *
@@ -143,13 +164,61 @@
  *     to no other (D5), under the same algorithm label, so a store with no
  *     scoped row hashes to the parent's hash and no phone's door asks again
  *     after the update; a scoped row moves the hash, so planting or changing
- *     one reads `changed` until a person allows lines that say it.
+ *     one reads `changed` until a person allows lines that say it. Since Phase
+ *     378 the scope has five keys and the tuple appends all five,
+ *     `[project, level, agent, routes, invite]` (build/p378/SPEC.md D2).
  *   - THE LINES draw a scoped row as ONE line naming its level and folder
  *     (D6), in the same sorted place, and no Alerts line.
  *
- * NOTHING IN THE SHIPPING APP WRITES A SCOPE (D16): every row the pairing
- * makes has none, and every caller keeps rows as it read them. Tests plant
- * one through {@link writePocketStore}.
+ * No phone the pairing window makes has a scope. SINCE PHASE 378 A SCOPE IS
+ * WRITTEN, by exactly two composers here and nothing else: the join's device,
+ * {@link joinedDeviceOf}, which only {@link fulfilPocketDoor}'s caller hands a
+ * store, and a level a person moves, {@link devicesWithScope}. Every other caller
+ * keeps rows as it read them. Tests plant one through {@link writePocketStore}.
+ *
+ * ## A Mac that joins by a link (Phase 378)
+ *
+ * His press on Share is the confirmation, given ahead of time for one Mac
+ * (build/p378/SPEC.md D1 to D17; research 148 §3). Five rules of research 148
+ * §3.9 changed with it. Four are this file's, each restated where it is
+ * written, saying what now holds: he is asked FIRST, over a slot ("THE MAC
+ * ASKS THE PERSON LAST", the order above); the link is a one-use bearer held
+ * off the wire ("there is no bearer token"); an invite's secret is sealed on
+ * disk for up to 24 hours ("a photographed screen useless later", and the
+ * window's class doc, "Nothing writes it to disk", which still holds for the
+ * window); and a joined Mac's three keys are trusted unseen, at Read, and
+ * removable ("trusts no key a person did not see"). The fifth is
+ * `ConfirmRecord.lines` (`../config/confirm-record.ts`, "the exact lines the
+ * person read"): a join's record carries the lines AFTER the join, as a
+ * narrowing's already does.
+ *
+ *   - THE INVITE IS A SLOT IN THE HASH (D4): `invites` sorted by id, each
+ *     `['invite-v1', id, project, name, level, routes, agent, end]`, and NEVER
+ *     its secret. The row is OMITTED while no invite is open, so a door with
+ *     none hashes byte for byte as it shipped. Each draws ONE line,
+ *     {@link shareLineOf}, naming the folder and the minute the link stops,
+ *     after the device lines.
+ *   - THE JOIN HAS ONE WRITER WITH NO PRESS (D9): {@link fulfilPocketDoor},
+ *     which records only {@link isPocketFulfilment}'s one shape (the invite
+ *     gone, one device added at Read for Claude Code in that folder with its
+ *     id derived from its key, no alert address, nothing else moved) over the
+ *     record that was on file, compare-and-swap. Twelve near widenings are
+ *     refused. It is the first writer that widens the door with no press, and
+ *     it is narrower than every press.
+ *   - TWO MORE SUBTRACTIONS (D15): one invite gone, and one held device lowered
+ *     from Read and write to Read with its routes narrowed. Cancel and expiry
+ *     write back the record the Share replaced, byte for byte, when it names
+ *     the door as it now stands ({@link restorePocketRecord}), and narrow
+ *     otherwise.
+ *   - ALLOW COUNTS THE OPEN INVITES (D10), so a 64th row allowed after a Share
+ *     never leaves the join refused at the door process's pin cap.
+ *   - A HELD DEVICE NEVER RE-PAIRS AS A PHONE (the fix round, lens 2's ESC1):
+ *     the phone window refuses a presentation whose key a held device signs
+ *     with, and drops one a held device took since, so a joined Mac is never
+ *     made a phone under lines that name only a phone. It leaves by Remove.
+ *   - A REMOVE'S FORGET WAITS FOR THE LAST INVITE (the fix round, lens 1, D17):
+ *     `PocketStore.forgetWhenEmpty` says one is owed, and the host pays it
+ *     when the last invite goes with no device left.
  *
  * ## What this module does not do
  *
@@ -160,16 +229,11 @@
  */
 
 import {
-  createCipheriv,
-  createDecipheriv,
   createHash,
   createPrivateKey,
   createPublicKey,
-  diffieHellman,
   generateKeyPairSync,
-  hkdfSync,
   randomBytes,
-  sign as signWith,
   verify as verifyWith,
   type KeyObject
 } from 'node:crypto';
@@ -190,7 +254,33 @@ import {
 } from '@shared/ipc/pocket';
 import { openSealedText, sealText } from '../config/seal';
 import { allowedRoutesOf } from './allowed-routes';
-import { pocketDeviceScopeOf, type PocketDeviceScope } from './device-scope';
+import {
+  POCKET_DEVICE_AGENT,
+  isLowerHex,
+  isPocketScopeProject,
+  loweredScopeOf,
+  pocketDeviceScopeOf,
+  pocketScopeRoutesOf,
+  type PocketDeviceScope
+} from './device-scope';
+import {
+  PHONE_PAIRING_INFOS,
+  POCKET_PRESENT_ALGORITHM,
+  POCKET_REQUEST_ALGORITHM,
+  canonicalRequestText,
+  inviteIdOf,
+  isPublicKeyOfType,
+  openPresentationWith,
+  pairingBindingOf,
+  pairingChallengeOf as challengeUnder,
+  presentationProofHolds,
+  presentationProofText,
+  sealPresentationWith,
+  signRequest,
+  type PocketPresentedKeys,
+  type PocketRequestFacts,
+  type PocketSealedPresentation
+} from './door-crypto';
 import { isP256SpkiDer } from './tls';
 import { DOOR_PINS_MAX } from './door/wire';
 import {
@@ -198,8 +288,16 @@ import {
   writeConfirmRecords,
   type ConfirmRecord
 } from '../config/confirm-record';
+import { sessionNameRefusal, trimmedSessionName } from '@shared/session-names';
 import { gmuxError } from '../errors';
 import { getLog } from '../log';
+import type { PocketInviteFields, PocketJoinRow, PocketStoredInvite } from './invites';
+
+// PHASE 378 (build/p378/SPEC.md D29): the request's text and the presentation's
+// proof moved into `./door-crypto.ts`, the one module the door and the second
+// Mac's client share. Re-exported under their names, so no import moved.
+export { POCKET_PRESENT_ALGORITHM, POCKET_REQUEST_ALGORITHM, canonicalRequestText, presentationProofText };
+export type { PocketRequestFacts, PocketSealedPresentation };
 
 const pocketLog = getLog('pocket');
 
@@ -259,8 +357,9 @@ export interface PocketPhoneFields {
    * PHASE 377 (build/p377/SPEC.md D1, D3, D16): what this device is held to,
    * or ABSENT, which is a phone and reaches everything the door serves. Read
    * only from the store's `scopedPhones` ({@link readPocketStore}), whole or
-   * not at all; hashed only when present ({@link canonicalPocketText}). No
-   * shipping path writes one.
+   * not at all; hashed only when present ({@link canonicalPocketText}). Since
+   * Phase 378 written by a join ({@link joinedDeviceOf}) and by a level a
+   * person moves ({@link devicesWithScope}), and by nothing else.
    */
   readonly scope?: PocketDeviceScope;
 }
@@ -315,6 +414,15 @@ export interface PocketExecutionFields {
    * again: it sends his session and project names to a vendor.
    */
   readonly pushAlerts: boolean;
+  /**
+   * PHASE 378 (build/p378/SPEC.md D4): every invite open now, each a SLOT his
+   * press on Share agreed to ahead of time for one Mac, and NEVER its secret
+   * (`Omit` of it, so no hashed list needs one). Absent and empty are one
+   * agreement: {@link canonicalPocketText} emits no row for either, so a door
+   * with no invite hashes byte for byte as it shipped, and a caller written
+   * before this phase, which names no invites, still describes that door.
+   */
+  readonly invites?: readonly PocketInviteFields[];
 }
 
 /**
@@ -347,6 +455,8 @@ const NORMALIZE: Normalizers = {
   // 7-tuple EXACTLY, so no phone's hash moves; a scoped row appends its scope
   // as `[project, level, agent]`, so a scope planted or changed is a different
   // agreement. Never an element for "no scope", which would move every hash.
+  // PHASE 378 (build/p378/SPEC.md D2): the scope appends all five of its keys,
+  // its stored routes and the invite it came through with the three it had.
   phones: (v) =>
     [...v]
       .sort((a, b) => (a.id < b.id ? -1 : 1))
@@ -361,10 +471,18 @@ const NORMALIZE: Normalizers = {
               p.clientKey,
               p.pushToken,
               p.pushEnvironment,
-              [p.scope.project, p.scope.level, p.scope.agent]
+              [p.scope.project, p.scope.level, p.scope.agent, [...p.scope.routes], p.scope.invite]
             ]
       ),
-  pushAlerts: (v) => v
+  pushAlerts: (v) => v,
+  // PHASE 378 (D4): each open invite is one slot, sorted by its id, and every
+  // fact his press read: the folder, its name, the level, the routes, the agent
+  // and the end minute ({@link inviteTupleOf}). Never what the link carries:
+  // that is not a fact he agreed to, it is what lets the agreement be used.
+  invites: (v) =>
+    [...(v ?? [])]
+      .sort((a, b) => (a.id < b.id ? -1 : 1))
+      .map((i) => inviteTupleOf(i))
 };
 
 /**
@@ -397,14 +515,22 @@ export const EMPTY_POCKET_FIELDS: PocketExecutionFields = {
   bindAtLaunch: false,
   routes: POCKET_ROUTE_IDS,
   phones: [],
-  pushAlerts: false
+  pushAlerts: false,
+  invites: []
 };
 
-/** The text that is hashed. Exported so a test can read what was covered. */
+/**
+ * The text that is hashed. Exported so a test can read what was covered.
+ *
+ * PHASE 378 (build/p378/SPEC.md D4): the `invites` row is OMITTED while no
+ * invite is open, absent or empty alike, so a door with none hashes byte for
+ * byte as it shipped (row A1). The mapped type still forces its line.
+ */
 export function canonicalPocketText(fields: PocketExecutionFields): string {
   const keys = (Object.keys(NORMALIZE) as (keyof PocketExecutionFields)[]).sort();
   const rows: [string, unknown][] = [['id', POCKET_CONFIRM_RECORD_KEY]];
   for (const key of keys) {
+    if (key === 'invites' && (fields.invites ?? []).length === 0) continue;
     const normalize = NORMALIZE[key] as (value: unknown) => unknown;
     rows.push([key, normalize(fields[key])]);
   }
@@ -517,6 +643,28 @@ function scopedDeviceLine(phone: PocketPhoneFields, scope: PocketDeviceScope): s
   )}, to ${reach} the Claude Code sessions in ${scope.project}`;
 }
 
+/** The day a share line names, by `Date#getDay`, in English whatever the Mac's language (D3). */
+const SHARE_LINE_DAYS = Object.freeze(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
+
+/**
+ * PHASE 378 (build/p378/SPEC.md D3; research 148 §3.1): the ONE line an open
+ * invite draws, the line his press on Make link agrees to. It names the folder
+ * as stored, because two projects can share a name (case L1), and the end
+ * minute as stored, in this Mac's local time on a 24-hour clock, because the
+ * end IS a whole minute and nothing is let in at or after the minute he read
+ * (case E1). The hash covers the end, never this rendering of it, so a move to
+ * another time zone redraws the line and asks nothing again.
+ */
+export function shareLineOf(invite: PocketInviteFields): string {
+  const end = new Date(invite.end);
+  const two = (n: number): string => String(n).padStart(2, '0');
+  const day = SHARE_LINE_DAYS[end.getDay()] ?? '';
+  return (
+    `Lets the first Mac that opens your link before ${day} ${two(end.getHours())}:${two(end.getMinutes())} ` +
+    `read your Claude Code sessions of ${invite.name} (${invite.project}).`
+  );
+}
+
 /** Read the door as the lines a person is asked to agree to. Pure. */
 export function describePocketDoor(
   fields: PocketExecutionFields
@@ -569,6 +717,11 @@ export function describePocketDoor(
     }
   }
   if (fields.phones.length === 0) lines.push('Allows no phone yet');
+  // PHASE 378 (D3, D4): each open invite's one line, after the device lines,
+  // in the hash's order. A door with no invite draws exactly what it drew.
+  for (const invite of [...(fields.invites ?? [])].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    lines.push(shareLineOf(invite));
+  }
   return {
     hash: pocketExecutionHash(fields),
     algorithm: POCKET_EXECUTION_HASH_ALGORITHM,
@@ -744,6 +897,13 @@ export function confirmPocketDoor(
  * the hashed text itself ({@link canonicalPocketText}), so a field that is
  * hashed can never move under a narrowing unseen. A phone added, a route
  * added, alerts turned on or any other field moved is not one.
+ *
+ * PHASE 378 (build/p378/SPEC.md D15) adds two shapes, each compared by the
+ * hashed text the same way: (a) one invite gone, the Cancel or the expiry of a
+ * link nobody used; (b) one held device lowered from Read and write to Read,
+ * its stored routes narrowed to the read list ({@link loweredScopeOf}). A
+ * level raised, an invite added, a device added, two invites gone at once or a
+ * lowering that keeps its routes is never one.
  */
 export function isPocketSubtraction(before: PocketExecutionFields, after: PocketExecutionFields): boolean {
   const kept = new Set(after.phones.map((p) => p.id));
@@ -756,7 +916,51 @@ export function isPocketSubtraction(before: PocketExecutionFields, after: Pocket
   if (before.pushAlerts && !after.pushAlerts) {
     return canonicalPocketText({ ...before, pushAlerts: false }) === canonicalPocketText(after);
   }
+  // PHASE 378 (D15 a): one invite gone, everything else equal.
+  const openBefore = before.invites ?? [];
+  const openAfter = after.invites ?? [];
+  const stillOpen = new Set(openAfter.map((i) => i.id));
+  const closed = openBefore.filter((i) => !stillOpen.has(i.id));
+  if (closed.length === 1 && openAfter.length === openBefore.length - 1) {
+    const closedId = closed[0]?.id;
+    return (
+      canonicalPocketText({ ...before, invites: openBefore.filter((i) => i.id !== closedId) }) ===
+      canonicalPocketText(after)
+    );
+  }
+  // PHASE 378 (D15 b): one held device lowered to Read, everything else equal.
+  const lowered = after.phones.filter(
+    (p) =>
+      p.scope?.level === 'read' &&
+      before.phones.some((b) => b.id === p.id && b.scope !== undefined && b.scope.level !== 'read')
+  );
+  if (lowered.length === 1 && after.phones.length === before.phones.length) {
+    const lowerId = lowered[0]?.id ?? '';
+    return (
+      canonicalPocketText({ ...before, phones: devicesWithScope(before.phones, lowerId, loweredScopeOf) ?? [] }) ===
+      canonicalPocketText(after)
+    );
+  }
   return false;
+}
+
+/**
+ * PHASE 378 (build/p378/SPEC.md D15, D16): the stored rows with ONE held
+ * device's scope replaced by `scopeOf` of it, {@link loweredScopeOf} for a
+ * lowering (a subtraction, no press) or `raisedScopeOf` for a raise
+ * (only over a person's press), every other row as it was. Null when no held
+ * device has that id: a phone has no level to move. One of the two places a
+ * stored row is given a scope, beside {@link joinedDeviceOf}.
+ */
+export function devicesWithScope(
+  phones: readonly PocketPhoneFields[],
+  id: string,
+  scopeOf: (scope: PocketDeviceScope) => PocketDeviceScope
+): readonly PocketPhoneFields[] | null {
+  const row = phones.find((p) => p.id === id);
+  if (row === undefined || row.scope === undefined) return null;
+  const scope = scopeOf(row.scope);
+  return phones.map((p) => (p.id === id ? { ...p, scope } : p));
 }
 
 /**
@@ -769,8 +973,10 @@ export function isPocketSubtraction(before: PocketExecutionFields, after: Pocket
  *
  * Null, with nothing written, unless the seal is known AND the record on file
  * is exactly `before`'s hash: a door that was not confirmed before the press is
- * not confirmed after it. Its only callers are `PocketHost.removePhone` and
- * `PocketHost.setPushAlerts` (`conformance:pocket` AR8).
+ * not confirmed after it. Its callers were `PocketHost.removePhone` and
+ * `PocketHost.setPushAlerts` (`conformance:pocket` AR8); since Phase 378 also
+ * an invite cancelled or expired (`./invites.ts`, D8, D13) and a held device
+ * lowered (`PocketHost`'s level press, D16), the two shapes D15 added.
  */
 export function narrowPocketDoor(before: PocketExecutionFields, after: PocketExecutionFields): ConfirmRecord | null {
   if (!isPocketSubtraction(before, after)) return null;
@@ -795,6 +1001,142 @@ export function narrowPocketDoor(before: PocketExecutionFields, after: PocketExe
   }
   fireConfirmationChanged();
   return record;
+}
+
+/** One open invite as its slot in the hash, the tuple {@link NORMALIZE} emits for it (D4). */
+function inviteTupleOf(invite: PocketInviteFields): unknown[] {
+  return ['invite-v1', invite.id, invite.project, invite.name, invite.level, [...invite.routes], invite.agent, invite.end];
+}
+
+/**
+ * PHASE 378 (build/p378/SPEC.md D9; research 148 §3.2): is `after` the door
+ * `before` with ONE invite spent by ONE device, and nothing else? This is the
+ * one shape a join may record with no press, and it is narrower than his press
+ * on Share, which agreed to it ahead of time:
+ *
+ *   - `invite` is an invite `before` holds, every hashed fact of it as agreed;
+ *   - `device` is new to the door by its id and by its client key, its id the
+ *     one its own signing key derives ({@link phoneIdOf}), so nothing chose it;
+ *     it carries no alert address, and its scope, read whole, is exactly the
+ *     invite's: its folder, Read, Claude Code, the invite's stored routes, and
+ *     that invite's id;
+ *   - `after` is `before` with that invite gone and that device added, compared
+ *     by the hashed text ({@link canonicalPocketText}), so no other field moves.
+ *
+ * Twelve near widenings are refused, each a row of `p378-invite.test.ts` A12:
+ * Read and write, another folder, another agent, no scope (a phone), an alert
+ * address, two devices, alerts switched, a route added to the door, the invite
+ * kept, a chosen id, a wider route list, another invite named. Pure.
+ */
+export function isPocketFulfilment(
+  before: PocketExecutionFields,
+  after: PocketExecutionFields,
+  invite: PocketInviteFields,
+  device: PocketPhoneFields
+): boolean {
+  const open = before.invites ?? [];
+  const agreed = open.find((i) => i.id === invite.id);
+  if (agreed === undefined || JSON.stringify(inviteTupleOf(agreed)) !== JSON.stringify(inviteTupleOf(invite))) return false;
+  if (invite.level !== 'read' || invite.agent !== POCKET_DEVICE_AGENT) return false;
+  if (device.id !== phoneIdOf(device.signingKey)) return false;
+  if (device.pushToken !== '' || device.pushEnvironment !== '') return false;
+  const scope = device.scope === undefined ? null : pocketDeviceScopeOf(device.scope);
+  if (scope === null) return false;
+  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];
+  const held = [scope.project, scope.level, scope.agent, [...scope.routes], scope.invite];
+  if (JSON.stringify(held) !== JSON.stringify(want)) return false;
+  if (before.phones.some((p) => p.id === device.id || p.clientKey === device.clientKey)) return false;
+  const expected: PocketExecutionFields = {
+    ...before,
+    invites: open.filter((i) => i.id !== invite.id),
+    phones: [...before.phones, device]
+  };
+  return canonicalPocketText(expected) === canonicalPocketText(after);
+}
+
+/**
+ * PHASE 378 (D9): record a JOIN, the one writer that widens the door with no
+ * press. Only {@link isPocketFulfilment}'s one shape, and only over the record
+ * that is on file NOW: the seal known and the record's hash exactly `before`'s,
+ * re-read here, so it is a compare-and-swap and a door changed since cannot be
+ * joined over. The record's lines are `after`'s, as a narrowing's are (the
+ * fifth rule this phase changes: `ConfirmRecord.lines` holds the lines after
+ * the join, not lines a person read), and its time is `now`, the join's.
+ *
+ * Its one caller is `./invites.ts`'s present path, between the certificate and
+ * the one store write, `PocketPairing.allow`'s order (`conformance:pocket`
+ * SP2). Null, with nothing written, otherwise.
+ */
+export function fulfilPocketDoor(
+  before: PocketExecutionFields,
+  after: PocketExecutionFields,
+  invite: PocketInviteFields,
+  device: PocketPhoneFields,
+  now: number
+): ConfirmRecord | null {
+  if (!isPocketFulfilment(before, after, invite, device)) return null;
+  const state = readState();
+  if (!state.sealKnown) return null;
+  const row = state.rows[POCKET_CONFIRM_RECORD_KEY];
+  if (row === undefined || row.hash !== pocketExecutionHash(before)) return null;
+  const summary = describePocketDoor(after);
+  const record: ConfirmRecord = {
+    id: POCKET_CONFIRM_RECORD_KEY,
+    hash: summary.hash,
+    algorithm: summary.algorithm,
+    at: now,
+    lines: [...summary.lines]
+  };
+  if (!writeConfirmRecords({ ...state.rows, [POCKET_CONFIRM_RECORD_KEY]: record })) {
+    pocketLog.warn('the OS keystore is unavailable, so a join could not be recorded. It was not written.');
+    return null;
+  }
+  fireConfirmationChanged();
+  return record;
+}
+
+/**
+ * The door's record as it is on file now (Phase 378): `sealKnown` false while
+ * the record cannot be read yet. `./invites.ts` keeps it beside an invite as
+ * the record that invite's press replaced (D8), so a Cancel can put it back.
+ */
+export function pocketRecordOnFile(): { readonly sealKnown: boolean; readonly record: ConfirmRecord | null } {
+  const state = readState();
+  return { sealKnown: state.sealKnown, record: state.rows[POCKET_CONFIRM_RECORD_KEY] ?? null };
+}
+
+/**
+ * PHASE 378 (D5, D8, D9): write a record Tortie kept BACK, AS IT WAS, with no
+ * press: the record before a Share whose store write failed, the record before
+ * a join whose store write failed, and the record an invite's press replaced,
+ * when that invite is cancelled or expires. Only when it names EXACTLY the
+ * door as it now stands (`back.hash` is `fieldsNow`'s hash), so it re-asserts
+ * an agreement a person gave over these very fields and can never widen; and
+ * only over the record it expects on file (`onFile`, compare-and-swap), so it
+ * never rolls back a press that came between. Written field by field in the
+ * record's own order, so the record file is byte for byte what it was before
+ * the Share (row A9). False, with nothing written, otherwise.
+ */
+export function restorePocketRecord(fieldsNow: PocketExecutionFields, back: ConfirmRecord, onFile: string): boolean {
+  if (back.id !== POCKET_CONFIRM_RECORD_KEY || back.algorithm !== POCKET_EXECUTION_HASH_ALGORITHM) return false;
+  if (back.hash !== pocketExecutionHash(fieldsNow)) return false;
+  const state = readState();
+  if (!state.sealKnown) return false;
+  const row = state.rows[POCKET_CONFIRM_RECORD_KEY];
+  if (row === undefined || row.hash !== onFile) return false;
+  const restored: ConfirmRecord = {
+    id: back.id,
+    hash: back.hash,
+    algorithm: back.algorithm,
+    at: back.at,
+    lines: [...back.lines]
+  };
+  if (!writeConfirmRecords({ ...state.rows, [POCKET_CONFIRM_RECORD_KEY]: restored })) {
+    pocketLog.warn('the OS keystore is unavailable, so a kept confirmation could not be written back. It was not written.');
+    return false;
+  }
+  fireConfirmationChanged();
+  return true;
 }
 
 /** Drop the door's confirmation, so it stops answering and asks again. */
@@ -907,6 +1249,39 @@ export interface PocketStore {
    * wider than what was confirmed.
    */
   readonly allowedRoutes: readonly string[] | null;
+  /**
+   * PHASE 378 (build/p378/SPEC.md D7, D8): every open invite, each with its
+   * one-use secret and the record its press replaced. SEALED with the rest of
+   * the store, and the only place an invite's secret is ever written. ABSENT
+   * while none is open: read back only when the key holds one, and written only
+   * then ({@link writePocketStore}), so a store with none is sealed byte for
+   * byte as the parent sealed it, and an older Tortie, which never reads the
+   * key, drops it at its next write: a downgrade loses the link, never widens.
+   */
+  readonly invites?: readonly PocketStoredInvite[];
+  /**
+   * PHASE 378 (D11): what each join observed, one row per joined Mac: when it
+   * joined (Settings' "Joined today at 16:02", which survives a relaunch), the
+   * challenge it proved itself over, the certificate it was handed, and until
+   * when that certificate is served again to its own key alone. NEVER HASHED:
+   * nothing here decides what the door answers. Absent while no Mac has
+   * joined, and written only then.
+   */
+  readonly joins?: readonly PocketJoinRow[];
+  /**
+   * PHASE 378'S FIX ROUND (build/p378/SPEC.md D17, §As built): a Remove of the
+   * LAST phone or Mac forgets the door, as before this phase, but an open
+   * invite DEFERS that forget, because the link he has not cancelled needs the
+   * door. This says one is owed: written `true` by that Remove, in the same
+   * write as the row it removed, and taken out by any write that holds a
+   * device again. When a Cancel or an invite's end then leaves no phone, no
+   * Mac and no invite, the host forgets the door as the Remove would have, so
+   * the order of the two presses no longer decides whether a door stays
+   * published for nobody. NEVER HASHED: it only ever closes. Absent while
+   * nothing is owed, and written only then, so a phone-only store is sealed
+   * byte for byte as the parent sealed it; an older Tortie drops it.
+   */
+  readonly forgetWhenEmpty?: true;
 }
 
 /** How many dropped device tokens are remembered. Oldest go first. */
@@ -1015,6 +1390,11 @@ export function readPocketStore(): {
     // AFTER the phones and only from their own key, which 0.118.0 never reads.
     // One list in memory, phones first; `droppedPhones` stays the phones'.
     const scoped = scopedPhoneRowsOf((parsed as { scopedPhones?: unknown }).scopedPhones, phones);
+    // PHASE 378 (build/p378/SPEC.md D7, D11): the open invites and the joins,
+    // each from its own key and each row whole or dropped with one word. A key
+    // that holds none leaves the store without it, as the writer does.
+    const invites = inviteRowsOf((parsed as { invites?: unknown }).invites);
+    const joins = joinRowsOf((parsed as { joins?: unknown }).joins, scoped);
     return {
       store: {
         identity: parsed.identity,
@@ -1029,7 +1409,12 @@ export function readPocketStore(): {
         pushAlerts: parsed.pushAlerts === true,
         deadPushTokens: deadTokensOf((parsed as { deadPushTokens?: unknown }).deadPushTokens),
         nameConfirmed: nameConfirmedOf((parsed as { nameConfirmed?: unknown }).nameConfirmed),
-        allowedRoutes: allowedRoutesOf((parsed as { allowedRoutes?: unknown }).allowedRoutes)
+        allowedRoutes: allowedRoutesOf((parsed as { allowedRoutes?: unknown }).allowedRoutes),
+        ...(invites.length === 0 ? {} : { invites }),
+        ...(joins.length === 0 ? {} : { joins }),
+        // PHASE 378'S FIX ROUND (D17): the forget a Remove deferred, read as the
+        // literal true or not at all.
+        ...((parsed as { forgetWhenEmpty?: unknown }).forgetWhenEmpty === true ? { forgetWhenEmpty: true as const } : {})
       },
       sealKnown: true,
       droppedPhones: rows.length - phones.length
@@ -1215,6 +1600,226 @@ function scopedPhoneRowsOf(raw: unknown, phones: readonly PocketPhoneFields[]): 
 }
 
 // ---------------------------------------------------------------------------
+// An open invite and a join, as the store keeps them (Phase 378)
+// ---------------------------------------------------------------------------
+
+/** The longest name an invite carries, in UTF-16 units: a link's `n` holds at most 64 (D18). */
+export const POCKET_INVITE_NAME_MAX = 64;
+
+/**
+ * Is this a name an invite may carry, its share line draw and its link say
+ * (D3, D18)? The session-name rule's (`@shared/session-names`): already
+ * trimmed, not empty, and no control, bidi or line mark and no half of a
+ * surrogate pair, so the line a person reads cannot be reordered by it; and at
+ * most {@link POCKET_INVITE_NAME_MAX} units.
+ */
+export function isInviteName(name: unknown): name is string {
+  return (
+    typeof name === 'string' &&
+    name.length <= POCKET_INVITE_NAME_MAX &&
+    trimmedSessionName(name) === name &&
+    sessionNameRefusal(name) === null
+  );
+}
+
+/** An invite's secret as stored: the base64url of exactly 16 bytes, in its one spelling. */
+function isInviteSecretText(value: unknown): value is string {
+  if (typeof value !== 'string' || value.length !== 22) return false;
+  const bytes = unb64u(value);
+  const canonical = bytes.length === 16 && b64u(bytes) === value;
+  bytes.fill(0);
+  return canonical;
+}
+
+/** An invite's end: a whole epoch minute of 13 digits, the minute the line names (D1, D3, D18). */
+export function isInviteEnd(value: unknown): value is number {
+  return (
+    typeof value === 'number' &&
+    Number.isSafeInteger(value) &&
+    value >= 1_000_000_000_000 &&
+    value < 10_000_000_000_000 &&
+    value % 60_000 === 0
+  );
+}
+
+/** Is this a canonical base64url of exactly `bytes` bytes? */
+function isB64uOf(value: unknown, bytes: number): value is string {
+  if (typeof value !== 'string') return false;
+  const decoded = unb64u(value);
+  return decoded.length === bytes && b64u(decoded) === value;
+}
+
+/** The keys a stored invite has, sorted: exactly these (D1, D7, D8). */
+const INVITE_KEYS = ['agent', 'beforeShare', 'end', 'id', 'level', 'name', 'project', 'routes', 'secret'] as const;
+
+/** The keys a kept record has, sorted: `../config/confirm-record.ts`'s five. */
+const RECORD_KEYS = ['algorithm', 'at', 'hash', 'id', 'lines'] as const;
+
+/** The keys a join row has, sorted: exactly these (D11). */
+const JOIN_KEYS = ['at', 'cert', 'challenge', 'device', 'until'] as const;
+
+/** Does a plain object hold exactly these own keys, sorted? */
+function hasExactKeys(raw: unknown, keys: readonly string[]): raw is Record<string, unknown> {
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return false;
+  const own = Object.keys(raw).sort();
+  return own.length === keys.length && own.every((key, i) => key === keys[i]);
+}
+
+/** A record an invite keeps (D8), whole, in the record's own key order, or null. */
+function keptRecordOf(raw: unknown): ConfirmRecord | null {
+  if (!hasExactKeys(raw, RECORD_KEYS)) return null;
+  const { id, hash, algorithm, at, lines } = raw;
+  if (id !== POCKET_CONFIRM_RECORD_KEY) return null;
+  if (!isLowerHex(hash, 64)) return null;
+  if (typeof algorithm !== 'string' || algorithm.length === 0) return null;
+  if (typeof at !== 'number' || !Number.isFinite(at)) return null;
+  if (!Array.isArray(lines) || !lines.every((l) => typeof l === 'string')) return null;
+  return { id, hash, algorithm, at, lines: [...(lines as string[])] };
+}
+
+/**
+ * D1, D7: one stored invite, whole, or null. Exactly its nine keys; its secret
+ * the base64url of 16 bytes and its id THE ONE THAT SECRET DERIVES
+ * ({@link inviteIdOf}), so nothing chose it; a folder a scope may hold; a name
+ * {@link isInviteName} accepts; Read, Claude Code, and a stored copy of routes
+ * a scope may hold; a whole end minute; and the record its press replaced.
+ * Anything else is not an invite Tortie wrote.
+ */
+export function pocketInviteOf(raw: unknown): PocketStoredInvite | null {
+  if (!hasExactKeys(raw, INVITE_KEYS)) return null;
+  const { id, secret, project, name, level, agent, end } = raw;
+  if (!isInviteSecretText(secret)) return null;
+  const bytes = unb64u(secret);
+  const derived = inviteIdOf(bytes);
+  bytes.fill(0);
+  if (id !== derived) return null;
+  if (!isPocketScopeProject(project) || !isInviteName(name)) return null;
+  if (level !== 'read' || agent !== POCKET_DEVICE_AGENT) return null;
+  const routes = pocketScopeRoutesOf(raw['routes']);
+  if (routes === null || !isInviteEnd(end)) return null;
+  const beforeShare = keptRecordOf(raw['beforeShare']);
+  if (beforeShare === null) return null;
+  // In the order the press writes one (`./invites.ts`), so a store read back
+  // and written again is sealed as the same bytes.
+  return { id: derived, project, name, level: 'read', routes, agent: POCKET_DEVICE_AGENT, end, secret, beforeShare };
+}
+
+/**
+ * D11: one join row, whole, or null. Exactly its five keys; the device's id 32
+ * lowercase hex; the join's time; the challenge it proved over, 32 bytes; the
+ * certificate it was handed, base64url DER; and the end of its re-serve, never
+ * before the join.
+ */
+export function pocketJoinRowOf(raw: unknown): PocketJoinRow | null {
+  if (!hasExactKeys(raw, JOIN_KEYS)) return null;
+  const { device, at, challenge, cert, until } = raw;
+  if (!isLowerHex(device, 32)) return null;
+  if (typeof at !== 'number' || !Number.isSafeInteger(at) || at < 0) return null;
+  if (!isB64uOf(challenge, 32)) return null;
+  if (typeof cert !== 'string' || cert.length === 0 || cert.length > 8192) return null;
+  if (b64u(unb64u(cert)) !== cert) return null;
+  if (typeof until !== 'number' || !Number.isSafeInteger(until) || until < at) return null;
+  return { device, at, challenge, cert, until };
+}
+
+/**
+ * Every open invite of the store's `invites` (D7), each whole or dropped WHOLE
+ * with one warning word and no value: `row` for one that is not an invite
+ * Tortie wrote, `repeat` for an id read before it. Not an array is none.
+ */
+function inviteRowsOf(raw: unknown): PocketStoredInvite[] {
+  if (!Array.isArray(raw)) return [];
+  const out: PocketStoredInvite[] = [];
+  for (const row of raw as readonly unknown[]) {
+    const read = pocketInviteOf(row);
+    const why = read === null ? 'row' : out.some((i) => i.id === read.id) ? 'repeat' : null;
+    if (read === null || why !== null) {
+      pocketLog.warn(`an invite was dropped: ${why ?? 'row'}`);
+      continue;
+    }
+    out.push(read);
+  }
+  return out;
+}
+
+/**
+ * Every join of the store's `joins` (D11), each whole or dropped WHOLE with one
+ * warning word: `row`, `repeat` for a device read before it, or `device` for a
+ * device no held row is: a join belongs to a joined Mac, and Remove takes it.
+ */
+function joinRowsOf(raw: unknown, held: readonly PocketPhoneFields[]): PocketJoinRow[] {
+  if (!Array.isArray(raw)) return [];
+  const out: PocketJoinRow[] = [];
+  for (const row of raw as readonly unknown[]) {
+    const read = pocketJoinRowOf(row);
+    const why =
+      read === null
+        ? 'row'
+        : out.some((j) => j.device === read.device)
+          ? 'repeat'
+          : held.some((p) => p.id === read.device)
+            ? null
+            : 'device';
+    if (read === null || why !== null) {
+      pocketLog.warn(`a join was dropped: ${why ?? 'row'}`);
+      continue;
+    }
+    out.push(read);
+  }
+  return out;
+}
+
+/**
+ * PHASE 378 (D9): the device a join adds, from what the joining Mac presented
+ * and the invite it spent: its id derived from its own signing key, its label
+ * and keys as presented, no alert address, and a scope that is exactly the
+ * invite's (its folder, Read, Claude Code, the invite's stored routes and that
+ * invite's id). One of the two places a stored row is given a scope, beside
+ * {@link devicesWithScope}. {@link isPocketFulfilment} holds what it makes.
+ */
+export function joinedDeviceOf(presented: PocketPresentation, invite: PocketInviteFields): PocketPhoneFields {
+  const scope: PocketDeviceScope = Object.freeze({
+    project: invite.project,
+    level: 'read',
+    agent: POCKET_DEVICE_AGENT,
+    routes: Object.freeze([...invite.routes]),
+    invite: invite.id
+  });
+  return {
+    id: phoneIdOf(presented.signingKey),
+    label: presented.label,
+    signingKey: presented.signingKey,
+    exchangeKey: presented.exchangeKey,
+    clientKey: presented.clientKey,
+    pushToken: '',
+    pushEnvironment: '',
+    scope
+  };
+}
+
+/**
+ * PHASE 378 (D4): the door's fields with one more invite open: what Make link
+ * draws, hashes and records. The invite's hashed facts alone, never its
+ * secret.
+ */
+export function fieldsWithInvite(fields: PocketExecutionFields, invite: PocketInviteFields): PocketExecutionFields {
+  return { ...fields, invites: [...(fields.invites ?? []), inviteFieldsOf(invite)] };
+}
+
+/** PHASE 378 (D4): an invite's hashed facts, copied field by field, so no secret rides along. */
+export function inviteFieldsOf(invite: PocketInviteFields): PocketInviteFields {
+  return {
+    id: invite.id,
+    project: invite.project,
+    name: invite.name,
+    level: invite.level,
+    routes: invite.routes,
+    agent: invite.agent,
+    end: invite.end
+  };
+}
+
+// ---------------------------------------------------------------------------
 // The device token, and its one door in
 // ---------------------------------------------------------------------------
 
@@ -1269,8 +1874,14 @@ function presentedPush(inner: Record<string, unknown>): PushFields | null {
  * older Tortie never reads that key, so a downgrade drops a scoped device
  * rather than reading it as a phone. The key is written only when it holds a
  * row.
+ *
+ * PHASE 378 (build/p378/SPEC.md D7, D11): `invites` and `joins` the same way,
+ * each written only when it holds a row ({@link storeWithoutEmptyLists}), so a
+ * store with no invite open and no Mac joined is still sealed byte for byte as
+ * the parent sealed it (row A6), whatever a caller's spread left in it.
  */
-function onDiskStoreOf(store: PocketStore): PocketStore | Record<string, unknown> {
+function onDiskStoreOf(given: PocketStore): PocketStore | Record<string, unknown> {
+  const store = storeWithoutEmptyLists(given);
   const scoped = store.phones.filter((p) => p.scope !== undefined);
   if (scoped.length === 0) return store;
   const out: Record<string, unknown> = {};
@@ -1283,6 +1894,34 @@ function onDiskStoreOf(store: PocketStore): PocketStore | Record<string, unknown
     }
   }
   return out;
+}
+
+/**
+ * The store with an EMPTY `invites` or `joins` list left out (Phase 378, D7,
+ * D11), every other key in its own order; the store itself, the same object,
+ * when it holds neither empty list, so nothing a phone-only store is sealed as
+ * can move. Since the fix round a `forgetWhenEmpty` key that is not the
+ * literal true is left out the same way: only an owed forget is written.
+ */
+function storeWithoutEmptyLists(store: PocketStore): PocketStore {
+  const emptyInvites = store.invites !== undefined && store.invites.length === 0;
+  const emptyJoins = store.joins !== undefined && store.joins.length === 0;
+  const idleForget = Object.prototype.hasOwnProperty.call(store, 'forgetWhenEmpty') && store.forgetWhenEmpty !== true;
+  if (!emptyInvites && !emptyJoins && !idleForget) return store;
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(store)) {
+    if ((key === 'invites' && emptyInvites) || (key === 'joins' && emptyJoins) || (key === 'forgetWhenEmpty' && idleForget)) continue;
+    out[key] = value;
+  }
+  return out as unknown as PocketStore;
+}
+
+/** The store with no forget owed (Phase 378's fix round, D17): every other key as it was. */
+export function storeWithoutForgetOwed(store: PocketStore): PocketStore {
+  if (!Object.prototype.hasOwnProperty.call(store, 'forgetWhenEmpty')) return store;
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(store)) if (key !== 'forgetWhenEmpty') out[key] = value;
+  return out as unknown as PocketStore;
 }
 
 /**
@@ -1381,6 +2020,16 @@ export function phoneIdOf(signingKey: string): string {
 }
 
 /**
+ * Does a device HELD to a scope (Phase 377) sign with this key? Its id is the
+ * key's own ({@link phoneIdOf}), so this asks the one row that key can be.
+ * Phase 378's fix round: what the phone window refuses (ESC1).
+ */
+function heldDevice(phones: readonly PocketPhoneFields[], signingKey: string): boolean {
+  const id = phoneIdOf(signingKey);
+  return phones.some((p) => p.id === id && p.scope !== undefined);
+}
+
+/**
  * The pin the door process admits a handshake by (Phase 330): base64url of
  * sha256 over the client key's SPKI DER. The door computes the same digest
  * over `getPeerX509Certificate().publicKey`'s SPKI export, which is why a
@@ -1447,56 +2096,16 @@ const NO_PUBLIC_NAME =
   'This door has no public name yet, so there is nothing for a phone to ' +
   'reach. Nothing was opened.';
 
-/** The info string the pairing key is derived under. */
-const PAIRING_INFO = 'tortie-pocket-pair-v1';
-
-/** The info string the window's CHALLENGE is derived under (Phase 330). */
-const CHALLENGE_INFO = 'tortie-pocket-challenge-v1';
-
-/** The first line of the text a presentation's signature covers. */
-export const POCKET_PRESENT_ALGORITHM = 'tortie-pocket-present-v1';
-
 /**
- * The window's challenge, base64url: HKDF-SHA256 over the one-shot secret,
- * with an empty salt and its own info string. Only something that read the QR
- * can derive it, and a signature over it proves the presenter holds the
- * signing key it names (Phase 330, SPEC §4.7.2).
+ * The PHONE window's challenge, base64url: HKDF-SHA256 over the one-shot
+ * secret, with an empty salt and the phone's own challenge info. Only something
+ * that read the QR can derive it, and a signature over it proves the presenter
+ * holds the signing key it names (Phase 330, SPEC §4.7.2). Since Phase 378 the
+ * derivation lives in `./door-crypto.ts`, handed the phone's infos here, so an
+ * invite's challenge, derived under the share infos, is never this one (D7).
  */
 export function pairingChallengeOf(secret: Buffer): string {
-  return b64u(Buffer.from(hkdfSync('sha256', secret, Buffer.alloc(0), CHALLENGE_INFO, 32)));
-}
-
-/**
- * The exact text a presentation's `sig` covers: the algorithm, the window's
- * challenge, and the three base64url strings of the seal, one per line. One
- * definition, read by the Mac and by the vectors the phone is held to.
- */
-export function presentationProofText(
-  challenge: string,
-  iv: string,
-  ct: string,
-  tag: string
-): string {
-  return [POCKET_PRESENT_ALGORITHM, challenge, iv, ct, tag].join('\n');
-}
-
-/**
- * What arrives on `POST /pair`, its outer JSON already parsed by the door
- * process and every field held to its bound there (SPEC §4.5.2). Main never
- * runs `JSON.parse` on a stranger's outer bytes. Structurally the door's
- * `DoorPresentation`.
- */
-export interface PocketSealedPresentation {
-  /** base64url, 12 bytes. */
-  readonly iv: string;
-  /** base64url, the AES-256-GCM ciphertext of the inner JSON. */
-  readonly ct: string;
-  /** base64url, 16 bytes. */
-  readonly tag: string;
-  /** The phone's Ed25519 SPKI, base64url: the key `sig` is checked under. */
-  readonly ek: string;
-  /** base64url Ed25519 signature over {@link presentationProofText}. */
-  readonly sig: string;
+  return challengeUnder(secret, PHONE_PAIRING_INFOS);
 }
 
 /** What a phone sealed and sent. */
@@ -1555,7 +2164,13 @@ interface OpenWindow {
  * It holds the ONE-SHOT secret in memory only. Nothing writes it to disk,
  * nothing logs it, and `cancel`, expiry, the allow and a replacing window all
  * zero it, which is what makes a photographed screen useless after the window
- * shuts.
+ * shuts. That still holds for THIS window. An invite's secret is the one that
+ * is written (Phase 378, build/p378/SPEC.md D7): `./invites.ts` seals it in the
+ * store for up to 24 hours, spends it at the first join and drops it at a
+ * Cancel or its end. This window never reads one: it derives under the phone's
+ * infos alone, so a presentation made for an invite is refused here by
+ * construction, and its refusal is what hands that presentation to the
+ * invites (D10).
  */
 export class PocketPairing {
   private window: OpenWindow | null = null;
@@ -1592,6 +2207,13 @@ export class PocketPairing {
   private sweep(): void {
     const w = this.window;
     if (w === null) return;
+    // A PRESENTATION NOT YET ALLOWED WHOSE KEY A HELD DEVICE SIGNS WITH BY NOW
+    // (Phase 378's fix round, ESC1): a Mac that presented here and then joined
+    // by a link with the same key. It is dropped, so the sheet never draws it
+    // as a phone and Allow finds no phone waiting; the window stays open.
+    if (w.presented !== null && !w.allowed && heldDevice(this.deps.fieldsNow().phones, w.presented.signingKey)) {
+      w.presented = null;
+    }
     // THE DEADLINE IS THE WHOLE OF IT, and an allowed window is swept like any
     // other. The phone has minutes to ask for its certificate, and afterwards
     // the window is gone, the sheet is idle, and the photographed screen is
@@ -1685,7 +2307,7 @@ export class PocketPairing {
     const w = this.window;
     if (w === null) return REFUSED;
     if (!isPublicKeyOfType(presentation.ek, 'ed25519')) return REFUSED;
-    if (!proofHolds(w.challenge, presentation)) return REFUSED;
+    if (!presentationProofHolds(w.challenge, presentation)) return REFUSED;
     if (w.allowed) {
       if (
         w.presented === null ||
@@ -1711,17 +2333,10 @@ export class PocketPairing {
     outer: PocketSealedPresentation
   ): PocketPresentation | null {
     try {
-      const iv = unb64u(outer.iv);
-      const ct = unb64u(outer.ct);
-      const tag = unb64u(outer.tag);
-      if (iv.length !== 12 || tag.length !== 16 || ct.length === 0) return null;
-      const key = Buffer.from(
-        hkdfSync('sha256', secret, Buffer.alloc(0), PAIRING_INFO, 32)
-      );
-      const decipher = createDecipheriv('aes-256-gcm', key, iv);
-      decipher.setAuthTag(tag);
-      const plain = Buffer.concat([decipher.update(ct), decipher.final()]);
-      const inner = JSON.parse(plain.toString('utf8')) as Record<string, unknown>;
+      // The seal opened under the PHONE's infos (Phase 378, D7: the bounds,
+      // the tag and the JSON as before, moved into `./door-crypto.ts`), so a
+      // presentation sealed for an invite never opens in this window.
+      const inner = openPresentationWith(secret, PHONE_PAIRING_INFOS, outer);
       if (inner === null || typeof inner !== 'object') return null;
       const label = String(inner['label'] ?? '').slice(0, 64);
       const signingKey = String(inner['ek'] ?? '');
@@ -1740,6 +2355,15 @@ export class PocketPairing {
       // A client key a paired phone already completes handshakes with would
       // make two phones one channel.
       if (this.deps.fieldsNow().phones.some((p) => p.clientKey === clientKey)) return null;
+      // A KEY A HELD DEVICE SIGNS WITH IS NEVER A PHONE'S (Phase 378's fix
+      // round, lens 2's ESC1; build/p377/SPEC.md D17 left this to the phase
+      // that first writes a scope). A Mac that joined by a link, presenting
+      // its own signing key here with a fresh client key, would be replaced by
+      // its id with an unscoped phone under an Allow whose lines name only
+      // "the phone", its Read only line gone unsaid. Refused here as a client
+      // key already paired is: a joined Mac changes its level only by his
+      // raise, and becomes a phone only by Remove and a pairing anew.
+      if (heldDevice(this.deps.fieldsNow().phones, signingKey)) return null;
       // THE DEVICE TOKEN'S ONE DOOR IN (Phase 314). It rides inside this sealed
       // body because the route table is closed and gains no route for it. A
       // token or an environment that is not exactly the shape refuses the
@@ -1811,9 +2435,10 @@ export class PocketPairing {
     const w = this.window;
     if (w === null || w.presented === null) return fields;
     // The phone a window makes has NO scope (Phase 377, build/p377/SPEC.md
-    // D16, D17): a held device that presents here again with a new client key
-    // is replaced, by its id, by a phone, and only through his Allow over
-    // lines that say "Allows the phone …".
+    // D16). Since Phase 378's fix round a held device never stands here: its
+    // key is refused when it presents (`openPresentation`), and a presentation
+    // whose key a held device took since is dropped (`sweep`), so the filter
+    // below replaces a phone's own row alone, as Phase 316 paired it again.
     const phone: PocketPhoneFields = {
       id: phoneIdOf(w.presented.signingKey),
       label: w.presented.label,
@@ -1857,12 +2482,21 @@ export class PocketPairing {
     // round, lens 1): the wire refuses a start or an update that carries more,
     // and a 65th phone surfaced as a door that "could not open". Refused here,
     // before anything is signed or written, with a sentence that says why.
-    if (next.phones.length > DOOR_PINS_MAX) {
+    // PHASE 378 (build/p378/SPEC.md D10, case B1): every open invite holds a
+    // pin's place for the Mac that will spend it, so it is counted beside the
+    // phones and the joined Macs, or a 64th phone allowed after a Share would
+    // leave the join refused at the pin cap.
+    if (next.phones.length + (next.invites ?? []).length > DOOR_PINS_MAX) {
       return {
         allowed: false,
+        // THE FIX ROUND (a lens 2 nit): with a link open the sentence names
+        // what holds the places, so "64 phones" is never said of fewer phones.
         refusal:
-          `Tortie already allows ${String(DOOR_PINS_MAX)} phones, which is all ` +
-          'its door holds. Remove one, then pair this one. Nothing was changed.'
+          (next.invites ?? []).length === 0
+            ? `Tortie already allows ${String(DOOR_PINS_MAX)} phones, which is all ` +
+              'its door holds. Remove one, then pair this one. Nothing was changed.'
+            : `Tortie’s door already holds ${String(DOOR_PINS_MAX)} phones, Macs and open links, which is all ` +
+              'it holds. Remove one or cancel a link, then pair this one. Nothing was changed.'
       };
     }
     // THE LINES MOVED UNDER THE PRESS (Phase 316.5's fix round). A phone told
@@ -1923,41 +2557,15 @@ function shred(w: OpenWindow): void {
   w.certificate = null;
 }
 
-/** Does `sig` verify under `ek` over the window's proof text? Never throws. */
-function proofHolds(challenge: string, p: PocketSealedPresentation): boolean {
-  try {
-    const text = presentationProofText(challenge, p.iv, p.ct, p.tag);
-    return verifyWith(
-      null,
-      Buffer.from(text, 'utf8'),
-      createPublicKey({ key: unb64u(p.ek), format: 'der', type: 'spki' }),
-      unb64u(p.sig)
-    );
-  } catch {
-    return false;
-  }
-}
-
-/** Is this base64url SPKI really a public key of that kind? */
-function isPublicKeyOfType(spki: string, type: 'ed25519' | 'x25519'): boolean {
-  try {
-    const key = createPublicKey({
-      key: unb64u(spki),
-      format: 'der',
-      type: 'spki'
-    });
-    return key.asymmetricKeyType === type;
-  } catch {
-    return false;
-  }
-}
-
 // ---------------------------------------------------------------------------
 // Every request is signed
 // ---------------------------------------------------------------------------
-
-/** Names the signing scheme, so a client built for another build fails loudly. */
-export const POCKET_REQUEST_ALGORITHM = 'tortie-pocket-req-v1';
+//
+// PHASE 378 (build/p378/SPEC.md D29): the request's algorithm, its facts and
+// the text a signature covers live in `./door-crypto.ts` now, the one module
+// the door and the second Mac's client share; this file re-exports them at
+// its top. What follows is the door's own side: the clock, the nonce memory,
+// the binding and the verifier.
 
 /**
  * How far a phone's clock may be from this Mac's.
@@ -1990,60 +2598,14 @@ export const POCKET_HEADERS = {
   signature: 'x-tortie-signature'
 } as const;
 
-export interface PocketRequestFacts {
-  readonly method: string;
-  /** The path AND its query, exactly as it arrived. */
-  readonly target: string;
-  readonly bodySha256: string;
-  readonly timestamp: string;
-  readonly nonce: string;
-  /** The hex binding of this pairing. Never transmitted. */
-  readonly binding: string;
-}
-
-/**
- * The bytes a signature covers. One definition, read by the door and by every
- * test, so nothing can sign one thing and be checked against another.
- *
- * THE BINDING IS IN IT AND THAT IS THE POINT. It is derived from the X25519
- * shared secret of this pairing and it never crosses the wire, so a signature
- * made for this door cannot be replayed at another door, even by the same phone
- * with the same key.
- */
-export function canonicalRequestText(facts: PocketRequestFacts): string {
-  return [
-    POCKET_REQUEST_ALGORITHM,
-    facts.method.toUpperCase(),
-    facts.target,
-    facts.bodySha256,
-    facts.timestamp,
-    facts.nonce,
-    facts.binding
-  ].join('\n');
-}
-
 /** The shared binding for one pairing. Derived, never sent. */
 export function pairingBinding(
   identity: PocketIdentity,
   phone: PocketPhoneFields
 ): string {
-  const shared = diffieHellman({
-    privateKey: identity.exchangePrivate,
-    publicKey: createPublicKey({
-      key: unb64u(phone.exchangeKey),
-      format: 'der',
-      type: 'spki'
-    })
-  });
-  return Buffer.from(
-    hkdfSync(
-      'sha256',
-      shared,
-      Buffer.from(`${identity.exchangePublic}\n${phone.exchangeKey}`, 'utf8'),
-      'tortie-pocket-bind-v1',
-      32
-    )
-  ).toString('hex');
+  // PHASE 378 (D29): the door's side of `./door-crypto.ts`'s one spelling, the
+  // second Mac's client the device's side of it, byte for byte what this was.
+  return pairingBindingOf(identity.exchangePrivate, phone.exchangeKey, identity.exchangePublic, phone.exchangeKey);
 }
 
 /**
@@ -2216,80 +2778,41 @@ export class PocketRequestVerifier {
 
 /**
  * Sign a request the way a phone does. Exported for the tests and the scripted
- * hostile client ONLY, and it is what lets that client run with no Swift.
+ * hostile client, and it is what lets that client run with no Swift.
  *
- * Nothing in the shipping door calls it: main never holds a phone's private key
- * and never signs anything a phone would send.
+ * Nothing in the door calls it: main never holds a phone's private key and
+ * never signs anything a phone would send. Since Phase 378 (D29) it is
+ * `./door-crypto.ts`'s `signRequest`, the one signer, which the second Mac's
+ * client (`../sharing/client.ts`) also calls with the keys IT made at Join;
+ * re-exported under this name so no import moved.
  */
-export function signAsPhone(
-  privateKey: KeyObject,
-  facts: PocketRequestFacts
-): string {
-  return b64u(
-    signWith(null, Buffer.from(canonicalRequestText(facts), 'utf8'), privateKey)
-  );
+export function signAsPhone(privateKey: KeyObject, facts: PocketRequestFacts): string {
+  return signRequest(privateKey, facts);
 }
 
 /**
  * Seal and sign a presentation the way a phone does (Phase 314, v2 in Phase
- * 330). Exported for the tests, the vectors and the harness ONLY, the way
+ * 330). Exported for the tests, the vectors and the harness, the way
  * {@link signAsPhone} is, and it is what lets a probe pair a phone through the
  * SHIPPING `present` with no Swift.
  *
- * Nothing in the shipping door calls it: main never seals a presentation, it
+ * Nothing in the door calls it: main never seals a presentation for a phone, it
  * only opens one, and it never holds a phone's private key. `offerPayload` is
  * the QR's own bytes, whose `ps` is the one-shot secret both the seal key and
- * the challenge are derived from. It answers the `POST /pair` BODY, whose keys
- * are sorted: `{"ct","ek","iv","sig","tag"}`, and the inner JSON's keys are
- * sorted too (SPEC §4.7.2).
+ * the challenge are derived from, under the PHONE's infos. It answers the
+ * `POST /pair` BODY, whose keys are sorted: `{"ct","ek","iv","sig","tag"}`,
+ * and the inner JSON's keys are sorted too (SPEC §4.7.2). Since Phase 378
+ * (D29) the sealing is `./door-crypto.ts`'s `sealPresentationWith`, byte for
+ * byte what this wrote before (`p378-invite.test.ts` A18).
  */
 export function sealPresentationAsPhone(
   offerPayload: string,
-  presentation: {
-    label: string;
-    signingKey: string;
-    exchangeKey: string;
-    clientKey: string;
-    pushToken?: string;
-    pushEnvironment?: 'development' | 'production';
-  },
+  presentation: PocketPresentedKeys,
   signingPrivateKey: KeyObject
 ): Buffer {
   const offer = JSON.parse(offerPayload) as Record<string, unknown>;
   const secret = unb64u(String(offer['ps'] ?? ''));
-  const key = Buffer.from(hkdfSync('sha256', secret, Buffer.alloc(0), PAIRING_INFO, 32));
-  const iv = randomBytes(12);
-  const cipher = createCipheriv('aes-256-gcm', key, iv);
-  const fields: Record<string, string> = {
-    ck: presentation.clientKey,
-    ek: presentation.signingKey,
-    label: presentation.label,
-    xk: presentation.exchangeKey
-  };
-  if (presentation.pushEnvironment !== undefined) fields['ape'] = presentation.pushEnvironment;
-  if (presentation.pushToken !== undefined) fields['apt'] = presentation.pushToken;
-  const inner = JSON.stringify(
-    Object.fromEntries(Object.keys(fields).sort().map((k) => [k, fields[k]]))
-  );
-  const ct = Buffer.concat([cipher.update(inner, 'utf8'), cipher.final()]);
-  const sealed = { iv: b64u(iv), ct: b64u(ct), tag: b64u(cipher.getAuthTag()) };
-  const proof = presentationProofText(
-    pairingChallengeOf(secret),
-    sealed.iv,
-    sealed.ct,
-    sealed.tag
-  );
-  const sig = b64u(signWith(null, Buffer.from(proof, 'utf8'), signingPrivateKey));
-  return Buffer.from(
-    JSON.stringify({
-      ct: sealed.ct,
-      ek: presentation.signingKey,
-      iv: sealed.iv,
-      sig,
-      tag: sealed.tag
-    }),
-    'utf8'
-  );
+  return sealPresentationWith(secret, PHONE_PAIRING_INFOS, presentation, signingPrivateKey);
 }
 
 /**

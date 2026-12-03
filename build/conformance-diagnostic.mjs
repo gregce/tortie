@@ -23,7 +23,7 @@
  * then again over in-memory copies with it broken one way at a time. Every copy
  * must read RED on its own rule and every control copy (a change that keeps the
  * promise) must read green, or the rule is shown not to ask what it says. 35
- * clauses, 176 attacks, a control or more each (`--list`):
+ * clauses, 180 attacks, a control or more each (`--list`):
  *
  *   D1  the define: named only in flag.ts, as the define itself or behind
  *       build-info.ts's `typeof` guard; set from TORTIE_DIAGNOSTIC === '1', in
@@ -58,9 +58,13 @@
  *       after-pack after it; the package's --publish never, null publish,
  *       diagnostic after-pack, -diagnostic- name, unsigned unless --notarize
  *       (in the config file it hands electron-builder, which reads
- *       `-c.publish=null` as the string "null"), and its Developer ID refusal
+ *       `-c.publish=null` as the string "null"), and its Developer ID refusal;
+ *       since Phase 378 that config extends build/url-scheme/release.json for
+ *       a DMG (his everyday app opens a join link) and electron-builder.yml
+ *       for --dir (a probe's copy declares no scheme)
  *   D7  release.yml: tag push or a dispatch with one boolean input; the release
- *       job push-only and otherwise PINNED by hash (`--print-release-pin`); the
+ *       job push-only and otherwise PINNED by hash (`--print-release-pin`,
+ *       re-pinned by Phase 378 for the link scheme's config and plist check); the
  *       diagnostic job dispatch-only, contents: read, the release job's own
  *       action pins, an artifact kept at most 14 days, and no route to a
  *       release, a tag or a feed: gh, a publish mode, git tag or push, an update
@@ -2697,9 +2701,37 @@ const builderArgvs = (sf) =>
       n.elements.some((el) => foldString(el) === '--publish' || (foldString(el) ?? '').startsWith('--publish=')) &&
       n.elements.some((el) => (foldString(el) ?? '').startsWith('-c.') || foldString(el) === '--config')
   );
-/** The one object package.mjs writes as electron-builder's config (it extends electron-builder.yml), or null. */
+/** What a --dir diagnostic copy extends: the normal app's config, which declares no link scheme (Phase 378). */
+const DIAG_EXTENDS_DIR = 'electron-builder.yml';
+/** What a diagnostic DMG extends since Phase 378: the release lane's config, the one place the `tortie` scheme is declared. */
+const DIAG_EXTENDS_DMG = 'build/url-scheme/release.json';
+/** What one `extends` initializer folds to: one string, or both sides of a conditional and its test; or null. */
+function extendsOf(init) {
+  const e = peel(init);
+  if (e === undefined) return null;
+  const one = foldString(e);
+  if (one !== null) return { kind: 'one', value: one, names: [one] };
+  if (ts.isConditionalExpression(e)) {
+    const whenTrue = foldString(e.whenTrue);
+    const whenFalse = foldString(e.whenFalse);
+    if (whenTrue !== null && whenFalse !== null) {
+      return { kind: 'cond', test: e.condition.getText().replace(/\s+/g, ''), whenTrue, whenFalse, names: [whenTrue, whenFalse] };
+    }
+  }
+  return null;
+}
+/**
+ * The one object package.mjs writes as electron-builder's config, or null: the
+ * object literal holding an `afterPack` and an `extends` that names the normal
+ * config or, since Phase 378, the release config (one of them, or a
+ * conditional over them).
+ */
 function diagnosticConfig(sf) {
-  const found = nodesOf(sf).filter((n) => ts.isObjectLiteralExpression(n) && foldString(propOf(n, 'extends')?.initializer) === 'electron-builder.yml');
+  const found = nodesOf(sf).filter((n) => {
+    if (!ts.isObjectLiteralExpression(n) || propOf(n, 'afterPack') === null) return false;
+    const x = extendsOf(propOf(n, 'extends')?.initializer);
+    return x !== null && (x.names.includes(DIAG_EXTENDS_DIR) || x.names.includes(DIAG_EXTENDS_DMG));
+  });
   return found.length === 1 ? found[0] : null;
 }
 const isNullLit = (e) => peel(e)?.kind === ts.SyntaxKind.NullKeyword;
@@ -2714,6 +2746,9 @@ function builderArgv(sf) {
  * the diagnostic after-pack and a -diagnostic- name, unsigned unless
  * --notarize; through `--config` and an object extending electron-builder.yml
  * (as it does), or through `-c.` overrides (as SPEC §4.4 first wrote it).
+ * Since Phase 378 that object extends `dir ? 'electron-builder.yml' :
+ * 'build/url-scheme/release.json'`: a DMG declares the link scheme, a --dir
+ * copy none.
  */
 function d6i(tree) {
   const gone = missing(tree, F.packageMjs);
@@ -2758,6 +2793,19 @@ function d6i(tree) {
     if (cfg === null) {
       out.push(`${at(F.packageMjs, argv)} hands electron-builder --config, and ${F.packageMjs} holds no one object that extends electron-builder.yml, so the app's id and files are not the normal app's`);
       return out;
+    }
+    // Phase 378 (build/p378/SPEC.md D24): his everyday diagnostic app opens a
+    // join link, so a DMG extends the release lane's config (which extends
+    // electron-builder.yml and adds the `tortie` scheme alone), and a --dir
+    // copy, which a probe launches beside his own Tortie under the same bundle
+    // id, extends electron-builder.yml and declares no scheme.
+    const ext = extendsOf(propOf(cfg, 'extends')?.initializer);
+    const extOk = ext !== null && ext.kind === 'cond' && ext.test === 'dir' && ext.whenTrue === DIAG_EXTENDS_DIR && ext.whenFalse === DIAG_EXTENDS_DMG;
+    if (!extOk) {
+      out.push(
+        `${at(F.packageMjs, cfg)}: the config's extends is ${propOf(cfg, 'extends')?.initializer.getText() ?? 'not set'}, not \`dir ? '${DIAG_EXTENDS_DIR}' : '${DIAG_EXTENDS_DMG}'\`; ` +
+          'a DMG declares the link scheme the release does and a --dir copy declares none (Phase 378, D24)'
+      );
     }
     const pub = propOf(cfg, 'publish');
     if (pub === null || !isNullLit(pub.initializer)) out.push(`${at(F.packageMjs, cfg)}: the config's publish is ${pub === null ? 'not set' : pub.initializer.getText()}, not null, so electron-builder would write latest-mac.yml and app-update.yml`);
@@ -2839,8 +2887,15 @@ function releasePinOf(wf) {
  * 364, hashed by releasePinOf. Phase 364 adds only its `if`, which the pin
  * leaves out. A deliberate change to the release lane re-pins it in the same
  * commit (`--print-release-pin`) and says why in the body.
+ *
+ * RE-PINNED BY PHASE 378, on purpose (build/p378/SPEC.md D24, D26; it was
+ * `a73fd062…93db`): the package step hands electron-builder `--config
+ * build/url-scheme/release.json`, which adds the `tortie` link scheme to the
+ * release and nothing else, and the release gates step reads the built
+ * Info.plist with `assert-document-types.mjs --release`. Nothing else in the
+ * job moved.
  */
-const RELEASE_PIN = 'a73fd06224f0fda4f0821e9100e218d4b0ed91d38b4795ac4975dde3259893db';
+const RELEASE_PIN = 'a393c1c0c58ee74e85d66e27a3c1516bedfa8c556cce6a408813fb5be37e41c3';
 
 const yamlRead = new Map();
 /** The workflow, parsed (or the in-memory copy an attack made), or an error. */
@@ -3931,7 +3986,7 @@ const CLAUSES = [
   },
   {
     id: 'D6.i',
-    title: 'package.mjs hands electron-builder --publish never, a null publish, the diagnostic after-pack and a -diagnostic- name, unsigned unless --notarize',
+    title: 'package.mjs hands electron-builder --publish never, a null publish, the diagnostic after-pack and a -diagnostic- name, unsigned unless --notarize, over the release config for a DMG and the yml for --dir',
     ask: d6i,
     attacks: [
       ['--publish always', (t) => withAst(t, F.packageMjs, (s, sf) => {
@@ -3954,6 +4009,23 @@ const CLAUSES = [
       ['the config not extending electron-builder.yml', (t) => withConfig(t, (s, cfg) => {
         const p = propOf(cfg, 'extends');
         return p === null ? null : spliceNode(s, p.name, 'basedOn');
+      }), usesConfigFile],
+      // Phase 378: the link scheme's extends, each way it can go wrong.
+      ['the DMG extending electron-builder.yml, so his everyday app opens no join link', (t) => withConfig(t, (s, cfg) => {
+        const e = peel(propOf(cfg, 'extends')?.initializer);
+        return e === undefined || !ts.isConditionalExpression(e) ? null : spliceNode(s, e.whenFalse, `'${DIAG_EXTENDS_DIR}'`);
+      }), usesConfigFile],
+      ['a --dir copy extending the release config, so a scratch copy competes for a link', (t) => withConfig(t, (s, cfg) => {
+        const e = peel(propOf(cfg, 'extends')?.initializer);
+        return e === undefined || !ts.isConditionalExpression(e) ? null : spliceNode(s, e.whenTrue, `'${DIAG_EXTENDS_DMG}'`);
+      }), usesConfigFile],
+      ['the extends asked of notarize instead of dir', (t) => withConfig(t, (s, cfg) => {
+        const e = peel(propOf(cfg, 'extends')?.initializer);
+        return e === undefined || !ts.isConditionalExpression(e) ? null : spliceNode(s, e.condition, 'notarize');
+      }), usesConfigFile],
+      ['the extends electron-builder.yml for every build, as before Phase 378', (t) => withConfig(t, (s, cfg) => {
+        const p = propOf(cfg, 'extends');
+        return p === null ? null : spliceNode(s, p.initializer, `'${DIAG_EXTENDS_DIR}'`);
       }), usesConfigFile],
       ['the config\'s afterPack the normal one', (t) => withConfig(t, (s, cfg) => {
         const p = propOf(cfg, 'afterPack');
@@ -4135,8 +4207,9 @@ const CLAUSE_IDS = [
 ];
 /** Every attack written, counted. Taking one out lowers this in the same commit, and the body names it. */
 // 163, then 165 for D2.a's "the guard inside a try block" and D4.c's "a stream opened to a process" (the probe review, 2026-11-09),
-// then 176 for D2.c's eight and D5's three table reads (the fix round: lens B's ablations 2 and 3).
-const ATTACK_FLOOR = 176;
+// then 176 for D2.c's eight and D5's three table reads (the fix round: lens B's ablations 2 and 3),
+// then 180 for D6.i's four on the link scheme's extends (Phase 378, build/p378/SPEC.md D24).
+const ATTACK_FLOOR = 180;
 
 // ---------------------------------------------------------------------------
 // The readers, proved on fixtures of their own before any rule reads the tree

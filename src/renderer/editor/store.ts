@@ -139,11 +139,18 @@
  * same "close somebody's tab because a project moved" this paragraph refuses,
  * so the limit is stated at its real size rather than made smaller by a
  * sentence.
+ *
+ * PHASE 378 (build/p378/SPEC.md D32). A request naming a project another Mac
+ * SHARED (`remote.machineId` begins `share:`) opens nothing: that Mac's door
+ * lets this one read sessions and never files, so no tab is made and nothing
+ * is read for it. `openFromRequest` asks it FIRST, before the request is
+ * even remembered.
  */
 
 import { create } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
 import { isImagePath, isSvgPath } from '@shared/image-types';
+import { isSharedMachineId } from '@shared/shared-projects';
 import {
   isLocalTarget,
   sameTarget,
@@ -912,6 +919,9 @@ export const useEditor = create<EditorState>((set, get) => {
     },
 
     openFromRequest(req) {
+      // PHASE 378 (D32). A shared project's files are on the other Mac, and
+      // its door serves none of them.
+      if (req.remote !== undefined && isSharedMachineId(req.remote.machineId)) return;
       set({ lastRequest: req });
       // Phase 73. A review tab's identity carries the MACHINE as well as the
       // path, so the same path on two machines is two tabs and neither

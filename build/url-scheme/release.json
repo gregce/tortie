@@ -1,0 +1,14 @@
+{
+  "extends": "electron-builder.yml",
+  "mac": {
+    "extendInfo": {
+      "CFBundleURLTypes": [
+        {
+          "CFBundleURLName": "Tortie join link",
+          "CFBundleURLSchemes": ["tortie"],
+          "CFBundleTypeRole": "Editor"
+        }
+      ]
+    }
+  }
+}

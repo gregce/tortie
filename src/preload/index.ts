@@ -45,6 +45,9 @@ import { overview } from './overview';
 // that throws, so the two halves move together; `build/conformance-pocket.mjs`
 // rule B1 holds them together in both directions.
 import { pocket } from './pocket';
+// Phase 378. Shared Projects, installed in the SAME commit that calls
+// `registerSharingIpc` from `installMainCapabilities`.
+import { sharing } from './sharing';
 // Phase 181. The subscription usage meter's two reads.
 import { usage } from './usage';
 // Phase 202. Which vendor sign in a new session runs under. Names, never paths.
@@ -117,6 +120,10 @@ const api: InstalledGmuxApi = {
   // the phones. A person pressing a button in Tortie on this Mac; nothing a
   // phone sends ever arrives through it.
   pocket,
+  // Phase 378. Shared Projects: Share and its Mac on the Mac that owns the
+  // sessions; the link, the join and the shared sessions on the Mac that
+  // joins. The link's keys and secret never cross it (build/p378/SPEC.md D20).
+  sharing,
   // Phase 63 optional extra, widened by Phase 158: the arch view's reads plus
   // the seed, enrich and accept asks. Main owns every write under docs/arch,
   // and enrich is the one method that can start an agent, refused in main

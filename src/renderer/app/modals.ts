@@ -12,6 +12,8 @@
  * Phase 293 took the Past Sessions panel out of this chunk. It is the second
  * tab of the session manager, whose chunk is its own.
  * Phase 320.2 took the last lines panel out, with its menu row and its channel.
+ * Phase 378 put the four sharing sheets in, as four more re-exports, so the
+ * file is still re-exports and nothing else.
  *
  * What is NOT here, on purpose: the attention overlay, the confirm dialog,
  * the toasts, the empty states and the home screen. Those are refusal and
@@ -28,3 +30,10 @@ export { ShortcutsOverlay } from './ShortcutsOverlay';
 // Phase 202. Add login opens from the meter's own card, which is a gesture a
 // person makes long after the window is up, so it belongs in this chunk.
 export { AddLoginModal } from './AddLoginModal';
+// Phase 378. The four sharing sheets. Each opens from a press or an arriving
+// link long after the window is up, so they belong in this chunk too; the
+// Settings window imports the first two directly for Invite a Mac and the
+// raise, and that import does not pull this chunk.
+export { RaiseConfirm, ShareSheet } from '../sharing/ShareSheet';
+export { JoinSheet } from '../sharing/JoinSheet';
+export { JoiningSheet } from '../sharing/JoiningSheet';

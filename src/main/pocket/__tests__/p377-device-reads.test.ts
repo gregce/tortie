@@ -16,7 +16,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { createPocketHandler } = await import('../server');
 const { createDeviceRoutes } = await import('../device-routes');
-const { servedForDevice } = await import('../device-scope');
+const { scopeRoutesFor, servedForDevice } = await import('../device-scope');
 const { createPocketWriteHandler, phoneWriteDevice } = await import('../writes');
 const { createPocketWrites } = await import('../../sessions/pocket-writes');
 const { createReplyVerbs } = await import('../../reply/writer');
@@ -117,9 +117,15 @@ function world() {
 
 const ALL = ['blocked', 'session', 'turns', 'sessions', 'screen', 'scrollback', 'end', 'choose', 'say', 'keys', 'start', 'remove', 'paste', 'rename'];
 
-/** The devices a door knows: a phone (no scope) and two held to P1's Claude Code sessions. */
-const READ: PocketDeviceScope = { project: P1, level: 'read', agent: 'claude' };
-const READ_WRITE: PocketDeviceScope = { project: P1, level: 'read-write', agent: 'claude' };
+/**
+ * The devices a door knows: a phone (no scope) and two held to P1's Claude Code
+ * sessions. Since Phase 378 a scope holds five keys (build/p378/SPEC.md D2):
+ * its stored routes, the level's own list sorted, and the invite it joined
+ * through; only the scope's shape moved here, no expectation.
+ */
+const INVITE = '0377037703770377037703770377abcd';
+const READ: PocketDeviceScope = { project: P1, level: 'read', agent: 'claude', routes: scopeRoutesFor('read'), invite: INVITE };
+const READ_WRITE: PocketDeviceScope = { project: P1, level: 'read-write', agent: 'claude', routes: scopeRoutesFor('read-write'), invite: INVITE };
 function devices(): Map<string, PocketReader> {
   return new Map<string, PocketReader>([
     ['phone-a', {}],

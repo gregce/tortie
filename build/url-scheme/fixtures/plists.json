@@ -1,0 +1,138 @@
+{
+  "about": "gate:urlscheme U8 (build/assert-url-scheme.mjs): Info.plist shapes, as plutil -convert json reads them, for build/assert-document-types.mjs's plistProblems. \"declared\": \"yml\" is electron-builder.yml's own CFBundleDocumentTypes and \"scheme\": \"release\" is build/url-scheme/release.json's CFBundleURLTypes, read when the gate runs. \"owner\" names the one rule that refuses the shape; null is a shape every rule passes.",
+  "cases": [
+    {
+      "name": "the --dir build as it ships: the document types and no link scheme",
+      "release": false,
+      "declared": "yml",
+      "scheme": "release",
+      "plist": { "CFBundleDocumentTypes": "yml" },
+      "owner": null
+    },
+    {
+      "name": "a release build as it ships: the document types and exactly the release config's scheme",
+      "release": true,
+      "declared": "yml",
+      "scheme": "release",
+      "plist": { "CFBundleDocumentTypes": "yml", "CFBundleURLTypes": "release" },
+      "owner": null
+    },
+    {
+      "name": "a release build whose scheme entry lists its keys in another order",
+      "release": true,
+      "declared": "yml",
+      "scheme": "release",
+      "plist": {
+        "CFBundleDocumentTypes": "yml",
+        "CFBundleURLTypes": [{ "CFBundleTypeRole": "Editor", "CFBundleURLSchemes": ["tortie"], "CFBundleURLName": "Tortie join link" }]
+      },
+      "owner": null
+    },
+    {
+      "name": "a --dir copy that declares the link scheme beside the installed app",
+      "release": false,
+      "declared": "yml",
+      "scheme": "release",
+      "plist": { "CFBundleDocumentTypes": "yml", "CFBundleURLTypes": "release" },
+      "owner": "scheme-none"
+    },
+    {
+      "name": "a --dir copy that declares an empty list of link schemes",
+      "release": false,
+      "declared": "yml",
+      "scheme": "release",
+      "plist": { "CFBundleDocumentTypes": "yml", "CFBundleURLTypes": [] },
+      "owner": "scheme-none"
+    },
+    {
+      "name": "a release build with no link scheme",
+      "release": true,
+      "declared": "yml",
+      "scheme": "release",
+      "plist": { "CFBundleDocumentTypes": "yml" },
+      "owner": "scheme-release"
+    },
+    {
+      "name": "a release build that claims a second scheme",
+      "release": true,
+      "declared": "yml",
+      "scheme": "release",
+      "plist": {
+        "CFBundleDocumentTypes": "yml",
+        "CFBundleURLTypes": [{ "CFBundleURLName": "Tortie join link", "CFBundleURLSchemes": ["tortie", "gmux"], "CFBundleTypeRole": "Editor" }]
+      },
+      "owner": "scheme-release"
+    },
+    {
+      "name": "a release build whose scheme has another role",
+      "release": true,
+      "declared": "yml",
+      "scheme": "release",
+      "plist": {
+        "CFBundleDocumentTypes": "yml",
+        "CFBundleURLTypes": [{ "CFBundleURLName": "Tortie join link", "CFBundleURLSchemes": ["tortie"], "CFBundleTypeRole": "Viewer" }]
+      },
+      "owner": "scheme-release"
+    },
+    {
+      "name": "a release build with a second scheme entry",
+      "release": true,
+      "declared": "yml",
+      "scheme": "release",
+      "plist": {
+        "CFBundleDocumentTypes": "yml",
+        "CFBundleURLTypes": [
+          { "CFBundleURLName": "Tortie join link", "CFBundleURLSchemes": ["tortie"], "CFBundleTypeRole": "Editor" },
+          { "CFBundleURLName": "Another link", "CFBundleURLSchemes": ["vscode"], "CFBundleTypeRole": "Viewer" }
+        ]
+      },
+      "owner": "scheme-release"
+    },
+    {
+      "name": "a plist with no document types",
+      "release": false,
+      "declared": "yml",
+      "scheme": "release",
+      "plist": {},
+      "owner": "doctypes-present"
+    },
+    {
+      "name": "a plist missing the last document type",
+      "release": false,
+      "declared": "yml",
+      "scheme": "release",
+      "plist": { "CFBundleDocumentTypes": "yml-but-last" },
+      "owner": "doctypes-count"
+    },
+    {
+      "name": "a plist whose first document type opens one more extension",
+      "release": false,
+      "declared": [{ "CFBundleTypeName": "Markdown document", "CFBundleTypeRole": "Viewer", "LSHandlerRank": "Alternate", "CFBundleTypeExtensions": ["md"] }],
+      "scheme": "release",
+      "plist": {
+        "CFBundleDocumentTypes": [{ "CFBundleTypeName": "Markdown document", "CFBundleTypeRole": "Viewer", "LSHandlerRank": "Alternate", "CFBundleTypeExtensions": ["md", "txt"] }]
+      },
+      "owner": "doctypes-equal"
+    },
+    {
+      "name": "a declaration and plist agreeing on an Editor role",
+      "release": false,
+      "declared": [{ "CFBundleTypeName": "Folder", "CFBundleTypeRole": "Editor", "LSHandlerRank": "Alternate", "LSItemContentTypes": ["public.folder"] }],
+      "scheme": "release",
+      "plist": {
+        "CFBundleDocumentTypes": [{ "CFBundleTypeName": "Folder", "CFBundleTypeRole": "Editor", "LSHandlerRank": "Alternate", "LSItemContentTypes": ["public.folder"] }]
+      },
+      "owner": "doctypes-viewer"
+    },
+    {
+      "name": "a declaration and plist agreeing on an Owner rank",
+      "release": false,
+      "declared": [{ "CFBundleTypeName": "Folder", "CFBundleTypeRole": "Viewer", "LSHandlerRank": "Owner", "LSItemContentTypes": ["public.folder"] }],
+      "scheme": "release",
+      "plist": {
+        "CFBundleDocumentTypes": [{ "CFBundleTypeName": "Folder", "CFBundleTypeRole": "Viewer", "LSHandlerRank": "Owner", "LSItemContentTypes": ["public.folder"] }]
+      },
+      "owner": "doctypes-alternate"
+    }
+  ]
+}

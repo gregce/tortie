@@ -33,9 +33,20 @@
  * The `ui:popupMenu` bridge renders a FLAT list — `PopupMenuItem` has no
  * submenu field — so the line-count presets ship as sibling items, exactly as
  * split-menu.ts ships its four edges.
+ *
+ * PHASE 378 (build/p378/SPEC.md D32, §9). A session another Mac SHARED (its
+ * id begins `share:`) is drawn here from that Mac's door. Its menu offers no
+ * New Session… and no Split Session, each of which starts a session in the
+ * tab in front of him, and a shared tab starts nothing on this Mac; Paste is
+ * pressable only while that Mac lets this one write, because at Read the
+ * pane takes no input at all; Clear stays drawn and off, as for any session
+ * not on this Mac. And the menu asks this Mac's server nothing about it: the
+ * scrollback line is never read for a shared session, which no server here
+ * holds.
  */
 
 import type { Session } from '@shared/types';
+import { isSharedSessionId } from '@shared/shared-projects';
 import type { SessionScrollbackFacts } from '@shared/scrollback';
 import { formatScrollbackSummary } from '@shared/scrollback';
 import { acceleratorToDisplay, keyDisplay } from '@shared/keymap';
@@ -128,23 +139,31 @@ export function terminalMenuItems(
   // The other capture and copy items stay: they read or photograph the buffer
   // this window is already drawing, which is true whichever machine produced it.
   const onThisMac = session.machine === undefined;
+  // PHASE 378 (D32). A shared session: no verb that starts a session, and a
+  // Paste only at Read and write (D37: at Read the pane takes no input).
+  const shared = isSharedSessionId(session.id);
+  const pastes = !shared || session.machine?.shared?.level === 'read-write';
 
   const items: (MenuItemSpec | 'sep')[] = [
-    {
-      label: 'New Session…',
-      // The + button on the sessions header draws `add` for this same verb.
-      ...menuGlyph('add'),
-      hint: keyDisplay('session.new'),
-      run: () => useApp.getState().setCreateOpen(true)
-    },
-    {
-      label: 'Split Session',
-      // The mark a split tab and a split dock row already wear.
-      ...menuGlyph('split-horizontal'),
-      disabled: options.splittable === false,
-      run: () => void splitSession(session)
-    },
-    'sep',
+    ...(shared
+      ? []
+      : [
+          {
+            label: 'New Session…',
+            // The + button on the sessions header draws `add` for this same verb.
+            ...menuGlyph('add'),
+            hint: keyDisplay('session.new'),
+            run: () => useApp.getState().setCreateOpen(true)
+          },
+          {
+            label: 'Split Session',
+            // The mark a split tab and a split dock row already wear.
+            ...menuGlyph('split-horizontal'),
+            disabled: options.splittable === false,
+            run: () => void splitSession(session)
+          },
+          'sep' as const
+        ]),
     {
       label: 'Copy',
       ...menuGlyph('copy'),
@@ -169,7 +188,7 @@ export function terminalMenuItems(
       // opposite verbs one mark.
       ...menuGlyph('clippy'),
       hint: acceleratorToDisplay('Cmd+V'),
-      disabled: !canCapture,
+      disabled: !canCapture || !pastes,
       run: () => void pasteIntoSession()
     },
     {
@@ -281,6 +300,12 @@ export function showTerminalMenu(
   y: number,
   options?: TerminalMenuOptions
 ): void {
+  // PHASE 378 (D32). No server on this Mac holds a shared session, so its
+  // menu is drawn at once and asks nothing.
+  if (isSharedSessionId(session.id)) {
+    useApp.getState().setMenu({ x, y, items: terminalMenuItems(session, { ...options, scrollback: null }) });
+    return;
+  }
   void readScrollbackForMenu(session.id).then((scrollback) => {
     useApp.getState().setMenu({
       x,

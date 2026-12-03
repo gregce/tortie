@@ -1318,7 +1318,10 @@ describe('a pairing window opens only on a published door', () => {
     expect(payload['port']).toBe(8443);
     const spki = Buffer.from((door.identity?.publicKeyFingerprint ?? '').replace(/:/g, ''), 'hex');
     expect(payload['fp']).toBe(spki.toString('base64url'));
-    expect(door.updates).toContainEqual({ windowOpen: true });
+    // Since Phase 378 an open window is posted with its own deadline, which the
+    // door process holds itself (build/p378/SPEC.md D12); with no invite open
+    // the deadline is the phone window's own.
+    expect(door.updates).toContainEqual({ windowOpen: true, windowUntil: offer.expiresAt });
   });
 
   it('refuses with the restart path when Tailscale stopped publishing, and shows no code', async () => {

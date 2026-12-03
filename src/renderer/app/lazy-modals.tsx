@@ -29,12 +29,26 @@
  * The door is `../lazy/door.ts` and not `React.lazy`, for the 300 ms reason
  * written there: with a Suspense boundary the ⌘T sheet would have drawn 300
  * ms after the chord on every launch's first press, however fast the chunk.
+ *
+ * PHASE 378 added ONE wrapper for the four sharing sheets (build/p378/SPEC.md
+ * D34, D42, D43, D16): share, the raise, join and joining. They are one
+ * wrapper because at most one of them is up (`useSharing`'s `sheet`), and it
+ * reads that bit and nothing else, like the wrappers below. The share sheet and
+ * the raise take what they draw as props, because the Settings window draws
+ * them too and must not pull the app store in with them, so this wrapper is
+ * where the main window hands them the slice's folder or device.
  */
 
 import React from 'react';
+import { gmuxBridge } from '../bridge';
 import { lazyDoor } from '../lazy/door';
 import { useApp } from '../state/store';
 import { useClone } from '../state/clone';
+import {
+  applyOwnerStatus,
+  closeSharingSheet,
+  useSharing
+} from '../state/sharing-slice';
 
 const door = lazyDoor(() => import('./modals'));
 
@@ -88,4 +102,46 @@ export function ShortcutsOverlayLazy(): React.JSX.Element | null {
   const mod = door.use(useApp((s) => s.shortcutsOpen));
   if (mod === null) return null;
   return <mod.ShortcutsOverlay />;
+}
+
+/**
+ * Phase 378. The four sharing sheets. Reads the slice's `sheet`, which is
+ * null until a press or a link raises one.
+ *
+ * OPEN PHONE from the main window opens Settings. `settings:openWindow` takes
+ * no section, so it lands where Settings last was rather than on Phone; the
+ * Settings window's own Open Phone moves its rail.
+ */
+export function SharingSheetsLazy(): React.JSX.Element | null {
+  const sheet = useSharing((s) => s.sheet);
+  const mod = door.use(sheet !== null);
+  if (mod === null || sheet === null) return null;
+  switch (sheet.kind) {
+    case 'share':
+      return (
+        <mod.ShareSheet
+          key={sheet.folder}
+          folder={sheet.folder}
+          name={sheet.name}
+          onClose={closeSharingSheet}
+          onOpenPhone={() => {
+            closeSharingSheet();
+            void gmuxBridge()?.openSettings?.();
+          }}
+        />
+      );
+    case 'raise':
+      return (
+        <mod.RaiseConfirm
+          key={sheet.device}
+          device={sheet.device}
+          onClose={closeSharingSheet}
+          onDone={applyOwnerStatus}
+        />
+      );
+    case 'join':
+      return <mod.JoinSheet />;
+    case 'joining':
+      return <mod.JoiningSheet />;
+  }
 }

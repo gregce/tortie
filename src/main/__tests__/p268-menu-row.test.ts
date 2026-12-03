@@ -186,6 +186,9 @@ describe('the row itself', () => {
       'Open Project…',
       'Open Folder on a Machine…',
       'Clone Repository…',
+      // Phase 378 (build/p378/SPEC.md §9): the two sharing rows, after Clone.
+      'Share Project…',
+      'Join a Shared Project…',
       'Open Recent',
       undefined, // separator
       'Save',

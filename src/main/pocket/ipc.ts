@@ -114,7 +114,49 @@
  * answered by `./device-routes.ts`; the write path is handed the fourth. A
  * held device is never a push destination. NOTHING HERE WRITES A SCOPE: every
  * row the pairing makes has none, and every press that writes the store keeps
- * the rows it read (D16).
+ * the rows it read (D16). Since Phase 378 one writer does, and it is not here:
+ * the join's `fulfil()`, reached through `./invites.ts` (below).
+ *
+ * ## A Mac joins by a link (Phase 378, build/p378/SPEC.md D5 to D17, D31, D40)
+ *
+ * This host holds `./invites.ts`'s {@link PocketInvites}: the links he made
+ * with Share Project…, each a slot in the door's hash that his press on the
+ * share sheet recorded, and each one a SECOND KIND OF WINDOW beside the
+ * phone's. The rules this host keeps for them, and a later round must not undo
+ * any:
+ *
+ *   - THE PHONE IS ASKED FIRST. `/pair` hands a presentation to the phone's
+ *     window as it always did, and to the invites only when that window
+ *     answers `refused`, so a phone pairs, and is answered, byte for byte as
+ *     before. `pending` and its alerts word are the phone's alone.
+ *   - CERTIFICATE-LESS ADMISSION IS ONE OR: the phone's window, an open
+ *     invite, or a join's ten minutes of re-serve. The door process is told
+ *     the OR and, beside an open one, its own deadline (`windowUntil`, the
+ *     latest of them), which it holds itself.
+ *   - THE TIMER RE-ARMS ({@link PocketHost.armDoorTimer}). At each deadline it
+ *     sweeps the dead invites (each a subtraction, `./invites.ts`), tells the
+ *     door what is open now and arms itself for the next one while anything is
+ *     alive; the parent's window timer returned un-armed while a window still
+ *     read open, which left an invite in the hash past its end (research 148
+ *     case F1). A wake sweeps and re-arms too, and every read of the fields
+ *     sweeps first ({@link PocketHost.fields}), so nothing decides over a link
+ *     past its end even before the timer fires.
+ *   - A JOIN IS TOLD ONCE PER DEVICE: the door process is handed the new pin,
+ *     the notice is said once (a latch kept for the run), and one log line
+ *     names the Mac's own label and the project, and nothing else.
+ *   - REMOVE FORGETS THE DOOR ONLY WHEN NO PHONE, NO MAC AND NO INVITE IS
+ *     LEFT; a Mac's Remove takes its join row and its write marks with it.
+ *   - A LEVEL IS LOWERED WITH NO PRESS (a narrowing, store first) and RAISED
+ *     ONLY BY HIS ALLOW over the device's line as it would read, on a door
+ *     that is confirmed now, so the Allow agrees to the raise and to nothing
+ *     else.
+ *   - A WRITE A HELD DEVICE LANDED is told by the write path after the act,
+ *     and marks that session with the Mac's label and the time, in memory; a
+ *     phone's write marks nothing.
+ *
+ * The invite's secret never passes through this file but in the one answer
+ * to his press ({@link PocketHost.confirmShare}) and in Copy link, which
+ * writes the clipboard here and answers a boolean.
  *
  * ## What this module does not do
  *
@@ -181,6 +223,16 @@ import {
   type PocketSwitchInput,
   type PocketTailscaleState
 } from '@shared/ipc/pocket';
+import type {
+  SharedJoinedMac,
+  SharedJoinedNotice,
+  SharedOpenInvite,
+  SharedOwnerStatus,
+  SharedShareDraft,
+  SharedShareResult,
+  SharedWroteMark
+} from '@shared/ipc/sharing';
+import { LOCAL_MACHINE_ID } from '@shared/workspace-target';
 import { broadcastEvent } from '../typed-events';
 import { gmuxError } from '../errors';
 import { isHarnessLaunch } from '../harness/launch-gate';
@@ -198,9 +250,10 @@ import {
 } from './bind';
 import { allowedRoutesFor, proposedRoutes, servedRoutesOf, waitingRoutesOf } from './allowed-routes';
 import { createDeviceRoutes } from './device-routes';
-import { servedForDevice, sessionInScope } from './device-scope';
+import { loweredScopeOf, raisedScopeOf, servedForDevice, sessionInScope } from './device-scope';
 import { scopedPocketWrites } from './device-writes';
 import type { DoorPin, DoorSpawner } from './door/wire';
+import { PocketInvites, SHARE_MOVED } from './invites';
 import {
   FUNNEL_PORTS,
   TAILSCALE_DOWNLOAD_PAGE,
@@ -233,7 +286,10 @@ import {
   clientKeyPinOf,
   confirmPocketDoor,
   describePocketDoor,
+  devicesWithScope,
+  fieldsWithInvite,
   forgetPocketDoor,
+  inviteFieldsOf,
   narrowPocketDoor,
   newIdentity,
   openIdentity,
@@ -242,17 +298,23 @@ import {
   isPushTokenDigest,
   nameConfirmedCounts,
   nameTargetOf,
+  pocketRecordOnFile,
   pushTokenDigest,
   readPocketStore,
+  restorePocketRecord,
+  shareLineOf,
   spkiPinOf,
+  storeWithoutForgetOwed,
   writePocketStore,
   POCKET_DEAD_TOKEN_MEMORY,
   type PocketConfirmState,
   type PocketExecutionFields,
   type PocketIdentity,
   type PocketNameConfirmed,
+  type PocketPairAnswer,
   type PocketPhoneFields,
   type PocketPushDestination,
+  type PocketSealedPresentation,
   type PocketStore,
   type PocketTailnetFacts
 } from './pairing';
@@ -301,6 +363,63 @@ function notASwitch(): Error {
     'INVALID_INPUT',
     'Tortie could not read that switch, so it changed nothing.'
   );
+}
+
+/** Strings, every one, or null: what a press says it read (Phase 378). */
+function linesOf(value: unknown): string[] | null {
+  if (!Array.isArray(value) || value.length > 256) return null;
+  const out: string[] = [];
+  for (const one of value as unknown[]) {
+    if (typeof one !== 'string') return null;
+    out.push(one);
+  }
+  return out;
+}
+
+/**
+ * His press on Make link, read whole or not at all (Phase 378, D5): a draft
+ * handle, the lines he read and the hash they were drawn from, all strings.
+ * The window is a renderer and its input is held to its shape here.
+ */
+function consentOf(input: unknown): { draft: string; linesRead: string[]; hashRead: string } | null {
+  if (input === null || typeof input !== 'object') return null;
+  const value = input as { draft?: unknown; linesRead?: unknown; hashRead?: unknown };
+  const linesRead = linesOf(value.linesRead);
+  if (typeof value.draft !== 'string' || typeof value.hashRead !== 'string' || linesRead === null) return null;
+  return { draft: value.draft, linesRead, hashRead: value.hashRead };
+}
+
+/**
+ * The store a Remove writes with the forget it OWES (Phase 378's fix round,
+ * lens 1; D17): the last phone or Mac leaving while a link is open defers the
+ * forget the Remove would have made, and says so in the same write, so the last
+ * link's Cancel or end pays it. Any other Remove's store as it was.
+ */
+function owedForgetOf(store: PocketStore, device: string, linksOpen: boolean): PocketStore {
+  // The one store write that filters a device out stays removePhone's own
+  // (`conformance:pocket` X9): this only asks whether it is the last one.
+  const last = store.phones.length === 1 && store.phones[0]?.id === device;
+  return linksOpen && last ? { ...store, forgetWhenEmpty: true } : store;
+}
+
+/**
+ * The store with `device`'s join row taken out (Phase 378, D17), and the
+ * `joins` key kept only while it holds a row, as the store's writer keeps it.
+ * Every other key is the store's own.
+ */
+function storeWithoutJoinOf(store: PocketStore, device: string): PocketStore {
+  const { joins, ...rest } = store;
+  const left = (joins ?? []).filter((join) => join.device !== device);
+  return left.length === 0 ? rest : { ...rest, joins: left };
+}
+
+/** His Allow on a raise, read whole or not at all (Phase 378, D16). */
+function raiseConsentOf(input: unknown): { device: string; linesRead: string[]; hashRead: string } | null {
+  if (input === null || typeof input !== 'object') return null;
+  const value = input as { device?: unknown; linesRead?: unknown; hashRead?: unknown };
+  const linesRead = linesOf(value.linesRead);
+  if (typeof value.device !== 'string' || typeof value.hashRead !== 'string' || linesRead === null) return null;
+  return { device: value.device, linesRead, hashRead: value.hashRead };
 }
 
 /**
@@ -416,6 +535,35 @@ export interface PocketHostDeps {
   setup?: PocketSetupSeam;
 }
 
+/**
+ * WHAT THE HOST HANDS THE SHARING REGISTRAR (Phase 378, build/p378/SPEC.md
+ * §6.3): the owner's half of Shared Projects, on the Mac whose sessions are
+ * shared. `src/main/sharing/ipc.ts` registers the `sharing:*` channels over
+ * it and `src/main/capabilities.ts` broadcasts its three events; nothing else
+ * reaches a share through this domain. Every member answers a status, a draft,
+ * a result or a boolean: NO MEMBER ANSWERS A SECRET but {@link confirmShare}'s
+ * link, the one answer to his press on Make link (D7, D46).
+ */
+export interface PocketSharingPort {
+  sharingStatus(): SharedOwnerStatus;
+  proposeShare(folder: string): SharedShareDraft;
+  confirmShare(input: { draft: string; linesRead: string[]; hashRead: string }): SharedShareResult;
+  cancelInvite(id: string): SharedOwnerStatus;
+  copyInviteLink(id: string): boolean;
+  setDeviceLevel(device: string, level: 'read'): SharedOwnerStatus;
+  proposeRaise(device: string): { lines: string[]; hash: string } | null;
+  confirmRaise(input: { device: string; linesRead: string[]; hashRead: string }): SharedOwnerStatus;
+  removePhone(device: string): Promise<unknown>;
+  onJoined(cb: (j: { device: string; label: string; name: string }) => void): () => void;
+  onWrote(cb: (w: { sessionId: string; label: string; at: number }) => void): () => void;
+  onSharingChanged(cb: () => void): () => void;
+  /** This Mac's own public name, or null (D28: the second Mac refuses a link to its own door). */
+  ownPublicName(): string | null;
+}
+
+/** The longest a timer is armed for: Node's own ceiling, past which it fires at once. */
+const DOOR_TIMER_MAX_MS = 2_147_483_647;
+
 /** `app.isPackaged`, and false outside Electron, as `./funnel.ts` reads it. */
 function packagedApp(): boolean {
   try {
@@ -528,9 +676,9 @@ type GoodRead = Extract<TailnetRead, { ok: true }>;
 
 /**
  * The owner: the store, the pairing window, the verifier, the handler, the
- * door process and the Funnel child.
+ * door process and the Funnel child, and (Phase 378) the links he made.
  */
-export class PocketHost {
+export class PocketHost implements PocketSharingPort {
   private store: PocketStore | null = null;
   private identity: PocketIdentity | null = null;
   /** Rows the last store read dropped for having no client key. */
@@ -619,8 +767,32 @@ export class PocketHost {
   /** The restart's pending timer, and the spacing it was armed with. */
   private restartCancel: (() => void) | null = null;
   private restartDelay = 0;
-  /** The timer that tells the door process the window shut. */
+  /**
+   * THE DOOR'S ONE TIMER (Phase 378, D13): armed for the next moment a
+   * window, an invite or a re-serve shuts, and armed again at its fire while
+   * any is alive ({@link armDoorTimer}).
+   */
   private windowTimer: ReturnType<typeof setTimeout> | null = null;
+  /**
+   * The links he made, and the joins they made (Phase 378, `./invites.ts`):
+   * sealed in the store, a slot each in the door's hash while open.
+   */
+  private readonly invites: PocketInvites;
+  /** True while a sweep runs, so the sweep's own reads of the fields never sweep again. */
+  private sweeping = false;
+  /** The devices whose join this run has told (D14): a latch per device, kept for the run. */
+  private readonly joinTold = new Set<string>();
+  /**
+   * The invites open when the last presentation came in, by id, to their
+   * project's name (D14): the name the notice says for the join that spends
+   * one, which the join takes out of the store.
+   */
+  private presentedNames: ReadonlyMap<string, string> = new Map();
+  /** Per session: the Mac that last wrote to it, and when (D40). Memory only. */
+  private readonly marks = new Map<string, { readonly device: string; readonly label: string; readonly at: number }>();
+  private readonly joinedListeners = new Set<(joined: SharedJoinedNotice) => void>();
+  private readonly wroteListeners = new Set<(wrote: SharedWroteMark) => void>();
+  private readonly sharingListeners = new Set<() => void>();
   /** The Mac's name check's seams (Phase 332). */
   private readonly names: NameCheckDeps;
   /** The name check running now, or null. */
@@ -650,23 +822,27 @@ export class PocketHost {
       // THE PUBLIC KEY, NOT THE CERTIFICATE. And null unless the door is
       // published, which is what makes the window refuse to open on a door
       // with nothing to pin or nothing a phone can reach.
-      publicKeyPin: () => {
-        const door = pocketDoorStatus();
-        return door.listening && this.published() ? spkiPinOf(door.publicKeyFingerprint) : null;
-      },
+      publicKeyPin: () => this.doorPin(),
       // The door's own key signs the allowed phone's client certificate. Only
       // while it is listening: that is when main holds the material.
-      issueCertificate: (clientKey) => {
-        const material = pocketTlsMaterial();
-        if (material === null || !pocketDoorStatus().listening) return null;
-        try {
-          return issueClientCertificate(material.key, clientKey, this.now()).toString('base64url');
-        } catch {
-          return null;
-        }
-      },
+      issueCertificate: (clientKey) => this.certificateFor(clientKey),
       ...(deps.now !== undefined ? { now: deps.now } : {})
     });
+    // PHASE 378 (build/p378/SPEC.md D5 to D13): the links he made, over the
+    // same store, record and certificate as the phone's window. Their fields
+    // are the door's WITHOUT a sweep, because the sweep is theirs.
+    this.invites = new PocketInvites({
+      fields: () => this.currentFields(),
+      identity: () => this.identityNow(),
+      store: () => this.readStore(),
+      writeStore: (next) => this.writeStore(next),
+      // The same pin the phone's code carries, and null on the same terms: no
+      // link is made or copied for a door nothing can reach.
+      publicKeyPin: () => this.doorPin(),
+      issueCertificate: (clientKey) => this.certificateFor(clientKey),
+      now: () => this.now()
+    });
+    this.invites.onJoined((device) => this.joined(device));
     this.verifier = new PocketRequestVerifier({
       identity: () => this.identityNow(),
       phones: () => this.fields().phones,
@@ -692,7 +868,10 @@ export class PocketHost {
       ...(deps.now !== undefined ? { now: deps.now } : {}),
       // PHASE 333.12 (D8): the last check asks this too, because the door
       // process's copy of the served set can lag main's.
-      routeServed: (id) => this.routeServed(id)
+      routeServed: (id) => this.routeServed(id),
+      // PHASE 378 (D40): a write that landed, told after the act, so his
+      // session's header names the Mac that wrote and when.
+      wrote: (session, phoneId) => this.wrote(session, phoneId)
     });
     this.handler = createPocketHandler({
       shuttingDown: () => pocketShutdownStarted(),
@@ -703,13 +882,21 @@ export class PocketHost {
       // PHASE 377 (D8): served to THIS device, asked once the signature holds
       // and again in refusal 7. A phone's answer is routeServed's.
       deviceServes: (phoneId, id) => this.deviceServes(phoneId, id),
-      pairingWindowOpen: () => this.pairing.windowOpen(),
+      // PHASE 378 (D12): `/pair` is alive while the phone's window, an open
+      // invite or a join's re-serve is.
+      pairingWindowOpen: () => this.certlessOpen(),
       // RESEARCH 136 (Phase 316.5): a `pending` answer says whether this Mac
       // can send an alert, so the phone asks iOS for alerts only when it can.
       // Asked here because only the host holds the alerts' port; the pairing
       // owner answers the state alone.
+      // PHASE 378 (D10): THE PHONE'S WINDOW IS ASKED FIRST, and its answer
+      // stands; only a presentation it refused is handed to the invites, so a
+      // phone pairs and is answered byte for byte as before. Synchronous all
+      // the way to the join's store write, so main's one thread decides who
+      // presented first.
       present: (presentation) => {
         const answer = this.pairing.present(presentation);
+        if (answer.state === 'refused') return this.presentToInvites(presentation);
         return answer.state === 'pending' && this.alertsCanSend() ? { state: 'pending', alerts: true } : answer;
       },
       verify: (input) => {
@@ -802,11 +989,41 @@ export class PocketHost {
       pocketLog.warn('the door process stopped unexpectedly');
       this.unexpectedlyDown();
     });
-    deps.onResume?.(() => this.wakeCheck());
+    // PHASE 378 (D13): a wake sweeps the invites and arms the door's timer
+    // again before the published door's own check.
+    deps.onResume?.(() => {
+      this.sweepInvites();
+      this.syncWindow();
+      this.wakeCheck();
+    });
   }
 
   private now(): number {
     return this.deps.now?.() ?? Date.now();
+  }
+
+  /**
+   * The listening door's public-key pin, base64url, or null unless the door is
+   * published. The phone's code and (Phase 378) a link both carry it.
+   */
+  private doorPin(): string | null {
+    const door = pocketDoorStatus();
+    return door.listening && this.published() ? spkiPinOf(door.publicKeyFingerprint) : null;
+  }
+
+  /**
+   * The certificate the door's own key signs over a client key, base64url
+   * DER, or null while the door is not listening (main holds the material only
+   * then). The phone's Allow and (Phase 378) a join's `fulfil()` both ask it.
+   */
+  private certificateFor(clientKey: string): string | null {
+    const material = pocketTlsMaterial();
+    if (material === null || !pocketDoorStatus().listening) return null;
+    try {
+      return issueClientCertificate(material.key, clientKey, this.now()).toString('base64url');
+    } catch {
+      return null;
+    }
   }
 
   /**
@@ -847,10 +1064,16 @@ export class PocketHost {
     return this.store;
   }
 
-  /** Write the store and hold it, or answer false and hold what was. */
+  /**
+   * Write the store and hold it, or answer false and hold what was. A store
+   * that holds a device again owes no forget (Phase 378's fix round, D17): a
+   * phone allowed, or a Mac joined, after a Remove deferred one cancels it, so
+   * the next Remove of the last device decides afresh.
+   */
   private writeStore(next: PocketStore): boolean {
-    if (!writePocketStore(next)) return false;
-    this.store = next;
+    const held = next.forgetWhenEmpty === true && next.phones.length > 0 ? storeWithoutForgetOwed(next) : next;
+    if (!writePocketStore(held)) return false;
+    this.store = held;
     return true;
   }
 
@@ -1081,8 +1304,23 @@ export class PocketHost {
    * `allowedRoutes`, or the eleven every 0.111.x Mac answered, and never this
    * build's table, record or no record. The table enters only the proposal,
    * the served set and the waiting set.
+   *
+   * EVERY READ SWEEPS THE INVITES FIRST (Phase 378, D13): an invite past its
+   * end leaves the store and the hash, by its own subtraction, before anything
+   * is decided over the fields, so no gate, verifier or answer ever reads a
+   * link that has expired.
    */
   fields(): PocketExecutionFields {
+    this.sweepInvites();
+    return this.currentFields();
+  }
+
+  /**
+   * The fields as the store holds them NOW, with no sweep (Phase 378): what
+   * the invites read, because the sweep is theirs and must not sweep itself.
+   * Everything else asks {@link fields}.
+   */
+  private currentFields(): PocketExecutionFields {
     const store = this.readStore();
     const facts = this.facts();
     return {
@@ -1093,8 +1331,58 @@ export class PocketHost {
       bindAtLaunch: store?.bindAtLaunch ?? false,
       routes: allowedRoutesFor(store?.allowedRoutes ?? null),
       phones: store?.phones ?? EMPTY_POCKET_FIELDS.phones,
-      pushAlerts: store?.pushAlerts ?? EMPTY_POCKET_FIELDS.pushAlerts
+      pushAlerts: store?.pushAlerts ?? EMPTY_POCKET_FIELDS.pushAlerts,
+      // PHASE 378 (D4): every invite the store holds, its hashed facts alone,
+      // copied field by field, so no secret ever rides in the fields.
+      invites: (store?.invites ?? []).map(inviteFieldsOf)
     };
+  }
+
+  /**
+   * Sweep the dead invites, once at a time (Phase 378, D13): each leaves by
+   * its own subtraction (`./invites.ts`). True when one left. A sweep's own
+   * reads of the fields never start another.
+   */
+  private sweepInvites(): boolean {
+    if (this.sweeping) return false;
+    this.sweeping = true;
+    let swept = false;
+    try {
+      swept = this.invites.sweep();
+    } finally {
+      this.sweeping = false;
+    }
+    // PHASE 378'S FIX ROUND (D17): an invite's end that leaves nothing pays
+    // the forget a Remove deferred. The close waits its turn on the door's
+    // queue and the window hears the change once this read has returned, so a
+    // read that swept never runs a press inside itself.
+    if (swept && this.forgetIfEmptied()) {
+      void this.closeUnlessConfirmed();
+      queueMicrotask(() => this.changed());
+    }
+    return swept;
+  }
+
+  /**
+   * THE FORGET A REMOVE DEFERRED (Phase 378's fix round, lens 1; D17).
+   * Removing the last phone or Mac forgets the door, as before this phase,
+   * but an open invite defers that until it goes, and the store says one is
+   * owed (`forgetWhenEmpty`, written by that Remove in the same write as the
+   * row it took, taken out by any write that holds a device again). Once a
+   * Cancel or an invite's end leaves no phone, no Mac and no invite, the door
+   * is forgotten here, so removing everything and cancelling everything ends
+   * the same way in either order: the door stops until his Allow. A door no
+   * Remove emptied (Share then Cancel on a door with no device) owes nothing
+   * and keeps the record Cancel put back (D8). True when it forgot.
+   */
+  private forgetIfEmptied(): boolean {
+    const store = this.readStore();
+    if (store === null || store.forgetWhenEmpty !== true) return false;
+    if (store.phones.length > 0 || (store.invites ?? []).length > 0) return false;
+    forgetPocketDoor();
+    this.writeStore(storeWithoutForgetOwed(store));
+    pocketLog.info('the door was forgotten: its last device was removed and its last link has ended');
+    return true;
   }
 
   // -------------------------------------------------------------------------
@@ -1628,7 +1916,11 @@ export class PocketHost {
       handle: this.handler,
       publicHost: { name: fields.publicName, port: fields.publicPort },
       pins: this.pins(),
-      windowOpen: this.pairing.windowOpen(),
+      // PHASE 378 (D12, D13): what admits a socket with no certificate, the
+      // phone's window, a stored invite (a relaunch keeps them) or a re-serve,
+      // with its own deadline, which the door process holds itself.
+      windowOpen: this.certlessOpen(),
+      windowUntil: this.certlessUntil() ?? undefined,
       // PHASE 333.12 (D7): the routes a person allowed, and no other.
       routes: this.servedRoutes(),
       ...(this.deps.door !== undefined ? { spawn: this.deps.door } : {})
@@ -1739,6 +2031,9 @@ export class PocketHost {
       }
     }
     pocketLog.info('the phone door is published');
+    // PHASE 378 (D13): the door's timer armed, so an invite a relaunch kept
+    // shuts at its own end. The start message carried the window itself.
+    this.armDoorTimer();
     // 13. A press that withdrew the agreement while this start was running (a
     // Remove, the alerts flipped) found nothing published to close, so the
     // door that just opened is asked again by the same rule and closes until
@@ -1955,6 +2250,11 @@ export class PocketHost {
   async openAtLaunch(): Promise<PocketLaunchOutcome> {
     const store = this.readStore();
     if (store === null || !store.enabled || !store.bindAtLaunch) return 'off';
+    // PHASE 378'S FIX ROUND (D17): a forget owed when the last link went while
+    // Tortie was not running (its end passed overnight, or a quit landed
+    // between the link's write and the forget) is paid before the gate reads.
+    this.sweepInvites();
+    this.forgetIfEmptied();
     // THE ORPHAN FIRST, WHATEVER THE GATE SAYS (SPEC §4.13): a child a crashed
     // run left publishing is ended even when this launch will not open the
     // door, because nothing else would ever end it. With no record this reads
@@ -1977,6 +2277,15 @@ export class PocketHost {
   private changed(): void {
     this.announce();
     this.deps.alerts?.changed();
+    // PHASE 378: what Settings, Shared Projects draws reads the door's state
+    // too (on, published, its Macs and links), so it is told every change.
+    for (const listener of [...this.sharingListeners]) {
+      try {
+        listener();
+      } catch (err) {
+        pocketLog.warn(`a sharing listener threw: ${err instanceof Error ? err.name : typeof err}`);
+      }
+    }
   }
 
   /**
@@ -2241,29 +2550,405 @@ export class PocketHost {
   }
 
   // -------------------------------------------------------------------------
-  // The pairing window's edge, told to the door process
+  // The windows' edges, told to the door process (Phase 378, D12, D13)
   // -------------------------------------------------------------------------
 
+  /**
+   * Shut the phone's window and destroy its secret. Certificate-less admission
+   * stays open while an invite or a re-serve is alive (D12), so the door
+   * process is told the OR, never a bare `false`.
+   */
   private cancelWindow(): void {
     this.pairing.cancel();
-    if (this.windowTimer !== null) clearTimeout(this.windowTimer);
-    this.windowTimer = null;
-    if (pocketDoorStatus().listening) updatePocketDoor({ windowOpen: false });
+    this.syncWindow();
   }
 
-  /** At the deadline, the door process stops admitting a certificate-less socket. */
-  private armWindowTimer(expiresAt: number): void {
+  /**
+   * THE DEADLINES OF WHAT LETS A SOCKET WITH NO CERTIFICATE IN (D12): the
+   * phone's window, each open invite's end, and the moment the last open
+   * invite or join's re-serve ends (`./invites.ts`'s own reading of both).
+   * Empty when none is alive. The invites are swept first.
+   */
+  private certlessDeadlines(): number[] {
+    this.sweepInvites();
+    const out: number[] = [];
+    const phone = this.pairing.windowDeadline();
+    if (phone !== null) out.push(phone);
+    for (const invite of this.invites.alive()) out.push(invite.end);
+    const last = this.invites.deadline();
+    if (last !== null) out.push(last);
+    return out;
+  }
+
+  /** Is `/pair` alive now (D12): the phone's window OR an open invite OR a join's re-serve. */
+  private certlessOpen(): boolean {
+    this.sweepInvites();
+    return this.pairing.windowOpen() || this.invites.alive().length > 0 || this.invites.reservesAlive();
+  }
+
+  /**
+   * The moment the door process stops letting a socket with no certificate in
+   * whatever it hears after (D12): the LATEST deadline alive, or null when
+   * nothing is.
+   */
+  private certlessUntil(): number | null {
+    if (!this.certlessOpen()) return null;
+    const deadlines = this.certlessDeadlines();
+    return deadlines.length === 0 ? null : Math.max(...deadlines);
+  }
+
+  /**
+   * Tell the door process what admits a socket with no certificate now: an
+   * open window WITH its own deadline, or a shut one (D12). Nothing while it
+   * is not listening; the start carries it.
+   */
+  private postWindow(): void {
+    if (!pocketDoorStatus().listening) return;
+    const until = this.certlessUntil();
+    if (until === null) updatePocketDoor({ windowOpen: false });
+    else updatePocketDoor({ windowOpen: true, windowUntil: until });
+  }
+
+  /** The door process told, and the door's timer armed for what is alive now. */
+  private syncWindow(): void {
+    this.postWindow();
+    this.armDoorTimer();
+  }
+
+  /**
+   * THE DOOR'S ONE TIMER, AND IT RE-ARMS (D13). Armed for the EARLIEST
+   * deadline alive; at its fire it sweeps the dead invites (each its own
+   * subtraction), tells the door process what is open now, and arms itself
+   * again for the next deadline while anything is alive, which nothing before
+   * this phase did: the parent's window timer returned un-armed when the window
+   * still read open, so a newer window, or an invite, outlived its end in the
+   * door and in the hash (research 148 case F1). With nothing alive it arms
+   * nothing, and the door process has been told the window shut.
+   */
+  private armDoorTimer(): void {
     if (this.windowTimer !== null) clearTimeout(this.windowTimer);
+    this.windowTimer = null;
+    const deadlines = this.certlessDeadlines();
+    if (deadlines.length === 0) return;
+    const next = Math.min(...deadlines);
     this.windowTimer = setTimeout(
       () => {
         this.windowTimer = null;
-        if (this.pairing.windowOpen()) return;
-        if (pocketDoorStatus().listening) updatePocketDoor({ windowOpen: false });
+        this.sweepInvites();
+        this.postWindow();
+        this.armDoorTimer();
         this.changed();
       },
-      Math.max(0, expiresAt - this.now()) + 50
+      Math.min(DOOR_TIMER_MAX_MS, Math.max(0, next - this.now()) + 50)
     );
     this.windowTimer.unref?.();
+  }
+
+  // -------------------------------------------------------------------------
+  // Shared Projects on this Mac (Phase 378, build/p378/SPEC.md §6.3)
+  // -------------------------------------------------------------------------
+
+  /**
+   * A presentation the phone's window refused, handed to the invites (D10):
+   * each live invite in turn, then each live re-serve. The names of the
+   * invites open now are kept for the notice first, because a join takes its
+   * invite out of the store before it is told. Synchronous.
+   */
+  private presentToInvites(presentation: PocketSealedPresentation): PocketPairAnswer | null {
+    this.sweepInvites();
+    this.presentedNames = new Map(this.invites.alive().map((invite) => [invite.id, invite.name]));
+    const answer = this.invites.present(presentation);
+    // OUTSIDE THE PHONE'S OWN WINDOW A REFUSAL IS `/pair` WITH NO WINDOW (the
+    // fix round, lens 1): null, which `./server.ts` answers 404, the bytes the
+    // parent answered there. A phone whose window shut while a link holds
+    // `/pair` open then reads the refusal it read before this phase, "The code
+    // expired", never "Your Mac did not allow this iPhone"; inside the window
+    // a refusal is the 200 it always was. A Mac's refusal reads the same either
+    // way on the Mac that joins ("This link no longer works").
+    return answer.state === 'refused' && !this.pairing.windowOpen() ? null : answer;
+  }
+
+  /**
+   * A MAC JOINED (D11, D14): `fulfil()` wrote it, and this runs inside the
+   * same synchronous `/pair`. The door process is handed its pin, so its next
+   * handshake is let in, and the window (now its re-serve) with its deadline.
+   * Then, ONCE PER DEVICE for the run, the notice and ONE log line naming only
+   * the Mac's own label and the project. A relaunch tells nothing again: the
+   * join is on disk, and nothing calls this for it.
+   */
+  private joined(device: PocketPhoneFields): void {
+    const scope = device.scope;
+    if (scope === undefined) return;
+    if (!this.addedAt.has(device.id)) this.addedAt.set(device.id, this.now());
+    this.postPins();
+    this.syncWindow();
+    if (!this.joinTold.has(device.id)) {
+      this.joinTold.add(device.id);
+      const macLabel = device.label;
+      const projectTitle = this.presentedNames.get(scope.invite) ?? this.projectNameOf(scope.project);
+      pocketLog.info(`a Mac joined a shared project: ${macLabel} joined ${projectTitle}`);
+      for (const listener of [...this.joinedListeners]) {
+        try {
+          listener({ device: device.id, label: macLabel, name: projectTitle });
+        } catch (err) {
+          pocketLog.warn(`a join listener threw: ${err instanceof Error ? err.name : typeof err}`);
+        }
+      }
+    }
+    this.changed();
+  }
+
+  /**
+   * A WRITE LANDED (D40), told by the write path after the act. A held
+   * device's marks his session with its label and the time, in memory, and is
+   * told to the window; a phone's marks nothing. A relaunch forgets the marks.
+   */
+  private wrote(sessionId: string, phoneId: string): void {
+    const row = this.deviceOf(phoneId);
+    if (row?.scope === undefined) return;
+    const mark = { device: phoneId, label: row.label, at: this.now() };
+    this.marks.set(sessionId, mark);
+    for (const listener of [...this.wroteListeners]) {
+      try {
+        listener({ sessionId, label: mark.label, at: mark.at });
+      } catch (err) {
+        pocketLog.warn(`a write listener threw: ${err instanceof Error ? err.name : typeof err}`);
+      }
+    }
+  }
+
+  /** A project's name as his tabs draw it, by its folder on this Mac, else the folder's last part. */
+  private projectNameOf(folder: string): string {
+    const open = this.deps.facts
+      .projects()
+      .find((p) => p.path === folder && (p.machineId === undefined || p.machineId === LOCAL_MACHINE_ID));
+    if (open !== undefined && open.name.length > 0) return open.name;
+    const last = folder.slice(folder.lastIndexOf('/') + 1);
+    return last.length > 0 ? last : folder;
+  }
+
+  /**
+   * Is the door ON for sharing (D6, Q6): confirmed as it stands and published,
+   * so a link names a door that answers.
+   */
+  private doorOn(fields: PocketExecutionFields): boolean {
+    return pocketConfirmStatus(fields).state === 'confirmed' && pocketDoorStatus().listening && this.published();
+  }
+
+  /** What Settings, Shared Projects and the Shared with section draw (§6.1). Reads only; never a secret. */
+  sharingStatus(): SharedOwnerStatus {
+    const fields = this.fields();
+    const on = this.doorOn(fields);
+    const joinedAt = new Map((this.readStore()?.joins ?? []).map((join) => [join.device, join.at]));
+    const macs: SharedJoinedMac[] = [];
+    for (const phone of fields.phones) {
+      const scope = phone.scope;
+      if (scope === undefined) continue;
+      macs.push({
+        device: phone.id,
+        label: phone.label,
+        folder: scope.project,
+        name: this.projectNameOf(scope.project),
+        level: scope.level,
+        joinedAt: joinedAt.get(phone.id) ?? this.addedAt.get(phone.id) ?? 0
+      });
+    }
+    const invites: SharedOpenInvite[] = this.invites
+      .alive()
+      .map((invite) => ({ id: invite.id, folder: invite.project, name: invite.name, end: invite.end }));
+    return { doorOn: on, reachable: on ? fields.publicName : null, macs, invites };
+  }
+
+  /**
+   * Share Project…'s sheet (D3, D5, D6): ONE hashed line from main, the rest
+   * of the door's lines for Details, and the hash his press must name, over
+   * the door as it stands with the drafted invite in it. It mints a draft in
+   * memory and writes NOTHING. `./invites.ts` refuses with one sentence, and
+   * mints nothing, while the door is not confirmed and published, at its
+   * limit of open invites, when the door's pins would pass their cap, or for
+   * a folder an invite cannot carry.
+   */
+  proposeShare(folder: string): SharedShareDraft {
+    const asked = typeof folder === 'string' ? folder : '';
+    const drafted = this.invites.draft(asked, asked.length > 0 ? this.projectNameOf(asked) : '');
+    if ('refusal' in drafted) {
+      return { draft: '', line: '', details: [], hash: '', name: '', folder: asked, refusal: drafted.refusal };
+    }
+    const line = shareLineOf(drafted.invite);
+    const summary = describePocketDoor(fieldsWithInvite(this.fields(), drafted.invite));
+    return {
+      draft: drafted.draft,
+      line,
+      details: summary.lines.filter((one) => one !== line),
+      hash: summary.hash,
+      name: drafted.invite.name,
+      folder: drafted.invite.project,
+      refusal: null
+    };
+  }
+
+  /**
+   * HIS PRESS ON MAKE LINK (D5, D7). `./invites.ts` refuses unless the draft
+   * is the one shown, the door is confirmed and published now (so the record
+   * the press writes agrees to the invite and to nothing else) and the hash he
+   * read is the door with the invite in it; then it records, and stores. The
+   * door process is told the window it opens. The answer carries the link: the
+   * ONE answer that ever carries its secret to the window.
+   */
+  confirmShare(input: { draft: string; linesRead: string[]; hashRead: string }): SharedShareResult {
+    const refused = (refusal: string): SharedShareResult => ({ ok: false, link: null, invite: null, refusal });
+    const consent = consentOf(input);
+    if (consent === null) return refused(SHARE_MOVED);
+    const made = this.invites.confirm({ draft: consent.draft, linesRead: consent.linesRead, hashRead: consent.hashRead });
+    if ('refusal' in made) {
+      this.changed();
+      return refused(made.refusal);
+    }
+    this.syncWindow();
+    this.changed();
+    return { ok: true, link: made.link, invite: made.invite, refusal: null };
+  }
+
+  /**
+   * Cancel an open invite (D8): a subtraction back to the record before it,
+   * by `./invites.ts`. One already spent by a join answers `joined` there and
+   * changes nothing here: the Mac it made is removed by Remove. The door is
+   * told what is open now, and a door whose record no longer matches closes.
+   */
+  cancelInvite(id: string): SharedOwnerStatus {
+    if (typeof id === 'string') this.invites.cancel(id);
+    // THE FIX ROUND (D17): the last link cancelled after a Remove took the last
+    // device forgets the door as that Remove would have; the close below runs.
+    this.forgetIfEmptied();
+    this.syncWindow();
+    void this.closeUnlessConfirmed();
+    this.changed();
+    return this.sharingStatus();
+  }
+
+  /**
+   * Copy link, later (D46): main reads the sealed secret, composes the link
+   * and writes the clipboard itself, and the window is answered a boolean,
+   * never the link. Never from a harness launch, so no probe writes his
+   * clipboard.
+   */
+  copyInviteLink(id: string): boolean {
+    if (typeof id !== 'string') return false;
+    if (isHarnessLaunch(process.env) && this.deps.setup === undefined) return false;
+    const link = this.invites.copyLink(id);
+    if (link === null) return false;
+    (this.deps.setup ?? electronSetupSeam).writeClipboard(link);
+    return true;
+  }
+
+  /**
+   * LOWER A JOINED MAC TO READ (D15 (b), D16): a narrowing, with no press. The
+   * store first, its level `read` and its routes the read list's own, then,
+   * when the door was confirmed before, the narrower door recorded in main. It
+   * holds at the device's next request, which asks its level afresh. Raising
+   * is never here: it is {@link confirmRaise}, his Allow.
+   */
+  setDeviceLevel(device: string, level: 'read'): SharedOwnerStatus {
+    if (level !== 'read' || typeof device !== 'string') return this.sharingStatus();
+    const store = this.readStore();
+    if (store === null || store.phones.find((p) => p.id === device)?.scope?.level !== 'read-write') {
+      return this.sharingStatus();
+    }
+    const phones = devicesWithScope(store.phones, device, loweredScopeOf);
+    if (phones === null) return this.sharingStatus();
+    const before = this.fields();
+    const wasConfirmed = pocketConfirmStatus(before).state === 'confirmed';
+    if (!this.writeStore({ ...store, phones })) return this.sharingStatus();
+    if (wasConfirmed) narrowPocketDoor(before, this.fields());
+    void this.closeUnlessConfirmed();
+    this.changed();
+    return this.sharingStatus();
+  }
+
+  /**
+   * The door with one joined Mac raised to Read and write (D16), or null: no
+   * such Mac at Read, or a door that is not confirmed as it stands, because
+   * an Allow over the raise must agree to the raise and to nothing else.
+   */
+  private raisedFields(device: string): PocketExecutionFields | null {
+    if (typeof device !== 'string') return null;
+    const fields = this.fields();
+    if (pocketConfirmStatus(fields).state !== 'confirmed') return null;
+    if (fields.phones.find((p) => p.id === device)?.scope?.level !== 'read') return null;
+    const phones = devicesWithScope(fields.phones, device, raisedScopeOf);
+    return phones === null ? null : { ...fields, phones };
+  }
+
+  /**
+   * What the raise's confirmation draws (D16, D45): the Mac's line as it
+   * would read, which is the one line the raise moves, and the hash of the
+   * door with it raised.
+   */
+  proposeRaise(device: string): { lines: string[]; hash: string } | null {
+    const raised = this.raisedFields(device);
+    if (raised === null) return null;
+    const now = new Set(describePocketDoor(this.fields()).lines);
+    const summary = describePocketDoor(raised);
+    return { lines: summary.lines.filter((one) => !now.has(one)), hash: summary.hash };
+  }
+
+  /**
+   * HIS ALLOW ON THE RAISE (D16): the record over the raised door, checked
+   * against the hash he read (a stale one throws, as every confirm does), and
+   * only then the store. A store write that fails puts the record before it
+   * back, so the door is never recorded wider than it is stored.
+   */
+  confirmRaise(input: { device: string; linesRead: string[]; hashRead: string }): SharedOwnerStatus {
+    const consent = raiseConsentOf(input);
+    if (consent === null) return this.sharingStatus();
+    const raised = this.raisedFields(consent.device);
+    if (raised === null) return this.sharingStatus();
+    const prior = pocketRecordOnFile();
+    const record = confirmPocketDoor(raised, {
+      acknowledgement: POCKET_CONFIRM_ACKNOWLEDGEMENT,
+      linesRead: consent.linesRead,
+      hashRead: consent.hashRead
+    });
+    if (record === null) return this.sharingStatus();
+    const store = this.readStore();
+    const phones = store === null ? null : devicesWithScope(store.phones, consent.device, raisedScopeOf);
+    const saved = store !== null && phones !== null && this.writeStore({ ...store, phones });
+    if (!saved) {
+      // The record goes back as it was, over the door as it still stands: a
+      // raise is never recorded unstored.
+      if (prior.record !== null) restorePocketRecord(this.fields(), prior.record, record.hash);
+      void this.closeUnlessConfirmed();
+    }
+    this.changed();
+    return this.sharingStatus();
+  }
+
+  onJoined(cb: (joined: SharedJoinedNotice) => void): () => void {
+    this.joinedListeners.add(cb);
+    return () => {
+      this.joinedListeners.delete(cb);
+    };
+  }
+
+  onWrote(cb: (wrote: SharedWroteMark) => void): () => void {
+    this.wroteListeners.add(cb);
+    return () => {
+      this.wroteListeners.delete(cb);
+    };
+  }
+
+  /** Told whenever what {@link sharingStatus} answers may have moved. */
+  onSharingChanged(cb: () => void): () => void {
+    this.sharingListeners.add(cb);
+    return () => {
+      this.sharingListeners.delete(cb);
+    };
+  }
+
+  /** This Mac's own public name, or null (D28). */
+  ownPublicName(): string | null {
+    const name = this.fields().publicName;
+    return name.length > 0 ? name : null;
   }
 
   // -------------------------------------------------------------------------
@@ -2496,8 +3181,9 @@ export class PocketHost {
       throw gmuxError('INVALID_INPUT', `${POCKET_NAME_SENTENCES.checking} No code was shown.`);
     }
     const offer = this.pairing.open();
-    if (pocketDoorStatus().listening) updatePocketDoor({ windowOpen: true });
-    this.armWindowTimer(offer.expiresAt);
+    // PHASE 378 (D12, D13): the door process told the window is open, with its
+    // own deadline, and the door's timer armed for it.
+    this.syncWindow();
     this.changed();
     return offer;
   }
@@ -2624,23 +3310,61 @@ export class PocketHost {
    * other phones and their alerts go on with no Allow. Otherwise, as before
    * this phase, the agreement is withdrawn and the door asks again: removing
    * the LAST phone stops the door until Allow.
+   *
+   * SINCE PHASE 378 (build/p378/SPEC.md D17) the same press removes a Mac
+   * that joined by a link, and takes its join row (so its certificate is
+   * never served again) and its write marks with it. And the agreement is
+   * withdrawn ONLY WHEN NO PHONE, NO MAC AND NO OPEN INVITE IS LEFT: with a
+   * link still open the door is narrowed and stays confirmed, so removing the
+   * last device never kills a link he has not cancelled. A narrowing that
+   * could not record, with something left, leaves the record to read
+   * `changed`, and the door closes until his Allow. Since the fix round that
+   * Remove's forget is OWED, not dropped: the store says so, and the last
+   * link's Cancel or end pays it ({@link forgetIfEmptied}), so the order of
+   * the presses never leaves a door published for nobody.
    */
   async removePhone(phoneId: string): Promise<PocketStatus> {
-    const store = this.readStore();
-    if (store === null) return this.status();
+    // THE FIX ROUND: the fields FIRST, because reading them sweeps a link past
+    // its end out of the store, so the store read next is the one written back
+    // and never brings a swept link back.
+    const before = this.fields();
+    const read = this.readStore();
+    if (read === null) return this.status();
+    // PHASE 378 (D17): a joined Mac's join row goes in the same write as its
+    // row, so its certificate is never served again. THE FIX ROUND (lens 1):
+    // and the LAST device removed while a link is open owes the forget it
+    // would have made; the same write says so, and `forgetIfEmptied` pays it
+    // when the last link goes.
+    const store = owedForgetOf(storeWithoutJoinOf(read, phoneId), phoneId, (before.invites ?? []).length > 0);
     const kept = store.phones.filter((p) => p.id !== phoneId);
     if (kept.length === store.phones.length) return this.status();
-    const before = this.fields();
     const wasConfirmed = pocketConfirmStatus(before).state === 'confirmed';
     if (!this.writeStore({ ...store, phones: kept })) return this.status();
     this.postPins();
+    // PHASE 378 (D12, D17): a Mac removed inside its join's re-serve took the
+    // re-serve with it, so the door process is told what is open now.
+    if ((read.joins ?? []).some((join) => join.device === phoneId)) this.syncWindow();
     this.addedAt.delete(phoneId);
     this.verifier.forget(phoneId);
-    const narrowed = wasConfirmed && kept.length > 0 && narrowPocketDoor(before, this.fields()) !== null;
-    if (!narrowed) forgetPocketDoor();
+    this.forgetMarks(phoneId);
+    const invitesLeft = (this.fields().invites ?? []).length;
+    const narrowed =
+      wasConfirmed && (kept.length > 0 || invitesLeft > 0) && narrowPocketDoor(before, this.fields()) !== null;
+    if (!narrowed) {
+      // PHASE 378 (D17): forgotten only with nothing left that the door's
+      // agreement still covers: no phone, no Mac and no open invite.
+      if (kept.length === 0 && invitesLeft === 0) forgetPocketDoor();
+    }
     await this.closeUnlessConfirmed();
     this.changed();
     return this.status();
+  }
+
+  /** A removed Mac's write marks go with it (D17, D40). */
+  private forgetMarks(phoneId: string): void {
+    for (const [session, mark] of [...this.marks]) {
+      if (mark.device === phoneId) this.marks.delete(session);
+    }
   }
 
   /** Withdraw the agreement. The door stops answering at once. */

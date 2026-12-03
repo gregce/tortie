@@ -7,6 +7,15 @@
  * also CAPTURES the store's plaintext (so the bytes an older Tortie would read
  * are read here), and `../../log` as a recorder (so the warning words are read
  * and no value reaches a log call). Everything else is the shipping code.
+ *
+ * MOVED BY PHASE 378 (build/p378/SPEC.md D2, D15; §8.1, "rows A2, A4, A11
+ * moved, named"): a scope holds FIVE keys since that phase, the stored routes
+ * and the invite beside 377's three, so {@link scope} composes all five and
+ * every row reads them. A2 holds the tuple's five elements and the two new
+ * keys as hashed facts; A4 refuses 377's three-key scope and reads the two new
+ * keys' rules; A11 reads "raising is not a subtraction; lowering by D15 (b)
+ * is", where it read "changing its level is not". No other row's expectation
+ * moved.
  */
 
 import { generateKeyPairSync } from 'node:crypto';
@@ -75,8 +84,10 @@ const {
   POCKET_DEVICE_AGENT,
   POCKET_LEVEL_ROUTES,
   POCKET_SCOPE_PROJECT_MAX,
+  loweredScopeOf,
   pocketDeviceScopeOf,
   projectInScope,
+  scopeRoutesFor,
   servedForDevice,
   sessionInScope
 } = await import('../device-scope');
@@ -136,9 +147,12 @@ describe('A1', () => {
 
 const P1 = '/Users/someone/p1';
 const P2 = '/Users/someone/p2';
+/** The invite a held device joined through (Phase 378, D2): 32 lowercase hex. */
+const INVITE = '0123456789abcdef0123456789abcdef';
 
+/** A held device's scope, all five keys since Phase 378 (D2): its level's routes, sorted, and the invite. */
 function scope(level: 'read' | 'read-write', project = P1): PocketDeviceScope {
-  return { project, level, agent: 'claude' };
+  return { project, level, agent: 'claude', routes: scopeRoutesFor(level), invite: INVITE };
 }
 
 /** A phone row of the fixture, held to `scope`. Every other field is the phone's own. */
@@ -223,12 +237,17 @@ describe('A2', () => {
     const held = { ...base, phones: [twin(fx1, scope('read')), fx2] };
     const hash = pocketExecutionHash(held);
     expect(hash).not.toBe(fixture.hash);
-    expect(canonicalPocketText(held)).toContain(JSON.stringify([P1, 'read', 'claude']));
+    // MOVED BY PHASE 378 (D2): the tuple appends all five keys, the stored routes and the invite with the three.
+    expect(canonicalPocketText(held)).toContain(JSON.stringify([P1, 'read', 'claude', scopeRoutesFor('read'), INVITE]));
     const differing: PocketDeviceScope[] = [
       scope('read-write'),
       scope('read', `${P1}/`),
       scope('read', '/users/someone/p1'),
-      scope('read', P2)
+      scope('read', P2),
+      // PHASE 378 (D2): the stored routes and the invite are hashed facts too.
+      { ...scope('read'), routes: scopeRoutesFor('read-write') },
+      { ...scope('read'), routes: [] },
+      { ...scope('read'), invite: 'f'.repeat(32) }
     ];
     const seen = new Set([fixture.hash, hash]);
     for (const other of differing) {
@@ -239,7 +258,13 @@ describe('A2', () => {
     // The same rows in another order are the same agreement.
     expect(pocketExecutionHash({ ...base, phones: [fx2, twin(fx1, scope('read'))] })).toBe(hash);
     // The same scope with its keys written in another order is the same agreement: the tuple is fixed.
-    const shuffled = { agent: 'claude', level: 'read', project: P1 } as unknown as PocketDeviceScope;
+    const shuffled = {
+      routes: scopeRoutesFor('read'),
+      invite: INVITE,
+      agent: 'claude',
+      level: 'read',
+      project: P1
+    } as unknown as PocketDeviceScope;
     expect(pocketExecutionHash({ ...base, phones: [twin(fx1, shuffled), fx2] })).toBe(hash);
     // The label does not move with a scope: it stays the same algorithm.
     expect(canonicalPocketText(held).startsWith(`${POCKET_EXECUTION_HASH_ALGORITHM}\n`)).toBe(true);
@@ -282,16 +307,29 @@ describe('A3', () => {
 
 describe('A4', () => {
   it('A4: pocketDeviceScopeOf refuses every shape but the one, and accepts both levels at both bounds', () => {
-    const ok = { project: P1, level: 'read', agent: 'claude' };
+    // MOVED BY PHASE 378 (D2): the one shape has five keys, the stored routes and the invite beside 377's three.
+    const ok = { project: P1, level: 'read', agent: 'claude', routes: scopeRoutesFor('read'), invite: INVITE };
     const refused: unknown[] = [
       null,
       undefined,
       'claude',
       7,
       [P1, 'read', 'claude'],
-      { level: 'read', agent: 'claude' },
-      { project: P1, agent: 'claude' },
-      { project: P1, level: 'read' },
+      // 377's own three-key scope: no shipping store holds one (377 D16), and it no longer reads.
+      { project: P1, level: 'read', agent: 'claude' },
+      { level: 'read', agent: 'claude', routes: scopeRoutesFor('read'), invite: INVITE },
+      { project: P1, agent: 'claude', routes: scopeRoutesFor('read'), invite: INVITE },
+      { project: P1, level: 'read', routes: scopeRoutesFor('read'), invite: INVITE },
+      { project: P1, level: 'read', agent: 'claude', invite: INVITE },
+      { project: P1, level: 'read', agent: 'claude', routes: scopeRoutesFor('read') },
+      { ...ok, routes: ['session', 'blocked'] },
+      { ...ok, routes: ['blocked', 'blocked'] },
+      { ...ok, routes: ['Blocked'] },
+      { ...ok, routes: 'blocked' },
+      { ...ok, routes: 'abcdefghijklmnopq'.split('').map((c) => `r${c}`) },
+      { ...ok, invite: INVITE.toUpperCase() },
+      { ...ok, invite: INVITE.slice(1) },
+      { ...ok, invite: 7 },
       { ...ok, extra: 1 },
       { ...ok, agent: 'codex' },
       { ...ok, agent: 'Claude' },
@@ -312,8 +350,9 @@ describe('A4', () => {
     expect(POCKET_DEVICE_AGENT).toBe('claude');
     for (const level of ['read', 'read-write'] as const) {
       for (const project of ['/', `/${'a'.repeat(POCKET_SCOPE_PROJECT_MAX - 1)}`]) {
-        const read = pocketDeviceScopeOf({ agent: 'claude', level, project });
-        expect(read).toEqual({ project, level, agent: 'claude' });
+        const routes = scopeRoutesFor(level);
+        const read = pocketDeviceScopeOf({ agent: 'claude', level, project, routes, invite: INVITE });
+        expect(read).toEqual({ project, level, agent: 'claude', routes, invite: INVITE });
         expect(Object.isFrozen(read)).toBe(true);
       }
     }
@@ -514,7 +553,7 @@ describe('A10', () => {
 // ---------------------------------------------------------------------------
 
 describe('A11', () => {
-  it('A11: removing a scoped row narrows a confirmed door with no press; changing its level asks again', () => {
+  it('A11: removing a scoped row narrows a confirmed door with no press; raising its level asks again, lowering it does not', () => {
     const b = twin(fx2, scope('read'));
     const before: PocketExecutionFields = { ...fixture.fields, phones: [fx1, { ...b, pushToken: '', pushEnvironment: '' }] };
     const gone: PocketExecutionFields = { ...before, phones: [fx1] };
@@ -524,7 +563,7 @@ describe('A11', () => {
     const record = narrowPocketDoor(before, gone);
     expect(record?.hash).toBe(pocketExecutionHash(gone));
     expect(pocketConfirmStatus(gone).state).toBe('confirmed');
-    // A level raised, lowered, or a folder moved, is not one thing taken away.
+    // A level raised, or a folder moved, is not one thing taken away.
     confirmPocketDoor(before, consentFor(before));
     const recorded = readFileSync(confirmPath(), 'utf8');
     for (const moved of [scope('read-write'), scope('read', P2)]) {
@@ -537,5 +576,28 @@ describe('A11', () => {
     const widened: PocketExecutionFields = { ...before, phones: [fx1, { ...fx2, pushToken: '', pushEnvironment: '' }] };
     expect(isPocketSubtraction(before, widened)).toBe(false);
     expect(readFileSync(confirmPath(), 'utf8')).toBe(recorded);
+    // MOVED BY PHASE 378 (D15 b): LOWERING is a subtraction. Read and write down to
+    // Read, its stored routes narrowed to the read list, narrows with no press;
+    // a lowering that keeps its read-and-write routes, or moves anything else, does not.
+    const rw: PocketExecutionFields = {
+      ...fixture.fields,
+      phones: [fx1, { ...twin(fx2, scope('read-write')), pushToken: '', pushEnvironment: '' }]
+    };
+    const lowered: PocketExecutionFields = {
+      ...rw,
+      phones: [fx1, { ...rw.phones[1]!, scope: loweredScopeOf(scope('read-write')) }]
+    };
+    expect(lowered.phones[1]?.scope).toEqual(scope('read'));
+    const kept: PocketExecutionFields = {
+      ...rw,
+      phones: [fx1, { ...rw.phones[1]!, scope: { ...scope('read-write'), level: 'read' } }]
+    };
+    expect(isPocketSubtraction(rw, lowered)).toBe(true);
+    expect(isPocketSubtraction(rw, kept)).toBe(false);
+    expect(isPocketSubtraction(lowered, rw)).toBe(false);
+    confirmPocketDoor(rw, consentFor(rw));
+    expect(narrowPocketDoor(rw, kept)).toBeNull();
+    expect(narrowPocketDoor(rw, lowered)?.hash).toBe(pocketExecutionHash(lowered));
+    expect(pocketConfirmStatus(lowered).state).toBe('confirmed');
   });
 });

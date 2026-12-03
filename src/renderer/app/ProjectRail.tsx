@@ -27,6 +27,12 @@
  *  - it is PORTALLED to `document.body` and positioned in raw viewport pixels,
  *    because a fixed-position card inside a CSS-zoomed ancestor resolves in
  *    zoomed space.
+ *
+ * PHASE 378 (build/p378/SPEC.md §9, D30). A row's own menu is the strip's own
+ * (`projectTabMenuItems` in ./Titlebar.tsx): Share Project… above Close
+ * project for a folder on this Mac, Close project alone for any other. And a
+ * project this Mac joined wears the owner's Mac as its badge, read through the
+ * same `useTabMachineOf` the strip reads, so the two cannot name it apart.
  */
 
 import React, { useLayoutEffect, useRef, useState } from 'react';
@@ -52,7 +58,9 @@ import { useCommandHeld } from './modifier-held';
 import { tabDigit, tabShortcutLabel } from './project-shortcuts';
 import { MachineBadge } from './MachineBadge';
 import { truncateMiddle } from '../format';
-import { Codicon, menuGlyph } from '../icons';
+import { Codicon } from '../icons';
+// Phase 378. The strip's own tab menu and badge reading, so the two agree.
+import { projectTabMenuItems, useTabMachineOf } from './Titlebar';
 import './project-rail.css';
 
 /** Distance the hover card keeps from the top and bottom of the window. */
@@ -155,7 +163,9 @@ function RailRow({
   /** This row's card is the one on screen, so unmounting must take it away. */
   const showing = useRef(false);
 
-  const { project, dot, attentionCount, machine, title } = data;
+  const { project, dot, attentionCount } = data;
+  // PHASE 378. A joined project's badge is the owner's Mac, as on the strip.
+  const { machine, title } = useTabMachineOf()(data);
   const detail = projectStatusLine(data);
 
   const cancel = (): void => {
@@ -201,13 +211,8 @@ function RailRow({
         setMenu({
           x: e.clientX,
           y: e.clientY,
-          items: [
-            {
-              label: 'Close project',
-              ...menuGlyph('close'),
-              run: () => closeProject(project.id)
-            }
-          ]
+          // Phase 378: Share Project… above Close project, on this Mac only.
+          items: projectTabMenuItems(project, closeProject)
         });
       }}
       onPointerEnter={(e) => {

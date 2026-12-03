@@ -79,11 +79,22 @@
  * answer is only staged reads again (Phase 155), and `refreshLoaded()` resolves
  * once every read it asked for has been written or dropped. The two timers are
  * the only clocks in this store, bounded, and only an answer arms them.
+ *
+ * ## PHASE 378 — a tab another Mac shared reads nothing
+ *
+ * A project another Mac SHARED (its machine id begins `share:`) is a tab with
+ * no folder here (build/p378/SPEC.md D32): its door lets this Mac read
+ * sessions and never files, and its id names no machine Tortie signs in to.
+ * `setRoot` takes such a target as the store's root, so the store knows where
+ * it is, and lists NOTHING: no `readDir`, no `listTree`, no line about a
+ * machine. `loadDir`, `relist` and `refreshLoaded` each ask the same question
+ * FIRST and return. One predicate, `readsNothing`, asked in all four.
  */
 
 import { create } from 'zustand';
 import { REMOTE_TREE_DEPTH, type RemoteTreeListing } from '@shared/ipc';
 import type { FsDirEntry } from '@shared/types';
+import { isSharedMachineId } from '@shared/shared-projects';
 import {
   isLocalTarget,
   localPathOf,
@@ -124,6 +135,14 @@ export const REFRESH_QUIET_MS = 8;
  * parent already added for the folder it read last.
  */
 export const REFRESH_CAP_MS = 100;
+
+/**
+ * PHASE 378 (D32). Whether a root is a tab another Mac shared, whose files
+ * this store never lists. Asked first by every verb that would read.
+ */
+export function readsNothing(root: WorkspaceTarget | null): boolean {
+  return root !== null && isSharedMachineId(root.machineId);
+}
 
 /** PHASE 372 (D1). Every own key of both entries, both ways, by `Object.is`. */
 function sameEntry(a: FsDirEntry, b: FsDirEntry): boolean {
@@ -777,6 +796,18 @@ export const useFileTree = create<FileTreeState>((set, get) => {
       }
       // PHASE 343. Nobody waiting for a walk of the old folder is started.
       dropExtraWaiters();
+      // PHASE 378 (D32). A shared tab: the root is held, and nothing is read.
+      if (readsNothing(target)) {
+        set({
+          root: target,
+          entriesByDir: {},
+          rootLoaded: true,
+          rootError: null,
+          bridgeMissing: false,
+          remote: null
+        });
+        return;
+      }
       const remoteTab = target !== null && !isLocalTarget(target);
       const bridgeMissing = remoteTab ? !canListTree() : !canReadDir();
       set({
@@ -811,7 +842,7 @@ export const useFileTree = create<FileTreeState>((set, get) => {
 
     async loadDir(dirPath) {
       const { root, bridgeMissing, entriesByDir } = get();
-      if (root === null || bridgeMissing) return;
+      if (root === null || bridgeMissing || readsNothing(root)) return;
       if (entriesByDir[dirPath] !== undefined) return; // already cached
       if (!isLocalTarget(root)) {
         // The answer for the tab's root already carried every directory down to
@@ -827,7 +858,7 @@ export const useFileTree = create<FileTreeState>((set, get) => {
 
     async relist(dirPaths) {
       const { root, bridgeMissing } = get();
-      if (root === null || bridgeMissing) return;
+      if (root === null || bridgeMissing || readsNothing(root)) return;
       if (!isLocalTarget(root)) {
         // One call from the SHALLOWEST of them, because one answer covers the
         // others. A path that is not under this tab's root is dropped.
@@ -887,7 +918,7 @@ export const useFileTree = create<FileTreeState>((set, get) => {
 
     async refreshLoaded() {
       const { root, bridgeMissing } = get();
-      if (root === null) return;
+      if (root === null || readsNothing(root)) return;
       if (!isLocalTarget(root)) {
         // ONE call from the tab's root, and never one per cached folder. A
         // folder a person opened past the fetched depth keeps what it has, and

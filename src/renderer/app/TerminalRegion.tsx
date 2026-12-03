@@ -15,12 +15,26 @@
  * The band shares one hairline with the sidebar/editor/right-list headers
  * (S1). The single sanctioned interruption is the gap under the ACTIVE
  * session tab, where --bg-canvas runs through into the terminal.
+ *
+ * PHASE 378 (build/p378/SPEC.md D32, D39, D40). A tab whose project another
+ * Mac SHARED gets three differences and no others. Its bar slot draws the
+ * shared strip (../sharing/SharedStrip.tsx: Read only, Read and write, or not
+ * answering) in place of the machine bars, whose sentences are about a machine
+ * Tortie signs in to. With no session it draws its ground and offers no new
+ * session, because a shared project starts nothing on this Mac. And an ended
+ * shared session's card says it ended and offers no Restore, Restart or
+ * Remove, each a verb aimed at the other Mac. Its identity strip offers no
+ * rename; every identity strip draws who last wrote to its session (D40).
  */
 
 import React, { useEffect, useRef } from 'react';
 import type { MachineStateView } from '@shared/ipc';
 import type { Session, SessionMachine } from '@shared/types';
+import { isSharedMachineId } from '@shared/shared-projects';
 import { TerminalHost } from '../terminal';
+import { isSharedSession } from '../sharing/pane-for';
+import { SharedStrip } from '../sharing/SharedStrip';
+import { WroteMark } from './SessionStrip';
 import {
   badgeMachineOf,
   effectiveStatusOf,
@@ -103,6 +117,8 @@ export function IdentityStrip({
   // Marker suffix so the dock row's rename input (plain id) never doubles up.
   const rename = useRenameDraft(session, `strip:${session.id}`);
   const renaming = rename.renaming;
+  // PHASE 378. A shared session is renamed on the Mac that shared it, never here.
+  const shared = isSharedSession(session);
 
   return (
     <div
@@ -119,7 +135,9 @@ export function IdentityStrip({
       ) : (
         <span
           className="identity-name"
-          onDoubleClick={() => setRenaming(`strip:${session.id}`)}
+          onDoubleClick={() => {
+            if (!shared) setRenaming(`strip:${session.id}`);
+          }}
           title={session.name}
         >
           {session.name}
@@ -137,6 +155,7 @@ export function IdentityStrip({
       >
         {visual.label}
       </span>
+      <WroteMark sessionId={session.id} />
       {/* The strip has room the 24px rows do not, so here the resume state is
           words rather than a glyph — DESIGN.md §1.3's own split. */}
       {mark !== null ? (
@@ -398,6 +417,12 @@ export function RegionBars({
     given ?? silentMachines(machineStates),
     machineId
   );
+  // PHASE 378 (D39). A tab another Mac shared draws its own strip in this
+  // slot and none of the bars below: they are about machines Tortie signs in
+  // to and sessions it could restore, and this is a door that lets it read.
+  if (isSharedMachineId(machineId)) {
+    return <SharedStrip sessions={sessions} />;
+  }
   if (machineUnreachable(sessions)) {
     return (
       <UnreachableBar
@@ -590,6 +615,10 @@ export function TerminalRegion(): React.JSX.Element {
     active !== null && offersRestore && offersBareRecovery(active);
 
   const grouped = activeSurface !== null && activeSurface.isGroup;
+  // PHASE 378 (D32). A tab another Mac shared, and a shared session in front:
+  // nothing here may start, restore, restart or remove one.
+  const sharedTab = isSharedMachineId(project.machineId);
+  const sharedActive = active !== null && isSharedSession(active);
 
   // In "right" orientation this region still owns its band slice, and it
   // renders in EVERY state (zero sessions included) so the S1 hairline never
@@ -612,7 +641,9 @@ export function TerminalRegion(): React.JSX.Element {
       {band}
       <RegionBars sessions={projectSessions} machineId={project.machineId} />
       {projectSessions.length === 0 ? (
-        <NoSessions />
+        // PHASE 378 (D32). A shared tab with no session draws its ground: a
+        // session of a shared project starts on the Mac that shared it.
+        sharedTab ? <div className="empty" /> : <NoSessions />
       ) : grouped && activeSurface ? (
         // S4A: split group — every leaf its own session, panes side by side.
         <div
@@ -650,15 +681,20 @@ export function TerminalRegion(): React.JSX.Element {
                   ? endedTitle(active)
                   : 'Ready to restore'}
             </h2>
-            <p className="empty-body">
-              {endedBodyText({
-                session: active,
-                fastDeath,
-                exited,
-                offersRestore,
-                canRestore: canRestore()
-              })}
-            </p>
+            {/* PHASE 378. A shared session's card says only that it ended:
+                every sentence below is about a verb this Mac does not offer
+                for a session on the Mac that shared it. */}
+            {sharedActive ? null : (
+              <p className="empty-body">
+                {endedBodyText({
+                  session: active,
+                  fastDeath,
+                  exited,
+                  offersRestore,
+                  canRestore: canRestore()
+                })}
+              </p>
+            )}
             {/* PHASE 119. Said only when the bare verb is on screen beside it,
                 because it is the sentence that explains that button. It names
                 no failure and it asks for nothing: the session saves its
@@ -734,7 +770,7 @@ export function TerminalRegion(): React.JSX.Element {
                   Restart
                 </button>
               ) : null}
-              {canDiscard() ? (
+              {canDiscard() && !sharedActive ? (
                 <button
                   type="button"
                   className="btn btn-secondary"
@@ -779,6 +815,7 @@ export function TerminalRegion(): React.JSX.Element {
               sessions={sessions}
               visibleSessionIds={active ? [active.id] : []}
               focusedSessionId={active?.id ?? null}
+              shared={sharedTab}
             />
           </div>
           <SplitDropOverlay rootRef={surfaceRootRef} />

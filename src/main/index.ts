@@ -130,6 +130,10 @@ import {
 // Phase 61: a Finder open may carry a file. The arrival module decides the
 // project folder for it, or refuses, and this file only logs and stores.
 import { resolveShellArrival } from './shell/arrival';
+// Phase 378: a `tortie://join` link. Its listener, its slot and its parser
+// live in ./sharing; this file registers the listener and reveals the window.
+import { installJoinLinkListener } from './sharing/arrival';
+import { isSettingsWindow } from './settings/window';
 // Phase 24: self update. The updater engine is one module, the post update
 // self check runs once per version change, and updates:state feeds the
 // Settings row. All three are wired below on normal startup paths only.
@@ -289,13 +293,19 @@ if (!harnessLaunch) {
 // `tortie .` from the shell (Phase 51)
 // ---------------------------------------------------------------------------
 //
-// THE CAP: a launch argument can open one folder as a project tab, and it
-// can do nothing else. No argument may ever select an agent, start a
-// session, or run a command — any process on the machine can invoke the
-// shim, so a shim that could start an agent would be a remote control for a
-// process the user never confirmed (refusal 8; research 48 §9.3). The
-// acceptance function drops everything beyond one absolute existing folder
-// and this helper logs one line naming what was dropped.
+// THE CAP: a launch argument or an arriving link can do ONE thing, and
+// nothing else. A launch argument can open one folder as a project tab; an
+// arriving `tortie://join` link (Phase 378, build/p378/SPEC.md D21) can fill
+// one join sheet. Neither may ever select an agent, start a session, or run a
+// command — any process on the machine can invoke the shim or fire a link, so
+// either one that could start an agent would be a remote control for a
+// process the user never confirmed (refusal 8; research 48 §9.3). A link may
+// not even be SENT before he presses Join, not so much as a DNS lookup,
+// because a lookup would tell the link's author it was opened (research 148
+// §4.1); before Join it opens no project and writes nothing. The acceptance
+// function drops everything beyond one absolute existing folder and this
+// helper logs one line naming what was dropped; the link's own rules live in
+// ./sharing/arrival.ts and ./sharing/link.ts.
 
 /** Accept at most one folder from launch arguments; true when one was set. */
 function noteShellOpenArgs(rawArgs: string[]): boolean {
@@ -366,6 +376,21 @@ app.on('will-finish-launching', () => {
     if (!app.isReady()) return;
     showAppWindow();
     nudgeRenderer();
+  });
+  // Phase 378 (build/p378/SPEC.md D19 to D22): the `tortie://join` link. Here,
+  // beside open-file and for the same reason: a link that LAUNCHED Tortie
+  // arrives before ready, so a listener added any later misses it. The
+  // handler's first statement is preventDefault and its second checks the
+  // scheme, because Electron hands this event every GURL of any scheme; only
+  // `join` is acted on, into a slot of its own whose first link stays while
+  // its sheet is open. An arrival brings the window forward through
+  // revealAppWindow below, never app.focus({ steal: true }), so a page or an
+  // agent firing a link while he types cannot take the keyboard by force.
+  // THE CAP above holds: a link fills one sheet and does nothing else.
+  installJoinLinkListener(app, {
+    ready: () => app.isReady(),
+    quitting: () => appLifecycleState() === 'quitting',
+    reveal: revealAppWindow
   });
 });
 
@@ -479,6 +504,36 @@ function showAppWindow(): void {
   win.show();
   win.focus();
   app.focus({ steal: true });
+}
+
+/**
+ * Bring the app window forward for an arriving `tortie://join` link (Phase
+ * 378, build/p378/SPEC.md D22; research 148 §4.1). An arrival can be fired by
+ * anything (a page, an agent's `open`, another app that claims the scheme)
+ * while he types somewhere else, so this NEVER calls app.focus({ steal: true })
+ * and never `show()`s an already visible window: a window that is not visible
+ * is shown without activating the app, and then focus is asked for, which
+ * macOS grants only when the app in front lets it go. The join sheet itself
+ * has no default button and Join is inert for a moment after it draws (D23),
+ * so a Return he meant for another app that lands on the sheet as it appears
+ * presses nothing.
+ *
+ * It BUILDS NO WINDOW. Before the window exists (a cold launch, or the moments
+ * of startup before createWindow) the link waits in its slot and the window
+ * pulls it when it loads; during a quit the link is dropped (stated, D20).
+ * In a harness launch, whose window the dispatch made, the first window that
+ * is not Settings is the app's. showAppWindow above is unchanged for its own
+ * callers.
+ */
+function revealAppWindow(): void {
+  const win =
+    mainWindow !== null && !mainWindow.isDestroyed()
+      ? mainWindow
+      : (BrowserWindow.getAllWindows().find((w) => !w.isDestroyed() && !isSettingsWindow(w)) ?? null);
+  if (win === null) return;
+  if (win.isMinimized()) win.restore();
+  if (!win.isVisible()) win.showInactive();
+  win.focus();
 }
 
 // ---------------------------------------------------------------------------

@@ -81,6 +81,12 @@ import {
   showSearchAction,
   showViewAction
 } from './shell-actions';
+// Phase 378. File > Share Project… and File > Join a Shared Project….
+import { isLocalTarget, targetOfProject } from '@shared/workspace-target';
+import { isSharedProject, openShareSheet } from '../state/sharing-slice';
+import { isSharedMachineId } from '@shared/shared-projects';
+import { JOIN_UNSUPPORTED, NO_NEW_SESSION_HERE, SHARE_NEEDS_LOCAL } from '../sharing/sharing-copy';
+import { joinSharedAction } from './project-menu';
 
 // ---------------------------------------------------------------------------
 // Native menu actions (src/main/menu.ts → EVT_MENU_ACTION → here). Each case
@@ -195,6 +201,10 @@ export function runMenuAction(action: AnyMenuActionWithProjects): void {
       if (sheetOpen) return;
       if (s.projects.length === 0) {
         s.toast('info', `Open a project first (${keyDisplay('project.open')})`);
+      } else if (isSharedMachineId(s.projects.find((p) => p.id === s.activeProjectId)?.machineId)) {
+        // PHASE 378 (build/p378/SPEC.md D32). A joined project's sessions
+        // start on the Mac that shared it; main would refuse the create.
+        s.toast('info', NO_NEW_SESSION_HERE);
       } else if (s.bootBlock === null) {
         s.setCreateOpen(true);
       }
@@ -284,6 +294,30 @@ export function runMenuAction(action: AnyMenuActionWithProjects): void {
       const clone = cloneAction();
       if (clone === undefined) s.toast('info', 'This build cannot clone repositories.');
       else clone();
+      return;
+    }
+    // PHASE 378 (build/p378/SPEC.md §9). File > Share Project…. Main builds the
+    // row and cannot know which tab is in front, so the row is always there
+    // and ANSWERS: the share sheet for a project whose folder is on this Mac,
+    // and one sentence for anything else, as Edit's Format rows answer. The
+    // sheet sends nothing and mints nothing until its own Make link press.
+    case 'share-project': {
+      if (sheetOpen) return;
+      const project = s.activeProject();
+      if (project === null || isSharedProject(project) || !isLocalTarget(targetOfProject(project))) {
+        s.toast('info', SHARE_NEEDS_LOCAL);
+        return;
+      }
+      openShareSheet(project.path, project.name);
+      return;
+    }
+    // PHASE 378 (D27). File > Join a Shared Project…: the join sheet with an
+    // empty field for a pasted link. It sends nothing until Join.
+    case 'join-shared-project': {
+      if (sheetOpen) return;
+      const join = joinSharedAction();
+      if (join === undefined) s.toast('info', JOIN_UNSUPPORTED);
+      else join();
       return;
     }
     case 'close-project': {

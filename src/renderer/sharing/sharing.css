@@ -1,0 +1,313 @@
+/*
+ * Shared Projects' own surfaces (Phase 378, build/p378/SPEC.md §5, D42 to
+ * D45), colocated with the sheets that draw them.
+ *
+ * Every colour and every measure is a token (src/renderer/styles/tokens.css).
+ * The sheet chrome is S6's (`.modal-scrim`, `.modal`, `.modal-title`,
+ * `.modal-actions`, `.field`, in styles/app.css, which both windows load
+ * through globals.css), and the step rows are the Phone page's own
+ * (`.phone-step*`, settings/phone-section.css), so nothing here restates
+ * either. What is here is what only these surfaces draw: the glyph line, the
+ * rows a link fills, the running row's turn, the Shared with section in the
+ * dock and the mark in his session's header.
+ *
+ * WRITTEN `.modal.sharing-sheet`, NEVER `.sharing-sheet`, for the reason
+ * settings/env-picker.css records: it must outrank `.modal`'s own rules
+ * whatever order the bundler emits the two stylesheets in.
+ */
+
+.modal.sharing-sheet {
+  width: min(480px, calc(100vw - var(--space-9)));
+}
+
+/* --------------------------------------------------------- the glyph line */
+
+/* Claude Code's mark, then one line: what is shared, said once (his ask that
+   an icon say these are Claude Code sessions only). */
+.sharing-glyph-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-base);
+  line-height: var(--lh-base);
+  color: var(--text-secondary);
+}
+
+.sharing-glyph-line > .sharing-glyph {
+  flex: 0 0 auto;
+  margin-top: var(--space-1);
+  color: var(--text-secondary);
+}
+
+.sharing-glyph-line > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* One sentence in place of the rows: a refusal, or the door that is off. */
+.sharing-sentence {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-base);
+  line-height: var(--lh-base);
+  color: var(--text-primary);
+}
+
+/* ------------------------------------------------------------- the steps */
+
+/* The Phone page's step rows (phone-section.css) in a card of their own,
+   because these sheets are not inside a Settings card. */
+.sharing-steps {
+  --phone-step-mark: var(--space-6);
+  margin: 0 0 var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+}
+
+.sharing-steps > .phone-step + .phone-step {
+  border-top: 1px solid var(--border);
+}
+
+.sharing-steps .phone-step-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The running row's turn, in the slot the number and the check share. The
+   house's 1.5px ring, as the Settings spinner draws it. */
+.sharing-spin {
+  flex: 0 0 var(--icon-sm);
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  margin: 0 calc((var(--phone-step-mark) - var(--icon-sm)) / 2);
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  border-top-color: var(--accent);
+  animation: sharing-spin 0.8s linear infinite;
+}
+
+@keyframes sharing-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sharing-spin {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------ the link */
+
+.sharing-link-field .input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sharing-copy {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The door's other lines, shut at rest (D42), in the Phone page's mono. */
+.sharing-details {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-sm);
+  line-height: var(--lh-sm);
+  color: var(--text-secondary);
+}
+
+.sharing-details > summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.sharing-lines {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sharing-lines > li {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--lh-sm);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* The raise: the device's line as Read and write would read it (D16). */
+.modal.sharing-raise {
+  width: min(420px, calc(100vw - var(--space-9)));
+}
+
+.sharing-raise-line {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-base);
+  line-height: var(--lh-base);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------- what a link names */
+
+.sharing-rows {
+  margin: 0 0 var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+}
+
+.sharing-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-5);
+  min-height: 36px;
+  padding: var(--space-3) var(--space-5);
+}
+
+.sharing-row + .sharing-row {
+  border-top: 1px solid var(--border);
+}
+
+.sharing-row > dt {
+  flex: 0 0 auto;
+  font-size: var(--text-base);
+  color: var(--text-primary);
+}
+
+.sharing-row > dd {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  text-align: right;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* --------------------------------------- Shared with, in his session list */
+
+/* Under the sessions, set apart by one hairline; the heading is the dock
+   band's own small capitals (D44). */
+.dock-shared {
+  flex: 0 0 auto;
+  margin: 0 var(--space-2);
+  padding: var(--space-3) 0 var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.dock-shared-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 24px;
+  padding: 0 var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--lh-xs);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--track-caps);
+  user-select: none;
+}
+
+.dock-shared-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dock-shared-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 24px;
+  padding: 0 var(--space-4);
+  border-radius: var(--r-md);
+  cursor: default;
+}
+
+.dock-shared-row:hover {
+  background: var(--bg-raised);
+}
+
+.dock-shared-row > .codicon {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+}
+
+.dock-shared-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text-base);
+  color: var(--text-primary);
+}
+
+/* The level, a tinted outline as the machine badge is: identity, never a
+   second status beside the dot. */
+.dock-shared-level {
+  flex: 0 0 auto;
+  height: 16px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--success);
+  border-radius: var(--r-sm);
+  color: var(--success);
+  font-size: var(--text-2xs);
+  line-height: 14px;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* ------------------------------------------------- the mark in his header */
+
+/* `<label> wrote 18:31` (D40): who typed into this session from another Mac,
+   and when. An outline in the accent, so it reads as a fact about the session
+   and never as its status, which is the dot's alone. */
+.wrote-mark {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 160px;
+  height: 16px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  color: var(--accent-text);
+  font-size: var(--text-2xs);
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+
+/* ----------------------------------------- Settings, Shared Projects (D45) */
+
+.set-shared-glyph {
+  margin: calc(-1 * var(--space-4)) 0 var(--space-6);
+}
+
+.set-shared-actions {
+  margin-left: auto;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.set-shared-invite {
+  margin: 0 0 var(--space-6);
+}

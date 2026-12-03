@@ -37,7 +37,7 @@ describe('the Settings rail', () => {
     expect(ids).not.toContain('usage');
   });
 
-  it('draws the eleven sections in this order', () => {
+  it('draws the twelve sections in this order', () => {
     // A new section is appended BEFORE diagnostics. Change this list in the
     // same commit that changes the rail, and keep diagnostics last.
     expect(ids).toEqual([
@@ -54,11 +54,26 @@ describe('the Settings rail', () => {
       'arch',
       // Phase 316.1 appended this one before diagnostics.
       'phone',
+      // Phase 378 appended this one before diagnostics, directly after Phone.
+      'shared-projects',
       // Phase 181 appended a `usage` section here. Phase 181.1 removed it the
       // next day: the meters are a group inside Agents now, and no rail row,
       // menu row or chord names a Usage page any more.
       'diagnostics'
     ]);
+  });
+
+  // S4: Phase 378's page, after Phone and before Diagnostics, named as its
+  // menus name it and wearing a glyph no other rail row wears.
+  it('S4: puts Shared Projects directly after Phone, with Diagnostics still last', () => {
+    const at = ids.indexOf('shared-projects');
+    expect(at).toBe(ids.indexOf('phone') + 1);
+    expect(ids[at + 1]).toBe('diagnostics');
+    const row = SECTIONS[at];
+    expect(row?.label).toBe('Shared Projects');
+    expect(row?.icon).toEqual({ codicon: 'organization' });
+    const others = SECTIONS.filter((s) => s.id !== 'shared-projects').map((s) => JSON.stringify(s.icon));
+    expect(others).not.toContain(JSON.stringify({ codicon: 'organization' }));
   });
 });
 
@@ -68,6 +83,12 @@ describe('the Settings rail', () => {
 describe('the Settings rail, opened at a section', () => {
   it('opens Phone at #phone', () => {
     expect(sectionFromHash('#phone')).toBe('phone');
+  });
+
+  it('S4: opens Shared Projects at its own id and nothing like it', () => {
+    expect(sectionFromHash('#shared-projects')).toBe('shared-projects');
+    expect(sectionFromHash('#Shared-Projects')).toBeNull();
+    expect(sectionFromHash('#shared')).toBeNull();
   });
 
   it('reads every rail id and nothing else', () => {

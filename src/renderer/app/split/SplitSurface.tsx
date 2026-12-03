@@ -9,11 +9,25 @@
  *
  * Copy rule (DESIGN.md §7): the user-facing noun is "split" — "pane" never
  * appears in a rendered string.
+ *
+ * PHASE 378 (build/p378/SPEC.md D32, D35). A leaf is drawn by `PaneFor`, the
+ * one switch that draws a session another Mac SHARED from its door's grid and
+ * every other session in `TerminalPane` as before. A shared leaf's header
+ * offers no rename (a double click does nothing) and its × is not drawn
+ * (`EndSessionButton` draws nothing for it); an ended shared leaf says it
+ * ended and offers no Restore, Restart or Remove, because none of them is a
+ * verb this Mac may aim at the other one. Splitting and moving a shared leaf
+ * stay: they are this window's layout, not the session's. And every leaf's
+ * header draws `WroteMark` beside its status (D40): on the Mac that shared a
+ * project, who last wrote to that session from the Mac that joined, and when.
  */
 
 import React, { useState } from 'react';
 import type { Session } from '@shared/types';
-import { TerminalPane } from '../../terminal';
+import { isSharedSession, PaneFor } from '../../sharing/pane-for';
+// PHASE 378 (D40). Who wrote to this session from another Mac, and when: the
+// one component every header that names a session draws (../SessionStrip.tsx).
+import { WroteMark } from '../SessionStrip';
 import { effectiveStatusOf, useApp } from '../../state/store';
 import { useLayout } from '../../state/layout';
 import type { Surface } from '../../state/layout';
@@ -70,6 +84,8 @@ function SplitHeader({
   const ended = status === 'exited' || status === 'restorable';
   const rename = useRenameDraft(session);
   const renaming = rename.renaming;
+  // PHASE 378. A shared session is renamed on the Mac that shared it, never here.
+  const shared = isSharedSession(session);
 
   return (
     <div
@@ -104,7 +120,9 @@ function SplitHeader({
         // selects. This is the same shape a strip tab and a dock row use.
         if (!focused) selectLeaf(projectPath, session.id);
       }}
-      onDoubleClick={() => setRenaming(session.id)}
+      onDoubleClick={() => {
+        if (!shared) setRenaming(session.id);
+      }}
       onContextMenu={(e) => {
         e.preventDefault();
         setMenu({
@@ -141,6 +159,7 @@ function SplitHeader({
         title={visual.label}
         aria-label={sessionAriaLabel(session, visual)}
       />
+      <WroteMark sessionId={session.id} />
       {status === 'restorable' ? <SavedMark className="split-saved" /> : null}
       <span className="split-header-spacer" />
       <EndSessionButton session={session} ended={ended} className="split-close" />
@@ -178,6 +197,21 @@ export function splitLeafOffersRestart(
 }
 
 function SplitPaneState({ session }: { session: Session }): React.JSX.Element {
+  // PHASE 378 (D32). An ended shared leaf says it ended and offers nothing:
+  // Restore, Restart and Remove are each a verb aimed at the other Mac.
+  if (isSharedSession(session)) {
+    return (
+      <div className="split-state">
+        <div className="split-state-head">
+          <div className="split-state-title">{endedTitle(session)}</div>
+        </div>
+      </div>
+    );
+  }
+  return <SplitPaneStateHere session={session} />;
+}
+
+function SplitPaneStateHere({ session }: { session: Session }): React.JSX.Element {
   const restartSession = useApp((s) => s.restartSession);
   const removeSession = useApp((s) => s.removeSession);
   const canDiscard = useApp((s) => s.canDiscard);
@@ -395,11 +429,7 @@ function SplitNodeView({
           {ended ? (
             <SplitPaneState session={session} />
           ) : (
-            <TerminalPane
-              sessionId={session.id}
-              status={session.status}
-              focused={focused}
-            />
+            <PaneFor session={session} focused={focused} />
           )}
         </div>
       </section>

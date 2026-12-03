@@ -75,6 +75,13 @@
  * including the ones on screen, exactly as the session strip's does; ⌘1…⌘9 and
  * ⌃Tab reach a scrolled-out tab and the selection effect below scrolls it into
  * view.
+ *
+ * PHASE 378 (build/p378/SPEC.md §9, D30). A tab's own menu offers Share
+ * Project… above Close project, for a project whose folder is on THIS Mac and
+ * no other: a folder on another machine, or a project this Mac joined, is not
+ * his to share from here. And a tab on a project this Mac JOINED wears the
+ * owner's Mac as its badge, read through `useTabMachineOf` (./ProjectRail.tsx
+ * reads the same one), because that project is in no machine list.
  */
 
 import React, {
@@ -112,7 +119,53 @@ import {
   SWITCH_PROJECT
 } from './projects-position';
 import { ProjectsPositionButton } from './ProjectsPositionButton';
+// Phase 378. Share Project… on a tab's menu, and a joined tab's badge.
+import { isLocalTarget, targetOfProject } from '@shared/workspace-target';
+import type { Project } from '@shared/types';
+import { remoteTabTooltip } from '../machines/project-tab';
+import {
+  isSharedProject,
+  openShareSheet,
+  sharedTabMachine,
+  useSharing
+} from '../state/sharing-slice';
+import { MENU_SHARE_PROJECT } from '../sharing/sharing-copy';
 import './project-rail.css';
+
+/**
+ * A tab's own native menu (Phase 378, §9): Share Project… above Close project
+ * for a project on this Mac; Close project alone for any other. Exported so
+ * the rail draws the same rows and a test can read them without a window.
+ */
+export function projectTabMenuItems(
+  project: Project,
+  close: (projectId: string) => void
+): MenuItemSpec[] {
+  const rows: MenuItemSpec[] = [];
+  if (isLocalTarget(targetOfProject(project)) && !isSharedProject(project)) {
+    rows.push({ label: MENU_SHARE_PROJECT, run: () => openShareSheet(project.path, project.name) });
+  }
+  rows.push({ label: 'Close project', ...menuGlyph('close'), run: () => close(project.id) });
+  return rows;
+}
+
+/**
+ * The badge and the tooltip a tab wears (Phase 378). A project this Mac
+ * joined is in no machine list, so `useProjectTabs` cannot name its Mac; the
+ * owner's Mac as the link named it is read here instead, the one place both
+ * project surfaces ask. Every other tab keeps what `useProjectTabs` gave it.
+ */
+export function useTabMachineOf(): (data: TabData) => { machine: TabData['machine']; title: string } {
+  const sessions = useApp((s) => s.sessions);
+  const joins = useSharing((s) => s.joins);
+  return (data) => {
+    if (!isSharedProject(data.project)) return { machine: data.machine, title: data.title };
+    const machine = sharedTabMachine(data.project, sessions, joins);
+    return machine === null
+      ? { machine: null, title: data.project.path }
+      : { machine, title: remoteTabTooltip(data.project.name, data.project.path, machine.label) };
+  };
+}
 
 function ProjectTab({
   data,
@@ -133,7 +186,9 @@ function ProjectTab({
   /** A tab drag started/ended (suppresses the ⌘ hint). */
   onDragState: (dragging: boolean) => void;
 }): React.JSX.Element {
-  const { project, dot, attentionCount, machine, title } = data;
+  const { project, dot, attentionCount } = data;
+  // PHASE 378. A joined tab's badge is the owner's Mac (`useTabMachineOf`).
+  const { machine, title } = useTabMachineOf()(data);
   const setActiveProject = useApp((s) => s.setActiveProject);
   const closeProject = useApp((s) => s.closeProject);
   const moveProjectToIndex = useApp((s) => s.moveProjectToIndex);
@@ -203,13 +258,8 @@ function ProjectTab({
         setMenu({
           x: e.clientX,
           y: e.clientY,
-          items: [
-            {
-              label: 'Close project',
-              ...menuGlyph('close'),
-              run: () => closeProject(project.id)
-            }
-          ]
+          // Phase 378: Share Project… above Close project, on this Mac only.
+          items: projectTabMenuItems(project, closeProject)
         });
       }}
     >
@@ -361,8 +411,10 @@ function CollapsedProjectChip({
 }): React.JSX.Element | null {
   const setActiveProject = useApp((s) => s.setActiveProject);
   const setMenu = useApp((s) => s.setMenu);
+  const tabMachineOf = useTabMachineOf();
   const active = tabs.find((t) => t.project.id === activeProjectId) ?? tabs[0];
   if (active === undefined) return null;
+  const activeMachine = tabMachineOf(active).machine;
 
   return (
     <button
@@ -386,8 +438,8 @@ function CollapsedProjectChip({
       <span className="prail-name">
         {truncateMiddle(active.project.name, 24)}
       </span>
-      {active.machine !== null ? (
-        <MachineBadge machine={active.machine} className="ptab-machine" />
+      {activeMachine !== null ? (
+        <MachineBadge machine={activeMachine} className="ptab-machine" />
       ) : null}
       {active.attentionCount > 0 ? (
         <span className="badge-attention num">{active.attentionCount}</span>

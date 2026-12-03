@@ -135,7 +135,21 @@ import { beginPhoneAlertsShutdown, createPhoneAlerts, joinPhoneAlerts } from './
 // PHASE 330: the Funnel child that publishes the door. Two lines in the
 // ordered disposer below, beside the door's own.
 import { beginFunnelShutdown, joinFunnel } from './pocket/funnel';
-import { PocketHost, registerPocketIpc } from './pocket/ipc';
+import { PocketHost, registerPocketIpc, type PocketSharingPort } from './pocket/ipc';
+// PHASE 378: Shared Projects. The ONE `sharing:*` registrar, the link slot's
+// one reader of this Mac's own public name, the joined projects' reads
+// (started here and stopped in the ordered disposer below), and the filters
+// that keep a joined project's sessions out of everything this Mac's own door,
+// alerts, start and logins read (build/p378/SPEC.md D30).
+import { setJoinLinkReaders } from './sharing/arrival';
+import { broadcastSharing, registerSharingIpc } from './sharing/ipc';
+import {
+  disposeSharedProjects,
+  ownSessionsOf,
+  startSharedProjects,
+  withoutSharedCore,
+  withoutSharedFacts
+} from './sharing/sessions';
 // PHASE 317: the phone's End, implemented once outside the door's domain and
 // handed to it, beside the facts the rows carry its offer from.
 import { createPocketWrites } from './sessions/pocket-writes';
@@ -211,6 +225,9 @@ let pocketHost: PocketHost | null = null;
 
 /** The wake record the door's rows read (Phase 314's `WakeMark`), disposed at quit. */
 let pocketWakes: WakeMark | null = null;
+
+/** PHASE 378. The sharing broadcasts' unsubscribe, called on the disposer's synchronous lines. */
+let stopSharingBroadcasts: (() => void) | null = null;
 
 /** Resolves once any window exists: at once when one already does. */
 function firstWindow(): Promise<void> {
@@ -342,7 +359,9 @@ export function installMainCapabilities(
   setLiveSessionsProbe(async () => {
     const core = await getGmuxCore();
     const out: LiveSession[] = [];
-    for (const session of core.listSessions()) {
+    // PHASE 378. A session of a project this Mac joined runs on its owner's Mac
+    // under his sign in, never under one of this Mac's logins.
+    for (const session of ownSessionsOf(core.listSessions())) {
       if (FINISHED_SESSION_STATES.has(session.status)) continue;
       const provider = loginProviderForAgent(session.agent);
       if (provider === null) continue;
@@ -472,7 +491,9 @@ export function installMainCapabilities(
   // `sessionsKey` to the facts as `start`, asked with whether a person allowed
   // the route, so the Sessions answer says `waiting` until the Allow that names
   // it. Each handed as an arrow.
-  const pocketStart = createPocketStart({ core: () => pocketCore });
+  // PHASE 378 (D30): over this Mac's own projects and sessions only, so a
+  // phone is never offered a project this Mac joined.
+  const pocketStart = createPocketStart({ core: () => withoutSharedCore(pocketCore) });
   // PHASE 317: the phone's End. ONE implementation, over the same core the
   // facts read, asking both gates the Mac's End asks; it reaches the verb only
   // through the `PocketWrites` the door is handed, and the rows carry its offer
@@ -489,7 +510,12 @@ export function installMainCapabilities(
     // own, and so (Phase 349) is Rename, over the core's own renameSession.
     paste: { paste: (input, still) => screenPaste.paste(input, still) }
   });
-  const facts = createPocketFacts({
+  // PHASE 378 (D30): THIS MAC'S DOOR NEVER ANSWERS WITH ANOTHER MAC'S
+  // SESSIONS. The facts list this Mac's own sessions and projects alone
+  // (`withoutSharedFacts`), so neither a route nor an alert (the alerts' rows
+  // are the door's own `/v1/blocked`) names a session of a project this Mac
+  // joined: his door allowed THIS Mac to read it, not this Mac's phone.
+  const facts = withoutSharedFacts(createPocketFacts({
     core: () => pocketCore,
     overview: {
       manifest: async () => (await getGmuxCore()).manifest,
@@ -515,7 +541,7 @@ export function installMainCapabilities(
     // neither.
     renameOffer: (session) => pocketHost?.renameAllowed() === true && pocketWrites.renameOffer(session),
     renames: () => pocketHost?.renameAllowed() === true
-  });
+  }));
   // PHASE 316.5: the phone alerts. The engine's rows are the door's own
   // `/v1/blocked` rows from the same stateless composer over the same facts,
   // so an alert and the phone's list cannot disagree. NOTHING IS COMPOSED
@@ -543,6 +569,22 @@ export function installMainCapabilities(
   void pocketHost.openAtLaunch();
   // Asked once here, and again on every change the door broadcasts.
   alerts.rearm();
+  // PHASE 378 (build/p378/SPEC.md §6.1, §6.3): Shared Projects, ONE registrar
+  // for both halves. On the Mac that owns the sessions, his presses are handed
+  // to the door's host as `PocketSharingPort` and to nothing else; on the Mac
+  // that joins, the link slot, the join and the shared sessions are
+  // `./sharing/`'s. The joined projects are read from their sealed file and
+  // each OPEN one asks its owner's door for its list (one read at a time, a
+  // few seconds apart), which starts no process: a join is a press, and
+  // nothing here dials before one was made. This Mac's own public name is the
+  // one thing both the slot and the join read of the door, so a link to this
+  // Mac's own door is refused rather than spent on itself (D28).
+  const sharingOwner = (): PocketSharingPort | null => pocketHost;
+  const ownPublicName = (): string | null => pocketHost?.ownPublicName() ?? null;
+  registerSharingIpc(ipcMain, { owner: sharingOwner });
+  stopSharingBroadcasts = broadcastSharing({ owner: sharingOwner });
+  setJoinLinkReaders({ ownPublicName });
+  startSharedProjects({ ownPublicName });
   // Phase 72: start keeping a copy of what sessions on other machines print.
   // It arms one timer and one subscription, and it reads nothing until a
   // machine has a live connection and rows on it, so a person with no machines
@@ -762,6 +804,14 @@ export async function disposeMainCapabilities(): Promise<MainDisposeOutcome> {
   // It opens nothing, ends nothing and cannot throw; calling it twice is
   // calling it once.
   beginPocketShutdown();
+  // PHASE 378. And Shared Projects', on the same synchronous line: every read
+  // of a joined project's owner door stops, every line to one is closed and a
+  // Join in flight is told to stop, before anything is awaited. Nothing is
+  // written and nothing is sent to any Mac. Cannot throw; calling it twice is
+  // calling it once.
+  stopSharingBroadcasts?.();
+  stopSharingBroadcasts = null;
+  disposeSharedProjects();
   // PHASE 330. And the Funnel child's, on the same synchronous line: no new
   // child starts, every restart timer is cleared, and a start waiting on
   // Tailscale's approval stops waiting. It ends nothing; `joinFunnel()` below

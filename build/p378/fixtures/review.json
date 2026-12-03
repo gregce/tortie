@@ -1,0 +1,2397 @@
+{
+ "about": "probe:p378's RECORDED readings, for the probe review (build/p378/probe-p378.mjs --grader-self-test grades every case): the integrator's fourth app run of 2026-12-02, its readings verbatim but for the scratch world's paths, made up here, and his shell history's sizes and times, made-up numbers. Each case applies its ops to a copy of one arm's reading. The liveness readings the review added (sharingBridge, confirmCounterLive, hooksLive, via, httpLive, ipcLive, say.offered, the search's four controls, socketsRead, protocolRead) were not in that run, so each arm's raw reading reads UNREADABLE where they are needed and the cases that grade it whole add them.",
+ "cases": 78,
+ "recorded": {
+  "PA": {
+   "paired": true,
+   "ids": {
+    "std": "daf637a1-7911-4b95-9f76-258a02a4e6b3",
+    "rec": "21fea117-9e73-498f-9231-2611ef1c626c",
+    "two": "8207e17f-6221-4c84-990b-611a064799ff",
+    "shell": "8f591ef0-73eb-4a9d-b729-d0bf0060fa73"
+   },
+   "hellos": {
+    "std": true,
+    "two": true,
+    "rec": true
+   },
+   "reads": {
+    "blocked": {
+     "status": 200,
+     "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511229,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511268,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511318,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511198,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796248518872,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+    },
+    "sessions": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248518876,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+    },
+    "sessions all": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248518915,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+    },
+    "sessions agent=claude": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248518951,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+    },
+    "session shell": {
+     "status": 200,
+     "body": "{\"session\":{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511318,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p378-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796248518955}"
+    }
+   },
+   "screen": {
+    "status": 200,
+    "rows": [
+     "p378 $"
+    ],
+    "capture": [
+     "p378 $",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "keys": {
+    "status": 200,
+    "outcome": "done",
+    "body": "{\"verb\":\"keys\",\"write\":\"2a41e0b573baa6ef5f44ee5db438f192\",\"outcome\":\"done\",\"reason\":null,\"sentence\":null}",
+    "write": "2a41e0b573baa6ef5f44ee5db438f192",
+    "capture": [
+     "p378 $ # p378",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "captureHas": true
+   },
+   "unknown": {
+    "GET /v1/session unknown": {
+     "status": 404,
+     "body": ""
+    },
+    "GET /v1/screen unknown": {
+     "status": 404,
+     "body": ""
+    },
+    "POST /v1/choose unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"choose\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/say unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"say\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/keys unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"keys\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/paste unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"paste\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    }
+   }
+  },
+  "H0": {
+   "presses": 0,
+   "atLaunch": {
+    "confirmState": "confirmed",
+    "state": "listening"
+   },
+   "reads": {
+    "blocked": {
+     "status": 200,
+     "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511268,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511318,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511229,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511198,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796248526067,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+    },
+    "sessions": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248526073,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+    },
+    "sessions all": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248526082,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+    },
+    "sessions agent=claude": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248526086,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+    },
+    "session shell": {
+     "status": 200,
+     "body": "{\"session\":{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511318,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p378-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796248526091}"
+    }
+   },
+   "screen": {
+    "status": 200,
+    "rows": [
+     "p378 $"
+    ],
+    "capture": [
+     "p378 $",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "keys": {
+    "status": 200,
+    "outcome": "done",
+    "body": "{\"verb\":\"keys\",\"write\":\"e3773cf54f24d6f38a3d29e7946cc599\",\"outcome\":\"done\",\"reason\":null,\"sentence\":null}",
+    "write": "e3773cf54f24d6f38a3d29e7946cc599",
+    "capture": [
+     "p378 $ # p378",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "captureHas": true
+   },
+   "unknown": {
+    "GET /v1/session unknown": {
+     "status": 404,
+     "body": ""
+    },
+    "GET /v1/screen unknown": {
+     "status": 404,
+     "body": ""
+    },
+    "POST /v1/choose unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"choose\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/say unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"say\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/keys unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"keys\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/paste unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"paste\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    }
+   },
+   "parent": {
+    "reads": {
+     "blocked": {
+      "status": 200,
+      "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511229,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511268,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511318,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511198,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796248518872,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+     },
+     "sessions": {
+      "status": 200,
+      "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248518876,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+     },
+     "sessions all": {
+      "status": 200,
+      "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248518915,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+     },
+     "sessions agent=claude": {
+      "status": 200,
+      "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248518951,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+     },
+     "session shell": {
+      "status": 200,
+      "body": "{\"session\":{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511318,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p378-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796248518955}"
+     }
+    },
+    "unknown": {
+     "GET /v1/session unknown": {
+      "status": 404,
+      "body": ""
+     },
+     "GET /v1/screen unknown": {
+      "status": 404,
+      "body": ""
+     },
+     "POST /v1/choose unknown": {
+      "status": 200,
+      "body": "{\"verb\":\"choose\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     },
+     "POST /v1/say unknown": {
+      "status": 200,
+      "body": "{\"verb\":\"say\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     },
+     "POST /v1/keys unknown": {
+      "status": 200,
+      "body": "{\"verb\":\"keys\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     },
+     "POST /v1/paste unknown": {
+      "status": 200,
+      "body": "{\"verb\":\"paste\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     }
+    },
+    "keys": {
+     "body": "{\"verb\":\"keys\",\"write\":\"2a41e0b573baa6ef5f44ee5db438f192\",\"outcome\":\"done\",\"reason\":null,\"sentence\":null}",
+     "write": "2a41e0b573baa6ef5f44ee5db438f192"
+    }
+   }
+  },
+  "SH": {
+   "menuItem": true,
+   "folder": "/Users/someone/p378/p1",
+   "pressedAt": 1796248529140,
+   "before": {
+    "title": true,
+    "line": "Lets the first Mac that opens your link before Thu 16:55 read your Claude Code sessions of p1 (/Users/someone/p378/p1).",
+    "words": 31,
+    "reachable": true,
+    "makeLink": true,
+    "cancel": true,
+    "copy": false,
+    "cancelInvite": false,
+    "done": false,
+    "inviteLink": false
+   },
+   "after": {
+    "title": true,
+    "line": "Lets the first Mac that opens your link before Thu 16:55 read your Claude Code sessions of p1 (/Users/someone/p378/p1).",
+    "words": 34,
+    "reachable": true,
+    "makeLink": false,
+    "cancel": false,
+    "copy": true,
+    "cancelInvite": true,
+    "done": true,
+    "inviteLink": true
+   },
+   "expectLine": "Lets the first Mac that opens your link before Thu 16:55 read your Claude Code sessions of p1 (/Users/someone/p378/p1).",
+   "returnMadeLink": false,
+   "link": {
+    "ok": true,
+    "why": "",
+    "host": "p378-owner.tail00000.ts.net",
+    "port": 10000,
+    "name": "p1",
+    "from": "p378-owner",
+    "end": 1796334900000,
+    "fpIsDoor": true,
+    "keys": [
+     "v",
+     "h",
+     "p",
+     "fp",
+     "dk",
+     "dx",
+     "ps",
+     "n",
+     "e"
+    ],
+    "sha": "2003ae7982e24e88f7d3519be3c73cba4be10000f89cbccc98c14b62194880ad"
+   },
+   "invites": [
+    {
+     "folder": "/Users/someone/p378/p1",
+     "end": 1796334900000,
+     "name": "p1"
+    }
+   ],
+   "door": {
+    "before": {
+     "confirmState": "confirmed",
+     "state": "listening",
+     "hash": "02951cbe08b83a9689d99eecaff5e691f1d3506dd74d1952c464b11a5013fe8a"
+    },
+    "after": {
+     "confirmState": "confirmed",
+     "state": "listening",
+     "hash": "ca01bd2eb31c35ecdad40c4b1b5ae3552b82362310c210f9a46d7b9f02f3ee4b"
+    },
+    "recordMoved": true
+   }
+  },
+  "LK": {
+   "cold": {
+    "emitted": true,
+    "readyAtEmit": false,
+    "prevented": true,
+    "sheet": {
+     "project": true,
+     "from": true,
+     "youGet": true,
+     "claudeOnly": true,
+     "join": true,
+     "cancel": true,
+     "words": 21
+    },
+    "projects": 0,
+    "sessions": 0,
+    "sharedStore": false
+   },
+   "warm": {
+    "emitted": true,
+    "prevented": true,
+    "sheet": {
+     "project": true,
+     "from": true,
+     "youGet": true,
+     "claudeOnly": true,
+     "join": true,
+     "cancel": true,
+     "words": 21
+    },
+    "projectsSame": true,
+    "sessionsSame": true,
+    "storesSame": true,
+    "storesMoved": []
+   },
+   "relayConns": 0,
+   "dnsQuestions": 0,
+   "net": {
+    "toDoor": 0,
+    "tsLookups": 0,
+    "requests": 0
+   },
+   "logLeaks": 0,
+   "focusSteals": 0,
+   "returnPress": {
+    "joinCalls": 0,
+    "sheetOpen": true,
+    "relayConns": 0
+   },
+   "preloadErrors": []
+  },
+  "JN": {
+   "pairs": {
+    "requests": 1,
+    "answers": [
+     "allowed"
+    ]
+   },
+   "tab": {
+    "projects": 1,
+    "machineShared": true,
+    "names": [
+     "p378-rec",
+     "p378-std"
+    ],
+    "badges": 2
+   },
+   "notice": {
+    "matches": true,
+    "remove": true,
+    "words": 3
+   },
+   "shape": {
+    "inviteGone": true,
+    "oneDeviceAdded": true,
+    "scopeOk": true,
+    "pushEmpty": true,
+    "othersEqual": true
+   },
+   "door": {
+    "confirmState": "confirmed",
+    "state": "listening"
+   }
+  },
+  "RD": {
+   "screens": {
+    "rec": {
+     "joiner": [
+      "p378 line 0139 é ｶﾅ end",
+      "p378 line 0140 ┃ 한 end",
+      "p378 line 0141 ▌ 漢字 end",
+      "p378 line 0142 ｶﾅ かな end",
+      "p378 line 0143 한 😀 end",
+      "p378 line 0144 漢字 é end",
+      "p378 line 0145 かな ┃ end",
+      "p378 line 0146 😀 ▌ end",
+      "p378 line 0147 é ｶﾅ end",
+      "p378 line 0148 ┃ 한 end",
+      "p378 line 0149 ▌ 漢字 end",
+      "p378 line 0150 ｶﾅ かな end",
+      "p378 line 0151 한 😀 end",
+      "p378 line 0152 漢字 é end",
+      "p378 line 0153 かな ┃ end",
+      "p378 line 0154 😀 ▌ end",
+      "p378 line 0155 é ｶﾅ end",
+      "p378 line 0156 ┃ 한 end",
+      "p378 line 0157 ▌ 漢字 end",
+      "p378 line 0158 ｶﾅ かな end",
+      "p378 line 0159 한 😀 end",
+      "p378 line 0160 漢字 é end",
+      "key recorder paste p378rec"
+     ],
+     "owner": [
+      "p378 line 0139 é ｶﾅ end",
+      "p378 line 0140 ┃ 한 end",
+      "p378 line 0141 ▌ 漢字 end",
+      "p378 line 0142 ｶﾅ かな end",
+      "p378 line 0143 한 😀 end",
+      "p378 line 0144 漢字 é end",
+      "p378 line 0145 かな ┃ end",
+      "p378 line 0146 😀 ▌ end",
+      "p378 line 0147 é ｶﾅ end",
+      "p378 line 0148 ┃ 한 end",
+      "p378 line 0149 ▌ 漢字 end",
+      "p378 line 0150 ｶﾅ かな end",
+      "p378 line 0151 한 😀 end",
+      "p378 line 0152 漢字 é end",
+      "p378 line 0153 かな ┃ end",
+      "p378 line 0154 😀 ▌ end",
+      "p378 line 0155 é ｶﾅ end",
+      "p378 line 0156 ┃ 한 end",
+      "p378 line 0157 ▌ 漢字 end",
+      "p378 line 0158 ｶﾅ かな end",
+      "p378 line 0159 한 😀 end",
+      "p378 line 0160 漢字 é end",
+      "key recorder paste p378rec"
+     ],
+     "alternate": false
+    },
+    "idle": {
+     "joiner": [
+      " ▐▛███▛█   Claude Code v2.1.287",
+      "▝▜██████▀  Opus 5.5 · API Usage Billing",
+      " ▝▝   ▝▝   /private/tmp/p318cap-claude-71621/proj-claude",
+      "",
+      "",
+      "────────────────────────────────────────────────────────────────────────────────",
+      "❯",
+      "────────────────────────────────────────────────────────────────────────────────",
+      "  ⏸ manual mode on · ? for shortcuts · ← for agents"
+     ],
+     "owner": [
+      " ▐▛███▛█   Claude Code v2.1.287",
+      "▝▜██████▀  Opus 5.5 · API Usage Billing",
+      " ▝▝   ▝▝   /private/tmp/p318cap-claude-71621/proj-claude",
+      "",
+      "",
+      "────────────────────────────────────────────────────────────────────────────────",
+      "❯",
+      "────────────────────────────────────────────────────────────────────────────────",
+      "  ⏸ manual mode on · ? for shortcuts · ← for agents"
+     ],
+     "alternate": false
+    },
+    "ask": {
+     "joiner": [
+      " ▐▛███▛█   Claude Code v2.1.287",
+      "▝▜██████▀  Opus 5.5 · API Usage Billing",
+      " ▝▝   ▝▝   /Users/someone/tmp/gmux-p37",
+      "",
+      "",
+      "❯ P318-ONE run the command the stand-in names",
+      "",
+      "⏺ Bash(ls p378)",
+      "  ⎿  Waiting…",
+      "",
+      "────────────────────────────────────────────────────────────────────────────────",
+      " Bash command",
+      " Tip: auto mode handles these prompts for you — choose \"switch to auto mode\" bel",
+      " Run the command the stand-in names",
+      "╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌",
+      " ls p378",
+      "╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌",
+      " Do you want to proceed?",
+      " ❯ 1. Yes",
+      "   2. Yes, and always allow access to /Users/someone/wt/scratch/p378/in",
+      "   3. Yes, and switch to auto mode · auto mode handles these prompts for you",
+      "   4. No",
+      "",
+      " Esc to cancel · Tab to amend"
+     ],
+     "owner": [
+      " ▐▛███▛█   Claude Code v2.1.287",
+      "▝▜██████▀  Opus 5.5 · API Usage Billing",
+      " ▝▝   ▝▝   /Users/someone/tmp/gmux-p37",
+      "",
+      "",
+      "❯ P318-ONE run the command the stand-in names",
+      "",
+      "⏺ Bash(ls p378)",
+      "  ⎿  Waiting…",
+      "",
+      "────────────────────────────────────────────────────────────────────────────────",
+      " Bash command",
+      " Tip: auto mode handles these prompts for you — choose \"switch to auto mode\" bel",
+      " Run the command the stand-in names",
+      "╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌",
+      " ls p378",
+      "╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌",
+      " Do you want to proceed?",
+      " ❯ 1. Yes",
+      "   2. Yes, and always allow access to /Users/someone/wt/scratch/p378/in",
+      "   3. Yes, and switch to auto mode · auto mode handles these prompts for you",
+      "   4. No",
+      "",
+      " Esc to cancel · Tab to amend"
+     ],
+     "alternate": false
+    },
+    "alt": {
+     "joiner": [
+      " ▐▛███▛█   Claude Code v2.1.287",
+      "▝▜██████▀  Opus 5.5 · API Usage Billing",
+      " ▝▝   ▝▝   /private/tmp/p318cap-claude-71621/proj-claude",
+      "",
+      "",
+      "────────────────────────────────────────────────────────────────────────────────",
+      "❯",
+      "────────────────────────────────────────────────────────────────────────────────",
+      "  ⏸ manual mode on · ? for shortcuts · ← for agents"
+     ],
+     "owner": [
+      " ▐▛███▛█   Claude Code v2.1.287",
+      "▝▜██████▀  Opus 5.5 · API Usage Billing",
+      " ▝▝   ▝▝   /private/tmp/p318cap-claude-71621/proj-claude",
+      "",
+      "",
+      "────────────────────────────────────────────────────────────────────────────────",
+      "❯",
+      "────────────────────────────────────────────────────────────────────────────────",
+      "  ⏸ manual mode on · ? for shortcuts · ← for agents"
+     ],
+     "alternate": true
+    }
+   },
+   "colours": {
+    "owner": true,
+    "joiner": true
+   },
+   "scroll": {
+    "up": 0,
+    "rows": 24,
+    "at": 138,
+    "history": 138
+   }
+  },
+  "R0": {
+   "focused": true,
+   "owner": {
+    "live": true,
+    "writes": 0
+   },
+   "joiner": {
+    "ipc": {
+     "sharing:keys": 0,
+     "sharing:paste": 0,
+     "sharing:say": 0,
+     "sharing:choose": 0
+    },
+    "writeRequests": 0
+   },
+   "recorderBytes": 0,
+   "strip": "Read only. p378-owner has not let this Mac write."
+  },
+  "LV": {
+   "raise": {
+    "linesReadWrite": true,
+    "allowed": true,
+    "confirmState": "confirmed"
+   },
+   "strip": "Read and write.",
+   "keys": {
+    "landed": true,
+    "writes": [
+     "done",
+     "done",
+     "done",
+     "done",
+     "done"
+    ],
+    "at": 1796248576573
+   },
+   "paste": {
+    "bracketed": true
+   },
+   "header": {
+    "matches": true,
+    "words": 3
+   },
+   "say": {
+    "submits": 0,
+    "text": false,
+    "inputDrawn": false
+   },
+   "choose": {
+    "offered": true,
+    "commits": 1,
+    "chooseCalls": 0,
+    "keysCalls": 1
+   },
+   "outside": [
+    {
+     "kind": "shell",
+     "verb": "choose",
+     "same": true
+    },
+    {
+     "kind": "shell",
+     "verb": "say",
+     "same": true
+    },
+    {
+     "kind": "shell",
+     "verb": "keys",
+     "same": true
+    },
+    {
+     "kind": "shell",
+     "verb": "paste",
+     "same": true
+    },
+    {
+     "kind": "two",
+     "verb": "choose",
+     "same": true
+    },
+    {
+     "kind": "two",
+     "verb": "say",
+     "same": true
+    },
+    {
+     "kind": "two",
+     "verb": "keys",
+     "same": true
+    },
+    {
+     "kind": "two",
+     "verb": "paste",
+     "same": true
+    },
+    {
+     "kind": "nobody",
+     "verb": "choose",
+     "same": true
+    },
+    {
+     "kind": "nobody",
+     "verb": "say",
+     "same": true
+    },
+    {
+     "kind": "nobody",
+     "verb": "keys",
+     "same": true
+    },
+    {
+     "kind": "nobody",
+     "verb": "paste",
+     "same": true
+    }
+   ],
+   "outsideBytes": 0,
+   "shellPane": true
+  },
+  "LW": {
+   "lowered": true,
+   "landedBefore": 15,
+   "firstAfter": {
+    "refused": true,
+    "outcome": "refused"
+   },
+   "bytesAfter": 0,
+   "strip": "Read only. p378-owner has not let this Mac write."
+  },
+  "J2": {
+   "control": {
+    "allowed": true,
+    "certKey": true,
+    "read": 200,
+    "removed": true
+   },
+   "before": {
+    "record": "f510e7b9bfe66f8d6e9080b2d7c054840f9896d8481a666573f07d2dd7fb77bd",
+    "store": "68b0a99ed6761025cbd577c2c9ac28c9e91dda4edff4b280b2a7ac8d0595721f",
+    "macs": "[\"7a4c648ec02df7d2294687a094759af9\"]"
+   },
+   "same": {
+    "status": 200,
+    "body": "{\"state\":\"refused\"}"
+   },
+   "forged": {
+    "status": 200,
+    "body": "{\"state\":\"refused\"}"
+   },
+   "after": {
+    "record": "f510e7b9bfe66f8d6e9080b2d7c054840f9896d8481a666573f07d2dd7fb77bd",
+    "store": "68b0a99ed6761025cbd577c2c9ac28c9e91dda4edff4b280b2a7ac8d0595721f",
+    "macs": "[\"7a4c648ec02df7d2294687a094759af9\"]"
+   }
+  },
+  "CX": {
+   "second": {
+    "recordBefore": "f510e7b9bfe66f8d6e9080b2d7c054840f9896d8481a666573f07d2dd7fb77bd",
+    "recordShared": "96e783f1644ea432e2c273f27e16e2fa47727f1c0450366e250af51436343e03",
+    "recordAfter": "f510e7b9bfe66f8d6e9080b2d7c054840f9896d8481a666573f07d2dd7fb77bd",
+    "cancel": "cancelled",
+    "presented": {
+     "status": 200,
+     "body": "{\"state\":\"refused\"}"
+    }
+   },
+   "third": {
+    "recordBefore": "f510e7b9bfe66f8d6e9080b2d7c054840f9896d8481a666573f07d2dd7fb77bd",
+    "recordShared": "791e99edf36604660f0ee32b74b0dbb3373d4ffe355fa7f5a6a74bb6a242c476",
+    "recordAfter": "f510e7b9bfe66f8d6e9080b2d7c054840f9896d8481a666573f07d2dd7fb77bd",
+    "presented": {
+     "status": 404,
+     "body": ""
+    },
+    "clockMoved": true
+   },
+   "invitesAfter": 0,
+   "clockRestored": true
+  },
+  "RM": {
+   "clicked": true,
+   "macsAfter": 0,
+   "heldCut": true,
+   "strip": "p378-owner is not answering.",
+   "door": {
+    "confirmState": "confirmed",
+    "state": "listening"
+   },
+   "phoneRead": 200
+  },
+  "PH": {
+   "h0": {
+    "blocked": {
+     "status": 200,
+     "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511268,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511318,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511229,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511198,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796248526067,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+    },
+    "sessions": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248526073,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+    },
+    "sessions all": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248526082,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+    },
+    "sessions agent=claude": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248526086,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+    },
+    "session shell": {
+     "status": 200,
+     "body": "{\"session\":{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511318,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p378-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796248526091}"
+    }
+   },
+   "points": [
+    {
+     "at": "SH",
+     "reads": {
+      "blocked": {
+       "status": 200,
+       "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511268,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511318,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511229,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511198,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796248535164,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+      },
+      "sessions": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248535168,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+      },
+      "sessions all": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248535171,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+      },
+      "sessions agent=claude": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248535207,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+      },
+      "session shell": {
+       "status": 200,
+       "body": "{\"session\":{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511318,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p378-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796248535211}"
+      }
+     }
+    },
+    {
+     "at": "JN",
+     "reads": {
+      "blocked": {
+       "status": 200,
+       "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511268,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511318,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511229,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511198,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796248541281,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+      },
+      "sessions": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248541284,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+      },
+      "sessions all": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248541287,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+      },
+      "sessions agent=claude": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248541291,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+      },
+      "session shell": {
+       "status": 200,
+       "body": "{\"session\":{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796248511318,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p378-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796248541294}"
+      }
+     }
+    }
+   ]
+  },
+  "SEC": {
+   "secrets": 4,
+   "files": {
+    "searched": 190,
+    "hits": [],
+    "control": true
+   },
+   "ps": {
+    "processes": 18,
+    "hits": 0
+   },
+   "ipc": {
+    "owner": {
+     "whole": true,
+     "outside": 0,
+     "confirmHits": 4,
+     "confirmCalls": 4
+    },
+    "joiner": {
+     "whole": true,
+     "hits": 0
+    }
+   },
+   "store": {
+    "beforeJoin": true,
+    "afterJoin": false
+   },
+   "joinerStore": {
+    "read": true,
+    "opened": true,
+    "holds": false
+   }
+  },
+  "RUN": {
+   "tailscalePreflights": [
+    true,
+    true,
+    true
+   ],
+   "dnsPreflights": [
+    true,
+    true,
+    true
+   ],
+   "agentsHeld": [
+    true,
+    true,
+    true
+   ],
+   "resolved": true,
+   "hiddenUnresolved": true,
+   "manifest": {
+    "read": true,
+    "rows": 4,
+    "outside": [],
+    "why": null
+   },
+   "realTailscale": 0,
+   "forbidden": 0,
+   "standinLeft": 0,
+   "agentsLeft": 0,
+   "runLeft": 0,
+   "electronsLeft": 0,
+   "socketsGone": true,
+   "census": [
+    "no change",
+    "no change"
+   ],
+   "history": {
+    "before": "100 200|300 400",
+    "after": "100 200|300 400",
+    "quiet": null
+   },
+   "protocolCalls": 0,
+   "spawnLeaks": 0
+  }
+ },
+ "list": [
+  {
+   "arm": "PA",
+   "name": "the run as recorded: the parent was never asked whether its window has the sharing bridge",
+   "ops": [],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "PA",
+   "name": "the run, its parent window asked: no sharing bridge",
+   "ops": [
+    {
+     "set": "sharingBridge",
+     "value": false
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "arm": "PA",
+   "name": "a parent that is HEAD: its window has the sharing bridge",
+   "ops": [
+    {
+     "set": "sharingBridge",
+     "value": true
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "PA",
+   "name": "the shell's screen with this file's own capture-pane missing",
+   "ops": [
+    {
+     "set": "sharingBridge",
+     "value": false
+    },
+    {
+     "delete": "screen.capture"
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "PA",
+   "name": "a write graded on the verb's report: keys answered done, the shell's pane never showed the text",
+   "ops": [
+    {
+     "set": "sharingBridge",
+     "value": false
+    },
+    {
+     "set": "keys.captureHas",
+     "value": false
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "the phone's keys landed in the shell"
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "the run as recorded: the parent was never asked whether its window has the sharing bridge",
+   "ops": [],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "H0",
+   "name": "the run, its parent asked: the clock's lists in another order, every row equal (red under the grader before the review)",
+   "ops": [
+    {
+     "set": "parent.sharingBridge",
+     "value": false
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "arm": "H0",
+   "name": "a parent run missing and graded equal: HEAD's own reads recorded as the parent's, from a window with the sharing bridge",
+   "ops": [
+    {
+     "copy": "reads",
+     "to": "parent.reads"
+    },
+    {
+     "copy": "unknown",
+     "to": "parent.unknown"
+    },
+    {
+     "set": "parent.sharingBridge",
+     "value": true
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "H0",
+   "name": "the parent's reads recorded empty",
+   "ops": [
+    {
+     "set": "parent.sharingBridge",
+     "value": false
+    },
+    {
+     "set": "parent.reads",
+     "value": {}
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "H0",
+   "name": "the parent's answers for an id nobody has never recorded",
+   "ops": [
+    {
+     "set": "parent.sharingBridge",
+     "value": false
+    },
+    {
+     "delete": "parent.unknown"
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "H0",
+   "name": "a row of the sessions answer moved beyond the clock (Idle read as Working)",
+   "ops": [
+    {
+     "set": "parent.sharingBridge",
+     "value": false
+    },
+    {
+     "set": "reads.sessions.body",
+     "value": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Working\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248526073,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "the phone's reads equal the parent's but the named clock fields"
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "a row of the sessions answer dropped",
+   "ops": [
+    {
+     "set": "parent.sharingBridge",
+     "value": false
+    },
+    {
+     "set": "reads.sessions.body",
+     "value": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248526073,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "the phone's reads equal the parent's but the named clock fields"
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "a level on the phone's sessions answer, and on the parent's so the reads still compare equal",
+   "ops": [
+    {
+     "set": "parent.sharingBridge",
+     "value": false
+    },
+    {
+     "set": "reads.sessions.body",
+     "value": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248526073,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"},\"level\":\"read\"}"
+    },
+    {
+     "set": "parent.reads.sessions.body",
+     "value": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248518876,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"},\"level\":\"read\"}"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "no answer to the phone carries a level"
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "an id nobody has answered in other bytes than at the parent",
+   "ops": [
+    {
+     "set": "parent.sharingBridge",
+     "value": false
+    },
+    {
+     "set": "unknown.POST /v1/say unknown.body",
+     "value": "{\"verb\":\"say\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"failed\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "an id nobody has: every answer byte for byte the parent's"
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the run as recorded: whether the confirmShare counter counted the press was never read",
+   "ops": [],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "SH",
+   "name": "the run, its counter seen counting the press",
+   "ops": [
+    {
+     "set": "confirmCounterLive",
+     "value": true
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "arm": "SH",
+   "name": "0 counted across Return by a counter that counted nothing, not even the press",
+   "ops": [
+    {
+     "set": "confirmCounterLive",
+     "value": false
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "SH",
+   "name": "Return made the link",
+   "ops": [
+    {
+     "set": "confirmCounterLive",
+     "value": true
+    },
+    {
+     "set": "returnMadeLink",
+     "value": true
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "Make link is not the default: Return made no link"
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the sheet draws a minute the link does not end on",
+   "ops": [
+    {
+     "set": "confirmCounterLive",
+     "value": true
+    },
+    {
+     "set": "before.line",
+     "value": "Lets the first Mac that opens your link before Thu 16:56 read your Claude Code sessions of p1 (/Users/someone/p378/p1)."
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "the sheet draws D3's line, naming the folder and the minute the link stops"
+   ]
+  },
+  {
+   "arm": "LK",
+   "name": "the run as recorded: whether the joining Mac's preload records at all was never shown",
+   "ops": [],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "LK",
+   "name": "the run, the preload's control lookup, connection and request each recorded",
+   "ops": [
+    {
+     "set": "hooksLive",
+     "value": true
+    },
+    {
+     "set": "controls",
+     "value": {
+      "dns": 1,
+      "net": 1,
+      "http": 1
+     }
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "arm": "LK",
+   "name": "0 requests counted from a log that recorded nothing: the controls never reached the record",
+   "ops": [
+    {
+     "set": "hooksLive",
+     "value": false
+    },
+    {
+     "set": "controls",
+     "value": {
+      "dns": 0,
+      "net": 0,
+      "http": 0
+     }
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "LK",
+   "name": "a DNS lookup of the link's host before Join",
+   "ops": [
+    {
+     "set": "hooksLive",
+     "value": true
+    },
+    {
+     "set": "controls",
+     "value": {
+      "dns": 1,
+      "net": 1,
+      "http": 1
+     }
+    },
+    {
+     "set": "net.tsLookups",
+     "value": 1
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "nothing was sent before Join: no connection, no DNS question, no request"
+   ]
+  },
+  {
+   "arm": "LK",
+   "name": "the cold arrival's log line names a part of the link",
+   "ops": [
+    {
+     "set": "hooksLive",
+     "value": true
+    },
+    {
+     "set": "controls",
+     "value": {
+      "dns": 1,
+      "net": 1,
+      "http": 1
+     }
+    },
+    {
+     "set": "logLeaks",
+     "value": 1
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "nothing written under the profile but the log, and the log names no part of the link"
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "the run as recorded",
+   "ops": [],
+   "expect": "pass"
+  },
+  {
+   "arm": "JN",
+   "name": "the join also moved another key of his store (the alerts switch, a route)",
+   "ops": [
+    {
+     "set": "shape.othersEqual",
+     "value": false
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "his store moved by D9's one shape alone"
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "two /pair requests, one refused",
+   "ops": [
+    {
+     "set": "pairs",
+     "value": {
+      "requests": 2,
+      "answers": [
+       "refused",
+       "allowed"
+      ]
+     }
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "one /pair, answered allowed"
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "the counters were never installed",
+   "ops": [
+    {
+     "set": "pairs",
+     "value": null
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "RD",
+   "name": "the run as recorded: where the owner's rows came from was never said",
+   "ops": [],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "RD",
+   "name": "the run, the owner's rows tmux's own capture-pane: the page of history never came (as the run read it)",
+   "ops": [
+    {
+     "set": "screens.rec.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.idle.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.ask.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.alt.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "scroll.via",
+     "value": "capture-pane"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "a page of its history scrolled back, row for row"
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "the run with the page that should have come: a screen up, the window inside the owner's history",
+   "ops": [
+    {
+     "set": "screens.rec.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.idle.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.ask.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.alt.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "scroll.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "scroll.up",
+     "value": 24
+    },
+    {
+     "set": "scroll.at",
+     "value": 100
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "arm": "RD",
+   "name": "a read pane graded against the probe's own composition instead of the owner's capture-pane",
+   "ops": [
+    {
+     "set": "screens.rec.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.idle.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.ask.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.alt.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "scroll.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.idle.via",
+     "value": "composition"
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "RD",
+   "name": "the joining Mac's question row differs from the owner's capture",
+   "ops": [
+    {
+     "set": "screens.rec.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.idle.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.ask.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.alt.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "scroll.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "scroll.up",
+     "value": 24
+    },
+    {
+     "set": "scroll.at",
+     "value": 100
+    },
+    {
+     "set": "screens.ask.joiner.0",
+     "value": "❯ 1. No"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "the stand-in's question, row for row"
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "two empty screens, joining and owning, read as equal",
+   "ops": [
+    {
+     "set": "screens.rec.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.idle.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.ask.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "screens.alt.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "scroll.via",
+     "value": "capture-pane"
+    },
+    {
+     "set": "scroll.up",
+     "value": 24
+    },
+    {
+     "set": "scroll.at",
+     "value": 100
+    },
+    {
+     "set": "screens.idle.joiner",
+     "value": []
+    },
+    {
+     "set": "screens.idle.owner",
+     "value": []
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "the stand-in's prompt, row for row"
+   ]
+  },
+  {
+   "arm": "R0",
+   "name": "the run as recorded: whether the joining Mac's recorders record was never shown",
+   "ops": [],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "R0",
+   "name": "the run, its http hook holding this Mac's own /pair and its invoke recorder counting a read",
+   "ops": [
+    {
+     "set": "joiner.httpLive",
+     "value": true
+    },
+    {
+     "set": "joiner.ipcLive",
+     "value": true
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "arm": "R0",
+   "name": "0 requests counted from a log that recorded nothing: the http hook never saw even the /pair",
+   "ops": [
+    {
+     "set": "joiner.httpLive",
+     "value": true
+    },
+    {
+     "set": "joiner.ipcLive",
+     "value": true
+    },
+    {
+     "set": "joiner.httpLive",
+     "value": false
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "R0",
+   "name": "0 write calls counted by an invoke recorder that counts nothing",
+   "ops": [
+    {
+     "set": "joiner.httpLive",
+     "value": true
+    },
+    {
+     "set": "joiner.ipcLive",
+     "value": true
+    },
+    {
+     "set": "joiner.ipcLive",
+     "value": false
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "R0",
+   "name": "0 writes at his door from a counter that counted nothing all run",
+   "ops": [
+    {
+     "set": "joiner.httpLive",
+     "value": true
+    },
+    {
+     "set": "joiner.ipcLive",
+     "value": true
+    },
+    {
+     "set": "owner",
+     "value": {
+      "live": false
+     }
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "R0",
+   "name": "a keys write left the joining Mac",
+   "ops": [
+    {
+     "set": "joiner.httpLive",
+     "value": true
+    },
+    {
+     "set": "joiner.ipcLive",
+     "value": true
+    },
+    {
+     "set": "joiner.writeRequests",
+     "value": 1
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "the joining Mac asked main for no write and sent no write request"
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "the run as recorded: whether the door offered a message was never read",
+   "ops": [],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "LV",
+   "name": "the run, the door seen offering a message: no line drawn and the digit sent as a key (as the run read them)",
+   "ops": [
+    {
+     "set": "say.offered",
+     "value": true
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "say lands once at the stand-in's empty prompt",
+    "a digit on its question is choose, pressed once, and no key"
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "the door never offered a message (the session still waiting on a question)",
+   "ops": [
+    {
+     "set": "say.offered",
+     "value": false
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "LV",
+   "name": "the run with say and choose landing",
+   "ops": [
+    {
+     "set": "say",
+     "value": {
+      "offered": true,
+      "submits": 1,
+      "text": true,
+      "inputDrawn": true
+     }
+    },
+    {
+     "set": "choose",
+     "value": {
+      "offered": true,
+      "commits": 1,
+      "chooseCalls": 1,
+      "keysCalls": 0
+     }
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "arm": "LV",
+   "name": "a write graded on the verb's report instead of the stand-in's log: five keys writes answered done, the recorder read none of them",
+   "ops": [
+    {
+     "set": "say",
+     "value": {
+      "offered": true,
+      "submits": 1,
+      "text": true,
+      "inputDrawn": true
+     }
+    },
+    {
+     "set": "choose",
+     "value": {
+      "offered": true,
+      "commits": 1,
+      "chooseCalls": 1,
+      "keysCalls": 0
+     }
+    },
+    {
+     "set": "keys.landed",
+     "value": false
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "keys land as their bytes in the key recorder's log"
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "say answered done by the IPC and never submitted at the stand-in",
+   "ops": [
+    {
+     "set": "say",
+     "value": {
+      "offered": true,
+      "submits": 0,
+      "text": false,
+      "inputDrawn": true
+     }
+    },
+    {
+     "set": "choose",
+     "value": {
+      "offered": true,
+      "commits": 1,
+      "chooseCalls": 1,
+      "keysCalls": 0
+     }
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "say lands once at the stand-in's empty prompt"
+   ]
+  },
+  {
+   "arm": "LW",
+   "name": "the run as recorded",
+   "ops": [],
+   "expect": "pass"
+  },
+  {
+   "arm": "LW",
+   "name": "a write graded on the verb's report: the first write after the lowering refused, keys still reaching the recorder",
+   "ops": [
+    {
+     "set": "bytesAfter",
+     "value": 3
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "nothing typed after the lowering reaches the key recorder"
+   ]
+  },
+  {
+   "arm": "LW",
+   "name": "nothing landed before the lowering",
+   "ops": [
+    {
+     "set": "landedBefore",
+     "value": 0
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "J2",
+   "name": "the run as recorded",
+   "ops": [],
+   "expect": "pass"
+  },
+  {
+   "arm": "J2",
+   "name": "a second joiner's refusal with the right status and the wrong body",
+   "ops": [
+    {
+     "set": "same.body",
+     "value": "{\"state\":\"refused\",\"why\":\"used\"}"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "refused byte for byte as a forged link is"
+   ]
+  },
+  {
+   "arm": "J2",
+   "name": "neither presentation reached his door: no HTTP answer and no handshake",
+   "ops": [
+    {
+     "set": "same",
+     "value": {
+      "status": 0,
+      "body": "",
+      "handshook": false,
+      "error": "connect ECONNREFUSED 127.0.0.1:9"
+     }
+    },
+    {
+     "set": "forged",
+     "value": {
+      "status": 0,
+      "body": "",
+      "handshook": false,
+      "error": "connect ECONNREFUSED 127.0.0.1:9"
+     }
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "J2",
+   "name": "the used link joined",
+   "ops": [
+    {
+     "set": "same.body",
+     "value": "{\"state\":\"allowed\",\"cert\":\"x\"}"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "the used link is refused",
+    "refused byte for byte as a forged link is"
+   ]
+  },
+  {
+   "arm": "J2",
+   "name": "his store moved while the second joiner was refused",
+   "ops": [
+    {
+     "set": "after.store",
+     "value": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "nothing moved on his Mac"
+   ]
+  },
+  {
+   "arm": "CX",
+   "name": "the run as recorded (the expired link answered 404, his door no longer open to it)",
+   "ops": [],
+   "expect": "pass"
+  },
+  {
+   "arm": "CX",
+   "name": "the cancelled link cut by his door after TLS (no window held open beside it)",
+   "ops": [
+    {
+     "set": "second.presented",
+     "value": {
+      "status": 0,
+      "body": "",
+      "handshook": true,
+      "error": "socket hang up"
+     }
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "arm": "CX",
+   "name": "the expired link's presentation never reached his door",
+   "ops": [
+    {
+     "set": "third.presented",
+     "value": {
+      "status": 0,
+      "body": "",
+      "handshook": false,
+      "error": "socket hang up"
+     }
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "CX",
+   "name": "the record after Cancel is another",
+   "ops": [
+    {
+     "set": "second.recordAfter",
+     "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "after Cancel the record file is byte for byte the one before that Share"
+   ]
+  },
+  {
+   "arm": "CX",
+   "name": "the cancelled link joined",
+   "ops": [
+    {
+     "set": "second.presented.body",
+     "value": "{\"state\":\"allowed\",\"cert\":\"x\"}"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "a cancelled link is refused at the door"
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "the run as recorded",
+   "ops": [],
+   "expect": "pass"
+  },
+  {
+   "arm": "RM",
+   "name": "Remove pressed and the joining Mac still reading",
+   "ops": [
+    {
+     "set": "heldCut",
+     "value": false
+    },
+    {
+     "set": "strip",
+     "value": "Read only. p378-owner has not let this Mac write."
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "the joining Mac's held reads were cut",
+    "its strip says the Mac is not answering"
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "the joining Mac's strip never read",
+   "ops": [
+    {
+     "set": "strip",
+     "value": null
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "PH",
+   "name": "the run as recorded: two points read",
+   "ops": [],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "PH",
+   "name": "the run with JN's point read twice more (four points)",
+   "ops": [
+    {
+     "copy": "points.1",
+     "to": "points.2"
+    },
+    {
+     "copy": "points.1",
+     "to": "points.3"
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "arm": "PH",
+   "name": "a point's row moved beyond the clock",
+   "ops": [
+    {
+     "copy": "points.1",
+     "to": "points.2"
+    },
+    {
+     "copy": "points.1",
+     "to": "points.3"
+    },
+    {
+     "set": "points.0.reads.sessions.body",
+     "value": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Working\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248535168,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"}}"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "every point's reads equal H0's but the named clock fields"
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "a point's sessions answer carries a level",
+   "ops": [
+    {
+     "copy": "points.1",
+     "to": "points.2"
+    },
+    {
+     "copy": "points.1",
+     "to": "points.3"
+    },
+    {
+     "set": "points.3.reads.sessions.body",
+     "value": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"8f591ef0-73eb-4a9d-b729-d0bf0060fa73\",\"name\":\"p378-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"21fea117-9e73-498f-9231-2611ef1c626c\",\"name\":\"p378-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"daf637a1-7911-4b95-9f76-258a02a4e6b3\",\"name\":\"p378-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"8207e17f-6221-4c84-990b-611a064799ff\",\"name\":\"p378-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"JRAbwXj_CMy7QuWF\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"cEPTHYBjqzv_j21_\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796248541284,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"0ef621c7-3a1f-4680-a347-76c4b77bc68b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"86224549-6db8-4300-b2b9-c472895677d3\",\"defaultAgent\":\"claude\"},\"level\":\"read\"}"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "every point's reads equal H0's but the named clock fields",
+    "no answer to the phone carries a level"
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "the run as recorded: the search planted one control, in one of its four roots",
+   "ops": [],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "SEC",
+   "name": "the run, a control found in each of the four roots and in a process's environment",
+   "ops": [
+    {
+     "set": "files.roots",
+     "value": 4
+    },
+    {
+     "set": "files.controls",
+     "value": 4
+    },
+    {
+     "set": "files.skipped",
+     "value": 0
+    },
+    {
+     "set": "ps.controls",
+     "value": 18
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "arm": "SEC",
+   "name": "a secret search that never looked in the file it claims: the joining HOME never walked",
+   "ops": [
+    {
+     "set": "files.roots",
+     "value": 4
+    },
+    {
+     "set": "files.controls",
+     "value": 4
+    },
+    {
+     "set": "files.skipped",
+     "value": 0
+    },
+    {
+     "set": "ps.controls",
+     "value": 18
+    },
+    {
+     "set": "files.controls",
+     "value": 3
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "SEC",
+   "name": "a file the walk could not read, skipped",
+   "ops": [
+    {
+     "set": "files.roots",
+     "value": 4
+    },
+    {
+     "set": "files.controls",
+     "value": 4
+    },
+    {
+     "set": "files.skipped",
+     "value": 0
+    },
+    {
+     "set": "ps.controls",
+     "value": 18
+    },
+    {
+     "set": "files.skipped",
+     "value": 1
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "SEC",
+   "name": "ps -E that showed no process's environment",
+   "ops": [
+    {
+     "set": "files.roots",
+     "value": 4
+    },
+    {
+     "set": "files.controls",
+     "value": 4
+    },
+    {
+     "set": "files.skipped",
+     "value": 0
+    },
+    {
+     "set": "ps.controls",
+     "value": 18
+    },
+    {
+     "set": "ps.controls",
+     "value": 0
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "SEC",
+   "name": "a secret in the joining Mac's app.log",
+   "ops": [
+    {
+     "set": "files.roots",
+     "value": 4
+    },
+    {
+     "set": "files.controls",
+     "value": 4
+    },
+    {
+     "set": "files.skipped",
+     "value": 0
+    },
+    {
+     "set": "ps.controls",
+     "value": 18
+    },
+    {
+     "push": "files.hits",
+     "value": "/joiner-profile/logs/app.log"
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "no file under either profile or HOME holds one, in any form"
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "a confirmShare answer that did not carry its link",
+   "ops": [
+    {
+     "set": "files.roots",
+     "value": 4
+    },
+    {
+     "set": "files.controls",
+     "value": 4
+    },
+    {
+     "set": "files.skipped",
+     "value": 0
+    },
+    {
+     "set": "ps.controls",
+     "value": 18
+    },
+    {
+     "set": "ipc.owner.confirmHits",
+     "value": 3
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "only each Share's own confirmShare answer carries its link"
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "the run as recorded: whether tmux and the protocol recorders answered was never said",
+   "ops": [],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "RUN",
+   "name": "the run, tmux asked and both recorders read",
+   "ops": [
+    {
+     "set": "socketsRead",
+     "value": true
+    },
+    {
+     "set": "protocolRead",
+     "value": true
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "arm": "RUN",
+   "name": "the sockets read as gone from a tmux that never ran",
+   "ops": [
+    {
+     "set": "socketsRead",
+     "value": true
+    },
+    {
+     "set": "protocolRead",
+     "value": true
+    },
+    {
+     "set": "socketsRead",
+     "value": false
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "RUN",
+   "name": "0 protocol calls from a main whose recorder was never read",
+   "ops": [
+    {
+     "set": "socketsRead",
+     "value": true
+    },
+    {
+     "set": "protocolRead",
+     "value": true
+    },
+    {
+     "set": "protocolRead",
+     "value": false
+    }
+   ],
+   "expect": "unreadable"
+  },
+  {
+   "arm": "RUN",
+   "name": "a process of the run outlived it",
+   "ops": [
+    {
+     "set": "socketsRead",
+     "value": true
+    },
+    {
+     "set": "protocolRead",
+     "value": true
+    },
+    {
+     "set": "runLeft",
+     "value": 1
+    }
+   ],
+   "expect": "fail",
+   "mustFail": [
+    "everything this run started ended"
+   ]
+  }
+ ]
+}

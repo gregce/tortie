@@ -5,10 +5,19 @@
  * context menu, rename gesture, and status vocabulary (DESIGN-SPEC S4
  * "Shared behaviors"). This module is the single source for those bits so
  * the surfaces can never drift apart.
+ *
+ * PHASE 378 (build/p378/SPEC.md D32, §9). A session another Mac SHARED with
+ * this one (its id begins `share:`) is read and typed into through that Mac's
+ * door, and NOTHING here may aim a verb at it: its menu holds the copy rows
+ * and no End, Remove, Rename, Restart, Restore or read of this Mac's records
+ * (`sharedSessionMenuItems`), its × is not drawn, the × path does nothing,
+ * and the rename gesture never opens. Each surface calls the same function
+ * it always called, so no surface can offer what this module withholds.
  */
 
 import React, { useEffect, useRef, useState } from 'react';
 import type { Session, SessionMachine, SessionStatus } from '@shared/types';
+import { isSharedSessionId } from '@shared/shared-projects';
 // Phase 73. The read only review reads one folder on one machine through the
 // machines bridge. It is feature detected the way Settings detects it, so a
 // build without the bridge simply does not offer the verb.
@@ -332,7 +341,9 @@ export function EndSessionButton({
   session: Session;
   ended: boolean;
   className: string;
-}): React.JSX.Element {
+}): React.JSX.Element | null {
+  // PHASE 378 (D32). A shared session is ended on the Mac that shared it.
+  if (isSharedSessionId(session.id)) return null;
   return (
     <button
       type="button"
@@ -845,6 +856,9 @@ export function sessionMenuItems(
   renameTarget: string,
   host?: SessionActionHost
 ): (MenuItemSpec | 'sep')[] {
+  // PHASE 378 (D32, §9). A session another Mac shared gets the copy rows and
+  // nothing else, ASKED FIRST, before any gate reads a status or a machine.
+  if (isSharedSessionId(session.id)) return sharedSessionMenuItems(session, host);
   const s = useApp.getState();
   const status = s.effectiveStatus(session);
   const gates = sessionActionGates(session, status, sessionGateEnv(session.id));
@@ -1106,10 +1120,29 @@ export function sessionMenuItems(
 }
 
 /**
+ * PHASE 378 (build/p378/SPEC.md D32, §9). The menu of a session another Mac
+ * SHARED with this one: the copy rows, and the caller's layout verbs after
+ * them. NONE OF End, Remove, Rename, Restart or Restore, each a verb aimed at
+ * the other Mac, which only its own owner may use; and none of the rows that
+ * read this Mac's records of a session (what it loaded, its saved output,
+ * Catch Me Up, a review of its folder), because this Mac keeps no record of
+ * it. Copying reads the row and the clipboard and touches nothing anywhere.
+ */
+function sharedSessionMenuItems(
+  session: Session,
+  host: SessionActionHost | undefined
+): (MenuItemSpec | 'sep')[] {
+  return [...sessionIdentityItems(session), copyDirectoryPathItem(session)].map(underHost(host));
+}
+
+/**
  * The × affordance: ending is ALWAYS confirm-gated; for already-ended
  * sessions the × offers the (also confirmed) Remove instead.
  */
 export function closeSession(session: Session): void {
+  // PHASE 378 (D32). The × of a shared session is not drawn, and this path,
+  // which the keyboard reaches too, does nothing for one.
+  if (isSharedSessionId(session.id)) return;
   const s = useApp.getState();
   const gates = sessionActionGates(
     session,
@@ -1176,7 +1209,9 @@ export function useRenameDraft(
   const setRenaming = useApp((s) => s.setRenaming);
   const renameSession = useApp((s) => s.renameSession);
 
-  const renaming = renamingSessionId === key;
+  // PHASE 378 (D32). A shared session is never renamed from this Mac: F2 or a
+  // stray marker opens no editor for it, so no rename can be committed.
+  const renaming = renamingSessionId === key && !isSharedSessionId(session.id);
   const [draft, setDraft] = useState(session.name);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -1189,6 +1224,7 @@ export function useRenameDraft(
 
   const commit = (): void => {
     setRenaming(null);
+    if (isSharedSessionId(session.id)) return;
     if (draft.trim().length > 0 && draft.trim() !== session.name) {
       void renameSession(session.id, draft);
     }

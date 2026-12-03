@@ -168,7 +168,12 @@ export type MenuActionId =
   | 'toggle-sidebar'
   | 'attention'
   | 'shortcuts'
-  | 'settings';
+  | 'settings'
+  // Phase 378. File > Share Project… (enabled only when the active tab is a
+  // project on this Mac) and File > Join a Shared Project…. Unaccelerated, as
+  // Clone Repository is. Each opens a sheet that sends nothing until a press.
+  | 'share-project'
+  | 'join-shared-project';
 
 /**
  * Payload of EVT_MENU_ACTION, folded into AllEventPayloadMap (Phase 16, G1c).

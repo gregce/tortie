@@ -1,0 +1,792 @@
+/**
+ * The projects this Mac JOINED, and their sessions (Phase 378, build/p378/SPEC.md
+ * D30, D34; brief G3).
+ *
+ * ## A tab with no folder
+ *
+ * A join is a project in main's list whose `machineId` is `share:<joinId>`, and
+ * each of its sessions is `share:<joinId>:<the owner's own id>`, carrying
+ * `machine: { id: 'share:<joinId>', label: <From>, …, shared: { level } }`
+ * because the window lists a session only under its machine's project
+ * (`src/renderer/state/layout.ts:402-406`). Neither is in the manifest: the
+ * joins are `./store.ts`'s, sealed, and the sessions are the LAST LIST the
+ * owner's door answered, held here in memory and merged into main's lists at
+ * the one merge (`src/main/sessions/core.ts`, beside `remoteSessions()`).
+ *
+ * The owner's door never tells a device his folder, so the tab's `path` is a
+ * TOKEN, `<name> on <From>` as it read at Join, fixed for the join's life: it
+ * names no folder on this Mac, it is not an absolute path (so no recents row,
+ * no file read, no watcher is ever made of it), and every surface that would
+ * read a project's folder asks `isSharedMachineId` first and draws nothing
+ * (D32).
+ *
+ * ## What is asked of the owner's door, and how often
+ *
+ * While a join's tab is open its session list is read every
+ * {@link SHARE_LIST_EVERY_MS}, one read at a time, on the client's one general
+ * line (`./client.ts`). A read that does not answer keeps the last list, marks
+ * every session of that join not answering (the strip says so, D39) and asks
+ * again later and later, up to {@link SHARE_LIST_QUIET_MS}. A closed tab asks
+ * nothing: its client is closed. The level the owner holds this Mac to is read
+ * from the answer's `level` (D31) and from nothing else.
+ *
+ * ## Join (D21, D34): the one place anything is sent
+ *
+ * `sharing:join` claims the link from the slot (`./arrival.ts`, the one way its
+ * keys leave it), makes three keys, and presents them to the owner's `/pair`,
+ * again and again while the name is not yet found (a door's public name can
+ * take minutes to answer the first time) and until the link's end, Stop, or an
+ * answer. `allowed` is stored, sealed, with the certificate; anything the door
+ * refused is the same one sentence, "This link no longer works." Nothing is
+ * written before the door answered `allowed`, and Stop writes nothing.
+ *
+ * ## What it does not do
+ *
+ * It starts no process and sets no status: a shared session's status is the
+ * owner's own word, mapped back, and nothing this Mac types reaches it but
+ * through the owner's door, whose verbs alone move a session out of waiting
+ * (D41). It logs no key, no link, no name and no answer: a log line here says
+ * what happened in words and counts.
+ */
+
+import { createHash } from 'node:crypto';
+
+import type { PocketSessionsRow } from '@shared/ipc/pocket';
+import type { SharedJoin, SharedJoinProgress, SharedJoinStep } from '@shared/ipc/sharing';
+import { MACHINE_COLORS, type MachineColor } from '@shared/machines';
+import { SHARED_MACHINE_PREFIX, isSharedMachineId, isSharedSessionId, type SharedLevel } from '@shared/shared-projects';
+import type { CreateSessionInput, Project, Session, SessionStatus } from '@shared/types';
+import { getLog } from '../log';
+import { claimJoinLink, releaseJoinArrival } from './arrival';
+import {
+  ShareClient,
+  certificateNames,
+  labelOfThisMac,
+  newShareKeys,
+  presentToDoor,
+  shareDialFor,
+  type ShareClientJoin,
+  type ShareDoor
+} from './client';
+import { JOIN_LINK_EXPIRED, JOIN_LINK_LATE_MS, JOIN_LINK_OWN, JOIN_LINK_SPENT, JOIN_LINK_WRONG_KEY, type JoinLink } from './link';
+import {
+  EMPTY_SHARED_STORE,
+  readSharedStore,
+  writeSharedStore,
+  type SharedJoinRecord,
+  type SharedStore
+} from './store';
+
+const sharingLog = getLog('sharing');
+
+/** How often an open join's session list is read. */
+export const SHARE_LIST_EVERY_MS = 3_000;
+/** The longest wait between reads while the owner's door does not answer. */
+export const SHARE_LIST_QUIET_MS = 30_000;
+/** The first wait, and the longest, between two presentations while the name is not found yet. */
+export const SHARE_FIND_FIRST_MS = 2_000;
+export const SHARE_FIND_MOST_MS = 15_000;
+/** How long an ended Join is remembered, so the joining sheet can ask where it ended. */
+export const SHARE_ATTEMPT_KEEP_MS = 10 * 60_000;
+/** How many presentations the door may take and close with no answer before the link reads as spent. */
+export const SHARE_LOST_TRIES = 3;
+/** When the joins file could not be written after the door allowed this Mac. */
+export const SHARE_NOT_SAVED = 'Tortie could not save this join. Nothing was kept.';
+/** A write to a session this Mac no longer holds a join for. */
+export const SHARE_SESSION_GONE = 'This session is no longer shared with this Mac.';
+
+// ---------------------------------------------------------------------------
+// Ids
+// ---------------------------------------------------------------------------
+
+const HEX16 = /^[0-9a-f]{16}$/;
+
+/**
+ * A join's own id: 16 hex of sha256 over the door's `dk` and the signing key
+ * this Mac made at Join. The owner's door never tells a device his folder, so
+ * the id is the pair of keys that IS this join, and nothing chooses it.
+ */
+export function joinIdOf(dk: string, signingKey: string): string {
+  return createHash('sha256').update(`tortie-share-join-v1\n${dk}\n${signingKey}`).digest('hex').slice(0, 16);
+}
+
+/** The project's machine id, and its own id, for a join. */
+export function sharedMachineIdOf(joinId: string): string {
+  return `${SHARED_MACHINE_PREFIX}${joinId}`;
+}
+
+/** A shared session's id: the owner's own id, behind the join's. */
+export function sharedSessionIdOf(joinId: string, ownerId: string): string {
+  return `${SHARED_MACHINE_PREFIX}${joinId}:${ownerId}`;
+}
+
+/** The join a `share:` machine id names, or null. */
+export function joinIdOfMachine(machineId: string | null | undefined): string | null {
+  if (typeof machineId !== 'string' || !machineId.startsWith(SHARED_MACHINE_PREFIX)) return null;
+  const joinId = machineId.slice(SHARED_MACHINE_PREFIX.length);
+  return HEX16.test(joinId) ? joinId : null;
+}
+
+/** The join and the owner's own id a shared session id names, or null. */
+export function sharedSessionPartsOf(sessionId: string): { joinId: string; ownerId: string } | null {
+  if (typeof sessionId !== 'string' || !sessionId.startsWith(SHARED_MACHINE_PREFIX)) return null;
+  const rest = sessionId.slice(SHARED_MACHINE_PREFIX.length);
+  const joinId = rest.slice(0, 16);
+  if (!HEX16.test(joinId) || rest.charAt(16) !== ':') return null;
+  const ownerId = rest.slice(17);
+  return ownerId.length === 0 ? null : { joinId, ownerId };
+}
+
+/** The tab's folder token for a join: `<name> on <From>`, never a path. */
+export function folderTokenOf(name: string, from: string): string {
+  return `${name} on ${from}`;
+}
+
+/** A join's badge colour, chosen from its id so it never moves. */
+export function sharedColorOf(joinId: string): MachineColor {
+  const n = Number.parseInt(joinId.slice(0, 8), 16);
+  return MACHINE_COLORS[Number.isFinite(n) ? n % MACHINE_COLORS.length : 0] ?? 'blue';
+}
+
+// ---------------------------------------------------------------------------
+// The owner's word, mapped back
+// ---------------------------------------------------------------------------
+
+/**
+ * A row's status as main's own: the dot and the word the owner's door drew
+ * (`statusVisual` in `src/shared/status-words.ts`, read backwards). A waiting
+ * row is waiting whatever else it says; a word this table does not know reads
+ * as `unknown`, which draws "unreachable" rather than a guess.
+ */
+export function sharedStatusOf(row: Pick<PocketSessionsRow, 'statusDot' | 'statusTitle' | 'waiting'>): {
+  status: SessionStatus;
+  exitCode?: number;
+  exitSignal?: string;
+} {
+  if (row.waiting) return { status: 'needs_input' };
+  const title = row.statusTitle;
+  switch (row.statusDot) {
+    case 'working':
+      return { status: 'running' };
+    case 'attention':
+      return { status: 'needs_input' };
+    case 'idle':
+      return title === 'Idle' ? { status: 'idle' } : { status: 'restorable' };
+    case 'ended':
+      return title === 'Ended' ? { status: 'exited' } : { status: 'unknown' };
+    case 'failed': {
+      const exit = /^Failed \(exit (-?[0-9]{1,4})\)$/.exec(title);
+      if (exit !== null) return { status: 'exited', exitCode: Number(exit[1]) };
+      const signal = /killed \(SIG([A-Z0-9]{1,16})\)$/i.exec(title);
+      if (signal !== null) return { status: 'exited', exitSignal: (signal[1] ?? '').toLowerCase() };
+      return { status: 'exited' };
+    }
+    default:
+      return { status: 'unknown' };
+  }
+}
+
+// ---------------------------------------------------------------------------
+// The state
+// ---------------------------------------------------------------------------
+
+/** What one open join's last list said. */
+interface Listed {
+  readonly rows: readonly PocketSessionsRow[];
+  /** The group label the answer gave, the project's name as the owner draws it. */
+  readonly label: string | null;
+  readonly level: SharedLevel | null;
+  readonly answering: boolean;
+  /** How long the next read waits. */
+  readonly wait: number;
+}
+
+interface Attempt {
+  readonly handle: string;
+  step: SharedJoinStep;
+  since: number;
+  refusal: string | null;
+  stopped: boolean;
+  endedAt: number | null;
+  readonly done: Promise<SharedJoinProgress>;
+}
+
+/** What the service is handed; production passes the defaults. */
+export interface SharedProjectsDeps {
+  now(): number;
+  /** The environment the harness dial is read from (D33). */
+  env(): NodeJS.ProcessEnv;
+  /** This Mac's own door's public name, or null (D28's self-join refusal). */
+  ownPublicName(): string | null;
+  /** The label this Mac sends. */
+  label(): string;
+  /** The joins file. */
+  readStore(): { store: SharedStore; sealKnown: boolean };
+  writeStore(store: SharedStore): boolean;
+  /** A client for one join. */
+  clientOf(join: ShareClientJoin): ShareClient;
+  /** Join's one presentation. */
+  present: typeof presentToDoor;
+}
+
+const DEFAULT_DEPS: SharedProjectsDeps = {
+  now: () => Date.now(),
+  env: () => process.env,
+  ownPublicName: () => null,
+  label: () => labelOfThisMac(),
+  readStore: () => readSharedStore(),
+  writeStore: (next) => writeSharedStore(next),
+  // The client dials as the service's own environment says (D33) and signs
+  // with its clock, so a harness that hands either in hands it to both.
+  clientOf: (join) => new ShareClient(join, { env: deps.env(), now: () => deps.now() }),
+  present: presentToDoor
+};
+
+let deps: SharedProjectsDeps = DEFAULT_DEPS;
+let store: SharedStore = EMPTY_SHARED_STORE;
+/** Whether the joins file has been read with the keystore answering. Until then it is read again on demand. */
+let storeKnown = false;
+let started = false;
+const clients = new Map<string, ShareClient>();
+const listed = new Map<string, Listed>();
+const timers = new Map<string, ReturnType<typeof setTimeout>>();
+const reading = new Set<string>();
+const firstSeen = new Map<string, number>();
+const attempts = new Map<string, Attempt>();
+const changeListeners = new Set<() => void>();
+const joinsListeners = new Set<(joins: SharedJoin[]) => void>();
+
+function notifySessions(): void {
+  for (const cb of [...changeListeners]) {
+    try {
+      cb();
+    } catch {
+      sharingLog.warn('a listener of the shared sessions failed');
+    }
+  }
+}
+
+function notifyJoins(): void {
+  const joins = sharedJoins();
+  for (const cb of [...joinsListeners]) {
+    try {
+      cb(joins);
+    } catch {
+      sharingLog.warn('a listener of the joins failed');
+    }
+  }
+}
+
+/** Main's list moves when a shared session appears, goes, or changes: the core broadcasts on this. */
+export function onSharedSessionsChanged(cb: () => void): () => void {
+  changeListeners.add(cb);
+  return () => changeListeners.delete(cb);
+}
+
+/** This Mac's joins moved: a join made, opened, closed or left, or its name, level or answering changed. */
+export function onSharedJoinsChanged(cb: (joins: SharedJoin[]) => void): () => void {
+  joinsListeners.add(cb);
+  return () => joinsListeners.delete(cb);
+}
+
+function joinOf(joinId: string): SharedJoinRecord | null {
+  return store.joins.find((j) => j.id === joinId) ?? null;
+}
+
+/** Replace the store; false when it could not be written, and then nothing moved. */
+function commit(next: SharedStore): boolean {
+  if (!deps.writeStore(next)) return false;
+  store = next;
+  return true;
+}
+
+function withJoin(joinId: string, change: (j: SharedJoinRecord) => SharedJoinRecord | null): boolean {
+  const joins: SharedJoinRecord[] = [];
+  let found = false;
+  for (const j of store.joins) {
+    if (j.id !== joinId) {
+      joins.push(j);
+      continue;
+    }
+    found = true;
+    const changed = change(j);
+    if (changed !== null) joins.push(changed);
+  }
+  return found && commit({ joins });
+}
+
+// ---------------------------------------------------------------------------
+// Reading an open join's list
+// ---------------------------------------------------------------------------
+
+function clientFor(join: SharedJoinRecord): ShareClient {
+  let client = clients.get(join.id);
+  if (client === undefined) {
+    client = deps.clientOf({
+      door: { host: join.host, port: join.port, fp: join.fp, dk: join.dk, dx: join.dx },
+      device: join.device,
+      from: join.from
+    });
+    clients.set(join.id, client);
+  }
+  return client;
+}
+
+/** A fingerprint of what a list draws, so an unchanged read broadcasts nothing. */
+function drawnOf(l: Listed | undefined): string {
+  if (l === undefined) return '';
+  return JSON.stringify([
+    l.answering,
+    l.level,
+    l.label,
+    l.rows.map((r) => [r.sessionId, r.name, r.statusDot, r.statusTitle, r.waiting, r.question])
+  ]);
+}
+
+/** Read one open join's list once, keep what it says, and say so if anything moved. */
+async function readList(joinId: string): Promise<void> {
+  const join = joinOf(joinId);
+  if (join === null || !join.open || reading.has(joinId)) return;
+  reading.add(joinId);
+  try {
+    const answer = await clientFor(join).sessions();
+    // The tab may have closed, or the join been left, while the read waited.
+    const still = joinOf(joinId);
+    if (still === null || !still.open) return;
+    const before = listed.get(joinId);
+    const next: Listed =
+      answer === null
+        ? {
+            rows: before?.rows ?? [],
+            label: before?.label ?? null,
+            level: before?.level ?? null,
+            answering: false,
+            wait: Math.min(SHARE_LIST_QUIET_MS, (before?.wait ?? SHARE_LIST_EVERY_MS) * 2)
+          }
+        : {
+            rows: answer.rows,
+            label: answer.groups[0]?.label ?? null,
+            level: answer.level ?? null,
+            answering: true,
+            wait: SHARE_LIST_EVERY_MS
+          };
+    listed.set(joinId, next);
+    // The project's name follows the owner's own label once it answers (D30).
+    if (next.label !== null && next.label.length > 0 && next.label !== still.name) {
+      const label = next.label.slice(0, 256);
+      withJoin(joinId, (j) => ({ ...j, name: label }));
+    }
+    if (drawnOf(before) !== drawnOf(next)) {
+      notifySessions();
+      notifyJoins();
+    }
+  } finally {
+    reading.delete(joinId);
+  }
+}
+
+function schedule(joinId: string, ms: number): void {
+  const prior = timers.get(joinId);
+  if (prior !== undefined) clearTimeout(prior);
+  const timer = setTimeout(() => {
+    timers.delete(joinId);
+    void readList(joinId).finally(() => {
+      const join = joinOf(joinId);
+      if (started && join !== null && join.open) schedule(joinId, listed.get(joinId)?.wait ?? SHARE_LIST_EVERY_MS);
+    });
+  }, ms);
+  timer.unref?.();
+  timers.set(joinId, timer);
+}
+
+/** Stop asking about one join and close its lines. */
+function quiet(joinId: string): void {
+  const timer = timers.get(joinId);
+  if (timer !== undefined) clearTimeout(timer);
+  timers.delete(joinId);
+  clients.get(joinId)?.close();
+  clients.delete(joinId);
+  listed.delete(joinId);
+}
+
+// ---------------------------------------------------------------------------
+// The lifecycle
+// ---------------------------------------------------------------------------
+
+/**
+ * Read the joins file and start asking about every open join. Called once from
+ * `installMainCapabilities`; a read the keystore could not answer yet is asked
+ * again on the next call that needs it, never remembered as "no joins".
+ */
+export function startSharedProjects(next: Partial<SharedProjectsDeps> = {}): void {
+  deps = { ...DEFAULT_DEPS, ...next };
+  started = true;
+  ensureStore();
+}
+
+/**
+ * Read the joins file when it has not been read with the keystore answering.
+ * Once it has, this costs one boolean; until then a keystore that cannot be
+ * asked yet answers "nothing known" and the next caller asks again, so a join
+ * is never forgotten for the whole run because the first read came too early.
+ */
+function ensureStore(): void {
+  if (storeKnown || !started) return;
+  const read = deps.readStore();
+  if (!read.sealKnown) return;
+  store = read.store;
+  storeKnown = true;
+  for (const join of store.joins) if (join.open) schedule(join.id, 0);
+  if (store.joins.length > 0) {
+    notifySessions();
+    notifyJoins();
+  }
+}
+
+/** Stop every read, every Join and every line. The quit's, and the tests'. */
+export function disposeSharedProjects(): void {
+  started = false;
+  for (const id of [...timers.keys()]) quiet(id);
+  for (const id of [...clients.keys()]) quiet(id);
+  for (const a of attempts.values()) a.stopped = true;
+}
+
+/** Tests only: forget everything, as a fresh process would. */
+export function resetSharedProjectsForTests(): void {
+  disposeSharedProjects();
+  attempts.clear();
+  firstSeen.clear();
+  changeListeners.clear();
+  joinsListeners.clear();
+  store = EMPTY_SHARED_STORE;
+  storeKnown = false;
+  deps = DEFAULT_DEPS;
+}
+
+// ---------------------------------------------------------------------------
+// What main's lists merge
+// ---------------------------------------------------------------------------
+
+/** Every open join as a project tab with no folder (D30). */
+export function sharedProjects(): Project[] {
+  ensureStore();
+  return store.joins
+    .filter((j) => j.open)
+    .map((j) => ({ id: sharedMachineIdOf(j.id), path: j.folder, name: j.name, machineId: sharedMachineIdOf(j.id) }));
+}
+
+/** Every session of every open join, as its owner's door last listed it (D30). */
+export function sharedSessions(): Session[] {
+  const out: Session[] = [];
+  const kept = new Set<string>();
+  for (const join of store.joins) {
+    if (!join.open) continue;
+    const l = listed.get(join.id);
+    if (l === undefined) continue;
+    const machineId = sharedMachineIdOf(join.id);
+    for (const row of l.rows) {
+      const id = sharedSessionIdOf(join.id, row.sessionId);
+      kept.add(id);
+      let seen = firstSeen.get(id);
+      if (seen === undefined) {
+        seen = deps.now();
+        firstSeen.set(id, seen);
+      }
+      out.push({
+        id,
+        name: row.name,
+        tmuxName: '',
+        projectPath: join.folder,
+        cwd: join.folder,
+        agent: 'claude',
+        ...sharedStatusOf(row),
+        createdAt: seen,
+        machine: {
+          id: machineId,
+          label: join.from,
+          color: sharedColorOf(join.id),
+          answering: l.answering,
+          canRestore: false,
+          restoreReason: null,
+          shared: { level: l.level }
+        },
+        // Its record is on the owner's Mac, never looked for here.
+        recordAbsence: 'remote'
+      });
+    }
+  }
+  for (const id of [...firstSeen.keys()]) if (!kept.has(id)) firstSeen.delete(id);
+  return out;
+}
+
+/**
+ * THIS MAC'S OWN SESSIONS, without the ones it joined (D30). A session of a
+ * project this Mac joined is in the core's list for the window and nowhere a
+ * door, a login or a phone reads: it runs on its owner's Mac, under his sign
+ * in, and his door allowed THIS Mac to read it, not this Mac's phone.
+ */
+export function ownSessionsOf<T extends Pick<Session, 'id'>>(list: readonly T[]): T[] {
+  return list.filter((s) => !isSharedSessionId(s.id));
+}
+
+/** This Mac's own projects, without the tabs of the projects it joined. */
+export function ownProjectsOf<T extends Pick<Project, 'machineId'>>(list: readonly T[]): T[] {
+  return list.filter((p) => !isSharedMachineId(p.machineId));
+}
+
+/**
+ * The door's facts over this Mac's own sessions and projects alone, every
+ * other member its own: so neither a route, an alert nor the phone's start
+ * ever names a session or a project this Mac joined.
+ */
+export function withoutSharedFacts<F extends { sessions(): readonly Session[]; projects(): readonly Project[] }>(facts: F): F {
+  return {
+    ...facts,
+    sessions: () => ownSessionsOf(facts.sessions()),
+    projects: () => ownProjectsOf(facts.projects())
+  };
+}
+
+/** The same, for a core the phone's start reads: its lists this Mac's own, its create passed through. */
+export function withoutSharedCore<C extends { listSessions(): Session[]; listProjects(): Project[]; createSession(input: CreateSessionInput): Promise<Session> }>(
+  core: C | null
+): { listProjects(): Project[]; listSessions(): Session[]; createSession(input: CreateSessionInput): Promise<Session> } | null {
+  if (core === null) return null;
+  return {
+    listProjects: () => ownProjectsOf(core.listProjects()),
+    listSessions: () => ownSessionsOf(core.listSessions()),
+    createSession: (input) => core.createSession(input)
+  };
+}
+
+/** This Mac's joins, as Settings and the tab draw them. */
+export function sharedJoins(): SharedJoin[] {
+  ensureStore();
+  return store.joins.map((j) => {
+    const l = listed.get(j.id);
+    return {
+      id: sharedMachineIdOf(j.id),
+      name: j.name,
+      folder: j.folder,
+      from: j.from,
+      open: j.open,
+      answering: l?.answering ?? false,
+      level: l?.level ?? null
+    };
+  });
+}
+
+/** The client and the owner's own id a shared session is read and written through, or null. */
+export function sharedTargetOf(sessionId: string): { client: ShareClient; ownerId: string } | null {
+  const parts = sharedSessionPartsOf(sessionId);
+  if (parts === null) return null;
+  const join = joinOf(parts.joinId);
+  if (join === null || !join.open) return null;
+  return { client: clientFor(join), ownerId: parts.ownerId };
+}
+
+// ---------------------------------------------------------------------------
+// Open, close, leave
+// ---------------------------------------------------------------------------
+
+/** Close a joined project's tab (the core's `removeProject`): the join is kept and nothing is asked of it. */
+export function closeSharedProject(id: string): boolean {
+  const joinId = joinIdOfMachine(id);
+  if (joinId === null || joinOf(joinId) === null) return false;
+  quiet(joinId);
+  withJoin(joinId, (j) => ({ ...j, open: false }));
+  notifySessions();
+  notifyJoins();
+  return true;
+}
+
+/** Open a joined project's tab again. It asks the owner's door for the list at once. */
+export function openSharedProject(id: string): void {
+  ensureStore();
+  const joinId = joinIdOfMachine(id);
+  if (joinId === null) return;
+  const join = joinOf(joinId);
+  if (join === null) return;
+  if (!join.open && !withJoin(joinId, (j) => ({ ...j, open: true }))) return;
+  if (started) schedule(joinId, 0);
+  notifySessions();
+  notifyJoins();
+}
+
+/** Leave: this Mac's keys for the join are deleted. His Mac lists it until he removes it (stated, D30). */
+export function leaveSharedProject(id: string): SharedJoin[] {
+  const joinId = joinIdOfMachine(id);
+  if (joinId !== null && joinOf(joinId) !== null) {
+    quiet(joinId);
+    if (withJoin(joinId, () => null)) sharingLog.info('left a shared project');
+    notifySessions();
+    notifyJoins();
+  }
+  return sharedJoins();
+}
+
+// ---------------------------------------------------------------------------
+// Join
+// ---------------------------------------------------------------------------
+
+function progressOf(a: Attempt): SharedJoinProgress {
+  return { handle: a.handle, step: a.step, since: a.since, refusal: a.refusal };
+}
+
+function ended(step: SharedJoinStep): boolean {
+  return step === 'done' || step === 'refused' || step === 'stopped';
+}
+
+function pruneAttempts(): void {
+  const now = deps.now();
+  for (const [handle, a] of attempts) {
+    if (a.endedAt !== null && now - a.endedAt > SHARE_ATTEMPT_KEEP_MS) attempts.delete(handle);
+  }
+}
+
+/** Wait `ms`, or less when the attempt is stopped. */
+function pause(ms: number, a: { stopped: boolean }): Promise<void> {
+  return new Promise((resolve) => {
+    const started_ = Date.now();
+    const tick = (): void => {
+      if (a.stopped || Date.now() - started_ >= ms) {
+        resolve();
+        return;
+      }
+      setTimeout(tick, Math.min(250, ms));
+    };
+    tick();
+  });
+}
+
+/**
+ * Join (D21, D34). The first call for a handle claims the link from the slot,
+ * starts the attempt and answers when it ends; a call while it runs answers
+ * where it stands at once; a call after it ended answers the end again.
+ */
+export function joinShared(handle: string): Promise<SharedJoinProgress> {
+  ensureStore();
+  pruneAttempts();
+  const known = attempts.get(handle);
+  if (known !== undefined) return ended(known.step) ? known.done : Promise.resolve(progressOf(known));
+  const claim = claimJoinLink(handle);
+  const now = deps.now();
+  if (claim === null) return Promise.resolve({ handle, step: 'refused', since: now, refusal: JOIN_LINK_SPENT });
+  if ('refusal' in claim) return Promise.resolve({ handle, step: 'refused', since: now, refusal: claim.refusal });
+  let settle: (p: SharedJoinProgress) => void = () => undefined;
+  const attempt: Attempt = {
+    handle,
+    step: 'finding',
+    since: now,
+    refusal: null,
+    stopped: false,
+    endedAt: null,
+    done: new Promise<SharedJoinProgress>((resolve) => {
+      settle = resolve;
+    })
+  };
+  attempts.set(handle, attempt);
+  void runAttempt(attempt, claim.link).then(
+    () => settle(progressOf(attempt)),
+    () => {
+      endAttempt(attempt, 'refused', JOIN_LINK_SPENT);
+      settle(progressOf(attempt));
+    }
+  );
+  return attempt.done;
+}
+
+/** Stop a running Join; before Join, close the sheet's hold on the link. Nothing is written. */
+export function stopJoinShared(handle: string): void {
+  const a = attempts.get(handle);
+  if (a !== undefined) {
+    if (!ended(a.step)) a.stopped = true;
+    return;
+  }
+  releaseJoinArrival(handle);
+}
+
+function stepTo(a: Attempt, step: SharedJoinStep): void {
+  a.step = step;
+  a.since = deps.now();
+}
+
+function endAttempt(a: Attempt, step: 'done' | 'refused' | 'stopped', refusal: string | null = null): void {
+  if (ended(a.step)) return;
+  a.step = step;
+  a.since = deps.now();
+  a.refusal = refusal;
+  a.endedAt = a.since;
+  sharingLog.info(`a join ended: ${step}`);
+}
+
+async function runAttempt(a: Attempt, link: JoinLink): Promise<void> {
+  const door: ShareDoor = { host: link.host, port: link.port, fp: link.fp, dk: link.dk, dx: link.dx };
+  const own = deps.ownPublicName();
+  // C6: this Mac's own door's link would spend the invite on itself.
+  if (own !== null && own.toLowerCase() === link.host) return endAttempt(a, 'refused', JOIN_LINK_OWN);
+  const dial = shareDialFor(door, deps.env());
+  if (dial === null) return endAttempt(a, 'refused', JOIN_LINK_SPENT);
+  const keys = newShareKeys();
+  const label = deps.label();
+  let wait = SHARE_FIND_FIRST_MS;
+  let cert: string | null = null;
+  let reached = 0;
+  while (cert === null) {
+    if (a.stopped) return endAttempt(a, 'stopped');
+    if (link.ends + JOIN_LINK_LATE_MS < deps.now()) return endAttempt(a, 'refused', JOIN_LINK_EXPIRED);
+    const outcome = await deps.present({ door, dial, ps: link.ps, label, keys, stopped: () => a.stopped });
+    if (a.stopped) return endAttempt(a, 'stopped');
+    if (outcome.state === 'allowed') {
+      cert = outcome.cert;
+      break;
+    }
+    if (outcome.state === 'refused') return endAttempt(a, 'refused', JOIN_LINK_SPENT);
+    if (outcome.fault === 'pin') return endAttempt(a, 'refused', JOIN_LINK_WRONG_KEY);
+    if (outcome.fault === 'closed') return endAttempt(a, 'stopped');
+    if (outcome.fault === 'nodial' || outcome.fault === 'large') return endAttempt(a, 'refused', JOIN_LINK_SPENT);
+    if (outcome.fault === 'lost') {
+      // THE DOOR WAS REACHED: its key held the pin and it took the bytes, then
+      // closed with no answer. A lost answer is served again to the same keys
+      // (D11), so it is asked again; a door that closes every time has closed
+      // its window to presentations (the link used, cancelled or expired, D12),
+      // which it does not tell apart, and that is one sentence.
+      if (a.step === 'finding') stepTo(a, 'join');
+      reached += 1;
+      if (reached >= SHARE_LOST_TRIES) return endAttempt(a, 'refused', JOIN_LINK_SPENT);
+    }
+    // Not found yet, or the answer was lost: present again, with the SAME keys,
+    // which the door serves the same certificate to for ten minutes (D11).
+    await pause(wait, a);
+    wait = Math.min(SHARE_FIND_MOST_MS, wait * 2);
+  }
+  if (!certificateNames(cert, keys.clientKey)) return endAttempt(a, 'refused', JOIN_LINK_WRONG_KEY);
+  if (a.step === 'finding') stepTo(a, 'join');
+  const name = link.name ?? link.from;
+  const joinId = joinIdOf(door.dk, keys.signingKey);
+  const record: SharedJoinRecord = {
+    id: joinId,
+    host: door.host,
+    port: door.port,
+    fp: door.fp,
+    dk: door.dk,
+    dx: door.dx,
+    from: link.from,
+    name,
+    folder: folderTokenOf(name, link.from),
+    label,
+    open: true,
+    joinedAt: deps.now(),
+    device: { ...keys, cert }
+  };
+  // The joins file is read again first: another window's Leave or close since start.
+  const latest = deps.readStore();
+  const base = latest.sealKnown ? latest.store : store;
+  if (!commit({ joins: [...base.joins.filter((j) => j.id !== joinId), record] })) return endAttempt(a, 'refused', SHARE_NOT_SAVED);
+  stepTo(a, 'sessions');
+  notifyJoins();
+  await readList(joinId);
+  if (started) schedule(joinId, listed.get(joinId)?.wait ?? SHARE_LIST_EVERY_MS);
+  endAttempt(a, 'done');
+  notifyJoins();
+}

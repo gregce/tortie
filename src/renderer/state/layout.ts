@@ -26,6 +26,7 @@
  */
 
 import { create } from 'zustand';
+import { SHARED_MACHINE_PREFIX, isSharedMachineId } from '@shared/shared-projects';
 import type { Project, Session } from '@shared/types';
 import {
   sameTarget,
@@ -187,17 +188,32 @@ const LS_LAYOUTS = 'gmux.splitLayouts';
  * sessions, so the active project is the project the caller means. When the
  * active project's path does not match, the bare path is used, which is exactly
  * the behaviour before this phase.
+ *
+ * PHASE 378 ADDS ONE SHAPE, A JOINED PROJECT'S (build/p378/SPEC.md D30). Its
+ * machine id is `share:<16 hex>`, which holds a colon, and its `path` is a
+ * TOKEN (`<name> on <Mac>`), never an absolute path, because the owner's door
+ * never tells this Mac his folder. So its key is `share:<16 hex>:<token>`: it
+ * cannot collide with a path (no leading slash) nor with a machine's key (a
+ * machine id holds no colon, and this one is followed by sixteen hex digits
+ * and a colon). The caller still passes `project.path`, the token, and it is
+ * resolved against the active project exactly as a bare path is.
  */
+const SHARED_LAYOUT_KEY = new RegExp(`^${SHARED_MACHINE_PREFIX}[0-9a-f]{16}:.`);
+
 function isLayoutKey(key: string): boolean {
-  return /^\/|^[a-z][a-z0-9-]{0,31}:\//.test(key);
+  return /^\/|^[a-z][a-z0-9-]{0,31}:\//.test(key) || SHARED_LAYOUT_KEY.test(key);
 }
 
 /** The record key for what a caller passed. See the note above. */
 function layoutKeyOf(pathOrKey: string): string {
-  if (!pathOrKey.startsWith('/')) return pathOrKey;
   const app = useApp.getState();
   const active = app.projects.find((p) => p.id === app.activeProjectId);
   if (active === undefined || active.path !== pathOrKey) return pathOrKey;
+  // A bare absolute path, or (Phase 378) the active joined project's token, is
+  // resolved against the active project. Anything else is used as it stands:
+  // a target key, or a string that is neither (a UUID), which `write` refuses
+  // as it did before.
+  if (!pathOrKey.startsWith('/') && !isSharedMachineId(active.machineId)) return pathOrKey;
   const target = targetOfProject(active);
   return target === null ? pathOrKey : targetKey(target);
 }
@@ -209,6 +225,11 @@ function targetOfLayoutKey(pathOrKey: string): {
 } | null {
   const key = layoutKeyOf(pathOrKey);
   if (key.startsWith('/')) return { machineId: 'local', path: key };
+  // A joined project's machine id holds a colon of its own (Phase 378).
+  if (SHARED_LAYOUT_KEY.test(key)) {
+    const at = key.indexOf(':', SHARED_MACHINE_PREFIX.length);
+    return { machineId: key.slice(0, at), path: key.slice(at + 1) };
+  }
   const at = key.indexOf(':');
   if (at <= 0) return null;
   return { machineId: key.slice(0, at), path: key.slice(at + 1) };

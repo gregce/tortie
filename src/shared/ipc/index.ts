@@ -177,6 +177,13 @@ import type {
   PocketEventPayloadMap,
   PocketInvokeChannelMap
 } from './pocket';
+// Phase 378. Shared Projects: Share on the Mac that owns the sessions, and the
+// link, the join and the shared sessions on the Mac that joins.
+import type {
+  GmuxSharingExtras,
+  SharingEventPayloadMap,
+  SharingInvokeChannelMap
+} from './sharing';
 import type {
   ArchEventPayloadMap,
   ArchInvokeChannelMap,
@@ -242,6 +249,8 @@ export * from './pocket';
 export * from './projects';
 export * from './search';
 export * from './sessions';
+// Phase 378. Shared Projects' channels, events and the `sharing` member.
+export * from './sharing';
 export * from './shell';
 export * from './specstory';
 export * from './terminal';
@@ -337,7 +346,10 @@ export type GmuxInvokeChannelMap = InvokeChannelMap &
   PocketInvokeChannelMap &
   // Phase 357. The Restart on the notice that says the session list stopped
   // reading correctly. Main answers it only after posting that notice.
-  RelaunchInvokeChannelMap;
+  RelaunchInvokeChannelMap &
+  // Phase 378. Shared Projects: Share and its Mac on the owner's side, the
+  // link, the join and the shared sessions on the joining side.
+  SharingInvokeChannelMap;
 
 export type GmuxInvokeChannel = keyof GmuxInvokeChannelMap;
 
@@ -383,7 +395,10 @@ export type AllEventPayloadMap = EventPayloadMap &
   PocketEventPayloadMap &
   // Phase 347. A watched open file changed, sent only to the window that
   // declared it.
-  GitOpenFilesEventPayloadMap;
+  GitOpenFilesEventPayloadMap &
+  // Phase 378. Sharing's status, a link's arrival, a Mac that joined, a write
+  // it landed, and this Mac's own joins.
+  SharingEventPayloadMap;
 
 export type AllEventChannel = keyof AllEventPayloadMap;
 
@@ -515,7 +530,10 @@ export type InstalledGmuxApi = GmuxApi & {
   // commit that registers its channels in main (`conformance:pocket` B1).
   GmuxPocketExtras &
   // Phase 357. The one `relaunch` member, the stopped list notice's Restart.
-  GmuxRelaunchExtras;
+  GmuxRelaunchExtras &
+  // Phase 378. The `sharing` member, installed in the same commit that calls
+  // `registerSharingIpc` from `installMainCapabilities`.
+  GmuxSharingExtras;
 
 /**
  * PHASE 313 AND 316: WHY `GmuxPocketExtras` JOINED THE INTERSECTION ABOVE WHEN

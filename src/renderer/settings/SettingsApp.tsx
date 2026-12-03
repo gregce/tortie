@@ -34,6 +34,7 @@ import { KeyboardSection } from './KeyboardSection';
 import { LaunchDefaultsSection } from './LaunchDefaultsSection';
 import { MachinesSection } from './MachinesSection';
 import { PhoneSection } from './PhoneSection';
+import { SharedProjectsSection } from './SharedProjectsSection';
 import { useSettingsStore } from './settings-store';
 import { SpecStorySection } from './SpecStorySection';
 import './settings.css';
@@ -49,7 +50,8 @@ type SectionId =
   | 'machines'
   | 'project-line'
   | 'arch'
-  | 'phone';
+  | 'phone'
+  | 'shared-projects';
 
 /**
  * A rail entry wears either a codicon, which is what app chrome uses, or a
@@ -121,6 +123,16 @@ export const SECTIONS: { id: SectionId; label: string; icon: RailIcon }[] = [
   // the one section a menu row opens straight to: Tortie → Pair a Phone…
   // loads this window at `#phone` (`sectionFromHash` below).
   { id: 'phone', label: 'Phone', icon: { codicon: 'device-mobile' } },
+  // Phase 378 appended this one, under the same rule as the sections above,
+  // and before Diagnostics, which the test pins last. Directly after Phone,
+  // because a share rides the phone door and its page sends a person there
+  // when the door is off. The `organization` glyph: people sharing one thing,
+  // which no other surface in Tortie draws, so it points nowhere else.
+  {
+    id: 'shared-projects',
+    label: 'Shared Projects',
+    icon: { codicon: 'organization' }
+  },
   // Phase 181 appended a Usage section here and Phase 181.1 took it away
   // again the next day, at the operator's word. The meters are a group inside
   // Agents now, in ./UsageGroup.tsx, because that tab is where a person
@@ -268,6 +280,9 @@ export function SettingsApp(): React.JSX.Element {
         {section === 'project-line' ? <FoldSection /> : null}
         {section === 'arch' ? <ArchSection /> : null}
         {section === 'phone' ? <PhoneSection /> : null}
+        {section === 'shared-projects' ? (
+          <SharedProjectsSection onOpenPhone={() => setSection('phone')} />
+        ) : null}
       </main>
     </div>
   );

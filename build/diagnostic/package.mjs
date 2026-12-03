@@ -33,8 +33,9 @@
  *     read-only checks.
  *  5. electron-builder --mac <dmg | --dir> --arm64 --publish never --config
  *     <a one-off JSON file under the temporary folder, removed after>. The
- *     file extends electron-builder.yml and sets exactly four things:
- *     afterPack build/diagnostic/after-pack.cjs, publish null, an
+ *     file extends build/url-scheme/release.json for a DMG and
+ *     electron-builder.yml for --dir (Phase 378, below), and sets exactly four
+ *     things: afterPack build/diagnostic/after-pack.cjs, publish null, an
  *     artifactName with -diagnostic- in it, and mac.identity null (or, with
  *     --notarize, mac.notarize true). They go in a file, not on the command
  *     line, because electron-builder reads `-c.publish=null` as the STRING
@@ -54,12 +55,24 @@
  *     the bundle id is electron-builder.yml's appId; app.asar's
  *     out/main/index.js carries the " Diagnostic" stamp and names
  *     TORTIE_CHECKER; the checkout's own prebuild did not move; a DMG's name
- *     says -diagnostic-.
+ *     says -diagnostic-; and the Info.plist declares exactly the `tortie`
+ *     link scheme build/url-scheme/release.json names for a DMG, and none for
+ *     --dir (Phase 378).
  *  7. GOING BACK (D14). The session list format this build writes, against
  *     the newest v* release's, read with git from --git (or from this
  *     checkout on the runner, where the pair is required). When they differ,
  *     one line says whether that release still opens the file.
  *  8. ONE JSON line on stdout. Everything else goes to stderr.
+ *
+ * PHASE 378 (build/p378/SPEC.md D24, his fifth answer of 2026-12-02). The
+ * diagnostic Tortie is his everyday app, so its DMG declares the `tortie`
+ * scheme a Shared Projects join link opens, as the release does: the config
+ * extends build/url-scheme/release.json, which extends electron-builder.yml
+ * and adds that scheme and nothing else (gate:urlscheme resolves both through
+ * electron-builder's own reader and holds every other key equal). A --dir
+ * build is a scratch copy launched by a probe beside his own Tortie, with the
+ * same bundle id, so it extends electron-builder.yml and declares NO scheme:
+ * no copy but the one he installs may ever compete for a link.
  *
  * Exit 0 when every step passed, 1 on a refusal (with {"ok":false,...} on
  * stdout), 2 on a usage error.
@@ -99,6 +112,8 @@ const TAG = '[package-diagnostic]';
 
 /** The hook electron-builder is told to run, relative to the checkout. */
 export const AFTER_PACK = 'build/diagnostic/after-pack.cjs';
+/** The release lane's config, the one place the `tortie` link scheme is declared (Phase 378, D24). */
+export const RELEASE_CONFIG = 'build/url-scheme/release.json';
 /** The artifact name. electron-builder fills the ${...} itself. */
 export const ARTIFACT_NAME = '${productName}-${version}-diagnostic-${arch}.${ext}';
 /** The package script's read-only checks, in its order (package.json "package"). */
@@ -263,8 +278,42 @@ export const READ_BACK_CLAUSES = [
       !r.dir && (r.dmgs.length !== 1 || !r.dmgs[0].includes('-diagnostic-'))
         ? `a DMG build leaves exactly one -diagnostic- DMG, and release/ holds ${r.dmgs.length === 0 ? 'none' : r.dmgs.join(', ')}.`
         : null
+  },
+  {
+    // Phase 378 (D24): the DMG declares the link scheme exactly as the release
+    // config names it; a --dir copy declares none.
+    id: 'url-scheme',
+    problem: (r) => {
+      const want = r.dir ? null : r.wantUrlTypes;
+      if (r.app === null || canonicalJson(r.urlTypes) === canonicalJson(want)) return null;
+      return r.dir
+        ? 'a --dir copy declares a link scheme (CFBundleURLTypes), so it would compete with the installed app for a link.'
+        : `the app's CFBundleURLTypes reads ${canonicalJson(r.urlTypes)}, not ${RELEASE_CONFIG}'s ${canonicalJson(want)}.`;
+    }
   }
 ];
+
+/** One value as canonical JSON, keys sorted at every depth; `undefined` reads as null. */
+function canonicalJson(value) {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
+  if (value !== null && typeof value === 'object') {
+    return `{${Object.keys(value)
+      .sort()
+      .map((k) => `${JSON.stringify(k)}:${canonicalJson(value[k])}`)
+      .join(',')}}`;
+  }
+  return JSON.stringify(value ?? null);
+}
+
+/** The link scheme entry the release config declares, read from the file, or null when it declares none. */
+export function releaseUrlTypes(root = ROOT) {
+  try {
+    const types = JSON.parse(readFileSync(join(root, RELEASE_CONFIG), 'utf8'))?.mac?.extendInfo?.CFBundleURLTypes;
+    return Array.isArray(types) ? types : null;
+  } catch {
+    return null;
+  }
+}
 
 /** The first refusal a clause list names, or null. `without` takes one clause out (the self-test). */
 export function firstRefusal(clauses, input, without = null) {
@@ -283,10 +332,14 @@ export function readBackProblems(reading, without = null) {
     .filter((p) => p !== null);
 }
 
-/** The config file step 5 writes. It extends electron-builder.yml and changes these four things, with real nulls. */
-export function builderConfig({ notarize }) {
+/**
+ * The config file step 5 writes. It changes these four things, with real nulls,
+ * over the release config for a DMG (which declares the `tortie` link scheme)
+ * and over electron-builder.yml for --dir (which declares none). Phase 378.
+ */
+export function builderConfig({ notarize, dir }) {
   return {
-    extends: 'electron-builder.yml',
+    extends: dir ? 'electron-builder.yml' : 'build/url-scheme/release.json',
     afterPack: AFTER_PACK,
     publish: null,
     artifactName: ARTIFACT_NAME,
@@ -295,11 +348,14 @@ export function builderConfig({ notarize }) {
 }
 
 /** What that config must be, as a list of problems (empty is right). */
-export function builderConfigProblems(config, { notarize }) {
+export function builderConfigProblems(config, { notarize, dir }) {
   const problems = [];
   const keys = Object.keys(config).sort().join(',');
   if (keys !== 'afterPack,artifactName,extends,mac,publish') problems.push(`it sets ${keys}, not exactly the four overrides and extends`);
-  if (config.extends !== 'electron-builder.yml') problems.push('it does not extend electron-builder.yml');
+  if (dir && config.extends !== 'electron-builder.yml') {
+    problems.push('a --dir copy does not extend electron-builder.yml, so it could declare the link scheme beside the installed app');
+  }
+  if (!dir && config.extends !== RELEASE_CONFIG) problems.push(`a DMG does not extend ${RELEASE_CONFIG}, so it would not open a join link`);
   if (config.publish !== null) problems.push(`publish is ${JSON.stringify(config.publish)}, not null`);
   if (config.afterPack !== AFTER_PACK) problems.push('not the diagnostic afterPack');
   if (typeof config.artifactName !== 'string' || !config.artifactName.includes('-diagnostic-')) {
@@ -478,7 +534,7 @@ function schemaPair(gitDir) {
   return out;
 }
 
-function readBack({ dir, checkerSha, sourceBefore, productName, appId }) {
+function readBack({ dir, checkerSha, sourceBefore, productName, appId, wantUrlTypes }) {
   const release = join(ROOT, 'release');
   const appPath = join(release, 'mac-arm64', `${productName}.app`);
   const app = existsSync(appPath) ? appPath : null;
@@ -498,7 +554,9 @@ function readBack({ dir, checkerSha, sourceBefore, productName, appId }) {
     stamp: null,
     handshake: false,
     sourceBefore,
-    sourceAfter: existsSync(join(ROOT, SOURCE_PREBUILD)) ? sha256(readFileSync(join(ROOT, SOURCE_PREBUILD))) : null
+    sourceAfter: existsSync(join(ROOT, SOURCE_PREBUILD)) ? sha256(readFileSync(join(ROOT, SOURCE_PREBUILD))) : null,
+    urlTypes: null,
+    wantUrlTypes
   };
   if (app === null) return reading;
   const { PACKED_PREBUILD } = require('./after-pack.cjs');
@@ -512,6 +570,13 @@ function readBack({ dir, checkerSha, sourceBefore, productName, appId }) {
   };
   reading.bundleId = key('CFBundleIdentifier');
   reading.version = key('CFBundleShortVersionString');
+  // Phase 378: the link scheme, as plutil reads it (absent reads null).
+  const urlTypes = spawnSync('/usr/bin/plutil', ['-extract', 'CFBundleURLTypes', 'json', '-o', '-', plist], { encoding: 'utf8' });
+  try {
+    reading.urlTypes = urlTypes.status === 0 ? JSON.parse(urlTypes.stdout) : null;
+  } catch {
+    reading.urlTypes = 'unreadable';
+  }
   try {
     const asar = require('@electron/asar');
     const main = asar.extractFile(join(app, 'Contents', 'Resources', 'app.asar'), 'out/main/index.js').toString('utf8');
@@ -601,7 +666,9 @@ async function main(argv) {
   }
   ms.checks = Date.now() - checksStarted;
 
-  const config = builderConfig({ notarize: args.notarize });
+  const config = builderConfig({ notarize: args.notarize, dir: args.dir });
+  const wantUrlTypes = releaseUrlTypes();
+  if (wantUrlTypes === null) return refuse(`${RELEASE_CONFIG} declares no CFBundleURLTypes, so the DMG would open no join link.`);
   const configDir = mkdtempSync(join(tmpdir(), 'tortie-diagnostic-builder-'));
   const configPath = join(configDir, 'electron-builder.diagnostic.json');
   const argvBuilder = builderArgs({ dir: args.dir, configPath });
@@ -641,7 +708,7 @@ async function main(argv) {
     }
   }
 
-  const reading = readBack({ dir: args.dir, checkerSha, sourceBefore, productName, appId });
+  const reading = readBack({ dir: args.dir, checkerSha, sourceBefore, productName, appId, wantUrlTypes });
   const problems = readBackProblems(reading);
   if (problems.length > 0) return refuse(`the read-back: ${problems.join(' ')}`, { reading });
 
@@ -755,26 +822,33 @@ export function selfTest() {
 
   // Step 5: the config and the command line hold every clause, and each judge sees each one go.
   for (const notarize of [false, true]) {
-    const shape = { notarize };
-    const config = builderConfig(shape);
-    rule(builderConfigProblems(config, shape).length === 0, `builderConfig(${JSON.stringify(shape)}) holds every clause`);
-    rule(JSON.parse(JSON.stringify(config)).publish === null, 'publish survives the file as a real null');
-    const breaks = [
-      // The defect a DMG build met: the command line's "null" is a string.
-      ['publish as the string "null"', { ...config, publish: 'null' }],
-      ['publish to github', { ...config, publish: { provider: 'github' } }],
-      ['no publish key', (({ publish: _p, ...c }) => c)(config)],
-      ['no extends', (({ extends: _e, ...c }) => c)(config)],
-      ['another afterPack', { ...config, afterPack: 'build/after-pack.cjs' }],
-      ['the normal artifact name', { ...config, artifactName: '${productName}-${version}-${arch}.${ext}' }],
-      ['another bundle id', { ...config, appId: 'com.example.other' }],
-      ['the other mac', { ...config, mac: notarize ? { identity: null } : { notarize: true } }],
-      ['a named identity', { ...config, mac: { identity: 'Developer ID Application: X' } }]
-    ];
-    for (const [what, broken] of breaks) {
-      ablation(builderConfigProblems(broken, shape).length > 0, `builderConfig ${JSON.stringify(shape)} with "${what}" is caught`);
+    for (const dir of [false, true]) {
+      const shape = { notarize, dir };
+      const config = builderConfig(shape);
+      rule(builderConfigProblems(config, shape).length === 0, `builderConfig(${JSON.stringify(shape)}) holds every clause`);
+      rule(JSON.parse(JSON.stringify(config)).publish === null, 'publish survives the file as a real null');
+      rule(config.extends === (dir ? 'electron-builder.yml' : RELEASE_CONFIG), `builderConfig(${JSON.stringify(shape)}) extends the config its build declares the link scheme by (Phase 378)`);
+      const breaks = [
+        // The defect a DMG build met: the command line's "null" is a string.
+        ['publish as the string "null"', { ...config, publish: 'null' }],
+        ['publish to github', { ...config, publish: { provider: 'github' } }],
+        ['no publish key', (({ publish: _p, ...c }) => c)(config)],
+        ['no extends', (({ extends: _e, ...c }) => c)(config)],
+        ['another afterPack', { ...config, afterPack: 'build/after-pack.cjs' }],
+        ['the normal artifact name', { ...config, artifactName: '${productName}-${version}-${arch}.${ext}' }],
+        ['another bundle id', { ...config, appId: 'com.example.other' }],
+        ['the other mac', { ...config, mac: notarize ? { identity: null } : { notarize: true } }],
+        ['a named identity', { ...config, mac: { identity: 'Developer ID Application: X' } }],
+        // Phase 378: a DMG with no link scheme, and a --dir copy that declares one.
+        ['the other build\'s extends', { ...config, extends: dir ? RELEASE_CONFIG : 'electron-builder.yml' }]
+      ];
+      for (const [what, broken] of breaks) {
+        ablation(builderConfigProblems(broken, shape).length > 0, `builderConfig ${JSON.stringify(shape)} with "${what}" is caught`);
+      }
     }
   }
+  const declared = releaseUrlTypes();
+  rule(Array.isArray(declared) && declared.length === 1, `${RELEASE_CONFIG} declares one link scheme entry`);
   for (const dir of [true, false]) {
     const shape = { dir };
     const argv = builderArgs({ dir, configPath: '/t/electron-builder.diagnostic.json' });
@@ -855,7 +929,9 @@ export function selfTest() {
     stamp: 'dev Diagnostic',
     handshake: true,
     sourceBefore: 'p',
-    sourceAfter: 'p'
+    sourceAfter: 'p',
+    urlTypes: [{ CFBundleURLName: 'Tortie join link', CFBundleURLSchemes: ['tortie'], CFBundleTypeRole: 'Editor' }],
+    wantUrlTypes: [{ CFBundleTypeRole: 'Editor', CFBundleURLName: 'Tortie join link', CFBundleURLSchemes: ['tortie'] }]
   };
   rule(readBackProblems(fine).length === 0, 'a right package reads clean');
   const wrong = [
@@ -869,14 +945,19 @@ export function selfTest() {
     ['handshake', { handshake: false }],
     ['node-modules', { sourceAfter: 'q' }],
     ['dmg', { dmgs: ['Tortie-1.0.0-arm64.dmg'] }],
-    ['dmg', { dmgs: [] }]
+    ['dmg', { dmgs: [] }],
+    // Phase 378: a DMG with no scheme or another one, and a --dir copy with one.
+    ['url-scheme', { urlTypes: null }],
+    ['url-scheme', { urlTypes: [{ CFBundleURLName: 'Tortie join link', CFBundleURLSchemes: ['tortie', 'gmux'], CFBundleTypeRole: 'Editor' }] }],
+    ['url-scheme', { urlTypes: 'unreadable' }],
+    ['url-scheme', { dir: true, dmgs: [] }]
   ];
   for (const [id, change] of wrong) {
     const reading = { ...fine, ...change };
     rule(readBackProblems(reading).length > 0, `a package with ${JSON.stringify(change)} is refused`);
     ablation(readBackProblems(reading, id).length === 0, `${JSON.stringify(change)} passes with clause ${id} taken out`);
   }
-  rule(readBackProblems({ ...fine, dir: true, dmgs: [] }).length === 0, 'a --dir package needs no DMG');
+  rule(readBackProblems({ ...fine, dir: true, dmgs: [], urlTypes: null }).length === 0, 'a --dir package needs no DMG and declares no link scheme');
 
   // Arguments.
   rule(parseArgs(['--checker', 'x.node', '--dir']).dir === true, 'the flags are read');

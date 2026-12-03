@@ -35,6 +35,21 @@
  * `pair` are in neither, on his word of 2026-12-01 ("yeah leave those out").
  * A later change of mind is a change to that list and to nothing else.
  *
+ * ## A scope carries the routes it was agreed over (Phase 378)
+ *
+ * Since Phase 378 a scope is written for the first time, by a join through an
+ * invite (build/p378/SPEC.md D2, D9), and it holds FIVE keys: the folder, the
+ * level and the agent as before, the `routes` it was agreed over, and the
+ * `invite` it came through. `routes` is a sorted copy of the level's list as
+ * it stood at the press that agreed to it, and the device is served the door's
+ * set ∩ its level's list TODAY ∩ that stored copy ({@link servedForDevice}): a
+ * later build that widens a level's list serves a joined device nothing new
+ * until a person allows lines that say so, and one that narrows it narrows the
+ * device at once (research 148 §3.3). Phase 377's three-key scope no longer
+ * parses; no shipping store holds one (377 D16), so none is lost. The lowered
+ * and raised scopes a person's press writes are composed here, once each
+ * ({@link loweredScopeOf}, {@link raisedScopeOf}).
+ *
  * ## What this module does not do
  *
  * It is PURE: no file, no Electron, no clock, no log. It decides; the door,
@@ -57,10 +72,24 @@ export interface PocketDeviceScope {
   readonly project: string;
   readonly level: PocketDeviceLevel;
   readonly agent: typeof POCKET_DEVICE_AGENT;
+  /**
+   * PHASE 378 (build/p378/SPEC.md D2): the routes a person's press agreed to
+   * for this device, sorted, at most {@link POCKET_SCOPE_ROUTES_MAX}: a copy of
+   * its level's list as that press read it. Intersected, never trusted alone
+   * ({@link servedForDevice}). A route id this build does not have may be here,
+   * written by a later build; it is never served, because the door's set never
+   * holds it.
+   */
+  readonly routes: readonly PocketRouteId[];
+  /** PHASE 378 (D2): the id of the invite this device joined through, 32 lowercase hex. */
+  readonly invite: string;
 }
 
 /** The longest project path a scope holds, in UTF-16 units (D2). */
 export const POCKET_SCOPE_PROJECT_MAX = 4096;
+
+/** The most routes a stored scope holds (Phase 378, D2). */
+export const POCKET_SCOPE_ROUTES_MAX = 16;
 
 /**
  * D7: ONE declared list per level, frozen literals, in the route ledger's
@@ -82,16 +111,66 @@ export const POCKET_LEVEL_ROUTES: Readonly<Record<PocketDeviceLevel, readonly Po
   ])
 });
 
-/** The keys a stored scope has, sorted: exactly these and no other. */
-const SCOPE_KEYS = ['agent', 'level', 'project'] as const;
+/** The keys a stored scope has, sorted: exactly these and no other (Phase 378, D2). */
+const SCOPE_KEYS = ['agent', 'invite', 'level', 'project', 'routes'] as const;
+
+/** A route id as a stored scope may spell one (D2): 1 to 16 lowercase letters. */
+const SCOPE_ROUTE_ID = /^[a-z]{1,16}$/;
+
+/**
+ * Is this `length` lowercase hex? Written as a length and a character class
+ * rather than one fixed-width hex pattern, which is the hook server's
+ * token-in-a-path matcher `conformance:pocket` A2 refuses anywhere in this
+ * domain (as `./pairing.ts`'s `isPushTokenDigest` is). An invite's id (D1) is
+ * 32 of them, a device's id 32, a record's hash 64.
+ */
+export function isLowerHex(value: unknown, length: number): value is string {
+  return typeof value === 'string' && value.length === length && /^[0-9a-f]+$/.test(value);
+}
+
+/**
+ * A folder a scope may name (D2): a string of 1 to
+ * {@link POCKET_SCOPE_PROJECT_MAX} UTF-16 units that starts with `/` and holds
+ * no NUL. One rule, asked by the scope's reader and by the invite that will
+ * write one (`./invites.ts`), so an invite never names a folder its join could
+ * not hold.
+ */
+export function isPocketScopeProject(project: unknown): project is string {
+  return (
+    typeof project === 'string' &&
+    project.length > 0 &&
+    project.length <= POCKET_SCOPE_PROJECT_MAX &&
+    project.startsWith('/') &&
+    !project.includes('\0')
+  );
+}
+
+/**
+ * D2: a stored copy of routes, whole, or null: an array of at most
+ * {@link POCKET_SCOPE_ROUTES_MAX} route ids, each 1 to 16 lowercase letters,
+ * in strictly ascending order (sorted, so no repeat). Tortie writes it sorted,
+ * so one that is not was not written by Tortie. Answered frozen.
+ */
+export function pocketScopeRoutesOf(raw: unknown): readonly PocketRouteId[] | null {
+  if (!Array.isArray(raw) || raw.length > POCKET_SCOPE_ROUTES_MAX) return null;
+  const out: string[] = [];
+  for (const id of raw as readonly unknown[]) {
+    if (typeof id !== 'string' || !SCOPE_ROUTE_ID.test(id)) return null;
+    const last = out[out.length - 1];
+    if (last !== undefined && !(last < id)) return null;
+    out.push(id);
+  }
+  return Object.freeze(out as PocketRouteId[]);
+}
 
 /**
  * D2: the scope, whole, or null. Only a plain object whose own keys are
- * exactly `agent`, `level` and `project`; `agent` exactly
- * {@link POCKET_DEVICE_AGENT}; `level` one of the two words; `project` a
- * string of 1 to {@link POCKET_SCOPE_PROJECT_MAX} UTF-16 units that starts
- * with `/` and holds no NUL. Anything else is null, and the row that carried
- * it is dropped whole by the store's reader, never read as a phone.
+ * exactly `agent`, `invite`, `level`, `project` and `routes`; `agent` exactly
+ * {@link POCKET_DEVICE_AGENT}; `level` one of the two words; `project` a folder
+ * {@link isPocketScopeProject} accepts; `routes` a stored copy
+ * {@link pocketScopeRoutesOf} accepts; `invite` 32 lowercase hex. Anything
+ * else is null, and the row that carried it is dropped whole by the store's
+ * reader, never read as a phone. Phase 377's three-key scope is one of them.
  */
 export function pocketDeviceScopeOf(raw: unknown): PocketDeviceScope | null {
   if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return null;
@@ -101,27 +180,75 @@ export function pocketDeviceScopeOf(raw: unknown): PocketDeviceScope | null {
   const agent = r['agent'];
   const level = r['level'];
   const project = r['project'];
+  const routes = pocketScopeRoutesOf(r['routes']);
+  const invite = r['invite'];
   if (agent !== POCKET_DEVICE_AGENT) return null;
   if (level !== 'read' && level !== 'read-write') return null;
-  if (typeof project !== 'string') return null;
-  if (project.length === 0 || project.length > POCKET_SCOPE_PROJECT_MAX) return null;
-  if (!project.startsWith('/') || project.includes('\0')) return null;
-  return Object.freeze({ project, level, agent: POCKET_DEVICE_AGENT });
+  if (!isPocketScopeProject(project)) return null;
+  if (routes === null) return null;
+  if (!isLowerHex(invite, 32)) return null;
+  return Object.freeze({ project, level, agent: POCKET_DEVICE_AGENT, routes, invite });
 }
 
 /**
- * D7: the routes this device is served. For a phone (no scope) the door's
- * served set ITSELF, the same array, so nothing a phone is answered can move;
- * for a scoped device that set filtered by its level's one list, in the
- * door's order, so it is never wider than what the door serves.
+ * D7, and D2 since Phase 378: the routes this device is served. For a phone
+ * (no scope) the door's served set ITSELF, the same array, so nothing a phone
+ * is answered can move; for a scoped device that set filtered by its level's
+ * one list AS ITS STORED COPY NARROWS IT, in the door's order, so it is never
+ * wider than what the door serves, than what its level means today, or than
+ * what a person's press agreed to.
  */
 export function servedForDevice(
   doorServed: readonly PocketRouteId[],
   scope: PocketDeviceScope | undefined
 ): readonly PocketRouteId[] {
   if (scope === undefined) return doorServed;
-  const level = POCKET_LEVEL_ROUTES[scope.level];
+  // The level's list as this device's stored copy narrows it (D2): a route
+  // that list holds today and the press never read waits for a press.
+  const agreed = scope.routes;
+  const level = POCKET_LEVEL_ROUTES[scope.level].filter((id) => agreed.includes(id));
   return Object.freeze(doorServed.filter((id) => level.includes(id)));
+}
+
+/**
+ * The stored copy a press writes for a level (D2): the level's one list,
+ * sorted, frozen. The invite's routes ({@link POCKET_LEVEL_ROUTES}`.read`'s)
+ * and a raise's are composed here and nowhere else.
+ */
+export function scopeRoutesFor(level: PocketDeviceLevel): readonly PocketRouteId[] {
+  return Object.freeze([...POCKET_LEVEL_ROUTES[level]].sort());
+}
+
+/**
+ * D15 (b): the scope a lowering writes, with no press: `read`, its stored
+ * routes narrowed to the read list, every other key the same. A lowering only
+ * takes away, so the door records it as a subtraction (`./pairing.ts`'s
+ * `isPocketSubtraction` composes its expectation through this).
+ */
+export function loweredScopeOf(scope: PocketDeviceScope): PocketDeviceScope {
+  const read = POCKET_LEVEL_ROUTES.read;
+  return Object.freeze({
+    project: scope.project,
+    level: 'read',
+    agent: POCKET_DEVICE_AGENT,
+    routes: Object.freeze(scope.routes.filter((id) => read.includes(id))),
+    invite: scope.invite
+  });
+}
+
+/**
+ * D16: the scope a raise writes, only through a person's press over the line
+ * it draws: `read-write`, its stored routes the read-write list
+ * ({@link scopeRoutesFor}), every other key the same.
+ */
+export function raisedScopeOf(scope: PocketDeviceScope): PocketDeviceScope {
+  return Object.freeze({
+    project: scope.project,
+    level: 'read-write',
+    agent: POCKET_DEVICE_AGENT,
+    routes: scopeRoutesFor('read-write'),
+    invite: scope.invite
+  });
 }
 
 /**

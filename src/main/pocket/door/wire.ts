@@ -31,6 +31,16 @@
  * target and its size, and never parses it: the body is signed, so main
  * verifies the signature over the exact bytes before `../writes.ts` reads a
  * key of it, and the door process holds no session vocabulary to read it with.
+ *
+ * THE DOOR HOLDS ITS OWN DEADLINE (Phase 378, build/p378/SPEC.md D12). Since a
+ * Mac may join by a link that lasts a day, a certificate-less socket is let in
+ * while main says a window is open (the phone's, an open invite, or a join's
+ * ten minutes of re-serve) AND, when main named one, before `windowUntil`, the
+ * epoch millisecond the latest of them shuts. It rides beside `windowOpen` on a
+ * start and on an update, and only beside it: an update that names the
+ * deadline and not the window is dropped whole, because a deadline is part of
+ * the one admission main decided. Absent, the door has no deadline of its own
+ * and the window is main's word alone, as before this phase.
  */
 
 import type { PocketRouteId } from '@shared/ipc/pocket';
@@ -102,6 +112,11 @@ export type ToDoor =
       readonly host: { readonly name: string; readonly port: number };
       readonly windowOpen: boolean;
       /**
+       * The epoch millisecond certificate-less admission ends whatever main
+       * says after (Phase 378, D12), or absent: no deadline of the door's own.
+       */
+      readonly windowUntil?: number;
+      /**
        * The routes this door answers (Phase 333.12, D7): this build's routes a
        * person allowed. REQUIRED: a start without them is dropped whole.
        */
@@ -111,6 +126,8 @@ export type ToDoor =
       readonly kind: 'update';
       readonly pins?: readonly DoorPin[];
       readonly windowOpen?: boolean;
+      /** Phase 378 (D12): the window's own deadline, only beside `windowOpen`; absent, none. */
+      readonly windowUntil?: number;
       /** A new served set (Phase 333.12, D7), replacing the one the door holds. */
       readonly routes?: readonly PocketRouteId[];
     }
@@ -395,6 +412,9 @@ export function toDoorOf(value: unknown): ToDoor | null {
       if (!isObject(tls) || !boundedString(tls['key'], 1, 16_384) || !boundedString(tls['cert'], 1, 16_384)) return null;
       if (!isObject(host) || !boundedString(host['name'], 1, 253) || !isPort(host['port'])) return null;
       if (typeof windowOpen !== 'boolean') return null;
+      // PHASE 378 (D12): the deadline, when named, an epoch millisecond.
+      const windowUntil = value['windowUntil'];
+      if (windowUntil !== undefined && !isCount(windowUntil)) return null;
       const pins = pinsOf(value['pins']);
       if (pins === null) return null;
       // PHASE 333.12 (D7): no served set, no door. Never "every route".
@@ -407,11 +427,14 @@ export function toDoorOf(value: unknown): ToDoor | null {
         pins,
         host: { name: host['name'], port: host['port'] },
         windowOpen,
+        ...(windowUntil === undefined ? {} : { windowUntil }),
         routes
       };
     }
     case 'update': {
-      const out: { kind: 'update'; pins?: DoorPin[]; windowOpen?: boolean; routes?: PocketRouteId[] } = { kind: 'update' };
+      const out: { kind: 'update'; pins?: DoorPin[]; windowOpen?: boolean; windowUntil?: number; routes?: PocketRouteId[] } = {
+        kind: 'update'
+      };
       if (value['pins'] !== undefined) {
         const pins = pinsOf(value['pins']);
         if (pins === null) return null;
@@ -420,6 +443,12 @@ export function toDoorOf(value: unknown): ToDoor | null {
       if (value['windowOpen'] !== undefined) {
         if (typeof value['windowOpen'] !== 'boolean') return null;
         out.windowOpen = value['windowOpen'];
+      }
+      // PHASE 378 (D12): the deadline only beside the window it bounds, and an
+      // epoch millisecond; anything else drops the update whole.
+      if (value['windowUntil'] !== undefined) {
+        if (out.windowOpen === undefined || !isCount(value['windowUntil'])) return null;
+        out.windowUntil = value['windowUntil'];
       }
       if (value['routes'] !== undefined) {
         const routes = routesOf(value['routes']);

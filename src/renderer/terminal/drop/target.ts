@@ -7,7 +7,9 @@
  * pointer-events:none precisely so this stays honest during a drag.
  */
 
+import { isSharedSessionId } from '@shared/shared-projects';
 import type { Session } from '@shared/types';
+import { DROP_ON_SHARED } from '../../sharing/sharing-copy';
 import { useLayout } from '../../state/layout';
 import { effectiveStatusOf, useApp } from '../../state/store';
 import { canInsert } from './insert';
@@ -46,6 +48,11 @@ export function sessionById(id: string): Session | null {
  */
 export function paneAccepts(session: Session | null): boolean {
   if (!session) return false;
+  // PHASE 378 (build/p378/SPEC.md D32). A session another Mac shared takes no
+  // drop, no image paste and no delivered reference: a path names a file on
+  // THIS Mac, and an image has no machine here to be copied to. Its own ⌘V
+  // goes through its pane, as the door's paste.
+  if (isSharedSessionId(session.id)) return false;
   const status = effectiveStatusOf(session);
   if (
     status === 'exited' ||
@@ -89,6 +96,9 @@ export function promiseFor(
   looksLikeImage: boolean,
   count = 1
 ): { promise: AttachPromise; label: string } {
+  if (session !== null && isSharedSessionId(session.id)) {
+    return { promise: 'blocked', label: DROP_ON_SHARED };
+  }
   if (!paneAccepts(session)) {
     return { promise: 'blocked', label: 'Session not running' };
   }

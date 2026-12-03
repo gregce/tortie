@@ -1,0 +1,73 @@
+/**
+ * Phase 378. The pane that draws a shared session from the door's grid, its
+ * one message line, and the strip over it (build/p378/SPEC.md D35 to D39).
+ *
+ * The pane carries the local pane's own two classes (`gmux-terminal-pane`,
+ * `gmux-terminal-mount`, src/renderer/terminal/terminal.css), because the
+ * window reads them to know a terminal holds the keyboard, which region ⌘+
+ * zooms and where a capture's rectangle is: a shared session behaves as a
+ * local one there. What differs is laid out here. The terminal is as big as
+ * the OTHER Mac's screen and is never fitted to this one, because nothing on
+ * this Mac may size a session over there, so a screen wider or taller than the
+ * pane scrolls inside it; and the one message line sits at the pane's foot.
+ * The strip is the unreachable strip's box (../app/unreachable.css): the same
+ * slot, the same surface, the same hairline. Colours via tokens only.
+ */
+
+.gmux-terminal-pane.shared-pane {
+  display: flex;
+  flex-direction: column;
+}
+
+.gmux-terminal-host > .shared-pane {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* xterm mounts here, at the other Mac's size; past the pane it scrolls. */
+.shared-pane .shared-pane-mount {
+  position: relative;
+  inset: auto;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* The one message line (D38): no words, drawn only while a message may go. */
+.shared-say {
+  flex: 0 0 auto;
+  height: var(--field-h);
+  margin: 0;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-terminal);
+  font-size: var(--text-base);
+  outline: none;
+}
+
+.shared-say:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* The strip over the pane (D39): the unreachable strip's box, in its slot. */
+.shared-strip {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  flex: 0 0 32px;
+  padding: 0 var(--space-5);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.shared-strip-text {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

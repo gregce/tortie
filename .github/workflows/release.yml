@@ -30,6 +30,11 @@
 #     also sets them, the values agree.
 #   - if a codesign gate script lands under build/, the inline verify step
 #     below should be replaced by a call to it.
+#   - build/url-scheme/release.json (Phase 378) is the one place the
+#     `tortie` link scheme is declared. The release job packs with it and
+#     build/diagnostic/package.mjs extends it for a DMG; electron-builder.yml,
+#     `npm run package` and `package:dir` declare no scheme, so no copy made
+#     for a probe or a rehearsal competes for a link (gate:urlscheme).
 #
 # No secret is ever echoed. GitHub masks secret values in logs, and every
 # secret below is only ever passed through env into a command that does not
@@ -157,7 +162,17 @@ jobs:
           # (MacTargetHelper.getNotarizeOptions reads exactly those names).
           # The notarize flag here only guards against a config that sets
           # notarize false.
+          #
+          # Phase 378 (build/p378/SPEC.md D24): --config names
+          # build/url-scheme/release.json, which extends electron-builder.yml
+          # and adds ONE thing, the `tortie` link scheme a Shared Projects join
+          # link opens. Only this job and the diagnostic package declare it, so
+          # no development, probe or --dir copy that shares the bundle id
+          # competes with the installed app for a link (his fifth answer of
+          # 2026-12-02). gate:urlscheme resolves this exact command line through
+          # electron-builder's own reader and holds every other key equal.
           npx electron-builder --mac --publish never \
+            --config build/url-scheme/release.json \
             -c.mac.notarize=true \
             -c.publish.provider=github \
             -c.publish.owner=gregce \
@@ -212,6 +227,9 @@ jobs:
           zip="$(ls release/Tortie-*-arm64.zip)"
           test -f "$dmg.blockmap"
           test -f "$zip.blockmap"
+          # Phase 378 (D26): the app declares the document types and exactly
+          # the one `tortie` link scheme build/url-scheme/release.json names.
+          node build/assert-document-types.mjs --release release/mac-arm64/Tortie.app/Contents/Info.plist
           node build/verify-signed.mjs --expect-notarized --artifacts | tee "$RUNNER_TEMP/verify-signed.log"
           if grep -q 'WARN' "$RUNNER_TEMP/verify-signed.log"; then
             echo "::error::verify-signed reported warnings; the inline notarization path must produce zero"

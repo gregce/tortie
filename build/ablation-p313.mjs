@@ -391,6 +391,31 @@
  * so the drive cannot see the one ask removed) and added `AR5e`, both asks
  * out, which the hostile client's PR6 drive must see.
  *
+ * PHASE 378 ADDED THIRTY-FIVE (build/p378/SPEC.md §8.2, §8.3), 909 entries in
+ * all, at the end of the table, for a Mac that joins a shared project by a
+ * link: `SP1a` to `SP10b`, at least one per SP rule and the SPEC's own §8.3
+ * list (the invites row emitted for a door with none, the secret hashed, an
+ * await on the join's path, the store written before the join's record, the
+ * record not re-read, a log line naming the link, the secret read for none of
+ * its uses, Copy link and an arrival answering what stays in main, one pair of
+ * infos and the phone's infos aliased into the invite, the door's timer
+ * returning un-armed, an open window with no deadline, the door process
+ * ignoring its deadline, Remove forgetting or not narrowing with an invite
+ * open, a certificate-less body drained, kept alive and read twice, allow's
+ * cap counting phones alone, a level on a phone's answer, a lowering no
+ * subtraction and a subtraction answered without the hashed text), and
+ * `A12a` to `A12l`, each of D9's twelve near widenings accepted by the join's
+ * one check, red on SP2's drive. One more driven check joined, `shares`, the
+ * phase's three vitest files (`p378-invite.test.ts`, `p378-door.test.ts`,
+ * `door/__tests__/p378-listener.test.ts`) in the clone, this harness's own tag
+ * as `unit` is; an arm whose edit is a §8.1 row's must redden it too. Six
+ * arms were RE-ANCHORED on lines the phase rewrote, each keeping its intent
+ * and its rule: `A3` (refusal 4 asks the window's own deadline too, and
+ * readCapped takes its cut), `AR8i`, `AR10a` and `AR10c` (Remove narrows while
+ * a phone, a Mac or an open invite remains), `AR10b` (the forget stands under
+ * nothing left too, so the unconditional forget is planted beside it) and
+ * `L5s` (the phone's start is handed the core without the shared sessions).
+ *
  * An ablation that leaves the check green is a hole in the check. An ablation
  * that reddens only rules OTHER than its own is a finding about the check
  * rather than about the build, and it is printed as one.
@@ -460,6 +485,9 @@
  *   P313_ONLY=PS4a,PS4f,Y15t node build/ablation-p313.mjs  the arms its second ruled round moved or added
  *   P313_ONLY=DS1a,DS1b,DS2a,DS3a,DS3b,DS4a,DS5a,DS5b,DS6b,DS7a,DS8a,DS8b,DS8c,DS9 node build/ablation-p313.mjs  some of Phase 377's
  *   P313_ONLY=A4b,X4a,X9a,X9b,Y2a,Y2d,Y2e,Z13a,NS8a,X1j,X4w,X4r node build/ablation-p313.mjs  the twelve Phase 377 re-anchored
+ *   P313_ONLY=SP1a,SP1b,SP2a,SP2b,SP2c,SP3a,SP3b,SP3c,SP3d,SP4a,SP4b,SP5a,SP5b,SP5c,SP6a,SP6b,SP7a,SP7b,SP7c,SP8a,SP9a,SP10a,SP10b node build/ablation-p313.mjs  Phase 378's SP arms
+ *   P313_ONLY=A12a,A12b,A12c,A12d,A12e,A12f,A12g,A12h,A12i,A12j,A12k,A12l node build/ablation-p313.mjs  D9's twelve widenings
+ *   P313_ONLY=A3,AR8i,AR10a,AR10b,AR10c,L5s node build/ablation-p313.mjs  the six Phase 378 re-anchored
  *   P313_ALLOW_RED_BASE=1 node build/ablation-p313.mjs
  *   P313_SCRATCH=/private/var/tmp/<dir> node build/ablation-p313.mjs  the clone under that directory
  */
@@ -561,6 +589,11 @@ const REMOTE_SESSIONS = 'src/main/machines/remote-sessions.ts';
 const DEVICE_SCOPE = 'src/main/pocket/device-scope.ts';
 const DEVICE_ROUTES = 'src/main/pocket/device-routes.ts';
 const DEVICE_WRITES = 'src/main/pocket/device-writes.ts';
+// PHASE 378: the invite and its one writer with no press, the door's
+// cryptography the second Mac's client shares, and the sharing contract.
+const INVITES = 'src/main/pocket/invites.ts';
+const DOOR_CRYPTO = 'src/main/pocket/door-crypto.ts';
+const SHARING_CONTRACT = 'src/shared/ipc/sharing.ts';
 
 /**
  * The checks this harness runs inside the clone, in order. Each prints its
@@ -616,7 +649,12 @@ const CHECKS = [
   // DRIVEN in the clone, for the arms whose edit is a row's "red without it":
   // the store, the reads, the host and the writes. `[p313 devices]` is this
   // harness's own tag, as `unit` is.
-  ['devices', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p377-scope-store.test.ts', 'src/main/pocket/__tests__/p377-device-reads.test.ts', 'src/main/pocket/__tests__/p377-host.test.ts', 'src/main/pocket/__tests__/p377-device-writes.test.ts'], { tag: 'devices', relative: true }]
+  ['devices', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p377-scope-store.test.ts', 'src/main/pocket/__tests__/p377-device-reads.test.ts', 'src/main/pocket/__tests__/p377-host.test.ts', 'src/main/pocket/__tests__/p377-device-writes.test.ts'], { tag: 'devices', relative: true }],
+  // PHASE 378 (build/p378/SPEC.md §8.1, §8.3): the phase's three vitest files
+  // over the invite, the door's host and the listener, DRIVEN in the clone,
+  // for the arms whose edit is a row's "red without it" (A1 to A18, P1 and H1
+  // to H7, L1 to L3). `[p313 shares]` is this harness's own tag, as `unit` is.
+  ['shares', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p378-invite.test.ts', 'src/main/pocket/__tests__/p378-door.test.ts', 'src/main/pocket/door/__tests__/p378-listener.test.ts'], { tag: 'shares', relative: true }]
 ];
 
 /**
@@ -838,8 +876,10 @@ const ABLATIONS = [
     name: 'the body is read before the pairing window is asked',
     why: 'mechanism 3: /pair is dead outside a window, and a dead route reads nothing, because reading is what an attacker measures.',
     file: LISTENER,
-    from: "    if (route.windowOnly && !windowOpen) return refuseRequest(res, 'window');",
-    to: "    const early = await readCapped(req, POCKET_PAIR_BODY_CAP_BYTES);\n    void early;\n    if (route.windowOnly && !windowOpen) return refuseRequest(res, 'window');",
+    // Re-anchored by Phase 378: refusal 4 asks the window's own deadline too
+    // (build/p378/SPEC.md D12), and readCapped takes its cut.
+    from: "    if (route.windowOnly && (!windowOpen || deadlinePassed())) return refuseRequest(res, 'window');",
+    to: "    const early = await readCapped(req, POCKET_PAIR_BODY_CAP_BYTES, false);\n    void early;\n    if (route.windowOnly && (!windowOpen || deadlinePassed())) return refuseRequest(res, 'window');",
     needs: ['gate']
   },
   {
@@ -5992,8 +6032,10 @@ const ABLATIONS = [
     name: 'Remove hands narrowPocketDoor the proposal rather than this.fields()',
     why: 'HIS ANSWER 9: while a route waits, removing one phone would withdraw the agreement and switch the others off (D11c; C10).',
     file: IPC,
-    from: '    const narrowed = wasConfirmed && kept.length > 0 && narrowPocketDoor(before, this.fields()) !== null;',
-    to: "    const narrowed = wasConfirmed && kept.length > 0 && narrowPocketDoor(before, this.proposal(this.fields(), 'confirmed')) !== null;",
+    // Re-anchored by Phase 378: Remove narrows while a phone, a Mac or an open
+    // invite remains (build/p378/SPEC.md D17).
+    from: '      wasConfirmed && (kept.length > 0 || invitesLeft > 0) && narrowPocketDoor(before, this.fields()) !== null;',
+    to: "      wasConfirmed && (kept.length > 0 || invitesLeft > 0) && narrowPocketDoor(before, this.proposal(this.fields(), 'confirmed')) !== null;",
     needs: ['gate', 'allowed']
   },
   {
@@ -6054,8 +6096,9 @@ const ABLATIONS = [
     name: 'Remove of the LAST phone narrows too',
     why: 'the door would stay published, confirmed, for nobody; today’s sheet and probe:p313 L1 read a Remove of the only phone as withdrawing the agreement (D11c, §13 Q1).',
     file: IPC,
-    from: '    const narrowed = wasConfirmed && kept.length > 0 && narrowPocketDoor(before, this.fields()) !== null;',
-    to: '    const narrowed = wasConfirmed && narrowPocketDoor(before, this.fields()) !== null;',
+    // Re-anchored by Phase 378: the guard holds an open invite too (D17).
+    from: '      wasConfirmed && (kept.length > 0 || invitesLeft > 0) && narrowPocketDoor(before, this.fields()) !== null;',
+    to: '      wasConfirmed && narrowPocketDoor(before, this.fields()) !== null;',
     needs: ['gate']
   },
   {
@@ -6065,8 +6108,10 @@ const ABLATIONS = [
     name: 'Remove withdraws the agreement whatever the narrowing did',
     why: 'HIS ANSWER 9: removing one phone would still switch every other phone off until Allow.',
     file: IPC,
-    from: '    if (!narrowed) forgetPocketDoor();',
-    to: '    forgetPocketDoor();',
+    // Re-anchored by Phase 378: the forget now stands under nothing left as
+    // well (D17); an unconditional forget beside it is the same break.
+    from: '    if (!narrowed) {\n',
+    to: '    forgetPocketDoor();\n    if (!narrowed) {\n',
     needs: ['gate', 'allowed']
   },
   {
@@ -6075,8 +6120,9 @@ const ABLATIONS = [
     name: 'Remove narrows on any door on record, not only one confirmed before the press',
     why: 'a door that read changed before the Remove would be confirmed after it, with no person (D11c).',
     file: IPC,
-    from: '    const narrowed = wasConfirmed && kept.length > 0 && narrowPocketDoor(before, this.fields()) !== null;',
-    to: "    const narrowed = pocketConfirmStatus(before).state !== 'never' && kept.length > 0 && narrowPocketDoor(before, this.fields()) !== null;",
+    // Re-anchored by Phase 378 (D17), as AR10a.
+    from: '      wasConfirmed && (kept.length > 0 || invitesLeft > 0) && narrowPocketDoor(before, this.fields()) !== null;',
+    to: "      pocketConfirmStatus(before).state !== 'never' && (kept.length > 0 || invitesLeft > 0) && narrowPocketDoor(before, this.fields()) !== null;",
     needs: ['gate']
   },
   {
@@ -7185,8 +7231,10 @@ const ABLATIONS = [
     name: 'a door start beside the phone’s start',
     why: 'build/p330/SPEC.md §6.1: the door comes up through openAtLaunch alone; Phase 346 exempts pocketStart.start( (a session) and nothing else.',
     file: CAPABILITIES,
-    from: '  const pocketStart = createPocketStart({ core: () => pocketCore });\n',
-    to: '  const pocketStart = createPocketStart({ core: () => pocketCore });\n  void pocketHost.start();\n',
+    // Re-anchored by Phase 378: the phone's start is handed the core without
+    // the shared sessions (build/p378/SPEC.md D32).
+    from: '  const pocketStart = createPocketStart({ core: () => withoutSharedCore(pocketCore) });\n',
+    to: '  const pocketStart = createPocketStart({ core: () => withoutSharedCore(pocketCore) });\n  void pocketHost.start();\n',
     needs: ['gate']
   },
   // -------------------------------------------------------------------------
@@ -9815,6 +9863,396 @@ const ABLATIONS = [
     from: 'export function scopedPocketWrites(',
     to: 'export function phoneWrites(writes: PocketWrites): PocketWrites {\n  return writes;\n}\n\nexport function scopedPocketWrites(',
     needs: ['gate']
+  },
+  // -------------------------------------------------------------------------
+  // PHASE 378 (build/p378/SPEC.md §8.2, §8.3): a Mac joins a shared project
+  // by a link. At least one arm per SP rule, the SPEC's own §8.3 edits first,
+  // and A12a to A12l, each of D9's twelve widenings accepted by the join's one
+  // check. An arm whose edit is a §8.1 row's "red without it" must also redden
+  // `shares`, which runs the phase's three vitest files in the clone.
+  // -------------------------------------------------------------------------
+  {
+    n: 'SP1a',
+    rule: 'SP1',
+    alsoRed: ['shares'],
+    name: 'the invites row emitted for a door with no invite',
+    why: 'D4, row A1: a door with no invite hashes byte for byte as it shipped; an empty invites row moves every phone’s hash and asks every person again after the update.',
+    file: PAIRING,
+    from: "    if (key === 'invites' && (fields.invites ?? []).length === 0) continue;\n",
+    to: '',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP1b',
+    rule: 'SP1',
+    alsoRed: ['shares'],
+    name: 'the invite’s secret hashed with its slot',
+    why: 'D4, D7, row A2: THE SECRET IS NEVER HASHED; the canonical text and its lines are read, recorded and copied where a link’s secret must never be.',
+    file: PAIRING,
+    from: "  return ['invite-v1', invite.id, invite.project, invite.name, invite.level, [...invite.routes], invite.agent, invite.end];",
+    to: "  return ['invite-v1', invite.id, invite.project, invite.name, invite.level, [...invite.routes], invite.agent, invite.end, (invite as { secret?: string }).secret ?? null];",
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP3b',
+    rule: 'SP3',
+    name: 'Copy link answering the link to the renderer',
+    why: 'D7, D46: the secret reaches the renderer in ONE answer, the moment he pressed Make link; Copy link later is main’s own write to the clipboard and answers a boolean.',
+    file: SHARING_CONTRACT,
+    from: "'sharing:copyInviteLink': { req: [invite: string]; res: boolean };",
+    to: "'sharing:copyInviteLink': { req: [invite: string]; res: { link: string } };",
+    needs: ['gate']
+  },
+  {
+    n: 'SP3c',
+    rule: 'SP3',
+    name: 'an arrival handing the renderer the link’s secret',
+    why: 'D20: the renderer is handed what the join sheet draws and an opaque handle, never ps, dk, dx or fp.',
+    file: SHARING_CONTRACT,
+    from: '  handle: string;\n  project: string;',
+    to: '  handle: string;\n  ps: string;\n  project: string;',
+    needs: ['gate']
+  },
+  {
+    n: 'SP4a',
+    rule: 'SP4',
+    alsoRed: ['shares'],
+    name: 'one pair of HKDF infos for the phone and the link',
+    why: 'D7, row A16: a phone’s code and a join link carry the same eight keys, so only the derivation tells them apart; one pair of infos lets a phone presentation spend an invite and an invite presentation pair as a phone.',
+    file: DOOR_CRYPTO,
+    from: "export const SHARE_PAIRING_INFOS: PocketPairingInfos = Object.freeze({\n  seal: 'tortie-share-pair-v1',\n  challenge: 'tortie-share-challenge-v1'\n});",
+    to: 'export const SHARE_PAIRING_INFOS: PocketPairingInfos = PHONE_PAIRING_INFOS;',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP5a',
+    rule: 'SP5',
+    alsoRed: ['shares'],
+    name: 'the door’s timer returning un-armed while something is alive',
+    why: 'D13, case F1, row H2: the parent’s window timer returned un-armed while a window still read open, so an invite outlived its own end in the door and in the hash; the timer re-arms in every branch where something is alive.',
+    file: IPC,
+    from: '        this.windowTimer = null;\n        this.sweepInvites();\n        this.postWindow();\n        this.armDoorTimer();',
+    to: '        this.windowTimer = null;\n        if (this.certlessOpen()) return;\n        this.sweepInvites();\n        this.postWindow();\n        this.armDoorTimer();',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP5b',
+    rule: 'SP5',
+    alsoRed: ['shares'],
+    name: 'an open window posted with no deadline of its own',
+    why: 'D12: windowUntil rides beside every windowOpen: true, so the door process shuts certificate-less admission at the minute main named whatever it hears after.',
+    file: IPC,
+    from: '    else updatePocketDoor({ windowOpen: true, windowUntil: until });',
+    to: '    else updatePocketDoor({ windowOpen: true });',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP5c',
+    rule: 'SP5',
+    alsoRed: ['shares'],
+    name: 'the door process admitting a certificate-less handshake past windowUntil',
+    why: 'D12, row L3: the door process holds the deadline itself, so a window main forgot to close, or a message that is late, never keeps /pair open past the minute main named.',
+    file: LISTENER,
+    from: "      if (!windowOpen || deadlinePassed()) {\n        refuseSocket(tlsSocket, 'no-certificate');",
+    to: "      if (!windowOpen) {\n        refuseSocket(tlsSocket, 'no-certificate');",
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP6a',
+    rule: 'SP6',
+    alsoRed: ['shares'],
+    name: 'Remove forgetting the door when no phone is left, an invite open or not',
+    why: 'D17: the door is forgotten only when no phone, no Mac and no open invite remain; forgotten with a link open, the link he has not cancelled dies with it.',
+    file: IPC,
+    from: '      if (kept.length === 0 && invitesLeft === 0) forgetPocketDoor();',
+    to: '      if (kept.length === 0) forgetPocketDoor();',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP6b',
+    rule: 'SP6',
+    alsoRed: ['shares'],
+    name: 'Remove narrowing the door only while a phone or a Mac remains',
+    why: 'D17, row A10: with an invite still open the door is narrowed and stays confirmed; narrowed only while a device remains, removing the last one leaves the record changed and the door closes on the link.',
+    file: IPC,
+    from: 'wasConfirmed && (kept.length > 0 || invitesLeft > 0) && narrowPocketDoor(before, this.fields()) !== null;',
+    to: 'wasConfirmed && kept.length > 0 && narrowPocketDoor(before, this.fields()) !== null;',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP7a',
+    rule: 'SP7',
+    alsoRed: ['shares'],
+    name: 'a certificate-less over-cap body drained to its end',
+    why: 'D12, research 148 §5, row L2: a body over the cap on a socket with no certificate is cut at the cap; drained, one body that never ends holds a slot of the door’s 32 for the request’s whole bound.',
+    file: LISTENER,
+    from: 'const body = await readCapped(req, bodyCapOf(route), state.channel === null);',
+    to: 'const body = await readCapped(req, bodyCapOf(route), false);',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP7b',
+    rule: 'SP7',
+    alsoRed: ['shares'],
+    name: 'a certificate-less socket kept alive after its answer',
+    why: 'D12, row L1: a socket with no certificate carries ONE request; kept alive, it holds its slot by sending a refused request every few seconds.',
+    file: LISTENER,
+    from: "      res.shouldKeepAlive = false;\n      res.once('finish', () => tlsSocket.destroySoon());\n",
+    to: '',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP7c',
+    rule: 'SP7',
+    name: 'a second request on a certificate-less socket read',
+    why: 'D12: ONE request per certificate-less socket; a pipelined second one is never read, forwarded or answered.',
+    file: LISTENER,
+    from: '      if (state.channel === null && state.requests > 1) {',
+    to: '      if (state.channel === null && state.requests > 2) {',
+    needs: ['gate']
+  },
+  {
+    n: 'SP9a',
+    rule: 'SP9',
+    alsoRed: ['shares'],
+    name: 'a level on a phone’s sessions answer',
+    why: 'D31, rows H7 and P1: a phone’s answer is the composer’s own object, byte for byte as before; a level on it moves every phone’s sessions bytes.',
+    file: DEVICE_ROUTES,
+    from: '      return answer === null || level === null ? answer : { ...answer, level };',
+    to: "      return answer === null ? answer : { ...answer, level: level ?? 'read' };",
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP2a',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'an await on the join’s path',
+    why: 'D10, case J1, row A14: FIRST PRESENTER WINS only while nothing from /pair’s window check to the store write awaits, so main’s one thread orders two presenters in one second.',
+    file: INVITES,
+    from: '  private join(invite: PocketStoredInvite, presented: PocketPresentation, challenge: string): PocketPairAnswer {\n',
+    to: '  private async join(invite: PocketStoredInvite, presented: PocketPresentation, challenge: string): Promise<PocketPairAnswer> {\n    await Promise.resolve();\n',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP2b',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'the store written before the join is recorded',
+    why: 'D9, row A13: RECORD BEFORE STORE, allow()’s order, so a device is never stored that nothing on record says anybody agreed to.',
+    file: INVITES,
+    from: '    const now = this.deps.now();\n    const record = fulfilPocketDoor(before, after, hashed, device, now);',
+    to: '    const now = this.deps.now();\n    if (!this.deps.writeStore({ ...store, phones: [...store.phones, device] })) return REFUSED;\n    const record = fulfilPocketDoor(before, after, hashed, device, now);',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP2c',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'the join recorded without re-reading the record on file',
+    why: 'D9: fulfil() re-reads the record, a compare-and-swap, so a door changed since the invite was made, or joined by another Mac in the same second, is never joined over.',
+    file: PAIRING,
+    from: '  if (row === undefined || row.hash !== pocketExecutionHash(before)) return null;\n  const summary = describePocketDoor(after);\n  const record: ConfirmRecord = {\n    id: POCKET_CONFIRM_RECORD_KEY,\n    hash: summary.hash,\n    algorithm: summary.algorithm,\n    at: now,',
+    to: '  const summary = describePocketDoor(after);\n  const record: ConfirmRecord = {\n    id: POCKET_CONFIRM_RECORD_KEY,\n    hash: summary.hash,\n    algorithm: summary.algorithm,\n    at: now,',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP3a',
+    rule: 'SP3',
+    name: 'a log line naming the link',
+    why: 'D7, D25 clause 5: the link carries the one-use secret; a log line holding it is a link anyone who reads the log can spend.',
+    file: INVITES,
+    from: '    const link = joinLinkOf(stored, fields, this.deps.identity(), pin);\n',
+    to: '    const link = joinLinkOf(stored, fields, this.deps.identity(), pin);\n    pocketLog.info(`made a link: ${link}`);\n',
+    needs: ['gate']
+  },
+  {
+    n: 'SP3d',
+    rule: 'SP3',
+    name: 'the secret read for none of its four uses',
+    why: 'D7: an invite’s secret is read only to derive the challenge and open the seal, to compose the link, to write the store and to zero it; every other read is a road to a log, a record or an answer.',
+    file: INVITES,
+    from: '      const dead = (this.deps.store()?.invites ?? []).filter((i) => !inviteAlive(i, now));',
+    to: '      const dead = (this.deps.store()?.invites ?? []).filter((i) => !inviteAlive(i, now) && i.secret.length > 0);',
+    needs: ['gate']
+  },
+  {
+    n: 'SP4b',
+    rule: 'SP4',
+    alsoRed: ['shares'],
+    name: 'the phone’s infos imported into the invite under the share’s name',
+    why: 'D7, row A16: an invite derived under the phone’s infos opens a phone’s presentation made over its secret; the alias is the one spelling no name check sees.',
+    file: INVITES,
+    from: 'import {\n  SHARE_PAIRING_INFOS,\n',
+    to: 'import {\n  PHONE_PAIRING_INFOS as SHARE_PAIRING_INFOS,\n',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP8a',
+    rule: 'SP8',
+    alsoRed: ['shares'],
+    name: 'allow’s cap counting the phones alone',
+    why: 'D10, case B1, row A17: a 64th phone allowed after a Share left the join refused at the door process’s pin cap; the cap counts the open invites too.',
+    file: PAIRING,
+    from: '    if (next.phones.length + (next.invites ?? []).length > DOOR_PINS_MAX) {',
+    to: '    if (next.phones.length > DOOR_PINS_MAX) {',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP10a',
+    rule: 'SP10',
+    alsoRed: ['shares'],
+    name: 'a lowering no longer a subtraction',
+    why: 'D15 (b), D16, row A11: lowering a Mac to Read only takes away, so it is recorded with no press; refused, his lowering closes the door until he allows it again.',
+    file: PAIRING,
+    from: '  if (lowered.length === 1 && after.phones.length === before.phones.length) {',
+    to: '  if (lowered.length === 1 && after.phones.length === before.phones.length && false) {',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'SP10b',
+    rule: 'SP10',
+    alsoRed: ['shares'],
+    name: 'one invite gone answered true without the hashed text',
+    why: 'D15: every subtraction is compared by the hashed text, so a field that is hashed can never move under a narrowing unseen.',
+    file: PAIRING,
+    from: '    return (\n      canonicalPocketText({ ...before, invites: openBefore.filter((i) => i.id !== closedId) }) ===\n      canonicalPocketText(after)\n    );',
+    to: '    return true;',
+    needs: ['gate', 'shares']
+  },
+  // A12a to A12l (build/p378/SPEC.md D9, row A12): each of the twelve near
+  // widenings accepted by isPocketFulfilment, the join's one check, red on
+  // SP2's drive and on the vitest row that holds the same widening.
+  {
+    n: 'A12a',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'a join at read and write accepted',
+    why: 'D9: the link never gives Read and write; only his press in Settings raises a Mac.',
+    file: PAIRING,
+    from: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];",
+    to: '  const want = [invite.project, scope.level, POCKET_DEVICE_AGENT, [...invite.routes], invite.id];',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'A12b',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'a join for another folder accepted',
+    why: 'D9, case L1: the invite names one folder, the one his line drew; a join naming another reaches sessions he never shared.',
+    file: PAIRING,
+    from: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];",
+    to: "  const want = [scope.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];",
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'A12c',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'a join for another agent accepted',
+    why: 'D9, his "only work for claude code sessions": a joined Mac reaches Claude Code and nothing else.',
+    file: PAIRING,
+    from: "  const scope = device.scope === undefined ? null : pocketDeviceScopeOf(device.scope);\n  if (scope === null) return false;\n  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];",
+    to: "  const scope = device.scope === undefined ? null : device.scope;\n  if (scope === null) return false;\n  const want = [invite.project, 'read', scope.agent, [...invite.routes], invite.id];",
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'A12d',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'a join with no scope accepted, a full phone',
+    why: 'D9: a device a join adds is held to its scope; with none it is a phone and reaches everything the door serves.',
+    file: PAIRING,
+    from: '  const scope = device.scope === undefined ? null : pocketDeviceScopeOf(device.scope);\n  if (scope === null) return false;\n',
+    to: '  const scope = device.scope === undefined ? null : pocketDeviceScopeOf(device.scope);\n  if (scope === null) return canonicalPocketText({ ...before, invites: open.filter((i) => i.id !== invite.id), phones: [...before.phones, device] }) === canonicalPocketText(after);\n',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'A12e',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'a join with an alert address accepted',
+    why: 'D9, 377 D14: a joined Mac is never a push destination, so his session names never go to Apple for a Mac he did not pair as a phone.',
+    file: PAIRING,
+    from: "  if (device.pushToken !== '' || device.pushEnvironment !== '') return false;\n  const scope = device.scope === undefined",
+    to: '  const scope = device.scope === undefined',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'A12f',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'a join adding two devices accepted',
+    why: 'D9: one invite, one device; a second device rides in on the same link with no line naming it.',
+    file: PAIRING,
+    from: '  return canonicalPocketText(expected) === canonicalPocketText(after);\n}',
+    to: '  return canonicalPocketText({ ...expected, phones: after.phones }) === canonicalPocketText(after) && after.phones.some((p) => p.id === device.id);\n}',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'A12g',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'a join that switches the alerts accepted',
+    why: 'D9: every other hashed fact is byte-equal; alerts switched with no press send his session names to Apple.',
+    file: PAIRING,
+    from: '  return canonicalPocketText(expected) === canonicalPocketText(after);\n}',
+    to: '  return canonicalPocketText({ ...expected, pushAlerts: after.pushAlerts }) === canonicalPocketText(after);\n}',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'A12h',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'a join that adds a route to the door accepted',
+    why: 'D9, 333.12 D9: a route is allowed only by the Allow whose lines name it; a join is never one.',
+    file: PAIRING,
+    from: '  return canonicalPocketText(expected) === canonicalPocketText(after);\n}',
+    to: '  return canonicalPocketText({ ...expected, routes: after.routes }) === canonicalPocketText(after);\n}',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'A12i',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'a join that keeps its invite accepted',
+    why: 'D9: the secret is spent at the first join; an invite kept lets a second Mac join on the same link.',
+    file: PAIRING,
+    from: '    invites: open.filter((i) => i.id !== invite.id),\n    phones: [...before.phones, device]\n  };',
+    to: '    invites: after.invites ?? [],\n    phones: [...before.phones, device]\n  };',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'A12j',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'a join with a chosen id accepted',
+    why: 'D9: a device’s id is derived from its own signing key so nobody chooses it; a chosen id can take another device’s place.',
+    file: PAIRING,
+    from: '  if (device.id !== phoneIdOf(device.signingKey)) return false;\n',
+    to: '',
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'A12k',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'a join with a wider route list accepted',
+    why: 'D2, D9: the stored routes are the invite’s copy of the Read list; a wider copy waits for no press when a later build widens a level.',
+    file: PAIRING,
+    from: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];",
+    to: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...scope.routes], invite.id];",
+    needs: ['gate', 'shares']
+  },
+  {
+    n: 'A12l',
+    rule: 'SP2',
+    alsoRed: ['shares'],
+    name: 'a join naming another invite accepted',
+    why: 'D9: the device names the invite it spent, so Cancel of that invite and Remove of that Mac name one another.',
+    file: PAIRING,
+    from: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];",
+    to: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], scope.invite];",
+    needs: ['gate', 'shares']
   }
 ];
 

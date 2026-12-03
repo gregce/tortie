@@ -24,11 +24,21 @@
  * over a refused read, when this section is opened or its tab activated, when
  * the window regains focus, and when one of Tortie's own writes lands over
  * there. Refresh is still the press that reads on demand.
+ *
+ * ## PHASE 378 — a tab another Mac shared draws nothing
+ *
+ * A project another Mac SHARED (its machine id begins `share:`) has no folder
+ * here (build/p378/SPEC.md D32): the door it came through serves sessions and
+ * never files, and its id names no machine. The section asks that FIRST: it is
+ * no remote tab (no label, write folder, decoration read or re-read), the tree
+ * store holds the root and lists nothing (./store.ts `readsNothing`), no
+ * sentence is drawn under the header, and Refresh is off.
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { REMOTE_TREE_MAX_ENTRIES } from '@shared/ipc';
 import type { GitFileStatus } from '@shared/types';
+import { isSharedMachineId } from '@shared/shared-projects';
 import {
   isLocalTarget,
   localPathOf,
@@ -148,6 +158,8 @@ export function FilesSection({
   const target = useMemo(() => targetOfProject(project), [project]);
   /** The path this Mac may read, or null for a project on another machine. */
   const localPath = localPathOf(target);
+  /** PHASE 378 (D32). A tab another Mac shared: no folder here, and nothing is read. */
+  const shared = target !== null && isSharedMachineId(target.machineId);
   /**
    * PHASE 90.3. The machine this tab's files are on, with the two strings the
    * tree needs, or null for a folder on this Mac.
@@ -157,6 +169,8 @@ export function FilesSection({
    */
   const remote = useMemo(() => {
     if (target === null || isLocalTarget(target)) return null;
+    // PHASE 378 (D32). A shared tab is no machine's folder.
+    if (isSharedMachineId(target.machineId)) return null;
     const label = machineLabelFor(machineStates, target.machineId);
     // PHASE 101. The folder Tortie may change files under on that machine, or
     // null. It decides which of the two notes the menu ends with, and PHASE
@@ -520,6 +534,10 @@ export function FilesSection({
             density={density}
           />
         );
+    } else if (shared) {
+      // PHASE 378 (D32). A tab another Mac shared: nothing to draw and nothing
+      // to say, because its files are on that Mac and never served here.
+      body = null;
     } else if (localPath === null) {
       body = (
         <div className="section-stub">Open a project to browse its files.</div>

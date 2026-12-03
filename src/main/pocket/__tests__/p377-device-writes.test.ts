@@ -42,7 +42,7 @@ vi.mock('../../log', async (importOriginal) => {
 
 const { createPocketWriteHandler, phoneWriteDevice, NO_WRITE_DEVICE } = await import('../writes');
 const { scopedPocketWrites, POCKET_NO_SESSION } = await import('../device-writes');
-const { servedForDevice, sessionInScope } = await import('../device-scope');
+const { scopeRoutesFor, servedForDevice, sessionInScope } = await import('../device-scope');
 const { POCKET_ROUTES } = await import('../door/table');
 const { POCKET_WRITE_ROUTE_IDS } = await import('@shared/ipc/pocket');
 const { START_FAILED } = await import('@shared/start-copy');
@@ -104,7 +104,19 @@ const OUTSIDE = ['s-shell-p1', 's-codex-p1', 's-claude-p2', 's-claude-far', UNLI
 
 /** The door's served set: every route but `pair`, as a Mac whose person allowed them all. */
 const DOOR_SERVED: readonly PocketRouteId[] = POCKET_ROUTES.map((r) => r.id).filter((id) => id !== 'pair');
-const scopeAt = (level: PocketDeviceLevel): PocketDeviceScope => ({ project: P1, level, agent: 'claude' });
+/**
+ * Since Phase 378 a scope holds five keys (build/p378/SPEC.md D2): its stored
+ * routes, the level's own list sorted, and the invite it joined through. Only
+ * the scope's shape moved here; no expectation did (the integrator's edit).
+ */
+const INVITE = '0377037703770377037703770377abcd';
+const scopeAt = (level: PocketDeviceLevel): PocketDeviceScope => ({
+  project: P1,
+  level,
+  agent: 'claude',
+  routes: scopeRoutesFor(level),
+  invite: INVITE
+});
 
 /**
  * A held device, composed exactly as build/p377/SPEC.md D11 says the host

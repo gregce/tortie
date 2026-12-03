@@ -36,6 +36,16 @@
  * with it. `typable` and `pages` on a screen describe the session, not the
  * device, and are left as they are (SPEC §14 Q4).
  *
+ * ## A held device is told its level (Phase 378, build/p378/SPEC.md D31)
+ *
+ * The `sessions` answer to a held device carries one more key, last, `level`:
+ * `read` or `read-write`, the level his Mac keeps for it. A Mac that joined by
+ * a link draws Read only or Read and write from that word and never guesses
+ * it from the offers. It is added here, over the composer's answer, on the
+ * held path alone: a phone's answer is the composer's own object, and no
+ * phone ever reads the key (`p378-door.test.ts` H7; the phone's bytes,
+ * `build/p378/fixtures/parent-phone.json`).
+ *
  * ## It fails closed
  *
  * Every member asks which device is asking, synchronously, as it is entered: a
@@ -164,6 +174,14 @@ export function createDeviceRoutes(deps: DeviceRoutesDeps): {
     return createPocketRoutes(scopedPocketFacts(deps.facts, device.scope, deps.served(phoneId)));
   };
 
+  /**
+   * A held device's level, read as `routesOf` reads its device, or null for a
+   * phone, no id, or a row no longer stored (Phase 378, D31). Asked by
+   * `sessions` alone, in the same synchronous turn as its composition.
+   */
+  const levelOf = (phoneId: string | undefined): PocketDeviceScope['level'] | null =>
+    phoneId === undefined ? null : (deps.device(phoneId)?.scope?.level ?? null);
+
   return {
     blocked(phoneId) {
       const routes = routesOf(phoneId);
@@ -183,7 +201,13 @@ export function createDeviceRoutes(deps: DeviceRoutesDeps): {
     sessions(query, phoneId) {
       const routes = routesOf(phoneId);
       if (routes === null) return null;
-      return routes.sessions(query);
+      const answer = routes.sessions(query);
+      // PHASE 378 (build/p378/SPEC.md D31): a held device is told its level as
+      // the answer's last key, so the Mac that joined draws Read only or Read
+      // and write without guessing from the offers. A phone's answer is the
+      // composer's own, untouched, and never carries it.
+      const level = levelOf(phoneId);
+      return answer === null || level === null ? answer : { ...answer, level };
     },
     async screen(query, closing, phoneId) {
       const routes = routesOf(phoneId);

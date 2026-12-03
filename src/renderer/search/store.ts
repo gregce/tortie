@@ -44,6 +44,7 @@ import type {
   SearchProgress
 } from '@shared/ipc';
 import { SEARCH_LIMITS } from '@shared/ipc';
+import { isSharedMachineId } from '@shared/shared-projects';
 import type { WorkspaceTarget } from '@shared/workspace-target';
 import {
   localPathOf,
@@ -126,6 +127,10 @@ function remoteTargetOf(
   target: WorkspaceTarget | null | undefined
 ): WorkspaceTarget | null {
   if (target === null || target === undefined) return null;
+  // PHASE 378 (build/p378/SPEC.md D32). A project another Mac shared is on no
+  // machine this Mac reaches and has no path here, so it is neither branch:
+  // `run` answers nothing for it.
+  if (isSharedMachineId(target.machineId)) return null;
   return localPathOf(target) === null ? target : null;
 }
 

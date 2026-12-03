@@ -1,0 +1,192 @@
+/**
+ * The join sheet, on the SECOND Mac (Phase 378, build/p378/SPEC.md D20 to D23,
+ * D27, D28, D43): what a `tortie://join` link fills, or what a pasted link
+ * fills, and the one press that sends anything to the Mac it names.
+ *
+ * Title `Join a Shared Project`; the field `Invite link`; the rows `Project`,
+ * `From` and `You get` (`Sessions, to read`); Claude Code's mark and `Claude
+ * Code sessions only`; `Cancel` and `Join`. 21 words, the brief's count. A
+ * link main refused draws its one sentence in place of the rows (D28).
+ *
+ * NOTHING IS SENT BEFORE JOIN (D21). The rows are main's reading of the link,
+ * made by the parser with no lookup; this sheet holds an opaque handle and the
+ * display fields, never the link's keys or its secret (D20). A paste goes to
+ * main ONCE, through the same parser (`sharing:readLink`), and the field is
+ * cleared; nothing typed is sent, because a link is never typed.
+ *
+ * JOIN IS NEVER THE DEFAULT, AND NOTHING ARMS IT FOR A MOMENT (D23). The sheet
+ * has no default button: Return in the field presses nothing, and the focus
+ * starts in the field. And for {@link JOIN_INERT_MS} after the sheet draws, or
+ * after what it draws changes, a press on Join is DROPPED: a page or an agent
+ * can fire a link while he types, and the press he meant for something else
+ * must not land on Join.
+ */
+
+import React, { useEffect, useRef } from 'react';
+import type { SharedArrival } from '@shared/ipc';
+import { gmuxBridge } from '../bridge';
+import { AgentIcon } from '../icons';
+import { sheetKeyDown } from './ShareSheet';
+import {
+  cancelJoinSheet,
+  showPastedArrival,
+  startJoin,
+  useSharing
+} from '../state/sharing-slice';
+import {
+  BTN_CANCEL,
+  BTN_JOIN,
+  CLAUDE_ONLY,
+  JOIN_TITLE,
+  LABEL_INVITE_LINK,
+  ROW_FROM,
+  ROW_PROJECT,
+  ROW_YOU_GET,
+  YOU_GET_READ
+} from './sharing-copy';
+import './sharing.css';
+
+/** How long Join stays inert after the sheet draws or its rows change (D23). */
+export const JOIN_INERT_MS = 600;
+
+/**
+ * Whether a press at `now` lands on Join. Pure, so the rule is held by a test
+ * rather than by a timer: a press inside the inert window is dropped, and a
+ * link main refused, or none at all, is never joined.
+ */
+export function joinPressLands(arrival: SharedArrival | null, armedAt: number, now: number): boolean {
+  if (arrival === null || arrival.refusal !== null) return false;
+  return now >= armedAt;
+}
+
+export interface JoinSheetViewProps {
+  arrival: SharedArrival | null;
+  /** Join's press, already held to the inert window by the caller. */
+  onJoin(): void;
+  onCancel(): void;
+  /** A paste in the field: its text, to be read by main once. */
+  onPasteText(text: string): void;
+  fieldRef?: React.Ref<HTMLInputElement>;
+}
+
+/** The sheet as drawn, from props alone (the tests render this). */
+export function JoinSheetView({ arrival, onJoin, onCancel, onPasteText, fieldRef }: JoinSheetViewProps): React.JSX.Element {
+  const refusal = arrival?.refusal ?? null;
+  const readable = arrival !== null && refusal === null;
+  return (
+    <div
+      className="modal-scrim"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onCancel();
+      }}
+    >
+      <div
+        className="modal sharing-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label={JOIN_TITLE}
+        data-sharing-sheet="join"
+        // Tab stays inside, Escape closes, and RETURN PRESSES NOTHING: a
+        // focused button still answers its own Return (Cancel cancels), and
+        // anywhere else Return is swallowed, so no Return ever reaches Join.
+        onKeyDown={(e) => sheetKeyDown(e, onCancel)}
+      >
+        <h2 className="modal-title">{JOIN_TITLE}</h2>
+        <div className="field">
+          <label className="field-label" htmlFor="sharing-join-link">
+            {LABEL_INVITE_LINK}
+          </label>
+          <input
+            id="sharing-join-link"
+            ref={fieldRef}
+            className="input input-mono"
+            value=""
+            spellCheck={false}
+            autoComplete="off"
+            onChange={() => undefined}
+            onPaste={(e) => {
+              e.preventDefault();
+              const text = e.clipboardData.getData('text/plain');
+              if (text.length > 0) onPasteText(text);
+            }}
+          />
+        </div>
+        {refusal !== null ? (
+          <p className="sharing-sentence" data-sharing-refusal="link">
+            {refusal}
+          </p>
+        ) : readable ? (
+          <dl className="sharing-rows">
+            <div className="sharing-row">
+              <dt>{ROW_PROJECT}</dt>
+              <dd>{arrival.project}</dd>
+            </div>
+            <div className="sharing-row">
+              <dt>{ROW_FROM}</dt>
+              <dd>{arrival.from}</dd>
+            </div>
+            <div className="sharing-row">
+              <dt>{ROW_YOU_GET}</dt>
+              <dd>{YOU_GET_READ}</dd>
+            </div>
+          </dl>
+        ) : null}
+        <p className="sharing-glyph-line">
+          <AgentIcon agent="claude" size={14} className="sharing-glyph" />
+          <span>{CLAUDE_ONLY}</span>
+        </p>
+        <div className="modal-actions">
+          <button type="button" className="btn btn-secondary" onClick={onCancel}>
+            {BTN_CANCEL}
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={!readable}
+            data-sharing-press="join"
+            onClick={onJoin}
+          >
+            {BTN_JOIN}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** The join sheet as the main window mounts it: the slice's arrival, main's reads. */
+export function JoinSheet(): React.JSX.Element | null {
+  const sheet = useSharing((s) => s.sheet);
+  const arrival = sheet?.kind === 'join' ? sheet.arrival : null;
+  const fieldRef = useRef<HTMLInputElement | null>(null);
+  // When Join may first land: the render that draws the sheet, then every
+  // render that draws a different arrival. Set DURING that render rather than
+  // in an effect after it, so no press can fall between the draw and the arm.
+  const armed = useRef<{ arrival: SharedArrival | null; at: number } | null>(null);
+  if (armed.current === null || armed.current.arrival !== arrival) {
+    armed.current = { arrival, at: performance.now() + JOIN_INERT_MS };
+  }
+
+  useEffect(() => {
+    requestAnimationFrame(() => fieldRef.current?.focus());
+  }, []);
+
+  if (sheet?.kind !== 'join') return null;
+
+  return (
+    <JoinSheetView
+      arrival={arrival}
+      fieldRef={fieldRef}
+      onCancel={cancelJoinSheet}
+      onJoin={() => {
+        if (!joinPressLands(arrival, armed.current?.at ?? Number.POSITIVE_INFINITY, performance.now())) return;
+        if (arrival !== null) void startJoin(arrival);
+      }}
+      onPasteText={(text) => {
+        const api = gmuxBridge()?.sharing;
+        if (api === undefined || api === null) return;
+        void api.readLink(text).then(showPastedArrival, () => undefined);
+      }}
+    />
+  );
+}

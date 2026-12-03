@@ -30,6 +30,10 @@ const ARMS = [
   'new-project',
   'open-remote-project',
   'clone-repository',
+  // Phase 378 (build/p378/SPEC.md §9). File > Share Project… and Join a
+  // Shared Project…, the two sharing sheets' doors.
+  'share-project',
+  'join-shared-project',
   'close-project',
   'next-project',
   'prev-project',
@@ -111,7 +115,7 @@ const ARMS = [
 ];
 
 describe('runMenuAction', () => {
-  it('answers all 51 actions and no more', () => {
+  it('answers all 53 actions and no more', () => {
     const found = [...source.matchAll(/case '([a-z-]+)':/g)].map(
       (m) => m[1] ?? ''
     );

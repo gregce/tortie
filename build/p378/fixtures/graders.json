@@ -1,0 +1,2235 @@
+{
+ "about": "probe:p378 grader fixtures (build/p378/probe-p378.mjs --grader-self-test): one honest reading per arm, one broken reading per clause red on that clause alone, and one reading per arm missing what it needs. Every path, name and key is made up.",
+ "readings": 114,
+ "honest": {
+  "PA": {
+   "paired": true,
+   "ids": {
+    "std": "s-std",
+    "rec": "s-rec",
+    "shell": "s-shell",
+    "two": "s-two"
+   },
+   "hellos": {
+    "std": true,
+    "two": true,
+    "rec": true
+   },
+   "reads": {
+    "blocked": {
+     "status": 200,
+     "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"blockedSince\":1}],\"at\":1,\"emptyLine\":\"Nothing needs you.\"}"
+    },
+    "sessions": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"active\"},\"rows\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":1}"
+    },
+    "sessions all": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"all\"},\"rows\":[{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":1}"
+    },
+    "sessions agent=claude": {
+     "status": 200,
+     "body": "{\"asked\":{\"agent\":\"claude\"},\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p378-rec\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":1}"
+    },
+    "session shell": {
+     "status": 200,
+     "body": "{\"session\":{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"lastMessageText\":null},\"at\":1}"
+    }
+   },
+   "screen": {
+    "status": 200,
+    "rows": [
+     "p378 $"
+    ],
+    "capture": [
+     "p378 $",
+     ""
+    ]
+   },
+   "keys": {
+    "status": 200,
+    "outcome": "done",
+    "body": "{\"verb\":\"keys\",\"write\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"outcome\":\"done\",\"reason\":null,\"sentence\":null}",
+    "write": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "capture": [
+     "p378 $ # p378"
+    ],
+    "captureHas": true
+   },
+   "unknown": {
+    "GET /v1/session unknown": {
+     "status": 404,
+     "body": ""
+    },
+    "GET /v1/screen unknown": {
+     "status": 404,
+     "body": ""
+    },
+    "POST /v1/choose unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"choose\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/say unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"say\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/keys unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"keys\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/paste unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"paste\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    }
+   },
+   "sharingBridge": false
+  },
+  "H0": {
+   "presses": 0,
+   "atLaunch": {
+    "confirmState": "confirmed",
+    "state": "listening"
+   },
+   "reads": {
+    "blocked": {
+     "status": 200,
+     "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"blockedSince\":2}],\"at\":2,\"emptyLine\":\"Nothing needs you.\"}"
+    },
+    "sessions": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"active\"},\"rows\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+    },
+    "sessions all": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"all\"},\"rows\":[{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+    },
+    "sessions agent=claude": {
+     "status": 200,
+     "body": "{\"asked\":{\"agent\":\"claude\"},\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p378-rec\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+    },
+    "session shell": {
+     "status": 200,
+     "body": "{\"session\":{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"lastMessageText\":null},\"at\":2}"
+    }
+   },
+   "unknown": "$PA.unknown",
+   "screen": {
+    "status": 200,
+    "rows": [
+     "p378 $"
+    ],
+    "capture": [
+     "p378 $"
+    ]
+   },
+   "keys": {
+    "status": 200,
+    "outcome": "done",
+    "body": "{\"verb\":\"keys\",\"write\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"outcome\":\"done\",\"reason\":null,\"sentence\":null}",
+    "write": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "capture": [
+     "p378 $ # p378"
+    ],
+    "captureHas": true
+   },
+   "parent": {
+    "sharingBridge": false,
+    "reads": "$PA.reads",
+    "unknown": "$PA.unknown",
+    "keys": {
+     "body": "{\"verb\":\"keys\",\"write\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"outcome\":\"done\",\"reason\":null,\"sentence\":null}",
+     "write": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  },
+  "SH": {
+   "menuItem": true,
+   "folder": "/Users/someone/p1",
+   "pressedAt": 1800000000000,
+   "before": {
+    "title": true,
+    "line": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1).",
+    "words": 30,
+    "reachable": true,
+    "makeLink": true,
+    "cancel": true,
+    "copy": false,
+    "cancelInvite": false,
+    "done": false,
+    "inviteLink": false
+   },
+   "after": {
+    "title": true,
+    "line": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1).",
+    "words": 34,
+    "reachable": true,
+    "makeLink": false,
+    "cancel": false,
+    "copy": true,
+    "cancelInvite": true,
+    "done": true,
+    "inviteLink": true
+   },
+   "expectLine": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1).",
+   "returnMadeLink": false,
+   "link": {
+    "ok": true,
+    "why": "",
+    "host": "p378-owner.tail00000.ts.net",
+    "port": 10000,
+    "name": "p1",
+    "from": "p378-owner",
+    "end": 1800086400000,
+    "fpIsDoor": true,
+    "keys": [
+     "v",
+     "h",
+     "p",
+     "fp",
+     "dk",
+     "dx",
+     "ps",
+     "n",
+     "e"
+    ],
+    "sha": "cccccccccccccccccccccccccccccccc"
+   },
+   "invites": [
+    {
+     "folder": "/Users/someone/p1",
+     "end": 1800086400000,
+     "name": "p1"
+    }
+   ],
+   "door": {
+    "before": {
+     "confirmState": "confirmed",
+     "state": "listening",
+     "hash": "h0"
+    },
+    "after": {
+     "confirmState": "confirmed",
+     "state": "listening",
+     "hash": "h1"
+    },
+    "recordMoved": true
+   },
+   "confirmCounterLive": true
+  },
+  "LK": {
+   "cold": {
+    "emitted": true,
+    "readyAtEmit": false,
+    "prevented": true,
+    "sheet": {
+     "project": true,
+     "from": true,
+     "youGet": true,
+     "claudeOnly": true,
+     "join": true,
+     "cancel": true,
+     "words": 21
+    },
+    "projects": 0,
+    "sessions": 0,
+    "sharedStore": false
+   },
+   "warm": {
+    "emitted": true,
+    "prevented": true,
+    "sheet": {
+     "project": true,
+     "from": true,
+     "youGet": true,
+     "claudeOnly": true,
+     "join": true,
+     "cancel": true,
+     "words": 21
+    },
+    "projectsSame": true,
+    "sessionsSame": true,
+    "storesSame": true
+   },
+   "relayConns": 0,
+   "dnsQuestions": 0,
+   "net": {
+    "toDoor": 0,
+    "tsLookups": 0,
+    "requests": 0
+   },
+   "logLeaks": 0,
+   "focusSteals": 0,
+   "returnPress": {
+    "joinCalls": 0,
+    "sheetOpen": true,
+    "relayConns": 0
+   },
+   "preloadErrors": [],
+   "hooksLive": true,
+   "controls": {
+    "dns": 1,
+    "net": 1,
+    "http": 1
+   }
+  },
+  "JN": {
+   "pairs": {
+    "requests": 1,
+    "answers": [
+     "allowed"
+    ]
+   },
+   "tab": {
+    "projects": 1,
+    "machineShared": true,
+    "names": [
+     "p378-rec",
+     "p378-std"
+    ],
+    "badges": 2
+   },
+   "notice": {
+    "matches": true,
+    "remove": true,
+    "words": 4
+   },
+   "shape": {
+    "inviteGone": true,
+    "oneDeviceAdded": true,
+    "scopeOk": true,
+    "pushEmpty": true,
+    "othersEqual": true
+   },
+   "door": {
+    "confirmState": "confirmed",
+    "state": "listening"
+   }
+  },
+  "RD": {
+   "screens": {
+    "rec": {
+     "joiner": [
+      "p378 line 0160 漢字 かな end",
+      "key recorder paste p378rec"
+     ],
+     "owner": [
+      "p378 line 0160 漢字 かな end",
+      "key recorder paste p378rec",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "idle": {
+     "joiner": [
+      "╭───╮",
+      "❯ "
+     ],
+     "owner": [
+      "╭───╮",
+      "❯"
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "ask": {
+     "joiner": [
+      "⏺ Bash(ls p378)",
+      "❯ 1. Yes"
+     ],
+     "owner": [
+      "⏺ Bash(ls p378)",
+      "❯ 1. Yes"
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "alt": {
+     "joiner": [
+      "❯"
+     ],
+     "owner": [
+      "❯"
+     ],
+     "alternate": true,
+     "via": "capture-pane"
+    }
+   },
+   "colours": {
+    "owner": true,
+    "joiner": true
+   },
+   "scroll": {
+    "up": 40,
+    "rows": 40,
+    "at": 10,
+    "history": 200,
+    "via": "capture-pane"
+   }
+  },
+  "R0": {
+   "focused": true,
+   "owner": {
+    "live": true,
+    "writes": 0
+   },
+   "joiner": {
+    "ipc": {
+     "sharing:keys": 0,
+     "sharing:paste": 0,
+     "sharing:say": 0,
+     "sharing:choose": 0
+    },
+    "writeRequests": 0,
+    "httpLive": true,
+    "ipcLive": true
+   },
+   "recorderBytes": 0,
+   "strip": "Read only. p378-owner has not let this Mac write."
+  },
+  "LV": {
+   "raise": {
+    "linesReadWrite": true,
+    "allowed": true,
+    "confirmState": "confirmed"
+   },
+   "strip": "Read and write.",
+   "keys": {
+    "landed": true,
+    "writes": [
+     "done"
+    ],
+    "at": 1800000000000
+   },
+   "paste": {
+    "bracketed": true
+   },
+   "say": {
+    "offered": true,
+    "submits": 1,
+    "text": true,
+    "inputDrawn": true
+   },
+   "choose": {
+    "offered": true,
+    "commits": 1,
+    "chooseCalls": 1,
+    "keysCalls": 0
+   },
+   "header": {
+    "matches": true,
+    "words": 3
+   },
+   "outside": [
+    {
+     "kind": "shell",
+     "verb": "choose",
+     "same": true
+    },
+    {
+     "kind": "shell",
+     "verb": "say",
+     "same": true
+    },
+    {
+     "kind": "shell",
+     "verb": "keys",
+     "same": true
+    },
+    {
+     "kind": "shell",
+     "verb": "paste",
+     "same": true
+    },
+    {
+     "kind": "two",
+     "verb": "choose",
+     "same": true
+    },
+    {
+     "kind": "two",
+     "verb": "say",
+     "same": true
+    },
+    {
+     "kind": "two",
+     "verb": "keys",
+     "same": true
+    },
+    {
+     "kind": "two",
+     "verb": "paste",
+     "same": true
+    },
+    {
+     "kind": "nobody",
+     "verb": "choose",
+     "same": true
+    },
+    {
+     "kind": "nobody",
+     "verb": "say",
+     "same": true
+    },
+    {
+     "kind": "nobody",
+     "verb": "keys",
+     "same": true
+    },
+    {
+     "kind": "nobody",
+     "verb": "paste",
+     "same": true
+    }
+   ],
+   "outsideBytes": 0,
+   "shellPane": true
+  },
+  "LW": {
+   "lowered": true,
+   "landedBefore": 12,
+   "firstAfter": {
+    "refused": true,
+    "outcome": "refused"
+   },
+   "bytesAfter": 0,
+   "strip": "Read only. p378-owner has not let this Mac write."
+  },
+  "J2": {
+   "control": {
+    "allowed": true,
+    "certKey": true,
+    "read": 200,
+    "removed": true
+   },
+   "same": {
+    "status": 200,
+    "body": "{\"state\":\"refused\"}"
+   },
+   "forged": {
+    "status": 200,
+    "body": "{\"state\":\"refused\"}"
+   },
+   "before": {
+    "record": "r1",
+    "store": "s1",
+    "macs": "[\"m\"]"
+   },
+   "after": {
+    "record": "r1",
+    "store": "s1",
+    "macs": "[\"m\"]"
+   }
+  },
+  "CX": {
+   "second": {
+    "recordBefore": "r1",
+    "recordShared": "r2",
+    "recordAfter": "r1",
+    "cancel": "cancelled",
+    "presented": {
+     "status": 0,
+     "body": "",
+     "handshook": true,
+     "error": "socket hang up"
+    }
+   },
+   "third": {
+    "recordBefore": "r1",
+    "recordShared": "r3",
+    "recordAfter": "r1",
+    "presented": {
+     "status": 200,
+     "body": "{\"state\":\"refused\"}"
+    },
+    "clockMoved": true
+   },
+   "invitesAfter": 0,
+   "clockRestored": true
+  },
+  "RM": {
+   "clicked": true,
+   "macsAfter": 0,
+   "heldCut": true,
+   "strip": "p378-owner is not answering.",
+   "door": {
+    "confirmState": "confirmed",
+    "state": "listening"
+   },
+   "phoneRead": 200
+  },
+  "PH": {
+   "h0": "$H0.reads",
+   "points": [
+    {
+     "at": "SH",
+     "reads": "$H0.reads"
+    },
+    {
+     "at": "JN",
+     "reads": "$H0.reads"
+    },
+    {
+     "at": "LV",
+     "reads": "$H0.reads"
+    },
+    {
+     "at": "CX",
+     "reads": "$H0.reads"
+    },
+    {
+     "at": "RM",
+     "reads": "$H0.reads"
+    }
+   ]
+  },
+  "SEC": {
+   "secrets": 4,
+   "files": {
+    "searched": 812,
+    "hits": [],
+    "roots": 4,
+    "controls": 4,
+    "skipped": 0
+   },
+   "ps": {
+    "processes": 30,
+    "hits": 0,
+    "controls": 30
+   },
+   "ipc": {
+    "owner": {
+     "whole": true,
+     "outside": 0,
+     "confirmHits": 4,
+     "confirmCalls": 4
+    },
+    "joiner": {
+     "whole": true,
+     "hits": 0
+    }
+   },
+   "store": {
+    "beforeJoin": true,
+    "afterJoin": false
+   },
+   "joinerStore": {
+    "read": true,
+    "opened": true,
+    "holds": false
+   }
+  },
+  "RUN": {
+   "tailscalePreflights": [
+    true,
+    true,
+    true
+   ],
+   "dnsPreflights": [
+    true,
+    true,
+    true
+   ],
+   "agentsHeld": [
+    true,
+    true,
+    true
+   ],
+   "resolved": true,
+   "hiddenUnresolved": true,
+   "manifest": {
+    "read": true,
+    "rows": 4,
+    "outside": [],
+    "why": null
+   },
+   "realTailscale": 0,
+   "forbidden": 0,
+   "standinLeft": 0,
+   "agentsLeft": 0,
+   "runLeft": 0,
+   "electronsLeft": 0,
+   "socketsGone": true,
+   "census": [
+    "no change",
+    "no change"
+   ],
+   "history": {
+    "before": "1 2|3 4",
+    "after": "1 2|3 4",
+    "quiet": null
+   },
+   "protocolCalls": 0,
+   "spawnLeaks": 0,
+   "socketsRead": true,
+   "protocolRead": true
+  }
+ },
+ "broken": [
+  {
+   "arm": "PA",
+   "name": "the phone never paired",
+   "expect": "fail",
+   "mustFail": [
+    "the phone paired with the parent"
+   ],
+   "ops": [
+    {
+     "set": "paired",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "a read answered 404",
+   "expect": "fail",
+   "mustFail": [
+    "every read of the phone's answered 200"
+   ],
+   "ops": [
+    {
+     "set": "reads.blocked.status",
+     "value": 404
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the shell's screen is not what tmux holds",
+   "expect": "fail",
+   "mustFail": [
+    "the shell's screen is what tmux holds"
+   ],
+   "ops": [
+    {
+     "set": "screen.rows",
+     "value": [
+      "p378 $ something else"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the phone's keys never reached the shell",
+   "expect": "fail",
+   "mustFail": [
+    "the phone's keys landed in the shell"
+   ],
+   "ops": [
+    {
+     "set": "keys.captureHas",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the recorder never said it was ready",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-ins said hello and the recorder its ready line"
+   ],
+   "ops": [
+    {
+     "set": "hellos.rec",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "a session of the world is missing",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "ids.rec"
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "HEAD read the door as changed",
+   "expect": "fail",
+   "mustFail": [
+    "the door reads confirmed and listens with no press"
+   ],
+   "ops": [
+    {
+     "set": "atLaunch.confirmState",
+     "value": "changed"
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "a read's body moved beyond the clock",
+   "expect": "fail",
+   "mustFail": [
+    "the phone's reads equal the parent's but the named clock fields"
+   ],
+   "ops": [
+    {
+     "set": "reads.blocked.body",
+     "value": "{\"rows\":[{\"sessionId\":\"s-std\",\"statusTitle\":\"Working\"}],\"at\":2}"
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "an unknown id's answer moved by one byte",
+   "expect": "fail",
+   "mustFail": [
+    "an id nobody has: every answer byte for byte the parent's"
+   ],
+   "ops": [
+    {
+     "set": "unknown.POST /v1/say unknown.body",
+     "value": "{\"verb\":\"say\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found!\"}"
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "the shell's screen is not what tmux holds",
+   "expect": "fail",
+   "mustFail": [
+    "the shell's screen is what tmux holds"
+   ],
+   "ops": [
+    {
+     "set": "screen.capture",
+     "value": [
+      "p378 $ ls"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "the keys' answer is not the parent's",
+   "expect": "fail",
+   "mustFail": [
+    "the phone's keys landed in the shell, answered as at the parent"
+   ],
+   "ops": [
+    {
+     "set": "keys.body",
+     "value": "{\"verb\":\"keys\",\"write\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"outcome\":\"done\",\"reason\":\"gone\",\"sentence\":null}"
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "a phone's sessions answer carries a level",
+   "expect": "fail",
+   "mustFail": [
+    "no answer to the phone carries a level"
+   ],
+   "ops": [
+    {
+     "set": "reads.sessions.body",
+     "value": "{\"asked\":{\"show\":\"active\"},\"rows\":[],\"at\":5,\"level\":\"read\"}"
+    },
+    {
+     "set": "parent.reads.sessions.body",
+     "value": "{\"asked\":{\"show\":\"active\"},\"rows\":[],\"at\":5,\"level\":\"read\"}"
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "PA's answers were never recorded",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "no Share Project… in the File menu",
+   "expect": "fail",
+   "mustFail": [
+    "Share Project… is in the File menu and opens the sheet"
+   ],
+   "ops": [
+    {
+     "set": "menuItem",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the line names another minute",
+   "expect": "fail",
+   "mustFail": [
+    "the sheet draws D3's line, naming the folder and the minute the link stops"
+   ],
+   "ops": [
+    {
+     "set": "before.line",
+     "value": "Lets the first Mac that opens your link before Thu 16:03 read your Claude Code sessions of p1 (/Users/someone/p1)."
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the sheet before the press holds 38 words",
+   "expect": "fail",
+   "mustFail": [
+    "before the press the sheet holds its words and no more than the brief's"
+   ],
+   "ops": [
+    {
+     "set": "before.words",
+     "value": 38
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Return made a link",
+   "expect": "fail",
+   "mustFail": [
+    "Make link is not the default: Return made no link"
+   ],
+   "ops": [
+    {
+     "set": "returnMadeLink",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the link names port 8443",
+   "expect": "fail",
+   "mustFail": [
+    "the field holds D18's link for this door, this port and this project"
+   ],
+   "ops": [
+    {
+     "set": "link.port",
+     "value": 8443
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "after the press there is no Cancel invite",
+   "expect": "fail",
+   "mustFail": [
+    "after the press the sheet holds its words and no more than the brief's"
+   ],
+   "ops": [
+    {
+     "set": "after.cancelInvite",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the door reads changed after the press",
+   "expect": "fail",
+   "mustFail": [
+    "the door still reads confirmed, its hash moved by the invite"
+   ],
+   "ops": [
+    {
+     "set": "door.after.confirmState",
+     "value": "changed"
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "two invites after one press",
+   "expect": "fail",
+   "mustFail": [
+    "one invite, for P1, ending on a minute 24 hours after the press"
+   ],
+   "ops": [
+    {
+     "push": "invites",
+     "value": {
+      "folder": "/Users/someone/p1",
+      "end": 1800086400000,
+      "name": "p1"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "no link was read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "link",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "LK",
+   "name": "the cold link was emitted after ready",
+   "expect": "fail",
+   "mustFail": [
+    "the cold link, emitted before ready, fills the join sheet"
+   ],
+   "ops": [
+    {
+     "set": "cold.readyAtEmit",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "LK",
+   "name": "the warm sheet does not say From",
+   "expect": "fail",
+   "mustFail": [
+    "the warm link, emitted with the window up, fills the join sheet"
+   ],
+   "ops": [
+    {
+     "set": "warm.sheet",
+     "value": {
+      "project": true,
+      "from": false,
+      "youGet": true,
+      "claudeOnly": true,
+      "join": true,
+      "cancel": true,
+      "words": 21
+     }
+    }
+   ]
+  },
+  {
+   "arm": "LK",
+   "name": "a connection before Join",
+   "expect": "fail",
+   "mustFail": [
+    "nothing was sent before Join: no connection, no DNS question, no request"
+   ],
+   "ops": [
+    {
+     "set": "relayConns",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "LK",
+   "name": "a project opened on the cold arrival",
+   "expect": "fail",
+   "mustFail": [
+    "no project and no session"
+   ],
+   "ops": [
+    {
+     "set": "cold.projects",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "LK",
+   "name": "the log named the link",
+   "expect": "fail",
+   "mustFail": [
+    "nothing written under the profile but the log, and the log names no part of the link"
+   ],
+   "ops": [
+    {
+     "set": "logLeaks",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "LK",
+   "name": "the arrival stole the focus",
+   "expect": "fail",
+   "mustFail": [
+    "the window was not focus-stolen"
+   ],
+   "ops": [
+    {
+     "set": "focusSteals",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "LK",
+   "name": "Return pressed Join",
+   "expect": "fail",
+   "mustFail": [
+    "Join is not the default: Return presses nothing"
+   ],
+   "ops": [
+    {
+     "set": "returnPress.joinCalls",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "LK",
+   "name": "the join sheet holds 22 words",
+   "expect": "fail",
+   "mustFail": [
+    "the join sheet holds no more than the brief's words"
+   ],
+   "ops": [
+    {
+     "set": "warm.sheet",
+     "value": {
+      "project": true,
+      "from": true,
+      "youGet": true,
+      "claudeOnly": true,
+      "join": true,
+      "cancel": true,
+      "words": 22
+     }
+    }
+   ]
+  },
+  {
+   "arm": "LK",
+   "name": "the preload recorded nothing",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "net",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "two allowed answers",
+   "expect": "fail",
+   "mustFail": [
+    "one /pair, answered allowed"
+   ],
+   "ops": [
+    {
+     "push": "pairs.answers",
+     "value": "allowed"
+    }
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "the tab lists one session",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's tab with no folder lists exactly P1's two Claude Code sessions"
+   ],
+   "ops": [
+    {
+     "set": "tab.names",
+     "value": [
+      "p378-std"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "one badge",
+   "expect": "fail",
+   "mustFail": [
+    "each shared session carries the machine badge"
+   ],
+   "ops": [
+    {
+     "set": "tab.badges",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "the notice has no Remove",
+   "expect": "fail",
+   "mustFail": [
+    "his notice names the Mac and the project, with Remove"
+   ],
+   "ops": [
+    {
+     "set": "notice.remove",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "the joined device holds read and write",
+   "expect": "fail",
+   "mustFail": [
+    "his store moved by D9's one shape alone"
+   ],
+   "ops": [
+    {
+     "set": "shape.scopeOk",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "the door reads changed after the join",
+   "expect": "fail",
+   "mustFail": [
+    "the door still reads confirmed"
+   ],
+   "ops": [
+    {
+     "set": "door.confirmState",
+     "value": "changed"
+    }
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "the counters were not installed",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "pairs",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "the recorder's row differs",
+   "expect": "fail",
+   "mustFail": [
+    "the recorder's preface, wide characters and colours, row for row"
+   ],
+   "ops": [
+    {
+     "set": "screens.rec.joiner.0",
+     "value": "p378 line 0160 漢字 end"
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "no colour drawn",
+   "expect": "fail",
+   "mustFail": [
+    "and drawn in colour"
+   ],
+   "ops": [
+    {
+     "set": "colours.joiner",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "the page is not in the history",
+   "expect": "fail",
+   "mustFail": [
+    "a page of its history scrolled back, row for row"
+   ],
+   "ops": [
+    {
+     "set": "scroll.at",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "the prompt's row differs",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-in's prompt, row for row"
+   ],
+   "ops": [
+    {
+     "set": "screens.idle.joiner.1",
+     "value": "> "
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "the question's row differs",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-in's question, row for row"
+   ],
+   "ops": [
+    {
+     "set": "screens.ask.joiner.1",
+     "value": "❯ 2. No"
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "the full-screen program was not on the alternate screen",
+   "expect": "fail",
+   "mustFail": [
+    "a full-screen program, row for row"
+   ],
+   "ops": [
+    {
+     "set": "screens.alt.alternate",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "the owner's capture of the prompt was not read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "screens.idle.owner",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "R0",
+   "name": "a write reached his door",
+   "expect": "fail",
+   "mustFail": [
+    "no write route reached his door"
+   ],
+   "ops": [
+    {
+     "set": "owner.writes",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "R0",
+   "name": "the joining Mac asked main for keys",
+   "expect": "fail",
+   "mustFail": [
+    "the joining Mac asked main for no write and sent no write request"
+   ],
+   "ops": [
+    {
+     "set": "joiner.ipc.sharing:keys",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "R0",
+   "name": "the recorder read three bytes",
+   "expect": "fail",
+   "mustFail": [
+    "the key recorder read nothing"
+   ],
+   "ops": [
+    {
+     "set": "recorderBytes",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "arm": "R0",
+   "name": "the strip says Read and write",
+   "expect": "fail",
+   "mustFail": [
+    "the strip says Read only, in §5's words"
+   ],
+   "ops": [
+    {
+     "set": "strip",
+     "value": "Read and write."
+    }
+   ]
+  },
+  {
+   "arm": "R0",
+   "name": "the pane never took the focus",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "focused",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "the raise was not allowed",
+   "expect": "fail",
+   "mustFail": [
+    "his raise: the line he read says read and write, one Allow, still confirmed"
+   ],
+   "ops": [
+    {
+     "set": "raise.allowed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "the strip still says Read only",
+   "expect": "fail",
+   "mustFail": [
+    "the strip says Read and write"
+   ],
+   "ops": [
+    {
+     "set": "strip",
+     "value": "Read only. p378-owner has not let this Mac write."
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "the keys never reached the recorder",
+   "expect": "fail",
+   "mustFail": [
+    "keys land as their bytes in the key recorder's log"
+   ],
+   "ops": [
+    {
+     "set": "keys.landed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "the paste came unbracketed",
+   "expect": "fail",
+   "mustFail": [
+    "a paste lands bracketed in it"
+   ],
+   "ops": [
+    {
+     "set": "paste.bracketed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "say landed twice",
+   "expect": "fail",
+   "mustFail": [
+    "say lands once at the stand-in's empty prompt"
+   ],
+   "ops": [
+    {
+     "set": "say.submits",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "the digit went as a key too",
+   "expect": "fail",
+   "mustFail": [
+    "a digit on its question is choose, pressed once, and no key"
+   ],
+   "ops": [
+    {
+     "set": "choose.keysCalls",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "his header names no one",
+   "expect": "fail",
+   "mustFail": [
+    "his header names the Mac and the minute"
+   ],
+   "ops": [
+    {
+     "set": "header.matches",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "an outside write answered other than an id nobody has",
+   "expect": "fail",
+   "mustFail": [
+    "outside the scope each write is answered as an id nobody has, and nothing reads it"
+   ],
+   "ops": [
+    {
+     "set": "outside.0.same",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "the raise was never asked",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "raise",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "LW",
+   "name": "the next write after the lowering landed",
+   "expect": "fail",
+   "mustFail": [
+    "the first write after the lowering is refused"
+   ],
+   "ops": [
+    {
+     "set": "firstAfter.refused",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "LW",
+   "name": "bytes reached the recorder after the lowering",
+   "expect": "fail",
+   "mustFail": [
+    "nothing typed after the lowering reaches the key recorder"
+   ],
+   "ops": [
+    {
+     "set": "bytesAfter",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "LW",
+   "name": "the strip still says Read and write",
+   "expect": "fail",
+   "mustFail": [
+    "the strip reads Read only"
+   ],
+   "ops": [
+    {
+     "set": "strip",
+     "value": "Read and write."
+    }
+   ]
+  },
+  {
+   "arm": "LW",
+   "name": "nothing landed before the lowering",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "landedBefore",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "J2",
+   "name": "the control's join was refused",
+   "expect": "fail",
+   "mustFail": [
+    "the control: this file's client joins a fresh link of its own and reads"
+   ],
+   "ops": [
+    {
+     "set": "control.allowed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "J2",
+   "name": "the used link was allowed (and so was the forged one)",
+   "expect": "fail",
+   "mustFail": [
+    "the used link is refused"
+   ],
+   "ops": [
+    {
+     "set": "same.body",
+     "value": "{\"state\":\"allowed\",\"cert\":\"x\"}"
+    },
+    {
+     "set": "forged.body",
+     "value": "{\"state\":\"allowed\",\"cert\":\"x\"}"
+    }
+   ]
+  },
+  {
+   "arm": "J2",
+   "name": "the used link is refused in other bytes than a forged one",
+   "expect": "fail",
+   "mustFail": [
+    "refused byte for byte as a forged link is"
+   ],
+   "ops": [
+    {
+     "set": "forged",
+     "value": {
+      "status": 0,
+      "body": "",
+      "handshook": true,
+      "error": "socket hang up"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "J2",
+   "name": "his record moved",
+   "expect": "fail",
+   "mustFail": [
+    "nothing moved on his Mac"
+   ],
+   "ops": [
+    {
+     "set": "after.record",
+     "value": "r2"
+    }
+   ]
+  },
+  {
+   "arm": "J2",
+   "name": "the forged link was never answered",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "forged",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "CX",
+   "name": "the second Share recorded nothing",
+   "expect": "fail",
+   "mustFail": [
+    "each Share was recorded (the record moved)"
+   ],
+   "ops": [
+    {
+     "set": "second.recordShared",
+     "value": "r1"
+    }
+   ]
+  },
+  {
+   "arm": "CX",
+   "name": "Cancel did not cancel",
+   "expect": "fail",
+   "mustFail": [
+    "a cancelled link is refused at the door"
+   ],
+   "ops": [
+    {
+     "set": "second.cancel",
+     "value": "not"
+    }
+   ]
+  },
+  {
+   "arm": "CX",
+   "name": "the record after Cancel is another",
+   "expect": "fail",
+   "mustFail": [
+    "after Cancel the record file is byte for byte the one before that Share"
+   ],
+   "ops": [
+    {
+     "set": "second.recordAfter",
+     "value": "r9"
+    }
+   ]
+  },
+  {
+   "arm": "CX",
+   "name": "the expired link was allowed",
+   "expect": "fail",
+   "mustFail": [
+    "a link whose 24 hours passed is refused at the door"
+   ],
+   "ops": [
+    {
+     "set": "third.presented.body",
+     "value": "{\"state\":\"allowed\",\"cert\":\"x\"}"
+    }
+   ]
+  },
+  {
+   "arm": "CX",
+   "name": "the record after the expiry is another",
+   "expect": "fail",
+   "mustFail": [
+    "after the expiry the record file is byte for byte the one before that Share"
+   ],
+   "ops": [
+    {
+     "set": "third.recordAfter",
+     "value": "r9"
+    }
+   ]
+  },
+  {
+   "arm": "CX",
+   "name": "an invite was left open",
+   "expect": "fail",
+   "mustFail": [
+    "no invite is left open and the clock is his again"
+   ],
+   "ops": [
+    {
+     "set": "invitesAfter",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "CX",
+   "name": "the third Share was never made",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "third",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "the Mac is still listed",
+   "expect": "fail",
+   "mustFail": [
+    "the notice's Remove was pressed and the Mac left his list"
+   ],
+   "ops": [
+    {
+     "set": "macsAfter",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "the held reads were not cut",
+   "expect": "fail",
+   "mustFail": [
+    "the joining Mac's held reads were cut"
+   ],
+   "ops": [
+    {
+     "set": "heldCut",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "the strip still says Read only",
+   "expect": "fail",
+   "mustFail": [
+    "its strip says the Mac is not answering"
+   ],
+   "ops": [
+    {
+     "set": "strip",
+     "value": "Read only. p378-owner has not let this Mac write."
+    }
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "the phone stopped reading",
+   "expect": "fail",
+   "mustFail": [
+    "his door still reads confirmed, and the phone still reads"
+   ],
+   "ops": [
+    {
+     "set": "phoneRead",
+     "value": 404
+    }
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "the joining Mac's strip was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "strip",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "a point's read moved beyond the clock",
+   "expect": "fail",
+   "mustFail": [
+    "every point's reads equal H0's but the named clock fields"
+   ],
+   "ops": [
+    {
+     "set": "points.0.reads",
+     "value": {
+      "blocked": {
+       "status": 200,
+       "body": "{\"rows\":[{\"sessionId\":\"s-two\"}],\"at\":9}"
+      },
+      "sessions": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"active\"},\"rows\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":9}"
+      },
+      "sessions all": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"all\"},\"rows\":[{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":9}"
+      },
+      "sessions agent=claude": {
+       "status": 200,
+       "body": "{\"asked\":{\"agent\":\"claude\"},\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p378-rec\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":9}"
+      },
+      "session shell": {
+       "status": 200,
+       "body": "{\"session\":{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"lastMessageText\":null},\"at\":9}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "the phone's sessions answer carries a level at every point",
+   "expect": "fail",
+   "mustFail": [
+    "no answer to the phone carries a level"
+   ],
+   "ops": [
+    {
+     "set": "h0",
+     "value": {
+      "blocked": {
+       "status": 200,
+       "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"blockedSince\":2}],\"at\":2,\"emptyLine\":\"Nothing needs you.\"}"
+      },
+      "sessions": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"active\"},\"rows\":[],\"at\":5,\"level\":\"read\"}"
+      },
+      "sessions all": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"all\"},\"rows\":[{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+      },
+      "sessions agent=claude": {
+       "status": 200,
+       "body": "{\"asked\":{\"agent\":\"claude\"},\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p378-rec\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+      },
+      "session shell": {
+       "status": 200,
+       "body": "{\"session\":{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"lastMessageText\":null},\"at\":2}"
+      }
+     }
+    },
+    {
+     "set": "points.0.reads",
+     "value": {
+      "blocked": {
+       "status": 200,
+       "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"blockedSince\":2}],\"at\":2,\"emptyLine\":\"Nothing needs you.\"}"
+      },
+      "sessions": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"active\"},\"rows\":[],\"at\":5,\"level\":\"read\"}"
+      },
+      "sessions all": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"all\"},\"rows\":[{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+      },
+      "sessions agent=claude": {
+       "status": 200,
+       "body": "{\"asked\":{\"agent\":\"claude\"},\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p378-rec\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+      },
+      "session shell": {
+       "status": 200,
+       "body": "{\"session\":{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"lastMessageText\":null},\"at\":2}"
+      }
+     }
+    },
+    {
+     "set": "points.1.reads",
+     "value": {
+      "blocked": {
+       "status": 200,
+       "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"blockedSince\":2}],\"at\":2,\"emptyLine\":\"Nothing needs you.\"}"
+      },
+      "sessions": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"active\"},\"rows\":[],\"at\":5,\"level\":\"read\"}"
+      },
+      "sessions all": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"all\"},\"rows\":[{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+      },
+      "sessions agent=claude": {
+       "status": 200,
+       "body": "{\"asked\":{\"agent\":\"claude\"},\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p378-rec\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+      },
+      "session shell": {
+       "status": 200,
+       "body": "{\"session\":{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"lastMessageText\":null},\"at\":2}"
+      }
+     }
+    },
+    {
+     "set": "points.2.reads",
+     "value": {
+      "blocked": {
+       "status": 200,
+       "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"blockedSince\":2}],\"at\":2,\"emptyLine\":\"Nothing needs you.\"}"
+      },
+      "sessions": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"active\"},\"rows\":[],\"at\":5,\"level\":\"read\"}"
+      },
+      "sessions all": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"all\"},\"rows\":[{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+      },
+      "sessions agent=claude": {
+       "status": 200,
+       "body": "{\"asked\":{\"agent\":\"claude\"},\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p378-rec\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+      },
+      "session shell": {
+       "status": 200,
+       "body": "{\"session\":{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"lastMessageText\":null},\"at\":2}"
+      }
+     }
+    },
+    {
+     "set": "points.3.reads",
+     "value": {
+      "blocked": {
+       "status": 200,
+       "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"blockedSince\":2}],\"at\":2,\"emptyLine\":\"Nothing needs you.\"}"
+      },
+      "sessions": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"active\"},\"rows\":[],\"at\":5,\"level\":\"read\"}"
+      },
+      "sessions all": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"all\"},\"rows\":[{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+      },
+      "sessions agent=claude": {
+       "status": 200,
+       "body": "{\"asked\":{\"agent\":\"claude\"},\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p378-rec\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+      },
+      "session shell": {
+       "status": 200,
+       "body": "{\"session\":{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"lastMessageText\":null},\"at\":2}"
+      }
+     }
+    },
+    {
+     "set": "points.4.reads",
+     "value": {
+      "blocked": {
+       "status": 200,
+       "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"blockedSince\":2}],\"at\":2,\"emptyLine\":\"Nothing needs you.\"}"
+      },
+      "sessions": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"active\"},\"rows\":[],\"at\":5,\"level\":\"read\"}"
+      },
+      "sessions all": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"all\"},\"rows\":[{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+      },
+      "sessions agent=claude": {
+       "status": 200,
+       "body": "{\"asked\":{\"agent\":\"claude\"},\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p378-rec\",\"statusTitle\":\"Idle\",\"ageText\":\"1m old\"}],\"at\":2}"
+      },
+      "session shell": {
+       "status": 200,
+       "body": "{\"session\":{\"sessionId\":\"s-shell\",\"name\":\"p378-shell\",\"statusTitle\":\"Idle\",\"lastMessageText\":null},\"at\":2}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "only three points were read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "points.4"
+    },
+    {
+     "delete": "points.3"
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "a file holds a secret",
+   "expect": "fail",
+   "mustFail": [
+    "no file under either profile or HOME holds one, in any form"
+   ],
+   "ops": [
+    {
+     "push": "files.hits",
+     "value": "/owner-profile/logs/app.log"
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "a process carries one",
+   "expect": "fail",
+   "mustFail": [
+    "no process of the run carries one in its arguments or environment"
+   ],
+   "ops": [
+    {
+     "set": "ps.hits",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "another invoke answer carries one",
+   "expect": "fail",
+   "mustFail": [
+    "only each Share's own confirmShare answer carries its link"
+   ],
+   "ops": [
+    {
+     "set": "ipc.owner.outside",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "the store still held it after the join",
+   "expect": "fail",
+   "mustFail": [
+    "his sealed store held the first until the join and not after"
+   ],
+   "ops": [
+    {
+     "set": "store.afterJoin",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "the joining Mac's store holds it",
+   "expect": "fail",
+   "mustFail": [
+    "the joining Mac's sealed store never held it"
+   ],
+   "ops": [
+    {
+     "set": "joinerStore.holds",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "the search found its own control in three of the four roots",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "files.controls",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "the stand-ins did not resolve",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-ins resolved and no hidden agent did"
+   ],
+   "ops": [
+    {
+     "set": "resolved",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a launch did not hold its agents",
+   "expect": "fail",
+   "mustFail": [
+    "every launch held its agents to the stand-ins"
+   ],
+   "ops": [
+    {
+     "push": "agentsHeld",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a real Tailscale ran",
+   "expect": "fail",
+   "mustFail": [
+    "no real Tailscale, nothing forbidden, the stand-ins preflighted"
+   ],
+   "ops": [
+    {
+     "set": "realTailscale",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a manifest program is not the run's",
+   "expect": "fail",
+   "mustFail": [
+    "every manifest program is the run's"
+   ],
+   "ops": [
+    {
+     "push": "manifest.outside",
+     "value": {
+      "id": "x",
+      "agent": "claude",
+      "argv0": "/opt/homebrew/bin/claude"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a process of the run outlived it",
+   "expect": "fail",
+   "mustFail": [
+    "everything this run started ended"
+   ],
+   "ops": [
+    {
+     "set": "runLeft",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a scratch socket is left",
+   "expect": "fail",
+   "mustFail": [
+    "both scratch sockets are gone"
+   ],
+   "ops": [
+    {
+     "set": "socketsGone",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a session appeared on his server",
+   "expect": "fail",
+   "mustFail": [
+    "his census read no change across the launches that name a socket"
+   ],
+   "ops": [
+    {
+     "set": "census.1",
+     "value": "p378: a session APPEARED on his server"
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "his history moved and stayed moved",
+   "expect": "fail",
+   "mustFail": [
+    "his shell history did not move"
+   ],
+   "ops": [
+    {
+     "set": "history",
+     "value": {
+      "before": "1 2|3 4",
+      "after": "1 9|3 4",
+      "quiet": {
+       "again": "1 9|3 4",
+       "waitedMs": 180000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a protocol client call was made",
+   "expect": "fail",
+   "mustFail": [
+    "no tortie: registration: no protocol client call in either main and none in this run"
+   ],
+   "ops": [
+    {
+     "set": "protocolCalls",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "the manifest was not read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "manifest",
+     "value": {
+      "read": false,
+      "rows": 0,
+      "outside": [],
+      "why": "locked"
+     }
+    }
+   ]
+  }
+ ]
+}

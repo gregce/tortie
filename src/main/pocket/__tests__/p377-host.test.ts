@@ -212,6 +212,7 @@ const pairing = await import('../pairing');
 const { phoneIdOf, readPocketStore, writePocketStore } = pairing;
 const { POCKET_TLS_SEAL_PREFIX, ensureDoorIdentity } = await import('../tls');
 const { resetFunnelForTests } = await import('../funnel');
+const { scopeRoutesFor } = await import('../device-scope');
 type Host = InstanceType<typeof PocketHost>;
 type PocketPhoneFields = import('../pairing').PocketPhoneFields;
 type PocketIdentity = import('../pairing').PocketIdentity;
@@ -441,8 +442,14 @@ afterEach(() => {
   rmSync(userData, { recursive: true, force: true });
 });
 
-const READ: PocketDeviceScope = { project: P1, level: 'read', agent: 'claude' };
-const READ_WRITE: PocketDeviceScope = { project: P1, level: 'read-write', agent: 'claude' };
+/**
+ * Since Phase 378 a scope holds five keys (build/p378/SPEC.md D2): its stored
+ * routes, the level's own list sorted, and the invite it joined through. Only
+ * the scope's shape moved here; no expectation did.
+ */
+const INVITE = '0377037703770377037703770377abcd';
+const READ: PocketDeviceScope = { project: P1, level: 'read', agent: 'claude', routes: scopeRoutesFor('read'), invite: INVITE };
+const READ_WRITE: PocketDeviceScope = { project: P1, level: 'read-write', agent: 'claude', routes: scopeRoutesFor('read-write'), invite: INVITE };
 
 describe('B9: the shipping host with a held device in its store', () => {
   it('B9: both verify; served per level; its line drawn; never a push destination; the relaunch keeps its scope', async () => {

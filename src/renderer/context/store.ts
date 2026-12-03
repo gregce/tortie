@@ -36,6 +36,7 @@ import type {
   InstalledGmuxApi,
   MachineContextMode
 } from '@shared/ipc';
+import { isSharedMachineId } from '@shared/shared-projects';
 import type { WorkspaceTarget } from '@shared/workspace-target';
 import { localPathOf, sameTarget, targetKey } from '@shared/workspace-target';
 import { contextAvailable, contextBridge } from './bridge';
@@ -251,7 +252,10 @@ export const useContext = create<ContextViewState>((set, get) => {
    */
   const readRemote = (target: WorkspaceTarget): void => {
     const machines = machinesBridge();
-    if (machines === null || typeof machines.readContext !== 'function') {
+    // PHASE 378 (build/p378/SPEC.md D32): a project another Mac shared has no
+    // folder here and its id names no machine, so it is read as a build that
+    // cannot read another machine's folder reads one: nothing is asked.
+    if (machines === null || typeof machines.readContext !== 'function' || isSharedMachineId(target.machineId)) {
       set({
         status: 'elsewhere',
         scan: null,

@@ -357,6 +357,43 @@
  * hands the write path a phone's device. X1 did not move. Two hundred and one
  * rules in all.
  *
+ * PHASE 378 LETS A MAC JOIN A SHARED PROJECT BY A LINK (build/p378/SPEC.md
+ * §8.2), his words of 2026-12-01 ("that person should be able to just join")
+ * and his yes of 2026-12-02 to research 148's rulings. His press on Share
+ * records the door over an invite SLOT in the hash and seals a 16-byte secret
+ * in the store; the first Mac to present that secret through /pair is written
+ * by fulfil(), the join's one writer with no press, as a Phase 377 held device
+ * at Read; a phone pairs exactly as before. Ten rules joined, SP1 to SP10: the
+ * invite in the hash and never its secret, the parent's hash DRIVEN with no
+ * invite (SP1); the join's one writer, its order and nothing on /pair's path
+ * that yields, its one accepted shape and its twelve refused widenings DRIVEN
+ * (SP2); the secret read only where it is sealed, derived from, composed into
+ * a link or stored, no log line naming it, and one IPC answer carrying a link
+ * (SP3); four HKDF infos written once and never crossed (SP4); the door's one
+ * timer that re-arms and the deadline the door process holds itself (SP5);
+ * Remove forgetting the door only with nothing left (SP6); one request a
+ * certificate-less socket and its over-cap body cut (SP7); allow() counting
+ * the invites (SP8); the level on the scoped sessions answer alone, DRIVEN
+ * (SP9); and every subtraction, the two new shapes among them, by the hashed
+ * text, DRIVEN (SP10). Each has its OWN SELF-TEST (`p378SelfTest`), a plant
+ * per clause red on its rule beside a control that stays green. Moved on
+ * purpose, each naming the phase: DS1 (the level's word may travel, what a
+ * level serves may not, and its drive the three-way intersection), DS2 (the
+ * five-key scope, 377's three keys refused), DS3 (the scope written by the
+ * join's and the level's composers too, and the store's invites and joins
+ * keys written only when they hold a row), DS4 (the tuple appends five), X9
+ * (the write path's optional wrote), RN9 (a joining Mac's label and an
+ * invite's or a link's project name held to the one name rule), AR2
+ * (fields() sweeps the dead invites first and is read through the one
+ * private method it returns), AR8 (setDeviceLevel's lowering and the
+ * invites' walk back narrow too, the host's lowering held to the same
+ * before-and-after arguments), AR10's words (an open invite keeps the door
+ * narrowed), F2 (the invites' link carries the code's pin, so every
+ * publicKeyPin the host hands is read, through the one method it names) and
+ * T1 (an IPv6 address holds a colon: a link's one-letter key `e` read off
+ * its query is a hex word and no address). Two hundred and eleven rules in
+ * all.
+ *
  * HOW IT READS. The source, parsed with the TypeScript compiler's own parser,
  * so a comment, a string and a call are each read as what they are. A rule
  * that could be satisfied by a word in a comment is not a rule, and three of
@@ -372,11 +409,11 @@
  * exist. So a missing module FAILS the rule that needed it, by name, and says
  * which module and which builder owns it.
  *
- *   node build/conformance-pocket.mjs            the gate, Phase 348's, 349's, 350's and 377's self-tests included
+ *   node build/conformance-pocket.mjs            the gate, Phase 348's, 349's, 350's, 377's and 378's self-tests included
  *   node build/conformance-pocket.mjs --list     the rules, and nothing run
  *   P313_NO_SELF_TEST=1 node build/conformance-pocket.mjs   the gate without
- *       Phase 348's, 349's, 350's and 377's self-tests (ablation:p313's clone
- *       sets it, and the run says so)
+ *       Phase 348's, 349's, 350's, 377's and 378's self-tests (ablation:p313's
+ *       clone sets it, and the run says so)
  */
 
 import { createHash } from 'node:crypto';
@@ -440,7 +477,7 @@ const RULES = [
   ['K3', 'build/p3165/SPEC.md §6.1, §5.2.2', 'THE PUSH KEY NEVER ENTERS THE DOOR: PocketAlertsPort is exactly five members answering string | null, string | null, Promise<PocketPushKeyResult>, Promise<void> and void; PocketPushKeyResult is exactly kept and refusal; status() reads keyId() and sentence() of the port and nothing else, and alertsCanSend(), which /pair’s answer asks (research 136), reads keyId() alone; the two handlers call only host.choosePushKey(event.sender) and host.forgetPushKey(), which call only the port; the domain imports nothing of main/alerts; and PocketHostDeps.alerts is handed by src/main/capabilities.ts and tests alone'],
   ['K2', 'build/p330/SPEC.md §6.1 (K1 became K2)', 'NO TAILNET KEY ANYWHERE UNDER src/: no tailnetKey, no tk and no tskey- in any production file, because the code carries no credential at all now'],
   ['O1', 'build/p316/SPEC.md §4 S1 mechanism 4; his ruling of 2026-09-22', '`others` is exactly the listed sessions that are not blocked: composed from the same session list and the same blocked set as `rows`, capped at POCKET_OTHERS_MAX imported from the contract and never re-spelled, with the omitted count said'],
-  ['F2', 'build/p330/SPEC.md §4.8.1 (F1 became F2)', 'the QR is v:3 and holds EXACTLY the eight keys v, host, port, fp, dk, dx, ps and exp, in that order, with no tk and no address; fp pins the LISTENING door’s public key and no window opens while there is nothing to pin'],
+  ['F2', 'build/p330/SPEC.md §4.8.1 (F1 became F2)', 'the QR is v:3 and holds EXACTLY the eight keys v, host, port, fp, dk, dx, ps and exp, in that order, with no tk and no address; fp pins the LISTENING door’s public key and no window opens while there is nothing to pin (since Phase 378 the invites’ link carries the same pin, every publicKeyPin the host hands read through the one method it names)'],
   ['T2', 'build/p316/SPEC.md §4 S1 mechanisms 2 and 3', 'every turn the door reads is preceded by the refresh through the one read path (`sessionActivity`), and every turn it answers passes through `toTurnView` once and is built nowhere else'],
   ['L5', 'build/p330/SPEC.md §6.1; CLAUDE.md refusal 8; build/p346/SPEC.md §4.13', 'the one fork of the door process and the one spawn of the Funnel child are reached only from openNow or recoverNow, behind the gate, each with the last-press check as the statement IMMEDIATELY before it; the launch step asks for enabled AND bindAtLaunch; a switch-off counts itself before its first await'],
   ['A4', 'build/p316/SPEC.md §4 S1 Method B; build/p330/SPEC.md §4.5.3; build/p317/SPEC.md §6.1', 'refusal 7 BY GENERATION: main keeps each door process’s admission by generation, refuses a request for a generation that is not the door’s or has begun to stop before a handler sees it, and asks again after the answer is composed with nothing awaited before the post, never replacing an answer marked acted; the handler asks the verified phone and the door instance again before it answers; a Remove writes the store before its first await'],
@@ -580,15 +617,15 @@ const RULES = [
   // PHASE 333.12, an update keeps the door open (build/p33312/SPEC.md §6.1):
   // the routes a record is checked against are the routes a person ALLOWED.
   ['AR1', 'build/p33312/SPEC.md D1, D2', 'THE ALLOWED SET IS SEALED AND READ WHOLE: PocketStore declares allowedRoutes: readonly string[] | null; readPocketStore sets it from allowedRoutesOf( alone; allowedRoutesOf is declared once, in src/main/pocket/allowed-routes.ts, and refuses (answers null, DRIVEN over a thirteen-id ledger so each refusal is the one thing wrong) a non-array, an empty array, more entries than POCKET_ROUTE_LEDGER, a non-string, a duplicate, an id outside POCKET_LEDGER_IDS and a list missing a LEGACY_ALLOWED_ROUTES id, each a branch the rule finds; no type in src/shared/ and no door answer carries allowedRoutes'],
-  ['AR2', 'build/p33312/SPEC.md D4', 'FIELDS ARE THE ALLOWED SET: PocketHost.fields() composes routes from allowedRoutesFor( over the store’s allowedRoutes and names no pocketRouteIds(, POCKET_ROUTES, POCKET_ROUTE_IDS or proposedRoutes(; allowedRoutesFor answers the stored list or LEGACY_ALLOWED_ROUTES and nothing else'],
+  ['AR2', 'build/p33312/SPEC.md D4; build/p378/SPEC.md D13', 'FIELDS ARE THE ALLOWED SET: PocketHost.fields() (since Phase 378, which sweeps the dead invites first, through the one private method it returns) composes routes from allowedRoutesFor( over the store’s allowedRoutes and names no pocketRouteIds(, POCKET_ROUTES, POCKET_ROUTE_IDS or proposedRoutes(; allowedRoutesFor answers the stored list or LEGACY_ALLOWED_ROUTES and nothing else'],
   ['AR3', 'build/p33312/SPEC.md D3', 'THE LEGACY LIST IS THE LAUNCH LIST: LEGACY_ALLOWED_ROUTES is declared once, in src/shared/ipc/pocket.ts, a literal sorted array of the eleven, equal as a set to ios/TortieTests/Fixtures/frozen/launch.wire.json’s routes; the sorted METHOD path lines of its ledger rows hash to LEGACY_ROUTE_PIN (R4’s pin until Phase 346 moved R4 to twelve routes) and to the frozen routeMembership'],
   ['AR4', 'build/p33312/SPEC.md D9, D12', 'ONE WRITER OF THE ALLOWED SET: across src/main/**, the only object literal or assignment that gives allowedRoutes a value other than the store’s own (carried through, or store?.allowedRoutes ?? null) is in PocketHost.confirmDoor, AFTER its confirmPocketDoor( call, UNDER A GUARD THAT NAMES THAT RECORD (record !== null as a top-level conjunct, or an early return on record === null before it; the fix round, lens 1’s K18), and its value is the proposal’s routes'],
   ['AR5', 'build/p33312/SPEC.md D7, D8', 'BOTH REFUSALS BEFORE THE BODY: in door/listener.ts the statement after the null-route refusal refuses route for a route not in the served set, before readCapped( and before the windowOnly test; toDoorOf drops a start without valid routes and an update with invalid ones (DRIVEN); in server.ts deps.routeServed( is asked after refusal 1 and before the pair arm and deps.verify(, and again in refusal 7 with nothing awaited between it and the return'],
   ['AR6', 'build/p33312/SPEC.md D8, D22', 'ONE SERVED SET: PocketHost declares servedRoutes, routeServed and postRoutes once each; servedRoutes reads this.fields().routes and pocketRouteIds() through servedRoutesOf( and nothing else (no record read); both handlers are handed routeServed; startPocketDoor( is handed routes: this.servedRoutes(); updatePocketDoor({ routes is called only inside postRoutes, which returns while the door is not listening and is called in confirmDoor and in openNow after the door answered'],
   ['AR7', 'build/p33312/SPEC.md D13', 'THE WORDS FOLLOW THE ALLOWED SET: pocketDoorHonesty is declared once, in src/shared/ipc/pocket.ts, and DRIVEN answers POCKET_DOOR_HONESTY byte for byte for LEGACY_ALLOWED_ROUTES and a planted clause only once allowed; POCKET_HONESTY_ADDED is typed Record<Exclude<PocketRouteId, LegacyAllowedRouteId>, string>; the sheet’s confirm block draws pocketDoorHonesty(status.routesOffered), what the Allow beside it grants (the fix round), and no file under src/renderer draws POCKET_DOOR_HONESTY itself; describePocketDoor’s route and clause lines read only fields.routes'],
-  ['AR8', 'build/p33312/SPEC.md D9, D10, D11, D11b; his answer 10', 'THE THREE CONFIRM PATHS AND THE TWO NARROWINGS: confirmDoor hands confirmPocketDoor( the result of this.proposal(, never this.fields(); PocketPairing is built with fieldsNow: () => this.fields() and allow hands confirmPocketDoor( this.fieldsWithPending() alone; the sheet calls its confirmDoor helper exactly once, inside onConfirmDoor, and onSetPushAlerts calls no confirmDoor; narrowPocketDoor( is called only in removePhone and setPushAlerts, each handing it exactly (<a const read from this.fields() before the store write>, this.fields()) after that write (the fix round, lens 1’s K16), and its body asks isPocketSubtraction( and compares the record with pocketExecutionHash(before) before writeConfirmRecords(; isPocketSubtraction (DRIVEN) admits exactly one phone gone or pushAlerts true to false, by canonicalPocketText('],
+  ['AR8', 'build/p33312/SPEC.md D9, D10, D11, D11b; his answer 10', 'THE THREE CONFIRM PATHS AND THE TWO NARROWINGS: confirmDoor hands confirmPocketDoor( the result of this.proposal(, never this.fields(); PocketPairing is built with fieldsNow: () => this.fields() and allow hands confirmPocketDoor( this.fieldsWithPending() alone; the sheet calls its confirmDoor helper exactly once, inside onConfirmDoor, and onSetPushAlerts calls no confirmDoor; narrowPocketDoor( is called only in removePhone and setPushAlerts and, since Phase 378, setDeviceLevel (a lowering) and the invites’ retract (a Cancel or an expiry), the three PocketHost presses each handing it exactly (<a const read from this.fields() before the store write>, this.fields()) after that write (the fix round, lens 1’s K16), and its body asks isPocketSubtraction( and compares the record with pocketExecutionHash(before) before writeConfirmRecords(; isPocketSubtraction (DRIVEN) admits exactly one phone gone or pushAlerts true to false, by canonicalPocketText('],
   ['AR9', 'build/p33312/SPEC.md D12; build/p346/SPEC.md D3; build/p348/SPEC.md D26, D32; build/p349/SPEC.md §4.1 step 2', 'THE TABLE IS HELD TO THE LEDGER: POCKET_ROUTE_LEDGER’s rows are literals and the ledger imports nothing; every POCKET_ROUTES row has a ledger row of the same id with the same method, path, reads, signed and windowOnly; its bodyCap is the door’s cap for that row and its clause WRITE_CLAUSES[id] for a write and null for a read; ledger ids are distinct; every LEGACY_ALLOWED_ROUTES id is a ledger id; (Phase 346) the start row is exactly POST /v1/start, signed, reads false, not window-only, bodyCap 512, its clause D3’s; and (Phase 348) the remove row is exactly POST /v1/remove, bodyCap 512, and the paste row POST /v1/paste, bodyCap 131072, each with its clause, and (Phase 349) the rename row POST /v1/rename, bodyCap 2048, its clause D10’s, the ledger’s last four rows start, remove, paste and rename'],
-  ['AR10', 'build/p33312/SPEC.md D11c; his answer 9', 'REMOVE KEEPS THE OTHERS: removePhone reads this.fields() and pocketConfirmStatus( BEFORE its store write, which stays before the first await; narrowPocketDoor( is called only under the confirmed reading AND while another phone remains; forgetPocketDoor() is reached only when that did not record'],
+  ['AR10', 'build/p33312/SPEC.md D11c; his answer 9', 'REMOVE KEEPS THE OTHERS: removePhone reads this.fields() and pocketConfirmStatus( BEFORE its store write, which stays before the first await; narrowPocketDoor( is called only under the confirmed reading AND while another phone remains (since Phase 378, a phone, a Mac or an open invite, which SP6 holds); forgetPocketDoor() is reached only when that did not record (since Phase 378, and only with nothing left, SP6)'],
   ['AR11', 'build/p33312/SPEC.md D5, D6', 'THE STATUS: status() answers confirmLines and confirmHash from ONE describePocketDoor( call over this.proposal( (directly or through one const), routesOffered: servedRoutesOf(<that proposal>.routes, pocketRouteIds()) (the fix round), routesAllowed: this.servedRoutes(), and routesWaiting from waitingRoutesOf( over fields.routes with the on-record condition naming confirmed and changed; PocketStatus declares the three lists readonly PocketRouteId[]; the proposal is proposedRoutes(fields.routes, pocketRouteIds(), state !== never), and proposedRoutes answers the build alone when not on record (DRIVEN, with servedRoutesOf and waitingRoutesOf)'],
   ['AR12', 'build/p33312/SPEC.md D23', 'THE SHEET DRAWS A WAITING ROUTE ON A PUBLISHED DOOR: steps.ts’s publishRow listening arm keeps STATE_PUBLISHED, published and doorListening( and draws [{ kind: confirm }] exactly under routesWait(status), which reads state === listening, confirmable and routesWaiting.length > 0 and nothing else; doorNeedsConfirm’s body is unchanged'],
   // PHASE 333.12.1, the confirm block's face (build/p333121/SPEC.md §6.1):
@@ -642,18 +679,29 @@ const RULES = [
   ['RN6', 'build/p349/SPEC.md §4.3 step 4', 'THE FIRST AWAIT: in createPocketWrites’s rename, renameVerdict( precedes the one first await, which is core.renameSession( handed trimmedSessionName( of the name; and DRIVEN over a fake core: a padded name renamed trimmed, once, on a live or ended row on this Mac and a live row on another machine, and nothing called for an ended far row, a refused name, an id nothing lists or a core that has not booted'],
   ['RN7', 'build/p349/SPEC.md §4.3 step 4', 'CODES ONLY: nothing in the rename’s path reads a .message; a caught value is read through isGmuxError( alone; SESSION_NOT_FOUND and INVALID_INPUT are asked for by code; and DRIVEN: SESSION_NOT_FOUND gone, INVALID_INPUT changed, a plain error and another code failed with RENAME_FAILED, and no error’s text in any answer'],
   ['RN8', 'build/p349/SPEC.md §4.3 step 4, D8; CLAUDE.md refusal 5', 'NOTHING ELSE: rename, renameOffer, renameVerdict, renameTargetVerdict, renameOfferOf and everything they reach set no status, call no noteUserInput(, kill nothing, remove nothing, start nothing, log nothing, name no machine’s verb (no execOn(, remoteRename( or sendToMachine() and name no owner check'],
-  ['RN9', 'build/p349/SPEC.md D5, §4.3 step 1, §5.1', 'THE ONE RULE: sessionNameRefusal, trimmedSessionName and SESSION_NAME_MAX_UNITS (120) are declared once, in src/shared/session-names.ts; each of the three sentences is declared as a constant ONCE, there, beside the Mac’s own throw of the first in renameSessionAdmitted, byte for byte; on the Mac the door’s verb alone calls the rule; the rule reads one code unit at a time and no pattern; and DRIVEN over D5’s cases in their order (empty, long before character, every refused range and its edges, a valid pair, a lone half), trimmedSessionName ECMAScript’s own trim'],
+  ['RN9', 'build/p349/SPEC.md D5, §4.3 step 1, §5.1', 'THE ONE RULE: sessionNameRefusal, trimmedSessionName and SESSION_NAME_MAX_UNITS (120) are declared once, in src/shared/session-names.ts; each of the three sentences is declared as a constant ONCE, there, beside the Mac’s own throw of the first in renameSessionAdmitted, byte for byte; on the Mac the door’s verb alone calls the rule for a session’s name (since Phase 378 it also holds a joining Mac’s label and an invite’s or a link’s project name, in invites.ts and pairing.ts on his Mac and client.ts and link.ts on the Mac that joins, each still calling it); the rule reads one code unit at a time and no pattern; and DRIVEN over D5’s cases in their order (empty, long before character, every refused range and its edges, a valid pair, a lone half), trimmedSessionName ECMAScript’s own trim'],
   ['RN10', 'build/p349/SPEC.md §4.2 steps 5 and 6, §4.3 step 7, D14', 'THE OFFERS AND THE FAR LOG: rename: true is set exactly twice, by rowOf and the Sessions row composer, each as ...(facts.renameOffer?.(session) === true ? { rename: true } : {}); renames: true once, in the Sessions answer, right before start and never inside pocketStartOf; PocketFacts.renameOffer and .renames are optional; capabilities.ts asks pocketHost?.renameAllowed() === true before pocketWrites.renameOffer(; PocketHost.renameAllowed is return this.routeServed(\'rename\') alone; facts.ts passes both through; and remoteRename’s two warnings read a caught error as gmuxErrorPayloadOf(err)?.code and nothing else, no .message and no name'],
   // PHASE 377 (build/p377/SPEC.md §7.2): a paired device has its own limits.
-  ['DS1', 'build/p377/SPEC.md D7', 'THE LEVELS: POCKET_LEVEL_ROUTES is declared once under src/, in src/main/pocket/device-scope.ts, an Object.freeze of exactly the two keys read and read-write, each an Object.freeze of an array literal of string literals equal to D7’s lists in order (read: blocked, session, turns, sessions, screen, scrollback; read-write: those six then choose, say, keys, paste); no other production file names \'read-write\' or declares a route list of a level’s shape; servedForDevice is declared once and, DRIVEN, answers the door’s set itself for no scope and otherwise that set filtered by the level’s list, in the door’s order, frozen, never wider'],
-  ['DS2', 'build/p377/SPEC.md D1, D2', 'BY === AND NOTHING ELSE: POCKET_DEVICE_AGENT is the literal \'claude\'; pocketDeviceScopeOf compares the agent it read with === or !== to POCKET_DEVICE_AGENT once and does nothing else with it; sessionInScope reads exactly machine, machineGone, agent and projectPath of the session and projectInScope exactly path and machineId, by === and undefined, calling nothing (no normalize, toLowerCase, realpath or resolve); and DRIVEN: \'claude \', \'Claude\', \'claudex\' and \'codex\' refused, and a shell, a Codex session, another folder, another machine, a gone machine, a trailing slash, another case and a decomposed spelling each outside the scope'],
-  ['DS3', 'build/p377/SPEC.md D3, D4, D16', 'THE STORE: phoneRowOf refuses a row with its own scope key FIRST, before any field of it is read; scopedPhones is named under src/ only in pairing.ts, inside what readPocketStore and writePocketStore reach (a type member aside); the reader hands that key’s rows to scopedPhoneRowOf and never to phoneRowOf or a spread; outside __tests__ no object literal under the domain, or naming PocketPhoneFields, holds a property named scope but scopedPhoneRowOf’s (D16, nothing ships that writes one); and DRIVEN over a seal that keeps the text and seals nothing: a store of phones alone seals JSON.stringify(store) byte for byte, and a held device is sealed under scopedPhones, straight after phones, and never under phones'],
-  ['DS4', 'build/p377/SPEC.md D5, D6, §5', 'THE HASH AND THE LINES: NORMALIZE.phones holds ONE conditional on <row>.scope === undefined (or its negation), a row with no scope the parent’s 7-tuple and a held row that tuple with exactly [scope.project, scope.level, scope.agent] appended, and reads .scope nowhere else; POCKET_EXECUTION_HASH_ALGORITHM is \'sha256-pocket-exec-v3\'; describePocketDoor’s phone loop opens with if (<row>.scope !== undefined) { lines.push(<the one line composer>(…)); continue; } and draws a row with no scope by the parent’s statements exactly; and DRIVEN: §2.1’s fixture fields hash to ad177978… and with no phone to 82727952…, draw the parent’s nine lines, a held twin hashes apart from the phone and from its other level, and draws §5’s one line for each level'],
+  ['DS1', 'build/p377/SPEC.md D7; build/p378/SPEC.md D2, D16', 'THE LEVELS: POCKET_LEVEL_ROUTES is declared once under src/, in src/main/pocket/device-scope.ts, an Object.freeze of exactly the two keys read and read-write, each an Object.freeze of an array literal of string literals equal to D7’s lists in order (read: blocked, session, turns, sessions, screen, scrollback; read-write: those six then choose, say, keys, paste); no other production file keys a list of routes by a level’s word (since Phase 378 the word itself travels) or declares a route list of a level’s shape; servedForDevice is declared once and, DRIVEN, answers the door’s set itself for no scope and otherwise, since Phase 378, that set ∩ the level’s list ∩ the scope’s stored copy, in the door’s order, frozen, never wider'],
+  ['DS2', 'build/p377/SPEC.md D1, D2; build/p378/SPEC.md D2', 'BY === AND NOTHING ELSE: POCKET_DEVICE_AGENT is the literal \'claude\'; pocketDeviceScopeOf compares the agent it read with === or !== to POCKET_DEVICE_AGENT once and does nothing else with it; sessionInScope reads exactly machine, machineGone, agent and projectPath of the session and projectInScope exactly path and machineId, by === and undefined, calling nothing (no normalize, toLowerCase, realpath or resolve); and DRIVEN: since Phase 378 the five-key scope (agent, invite, level, project, routes) at both levels accepted and 377’s three keys, a sixth key, seventeen routes, a repeated route, a route not of lowercase letters and an invite not 32 lowercase hex refused; \'claude \', \'Claude\', \'claudex\' and \'codex\' refused, and a shell, a Codex session, another folder, another machine, a gone machine, a trailing slash, another case and a decomposed spelling each outside the scope'],
+  ['DS3', 'build/p377/SPEC.md D3, D4, D16; build/p378/SPEC.md D7, D9, D11, D16', 'THE STORE: phoneRowOf refuses a row with its own scope key FIRST, before any field of it is read; scopedPhones is named under src/ only in pairing.ts, inside what readPocketStore and writePocketStore reach (a type member aside); the reader hands that key’s rows to scopedPhoneRowOf and never to phoneRowOf or a spread; outside __tests__ no object literal under the domain, or naming PocketPhoneFields, holds a property named scope but scopedPhoneRowOf’s and, since Phase 378, the two composers that write one, joinedDeviceOf (the join’s device) and devicesWithScope (a level a person moves), each still declared; and DRIVEN over a seal that keeps the text and seals nothing: a store of phones alone seals JSON.stringify(store) byte for byte, a held device is sealed under scopedPhones, straight after phones, and never under phones, and since Phase 378 the invites and joins keys are written only when they hold a row'],
+  ['DS4', 'build/p377/SPEC.md D5, D6, §5; build/p378/SPEC.md D2, D4', 'THE HASH AND THE LINES: NORMALIZE.phones holds ONE conditional on <row>.scope === undefined (or its negation), a row with no scope the parent’s 7-tuple and a held row that tuple with exactly [scope.project, scope.level, scope.agent, scope.routes, scope.invite] appended (five since Phase 378), and reads .scope nowhere else; POCKET_EXECUTION_HASH_ALGORITHM is \'sha256-pocket-exec-v3\'; describePocketDoor’s phone loop opens with if (<row>.scope !== undefined) { lines.push(<the one line composer>(…)); continue; } and draws a row with no scope by the parent’s statements exactly; and DRIVEN: §2.1’s fixture fields hash to ad177978… and with no phone to 82727952…, draw the parent’s nine lines, a held twin hashes apart from the phone and from its other level, and draws §5’s one line for each level'],
   ['DS5', 'build/p377/SPEC.md D8, D9', 'SERVER.TS ASKS THE DEVICE: PocketHandlerDeps.deviceServes is required; deps.deviceServes( is asked exactly twice, as the statement right after const verifiedPhone and in refusal 7 as the statement right after !deps.routeServed(route.id), each if (!deps.deviceServes(verifiedPhone, route.id)) return refuse(\'route\'), with nothing awaited between the second and the answer’s return; and deps.answer( is handed verifiedPhone as its fourth and last argument'],
   ['DS6', 'build/p377/SPEC.md D8, D9, D11', 'EACH READ ANSWERED FOR ITS DEVICE: ipc.ts’s answer: arrow takes four parameters and hands the fourth LAST to each of its six routes.<id>( calls; routes is declared once, as createDeviceRoutes(, and ipc.ts calls no createPocketRoutes( itself; deviceOf, deviceRoutes, deviceServes and writeDevice are declared once each, deviceRoutes reading servedForDevice(this.servedRoutes(), …), deviceServes this.deviceRoutes( and writeDevice the row by this.deviceOf(, answering NO_WRITE_DEVICE, phoneWriteDevice( or scopedPocketWrites( and handing the host’s writes on through nothing else; createPocketHandler( is handed deviceServes and createPocketWriteHandler( device, each an arrow delegating to them; createDeviceRoutes calls createPocketRoutes( exactly twice, once at its top level over deps.facts and once over scopedPocketFacts(; and DRIVEN over a recording createPocketRoutes: the phone’s set made once, and every one of the six reads answering null for no id and an id no longer stored, through the phone’s set for a phone and through a set made per call for a held device'],
   ['DS7', 'build/p377/SPEC.md D10, D13, D15', 'A HELD DEVICE’S FACTS, MEMBER BY MEMBER: scopedPocketFacts builds ONE object literal naming exactly PocketFacts’s members, no spread; sessions and projects are arrows reading facts.sessions() and facts.projects() fresh on every call through sessionInScope( and projectInScope(; endOffer, replyOffer, start, removeConfirmOf, pasteAllowed, renameOffer and renames each stand behind served.includes( of their own route(s); every other member is facts.<that member> passed through and altered by nothing; and DRIVEN: only the scope’s sessions, read fresh, only the scope’s folder on this Mac, no offer a level does not serve, the reply and the paste offered at read-write'],
   ['DS8', 'build/p377/SPEC.md D8, D10, D11, D12, D15', 'THE WRITES: PocketWriteDeps has no writes and a REQUIRED device; the write path’s first statement is const device = deps.device(verifiedPhone); const seen = device.sees(session) once, before the in-flight check; the session’s claim, its .has(, .add( and .delete(, each under seen; device.serves( after deps.routeServed( in both stills and both last checks; device-writes.ts’s POCKET_NO_SESSION is \'\', scopedPocketWrites names it, hands seven sessionId fields and holds no string but its start’s answer, and its start reaches no .start of the writes; and DRIVEN over a recording writes: each verb handed the session it sees and \'\' for one it does not, sees asked once at entry, every other field copied as it came, every still wrapped to turn false once the session leaves the scope, and start failed reaching nothing'],
-  ['DS9', 'build/p377/SPEC.md D14, D20', 'NO PUSH TO A HELD DEVICE, AND NOTHING OUTSIDE THE DOMAIN NAMES IT: pushDestinations’ loop’s first statement is if (<row>.scope !== undefined) continue;, and no production file outside src/main/pocket/ names device-scope, device-routes or device-writes']
+  ['DS9', 'build/p377/SPEC.md D14, D20', 'NO PUSH TO A HELD DEVICE, AND NOTHING OUTSIDE THE DOMAIN NAMES IT: pushDestinations’ loop’s first statement is if (<row>.scope !== undefined) continue;, and no production file outside src/main/pocket/ names device-scope, device-routes or device-writes'],
+  // PHASE 378 (build/p378/SPEC.md §8.2): a Mac joins a shared project by a link.
+  ['SP1', 'build/p378/SPEC.md D3, D4; rows A1, A2', 'THE INVITE IN THE HASH, AND NEVER ITS SECRET: NORMALIZE has an invites member that names no secret; canonicalPocketText emits the invites row only when the list holds one, so a door with no invite hashes byte for byte as at aef94984; and DRIVEN: 377’s fixture fields with invites: [] hash to ad177978… and their text holds no invites row, an open invite moves the hash and its row is exactly D4’s [invite-v1, id, project, name, level, routes, agent, end], sorted by id, so two invites hash alike in either order, the secret is in no canonical text and no line, and describePocketDoor draws D3’s one line per invite after the device lines'],
+  ['SP2', 'build/p378/SPEC.md D9, D10; rows A12 to A14', 'THE JOIN’S ONE WRITER WITH NO PRESS: isPocketFulfilment is declared once, in pairing.ts, and called once, by fulfilPocketDoor; fulfilPocketDoor is called only from invites.ts’s present path; it asks isPocketFulfilment( and re-reads the record, comparing it with pocketExecutionHash(before), before writeConfirmRecords(; the present path writes the record before the store; nothing on /pair’s path from the window check to the store write awaits (server.ts’s pair arm, the host’s present and every function of invites.ts it reaches are synchronous); and DRIVEN: the honest join accepted and each of D9’s twelve widenings refused'],
+  ['SP3', 'build/p378/SPEC.md D7, D20, D46; research 148 §3.4', 'THE SECRET STAYS SEALED: in invites.ts a .secret is read only by the seal, the challenge, the link composer and the store writer; no log call under src/main/pocket/ or src/main/sharing/ names secret, ps, link, url or text; and in the sharing contract sharing:confirmShare’s answer is the one answer whose type carries a link, and no type the renderer is answered holds ps, dk, dx, fp or secret'],
+  ['SP4', 'build/p378/SPEC.md D7, D29; row A16', 'FOUR HKDF INFOS, NEVER CROSSED: tortie-pocket-pair-v1, tortie-pocket-challenge-v1, tortie-share-pair-v1 and tortie-share-challenge-v1 are four distinct string literals, each written once, in door-crypto.ts, and nowhere else under src/; the phone’s pairing window in pairing.ts names neither share info, and invites.ts and src/main/sharing/ name neither phone info'],
+  ['SP5', 'build/p378/SPEC.md D12, D13; rows H2, L3', 'THE DOOR’S TIMER RE-ARMS, AND THE DOOR HOLDS ITS OWN DEADLINE: armWindowTimer is gone; armDoorTimer is declared once and its timer’s callback reaches this.armDoorTimer( with no return before it, so it never ends un-armed while a window, an invite or a re-serve is alive (the parent’s early return at ipc.ts:2260); every object literal in the domain that posts windowOpen with a value other than false posts windowUntil beside it; and the door process refuses a certificate-less handshake once Date.now() reaches windowUntil, whatever windowOpen last said'],
+  ['SP6', 'build/p378/SPEC.md D17; row A10', 'REMOVE FORGETS THE DOOR ONLY WITH NOTHING LEFT: removePhone’s forgetPocketDoor() is reached only under a guard that names the kept rows empty (no phone and no Mac) and no invite alive, so a Remove never forgets a door with an invite open'],
+  ['SP7', 'build/p378/SPEC.md D12; research 148 §5; rows L1, L2', 'ONE REQUEST A CERTIFICATE-LESS SOCKET, AND ITS BODY CUT AT THE CAP: in door/listener.ts a request on a socket whose state.channel === null is answered with Connection: close and the socket is destroyed once the answer is out; readCapped( is handed state.channel === null as its cut, exactly, and cuts only under it, so a paired phone’s over-cap body is drained and refused as today'],
+  ['SP8', 'build/p378/SPEC.md D6, D10; row A17', 'ALLOW COUNTS THE INVITES: PocketPairing.allow()’s DOOR_PINS_MAX refusal counts the phones and the open invites together, so a 64th row allowed after a Share never leaves the join refused (case B1)'],
+  ['SP9', 'build/p378/SPEC.md D31; rows H7, P1', 'THE LEVEL ON THE SCOPED PATH ONLY: device-routes.ts names level only after the phone’s path has returned, read from the device’s own stored scope; and DRIVEN over a recording createPocketRoutes: a phone’s sessions answer is the phone composer’s own object with no level, and a held device’s carries its scope’s level as its last key'],
+  ['SP10', 'build/p378/SPEC.md D15; rows A9, A11', 'EVERY SUBTRACTION BY THE HASHED TEXT: every return of isPocketSubtraction that can answer true compares canonicalPocketText( with canonicalPocketText(; and DRIVEN: one phone gone, alerts off, one invite gone and one held device lowered from read-write to read with its routes narrowed to the read list are subtractions, and a raise, an invite added, a device added and a lowering that keeps its routes are not']
 ];
 
 if (process.argv.includes('--list')) {
@@ -2326,7 +2374,9 @@ function loopbackRule() {
     for (const { node, text } of codeStringsOf(path)) {
       // An ADDRESS, not any string with a colon in it. A URL is not a bind
       // host, and reading one as a host failed a fixture's `https://api.example`.
-      if (!IPV4.test(text) && text !== 'localhost' && !/^(?:\[?[0-9a-f:]+\]?)$/i.test(text)) continue;
+      // An IPv6 address holds a colon (PHASE 378: a join link's one-letter key
+      // `e`, read as `searchParams.get('e')`, is a hex word and no address).
+      if (!IPV4.test(text) && text !== 'localhost' && !/^(?:\[?[0-9a-f]*:[0-9a-f:]*\]?)$/i.test(text)) continue;
       checked('T1');
       if (LOOPBACK.has(text)) continue;
       if (!isHostPosition(node)) continue;
@@ -3012,15 +3062,20 @@ function qrPinRule() {
   // The wiring: the host hands the pairing owner the LISTENING door's key pin.
   const ipc = moduleNamed('ipc', 'F2', "Phase 316.1 builder B's");
   if (ipc === null) return;
-  let wiring = null;
-  for (const node of nodesOf(ipc)) {
-    if (ts.isPropertyAssignment(node) && memberName(node) === 'publicKeyPin') wiring = node;
-  }
+  // PHASE 378 (build/p378/SPEC.md D18): the invites' link carries the same
+  // pin as the code, so the host hands it to BOTH owners, each an arrow over
+  // ONE private method of the host, which this rule reads in its place.
+  const wirings = nodesOf(ipc).filter((node) => ts.isPropertyAssignment(node) && memberName(node) === 'publicKeyPin');
   checked('F2');
-  if (wiring === null) {
+  if (wirings.length === 0) {
     fail('F2', `${rel(ipc)} hands the pairing owner no publicKeyPin, so the QR's pin comes from nowhere this rule reads`);
-  } else {
-    const text = codeOfNode(ipc, wiring.initializer);
+  }
+  for (const wiring of wirings) {
+    const init = bare(wiring.initializer);
+    const body = init !== undefined && ts.isArrowFunction(init) && init.parameters.length === 0 && !ts.isBlock(init.body) ? bare(init.body) : undefined;
+    const viaMethod = body !== undefined && ts.isCallExpression(body) && body.arguments.length === 0 && ts.isPropertyAccessExpression(body.expression) && body.expression.expression.kind === ts.SyntaxKind.ThisKeyword ? methodOf(ipc, 'PocketHost', body.expression.name.text) : null;
+    const text = viaMethod === null ? codeOfNode(ipc, wiring.initializer) : codeOfNode(ipc, viaMethod.body);
+    checked('F2');
     if (/certificate/i.test(text) || !/publicKeyFingerprint/.test(text) || !/listening/.test(text) || !/spkiPinOf\(/.test(text)) {
       fail(
         'F2',
@@ -8011,9 +8066,15 @@ function phoneRemovalRules() {
     // nothing that can drop a phone. PHASE 377 (build/p377/SPEC.md D11)
     // replaced writes with device, the verified device's writes, what it sees
     // and what its level serves, which names nothing that can drop one either.
-    if (deps === null || deps === undefined || names.join(',') !== 'device,now,routeServed,shuttingDown,stillPaired') {
-      fail('X9', `${rel(writes)}: PocketWriteDeps holds ${JSON.stringify(names)}; it holds exactly device, now, routeServed, shuttingDown and stillPaired (since Phase 377, device in place of writes), so no write route can reach anything that drops a phone`);
+    // PHASE 378 (build/p378/SPEC.md D40) added an OPTIONAL wrote, told after a
+    // landed write which device wrote to which session, for the mark in his
+    // header: it answers nothing and names nothing that can drop a phone.
+    if (deps === null || deps === undefined || names.join(',') !== 'device,now,routeServed,shuttingDown,stillPaired,wrote') {
+      fail('X9', `${rel(writes)}: PocketWriteDeps holds ${JSON.stringify(names)}; it holds exactly device, now, routeServed, shuttingDown, stillPaired and wrote (since Phase 377, device in place of writes; since Phase 378, the optional wrote), so no write route can reach anything that drops a phone`);
     }
+    const wrote = deps?.members.find((m) => memberName(m) === 'wrote');
+    checked('X9');
+    if (wrote !== undefined && wrote.questionToken === undefined) fail('X9', `${rel(writes)}: PocketWriteDeps.wrote is required; it is OPTIONAL, a mark a host may keep, and a write path handed none answers exactly as before (build/p378/SPEC.md D40)`);
     for (const c of callsOf(writes)) {
       if (runsAfter(c) || /unpair|dropPhone|removePhone/i.test(calleeName(c) ?? '')) fail('X9', `${where(writes, c)}: the write path calls ${String(calleeName(c))}(; it ends a session through PocketWrites and does nothing else`);
     }
@@ -13616,7 +13677,10 @@ function drawnWordsRule() {
   let read = 0;
   const judge = (file, node, text) => {
     for (const re of REFUSED_DRAWN_WORDS) {
-      const m = re.exec(text);
+      // `text.match(re)`, never `re.exec(text)`: the same answer for these
+      // non-global expressions, and gate:background reads a loop variable's
+      // `exec` as a process start (the Phase 378 integrator's edit).
+      const m = text.match(re);
       if (m !== null) fail('SU9', `${where(file, node)} says ${JSON.stringify(m[0])}. Every word says "terminal", and never beta, TestFlight, remote desktop, mirror, stream or SSH (his answer (3); research 140 §10)`);
     }
   };
@@ -13965,7 +14029,19 @@ function arFieldsRule() {
   const id = 'AR2';
   const ipc = arFile(AR_IPC, id, AR_CORE_OWNER);
   if (ipc !== null) {
-    const fields = arHostMethod(ipc, 'fields', id);
+    let fields = arHostMethod(ipc, 'fields', id);
+    // MOVED BY PHASE 378 (build/p378/SPEC.md D13): fields() sweeps the dead
+    // invites first and answers through ONE private method of the host, the
+    // fields as the store holds them (`return this.<method>();`), which this
+    // rule reads in its place; the invites read that one, because the sweep
+    // is theirs and must not sweep itself.
+    const through = fields === null ? [] : ownReturnsOf(fields).map((r) => (r.expression === undefined ? undefined : bare(r.expression))).filter((e) => e !== undefined && ts.isCallExpression(e) && e.arguments.length === 0 && ts.isPropertyAccessExpression(e.expression) && e.expression.expression.kind === ts.SyntaxKind.ThisKeyword);
+    if (fields !== null && through.length === 1 && ownReturnsOf(fields).length === 1) {
+      const inner = methodOf(ipc, 'PocketHost', through[0].expression.name.text);
+      checked(id);
+      if (inner === null) fail(id, `${where(ipc, fields)}: fields() answers ${J(codeOfNode(ipc, through[0]))}, which is no method of PocketHost to read (build/p378/SPEC.md D13)`);
+      else fields = inner;
+    }
     if (fields !== null) {
       const objs = arReturned(fields);
       const routes = objs.map((o) => propOf(o, 'routes')).filter((r) => r !== undefined);
@@ -14594,15 +14670,27 @@ function arPathsRule() {
     for (const c of callsOf(file)) if (calleeName(c) === 'narrowPocketDoor') narrowCalls.push({ file, c });
   }
   checked(id);
-  const callers = new Set(narrowCalls.map(({ file, c }) => (file === AR_IPC ? hostMethodOf(c) : null)));
+  // MOVED BY PHASE 378 (build/p378/SPEC.md D8, D13, D15, D16): two more presses
+  // only take away and are narrowed with no second press, each its own
+  // subtraction shape: a Mac lowered to Read (PocketHost.setDeviceLevel, held
+  // to the same before-and-after arguments below) and an invite cancelled or
+  // expired (PocketInvites' one walk back, retract in ./invites.ts, which
+  // narrows a step only where the record that invite's press replaced cannot
+  // be written back as it was).
+  const INVITES_FILE = join(DOMAIN, 'invites.ts');
+  const ownerOf = (file, c) => (file === AR_IPC ? hostMethodOf(c) : file === INVITES_FILE ? `invites:${enclosingName(c) ?? ''}` : null);
+  const HOST_NARROWERS = ['removePhone', 'setPushAlerts', 'setDeviceLevel'];
+  const callers = new Set(narrowCalls.map(({ file, c }) => ownerOf(file, c)));
   if (narrowCalls.length === 0) fail(id, 'nothing under src/main calls narrowPocketDoor(, so Remove and alerts off still withdraw the agreement (D11b)');
   for (const { file, c } of narrowCalls) {
-    const owner = file === AR_IPC ? hostMethodOf(c) : null;
+    const owner = ownerOf(file, c);
     checked(id);
-    if (owner !== 'removePhone' && owner !== 'setPushAlerts') fail(id, `${where(file, c)}: narrowPocketDoor( is called ${owner === null ? 'outside PocketHost' : `in ${owner}`}. Its only callers are removePhone and setPushAlerts, the two presses that only take away (D11b)`);
+    if (!HOST_NARROWERS.includes(owner) && owner !== 'invites:retract') fail(id, `${where(file, c)}: narrowPocketDoor( is called ${owner === null ? 'outside PocketHost and the invites' : `in ${owner}`}. Its only callers are removePhone and setPushAlerts, the two presses that only take away (D11b), and since Phase 378 setDeviceLevel, a lowering, and the invites' one walk back (retract), a Cancel or an expiry (build/p378/SPEC.md D8, D13, D16)`);
   }
   checked(id);
-  if (!callers.has('removePhone') || !callers.has('setPushAlerts')) fail(id, `narrowPocketDoor( is called from ${J([...callers])}; from removePhone AND setPushAlerts (D11b, D11c)`);
+  for (const want of [...HOST_NARROWERS, 'invites:retract']) {
+    if (!callers.has(want)) fail(id, `narrowPocketDoor( is called from ${J([...callers])}; from removePhone, setPushAlerts, setDeviceLevel and the invites' retract, each of which only takes away (D11b, D11c; build/p378/SPEC.md D8, D16)`);
+  }
   // WHAT EACH CALLER HANDS IT (the fix round, lens 1's K16): exactly
   // (before, this.fields()), where `before` is a const of the same method read
   // from this.fields() BEFORE its store write, and the call comes AFTER that
@@ -14612,7 +14700,7 @@ function arPathsRule() {
   // every gate green.
   for (const { file, c } of narrowCalls) {
     const owner = file === AR_IPC ? hostMethodOf(c) : null;
-    if (owner !== 'removePhone' && owner !== 'setPushAlerts') continue;
+    if (!HOST_NARROWERS.includes(owner)) continue;
     const method = methodOf(file, 'PocketHost', owner);
     if (method === null) continue;
     const write = descendantsOf(method).find((n) => ts.isCallExpression(n) && squash(n.expression.getText()) === 'this.writeStore');
@@ -19459,14 +19547,36 @@ function rnRuleRule() {
     checked(id);
     if (thrown.length !== 1) fail(id, `${admitted === null ? rel(core) : where(core, admitted)}: renameSessionAdmitted spells ${J(RN_SENTENCES.SESSION_NAME_EMPTY)} ${String(thrown.length)} time(s); the Mac's own throw of a blank name is the rule's first sentence byte for byte, and does not move (§5.1)`);
   }
-  // On the Mac the door's verb alone reads the rule.
+  // On the Mac the door's verb alone reads the rule for a session's name.
+  // MOVED BY PHASE 378 (build/p378/SPEC.md D3, D14, D18): three more names
+  // are held to the one rule, each a NAME of a Mac or a project and never a
+  // session's, so the Mac's own rename still keeps its rules: the label a Mac
+  // joins under and the project's name an invite carries, on the Mac that owns
+  // the sessions (src/main/pocket/invites.ts, and pairing.ts's isInviteName,
+  // which the share line and the link draw), and on the Mac that joins the
+  // label it sends (src/main/sharing/client.ts) and the name a link carries
+  // (src/main/sharing/link.ts). Each named caller must still call it, so the
+  // table never names a file that stopped.
+  const RN9_CALLERS = new Map([
+    [POCKET_WRITES_FILE, ['sessionNameRefusal', 'trimmedSessionName']],
+    [join(DOMAIN, 'invites.ts'), ['sessionNameRefusal', 'trimmedSessionName']],
+    [join(DOMAIN, 'pairing.ts'), ['sessionNameRefusal', 'trimmedSessionName']],
+    [join(ROOT, 'src', 'main', 'sharing', 'client.ts'), ['sessionNameRefusal']],
+    [join(ROOT, 'src', 'main', 'sharing', 'link.ts'), ['sessionNameRefusal', 'trimmedSessionName']]
+  ]);
+  const rn9Seen = new Set();
   for (const name of ['sessionNameRefusal', 'trimmedSessionName']) {
     for (const file of sources.filter((f) => f !== names && sourceOf(f).includes(name))) {
       for (const c of callsOf(file).filter((n) => calleeName(n) === name)) {
         checked(id);
-        if (file !== POCKET_WRITES_FILE) fail(id, `${where(file, c)} calls ${name}(; on the Mac the door's verb alone reads the rule (src/main/sessions/pocket-writes.ts), and the Mac's own rename keeps its rules (§4.3 step 1, §12)`);
+        rn9Seen.add(file);
+        if (!(RN9_CALLERS.get(file) ?? []).includes(name)) fail(id, `${where(file, c)} calls ${name}(; on the Mac the door's verb alone reads the rule for a session's name (src/main/sessions/pocket-writes.ts), and since Phase 378 a joining Mac's label and an invite's or a link's project name (invites.ts and pairing.ts on his Mac, client.ts and link.ts on the Mac that joins); the Mac's own rename keeps its rules (§4.3 step 1, §12)`);
       }
     }
+  }
+  for (const file of RN9_CALLERS.keys()) {
+    checked(id);
+    if (file !== POCKET_WRITES_FILE && !rn9Seen.has(file)) fail(id, `${rel(file)} is named as a caller of the one name rule since Phase 378 and calls it no more; take it out of RN9's table, so the table never admits a file that stopped`);
   }
   // Read one code unit at a time, no pattern.
   const refusal = oneFunction(names, 'sessionNameRefusal');
@@ -20465,15 +20575,23 @@ function ds1LevelsRule() {
       }
     }
   }
-  // No other file names 'read-write' or declares a list of routes that is a level.
+  // No other file keys a list of routes by a level's word or declares a list of
+  // routes that is a level. MOVED BY PHASE 378 (build/p378/SPEC.md §6.1, D16,
+  // D31, D44, D45): the level's NAME now travels (the sessions answer's
+  // `level`, the shared SharedLevel type, the raise and the lowering, the
+  // chip's words), so the word itself may be named; what stays in
+  // device-scope.ts alone is what a level SERVES, so no other file holds a
+  // member keyed 'read' or 'read-write' whose value is a list of routes.
   for (const file of productionSources()) {
     if (file === scope) continue;
     const src = sourceOf(file);
     if (!src.includes('read-write') && !src.includes('scrollback')) continue;
-    for (const { node, text } of codeStringsOf(file)) {
-      if (text !== 'read-write') continue;
+    for (const n of nodesOf(file)) {
+      if (!(ts.isPropertyAssignment(n) && n.name !== undefined && (ts.isStringLiteral(n.name) || ts.isIdentifier(n.name)) && ['read', 'read-write'].includes(n.name.text))) continue;
+      const value = dsFrozen(n.initializer) ?? bare(n.initializer);
+      if (value === undefined || !ts.isArrayLiteralExpression(value) || value.elements.length === 0 || !value.elements.every((e) => ts.isStringLiteralLike(e) && DS_ROUTE_IDS.has(e.text))) continue;
       checked(id);
-      fail(id, `${where(file, node)} names 'read-write'; the level's word is named in ${rel(scope)} alone, so a level is decided in one place (D7)`);
+      fail(id, `${where(file, n)} keys a list of routes by the level ${J(n.name.text)}; what a level serves is decided in ${rel(scope)} alone, and every other file reaches it through POCKET_LEVEL_ROUTES (D7; moved by Phase 378, build/p378/SPEC.md D16)`);
     }
     for (const n of nodesOf(file)) {
       if (!ts.isArrayLiteralExpression(n) || n.elements.length < 2 || !n.elements.every((e) => ts.isStringLiteralLike(e) && DS_ROUTE_IDS.has(e.text))) continue;
@@ -20505,8 +20623,11 @@ function ds1LevelsRule() {
     return;
   }
   const door = Object.freeze(['pair', 'blocked', 'end', 'scrollback', 'session', 'choose', 'paste', 'keys', 'rename', 'sessions']);
-  const read = { project: '/Users/someone/p1', level: 'read', agent: 'claude' };
-  const write = { project: '/Users/someone/p1', level: 'read-write', agent: 'claude' };
+  // PHASE 378 (build/p378/SPEC.md D2): a scope holds five keys, its stored copy
+  // of its level's routes and the invite that wrote it among them, and a device
+  // is served the door's set ∩ its level's list ∩ that stored copy.
+  const read = spScope('read');
+  const write = spScope('read-write');
   try {
     if (mod.servedForDevice(door, undefined) !== door) fail(id, `servedForDevice(door, undefined) does not answer the door's served set itself; a phone is served exactly the door's set, the same array, so no phone's answer can move (D7)`);
     const r = mod.servedForDevice(door, read);
@@ -20516,6 +20637,15 @@ function ds1LevelsRule() {
     const eleven = mod.servedForDevice(DS_ELEVEN, write);
     if (eleven.includes('paste')) fail(id, `servedForDevice gives a read-write device paste over a door that serves the eleven launch routes, which do not include it; a level only ever narrows the door's set (D7, row A9)`);
     if (!Object.isFrozen(r) || r === door) fail(id, `servedForDevice answers a held device the array it was handed or one that can be changed; it answers a fresh frozen array (§4.1)`);
+    // The stored copy narrows (build/p378/SPEC.md D2, row A5): a route its
+    // level lists today that the copy does not is not served, and a route the
+    // copy holds that its level does not list is not served either, so a list
+    // widened by a later build waits for a press.
+    checked(id, 2);
+    const narrow = mod.servedForDevice(door, spScope('read-write', { routes: ['blocked', 'keys', 'session'] }));
+    if (J(narrow) !== J(['blocked', 'session', 'keys'])) fail(id, `servedForDevice answers a read-write device whose stored routes are ["blocked","keys","session"] ${J(narrow)}; it answers the door's set ∩ the level's list ∩ the stored copy, ["blocked","session","keys"], so a narrowing applies at once (build/p378/SPEC.md D2, row A5)`);
+    const wider = mod.servedForDevice(door, spScope('read', { routes: [...DS_LEVELS.read, 'keys'].sort() }));
+    if (wider.includes('keys')) fail(id, `servedForDevice serves keys to a read device whose stored copy names it; its level's list is asked too, so a stored copy never widens a level (build/p378/SPEC.md D2)`);
   } catch (err) {
     fail(id, `servedForDevice threw when driven: ${err instanceof Error ? err.message : String(err)}`);
   }
@@ -20586,13 +20716,35 @@ function ds2CompareRule() {
   }
   const P1 = '/Users/someone/p1';
   try {
-    const ok = mod.pocketDeviceScopeOf({ agent: 'claude', level: 'read', project: P1 });
-    if (ok === null || ok.agent !== 'claude' || ok.level !== 'read' || ok.project !== P1) fail(id, `pocketDeviceScopeOf refuses an honest scope ${J({ agent: 'claude', level: 'read', project: P1 })}, or answers it changed (D2)`);
+    // MOVED BY PHASE 378 (build/p378/SPEC.md D2): a scope is FIVE keys, its
+    // stored copy of its routes and the invite that wrote it beside 377's
+    // three, and 377's three-key scope no longer parses (no shipping store
+    // holds one, 377 D16).
+    const honest = spScope('read');
+    const ok = mod.pocketDeviceScopeOf(honest);
+    if (ok === null || ok.agent !== 'claude' || ok.level !== 'read' || ok.project !== P1 || J(ok.routes) !== J(honest.routes) || ok.invite !== honest.invite) fail(id, `pocketDeviceScopeOf refuses an honest five-key scope ${J(honest)}, or answers it changed (build/p378/SPEC.md D2)`);
+    checked(id);
+    if (mod.pocketDeviceScopeOf(spScope('read-write')) === null) fail(id, `pocketDeviceScopeOf refuses an honest read-write scope (build/p378/SPEC.md D2, row A4)`);
     for (const agent of ['claude ', ' claude', 'Claude', 'CLAUDE', 'claudex', 'claude-code', 'codex', '']) {
       checked(id);
-      if (mod.pocketDeviceScopeOf({ agent, level: 'read', project: P1 }) !== null) fail(id, `pocketDeviceScopeOf accepts the agent ${J(agent)}; only 'claude' exactly is Claude Code (D1, D2)`);
+      if (mod.pocketDeviceScopeOf({ ...honest, agent }) !== null) fail(id, `pocketDeviceScopeOf accepts the agent ${J(agent)}; only 'claude' exactly is Claude Code (D1, D2)`);
     }
-    const scope1 = { project: P1, level: 'read', agent: 'claude' };
+    for (const [what, raw] of [
+      ['377’s three-key scope', { agent: 'claude', level: 'read', project: P1 }],
+      ['a scope with no invite', (({ invite: _i, ...rest }) => rest)(honest)],
+      ['a scope with no routes', (({ routes: _r, ...rest }) => rest)(honest)],
+      ['a sixth key', { ...honest, extra: 1 }],
+      ['seventeen routes', { ...honest, routes: 'abcdefghijklmnopq'.split('').map((c) => `${c}r`) }],
+      ['a route given twice', { ...honest, routes: ['blocked', 'blocked', 'session'] }],
+      ['a route that is not lowercase letters', { ...honest, routes: ['blocked', 'Session'] }],
+      ['routes that are not an array', { ...honest, routes: 'blocked' }],
+      ['an invite of 31 hex', { ...honest, invite: honest.invite.slice(1) }],
+      ['an invite in capitals', { ...honest, invite: honest.invite.toUpperCase().replace(/^[0-9]/, 'A') }]
+    ]) {
+      checked(id);
+      if (mod.pocketDeviceScopeOf(raw) !== null) fail(id, `pocketDeviceScopeOf accepts ${what}; a scope is exactly D2's five keys, its routes a list of at most 16 distinct words of lowercase letters and its invite 32 lowercase hex, or the row is dropped whole (build/p378/SPEC.md D2, row A4)`);
+    }
+    const scope1 = spScope('read');
     for (const [what, s, want] of [
       ['a Claude Code session in the folder, on this Mac', dsSession('a', 'claude', P1), true],
       ['a shell in the folder', dsSession('b', 'shell', P1), false],
@@ -20738,7 +20890,18 @@ function ds3StoreRule() {
     checked(id);
     if (!reaches) fail(id, `${where(pairing, reader)}: no row of scopedPhones reaches scopedPhoneRowOf(; the reader reads the key's rows through it alone (D2, D4)`);
   }
-  // (d) no production object literal under src/ gives a stored row a scope but scopedPhoneRowOf's.
+  // (d) no production object literal under src/ gives a stored row a scope but
+  // scopedPhoneRowOf's. MOVED BY PHASE 378 (build/p378/SPEC.md D9, D15, D16):
+  // a scope is now WRITTEN, by exactly two composers of pairing.ts and nothing
+  // else, the join's one device (joinedDeviceOf, which only the join's writer
+  // hands a store) and a level a person moves (devicesWithScope, lowered by a
+  // narrowing or raised by his Allow). Each must still exist, so the list never
+  // names a composer that went.
+  const composers = ['joinedDeviceOf', 'devicesWithScope'].map((name) => ({ name, fn: oneFunction(pairing, name) }));
+  for (const { name, fn } of composers) {
+    checked(id);
+    if (fn === null) fail(id, `${rel(pairing)} declares no single ${name}, one of the two composers Phase 378 lets write a scope (build/p378/SPEC.md D9, D16); a scope written anywhere else is one nobody reviewed`);
+  }
   for (const file of productionSources()) {
     const src = sourceOf(file);
     if (!src.includes('scope')) continue;
@@ -20747,7 +20910,8 @@ function ds3StoreRule() {
       if (!(ts.isPropertyAssignment(n) || ts.isShorthandPropertyAssignment(n)) || memberName(n) !== 'scope' || !ts.isObjectLiteralExpression(n.parent)) continue;
       checked(id);
       if (file === pairing && scopedRowOf !== null && inside(n, scopedRowOf)) continue;
-      fail(id, `${where(file, n)}: an object literal holds a property named scope; nothing in the shipping app writes a scope (D16), and the one place a stored row is given one is scopedPhoneRowOf, as it is read whole`);
+      if (file === pairing && composers.some(({ fn }) => fn !== null && inside(n, fn))) continue;
+      fail(id, `${where(file, n)}: an object literal holds a property named scope; a stored row is given one only as it is read whole (scopedPhoneRowOf) and, since Phase 378, by the join's device (joinedDeviceOf) and a level a person moves (devicesWithScope), so no other path can widen what a device reaches`);
     }
   }
   // (e) DRIVEN: what the writer seals. A seal stub that keeps the text and seals nothing, so nothing is written.
@@ -20764,7 +20928,7 @@ function ds3StoreRule() {
     return;
   }
   const phoneA = { ...DS_FIELDS.phones[0] };
-  const heldB = { ...DS_FIELDS.phones[1], pushToken: '', pushEnvironment: '', scope: { project: '/Users/someone/p1', level: 'read', agent: 'claude' } };
+  const heldB = { ...DS_FIELDS.phones[1], pushToken: '', pushEnvironment: '', scope: spScope('read') };
   const base = { identity: { signPrivate: 's', exchangePrivate: 'x' }, phones: [phoneA], publicPort: 8443, enabled: true };
   try {
     sealedTexts.length = 0;
@@ -20780,6 +20944,22 @@ function ds3StoreRule() {
     if (parsed === null || !Array.isArray(parsed.phones) || parsed.phones.some((p) => Object.prototype.hasOwnProperty.call(p, 'scope'))) fail(id, `writePocketStore writes a held device's row under phones; phones holds the rows with no scope alone, so 0.118.0 never reads a held device as a phone (D3, §0.1 item 4, row A5)`);
     else if (J(parsed.phones.map((p) => p.id)) !== J([phoneA.id])) fail(id, `writePocketStore's phones holds ${J(parsed.phones.map((p) => p.id))}; it holds the phone ${phoneA.id} alone (D3)`);
     if (parsed === null || keys[at + 1] !== 'scopedPhones' || !Array.isArray(parsed.scopedPhones) || J(parsed.scopedPhones) !== J([heldB])) fail(id, `writePocketStore writes the held device as ${J(parsed?.scopedPhones ?? null).slice(0, 160)} at key ${J(keys[at + 1] ?? null)}; it writes it, scope and all, under scopedPhones straight after phones (D3, row A5)`);
+    // (f) PHASE 378 (build/p378/SPEC.md D7, D11, row A6): the store's two new
+    // keys, the open invites (each sealed with its secret) and the joins'
+    // observations, are written only when they hold a row, so a phone-only
+    // store's plaintext stays JSON.stringify of what the parent was handed.
+    checked(id, 3);
+    sealedTexts.length = 0;
+    const emptyLists = { ...base, phones: [phoneA], invites: [], joins: [] };
+    mod.writePocketStore(emptyLists);
+    const empty = sealedTexts.length === 1 ? JSON.parse(sealedTexts[0]) : null;
+    if (empty === null || Object.prototype.hasOwnProperty.call(empty, 'invites') || Object.prototype.hasOwnProperty.call(empty, 'joins')) fail(id, `writePocketStore seals a store holding no invite and no join as ${J((sealedTexts[0] ?? '').slice(0, 160))}; neither key is written while it holds no row, so a phone-only store's plaintext is the parent's (build/p378/SPEC.md D7, D11, row A6)`);
+    sealedTexts.length = 0;
+    const join = { device: heldB.id, at: 1_800_000_000_000, challenge: 'c'.repeat(43), cert: 'Y2VydA', until: 1_800_000_600_000 };
+    mod.writePocketStore({ ...base, phones: [phoneA, heldB], invites: [spInvite()], joins: [join] });
+    const full = sealedTexts.length === 1 ? JSON.parse(sealedTexts[0]) : null;
+    if (full === null || !Array.isArray(full.invites) || full.invites.length !== 1 || full.invites[0].id !== SP_INVITE_ID) fail(id, `writePocketStore drops an open invite (${J(full?.invites ?? null).slice(0, 160)}); the invite and its secret are sealed under invites while it is open, so it survives a relaunch (build/p378/SPEC.md D7, D13)`);
+    if (full === null || !Array.isArray(full.joins) || full.joins.length !== 1 || full.joins[0].device !== heldB.id) fail(id, `writePocketStore drops a join's observations (${J(full?.joins ?? null).slice(0, 160)}); they are sealed under joins, so the time a Mac joined and its re-serve survive a relaunch (build/p378/SPEC.md D11)`);
   } catch (err) {
     fail(id, `writePocketStore threw when driven over a seal that keeps its text: ${err instanceof Error ? err.message : String(err)}`);
   }
@@ -20810,15 +20990,18 @@ function ds4HashRule() {
       const namesOf = (arr) => arr.elements.map((e) => (ts.isPropertyAccessExpression(e) ? e.name.text : e.getText()));
       if (!ts.isArrayLiteralExpression(plain) || J(namesOf(plain)) !== J(seven) || /\bscope\b/.test(codeOfNode(pairing, plain))) fail(id, `${where(pairing, plain)}: a row with no scope is emitted as ${J(squash(plain.getText()).slice(0, 120))}; it is exactly the parent's 7-tuple [id, label, signingKey, exchangeKey, clientKey, pushToken, pushEnvironment], so no phone's hash moves (D5, row A1)`);
       const last = ts.isArrayLiteralExpression(held) ? bare(held.elements[held.elements.length - 1]) : undefined;
+      // MOVED BY PHASE 378 (build/p378/SPEC.md D2): the scope's tuple appends
+      // FIVE, its stored routes (as the store holds them, sorted, or spread into
+      // a copy) and the invite that wrote it after 377's three.
       const heldOk =
         ts.isArrayLiteralExpression(held) &&
         held.elements.length === 8 &&
         J(namesOf({ elements: held.elements.slice(0, 7) })) === J(seven) &&
         last !== undefined &&
         ts.isArrayLiteralExpression(last) &&
-        last.elements.length === 3 &&
-        J(last.elements.map((e) => squash(e.getText()).replace(/^\w+\./, ''))) === J(['scope.project', 'scope.level', 'scope.agent']);
-      if (!heldOk) fail(id, `${where(pairing, held)}: a held row is emitted as ${J(squash(held.getText()).slice(0, 160))}; it is the 7-tuple with exactly [scope.project, scope.level, scope.agent] appended (D5)`);
+        last.elements.length === 5 &&
+        J(last.elements.map((e) => squash(e.getText()).replace(/^\w+\./, '').replace(/^\[\.\.\.\w+\.(scope\.routes)\]$/, '$1'))) === J(['scope.project', 'scope.level', 'scope.agent', 'scope.routes', 'scope.invite']);
+      if (!heldOk) fail(id, `${where(pairing, held)}: a held row is emitted as ${J(squash(held.getText()).slice(0, 160))}; it is the 7-tuple with exactly [scope.project, scope.level, scope.agent, scope.routes, scope.invite] appended (D5; build/p378/SPEC.md D2)`);
       for (const n of descendantsOf(phones)) {
         if (!(ts.isPropertyAccessExpression(n) && n.name.text === 'scope') || inside(n, c)) continue;
         checked(id);
@@ -20862,14 +21045,16 @@ function ds4HashRule() {
     return;
   }
   try {
-    const fields = JSON.parse(J(DS_FIELDS));
+    // PHASE 378 (build/p378/SPEC.md D4, row A1): the fields gained `invites`,
+    // and with none the hash is still the parent's.
+    const fields = { ...JSON.parse(J(DS_FIELDS)), invites: [] };
     const hash = mod.pocketExecutionHash(fields);
     if (hash !== DS_PARENT_HASH) fail(id, `the fixture fields (two phones, one with a token; build/p377/SPEC.md §2.1) hash to ${hash}; they hash to the parent's ${DS_PARENT_HASH}, so no phone's door asks again after the update (D5, §0.1 item 5)`);
     const empty = mod.pocketExecutionHash({ ...fields, phones: [] });
     if (empty !== DS_PARENT_HASH_EMPTY) fail(id, `the fixture fields with no phone hash to ${empty}; they hash to the parent's ${DS_PARENT_HASH_EMPTY} (D5, §0.1 item 5)`);
     const lines = mod.describePocketDoor(fields).lines;
     if (J(lines) !== J(DS_PARENT_LINES)) fail(id, `describePocketDoor draws the fixture fields as ${J(lines).slice(0, 200)}…; it draws the parent's nine lines byte for byte (D6, row A1)`);
-    const held = (level) => ({ ...fields, phones: [{ ...fields.phones[0], scope: { project: '/Users/someone/p1', level, agent: 'claude' } }, { ...fields.phones[1], pushToken: '', pushEnvironment: '' }] });
+    const held = (level) => ({ ...fields, phones: [{ ...fields.phones[0], scope: spScope(level) }, { ...fields.phones[1], pushToken: '', pushEnvironment: '' }] });
     const twin = mod.pocketExecutionHash(held('read'));
     const phoneTwin = mod.pocketExecutionHash({ ...fields, phones: [fields.phones[0], { ...fields.phones[1], pushToken: '', pushEnvironment: '' }] });
     if (twin === phoneTwin) fail(id, 'a held twin of a phone hashes as the phone; its scope is a hashed fact, so planting one reads changed until a person allows lines that say it (D5, row A2)');
@@ -21067,7 +21252,7 @@ function ds6IpcRule() {
       if (mod !== null) fail(id, `${rel(routesFile)} exports no createDeviceRoutes to drive (D9)`);
       return undefined;
     }
-    const held = { project: '/Users/someone/p1', level: 'read', agent: 'claude' };
+    const held = spScope('read');
     const rows = { phone: { scope: undefined }, held: { scope: held } };
     return (async () => {
       try {
@@ -21173,7 +21358,7 @@ function ds7FactsRule() {
   // Every other member a function, so the scoped facts can bind what they pass through.
   const host = new Proxy(hostOwn, { get: (t, k) => (k in t ? t[k] : k === 'emptyLine' ? '' : typeof k === 'string' ? () => undefined : undefined) });
   try {
-    const scope = { project: P1, level: 'read', agent: 'claude' };
+    const scope = spScope('read');
     const read = mod.scopedPocketFacts(host, scope, ['blocked', 'session', 'turns', 'sessions', 'screen', 'scrollback']);
     checked(id, 6);
     if (J(read.sessions().map((s) => s.id)) !== J(['a'])) fail(id, `a held device's sessions() answers ${J(read.sessions().map((s) => s.id))}; it answers the scope's Claude Code sessions alone, ["a"] (D10, row B2)`);
@@ -21494,6 +21679,1116 @@ async function p377SelfTest() {
 }
 
 // ---------------------------------------------------------------------------
+// PHASE 378, a Mac joins a shared project by a link (build/p378/SPEC.md §8.2)
+// ---------------------------------------------------------------------------
+
+/**
+ * SP1 to SP10: AN INVITE, AND THE MAC THAT SPENDS IT (build/p378/SPEC.md D1 to
+ * D17, D31). His press on Share records the door over an invite slot in the
+ * hash and seals a 16-byte secret; the first Mac to present that secret
+ * through `/pair` is written by `fulfil()`, the join's one writer with no
+ * press, as a Phase 377 held device at Read. Each rule below reads the source
+ * with the parser, comments blanked, and drives the pure functions in memory
+ * where one can be driven (the canonical text and the lines, the fulfilment's
+ * one accepted shape and its twelve refused widenings, the subtraction's
+ * shapes, the scoped sessions answer). The self-test after them breaks each
+ * clause in memory and requires its rule to go red beside an unedited control
+ * that stays green; ablation:p313 breaks them on disk.
+ */
+const SP_RULE_IDS = ['SP1', 'SP2', 'SP3', 'SP4', 'SP5', 'SP6', 'SP7', 'SP8', 'SP9', 'SP10'];
+const SP_OWNER = {
+  invite: "Phase 378 builder invite's",
+  door: "Phase 378 builder door's",
+  client: "Phase 378 builder client's"
+};
+const SP_INVITES = join(DOMAIN, 'invites.ts');
+const SP_CRYPTO = join(DOMAIN, 'door-crypto.ts');
+const SP_SHARING = join(ROOT, 'src', 'main', 'sharing');
+const SP_CONTRACT = join(ROOT, 'src', 'shared', 'ipc', 'sharing.ts');
+/** D7, A16: the four HKDF infos, the phone's two and the share's two. */
+const SP_INFOS = Object.freeze({
+  phonePair: 'tortie-pocket-pair-v1',
+  phoneChallenge: 'tortie-pocket-challenge-v1',
+  sharePair: 'tortie-share-pair-v1',
+  shareChallenge: 'tortie-share-challenge-v1'
+});
+/** Made-up values for the drives: a folder, an invite id and a secret no real door holds. */
+const SP_P1 = '/Users/someone/p1';
+const SP_SECRET = Buffer.from('p378-made-up-sec').toString('base64url');
+/** D1: an invite's id is the first 32 hex of sha256 over its own secret, so nothing chooses it. */
+const SP_INVITE_ID = createHash('sha256').update(`tortie-share-id-v1\n${SP_SECRET}`).digest('hex').slice(0, 32);
+/** The words a log call under the domain or src/main/sharing/ never names (D7, D25 clause 5). */
+const SP_LOG_WORDS = /\b(?:secrets?|ps|links?|urls?|texts?)\b/;
+
+/** A file a Phase 378 rule needs, or null with the rule failed by name and its owner. */
+function spFile(path, id, owner) {
+  if (existsSync(path)) return path;
+  fail(id, `${rel(path)} does not exist, so this rule read nothing. It is ${owner} (build/p378/SPEC.md §12.1). A gate that passed here would go green on the day a link reaches a door that holds nothing back.`);
+  return null;
+}
+
+/** A module loaded in memory for a Phase 378 rule, or null with the rule failed by name. */
+function spLoad(path, id, stubs = AR_STUBS) {
+  try {
+    return zLoad(path, stubs);
+  } catch (err) {
+    fail(id, `${rel(path)} could not be loaded in memory to be driven: ${err instanceof Error ? err.message : String(err)}`);
+    return null;
+  }
+}
+
+/** Every production .ts under src/main/sharing/, or none while it does not exist. */
+function spSharingFiles() {
+  return sourcesUnder(SP_SHARING);
+}
+
+/** The made-up invite every drive hands the hash: §6.2's eight fields, a fixed end minute. */
+function spInvite(overrides = {}) {
+  return {
+    id: SP_INVITE_ID,
+    secret: SP_SECRET,
+    project: SP_P1,
+    name: 'p1',
+    level: 'read',
+    routes: [...DS_LEVELS.read].sort(),
+    agent: 'claude',
+    end: 1_800_086_400_000,
+    ...overrides
+  };
+}
+
+/** A held device's five-key scope (D2) over 377's level lists, sorted as the store holds it. */
+function spScope(level, overrides = {}) {
+  const routes = level === 'read' ? DS_LEVELS.read : DS_LEVELS['read-write'];
+  return { project: SP_P1, level, agent: 'claude', routes: [...routes].sort(), invite: SP_INVITE_ID, ...overrides };
+}
+
+/** The rows of a canonical text, parsed, or null. */
+function spRowsOf(text) {
+  try {
+    const at = text.indexOf('\n');
+    return at === -1 ? null : JSON.parse(text.slice(at + 1));
+  } catch {
+    return null;
+  }
+}
+
+/** D3's line for an invite, composed here from the SPEC's words and the end minute read in local time. */
+function spShareLine(invite) {
+  const d = new Date(invite.end);
+  const pad = (n) => String(n).padStart(2, '0');
+  const ddd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
+  return `Lets the first Mac that opens your link before ${ddd} ${pad(d.getHours())}:${pad(d.getMinutes())} read your Claude Code sessions of ${invite.name} (${invite.project}).`;
+}
+
+/** Does any node of a subtree name a secret: an identifier `secret`, `.secret`, or a string holding the word? */
+function spNamesSecret(root) {
+  return descendantsOf(root).find((n) => (ts.isIdentifier(n) && /^secrets?$/i.test(n.text)) || (ts.isStringLiteralLike(n) && /secret/i.test(n.text))) ?? null;
+}
+
+// ---- SP1, the invite in the hash and never its secret -----------------------------------
+
+function sp1HashRule() {
+  const id = 'SP1';
+  const pairing = spFile(AR_PAIRING, id, SP_OWNER.invite);
+  if (pairing === null) return;
+  // NORMALIZE.invites exists and names no secret.
+  const norm = constNamed(pairing, 'NORMALIZE');
+  const obj = norm === null ? undefined : bare(norm.initializer);
+  const member = obj !== undefined && ts.isObjectLiteralExpression(obj) ? obj.properties.find((p) => memberName(p) === 'invites') : undefined;
+  checked(id, 2);
+  if (member === undefined) fail(id, `${rel(pairing)}: NORMALIZE has no invites member, so an open invite is not a hashed fact and his press on Share records nothing it can be held to (build/p378/SPEC.md D4)`);
+  else {
+    // The member, and every function of pairing.ts it calls by name (its tuple's one composer).
+    const reached = [member, ...descendantsOf(member).filter((n) => ts.isCallExpression(n) && ts.isIdentifier(n.expression)).flatMap((c) => functionsNamed(pairing, c.expression.text))];
+    for (const node of reached) {
+      const named = spNamesSecret(node);
+      checked(id);
+      if (named !== null) fail(id, `${where(pairing, named)}: NORMALIZE.invites ${node === member ? '' : `(through ${enclosingName(named) ?? 'a helper'}) `}names ${J(named.getText().slice(0, 40))}; THE SECRET IS NEVER HASHED, because the record and its lines are read and copied where a secret must never be (build/p378/SPEC.md D4, D7)`);
+    }
+  }
+  // canonicalPocketText reads the invites somewhere, so the omission has a clause to read.
+  const canon = oneFunction(pairing, 'canonicalPocketText');
+  checked(id);
+  if (canon === null) fail(id, `${rel(pairing)} declares no single canonicalPocketText (D4)`);
+  else if (!/invites/.test(codeOfNode(pairing, canon))) fail(id, `${where(pairing, canon)}: canonicalPocketText names no invites, so the invites row is emitted for every door, and every phone's door would read changed after the update (build/p378/SPEC.md D4, row A1)`);
+  // DRIVEN.
+  const mod = spLoad(pairing, id);
+  if (mod === null) return;
+  checked(id, 3);
+  if (typeof mod.canonicalPocketText !== 'function' || typeof mod.pocketExecutionHash !== 'function' || typeof mod.describePocketDoor !== 'function') {
+    fail(id, `${rel(pairing)} exports no canonicalPocketText, pocketExecutionHash or describePocketDoor to drive (D4)`);
+    return;
+  }
+  try {
+    const fields = { ...JSON.parse(J(DS_FIELDS)), invites: [] };
+    const text0 = mod.canonicalPocketText(fields);
+    const rows0 = spRowsOf(text0);
+    checked(id, 3);
+    if (mod.pocketExecutionHash(fields) !== DS_PARENT_HASH) fail(id, `377's fixture fields with invites: [] hash to ${mod.pocketExecutionHash(fields)}; they hash to the parent's ${DS_PARENT_HASH}, so a door with no invite reads as it shipped (build/p378/SPEC.md D4, row A1)`);
+    if (!Array.isArray(rows0) || rows0.some((r) => Array.isArray(r) && r[0] === 'invites')) fail(id, `canonicalPocketText emits an invites row for a door with none (${J(text0).slice(0, 160)}); the row is omitted when the list is empty (build/p378/SPEC.md D4, row A1)`);
+    const one = spInvite();
+    const withOne = { ...fields, invites: [one] };
+    const text1 = mod.canonicalPocketText(withOne);
+    const rows1 = spRowsOf(text1);
+    const row = Array.isArray(rows1) ? rows1.find((r) => Array.isArray(r) && r[0] === 'invites') : undefined;
+    const want = [['invite-v1', one.id, one.project, one.name, one.level, one.routes, one.agent, one.end]];
+    checked(id, 4);
+    if (mod.pocketExecutionHash(withOne) === DS_PARENT_HASH) fail(id, 'an open invite leaves the hash where it was; the invite is a hashed slot, so his press on Share is held to the line it drew (build/p378/SPEC.md D4, row A2)');
+    if (row === undefined || J(row[1]) !== J(want)) fail(id, `an open invite is emitted as ${J(row === undefined ? null : row[1]).slice(0, 200)}; it is exactly D4's ${J(want).slice(0, 200)} (build/p378/SPEC.md D4)`);
+    const hex = Buffer.from(SP_SECRET, 'base64url').toString('hex');
+    if (text1.includes(SP_SECRET) || text1.includes(hex)) fail(id, 'the invite\'s secret is in the canonical text; THE SECRET IS NEVER HASHED (build/p378/SPEC.md D4, D7, row A2)');
+    const lines = mod.describePocketDoor(withOne).lines;
+    if (lines.some((l) => l.includes(SP_SECRET) || l.includes(hex))) fail(id, 'the invite\'s secret is in a line describePocketDoor draws; the lines are read and recorded (build/p378/SPEC.md D7)');
+    // Two invites hash alike in either order.
+    const two = spInvite({ id: 'f'.repeat(32), secret: Buffer.from('p378-second-one!').toString('base64url'), project: '/Users/someone/p2', name: 'p2' });
+    checked(id);
+    if (mod.canonicalPocketText({ ...fields, invites: [one, two] }) !== mod.canonicalPocketText({ ...fields, invites: [two, one] })) fail(id, 'two invites hash differently in the other order; the row is sorted by id, so the order a store happens to hold them in is not part of the agreement (build/p378/SPEC.md D4, row A2)');
+    // D3's line, once per invite, after every device line.
+    const share = spShareLine(one);
+    const at = lines.indexOf(share);
+    const lastDevice = lines.reduce((last, l, i) => (l.startsWith('Allows ') || l.startsWith('Alerts for ') ? i : last), -1);
+    checked(id, 2);
+    if (at === -1) fail(id, `describePocketDoor draws an open invite as ${J(lines.slice(lastDevice + 1)).slice(0, 240)}; it draws D3's one line, ${J(share)}, naming the folder and the minute the link stops as stored (build/p378/SPEC.md D3, row A3)`);
+    else if (at < lastDevice || lines.filter((l) => l === share).length !== 1) fail(id, `describePocketDoor draws D3's line at ${String(at)} of ${J(lines).slice(0, 200)}; once, after the device lines (build/p378/SPEC.md D4)`);
+  } catch (err) {
+    fail(id, `the hash or the lines threw when driven with an invite: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+// ---- SP2, the join's one writer with no press ---------------------------------------------------
+
+/** Every function of a file a function reaches by a bare call or a `this.<method>(` call, itself included. */
+function spReach(file, fn) {
+  const out = [fn];
+  const seen = new Set([fn]);
+  for (let i = 0; i < out.length; i += 1) {
+    for (const c of descendantsOf(out[i]).filter((n) => ts.isCallExpression(n))) {
+      const e = c.expression;
+      const name = ts.isIdentifier(e) ? e.text : ts.isPropertyAccessExpression(e) && e.expression.kind === ts.SyntaxKind.ThisKeyword ? e.name.text : null;
+      if (name === null) continue;
+      for (const f of functionsNamed(file, name)) {
+        if (seen.has(f)) continue;
+        seen.add(f);
+        out.push(f);
+      }
+    }
+  }
+  return out;
+}
+
+/** Is a function-like node async, or does it hold an await or a `.then(` of its own? */
+function spYields(fn) {
+  if ((ts.getCombinedModifierFlags(fn) & ts.ModifierFlags.Async) !== 0 || fn.modifiers?.some((m) => m.kind === ts.SyntaxKind.AsyncKeyword)) return fn;
+  return descendantsOf(fn).find((n) => ts.isAwaitExpression(n) || (ts.isCallExpression(n) && calleeName(n) === 'then') || ts.isYieldExpression(n)) ?? null;
+}
+
+function sp2FulfilRule() {
+  const id = 'SP2';
+  const pairing = spFile(AR_PAIRING, id, SP_OWNER.invite);
+  const invites = spFile(SP_INVITES, id, SP_OWNER.invite);
+  if (pairing === null) return;
+  // isPocketFulfilment: declared once, in pairing.ts; called once in production, by fulfilPocketDoor.
+  const check = functionsNamed(pairing, 'isPocketFulfilment');
+  const fulfil = oneFunction(pairing, 'fulfilPocketDoor');
+  checked(id, 2);
+  if (check.length !== 1) fail(id, `${rel(pairing)} declares isPocketFulfilment ${String(check.length)} time(s); once, the one shape a join may write (build/p378/SPEC.md D9)`);
+  if (fulfil === null) fail(id, `${rel(pairing)} declares no single fulfilPocketDoor, the join's one writer (build/p378/SPEC.md D9)`);
+  const checkCalls = [];
+  const fulfilCalls = [];
+  for (const file of productionSources()) {
+    const src = sourceOf(file);
+    if (!src.includes('isPocketFulfilment') && !src.includes('fulfilPocketDoor')) continue;
+    for (const c of callsOf(file)) {
+      if (calleeName(c) === 'isPocketFulfilment') checkCalls.push({ file, c });
+      if (calleeName(c) === 'fulfilPocketDoor') fulfilCalls.push({ file, c });
+    }
+  }
+  checked(id, 2);
+  if (checkCalls.length !== 1 || fulfil === null || checkCalls[0].file !== pairing || !inside(checkCalls[0].c, fulfil)) fail(id, `isPocketFulfilment( is called ${checkCalls.map(({ file, c }) => where(file, c)).join(', ') || 'nowhere'}; exactly once, by fulfilPocketDoor, so the join's one accepted shape is asked by its one writer and by nothing that could write instead (build/p378/SPEC.md D9)`);
+  // fulfilPocketDoor called only from invites.ts, inside what PocketInvites.present reaches.
+  const present = invites === null ? null : methodOf(invites, 'PocketInvites', 'present');
+  const presentReach = invites === null || present === null ? [] : spReach(invites, present);
+  checked(id);
+  if (invites !== null && present === null) fail(id, `${rel(invites)}: PocketInvites declares no present() to read (build/p378/SPEC.md §6.2)`);
+  checked(id);
+  if (fulfilCalls.length !== 1) fail(id, `fulfilPocketDoor( is called ${String(fulfilCalls.length)} time(s) (${fulfilCalls.map(({ file, c }) => where(file, c)).join(', ')}); once, on the present path of invites.ts, the one writer that widens the door with no press (build/p378/SPEC.md D9)`);
+  for (const { file, c } of fulfilCalls) {
+    checked(id);
+    if (file !== invites || !presentReach.some((f) => inside(c, f))) fail(id, `${where(file, c)} calls fulfilPocketDoor( outside what PocketInvites.present reaches; a join is written only by the first presentation whose proof holds over an invite (build/p378/SPEC.md D9, D10)`);
+  }
+  // fulfilPocketDoor's own order: the shape, the seal, the record on file is before's, then the write.
+  if (fulfil !== null) {
+    const param = fulfil.parameters[0]?.name;
+    const before = param !== undefined && ts.isIdentifier(param) ? param.text : 'before';
+    const write = callsIn(fulfil, 'writeConfirmRecords')[0];
+    const shape = callsIn(fulfil, 'isPocketFulfilment')[0];
+    const reread = descendantsOf(fulfil).find(
+      (n) =>
+        ts.isBinaryExpression(n) &&
+        [ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsEqualsToken].includes(n.operatorToken.kind) &&
+        [n.left, n.right].some((s) => ts.isCallExpression(bare(s)) && calleeName(bare(s)) === 'pocketExecutionHash' && bare(s).arguments.length === 1 && bare(s).arguments[0].getText() === before)
+    );
+    const seal = descendantsOf(fulfil).find((n) => ts.isPropertyAccessExpression(n) && n.name.text === 'sealKnown');
+    checked(id, 4);
+    if (write === undefined) fail(id, `${where(pairing, fulfil)}: fulfilPocketDoor writes no record`);
+    if (shape === undefined || (write !== undefined && shape.getStart() > write.getStart())) fail(id, `${where(pairing, fulfil)}: fulfilPocketDoor does not ask isPocketFulfilment( before writeConfirmRecords(, so a join could record any door with no person (build/p378/SPEC.md D9)`);
+    if (reread === undefined || (write !== undefined && reread.getStart() > write.getStart())) fail(id, `${where(pairing, fulfil)}: fulfilPocketDoor does not compare the record on file with pocketExecutionHash(${before}) before writeConfirmRecords(; it RE-READS, so it is a compare-and-swap and a door changed since cannot be joined over (build/p378/SPEC.md D9)`);
+    if (seal === undefined || (write !== undefined && seal.getStart() > write.getStart())) fail(id, `${where(pairing, fulfil)}: fulfilPocketDoor does not refuse under an unknown seal before it writes (build/p378/SPEC.md D9; D11b's order)`);
+  }
+  // On the present path: the record (fulfilPocketDoor) before the store.
+  if (invites !== null && present !== null) {
+    const writes = presentReach.flatMap((f) => descendantsOf(f).filter((n) => ts.isCallExpression(n) && /(?:^|\.)writeStore$/.test(squash(n.expression.getText()))));
+    const records = presentReach.flatMap((f) => descendantsOf(f).filter((n) => ts.isCallExpression(n) && calleeName(n) === 'fulfilPocketDoor'));
+    checked(id, 2);
+    if (writes.length === 0) fail(id, `${where(invites, present)}: nothing PocketInvites.present reaches writes the store, so a join records a door whose device was never stored (build/p378/SPEC.md D9)`);
+    for (const w of writes) {
+      const fn = presentReach.find((f) => inside(w, f));
+      const rec = records.find((r) => fn !== undefined && inside(r, fn));
+      checked(id);
+      if (rec !== undefined && rec.getStart() > w.getStart()) fail(id, `${where(invites, w)}: the present path writes the store before fulfilPocketDoor( records the door; RECORD BEFORE STORE, allow()'s order, so a device is never stored that nothing on record says anybody agreed to (build/p378/SPEC.md D9, row A13)`);
+    }
+    // Nothing on the path yields: the invites' present and everything it reaches.
+    for (const f of presentReach) {
+      const y = spYields(f);
+      checked(id);
+      if (y !== null) fail(id, `${where(invites, y)}: ${f === present ? 'PocketInvites.present' : 'a function present reaches'} yields (${J(squash(y.getText()).slice(0, 60))}); FIRST PRESENTER WINS on main's one thread only while nothing from /pair's window check to the store write awaits (build/p378/SPEC.md D10, case J1, row A14)`);
+    }
+  }
+  const ipc = spFile(AR_IPC, id, SP_OWNER.door);
+  if (ipc !== null) {
+    const handlers = callsOf(ipc).filter((c) => calleeName(c) === 'createPocketHandler');
+    for (const h of handlers) {
+      const arg = bare(h.arguments[0]);
+      const p = arg !== undefined && ts.isObjectLiteralExpression(arg) ? arg.properties.find((m) => memberName(m) === 'present') : undefined;
+      const fn = p === undefined ? undefined : ts.isPropertyAssignment(p) ? bare(p.initializer) : p;
+      checked(id);
+      if (fn === undefined || !(ts.isArrowFunction(fn) || ts.isFunctionExpression(fn) || ts.isMethodDeclaration(fn))) {
+        fail(id, `${where(ipc, h)}: the handler's present is not a function to read (build/p378/SPEC.md D10)`);
+        continue;
+      }
+      // The host's present, and the method that steps into the invites up to
+      // that step, are synchronous: nothing yields between /pair's window
+      // check and the invites' own synchronous present.
+      const reach = spReach(ipc, fn);
+      const inviteAsks = reach.flatMap((f) => descendantsOf(f).filter((n) => ts.isCallExpression(n) && squash(n.expression.getText()) === 'this.invites.present'));
+      for (const f of reach.filter((r) => r === fn || inviteAsks.some((a) => inside(a, r)))) {
+        const ask = inviteAsks.find((a) => inside(a, f));
+        const async = (ts.getCombinedModifierFlags(f) & ts.ModifierFlags.Async) !== 0 || f.modifiers?.some((m) => m.kind === ts.SyntaxKind.AsyncKeyword);
+        const y = async ? f : descendantsOf(f).find((n) => (ts.isAwaitExpression(n) || (ts.isCallExpression(n) && calleeName(n) === 'then')) && (f === fn || ask === undefined || n.getStart() < ask.getEnd()));
+        checked(id);
+        if (y !== undefined && y !== null) fail(id, `${where(ipc, y)}: ${f === fn ? 'the host\'s present' : 'the host\'s step into the invites'} yields (${J(squash(y.getText()).slice(0, 60))}); it answers synchronously, so two presenters in one second are ordered by main's one thread (build/p378/SPEC.md D10, case J1)`);
+      }
+      // The phone's window first; the invites only where it answered refused.
+      const phoneAsk = descendantsOf(fn).find((n) => ts.isCallExpression(n) && squash(n.expression.getText()) === 'this.pairing.present');
+      checked(id, 2);
+      if (phoneAsk === undefined) fail(id, `${where(ipc, fn)}: the host's present does not ask the phone's window (this.pairing.present() first; a phone pairs exactly as before (build/p378/SPEC.md D10, row H1)`);
+      if (inviteAsks.length !== 1) fail(id, `${where(ipc, fn)}: what the host's present reaches asks this.invites.present( ${String(inviteAsks.length)} time(s); once, only after the phone's window refused (build/p378/SPEC.md D10)`);
+      // The step from the present arrow into the invites stands under the phone's refusal.
+      const step = descendantsOf(fn).find((n) => ts.isCallExpression(n) && (squash(n.expression.getText()) === 'this.invites.present' || (ts.isPropertyAccessExpression(n.expression) && n.expression.expression.kind === ts.SyntaxKind.ThisKeyword && reach.some((f) => f !== fn && descendantsOf(f).some((m) => inviteAsks.includes(m)) && functionsNamed(ipc, n.expression.name.text).includes(f)))));
+      checked(id);
+      if (step === undefined || !/\.state==='refused'/.test(guardsOf(ipc, step, fn).join('&&'))) fail(id, `${where(ipc, step ?? fn)}: the host's present hands a presentation to the invites under ${J(step === undefined ? [] : guardsOf(ipc, step, fn))}, not only when the phone's window answered refused; the phone's answer stands, so a phone is answered byte for byte as before and pending stays the phone's (build/p378/SPEC.md D10, row H1)`);
+    }
+  }
+  const server = spFile(AR_SERVER, id, SP_OWNER.door);
+  if (server !== null) {
+    const presents = callsOf(server).filter((c) => /^deps\.present$/.test(squash(c.expression.getText())));
+    checked(id);
+    if (presents.length !== 1) fail(id, `${rel(server)} calls deps.present( ${String(presents.length)} time(s); once, in the pair arm`);
+    for (const c of presents) {
+      checked(id);
+      const awaited = c.parent !== undefined && ts.isAwaitExpression(c.parent);
+      let arm = c.parent;
+      while (arm !== undefined && !ts.isIfStatement(arm)) arm = arm.parent;
+      const before = arm === undefined || !ts.isBlock(arm.thenStatement) ? [] : arm.thenStatement.statements.filter((s) => s.getStart() < c.getStart());
+      if (awaited || before.some((s) => descendantsOf(s).some((n) => ts.isAwaitExpression(n)))) fail(id, `${where(server, c)}: the pair arm awaits ${awaited ? 'deps.present(' : 'before deps.present('}; nothing is awaited from the window check to the answer, so first presenter wins (build/p378/SPEC.md D10)`);
+    }
+  }
+  // DRIVEN: the one accepted shape, and each of D9's twelve widenings refused.
+  const mod = spLoad(pairing, id);
+  if (mod === null) return;
+  checked(id);
+  if (typeof mod.isPocketFulfilment !== 'function' || typeof mod.phoneIdOf !== 'function') {
+    fail(id, `${rel(pairing)} exports no isPocketFulfilment or phoneIdOf to drive (build/p378/SPEC.md D9)`);
+    return;
+  }
+  try {
+    for (const [what, before, after, invite, device, want] of spFulfilCases(mod.phoneIdOf)) {
+      checked(id);
+      const got = mod.isPocketFulfilment(before, after, invite, device);
+      if (got !== want) fail(id, `isPocketFulfilment answers ${String(got)} for ${what}; ${want ? 'the honest join is the one shape it accepts' : 'it refuses this widening: a join is one invite spent by one device at Read for Claude Code in that folder, its id its key’s, no alert address and nothing else moved'} (build/p378/SPEC.md D9, row A12)`);
+    }
+  } catch (err) {
+    fail(id, `isPocketFulfilment threw when driven: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+/**
+ * D9's honest join and its twelve widenings, each `[what, before, after,
+ * invite, device, want]`: the fixture door with one invite open, the device
+ * the join adds (its id derived from its signing key as the door derives it),
+ * and the door after. Every widening changes ONE thing of the honest case.
+ */
+function spFulfilCases(phoneIdOf) {
+  const invite = spInvite();
+  const { secret: _secret, ...inviteFields } = invite;
+  const before = { ...JSON.parse(J(DS_FIELDS)), invites: [inviteFields] };
+  const scope = { project: invite.project, level: 'read', agent: 'claude', routes: [...invite.routes], invite: invite.id };
+  const deviceOf = (key, extra = {}) => ({ id: phoneIdOf(key), label: 'A Mac', signingKey: key, exchangeKey: `${key}-x`, clientKey: `${key}-c`, pushToken: '', pushEnvironment: '', scope, ...extra });
+  const honest = deviceOf('p378-sign');
+  const afterWith = (device, extra = {}) => ({ ...before, invites: [], phones: [...before.phones, device], ...extra });
+  const widened = (what, device, extra = {}) => [what, before, afterWith(device, extra), inviteFields, device, false];
+  const noScope = (({ scope: _s, ...rest }) => rest)(honest);
+  const second = deviceOf('p378-sign-2');
+  return [
+    ['the honest join', before, afterWith(honest), inviteFields, honest, true],
+    widened('a device at read and write', { ...honest, scope: { ...scope, level: 'read-write' } }),
+    widened('a device in another folder', { ...honest, scope: { ...scope, project: '/Users/someone/p2' } }),
+    widened('a device for another agent', { ...honest, scope: { ...scope, agent: 'codex' } }),
+    widened('a device with no scope, a phone', noScope),
+    widened('a device with an alert address', { ...honest, pushToken: 'ab'.repeat(32), pushEnvironment: 'development' }),
+    ['two devices added', before, { ...afterWith(honest), phones: [...before.phones, honest, second] }, inviteFields, honest, false],
+    widened('alerts switched', honest, { pushAlerts: !before.pushAlerts }),
+    widened('a route added to the door', honest, { routes: [...before.routes, 'start'] }),
+    widened('the invite kept', honest, { invites: [inviteFields] }),
+    widened('a chosen id', { ...honest, id: 'f'.repeat(32) }),
+    widened('a wider route list', { ...honest, scope: { ...scope, routes: [...DS_LEVELS['read-write']].sort() } }),
+    widened('another invite named', { ...honest, scope: { ...scope, invite: 'e'.repeat(32) } })
+  ];
+}
+
+// ---- SP3, the secret stays sealed ----------------------------------------------------------
+
+/** An identifier's words, camelCase split and lowercased: `inviteLink` reads `invite link`. */
+const spWordsOf = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/_/g, ' ').toLowerCase();
+
+/** The type declarations of a file by name: interfaces and type aliases. */
+function spTypesOf(file) {
+  const out = new Map();
+  for (const n of nodesOf(file)) if (ts.isInterfaceDeclaration(n) || ts.isTypeAliasDeclaration(n)) out.set(n.name.text, n);
+  return out;
+}
+
+/** Every member name a type reaches through the declarations of `types`, recursively, each with its node. */
+function spMembersReached(typeNode, types, seen = new Set()) {
+  const out = [];
+  const visit = (n) => {
+    if (n === undefined) return;
+    if (ts.isTypeReferenceNode(n)) {
+      const name = n.typeName.getText();
+      const decl = types.get(name);
+      if (decl !== undefined && !seen.has(name)) {
+        seen.add(name);
+        visit(ts.isInterfaceDeclaration(decl) ? decl : decl.type);
+      }
+      for (const a of n.typeArguments ?? []) visit(a);
+      return;
+    }
+    if (ts.isPropertySignature(n) && n.name !== undefined) out.push({ name: n.name.getText().replace(/^['"]|['"]$/g, ''), node: n });
+    ts.forEachChild(n, visit);
+  };
+  visit(typeNode);
+  return out;
+}
+
+/**
+ * Is this `.secret` read one of the four D7 allows in invites.ts: the link's
+ * one composer, a zeroing (`.secret.fill(0)`), the seal and the challenge (a
+ * const made from it whose every use derives, opens, proves or zeroes), or the
+ * store writer (the value of a `secret` property of an object the same
+ * function hands writeStore)? Answers the reason word, or null.
+ */
+function spSecretUse(file, read) {
+  const fn = (() => {
+    let f = read.parent;
+    while (f !== undefined && !ts.isFunctionLike(f)) f = f.parent;
+    return f;
+  })();
+  if (fn === undefined) return null;
+  const fnName = enclosingName(read);
+  if (fnName === 'joinLinkOf') return 'the link';
+  const p = read.parent;
+  if (p !== undefined && ts.isPropertyAccessExpression(p) && p.name.text === 'fill' && ts.isCallExpression(p.parent) && p.parent.arguments.length === 1 && p.parent.arguments[0].getText() === '0') return 'a zeroing';
+  // A const made from it (`Buffer.from(<read>, …)`) whose every use derives, opens, proves or zeroes.
+  let holder = read.parent;
+  while (holder !== undefined && (ts.isCallExpression(holder) || ts.isAsExpression(holder) || ts.isParenthesizedExpression(holder))) {
+    if (ts.isCallExpression(holder) && !/^(?:from|toString)$/.test(calleeName(holder) ?? '')) break;
+    holder = holder.parent;
+  }
+  if (holder !== undefined && ts.isVariableDeclaration(holder) && ts.isIdentifier(holder.name)) {
+    const name = holder.name.text;
+    // A reference to the const, never a property's own name (`invite.secret`'s `secret`).
+    const uses = descendantsOf(fn).filter((n) => ts.isIdentifier(n) && n.text === name && n !== holder.name && !(ts.isPropertyAccessExpression(n.parent) && n.parent.name === n) && !(ts.isPropertyAssignment(n.parent) && n.parent.name === n));
+    const ok = uses.length > 0 && uses.every((u) => {
+      const c = u.parent;
+      if (ts.isCallExpression(c) && c.arguments.includes(u) && /^(?:pairingChallengeOf|openPresentationWith|presentationProofHolds)$/.test(calleeName(c) ?? '')) return true;
+      return ts.isPropertyAccessExpression(c) && c.name.text === 'fill' && ts.isCallExpression(c.parent) && c.parent.arguments[0]?.getText() === '0';
+    });
+    if (ok) return 'the seal and the challenge';
+  }
+  // The store writer: the value of a `secret` property of an object this function hands writeStore.
+  let prop = read.parent;
+  while (prop !== undefined && !ts.isPropertyAssignment(prop) && !ts.isFunctionLike(prop)) prop = prop.parent;
+  if (prop !== undefined && ts.isPropertyAssignment(prop) && memberName(prop) === 'secret' && ts.isObjectLiteralExpression(prop.parent)) {
+    const obj = prop.parent;
+    const decl = obj.parent !== undefined && ts.isVariableDeclaration(obj.parent) && ts.isIdentifier(obj.parent.name) ? obj.parent.name.text : null;
+    const handed = descendantsOf(fn).some((c) => ts.isCallExpression(c) && /(?:^|\.)writeStore$/.test(squash(c.expression.getText())) && c.arguments.some((a) => inside(obj, a) || (decl !== null && descendantsOf(a).some((n) => ts.isIdentifier(n) && n.text === decl))));
+    if (handed) return 'the store';
+  }
+  return null;
+}
+
+function sp3SecretRule() {
+  const id = 'SP3';
+  // (a) In invites.ts a .secret is read only by the seal, the challenge, the link's composer, the store writer and a zeroing.
+  const invites = spFile(SP_INVITES, id, SP_OWNER.invite);
+  if (invites !== null) {
+    const reads = nodesOf(invites).filter((n) => ts.isPropertyAccessExpression(n) && n.name.text === 'secret' && !(ts.isBinaryExpression(n.parent) && n.parent.left === n && n.parent.operatorToken.kind === ts.SyntaxKind.EqualsToken));
+    checked(id);
+    if (reads.length === 0) fail(id, `${rel(invites)} reads no .secret, so the invite's secret is neither sealed nor composed into a link here (build/p378/SPEC.md D7)`);
+    for (const r of reads) {
+      checked(id);
+      if (spSecretUse(invites, r) === null) fail(id, `${where(invites, r)} reads ${J(squash(r.parent.getText()).slice(0, 80))}; an invite's secret is read only to derive the challenge and open the seal, to compose the link, to write the store and to zero it, so it reaches no log, record, line or answer by another road (build/p378/SPEC.md D7)`);
+    }
+  }
+  // (b) No log call under the domain or src/main/sharing/ names the secret, the link or its text.
+  for (const file of [...domainFiles, ...spSharingFiles()]) {
+    if (!/\b(?:debug|info|warn|error|log)\(/.test(sourceOf(file))) continue;
+    for (const call of callsOf(file)) {
+      const name = calleeName(call);
+      if (name === null || !/^(?:debug|info|warn|error|log)$/.test(name)) continue;
+      for (const arg of call.arguments) {
+        checked(id);
+        for (const n of descendantsOf(arg)) {
+          const word = ts.isIdentifier(n) || ts.isPrivateIdentifier?.(n) ? n.text : null;
+          if (word === null || !SP_LOG_WORDS.test(spWordsOf(word))) continue;
+          fail(id, `${where(file, call)} hands ${name}() ${J(arg.getText().slice(0, 80))}, which names ${J(word)}; no log line holds an invite's secret, a link or the text a link was read from, so a log copied anywhere holds nothing that opens a door (build/p378/SPEC.md D7, D19, D25 clause 5)`);
+          break;
+        }
+      }
+    }
+  }
+  // (c) The sharing contract: one answer carries a link, none a key or the secret.
+  const contract = spFile(SP_CONTRACT, id, SP_OWNER.client);
+  if (contract !== null) {
+    const types = spTypesOf(contract);
+    const shared = join(ROOT, 'src', 'shared', 'shared-projects.ts');
+    if (existsSync(shared)) for (const [k, v] of spTypesOf(shared)) if (!types.has(k)) types.set(k, v);
+    // SharedChannels, a type literal or an alias of the interface the facade joins.
+    let channels = types.get('SharedChannels');
+    for (let hops = 0; hops < 3 && channels !== undefined && ts.isTypeAliasDeclaration(channels) && ts.isTypeReferenceNode(channels.type); hops += 1) channels = types.get(channels.type.typeName.getText());
+    const members = channels === undefined ? null : ts.isInterfaceDeclaration(channels) ? channels.members : ts.isTypeAliasDeclaration(channels) && ts.isTypeLiteralNode(channels.type) ? channels.type.members : null;
+    checked(id);
+    if (members === null) {
+      fail(id, `${rel(contract)} declares no SharedChannels map to read, a type literal or the interface it names (build/p378/SPEC.md §6.1)`);
+    } else {
+      const carriers = [];
+      for (const ch of members) {
+        if (!ts.isPropertySignature(ch) || ch.type === undefined || !ts.isTypeLiteralNode(ch.type)) continue;
+        const channel = ch.name.getText().replace(/^['"]|['"]$/g, '');
+        const res = ch.type.members.find((m) => ts.isPropertySignature(m) && m.name.getText() === 'res');
+        if (res === undefined) continue;
+        checked(id);
+        for (const m of spMembersReached(res.type, types)) {
+          if (/^(?:ps|dk|dx|fp|secret|secrets)$/i.test(m.name)) fail(id, `${where(contract, m.node)}: ${channel}'s answer reaches a member ${J(m.name)}; a link's keys and secret stay in main, and the renderer is handed what it draws and an opaque handle (build/p378/SPEC.md D7, D20)`);
+          if (/^(?:link|links|url|urls)$/i.test(m.name)) carriers.push(channel);
+        }
+      }
+      checked(id);
+      if (J([...new Set(carriers)]) !== J(['sharing:confirmShare'])) fail(id, `the sharing answers that carry a link are ${J([...new Set(carriers)])}; exactly one, sharing:confirmShare's, the moment he pressed Make link; Copy link later is main's own write to the clipboard and answers a boolean (build/p378/SPEC.md D7, D46)`);
+    }
+  }
+}
+
+// ---- SP4, four HKDF infos, never crossed ------------------------------------------------------
+
+function sp4InfosRule() {
+  const id = 'SP4';
+  const crypto = spFile(SP_CRYPTO, id, SP_OWNER.invite);
+  if (crypto === null) return;
+  const values = Object.values(SP_INFOS);
+  // Each literal written once, in door-crypto.ts, and nowhere else under src/.
+  const holders = new Map();
+  for (const file of productionSources()) {
+    const src = sourceOf(file);
+    if (!values.some((v) => src.includes(v))) continue;
+    for (const { node, text } of codeStringsOf(file)) {
+      if (!values.includes(text)) continue;
+      checked(id);
+      if (file !== crypto) {
+        fail(id, `${where(file, node)} writes the HKDF info ${J(text)}; the four infos are written once each, in ${rel(crypto)}, so a phone's presentation and an invite's can never be derived under one another's (build/p378/SPEC.md D7, row A16)`);
+        continue;
+      }
+      // The name it is held under: a const, or a property of a const's object.
+      let holder = null;
+      for (let p = node.parent; p !== undefined; p = p.parent) {
+        if (ts.isPropertyAssignment(p) && holder === null) holder = memberName(p);
+        if (ts.isVariableDeclaration(p) && ts.isIdentifier(p.name)) {
+          holder = holder === null ? p.name.text : `${p.name.text}.${holder}`;
+          break;
+        }
+        if (ts.isFunctionLike(p)) break;
+      }
+      holders.set(text, [...(holders.get(text) ?? []), holder]);
+    }
+  }
+  for (const v of values) {
+    checked(id);
+    const h = holders.get(v) ?? [];
+    if (h.length !== 1 || h[0] === null) fail(id, `${rel(crypto)} writes ${J(v)} ${String(h.length)} time(s)${h.length === 1 ? ' outside a named const' : ''}; once, as a named const (or a const's property), so every reader names it (build/p378/SPEC.md D7)`);
+  }
+  if (new Set(values).size !== 4) fail(id, 'the four infos are not four distinct strings');
+  const nameOf = (v) => (holders.get(v) ?? [])[0] ?? null;
+  // The names a kind's infos are reached by: each dotted name, and a container
+  // (`PHONE_PAIRING_INFOS`) that holds that kind's infos and no other kind's,
+  // because handing the container hands both.
+  const namesOf = (kind) => {
+    const mine = Object.entries(SP_INFOS).filter(([k]) => k.startsWith(kind)).map(([, v]) => nameOf(v)).filter((n) => n !== null);
+    const theirs = Object.entries(SP_INFOS).filter(([k]) => !k.startsWith(kind)).map(([, v]) => nameOf(v)).filter((n) => n !== null);
+    const containers = [...new Set(mine.filter((n) => n.includes('.')).map((n) => n.split('.')[0]))].filter((c) => !theirs.some((t) => t.split('.')[0] === c));
+    return [...mine, ...containers];
+  };
+  // Who may name which: the phone's window never the share's, the invite path never the phone's.
+  const crossed = (file, scopeNode, forbidden, what) => {
+    for (const n of descendantsOf(scopeNode)) {
+      const text = ts.isIdentifier(n) && !(ts.isPropertyAccessExpression(n.parent) && n.parent.name === n) ? n.text : ts.isPropertyAccessExpression(n) ? squash(n.getText()) : null;
+      if (text === null) continue;
+      const hit = forbidden.find((f) => text === f);
+      if (hit === undefined) continue;
+      checked(id);
+      fail(id, `${where(file, n)} names ${J(hit)}, ${what} (build/p378/SPEC.md D7, row A16: a phone presentation over an invite secret, and an invite presentation in the phone window, are each refused by construction)`);
+    }
+  };
+  const phoneInfos = namesOf('phone');
+  const shareInfos = namesOf('share');
+  const pairing = spFile(AR_PAIRING, id, SP_OWNER.invite);
+  if (pairing !== null) {
+    for (const n of nodesOf(pairing)) {
+      if (!ts.isClassDeclaration(n) || n.name?.text !== 'PocketPairing') continue;
+      checked(id);
+      crossed(pairing, n, shareInfos, 'a share info inside the phone’s pairing window');
+    }
+  }
+  const invites = spFile(SP_INVITES, id, SP_OWNER.invite);
+  for (const file of [...(invites === null ? [] : [invites]), ...spSharingFiles()]) {
+    checked(id);
+    crossed(file, astOf(file), phoneInfos, 'a phone info on the invite’s path');
+  }
+}
+
+// ---- SP5, the door's timer re-arms, and the door holds its own deadline -------------------------
+
+/**
+ * The conditions a node runs under, squashed and joined with `&&`, with every
+ * local const arrow a condition calls (`deadlinePassed()`) read as what it
+ * answers, once, so a guard written through a named helper reads as itself.
+ */
+function spGuardText(file, node, stop = null) {
+  const guards = guardsOf(file, node, stop).join('&&');
+  let out = guards;
+  for (const d of nodesOf(file)) {
+    if (!ts.isVariableDeclaration(d) || !ts.isIdentifier(d.name) || d.initializer === undefined) continue;
+    const fn = bare(d.initializer);
+    if (!(ts.isArrowFunction(fn) || ts.isFunctionExpression(fn))) continue;
+    if (!new RegExp(`\\b${d.name.text}\\(`).test(guards)) continue;
+    const body = ts.isBlock(fn.body) ? ownReturnsOf(fn).map((r) => (r.expression === undefined ? '' : codeOfNode(file, r.expression))).join('||') : codeOfNode(file, fn.body);
+    out += `|${d.name.text}=${squash(body)}`;
+  }
+  return out;
+}
+
+/** Does an object literal name `key`, directly or inside a spread of a conditional object? */
+function spLiteralNames(obj, key) {
+  return obj.properties.some((p) => {
+    if (memberName(p) === key || (ts.isShorthandPropertyAssignment(p) && p.name.text === key)) return true;
+    if (!ts.isSpreadAssignment(p)) return false;
+    return descendantsOf(p.expression).some((n) => ts.isObjectLiteralExpression(n) && n.properties.some((q) => memberName(q) === key || (ts.isShorthandPropertyAssignment(q) && q.name.text === key)));
+  });
+}
+
+function sp5TimerRule() {
+  const id = 'SP5';
+  const ipc = spFile(AR_IPC, id, SP_OWNER.door);
+  if (ipc !== null) {
+    checked(id, 2);
+    for (const old of functionsNamed(ipc, 'armWindowTimer')) fail(id, `${where(ipc, old)}: armWindowTimer is still declared; its callback returned un-armed while the window read open (ipc.ts:2260 at the parent), so an invite outlived its own end in the hash (build/p378/SPEC.md D13, case F1)`);
+    const arms = functionsNamed(ipc, 'armDoorTimer');
+    if (arms.length !== 1) fail(id, `${rel(ipc)} declares armDoorTimer ${String(arms.length)} time(s); once, the one timer for every deadline the door holds (build/p378/SPEC.md D13)`);
+    for (const arm of arms) {
+      const timers = callsIn(arm, 'setTimeout');
+      checked(id);
+      if (timers.length === 0) fail(id, `${where(ipc, arm)}: armDoorTimer arms no setTimeout`);
+      for (const t of timers) {
+        const cb = bare(t.arguments[0]);
+        checked(id);
+        if (cb === undefined || !(ts.isArrowFunction(cb) || ts.isFunctionExpression(cb))) {
+          fail(id, `${where(ipc, t)}: the door timer's callback is not a function written there, so what it does at its fire cannot be read (build/p378/SPEC.md D13)`);
+          continue;
+        }
+        // The callback re-arms through this.armDoorTimer(, directly or through a method it calls.
+        const rearm = (node) => {
+          if (ts.isCallExpression(node) && squash(node.expression.getText()) === 'this.armDoorTimer') return true;
+          if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.expression.kind === ts.SyntaxKind.ThisKeyword) {
+            const m = methodOf(ipc, 'PocketHost', node.expression.name.text);
+            return m !== null && m !== arm && descendantsOf(m).some((x) => ts.isCallExpression(x) && squash(x.expression.getText()) === 'this.armDoorTimer');
+          }
+          return false;
+        };
+        const firstRearm = descendantsOf(cb).find((n) => rearm(n));
+        checked(id, 2);
+        if (firstRearm === undefined) fail(id, `${where(ipc, cb)}: the door timer's callback never reaches this.armDoorTimer(, so it ends un-armed while an invite or a re-serve is still alive and the window never closes at its deadline (build/p378/SPEC.md D13, row H2)`);
+        else {
+          for (const r of ownReturnsOf(cb)) {
+            if (r.getStart() < firstRearm.getStart()) fail(id, `${where(ipc, r)}: the door timer's callback returns before it re-arms (${J(squash(r.parent.getText()).slice(0, 80))}); THE TIMER RE-ARMS in every branch where something is alive, the parent's early return at ipc.ts:2260 (build/p378/SPEC.md D13, row H2)`);
+          }
+        }
+      }
+    }
+  }
+  // windowUntil beside every windowOpen that may be true.
+  for (const file of domainFiles) {
+    if (!sourceOf(file).includes('windowOpen')) continue;
+    for (const n of nodesOf(file)) {
+      if (!ts.isObjectLiteralExpression(n)) continue;
+      const open = n.properties.find((p) => memberName(p) === 'windowOpen' || (ts.isShorthandPropertyAssignment(p) && p.name.text === 'windowOpen'));
+      if (open === undefined) continue;
+      const value = ts.isPropertyAssignment(open) ? bare(open.initializer) : open.name;
+      if (value !== undefined && value.kind === ts.SyntaxKind.FalseKeyword) continue;
+      checked(id);
+      if (!spLiteralNames(n, 'windowUntil')) fail(id, `${where(file, n)} posts windowOpen ${J(squash(value?.getText() ?? ''))} with no windowUntil beside it; the door process holds the deadline itself, so a window main forgot to close still shuts on time (build/p378/SPEC.md D12)`);
+    }
+  }
+  // The door process refuses a certificate-less handshake once windowUntil has passed.
+  const listener = spFile(AR_LISTENER, id, SP_OWNER.door);
+  if (listener !== null) {
+    const refusals = callsOf(listener).filter((c) => calleeName(c) === 'refuseSocket' && c.arguments.some((a) => ts.isStringLiteralLike(a) && a.text === 'no-certificate'));
+    checked(id);
+    if (refusals.length !== 1) fail(id, `${rel(listener)} refuses no-certificate ${String(refusals.length)} time(s); once, at secureConnection`);
+    for (const r of refusals) {
+      const guards = spGuardText(listener, r);
+      checked(id);
+      if (!/Date\.now\(\)>=windowUntil|windowUntil<=Date\.now\(\)/.test(guards)) fail(id, `${where(listener, r)}: the certificate-less refusal is reached under ${J(guards)}, which does not refuse once Date.now() reaches windowUntil; the door process holds the deadline itself, whatever windowOpen main last posted (build/p378/SPEC.md D12, row L3)`);
+    }
+  }
+}
+
+// ---- SP6, Remove forgets the door only with nothing left -----------------------------------------
+
+function sp6RemoveRule() {
+  const id = 'SP6';
+  const ipc = spFile(AR_IPC, id, SP_OWNER.door);
+  if (ipc === null) return;
+  const remove = methodOf(ipc, 'PocketHost', 'removePhone');
+  checked(id);
+  if (remove === null) {
+    fail(id, `${rel(ipc)}: PocketHost declares no removePhone to read (D17)`);
+    return;
+  }
+  const forgets = callsIn(remove, 'forgetPocketDoor');
+  checked(id);
+  if (forgets.length === 0) fail(id, `${where(ipc, remove)}: removePhone never forgets the door, so removing the last phone, Mac and invite leaves a door confirmed for nobody (build/p378/SPEC.md D17)`);
+  // The text a guard stands for: its own, and every const of removePhone it
+  // names read through, but for the narrowing's own result, which says what
+  // was recorded and nothing about what is left.
+  const through = (text) => {
+    let out = text;
+    for (const d of descendantsOf(remove).filter((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer !== undefined)) {
+      if (callsIn(d.initializer, 'narrowPocketDoor').length > 0) continue;
+      if (new RegExp(`\\b${d.name.text}\\b`).test(text)) out += `|${d.name.text}=${squash(codeOfNode(ipc, d.initializer))}`;
+    }
+    return out;
+  };
+  for (const f of forgets) {
+    const guards = guardsOf(ipc, f, remove);
+    const text = through(guards.join('&&'));
+    checked(id, 2);
+    if (!/\.length===0|\.length<1|!\w+\.length\b|\.length<=0/.test(text)) fail(id, `${where(ipc, f)}: forgetPocketDoor() is reached under ${J(guards)}, which does not name the kept rows empty; it forgets the door only when no phone and no Mac remains (build/p378/SPEC.md D17)`);
+    if (!/invite/i.test(text)) fail(id, `${where(ipc, f)}: forgetPocketDoor() is reached under ${J(guards)}, which does not ask whether an invite is still open; a Remove of the last phone forgot a door with an invite open, and the link died with it (build/p378/SPEC.md D17, row A10)`);
+  }
+  // And the narrowing is reached while an invite is left, a phone or not, so
+  // the door stays confirmed for the link he has not cancelled.
+  const narrows = callsIn(remove, 'narrowPocketDoor');
+  checked(id);
+  if (narrows.length !== 1) fail(id, `${where(ipc, remove)}: removePhone calls narrowPocketDoor( ${String(narrows.length)} time(s); once (D17, AR10)`);
+  for (const c of narrows) {
+    const guards = guardsOf(ipc, c, remove);
+    const text = through(guards.join('&&'));
+    checked(id);
+    if (!/\|\||invite/i.test(guards.join('&&')) || !/invite/i.test(text)) fail(id, `${where(ipc, c)}: narrowPocketDoor( is reached under ${J(guards)}, which narrows only while a phone or a Mac remains; with an invite still open the door is narrowed and stays confirmed, or removing the last device closes the door and the link he has not cancelled dies with it (build/p378/SPEC.md D17, row A10)`);
+  }
+}
+
+// ---- SP7, one request a certificate-less socket, and its body cut at the cap ---------------------
+
+function sp7ListenerRule() {
+  const id = 'SP7';
+  const listener = spFile(AR_LISTENER, id, SP_OWNER.door);
+  if (listener === null) return;
+  // readCapped( handed state.channel === null as its cut, and cutting only under it.
+  const reads = callsOf(listener).filter((c) => calleeName(c) === 'readCapped');
+  checked(id);
+  if (reads.length !== 1) fail(id, `${rel(listener)} calls readCapped( ${String(reads.length)} time(s); once, in the request handler`);
+  for (const c of reads) {
+    const cut = c.arguments[2];
+    checked(id);
+    if (c.arguments.length !== 3 || cut === undefined || squash(codeOfNode(listener, cut)) !== 'state.channel===null') fail(id, `${where(listener, c)}: readCapped( is handed ${J(c.arguments.map((a) => squash(a.getText())))}; its third argument is state.channel === null exactly, so only a socket that presented no certificate has its over-cap body cut, and a paired phone's is drained and refused as today (build/p378/SPEC.md D12, rows L2, P1)`);
+  }
+  const fn = oneFunction(listener, 'readCapped');
+  checked(id);
+  if (fn === null) fail(id, `${rel(listener)} declares no single readCapped`);
+  else {
+    // Inside readCapped, the early answer at the cap (a resolve or a destroy
+    // in the branch that passes it) stands under its cut parameter, and nothing
+    // else answers early.
+    const param = fn.parameters[2] !== undefined && ts.isIdentifier(fn.parameters[2].name) ? fn.parameters[2].name.text : null;
+    const overBranch = descendantsOf(fn).find((n) => ts.isIfStatement(n) && /^\w+>cap$/.test(squash(codeOfNode(listener, n.expression))));
+    const early = overBranch === undefined ? [] : descendantsOf(overBranch.thenStatement).filter((n) => ts.isCallExpression(n) && ['resolve', 'destroy', 'destroySoon'].includes(calleeName(n) ?? ''));
+    checked(id, 2);
+    if (param === null) fail(id, `${where(listener, fn)}: readCapped takes no third parameter to say whether it may cut (build/p378/SPEC.md D12)`);
+    if (overBranch === undefined || early.length === 0) fail(id, `${where(listener, fn)}: readCapped answers nothing at the cap, so a certificate-less body that never ends holds its slot for the request's whole bound (research 148 §5, row L2)`);
+    for (const e of early) {
+      const guards = guardsOf(listener, e, overBranch);
+      checked(id);
+      if (param === null || !guards.some((g) => g === param)) fail(id, `${where(listener, e)}: readCapped answers early at the cap under ${J(guards)}, not under its cut parameter ${String(param)} alone; a paired phone's over-cap body is drained and refused 404 as today (build/p378/SPEC.md D12, row L2)`);
+    }
+  }
+  // The caller cuts the socket for a certificate-less over-cap body, and only for one.
+  const read = reads[0];
+  if (read !== undefined) {
+    const handler = (() => {
+      let f = read.parent;
+      while (f !== undefined && !ts.isFunctionLike(f)) f = f.parent;
+      return f;
+    })();
+    const after = handler === undefined ? [] : descendantsOf(handler).filter((n) => ts.isCallExpression(n) && n.getStart() > read.getEnd() && ((calleeName(n) === 'refuseSocket' && n.arguments.some((a) => ts.isStringLiteralLike(a) && a.text === 'oversized')) || (calleeName(n) === 'refuseRequest' && n.arguments.some((a) => ts.isStringLiteralLike(a) && a.text === 'oversized'))));
+    const cut = after.filter((c) => calleeName(c) === 'refuseSocket');
+    const drain = after.filter((c) => calleeName(c) === 'refuseRequest');
+    checked(id, 2);
+    if (cut.length !== 1 || !/channel===null/.test(guardsOf(listener, cut[0], handler).join('&&'))) fail(id, `${where(listener, read)}: an over-cap body on a socket with no certificate is not cut (refuseSocket(…, 'oversized') under state.channel === null) right after the read; a body that never ends would hold the slot (build/p378/SPEC.md D12, research 148 §5, row L2)`);
+    if (drain.length !== 1 || /channel===null/.test(guardsOf(listener, drain[0], handler).join('&&'))) fail(id, `${where(listener, read)}: a paired phone's over-cap body is not refused 404 as before (refuseRequest(res, 'oversized') under no certificate test), so a phone's answer moved (build/p378/SPEC.md D12, row P1)`);
+  }
+  // Connection: close on a certificate-less socket's answer, the socket ended after it, and a second request cut.
+  const closes = nodesOf(listener).filter(
+    (n) =>
+      (ts.isCallExpression(n) && calleeName(n) === 'setHeader' && n.arguments.length === 2 && ts.isStringLiteralLike(n.arguments[0]) && /^connection$/i.test(n.arguments[0].text) && ts.isStringLiteralLike(n.arguments[1]) && n.arguments[1].text.toLowerCase() === 'close') ||
+      (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken && /\.shouldKeepAlive$/.test(squash(n.left.getText())) && bare(n.right).kind === ts.SyntaxKind.FalseKeyword)
+  );
+  checked(id);
+  if (closes.length === 0) fail(id, `${rel(listener)} never answers Connection: close; a certificate-less socket carries ONE request, so one stalled handshake cannot become a pipe of pair attempts (build/p378/SPEC.md D12, row L1)`);
+  for (const c of closes) {
+    const guards = guardsOf(listener, c).join('&&');
+    checked(id);
+    if (!/channel===null/.test(guards)) fail(id, `${where(listener, c)}: Connection: close is set under ${J(guards)}, not under state.channel === null; a paired phone's keep-alive line is not touched, so its answers stay byte for byte (build/p378/SPEC.md D12, row P1)`);
+    // The socket ended once the answer is out: a destroy in a finish (or close) callback, under the same test.
+    const block = c.parent?.parent;
+    const ended = block !== undefined && descendantsOf(block).some((n) => ts.isCallExpression(n) && /^(?:once|on)$/.test(calleeName(n) ?? '') && n.arguments[0] !== undefined && ts.isStringLiteralLike(n.arguments[0]) && /^(?:finish|close)$/.test(n.arguments[0].text) && descendantsOf(n.arguments[1] ?? n).some((m) => ts.isCallExpression(m) && /^destroy(?:Soon)?$/.test(calleeName(m) ?? '')));
+    checked(id);
+    if (!ended) fail(id, `${where(listener, c)}: the certificate-less answer says Connection: close but nothing beside it ends the socket once the answer is out; it is destroyed after its one answer, whatever the parser decides (build/p378/SPEC.md D12, row L1)`);
+  }
+  const seconds = nodesOf(listener).filter((n) => ts.isIfStatement(n) && /channel===null/.test(squash(codeOfNode(listener, n.expression))) && /requests>1|requests>=2/.test(squash(codeOfNode(listener, n.expression))));
+  checked(id);
+  if (seconds.length !== 1 || !descendantsOf(seconds[0].thenStatement).some((m) => ts.isCallExpression(m) && calleeName(m) === 'destroy')) fail(id, `${rel(listener)}: a second request on a socket with no certificate is not cut at once (an if on state.channel === null and its request count above 1 that destroys the socket); a pipelined second request would be read (build/p378/SPEC.md D12, row L1, hostile IN6)`);
+}
+
+// ---- SP8, allow counts the invites ------------------------------------------------------------
+
+function sp8CapRule() {
+  const id = 'SP8';
+  const pairing = spFile(AR_PAIRING, id, SP_OWNER.invite);
+  if (pairing === null) return;
+  const allow = methodOf(pairing, 'PocketPairing', 'allow');
+  checked(id);
+  if (allow === null) {
+    fail(id, `${rel(pairing)}: PocketPairing declares no allow() to read (D10)`);
+    return;
+  }
+  const caps = descendantsOf(allow).filter((n) => ts.isIfStatement(n) && /\bDOOR_PINS_MAX\b/.test(codeOfNode(pairing, n.expression)));
+  checked(id);
+  if (caps.length !== 1) {
+    fail(id, `${where(pairing, allow)}: allow() asks DOOR_PINS_MAX in ${String(caps.length)} if statement(s); once, before anything is signed or written (D10)`);
+    return;
+  }
+  // The condition, with any const of allow() it names read through once.
+  let text = squash(codeOfNode(pairing, caps[0].expression));
+  for (const n of descendantsOf(caps[0].expression)) {
+    if (!ts.isIdentifier(n)) continue;
+    const decl = descendantsOf(allow).find((d) => ts.isVariableDeclaration(d) && ts.isIdentifier(d.name) && d.name.text === n.text && d.initializer !== undefined && d.getStart() < caps[0].getStart());
+    if (decl !== undefined) text += `|${squash(codeOfNode(pairing, decl.initializer))}`;
+  }
+  checked(id, 2);
+  if (!/phones\.length/.test(text)) fail(id, `${where(pairing, caps[0])}: allow()'s cap (${J(text.slice(0, 120))}) does not count the phones; it counts every stored row, phones and joined Macs (D10)`);
+  if (!/invites/i.test(text)) fail(id, `${where(pairing, caps[0])}: allow()'s cap (${J(text.slice(0, 120))}) does not count the open invites; a 64th phone allowed after a Share leaves the join refused at the door process's pin cap (build/p378/SPEC.md D10, case B1, row A17)`);
+}
+
+// ---- SP9, the level on the scoped path only ---------------------------------------------------
+
+function sp9LevelRule() {
+  const id = 'SP9';
+  const routesFile = spFile(DS_ROUTES, id, SP_OWNER.door);
+  if (routesFile === null) return undefined;
+  // `level` named only after the phone's path has returned.
+  const factory = oneFunction(routesFile, 'createDeviceRoutes');
+  checked(id);
+  if (factory === null) {
+    fail(id, `${rel(routesFile)} declares no single createDeviceRoutes (D31)`);
+    return undefined;
+  }
+  // Every `level` it composes sits in the returned object's sessions member and
+  // is read off a stored scope (the level, or a const of that member holding it).
+  const levels = nodesOf(routesFile).filter((n) => (ts.isPropertyAssignment(n) || ts.isShorthandPropertyAssignment(n)) && memberName(n) === 'level' && ts.isObjectLiteralExpression(n.parent));
+  checked(id);
+  if (levels.length === 0) fail(id, `${rel(routesFile)} adds no level to any answer, so the joining Mac cannot draw Read only or Read and write without guessing from offers (build/p378/SPEC.md D31)`);
+  for (const l of levels) {
+    checked(id);
+    let member = l.parent;
+    while (member !== undefined && !((ts.isMethodDeclaration(member) || ts.isPropertyAssignment(member)) && ts.isObjectLiteralExpression(member.parent) && inside(member, factory) && member !== l)) member = member.parent;
+    const memberText = member === undefined ? '' : memberName(member);
+    const value = ts.isShorthandPropertyAssignment(l) ? l.name : l.initializer;
+    const decl = ts.isIdentifier(bare(value)) && member !== undefined ? descendantsOf(member).find((d) => ts.isVariableDeclaration(d) && ts.isIdentifier(d.name) && d.name.text === bare(value).text && d.initializer !== undefined) : undefined;
+    let source = bare(decl?.initializer ?? value);
+    // Through one helper of the factory (a const arrow), read as what it answers.
+    if (source !== undefined && ts.isCallExpression(source) && ts.isIdentifier(source.expression)) {
+      const helper = descendantsOf(factory).find((d) => ts.isVariableDeclaration(d) && ts.isIdentifier(d.name) && d.name.text === source.expression.text && d.initializer !== undefined && (ts.isArrowFunction(bare(d.initializer)) || ts.isFunctionExpression(bare(d.initializer))));
+      const body = helper === undefined ? undefined : bare(helper.initializer).body;
+      if (body !== undefined) source = ts.isBlock(body) ? bare(ownReturnsOf(bare(helper.initializer)).map((r) => r.expression).find((e) => e !== undefined)) : bare(body);
+    }
+    // `x === undefined ? null : (<read> ?? null)` reads as <read>.
+    const read = source === undefined ? '' : squash(codeOfNode(routesFile, source)).replace(/^[^?]*\?null:/, '').replace(/^\((.*)\)$/, '$1').replace(/\?\?null$/, '');
+    if (memberText !== 'sessions') fail(id, `${where(routesFile, l)}: a level is composed into ${memberText === null || memberText === '' ? 'something other than an answer member' : `the ${memberText} answer`}; it rides the sessions answer alone (build/p378/SPEC.md D31)`);
+    if (!/\bscope\??\.level$/.test(read)) fail(id, `${where(routesFile, l)}: the level is ${J(read.slice(0, 80))}; it is read off the device's own stored scope (<device>.scope.level), never from the request (build/p378/SPEC.md D31; 377 D1)`);
+  }
+  // DRIVEN over a recording createPocketRoutes.
+  const answers = [];
+  const fake = (facts) => ({
+    blocked: () => null,
+    session: () => Promise.resolve(null),
+    turns: () => Promise.resolve(null),
+    sessions: () => {
+      const a = { rows: [], groups: [], total: 0, omitted: 0, via: facts === spBaseFacts ? 'phone' : 'scoped' };
+      answers.push(a);
+      return a;
+    },
+    screen: () => Promise.resolve(null),
+    scrollback: () => Promise.resolve(null)
+  });
+  const mod = spLoad(routesFile, id, { ...AR_STUBS, 'main/pocket/routes': { createPocketRoutes: fake } });
+  checked(id);
+  if (mod === null || typeof mod.createDeviceRoutes !== 'function') {
+    if (mod !== null) fail(id, `${rel(routesFile)} exports no createDeviceRoutes to drive (D31)`);
+    return undefined;
+  }
+  try {
+    const rows = { phone: { scope: undefined }, held: { scope: spScope('read-write') }, low: { scope: spScope('read') } };
+    const routes = mod.createDeviceRoutes({ facts: spBaseFacts, device: (phoneId) => rows[phoneId] ?? null, served: () => [...DS_LEVELS['read-write']] });
+    const q = new URLSearchParams('show=all');
+    answers.length = 0;
+    const phone = routes.sessions(q, 'phone');
+    checked(id, 3);
+    if (phone !== answers[0] || Object.prototype.hasOwnProperty.call(phone ?? {}, 'level')) fail(id, `a phone's sessions answer is ${J(phone)}; it is the phone composer's own object, untouched, with no level, so a phone is answered byte for byte as before (build/p378/SPEC.md D31, row P1)`);
+    for (const [who, want] of [['held', 'read-write'], ['low', 'read']]) {
+      answers.length = 0;
+      const got = routes.sessions(q, who);
+      const keys = got === null || typeof got !== 'object' ? [] : Object.keys(got);
+      checked(id);
+      if (got === null || got.level !== want || keys[keys.length - 1] !== 'level') fail(id, `a ${want} device's sessions answer is ${J(got)}; it carries level ${J(want)}, its stored scope's, as its LAST key, an optional key appended (build/p378/SPEC.md D31, row H7)`);
+    }
+  } catch (err) {
+    fail(id, `createDeviceRoutes threw when driven for the level: ${err instanceof Error ? err.message : String(err)}`);
+  }
+  return undefined;
+}
+
+/** A PocketFacts whose every member is a function answering nothing, for driving device-routes.ts. */
+const spBaseFacts = new Proxy({}, { get: (_t, k) => (k === 'emptyLine' ? '' : typeof k === 'string' ? () => [] : undefined) });
+
+// ---- SP10, every subtraction by the hashed text ---------------------------------------------
+
+function sp10SubtractionRule() {
+  const id = 'SP10';
+  const pairing = spFile(AR_PAIRING, id, SP_OWNER.invite);
+  if (pairing === null) return;
+  const fn = oneFunction(pairing, 'isPocketSubtraction');
+  checked(id);
+  if (fn === null) {
+    fail(id, `${rel(pairing)} declares no single isPocketSubtraction (D15)`);
+    return;
+  }
+  // Every return that can answer true compares the canonical texts.
+  for (const ret of ownReturnsOf(fn)) {
+    const e = ret.expression === undefined ? undefined : bare(ret.expression);
+    checked(id);
+    if (e === undefined || e.kind === ts.SyntaxKind.FalseKeyword) continue;
+    const isCompare = ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken && [e.left, e.right].every((s) => ts.isCallExpression(bare(s)) && calleeName(bare(s)) === 'canonicalPocketText');
+    // A helper of pairing.ts that itself answers only by that comparison is read through, once.
+    const helper = ts.isCallExpression(e) && ts.isIdentifier(e.expression) ? oneFunction(pairing, e.expression.text) : null;
+    const helperOk = helper !== null && ownReturnsOf(helper).every((r) => {
+      const h = r.expression === undefined ? undefined : bare(r.expression);
+      return h !== undefined && (h.kind === ts.SyntaxKind.FalseKeyword || (ts.isBinaryExpression(h) && h.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken && [h.left, h.right].every((s) => ts.isCallExpression(bare(s)) && calleeName(bare(s)) === 'canonicalPocketText')));
+    });
+    if (!isCompare && !helperOk) fail(id, `${where(pairing, ret)}: isPocketSubtraction answers ${J(squash(e.getText()).slice(0, 100))}; every answer that can be true is canonicalPocketText(<before less one thing>) === canonicalPocketText(after), so a hashed field can never move under a narrowing unseen (build/p378/SPEC.md D15)`);
+  }
+  // DRIVEN.
+  const mod = spLoad(pairing, id);
+  if (mod === null || typeof mod.isPocketSubtraction !== 'function') {
+    if (mod !== null) fail(id, `${rel(pairing)} exports no isPocketSubtraction to drive (D15)`);
+    return;
+  }
+  const base = JSON.parse(J(DS_FIELDS));
+  const phoneA = base.phones[0];
+  const heldOf = (scope) => ({ ...base.phones[1], pushToken: '', pushEnvironment: '', scope });
+  const at = (phones, invites, extra = {}) => ({ ...base, phones, invites, ...extra });
+  const rw = heldOf(spScope('read-write'));
+  const lowered = heldOf(spScope('read'));
+  const keptRoutes = heldOf({ ...spScope('read-write'), level: 'read' });
+  const two = spInvite({ id: 'f'.repeat(32), secret: Buffer.from('p378-second-one!').toString('base64url') });
+  const cases = [
+    ['one phone gone', at([phoneA, rw], []), at([rw], []), true],
+    ['alerts switched off', at([phoneA], [], { pushAlerts: true }), at([phoneA], [], { pushAlerts: false }), true],
+    ['one invite gone', at([phoneA], [spInvite()]), at([phoneA], []), true],
+    ['a held device lowered to read, its routes narrowed', at([phoneA, rw], []), at([phoneA, lowered], []), true],
+    ['a held device raised to read and write', at([phoneA, lowered], []), at([phoneA, rw], []), false],
+    ['an invite added', at([phoneA], []), at([phoneA], [spInvite()]), false],
+    ['a held device added', at([phoneA], []), at([phoneA, lowered], []), false],
+    ['a lowering that keeps its read-and-write routes', at([phoneA, rw], []), at([phoneA, keptRoutes], []), false],
+    ['a lowering that also renames the device', at([phoneA, rw], []), at([phoneA, { ...lowered, label: 'Renamed' }], []), false],
+    ['two invites gone at once', at([phoneA], [spInvite(), two]), at([phoneA], []), false],
+    ['an invite gone and another field moved', at([phoneA], [spInvite()]), at([phoneA], [], { bindAtLaunch: false }), false]
+  ];
+  for (const [what, before, after, want] of cases) {
+    checked(id);
+    try {
+      const got = mod.isPocketSubtraction(before, after);
+      if (got !== want) fail(id, `isPocketSubtraction answers ${String(got)} for ${what}; it answers ${String(want)}: a subtraction is one thing taken away with every other hashed fact equal, and a raise, an invite added or a device added waits for a press (build/p378/SPEC.md D15, rows A9, A11)`);
+    } catch (err) {
+      fail(id, `isPocketSubtraction threw for ${what}: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+}
+
+/** SP1 to SP10, each the one function that reads it. */
+const P378_RULE_RUNS = [
+  ['SP1', sp1HashRule], ['SP2', sp2FulfilRule], ['SP3', sp3SecretRule], ['SP4', sp4InfosRule], ['SP5', sp5TimerRule],
+  ['SP6', sp6RemoveRule], ['SP7', sp7ListenerRule], ['SP8', sp8CapRule], ['SP9', sp9LevelRule], ['SP10', sp10SubtractionRule]
+];
+
+/** SP1 to SP10, then a red for any rule that checked nothing. */
+async function p378Rules() {
+  for (const [id, run] of P378_RULE_RUNS) {
+    try {
+      await run();
+    } catch (err) {
+      fail(id, `the rule could not be read: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+  for (const id of SP_RULE_IDS) if (checks.get(id) === 0 && failures.get(id).length === 0) fail(id, 'the rule checked nothing, so it proves nothing (build/p378/SPEC.md §8.2)');
+}
+
+/**
+ * EACH SP RULE'S OWN SELF-TEST (build/p378/SPEC.md §8.2: "asked again over an
+ * in-memory copy with its rule broken (red on its own id beside an unedited
+ * control)"). Phase 377's shape: each plant breaks one clause through
+ * {@link OVERLAY}, the rule runs again over the broken source, and it must go
+ * red on a finding of its own; a plant whose text is not in its file exactly
+ * once is red under its rule. Beside them, each rule's CONTROL plants a
+ * comment in a file the rule reads and must stay GREEN. ablation:p313 breaks
+ * the same clauses on disk and sets P313_NO_SELF_TEST=1 there.
+ */
+const P378_SELF_TESTS = [
+  { rule: 'SP1', what: 'the invites row emitted for a door with none', file: AR_PAIRING, from: "    if (key === 'invites' && (fields.invites ?? []).length === 0) continue;\n", to: '' },
+  { rule: 'SP1', what: 'the invite’s secret hashed with its slot', file: AR_PAIRING, from: "  return ['invite-v1', invite.id, invite.project, invite.name, invite.level, [...invite.routes], invite.agent, invite.end];", to: "  return ['invite-v1', invite.id, invite.project, invite.name, invite.level, [...invite.routes], invite.agent, invite.end, (invite as { secret?: string }).secret ?? null];" },
+  { rule: 'SP1', control: true, what: 'a comment above the omission', file: AR_PAIRING, from: "    if (key === 'invites' && (fields.invites ?? []).length === 0) continue;\n", to: "    // a control comment\n    if (key === 'invites' && (fields.invites ?? []).length === 0) continue;\n" },
+  { rule: 'SP2', what: 'the join recorded without re-reading the record on file', file: AR_PAIRING, from: '  if (row === undefined || row.hash !== pocketExecutionHash(before)) return null;\n  const summary = describePocketDoor(after);\n  const record: ConfirmRecord = {\n    id: POCKET_CONFIRM_RECORD_KEY,\n    hash: summary.hash,\n    algorithm: summary.algorithm,\n    at: now,', to: '  const summary = describePocketDoor(after);\n  const record: ConfirmRecord = {\n    id: POCKET_CONFIRM_RECORD_KEY,\n    hash: summary.hash,\n    algorithm: summary.algorithm,\n    at: now,' },
+  { rule: 'SP2', what: 'a device at read and write accepted by the join', file: AR_PAIRING, from: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];", to: '  const want = [invite.project, scope.level, POCKET_DEVICE_AGENT, [...invite.routes], invite.id];' },
+  { rule: 'SP2', what: 'the store written before the join is recorded', file: SP_INVITES, from: '    const now = this.deps.now();\n    const record = fulfilPocketDoor(before, after, hashed, device, now);', to: '    const now = this.deps.now();\n    if (!this.deps.writeStore({ ...store, phones: [...store.phones, device] })) return REFUSED;\n    const record = fulfilPocketDoor(before, after, hashed, device, now);' },
+  { rule: 'SP2', what: 'an await on the join’s path', file: SP_INVITES, from: '  private join(invite: PocketStoredInvite, presented: PocketPresentation, challenge: string): PocketPairAnswer {\n', to: '  private async join(invite: PocketStoredInvite, presented: PocketPresentation, challenge: string): Promise<PocketPairAnswer> {\n    await Promise.resolve();\n' },
+  { rule: 'SP2', control: true, what: 'a comment in the join’s writer', file: AR_PAIRING, from: '  if (!isPocketFulfilment(before, after, invite, device)) return null;\n', to: '  // a control comment\n  if (!isPocketFulfilment(before, after, invite, device)) return null;\n' },
+  { rule: 'SP3', what: 'a log line naming the link', file: SP_INVITES, from: '    const link = joinLinkOf(stored, fields, this.deps.identity(), pin);\n', to: '    const link = joinLinkOf(stored, fields, this.deps.identity(), pin);\n    pocketLog.info(`made a link: ${link}`);\n' },
+  { rule: 'SP3', what: 'the secret read for none of its four uses', file: SP_INVITES, from: '      const dead = (this.deps.store()?.invites ?? []).filter((i) => !inviteAlive(i, now));', to: '      const dead = (this.deps.store()?.invites ?? []).filter((i) => !inviteAlive(i, now) && i.secret.length > 0);' },
+  { rule: 'SP3', what: 'Copy link answering the link to the renderer', file: SP_CONTRACT, from: "'sharing:copyInviteLink': { req: [invite: string]; res: boolean };", to: "'sharing:copyInviteLink': { req: [invite: string]; res: { link: string } };" },
+  { rule: 'SP3', control: true, what: 'a comment in the sharing contract', file: SP_CONTRACT, from: "'sharing:copyInviteLink': { req: [invite: string]; res: boolean };", to: "// a control comment\n  'sharing:copyInviteLink': { req: [invite: string]; res: boolean };" },
+  { rule: 'SP4', what: 'one pair of infos for the phone and the link', file: SP_CRYPTO, from: "export const SHARE_PAIRING_INFOS: PocketPairingInfos = Object.freeze({\n  seal: 'tortie-share-pair-v1',\n  challenge: 'tortie-share-challenge-v1'\n});", to: 'export const SHARE_PAIRING_INFOS: PocketPairingInfos = PHONE_PAIRING_INFOS;' },
+  { rule: 'SP4', what: 'the phone’s infos imported into the invite under the share’s name', file: SP_INVITES, from: 'import {\n  SHARE_PAIRING_INFOS,\n', to: 'import {\n  PHONE_PAIRING_INFOS as SHARE_PAIRING_INFOS,\n' },
+  { rule: 'SP4', control: true, what: 'a comment above the share’s infos', file: SP_CRYPTO, from: 'export const SHARE_PAIRING_INFOS: PocketPairingInfos = Object.freeze({', to: '// a control comment\nexport const SHARE_PAIRING_INFOS: PocketPairingInfos = Object.freeze({' },
+  { rule: 'SP5', what: 'the door’s timer returning un-armed while something is alive', file: AR_IPC, from: '        this.windowTimer = null;\n        this.sweepInvites();\n        this.postWindow();\n        this.armDoorTimer();', to: '        this.windowTimer = null;\n        if (this.certlessOpen()) return;\n        this.sweepInvites();\n        this.postWindow();\n        this.armDoorTimer();' },
+  { rule: 'SP5', what: 'an open window posted with no deadline', file: AR_IPC, from: '    else updatePocketDoor({ windowOpen: true, windowUntil: until });', to: '    else updatePocketDoor({ windowOpen: true });' },
+  { rule: 'SP5', what: 'the door process ignoring its own deadline at the handshake', file: AR_LISTENER, from: "      if (!windowOpen || deadlinePassed()) {\n        refuseSocket(tlsSocket, 'no-certificate');", to: "      if (!windowOpen) {\n        refuseSocket(tlsSocket, 'no-certificate');" },
+  { rule: 'SP5', control: true, what: 'a comment in the timer’s callback', file: AR_IPC, from: '        this.sweepInvites();\n        this.postWindow();\n        this.armDoorTimer();', to: '        // a control comment\n        this.sweepInvites();\n        this.postWindow();\n        this.armDoorTimer();' },
+  { rule: 'SP6', what: 'Remove forgetting the door when no phone is left, an invite open or not', file: AR_IPC, from: '      if (kept.length === 0 && invitesLeft === 0) forgetPocketDoor();', to: '      if (kept.length === 0) forgetPocketDoor();' },
+  { rule: 'SP6', what: 'Remove narrowing only while a phone or a Mac remains', file: AR_IPC, from: 'wasConfirmed && (kept.length > 0 || invitesLeft > 0) && narrowPocketDoor(before, this.fields()) !== null;', to: 'wasConfirmed && kept.length > 0 && narrowPocketDoor(before, this.fields()) !== null;' },
+  { rule: 'SP6', control: true, what: 'a comment in removePhone', file: AR_IPC, from: '      if (kept.length === 0 && invitesLeft === 0) forgetPocketDoor();', to: '      // a control comment\n      if (kept.length === 0 && invitesLeft === 0) forgetPocketDoor();' },
+  { rule: 'SP7', what: 'a certificate-less over-cap body drained', file: AR_LISTENER, from: 'const body = await readCapped(req, bodyCapOf(route), state.channel === null);', to: 'const body = await readCapped(req, bodyCapOf(route), false);' },
+  { rule: 'SP7', what: 'a certificate-less socket kept alive', file: AR_LISTENER, from: "      res.shouldKeepAlive = false;\n      res.once('finish', () => tlsSocket.destroySoon());\n", to: '' },
+  { rule: 'SP7', what: 'a second request on a certificate-less socket read', file: AR_LISTENER, from: '      if (state.channel === null && state.requests > 1) {', to: '      if (state.channel === null && state.requests > 2) {' },
+  { rule: 'SP7', control: true, what: 'a comment above the capped read', file: AR_LISTENER, from: '    const body = await readCapped(req, bodyCapOf(route), state.channel === null);', to: '    // a control comment\n    const body = await readCapped(req, bodyCapOf(route), state.channel === null);' },
+  { rule: 'SP8', what: 'allow’s cap counting the phones alone', file: AR_PAIRING, from: '    if (next.phones.length + (next.invites ?? []).length > DOOR_PINS_MAX) {', to: '    if (next.phones.length > DOOR_PINS_MAX) {' },
+  { rule: 'SP8', control: true, what: 'a comment above allow’s cap', file: AR_PAIRING, from: '    if (next.phones.length + (next.invites ?? []).length > DOOR_PINS_MAX) {', to: '    // a control comment\n    if (next.phones.length + (next.invites ?? []).length > DOOR_PINS_MAX) {' },
+  { rule: 'SP9', what: 'a level on a phone’s sessions answer', file: DS_ROUTES, from: '      return answer === null || level === null ? answer : { ...answer, level };', to: "      return answer === null ? answer : { ...answer, level: level ?? 'read' };" },
+  { rule: 'SP9', what: 'the level read from the request', file: DS_ROUTES, from: '      const level = levelOf(phoneId);', to: "      const level = query.get('level') as 'read' | 'read-write' | null;" },
+  { rule: 'SP9', control: true, what: 'a comment in the sessions member', file: DS_ROUTES, from: '      const level = levelOf(phoneId);', to: '      // a control comment\n      const level = levelOf(phoneId);' },
+  { rule: 'SP10', what: 'a lowering no longer a subtraction', file: AR_PAIRING, from: '  if (lowered.length === 1 && after.phones.length === before.phones.length) {', to: '  if (lowered.length === 1 && after.phones.length === before.phones.length && false) {' },
+  { rule: 'SP10', what: 'one invite gone answered true without the hashed text', file: AR_PAIRING, from: '    return (\n      canonicalPocketText({ ...before, invites: openBefore.filter((i) => i.id !== closedId) }) ===\n      canonicalPocketText(after)\n    );', to: '    return true;' },
+  { rule: 'SP10', control: true, what: 'a comment in isPocketSubtraction', file: AR_PAIRING, from: '  if (lowered.length === 1 && after.phones.length === before.phones.length) {', to: '  // a control comment\n  if (lowered.length === 1 && after.phones.length === before.phones.length) {' }
+];
+
+/** What the Phase 378 self-test proved, printed above the rule table. */
+const p378SelfTestLines = [];
+
+async function p378SelfTest() {
+  if (process.env['P313_NO_SELF_TEST'] === '1') {
+    p378SelfTestLines.push('self-test skipped: P313_NO_SELF_TEST=1, which ablation:p313 sets for the read gate inside its clone');
+    return;
+  }
+  const runs = new Map(P378_RULE_RUNS);
+  const covered = new Set();
+  const controlled = new Set();
+  for (const plant of P378_SELF_TESTS) {
+    const run = runs.get(plant.rule);
+    checked(plant.rule);
+    const text = existsSync(plant.file) ? readFileSync(plant.file, 'utf8') : null;
+    const count = text === null ? 0 : text.split(plant.from).length - 1;
+    if (run === undefined || count !== 1) {
+      fail(plant.rule, `the self-test's ${plant.control === true ? 'control' : 'plant'} "${plant.what}" found its text ${String(count)} time(s) in ${rel(plant.file)}; it names it exactly once. Re-point it at the clause it reads, or ${plant.rule}'s Phase 378 self-test proves nothing (build/p378/SPEC.md §8.2)`);
+      continue;
+    }
+    const keptFailures = new Map([...failures].map(([k, v]) => [k, [...v]]));
+    const keptChecks = new Map(checks);
+    OVERLAY.set(plant.file, text.replace(plant.from, () => plant.to));
+    overlayParsed.clear();
+    let threw = null;
+    try {
+      await run();
+    } catch (err) {
+      threw = err instanceof Error ? err.message : String(err);
+    }
+    const own = failures.get(plant.rule).slice(keptFailures.get(plant.rule).length);
+    const counted = own.filter((f) => !P348_NOT_A_FINDING.test(f));
+    OVERLAY.clear();
+    overlayParsed.clear();
+    for (const [k, v] of keptFailures) failures.set(k, v);
+    for (const [k, v] of keptChecks) checks.set(k, v);
+    checked(plant.rule);
+    if (plant.control === true) {
+      controlled.add(plant.rule);
+      if (threw !== null || own.length > 0) fail(plant.rule, `the self-test's control planted ${plant.what} in ${rel(plant.file)}, which breaks no clause, and ${plant.rule} went red (${(threw ?? own[0]).slice(0, 120)}); a rule reads its clause, never the bytes around it (build/p378/SPEC.md §8.2)`);
+      else p378SelfTestLines.push(`self-test ${plant.rule}: control, ${plant.what} → green, as it must be`);
+      continue;
+    }
+    covered.add(plant.rule);
+    if (threw !== null) {
+      fail(plant.rule, `the self-test planted ${plant.what} in ${rel(plant.file)} and ${plant.rule} threw (${threw.slice(0, 120)}) rather than reading it; a rule answers a broken source with a finding (build/p378/SPEC.md §8.2)`);
+    } else if (counted.length === 0) {
+      fail(plant.rule, `the self-test planted ${plant.what} in ${rel(plant.file)} and ${plant.rule} stayed green, so it cannot see the clause it exists for (build/p378/SPEC.md §8.2)`);
+    } else {
+      p378SelfTestLines.push(`self-test ${plant.rule}: ${plant.what} → red, as it must be (${counted[0].slice(0, 90)}${counted[0].length > 90 ? '…' : ''})`);
+    }
+  }
+  for (const id of SP_RULE_IDS) {
+    if (!covered.has(id)) fail(id, `the Phase 378 self-test plants nothing under ${id}; every SP rule is shown red on its own clause (build/p378/SPEC.md §8.2)`);
+    if (!controlled.has(id)) fail(id, `the Phase 378 self-test plants no control under ${id}; every SP rule is shown green beside an unedited control (build/p378/SPEC.md §8.2)`);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // The run
 // ---------------------------------------------------------------------------
 
@@ -21588,7 +22883,12 @@ const PHASES = [
   // Four of its rules drive functions in memory, so it is awaited.
   ['a device has its own limits', p377Rules, 'DS1'],
   // Then each DS rule is shown red on its own clause, beside a control.
-  ['the Phase 377 self-test', p377SelfTest, 'DS1']
+  ['the Phase 377 self-test', p377SelfTest, 'DS1'],
+  // PHASE 378, a Mac joins a shared project by a link (build/p378/SPEC.md
+  // §8.2). Five of its rules drive functions in memory, so it is awaited.
+  ['a Mac joins a shared project by a link', p378Rules, 'SP1'],
+  // Then each SP rule is shown red on its own clause, beside a control.
+  ['the Phase 378 self-test', p378SelfTest, 'SP1']
 ];
 
 for (const [name, run, onError] of PHASES) {
@@ -21599,7 +22899,7 @@ for (const [name, run, onError] of PHASES) {
   }
 }
 
-for (const line of [...p348SelfTestLines, ...p349SelfTestLines, ...p350SelfTestLines, ...p377SelfTestLines]) process.stdout.write(`  ${line}\n`);
+for (const line of [...p348SelfTestLines, ...p349SelfTestLines, ...p350SelfTestLines, ...p377SelfTestLines, ...p378SelfTestLines]) process.stdout.write(`  ${line}\n`);
 let red = 0;
 let total = 0;
 for (const [id, owner, title] of RULES) {

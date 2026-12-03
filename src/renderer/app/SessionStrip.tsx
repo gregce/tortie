@@ -16,6 +16,19 @@
  * Everything else here is as it was: tabs reorder by pointer drag within the
  * strip, single tabs dragged into the terminal split it, and the overflow
  * chevron opens a native menu of every surface (src/renderer/app/split/).
+ *
+ * PHASE 378 (build/p378/SPEC.md D32, D40). Two things.
+ *  - THE MARK IN HIS SESSION'S HEADER. When a Mac that joined one of his
+ *    folders types into one of his sessions, the session's header says who and
+ *    when, `<label> wrote 18:31`, beside the status. A session cannot tell who
+ *    wrote to it, so the header tells him and nothing tells the agent. ONE
+ *    component, `WroteMark`, exported from here for all three headers: this
+ *    strip's tab, the identity strip of the right-hand list
+ *    (./TerminalRegion.tsx) and a split's header (./split/SplitSurface.tsx).
+ *    Main keeps the mark for the run and pushes it; a relaunch forgets it.
+ *  - A TAB ON A PROJECT THIS MAC JOINED offers no new session: the + and its
+ *    options are not drawn there, because a session of a shared project starts
+ *    on his Mac or not at all. The sessions position control stays.
  */
 
 import React, {
@@ -66,13 +79,61 @@ import { useProjectSurfaces } from './surfaces';
 // Phase 181. The compact usage meter, at the control end of this band.
 import { StripUsageMeter } from './StripUsageMeter';
 import { useTermFocused } from './term-focus';
+// Phase 378. The header mark, and whether the tab's project was joined.
+import { isSharedProject, useSharing } from '../state/sharing-slice';
+import { wroteMark } from '../sharing/sharing-copy';
+import '../sharing/sharing.css';
+
+// ---------------------------------------------------------------------------
+// Phase 378: who wrote to this session from another Mac, and when (D40)
+// ---------------------------------------------------------------------------
+
+/**
+ * `<label> wrote 18:31`: the last write a joined Mac landed in this session,
+ * or nothing. One component for every header that names a session; see this
+ * file's header for the three that draw it.
+ */
+export function WroteMark({
+  sessionId,
+  className
+}: {
+  sessionId: string;
+  /** Extra class for the surface's own placement. Never for colour. */
+  className?: string;
+}): React.JSX.Element | null {
+  const mark = useSharing((s) => s.wrote[sessionId]);
+  return <WroteMarkView sessionId={sessionId} mark={mark} {...(className === undefined ? {} : { className })} />;
+}
+
+/** The mark as drawn, from main's fact alone (the surfaces test renders this). */
+export function WroteMarkView({
+  sessionId,
+  mark,
+  className
+}: {
+  sessionId: string;
+  mark: { label: string; at: number } | undefined;
+  className?: string;
+}): React.JSX.Element | null {
+  if (mark === undefined) return null;
+  const words = wroteMark(mark.label, mark.at);
+  return (
+    <span
+      className={className === undefined ? 'wrote-mark' : `wrote-mark ${className}`}
+      data-wrote-session={sessionId}
+      title={words}
+    >
+      {words}
+    </span>
+  );
+}
 
 // ---------------------------------------------------------------------------
 // Shared: quick-create split button (＋ opens ⌘T; ˅ native quick-create menu,
 // every registry agent — src/renderer/app/new-session-menu.ts)
 // ---------------------------------------------------------------------------
 
-function NewSessionSplitButton(): React.JSX.Element {
+function NewSessionSplitButton({ offersNew }: { offersNew: boolean }): React.JSX.Element {
   const setCreateOpen = useApp((s) => s.setCreateOpen);
   const openQuickCreateMenu = useQuickCreateMenu();
 
@@ -82,24 +143,29 @@ function NewSessionSplitButton(): React.JSX.Element {
           (./SessionsPositionButton.tsx), so the way back exists in BOTH
           orientations rather than only in the View menu. */}
       <SessionsPositionButton />
-      <button
-        type="button"
-        className="icon-btn strip-new-main"
-        aria-label={`New session (${keyDisplay('session.new')})`}
-        title={`New session (${keyDisplay('session.new')})`}
-        onClick={() => setCreateOpen(true)}
-      >
-        <Codicon name="add" size="lg" />
-      </button>
-      <button
-        type="button"
-        className="icon-btn strip-new-menu"
-        aria-label="New session options"
-        title="New session options"
-        onClick={(e) => openQuickCreateMenu(e.currentTarget)}
-      >
-        <Codicon name="chevron-down" size="md" />
-      </button>
+      {/* PHASE 378 (D32). A project this Mac joined starts no session here. */}
+      {offersNew ? (
+        <>
+          <button
+            type="button"
+            className="icon-btn strip-new-main"
+            aria-label={`New session (${keyDisplay('session.new')})`}
+            title={`New session (${keyDisplay('session.new')})`}
+            onClick={() => setCreateOpen(true)}
+          >
+            <Codicon name="add" size="lg" />
+          </button>
+          <button
+            type="button"
+            className="icon-btn strip-new-menu"
+            aria-label="New session options"
+            title="New session options"
+            onClick={(e) => openQuickCreateMenu(e.currentTarget)}
+          >
+            <Codicon name="chevron-down" size="md" />
+          </button>
+        </>
+      ) : null}
     </div>
   );
 }
@@ -202,6 +268,8 @@ function SessionTab({
       {/* Phase 141: same word, same slot, one component. */}
       <ResumeVerb session={session} handback={handback} status={status} />
       <ResumeMark session={session} />
+      {/* Phase 378 (D40): who wrote to it from another Mac, beside the status. */}
+      <WroteMark sessionId={session.id} className="stab-wrote" />
       <span className={`dot dot-${visual.dot}`} />
       {status === 'restorable' ? <SavedMark className="stab-saved" /> : null}
       <EndSessionButton session={session} ended={ended} className="stab-close" />
@@ -345,7 +413,8 @@ function SessionTabStrip({
   projectPath,
   activeSurface,
   activeLeafId,
-  termFocused
+  termFocused,
+  offersNew
 }: {
   surfaces: Surface[];
   sessionsById: Map<string, Session>;
@@ -353,6 +422,8 @@ function SessionTabStrip({
   activeSurface: Surface | null;
   activeLeafId: string;
   termFocused: boolean;
+  /** False on a project this Mac joined: no session starts from here (D32). */
+  offersNew: boolean;
 }): React.JSX.Element {
   const setMenu = useApp((s) => s.setMenu);
   const selectLeaf = useLayout((s) => s.selectLeaf);
@@ -564,7 +635,7 @@ function SessionTabStrip({
           chevron above one sooner rather than two providers' numbers running
           into each other. ./StripUsageMeter.tsx measures the reservation. */}
       <StripUsageMeter headerRef={headerRef} listRef={listRef} />
-      <NewSessionSplitButton />
+      <NewSessionSplitButton offersNew={offersNew} />
     </div>
   );
 }
@@ -589,6 +660,7 @@ export function SessionStrip(): React.JSX.Element | null {
       activeSurface={activeSurface}
       activeLeafId={activeLeafId}
       termFocused={termFocused}
+      offersNew={!isSharedProject(project)}
     />
   );
 }

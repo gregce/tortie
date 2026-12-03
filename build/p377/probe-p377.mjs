@@ -1155,7 +1155,11 @@ app.whenReady().then(() => {
     if ((row.pushToken ?? '') !== '' || (row.pushEnvironment ?? '') !== '') return fail(3, 'the device carries a push token');
     const moved = {};
     for (const [k, v] of Object.entries(row)) if (k !== 'scope') moved[k] = v;
-    moved.scope = { project: scope.project, level: scope.level, agent: 'claude' };
+    // Since Phase 378 a stored scope holds five keys (build/p378/SPEC.md D2):
+    // the level's own route list, sorted, and the invite it joined through, here
+    // a made-up one; a three-key scope is dropped whole on read.
+    const LEVEL_ROUTES = { read: ['blocked', 'session', 'turns', 'sessions', 'screen', 'scrollback'], 'read-write': ['blocked', 'session', 'turns', 'sessions', 'screen', 'scrollback', 'choose', 'say', 'keys', 'paste'] };
+    moved.scope = { project: scope.project, level: scope.level, agent: 'claude', routes: [...LEVEL_ROUTES[scope.level]].sort(), invite: '0377037703770377037703770377abcd' };
     store.phones = phones.filter((p) => !(p && p.id === id));
     store.scopedPhones = [...scoped.filter((p) => !(p && p.id === id)), moved];
     const sealed = safeStorage.encryptString(PREFIX + JSON.stringify(store)).toString('base64');

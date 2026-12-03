@@ -18,6 +18,8 @@
 
 import { useEffect } from 'react';
 import { keyDisplay } from '@shared/keymap';
+import { isSharedMachineId } from '@shared/shared-projects';
+import { NO_NEW_SESSION_HERE } from '../sharing/sharing-copy';
 import { useApp } from '../state/store';
 import { useLayout } from '../state/layout';
 import type { NavDir } from '../state/layout';
@@ -517,6 +519,10 @@ export function useKeyboardMap(): void {
           if (s.sessionSheet !== null) return;
           if (s.projects.length === 0) {
             s.toast('info', `Open a project first (${keyDisplay('project.open')})`);
+          } else if (isSharedMachineId(s.projects.find((p) => p.id === s.activeProjectId)?.machineId)) {
+            // PHASE 378 (build/p378/SPEC.md D32), as the menu row says it:
+            // a joined project's sessions start on the Mac that shared it.
+            s.toast('info', NO_NEW_SESSION_HERE);
           } else if (s.bootBlock === null) {
             s.setCreateOpen(true);
           }

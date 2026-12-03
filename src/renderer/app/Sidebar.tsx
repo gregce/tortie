@@ -36,6 +36,7 @@
  */
 
 import React, { useMemo, useRef } from 'react';
+import { isSharedMachineId } from '@shared/shared-projects';
 import { localPathOf, targetOfProject } from '@shared/workspace-target';
 import { liveChromeGeometry, useApp } from '../state/store';
 import {
@@ -324,6 +325,8 @@ export function Sidebar(): React.JSX.Element {
     () => projects.find((p) => p.id === activeProjectId) ?? null,
     [projects, activeProjectId]
   );
+  /** PHASE 378 (D32). A tab another Mac shared: no view but the Explorer reads anything. */
+  const shared = isSharedMachineId(project?.machineId);
 
   // One status source for the whole sidebar: the SCM store's list feeds the
   // tree's decorations (null → the tree fetches for itself, e.g. non-repo).
@@ -423,7 +426,13 @@ export function Sidebar(): React.JSX.Element {
           still 36px and nothing under it moved. App.tsx draws the 48px column
           instead whenever this row is not drawn. */}
       {activityRow ? <ActivityBar variant="row" /> : null}
-      {view === 'scm' ? (
+      {shared && view !== 'explorer' ? (
+        // PHASE 378 (build/p378/SPEC.md D32). A project another Mac shared has
+        // no folder here: Source Control, Search, Context and Architecture
+        // each read one, so for such a tab they draw nothing and ask nothing.
+        // The Explorer guards itself (tree/FilesSection.tsx).
+        <div className="sidebar-view" data-view={view} tabIndex={-1} />
+      ) : view === 'scm' ? (
         <div className="sidebar-view" data-view="scm" tabIndex={-1}>
           {/* Band: ⎇ branch · ↑↓ ahead/behind · refresh ([h:36], S3A). */}
           <BranchHeaderLazy />

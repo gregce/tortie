@@ -20,8 +20,11 @@
  *     the paired phones' client-key pins, the public name and port, whether a
  *     window is open, and since Phase 333.12 (build/p33312/SPEC.md §5.8, D7)
  *     the served set, the routes of this build a person allowed, on the start
- *     and on every change. The process hands main a parsed, bounded request
- *     (`./door/wire.ts`) and never a raw byte stream.
+ *     and on every change. Since Phase 378 (build/p378/SPEC.md D12) an open
+ *     window carries its own deadline, `windowUntil`, which the process holds
+ *     itself, so a message from main that is late never stretches the window.
+ *     The process hands main a parsed, bounded request (`./door/wire.ts`) and
+ *     never a raw byte stream.
  *  3. **Refusal 7 by instance.** Every process has a generation, and main
  *     keeps the admission of each. A request is answered only if its
  *     generation's door has not begun to stop, asked with nothing awaited
@@ -134,6 +137,12 @@ export interface DoorStartInput {
   readonly publicHost: { readonly name: string; readonly port: number };
   readonly pins: readonly DoorPin[];
   readonly windowOpen: boolean;
+  /**
+   * The epoch millisecond certificate-less admission ends, held by the door
+   * process itself (Phase 378, build/p378/SPEC.md D12), posted beside an open
+   * window; absent, the door holds no deadline of its own.
+   */
+  readonly windowUntil?: number;
   /**
    * The routes the door answers (Phase 333.12, D7): this build's routes a
    * person allowed. REQUIRED, and posted in the start message, which the door
@@ -344,6 +353,7 @@ export class PocketDoor {
       pins: [...input.pins],
       host: { name: input.publicHost.name, port: input.publicHost.port },
       windowOpen: input.windowOpen,
+      ...(input.windowUntil === undefined ? {} : { windowUntil: input.windowUntil }),
       routes: [...input.routes]
     });
     let deadline: ReturnType<typeof setTimeout> | undefined;
@@ -399,13 +409,22 @@ export class PocketDoor {
   /**
    * The pins, the window or (Phase 333.12, D7) the served set moved. A socket
    * whose key is no longer pinned is cut; a new served set cuts nothing, and
-   * every later request is asked against it.
+   * every later request is asked against it. Phase 378 (D12): the window's own
+   * deadline rides beside the window, and only beside it.
    */
-  update(update: { pins?: readonly DoorPin[]; windowOpen?: boolean; routes?: readonly PocketRouteId[] }): void {
+  update(update: {
+    pins?: readonly DoorPin[];
+    windowOpen?: boolean;
+    windowUntil?: number;
+    routes?: readonly PocketRouteId[];
+  }): void {
     if (this.shuttingDown) return;
-    const message: { kind: 'update'; pins?: DoorPin[]; windowOpen?: boolean; routes?: PocketRouteId[] } = { kind: 'update' };
+    const message: { kind: 'update'; pins?: DoorPin[]; windowOpen?: boolean; windowUntil?: number; routes?: PocketRouteId[] } = {
+      kind: 'update'
+    };
     if (update.pins !== undefined) message.pins = [...update.pins];
     if (update.windowOpen !== undefined) message.windowOpen = update.windowOpen;
+    if (update.windowOpen !== undefined && update.windowUntil !== undefined) message.windowUntil = update.windowUntil;
     if (update.routes !== undefined) message.routes = [...update.routes];
     this.post(message);
   }
@@ -634,12 +653,13 @@ export async function startPocketDoor(input: DoorStartInput): Promise<DoorStartR
 }
 
 /**
- * The pins, the window or (Phase 333.12, D7) the served set moved. Nothing
- * happens when no door is open.
+ * The pins, the window (since Phase 378 with its own deadline, D12) or (Phase
+ * 333.12, D7) the served set moved. Nothing happens when no door is open.
  */
 export function updatePocketDoor(update: {
   pins?: readonly DoorPin[];
   windowOpen?: boolean;
+  windowUntil?: number;
   routes?: readonly PocketRouteId[];
 }): void {
   current?.update(update);

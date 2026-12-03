@@ -24,9 +24,17 @@
  * ripgrep on this Mac, so its names are read over the link by one call and
  * handed to the same worker, which ADOPTS them instead of enumerating. The
  * palette still opens on the keystroke and the read lands into it afterwards.
+ *
+ * PHASE 378 (build/p378/SPEC.md D32). A project another Mac SHARED (its
+ * machine id begins `share:`) is a tab with no folder here: the door it came
+ * through lets this Mac read sessions, never files. So it is no root of the
+ * palette's, asked FIRST in `targetsFor`, the one place every root comes from:
+ * nothing is warmed, ranked or read over a link for it, and with it in front
+ * the palette lists nothing and says nothing about where its files are.
  */
 
 import { create } from 'zustand';
+import { isSharedMachineId } from '@shared/shared-projects';
 import type {
   InstalledGmuxApi,
   MachineFileListMode,
@@ -186,11 +194,13 @@ function clearPoll(): void {
  */
 function targetsFor(allProjects: boolean): WorkspaceTarget[] {
   const app = useApp.getState();
-  const active = targetOfProject(app.activeProject());
+  // PHASE 378 (D32). A shared tab's folder is on another Mac and no root here.
+  const rooted = (t: WorkspaceTarget | null): t is WorkspaceTarget =>
+    t !== null && !isSharedMachineId(t.machineId);
+  const activeTarget = targetOfProject(app.activeProject());
+  const active = rooted(activeTarget) ? activeTarget : null;
   if (!allProjects) return active === null ? [] : [active];
-  const ordered = app.projects
-    .map((p) => targetOfProject(p))
-    .filter((t): t is WorkspaceTarget => t !== null);
+  const ordered = app.projects.map((p) => targetOfProject(p)).filter(rooted);
   if (active === null) return ordered;
   const activeKey = rootKeyOf(active);
   return [active, ...ordered.filter((t) => rootKeyOf(t) !== activeKey)];
@@ -222,6 +232,8 @@ function machineOfActiveProject(): { machineId: string; label: string } | null {
   const app = useApp.getState();
   const target = targetOfProject(app.activeProject());
   if (target === null || isLocalTarget(target)) return null;
+  // PHASE 378 (D32). A shared tab has no files anywhere the palette reads.
+  if (isSharedMachineId(target.machineId)) return null;
   return {
     machineId: target.machineId,
     label: machineLabelFor(app.machineStates, target.machineId)

@@ -38,6 +38,7 @@
 import type { CellWidthTable } from './cell-widths';
 import type { MachineColor } from './machines';
 import type { PathDoorAnswer } from './path-doors';
+import type { SharedLevel } from './shared-projects';
 import type { TerminalSize } from './terminal-size';
 
 /** Which agent (if any) a session runs. Plain shells are first-class. */
@@ -481,6 +482,18 @@ export interface SessionMachine {
    * the bytes rather than from this number.
    */
   conversationSyncedAt?: number | null;
+  /**
+   * APPENDED (Phase 378). Present exactly when this "machine" is another Mac's
+   * door that this Mac JOINED by a link (`id` begins `share:`), and absent on
+   * every machine this Mac signs in to.
+   *
+   * `level` is what the owner's last sessions answer said this Mac may do
+   * (`read`, or `read-write` once he raised it in his Settings), and null before
+   * one answered. A shared session is never restored, never ended and never
+   * started from this Mac; the pane reads and writes it through the owner's door
+   * (build/p378/SPEC.md D30, D31).
+   */
+  shared?: { level: SharedLevel | null };
 }
 
 /**

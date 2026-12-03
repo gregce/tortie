@@ -46,7 +46,14 @@
  *       in the branch for rows on this Mac (D7, the fix round); `nextCell`
  *       declared once, in src/shared/cells.ts, and `clusterCells` asks it;
  *       src/main/screen/{cells,cell-widths}.ts absent; no
- *       `@xterm/addon-unicode*` in package.json or anywhere under src/
+ *       `@xterm/addon-unicode*` in package.json or anywhere under src/.
+ *       ONE NAMED EXCEPTION since Phase 378 (build/p378/SPEC.md D35): the
+ *       shared pane (src/renderer/sharing/SharedPane.tsx) makes one terminal
+ *       that draws another Mac's door grid, and hands it the imported
+ *       `DOOR_GRID_WIDTHS`, declared once in src/renderer/sharing/
+ *       grid-stream.ts as the very literal `clusterCells` defaults to,
+ *       because the door's composer cut the grid with that table and a shared
+ *       session's row names none
  *   T4  Copy bounded by the width: `drawnSelectionText` declared once, reading
  *       rows to the terminal's `cols` and ending each line at its last
  *       non-blank cell, and called by `snapshotSelection`, `copySelection` and
@@ -200,6 +207,8 @@ const F = Object.freeze({
   dragSelect: 'src/renderer/terminal/scroll/drag-select.ts',
   sharedCells: 'src/shared/cells.ts',
   sharedWidths: 'src/shared/cell-widths.ts',
+  sharedPane: 'src/renderer/sharing/SharedPane.tsx',
+  gridStream: 'src/renderer/sharing/grid-stream.ts',
   oldCells: 'src/main/screen/cells.ts',
   oldWidths: 'src/main/screen/cell-widths.ts',
   pkg: 'package.json',
@@ -1634,6 +1643,51 @@ const FROM_SESSION_ROW = {
   node: (n) => ts.isPropertyAccessExpression(n) && n.name.text === 'cellWidths'
 };
 
+/**
+ * PHASE 378 (build/p378/SPEC.md D35), THE ONE TERMINAL WHOSE TABLE IS NOT ITS
+ * SESSION ROW'S. The shared pane draws another Mac's door grid, which the door's
+ * composer cut with `clusterCells`' own default table whatever tmux that Mac
+ * runs; a shared session's row names no table, because no tmux on this Mac draws
+ * it. So the shared pane hands `registerTmuxWidths(` exactly the imported name
+ * `DOOR_GRID_WIDTHS`, never a local of that name, and `./grid-stream` declares it
+ * ONCE as the very string literal `clusterCells` defaults to in
+ * src/shared/cells.ts. Any other file, any other value, a second such terminal,
+ * or a declaration that drifts from the composer's default, is red (the Phase
+ * 378 integrator's widening, each clause with its ablation below).
+ */
+function isDoorGridRegistration(tree, m) {
+  if (m.rel !== F.sharedPane) return false;
+  const arg = peel(m.registration.arguments[1]);
+  if (arg === undefined || !ts.isIdentifier(arg) || arg.text !== 'DOOR_GRID_WIDTHS') return false;
+  if (resolveLocal(arg)?.kind !== 'import') return false;
+  const from = importedFrom(tree, sourceOf(tree, m.rel), 'DOOR_GRID_WIDTHS');
+  return from !== null && from.sf.fileName === F.gridStream && from.name === 'DOOR_GRID_WIDTHS';
+}
+
+/** The findings that hold the door grid's table to the composer's own (see isDoorGridRegistration). */
+function doorGridTableFindings(tree) {
+  const out = [];
+  const grid = sourceOf(tree, F.gridStream);
+  const decls = grid === null ? [] : nodesUnder(grid).filter((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === 'DOOR_GRID_WIDTHS');
+  let table = null;
+  if (decls.length !== 1) out.push(`${F.gridStream} declares DOOR_GRID_WIDTHS ${String(decls.length)} time(s), not once`);
+  else {
+    const init = peel(decls[0].initializer);
+    if (init === undefined || !ts.isStringLiteralLike(init)) out.push(`${at(decls[0])}: DOOR_GRID_WIDTHS is not a string literal, so the shared pane's table is not the composer's`);
+    else table = init;
+  }
+  const cells = sourceOf(tree, F.sharedCells);
+  const cluster = cells === null ? undefined : functionsNamed(cells, 'clusterCells')[0];
+  const param = cluster?.parameters?.find((p) => ts.isIdentifier(p.name) && p.name.text === 'table');
+  const fallback = param?.initializer === undefined ? undefined : peel(param.initializer);
+  if (fallback === undefined || !ts.isStringLiteralLike(fallback)) {
+    out.push(`${F.sharedCells}: clusterCells names no default table, so the table the door's composer cuts a row with cannot be read`);
+  } else if (table !== null && fallback.text !== table.text) {
+    out.push(`${at(table)}: DOOR_GRID_WIDTHS is '${table.text}', and the door's composer cuts every row with clusterCells' default '${fallback.text}', so a shared session is drawn with another table than it was cut with (D35)`);
+  }
+  return out;
+}
+
 const DEPENDENCY_FIELDS = ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'];
 const UNICODE_ADDON = '@xterm/addon-unicode';
 
@@ -1691,6 +1745,7 @@ function t3(tree) {
   for (const rel of TERMINAL_FILES) {
     if (!made.some((m) => m.rel === rel)) out.push(`${rel} makes no new Terminal(, so one of the three terminals is not where the rule reads it`);
   }
+  let doorGrid = 0;
   for (const m of made) {
     const opts = optionsOf(m.node);
     const proposed = opts === null ? null : propertyNamed(opts, 'allowProposedApi');
@@ -1701,7 +1756,8 @@ function t3(tree) {
     else if (m.registration.arguments.length < 2 || isNullish(m.registration.arguments[1])) {
       out.push(`${at(m.registration)}: registerTmuxWidths( is handed no table, which keeps xterm's Unicode 6`);
     } else if (!tracesBack(m.registration.arguments[1], FROM_SESSION_ROW)) {
-      out.push(`${at(m.registration)}: the table registerTmuxWidths( is handed is not the session row's cellWidths on every path`);
+      if (isDoorGridRegistration(tree, m)) doorGrid += 1;
+      else out.push(`${at(m.registration)}: the table registerTmuxWidths( is handed is not the session row's cellWidths on every path`);
     } else {
       const fixed = literalOnPath(m.registration.arguments[1]);
       if (fixed !== null) {
@@ -1709,6 +1765,9 @@ function t3(tree) {
       }
     }
   }
+  // Phase 378 (D35): the shared pane's one terminal, held to the composer's own table.
+  if (doorGrid > 1) out.push(`${F.sharedPane} hands DOOR_GRID_WIDTHS to ${String(doorGrid)} terminals; the shared pane makes one`);
+  if (doorGrid > 0) out.push(...doorGridTableFindings(tree));
   const core = sourceOf(tree, F.core);
   if (core !== null && callsUnder(core, 'localCellWidths').length === 0) {
     out.push(`${F.core} never reads this Mac's table (localCellWidths()), so no session row carries one and every terminal keeps Unicode 6`);
@@ -2620,7 +2679,32 @@ const ABLATIONS = {
       let p = set?.parent;
       while (p !== undefined && !(ts.isIfStatement(p) && nodesUnder(p.expression).some((n) => ts.isIdentifier(n) && n.text === 'LOCAL_MACHINE'))) p = p.parent;
       return p === undefined ? null : replaceNode(text, p.expression, 'true');
-    })]
+    })],
+    // Phase 378 (D35): the shared pane's one terminal is held to the door composer's own table.
+    ['the shared pane hands a literal table', (tree) => edit(tree, F.sharedPane, (text, sf) => {
+      const c = callsUnder(sf, 'registerTmuxWidths')[0];
+      return c === undefined || c.arguments[1] === undefined ? null : replaceNode(text, c.arguments[1], "'3.6a'");
+    })],
+    ['the shared pane hands a local named DOOR_GRID_WIDTHS', (tree) => edit(tree, F.sharedPane, (text, sf) => {
+      const s = callStatement(sf, 'registerTmuxWidths');
+      return s === null ? null : splice(text, s.getStart(), s.getStart(), "const DOOR_GRID_WIDTHS = '3.6a' as const;\n    ");
+    })],
+    ['the door grid declared with another table than the composer cuts with', (tree) => edit(tree, F.gridStream, (text, sf) => {
+      const d = nodesUnder(sf).find((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === 'DOOR_GRID_WIDTHS');
+      return d?.initializer === undefined ? null : replaceNode(text, d.initializer, "'3.6a'");
+    })],
+    ["the composer's default table moved away from the door grid's", (tree) => edit(tree, F.sharedCells, (text, sf) => {
+      const fn = functionsNamed(sf, 'clusterCells')[0];
+      const p = fn?.parameters?.find((x) => ts.isIdentifier(x.name) && x.name.text === 'table');
+      return p?.initializer === undefined ? null : replaceNode(text, p.initializer, "'3.6a'");
+    })],
+    ["the local pane handed the shared pane's table", (tree) => edit(tree, F.pane, (text, sf) => {
+      const c = callsUnder(sf, 'registerTmuxWidths')[0];
+      return c === undefined || c.arguments[1] === undefined
+        ? null
+        : `import { DOOR_GRID_WIDTHS } from '../sharing/grid-stream';\n${replaceNode(text, c.arguments[1], 'DOOR_GRID_WIDTHS')}`;
+    })],
+    ['a second terminal in the shared pane handed the door grid', (tree) => appendTo(tree, F.sharedPane, 'export function selfTestSecondGrid(): void {\n  const second = new Terminal({ allowProposedApi: true });\n  registerTmuxWidths(second, DOOR_GRID_WIDTHS);\n}')]
   ],
   T4: [
     ['put term.getSelection() back in copySelection', (tree) => edit(tree, F.capture, (text, sf) => {
@@ -2923,7 +3007,9 @@ const CONTROLS = {
       const own = activations.filter((a) => a.getSourceFile().fileName === F.widths);
       return own.length === 0 ? null : applyEdits(text, own.map((a) => editOf(a.right, `(${nodeText(a.right)} as string)`)));
     })],
-    ['cellWidths named in a comment and a type of core.ts', (tree) => appendTo(tree, F.core, '// { ...remoteRow, cellWidths: widths } is never built (D7).\nexport interface SelfTestRowShape {\n  cellWidths?: string;\n}')]
+    ['cellWidths named in a comment and a type of core.ts', (tree) => appendTo(tree, F.core, '// { ...remoteRow, cellWidths: widths } is never built (D7).\nexport interface SelfTestRowShape {\n  cellWidths?: string;\n}')],
+    // Phase 378 (D35): the door grid's table named in a comment of the local pane is no registration.
+    ["the door grid's table named in a comment of the local pane", (tree) => appendTo(tree, F.pane, "// registerTmuxWidths(term, DOOR_GRID_WIDTHS) is the shared pane's alone (D35).")]
   ],
   T4: [
     ['getSelectionPosition() read again in capture/index.ts', (tree) => appendTo(tree, F.capture, "export function selfTestPosition(t: { getSelectionPosition(): unknown }): unknown {\n  return t.getSelectionPosition();\n}")],

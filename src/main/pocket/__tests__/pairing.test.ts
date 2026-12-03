@@ -404,10 +404,36 @@ describe('the hash covers exactly the fields that decide what the door answers',
     expect(text).not.toContain('"port"');
     expect(text).not.toContain('address');
     // Every key of the fields is a row: a field that fell out of NORMALIZE
-    // would be a key missing here.
+    // would be a key missing here. MOVED BY PHASE 378 (build/p378/SPEC.md D4):
+    // but `invites`, whose row is OMITTED while no invite is open, so a door
+    // with none hashes byte for byte as it shipped; with one open it is a row.
     for (const key of Object.keys(EMPTY_POCKET_FIELDS)) {
+      if (key === 'invites') continue;
       expect(rows.some(([k]) => k === key), key).toBe(true);
     }
+    expect(rows.some(([k]) => k === 'invites')).toBe(false);
+    const invite = {
+      id: 'a'.repeat(32),
+      project: '/Users/someone/p1',
+      name: 'p1',
+      level: 'read' as const,
+      routes: ['blocked', 'screen', 'scrollback', 'session', 'sessions', 'turns'] as const,
+      agent: 'claude' as const,
+      end: Date.UTC(2027, 0, 15, 21, 2)
+    };
+    const open = JSON.parse(canonicalPocketText({ ...BASE, invites: [invite] }).split('\n')[1] ?? '[]') as [string, unknown][];
+    expect(open.map(([k]) => k)).toEqual([
+      'id',
+      'bindAtLaunch',
+      'funnelProgram',
+      'invites',
+      'phones',
+      'publicName',
+      'publicPort',
+      'pushAlerts',
+      'routes',
+      'tailnet'
+    ]);
   });
 
   it('moves when any execution bearing field moves', () => {

@@ -737,13 +737,24 @@ const HELPER = 'electron-run.mjs';
  * scope planted by a scratch app the probe writes (`--use-mock-keychain`),
  * every probed registry row but the stand-ins hidden and `agents:list` read
  * back, and every stand-in ended by pid in its `finally`.
+ * PHASE 378 RAISED IT BY ONE (198 TO 199), for build/p378/probe-p378.mjs
+ * (`probe:p378`), a project shared by a link from one scratch Tortie to a
+ * second: the parent's Electron FIRST (`P378_PARENT_CHECKOUT`, required), then
+ * TWO copies of HEAD AT ONCE (research 148 §7), owner and joiner, each through
+ * the helper with a profile path that is not a prefix of the other's, its own
+ * HOME and ZDOTDIR with HISTFILE=/dev/null, TMPDIR, TMUX_TMPDIR and socket
+ * gmux-p378o… or gmux-p378j…, each named as its `tmuxSocket` on its last
+ * launch, the link handed in as an `open-url` event emitted in main and never
+ * through LaunchServices, every probed registry row but the stand-ins hidden
+ * and `agents:list` read back, and every stand-in ended by pid in its
+ * `finally`.
  *
  * RAISE IT WHEN YOU ADD ONE, in the same commit, and that is not optional
  * bookkeeping. Adding a probe cannot turn this gate red, so a floor left where
  * it was is a floor that would let the probe you just added be deleted again in
  * silence, which is the drift this constant replaced a hand list to stop.
  */
-const HELPER_USER_FLOOR = 198;
+const HELPER_USER_FLOOR = 199;
 
 /**
  * This file is not a helper user, and it reads as one to its own scanner.

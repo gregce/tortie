@@ -23,6 +23,12 @@
  * are Title Case because that is what every other native menu in the app
  * uses (and what macOS expects); the BUTTONS on the empty state stay in
  * sentence case, which is DESIGN.md §7's rule for buttons.
+ *
+ * PHASE 378 (build/p378/SPEC.md §9, D27). The fifth way: Join a Shared
+ * Project…, after Clone, in the File menu's order too. It opens the join sheet
+ * with an empty field for a link he pastes, and sends nothing by itself. It is
+ * feature detected on the bridge's `sharing` member as Clone is on its own
+ * channel, so a preload without it keeps the + as it was.
  */
 
 import { keyDisplay } from '@shared/keymap';
@@ -31,6 +37,19 @@ import { OPEN_REMOTE_FOLDER_MENU_ITEM } from '../machines/project-tab';
 import { menuGlyph } from '../icons';
 import type { MenuSpec } from '../state/store';
 import { useApp } from '../state/store';
+import { gmuxBridge } from '../bridge';
+import { openJoinSheet } from '../state/sharing-slice';
+import { MENU_JOIN_SHARED_PROJECT } from '../sharing/sharing-copy';
+
+/**
+ * The join verb, or undefined on a preload with no `sharing` member, which is
+ * the shape `cloneAction()` has for a preload with no `projects:clone`.
+ */
+export function joinSharedAction(): (() => void) | undefined {
+  const sharing = gmuxBridge()?.sharing;
+  if (sharing === undefined || sharing === null) return undefined;
+  return openJoinSheet;
+}
 
 /**
  * Items for the + menu. `canCreate` false (an older preload with no
@@ -87,6 +106,13 @@ export function projectMenuItems(canCreate: boolean): MenuSpec['items'] {
       ...menuGlyph('repo-clone'),
       run: clone
     });
+  }
+  // PHASE 378. After Clone, as File lists it. NO MARK, argued: the closed
+  // table (@shared/menu-codicons) holds no picture for a link or a share, and
+  // borrowing one would put another verb's picture on this row.
+  const join = joinSharedAction();
+  if (join !== undefined) {
+    items.push({ label: MENU_JOIN_SHARED_PROJECT, run: join });
   }
   return items;
 }

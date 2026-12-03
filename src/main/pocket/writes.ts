@@ -105,7 +105,12 @@
  *     {@link KEYS_LOG_QUIET_MS}, because a phone typing ten writes a second
  *     would otherwise rotate the diagnosis log out in about twenty minutes.
  *     Every other outcome of every verb is logged every time. The ledger, not
- *     the log, is the record of the writes.
+ *     the log, is the record of the writes. Since Phase 378
+ *     (build/p378/SPEC.md D40), a session write answered `done` is then told
+ *     to the host's optional `wrote`, once, with the session and the device,
+ *     nothing awaited and a throw swallowed, so his session's header can say
+ *     which Mac wrote and when; nothing is said to the agent, the answer is
+ *     the recorded one, and a refusal, a replay or a start tells nothing.
  *
  * ## What this module never does
  *
@@ -273,6 +278,15 @@ export interface PocketWriteDeps {
    */
   device(phoneId: string): PocketWriteDevice;
   now?(): number;
+  /**
+   * PHASE 378 (build/p378/SPEC.md D40): told, AFTER THE ACT, that a session
+   * write answered `done`, with the session and the device that signed it, so
+   * the host can mark his session's header with who wrote and when. Called
+   * once, with nothing awaited, and never for a refusal, a failure, a replay
+   * or a start. The host decides what a phone's `done` means (nothing); a
+   * throw here never touches the answer. OPTIONAL: absent, nothing is told.
+   */
+  wrote?(session: string, phoneId: string): void;
 }
 
 /**
@@ -1263,6 +1277,16 @@ export function createPocketWriteHandler(deps: PocketWriteDeps): PocketWriteHand
       // STEP 7. One log line: the verb and the outcome word, and the session id.
       // Phase 337 (D43): a `done` keys write only once per session per quiet minute.
       logWrite(verb, done.outcome, session, pending.at, keysLoggedAt);
+      // PHASE 378 (D40): a write that landed is told to the host, after the
+      // act and its record, with nothing awaited. The answer is already the
+      // recorded one, and a throw from the host never replaces it.
+      if (done.outcome === 'done') {
+        try {
+          deps.wrote?.(session, verifiedPhone);
+        } catch {
+          // The mark is the host's; the answer that acted stands.
+        }
+      }
       return { status: 200, body: answer, acted: true };
     } finally {
       phonesInFlight.delete(verifiedPhone);
