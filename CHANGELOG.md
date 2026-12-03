@@ -8,7 +8,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ### Added
 
-- Share a project's Claude Code sessions with another Mac: Share Project… makes a link good for 24 hours, the first Mac to open it can read those sessions, and once you set that Mac to Read and write in Settings, Shared Projects, it can type into them too. Your Mac needs the phone door on ([`52545d27`](https://github.com/gregce/tortie/commit/52545d27))
+- Share a project's Claude Code sessions with another Mac: Share Project… makes a link good for 24 hours, the first Mac to open it can read those sessions, and once you set that Mac to Read and write in Settings, Shared Projects, it can type into them too. It uses the same connection as your iPhone, so turn that on in Settings, Phone first ([`52545d27`](https://github.com/gregce/tortie/commit/52545d27)), ([`b7ed8aac`](https://github.com/gregce/tortie/commit/b7ed8aac))
 
 ## 0.118.0 (2026-11-25)
 
