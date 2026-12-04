@@ -38,6 +38,12 @@
  * (`SharedSendKeysResult.sentence`, `src/main/sharing/keys.ts`), and the
  * folder command's answers, which agents read (`src/main/sharing/command.ts`).
  * The surfaces test reads main's spellings of those against §6 as text.
+ *
+ * PHASE 378.2 APPENDS THE CONNECTION'S THREE WORDS (build/p3782/SPEC.md D9),
+ * at the end, and takes away Phase 378's two for a door that was off, which
+ * sent a person to Settings, Phone: the share surfaces now turn the connection
+ * on where they are. No word of the share surfaces' own names the phone page
+ * (`conformance:pocket` RA3); the one sentence says the iPhone shares it.
  */
 
 import type { SharedFlavor, SharedLevel } from '@shared/shared-projects';
@@ -99,9 +105,9 @@ export const BTN_DONE = 'Done';
  * Phone page's confirm block uses for the same thing.
  */
 export const DISCLOSE_DETAILS = 'Details';
-/** Share and the Settings page when the phone door is not on (D6, D45, Q6). */
-export const NEEDS_DOOR = 'Turn on the door in Phone first.';
-export const BTN_OPEN_PHONE = 'Open Phone';
+// Phase 378's two words for a door that is off, `Turn on the door in Phone
+// first.` and `Open Phone`, are gone: since Phase 378.2 the share surfaces
+// turn the connection on where they are (the block at the end of this file).
 /**
  * File then Share Project… with no project on this Mac in front of him. The
  * row cannot know the active tab (main builds it), so it answers rather than
@@ -400,3 +406,23 @@ export const builderKeysTitle = (name: string): string => `Builder keys for ${na
 export const BUILDER_KEYS_CAP = 'Sixteen keys is the most Tortie sends.';
 /** The picker's commit in the builder scope: it keeps the names ticked, so unticking one removes it. */
 export const BTN_SAVE = 'Save';
+
+// ===========================================================================
+// PHASE 378.2 — the connection, turned on where you are (build/p3782/SPEC.md
+// D5, D9). Appended; nothing above moves. Drawn by
+// src/renderer/settings/phone/Connection.tsx alone, on the share sheet and on
+// Settings, Shared Projects, while the door is off. The steps under them are
+// the Phone page's own (their words are phone/steps.ts's and main's), and so
+// is the confirm block, whose words stay main's because its Allow records them.
+// ===========================================================================
+
+/** Settings' row over the steps, and its switch's accessible name. */
+export const CONNECTION_LABEL = 'Let other Macs reach this Mac';
+/**
+ * THE ONE SENTENCE (his "I want to keep Phone", mechanism 4): sharing and the
+ * iPhone ride one connection, so turning it off in Phone stops sharing too.
+ * Declared here once and drawn at one place in Connection.tsx, once per face.
+ */
+export const CONNECTION_SAME = 'Your iPhone uses the same connection.';
+/** The share sheet's press while the connection is off: the Phone switch's own on press. */
+export const BTN_TURN_ON = 'Turn on';

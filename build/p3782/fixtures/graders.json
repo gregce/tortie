@@ -1,0 +1,8538 @@
+{
+ "about": "probe:p3782 grader fixtures (build/p3782/probe-p3782.mjs --grader-self-test): one honest reading per arm, model readings from build/p3782/SPEC.md (§0.1's parent shapes, D2's rail, §5's words); broken readings each red on the clause it names alone, readings that must still pass, and readings missing what an arm needs, which read UNREADABLE. Every path, name and number is made up.",
+ "readings": 165,
+ "honest": {
+  "RAIL": {
+   "parent": {
+    "at760": {
+     "inner": [
+      760,
+      532
+     ],
+     "nav": {
+      "w": 200,
+      "h": 532,
+      "clientHeight": 532,
+      "scrollHeight": 532
+     },
+     "rows": [
+      {
+       "text": "General",
+       "icon": "settings-gear",
+       "r": {
+        "x": 8,
+        "y": 12,
+        "w": 183,
+        "h": 32
+       },
+       "active": true,
+       "current": "page",
+       "group": null
+      },
+      {
+       "text": "Agents",
+       "icon": "hubot",
+       "r": {
+        "x": 8,
+        "y": 46,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Keyboard",
+       "icon": "keyboard",
+       "r": {
+        "x": 8,
+        "y": 80,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Launch defaults",
+       "icon": "rocket",
+       "r": {
+        "x": 8,
+        "y": 114,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "SpecStory",
+       "icon": "svg:1460",
+       "r": {
+        "x": 8,
+        "y": 148,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Appearance",
+       "icon": "symbol-color",
+       "r": {
+        "x": 8,
+        "y": 182,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Machines",
+       "icon": "vm",
+       "r": {
+        "x": 8,
+        "y": 216,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Catch Me Up",
+       "icon": "comment",
+       "r": {
+        "x": 8,
+        "y": 250,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Architecture",
+       "icon": "circuit-board",
+       "r": {
+        "x": 8,
+        "y": 284,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Phone",
+       "icon": "device-mobile",
+       "r": {
+        "x": 8,
+        "y": 318,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Shared Projects",
+       "icon": "organization",
+       "r": {
+        "x": 8,
+        "y": 352,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Diagnostics",
+       "icon": "output",
+       "r": {
+        "x": 8,
+        "y": 386,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      }
+     ],
+     "groups": [],
+     "roleGroups": 0
+    },
+    "at640": {
+     "inner": [
+      640,
+      452
+     ],
+     "nav": {
+      "w": 200,
+      "h": 452,
+      "clientHeight": 452,
+      "scrollHeight": 452
+     },
+     "rows": [
+      {
+       "text": "General",
+       "icon": "settings-gear",
+       "r": {
+        "x": 8,
+        "y": 12,
+        "w": 183,
+        "h": 32
+       },
+       "active": true,
+       "current": "page",
+       "group": null
+      },
+      {
+       "text": "Agents",
+       "icon": "hubot",
+       "r": {
+        "x": 8,
+        "y": 46,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Keyboard",
+       "icon": "keyboard",
+       "r": {
+        "x": 8,
+        "y": 80,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Launch defaults",
+       "icon": "rocket",
+       "r": {
+        "x": 8,
+        "y": 114,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "SpecStory",
+       "icon": "svg:1460",
+       "r": {
+        "x": 8,
+        "y": 148,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Appearance",
+       "icon": "symbol-color",
+       "r": {
+        "x": 8,
+        "y": 182,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Machines",
+       "icon": "vm",
+       "r": {
+        "x": 8,
+        "y": 216,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Catch Me Up",
+       "icon": "comment",
+       "r": {
+        "x": 8,
+        "y": 250,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Architecture",
+       "icon": "circuit-board",
+       "r": {
+        "x": 8,
+        "y": 284,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Phone",
+       "icon": "device-mobile",
+       "r": {
+        "x": 8,
+        "y": 318,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Shared Projects",
+       "icon": "organization",
+       "r": {
+        "x": 8,
+        "y": 352,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Diagnostics",
+       "icon": "output",
+       "r": {
+        "x": 8,
+        "y": 386,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      }
+     ],
+     "groups": [],
+     "roleGroups": 0
+    }
+   },
+   "head": {
+    "at760": {
+     "inner": [
+      760,
+      532
+     ],
+     "nav": {
+      "w": 200,
+      "h": 532,
+      "clientHeight": 532,
+      "scrollHeight": 532
+     },
+     "rows": [
+      {
+       "text": "General",
+       "icon": "settings-gear",
+       "r": {
+        "x": 8,
+        "y": 8,
+        "w": 183,
+        "h": 32
+       },
+       "active": true,
+       "current": "page",
+       "group": null
+      },
+      {
+       "text": "Agents",
+       "icon": "hubot",
+       "r": {
+        "x": 8,
+        "y": 42,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Keyboard",
+       "icon": "keyboard",
+       "r": {
+        "x": 8,
+        "y": 76,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Launch defaults",
+       "icon": "rocket",
+       "r": {
+        "x": 8,
+        "y": 110,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "SpecStory",
+       "icon": "svg:1460",
+       "r": {
+        "x": 8,
+        "y": 144,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Appearance",
+       "icon": "symbol-color",
+       "r": {
+        "x": 8,
+        "y": 178,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Catch Me Up",
+       "icon": "comment",
+       "r": {
+        "x": 8,
+        "y": 212,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Architecture",
+       "icon": "circuit-board",
+       "r": {
+        "x": 8,
+        "y": 246,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Phone",
+       "icon": "device-mobile",
+       "r": {
+        "x": 8,
+        "y": 280,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Machines",
+       "icon": "vm",
+       "r": {
+        "x": 8,
+        "y": 336,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": "remote-access"
+      },
+      {
+       "text": "Shared Projects",
+       "icon": "organization",
+       "r": {
+        "x": 8,
+        "y": 370,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": "remote-access"
+      },
+      {
+       "text": "Diagnostics",
+       "icon": "output",
+       "r": {
+        "x": 8,
+        "y": 408,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      }
+     ],
+     "groups": [
+      {
+       "id": "remote-access",
+       "role": "group",
+       "labelledBy": "set-nav-group-remote-access",
+       "label": "Remote Access",
+       "labelInside": true,
+       "labelR": {
+        "x": 8,
+        "y": 318,
+        "w": 183,
+        "h": 16
+       },
+       "r": {
+        "x": 8,
+        "y": 318,
+        "w": 183,
+        "h": 84
+       },
+       "rows": [
+        "Machines",
+        "Shared Projects"
+       ]
+      }
+     ],
+     "roleGroups": 1
+    },
+    "at640": {
+     "inner": [
+      640,
+      452
+     ],
+     "nav": {
+      "w": 200,
+      "h": 452,
+      "clientHeight": 452,
+      "scrollHeight": 452
+     },
+     "rows": [
+      {
+       "text": "General",
+       "icon": "settings-gear",
+       "r": {
+        "x": 8,
+        "y": 8,
+        "w": 183,
+        "h": 32
+       },
+       "active": true,
+       "current": "page",
+       "group": null
+      },
+      {
+       "text": "Agents",
+       "icon": "hubot",
+       "r": {
+        "x": 8,
+        "y": 42,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Keyboard",
+       "icon": "keyboard",
+       "r": {
+        "x": 8,
+        "y": 76,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Launch defaults",
+       "icon": "rocket",
+       "r": {
+        "x": 8,
+        "y": 110,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "SpecStory",
+       "icon": "svg:1460",
+       "r": {
+        "x": 8,
+        "y": 144,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Appearance",
+       "icon": "symbol-color",
+       "r": {
+        "x": 8,
+        "y": 178,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Catch Me Up",
+       "icon": "comment",
+       "r": {
+        "x": 8,
+        "y": 212,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Architecture",
+       "icon": "circuit-board",
+       "r": {
+        "x": 8,
+        "y": 246,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Phone",
+       "icon": "device-mobile",
+       "r": {
+        "x": 8,
+        "y": 280,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Machines",
+       "icon": "vm",
+       "r": {
+        "x": 8,
+        "y": 336,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": "remote-access"
+      },
+      {
+       "text": "Shared Projects",
+       "icon": "organization",
+       "r": {
+        "x": 8,
+        "y": 370,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": "remote-access"
+      },
+      {
+       "text": "Diagnostics",
+       "icon": "output",
+       "r": {
+        "x": 8,
+        "y": 408,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      }
+     ],
+     "groups": [
+      {
+       "id": "remote-access",
+       "role": "group",
+       "labelledBy": "set-nav-group-remote-access",
+       "label": "Remote Access",
+       "labelInside": true,
+       "labelR": {
+        "x": 8,
+        "y": 318,
+        "w": 183,
+        "h": 16
+       },
+       "r": {
+        "x": 8,
+        "y": 318,
+        "w": 183,
+        "h": 84
+       },
+       "rows": [
+        "Machines",
+        "Shared Projects"
+       ]
+      }
+     ],
+     "roleGroups": 1
+    },
+    "up": {
+     "from": "Machines",
+     "focused": true,
+     "before": "Machines",
+     "after": "Phone"
+    },
+    "down": {
+     "from": "Shared Projects",
+     "focused": true,
+     "before": "Shared Projects",
+     "after": "Diagnostics"
+    }
+   },
+   "stopped": []
+  },
+  "PAGES": {
+   "parent": {
+    "general": {
+     "a": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "General",
+      "words": [
+       "General",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "General"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     },
+     "b": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "General",
+      "words": [
+       "General",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "General"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     }
+    },
+    "agents": {
+     "a": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Agents",
+      "words": [
+       "Agents",
+       "Row",
+       "Open",
+       "Last",
+       "scanned",
+       "now"
+      ],
+      "count": 9,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Agents"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-caption#0": {
+        "r": {
+         "x": 37,
+         "y": 95,
+         "w": 140,
+         "h": 16
+        },
+        "t": "Last scanned now"
+       }
+      }
+     },
+     "b": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Agents",
+      "words": [
+       "Agents",
+       "Row",
+       "Open",
+       "Last",
+       "scanned",
+       "1",
+       "s",
+       "ago"
+      ],
+      "count": 9,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Agents"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-caption#0": {
+        "r": {
+         "x": 37,
+         "y": 95,
+         "w": 140,
+         "h": 16
+        },
+        "t": "Last scanned 1 s ago"
+       }
+      }
+     }
+    },
+    "keyboard": {
+     "a": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Keyboard",
+      "words": [
+       "Keyboard",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Keyboard"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     },
+     "b": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Keyboard",
+      "words": [
+       "Keyboard",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Keyboard"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     }
+    },
+    "launch-defaults": {
+     "a": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Launch defaults",
+      "words": [
+       "Launch",
+       "defaults",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Launch defaults"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     },
+     "b": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Launch defaults",
+      "words": [
+       "Launch",
+       "defaults",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Launch defaults"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     }
+    },
+    "specstory": {
+     "a": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "SpecStory",
+      "words": [
+       "SpecStory",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "SpecStory"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     },
+     "b": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "SpecStory",
+      "words": [
+       "SpecStory",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "SpecStory"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     }
+    },
+    "appearance": {
+     "a": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Appearance",
+      "words": [
+       "Appearance",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Appearance"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     },
+     "b": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Appearance",
+      "words": [
+       "Appearance",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Appearance"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     }
+    },
+    "machines": {
+     "a": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Machines",
+      "words": [
+       "Machines",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Machines"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     },
+     "b": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Machines",
+      "words": [
+       "Machines",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Machines"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     }
+    },
+    "project-line": {
+     "a": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Catch Me Up",
+      "words": [
+       "Catch",
+       "Me",
+       "Up",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Catch Me Up"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     },
+     "b": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Catch Me Up",
+      "words": [
+       "Catch",
+       "Me",
+       "Up",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Catch Me Up"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     }
+    },
+    "arch": {
+     "a": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Architecture",
+      "words": [
+       "Architecture",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Architecture"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     },
+     "b": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Architecture",
+      "words": [
+       "Architecture",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Architecture"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     }
+    },
+    "phone": {
+     "a": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Phone",
+      "words": [
+       "Phone",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Phone"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     },
+     "b": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Phone",
+      "words": [
+       "Phone",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Phone"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     }
+    },
+    "diagnostics": {
+     "a": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Diagnostics",
+      "words": [
+       "Diagnostics",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Diagnostics"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     },
+     "b": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "Diagnostics",
+      "words": [
+       "Diagnostics",
+       "Row",
+       "Open"
+      ],
+      "count": 8,
+      "els": {
+       "main.set-content#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 560,
+         "h": 532
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 300
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Diagnostics"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 64,
+         "w": 512,
+         "h": 60
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+        "r": {
+         "x": 25,
+         "y": 65,
+         "w": 510,
+         "h": 58
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 300,
+         "h": 38
+        },
+        "t": null
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 37,
+         "y": 75,
+         "w": 120,
+         "h": 18
+        },
+        "t": "Row"
+       },
+       "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 420,
+         "y": 80,
+         "w": 100,
+         "h": 28
+        },
+        "t": "Open",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     }
+    }
+   },
+   "head": {
+    "general": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "General",
+     "words": [
+      "General",
+      "Row",
+      "Open"
+     ],
+     "count": 8,
+     "els": {
+      "main.set-content#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 532
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 300
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "General"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 64,
+        "w": 512,
+        "h": 60
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+       "r": {
+        "x": 25,
+        "y": 65,
+        "w": 510,
+        "h": 58
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 300,
+        "h": 38
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 120,
+        "h": 18
+       },
+       "t": "Row"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 420,
+        "y": 80,
+        "w": 100,
+        "h": 28
+       },
+       "t": "Open",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    },
+    "agents": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "Agents",
+     "words": [
+      "Agents",
+      "Row",
+      "Open",
+      "Last",
+      "scanned",
+      "4",
+      "s",
+      "ago"
+     ],
+     "count": 9,
+     "els": {
+      "main.set-content#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 532
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 300
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Agents"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 64,
+        "w": 512,
+        "h": 60
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+       "r": {
+        "x": 25,
+        "y": 65,
+        "w": 510,
+        "h": 58
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 300,
+        "h": 38
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 120,
+        "h": 18
+       },
+       "t": "Row"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 420,
+        "y": 80,
+        "w": 100,
+        "h": 28
+       },
+       "t": "Open",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-caption#0": {
+       "r": {
+        "x": 37,
+        "y": 95,
+        "w": 140,
+        "h": 16
+       },
+       "t": "Last scanned 4 s ago"
+      }
+     }
+    },
+    "keyboard": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "Keyboard",
+     "words": [
+      "Keyboard",
+      "Row",
+      "Open"
+     ],
+     "count": 8,
+     "els": {
+      "main.set-content#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 532
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 300
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Keyboard"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 64,
+        "w": 512,
+        "h": 60
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+       "r": {
+        "x": 25,
+        "y": 65,
+        "w": 510,
+        "h": 58
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 300,
+        "h": 38
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 120,
+        "h": 18
+       },
+       "t": "Row"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 420,
+        "y": 80,
+        "w": 100,
+        "h": 28
+       },
+       "t": "Open",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    },
+    "launch-defaults": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "Launch defaults",
+     "words": [
+      "Launch",
+      "defaults",
+      "Row",
+      "Open"
+     ],
+     "count": 8,
+     "els": {
+      "main.set-content#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 532
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 300
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Launch defaults"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 64,
+        "w": 512,
+        "h": 60
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+       "r": {
+        "x": 25,
+        "y": 65,
+        "w": 510,
+        "h": 58
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 300,
+        "h": 38
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 120,
+        "h": 18
+       },
+       "t": "Row"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 420,
+        "y": 80,
+        "w": 100,
+        "h": 28
+       },
+       "t": "Open",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    },
+    "specstory": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "SpecStory",
+     "words": [
+      "SpecStory",
+      "Row",
+      "Open"
+     ],
+     "count": 8,
+     "els": {
+      "main.set-content#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 532
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 300
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "SpecStory"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 64,
+        "w": 512,
+        "h": 60
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+       "r": {
+        "x": 25,
+        "y": 65,
+        "w": 510,
+        "h": 58
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 300,
+        "h": 38
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 120,
+        "h": 18
+       },
+       "t": "Row"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 420,
+        "y": 80,
+        "w": 100,
+        "h": 28
+       },
+       "t": "Open",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    },
+    "appearance": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "Appearance",
+     "words": [
+      "Appearance",
+      "Row",
+      "Open"
+     ],
+     "count": 8,
+     "els": {
+      "main.set-content#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 532
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 300
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Appearance"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 64,
+        "w": 512,
+        "h": 60
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+       "r": {
+        "x": 25,
+        "y": 65,
+        "w": 510,
+        "h": 58
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 300,
+        "h": 38
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 120,
+        "h": 18
+       },
+       "t": "Row"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 420,
+        "y": 80,
+        "w": 100,
+        "h": 28
+       },
+       "t": "Open",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    },
+    "machines": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "Machines",
+     "words": [
+      "Machines",
+      "Row",
+      "Open"
+     ],
+     "count": 8,
+     "els": {
+      "main.set-content#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 532
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 300
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Machines"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 64,
+        "w": 512,
+        "h": 60
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+       "r": {
+        "x": 25,
+        "y": 65,
+        "w": 510,
+        "h": 58
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 300,
+        "h": 38
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 120,
+        "h": 18
+       },
+       "t": "Row"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 420,
+        "y": 80,
+        "w": 100,
+        "h": 28
+       },
+       "t": "Open",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    },
+    "project-line": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "Catch Me Up",
+     "words": [
+      "Catch",
+      "Me",
+      "Up",
+      "Row",
+      "Open"
+     ],
+     "count": 8,
+     "els": {
+      "main.set-content#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 532
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 300
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Catch Me Up"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 64,
+        "w": 512,
+        "h": 60
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+       "r": {
+        "x": 25,
+        "y": 65,
+        "w": 510,
+        "h": 58
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 300,
+        "h": 38
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 120,
+        "h": 18
+       },
+       "t": "Row"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 420,
+        "y": 80,
+        "w": 100,
+        "h": 28
+       },
+       "t": "Open",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    },
+    "arch": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "Architecture",
+     "words": [
+      "Architecture",
+      "Row",
+      "Open"
+     ],
+     "count": 8,
+     "els": {
+      "main.set-content#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 532
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 300
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Architecture"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 64,
+        "w": 512,
+        "h": 60
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+       "r": {
+        "x": 25,
+        "y": 65,
+        "w": 510,
+        "h": 58
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 300,
+        "h": 38
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 120,
+        "h": 18
+       },
+       "t": "Row"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 420,
+        "y": 80,
+        "w": 100,
+        "h": 28
+       },
+       "t": "Open",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    },
+    "phone": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "Phone",
+     "words": [
+      "Phone",
+      "Row",
+      "Open"
+     ],
+     "count": 8,
+     "els": {
+      "main.set-content#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 532
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 300
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Phone"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 64,
+        "w": 512,
+        "h": 60
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+       "r": {
+        "x": 25,
+        "y": 65,
+        "w": 510,
+        "h": 58
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 300,
+        "h": 38
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 120,
+        "h": 18
+       },
+       "t": "Row"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 420,
+        "y": 80,
+        "w": 100,
+        "h": 28
+       },
+       "t": "Open",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    },
+    "diagnostics": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "Diagnostics",
+     "words": [
+      "Diagnostics",
+      "Row",
+      "Open"
+     ],
+     "count": 8,
+     "els": {
+      "main.set-content#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 532
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 300
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Diagnostics"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 64,
+        "w": 512,
+        "h": 60
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0": {
+       "r": {
+        "x": 25,
+        "y": 65,
+        "w": 510,
+        "h": 58
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 300,
+        "h": 38
+       },
+       "t": null
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 37,
+        "y": 75,
+        "w": 120,
+        "h": 18
+       },
+       "t": "Row"
+      },
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 420,
+        "y": 80,
+        "w": 100,
+        "h": 28
+       },
+       "t": "Open",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    }
+   },
+   "shared": {
+    "parent": {
+     "title": {
+      "x": 24,
+      "y": 24,
+      "w": 512,
+      "h": 28
+     },
+     "glyph": {
+      "x": 24,
+      "y": 60,
+      "w": 512,
+      "h": 20
+     }
+    },
+    "head": {
+     "title": {
+      "x": 24,
+      "y": 24,
+      "w": 512,
+      "h": 28
+     },
+     "glyph": {
+      "x": 24,
+      "y": 60,
+      "w": 512,
+      "h": 20
+     }
+    }
+   },
+   "stopped": []
+  },
+  "PH": {
+   "parent": {
+    "rest": {
+     "inner": [
+      760,
+      2000
+     ],
+     "stage": "start",
+     "steps": [
+      {
+       "id": "tailscale",
+       "state": "installed"
+      },
+      {
+       "id": "publish",
+       "state": ""
+      },
+      {
+       "id": "pair",
+       "state": ""
+      }
+     ],
+     "confirm": false,
+     "allowReady": false,
+     "doorSwitch": {
+      "checked": "false",
+      "disabled": false
+     },
+     "landmarkKeys": {
+      "title": "section.phone-section#0 > h1.set-title#0",
+      "pairBlock": "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=start]#0",
+      "keyRow": null,
+      "alertsRow": null
+     },
+     "pads": {
+      "section.phone-section#0 > h1.set-title#0": {
+       "top": 0,
+       "left": 0
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=start]#0": {
+       "top": 0,
+       "left": 0
+      }
+     },
+     "els": {
+      "section.phone-section#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 600
+       },
+       "t": null
+      },
+      "section.phone-section#0 > h1.set-title#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Phone"
+      },
+      "section.phone-section#0 > div.set-card#0 > div.set-row.tall#0 > button.set-switch#0": {
+       "r": {
+        "x": 468,
+        "y": 54,
+        "w": 32,
+        "h": 18
+       },
+       "t": "",
+       "b": {
+        "checked": "false",
+        "label": "Let my phone reach this Mac",
+        "disabled": false
+       }
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1": {
+       "r": {
+        "x": 0,
+        "y": 116,
+        "w": 512,
+        "h": 150
+       },
+       "t": null
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=tailscale][data-phone-step-state=installed]#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+       "r": {
+        "x": 45,
+        "y": 128,
+        "w": 140,
+        "h": 18
+       },
+       "t": "Tailscale on this Mac"
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=publish][data-phone-step-state=]#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+       "r": {
+        "x": 45,
+        "y": 190,
+        "w": 110,
+        "h": 18
+       },
+       "t": "Publish this Mac"
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=start]#0": {
+       "r": {
+        "x": 45,
+        "y": 230,
+        "w": 450,
+        "h": 24
+       },
+       "t": null
+      }
+     }
+    },
+    "lines": {
+     "inner": [
+      760,
+      2000
+     ],
+     "stage": "ready",
+     "steps": [
+      {
+       "id": "tailscale",
+       "state": "ready"
+      },
+      {
+       "id": "publish",
+       "state": "confirm"
+      },
+      {
+       "id": "pair",
+       "state": ""
+      }
+     ],
+     "confirm": true,
+     "allowReady": true,
+     "doorSwitch": {
+      "checked": "true",
+      "disabled": false
+     },
+     "landmarkKeys": {
+      "title": "section.phone-section#0 > h1.set-title#0",
+      "pairBlock": "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0",
+      "keyRow": null,
+      "alertsRow": null
+     },
+     "pads": {
+      "section.phone-section#0 > h1.set-title#0": {
+       "top": 0,
+       "left": 0
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0": {
+       "top": 0,
+       "left": 0
+      }
+     },
+     "els": {
+      "section.phone-section#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 600
+       },
+       "t": null
+      },
+      "section.phone-section#0 > h1.set-title#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Phone"
+      },
+      "section.phone-section#0 > div.set-card#0 > div.set-row.tall#0 > button.set-switch.on#0": {
+       "r": {
+        "x": 468,
+        "y": 54,
+        "w": 32,
+        "h": 18
+       },
+       "t": "",
+       "b": {
+        "checked": "true",
+        "label": "Let my phone reach this Mac",
+        "disabled": false
+       }
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1": {
+       "r": {
+        "x": 0,
+        "y": 116,
+        "w": 512,
+        "h": 260
+       },
+       "t": null
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=tailscale][data-phone-step-state=ready]#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+       "r": {
+        "x": 45,
+        "y": 128,
+        "w": 140,
+        "h": 18
+       },
+       "t": "Tailscale on this Mac"
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=publish][data-phone-step-state=confirm]#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+       "r": {
+        "x": 45,
+        "y": 190,
+        "w": 110,
+        "h": 18
+       },
+       "t": "Publish this Mac"
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0": {
+       "r": {
+        "x": 45,
+        "y": 340,
+        "w": 450,
+        "h": 24
+       },
+       "t": null
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=publish][data-phone-step-state=confirm]#0 > div.phone-step-body#0 > div.phone-block.phone-confirm[data-phone-confirm][data-phone-confirm-face=whole]#0 > div.phone-confirm-head#0 > div.phone-confirm-actions.set-config-actions#0 > button.btn.btn-primary[data-phone-action=confirm-door]#0": {
+       "r": {
+        "x": 420,
+        "y": 230,
+        "w": 64,
+        "h": 28
+       },
+       "t": "Allow",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    },
+    "published": {
+     "inner": [
+      760,
+      2000
+     ],
+     "stage": "ready",
+     "steps": [
+      {
+       "id": "tailscale",
+       "state": "ready"
+      },
+      {
+       "id": "publish",
+       "state": "published"
+      },
+      {
+       "id": "pair",
+       "state": ""
+      }
+     ],
+     "confirm": false,
+     "allowReady": false,
+     "doorSwitch": {
+      "checked": "true",
+      "disabled": false
+     },
+     "landmarkKeys": {
+      "title": "section.phone-section#0 > h1.set-title#0",
+      "pairBlock": "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0",
+      "keyRow": null,
+      "alertsRow": null
+     },
+     "pads": {
+      "section.phone-section#0 > h1.set-title#0": {
+       "top": 0,
+       "left": 0
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0": {
+       "top": 0,
+       "left": 0
+      }
+     },
+     "els": {
+      "section.phone-section#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 600
+       },
+       "t": null
+      },
+      "section.phone-section#0 > h1.set-title#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Phone"
+      },
+      "section.phone-section#0 > div.set-card#0 > div.set-row.tall#0 > button.set-switch.on#0": {
+       "r": {
+        "x": 468,
+        "y": 54,
+        "w": 32,
+        "h": 18
+       },
+       "t": "",
+       "b": {
+        "checked": "true",
+        "label": "Let my phone reach this Mac",
+        "disabled": false
+       }
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1": {
+       "r": {
+        "x": 0,
+        "y": 116,
+        "w": 512,
+        "h": 150
+       },
+       "t": null
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=tailscale][data-phone-step-state=ready]#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+       "r": {
+        "x": 45,
+        "y": 128,
+        "w": 140,
+        "h": 18
+       },
+       "t": "Tailscale on this Mac"
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=publish][data-phone-step-state=published]#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+       "r": {
+        "x": 45,
+        "y": 190,
+        "w": 110,
+        "h": 18
+       },
+       "t": "Publish this Mac"
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0": {
+       "r": {
+        "x": 45,
+        "y": 230,
+        "w": 450,
+        "h": 24
+       },
+       "t": null
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0 > p.phone-line[data-phone-name-time]#0": {
+       "r": {
+        "x": 57,
+        "y": 236,
+        "w": 90,
+        "h": 16
+       },
+       "t": "Took 1 min"
+      }
+     }
+    },
+    "codeShown": true
+   },
+   "head": {
+    "rest": {
+     "inner": [
+      760,
+      2000
+     ],
+     "stage": "start",
+     "steps": [
+      {
+       "id": "tailscale",
+       "state": "installed"
+      },
+      {
+       "id": "publish",
+       "state": ""
+      },
+      {
+       "id": "pair",
+       "state": ""
+      }
+     ],
+     "confirm": false,
+     "allowReady": false,
+     "doorSwitch": {
+      "checked": "false",
+      "disabled": false
+     },
+     "landmarkKeys": {
+      "title": "section.phone-section#0 > h1.set-title#0",
+      "pairBlock": "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=start]#0",
+      "keyRow": null,
+      "alertsRow": null
+     },
+     "pads": {
+      "section.phone-section#0 > h1.set-title#0": {
+       "top": 0,
+       "left": 0
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=start]#0": {
+       "top": 0,
+       "left": 0
+      }
+     },
+     "els": {
+      "section.phone-section#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 600
+       },
+       "t": null
+      },
+      "section.phone-section#0 > h1.set-title#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Phone"
+      },
+      "section.phone-section#0 > div.set-card#0 > div.set-row.tall#0 > button.set-switch#0": {
+       "r": {
+        "x": 468,
+        "y": 54,
+        "w": 32,
+        "h": 18
+       },
+       "t": "",
+       "b": {
+        "checked": "false",
+        "label": "Let my phone reach this Mac",
+        "disabled": false
+       }
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1": {
+       "r": {
+        "x": 0,
+        "y": 116,
+        "w": 512,
+        "h": 150
+       },
+       "t": null
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=tailscale][data-phone-step-state=installed]#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+       "r": {
+        "x": 45,
+        "y": 128,
+        "w": 140,
+        "h": 18
+       },
+       "t": "Tailscale on this Mac"
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=publish][data-phone-step-state=]#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+       "r": {
+        "x": 45,
+        "y": 190,
+        "w": 110,
+        "h": 18
+       },
+       "t": "Publish this Mac"
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=start]#0": {
+       "r": {
+        "x": 45,
+        "y": 230,
+        "w": 450,
+        "h": 24
+       },
+       "t": null
+      }
+     }
+    },
+    "lines": {
+     "inner": [
+      760,
+      2000
+     ],
+     "stage": "ready",
+     "steps": [
+      {
+       "id": "tailscale",
+       "state": "ready"
+      },
+      {
+       "id": "publish",
+       "state": "confirm"
+      },
+      {
+       "id": "pair",
+       "state": ""
+      }
+     ],
+     "confirm": true,
+     "allowReady": true,
+     "doorSwitch": {
+      "checked": "true",
+      "disabled": false
+     },
+     "landmarkKeys": {
+      "title": "section.phone-section#0 > h1.set-title#0",
+      "pairBlock": "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0",
+      "keyRow": null,
+      "alertsRow": null
+     },
+     "pads": {
+      "section.phone-section#0 > h1.set-title#0": {
+       "top": 0,
+       "left": 0
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0": {
+       "top": 0,
+       "left": 0
+      }
+     },
+     "els": {
+      "section.phone-section#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 600
+       },
+       "t": null
+      },
+      "section.phone-section#0 > h1.set-title#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Phone"
+      },
+      "section.phone-section#0 > div.set-card#0 > div.set-row.tall#0 > button.set-switch.on#0": {
+       "r": {
+        "x": 468,
+        "y": 54,
+        "w": 32,
+        "h": 18
+       },
+       "t": "",
+       "b": {
+        "checked": "true",
+        "label": "Let my phone reach this Mac",
+        "disabled": false
+       }
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1": {
+       "r": {
+        "x": 0,
+        "y": 116,
+        "w": 512,
+        "h": 260
+       },
+       "t": null
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=tailscale][data-phone-step-state=ready]#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+       "r": {
+        "x": 45,
+        "y": 128,
+        "w": 140,
+        "h": 18
+       },
+       "t": "Tailscale on this Mac"
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=publish][data-phone-step-state=confirm]#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+       "r": {
+        "x": 45,
+        "y": 190,
+        "w": 110,
+        "h": 18
+       },
+       "t": "Publish this Mac"
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0": {
+       "r": {
+        "x": 45,
+        "y": 340,
+        "w": 450,
+        "h": 24
+       },
+       "t": null
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=publish][data-phone-step-state=confirm]#0 > div.phone-step-body#0 > div.phone-block.phone-confirm[data-phone-confirm][data-phone-confirm-face=whole]#0 > div.phone-confirm-head#0 > div.phone-confirm-actions.set-config-actions#0 > button.btn.btn-primary[data-phone-action=confirm-door]#0": {
+       "r": {
+        "x": 420,
+        "y": 230,
+        "w": 64,
+        "h": 28
+       },
+       "t": "Allow",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    },
+    "published": {
+     "inner": [
+      760,
+      2000
+     ],
+     "stage": "ready",
+     "steps": [
+      {
+       "id": "tailscale",
+       "state": "ready"
+      },
+      {
+       "id": "publish",
+       "state": "published"
+      },
+      {
+       "id": "pair",
+       "state": ""
+      }
+     ],
+     "confirm": false,
+     "allowReady": false,
+     "doorSwitch": {
+      "checked": "true",
+      "disabled": false
+     },
+     "landmarkKeys": {
+      "title": "section.phone-section#0 > h1.set-title#0",
+      "pairBlock": "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0",
+      "keyRow": null,
+      "alertsRow": null
+     },
+     "pads": {
+      "section.phone-section#0 > h1.set-title#0": {
+       "top": 0,
+       "left": 0
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0": {
+       "top": 0,
+       "left": 0
+      }
+     },
+     "els": {
+      "section.phone-section#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 600
+       },
+       "t": null
+      },
+      "section.phone-section#0 > h1.set-title#0": {
+       "r": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Phone"
+      },
+      "section.phone-section#0 > div.set-card#0 > div.set-row.tall#0 > button.set-switch.on#0": {
+       "r": {
+        "x": 468,
+        "y": 54,
+        "w": 32,
+        "h": 18
+       },
+       "t": "",
+       "b": {
+        "checked": "true",
+        "label": "Let my phone reach this Mac",
+        "disabled": false
+       }
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1": {
+       "r": {
+        "x": 0,
+        "y": 116,
+        "w": 512,
+        "h": 150
+       },
+       "t": null
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=tailscale][data-phone-step-state=ready]#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+       "r": {
+        "x": 45,
+        "y": 128,
+        "w": 140,
+        "h": 18
+       },
+       "t": "Tailscale on this Mac"
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=publish][data-phone-step-state=published]#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+       "r": {
+        "x": 45,
+        "y": 190,
+        "w": 110,
+        "h": 18
+       },
+       "t": "Publish this Mac"
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0": {
+       "r": {
+        "x": 45,
+        "y": 230,
+        "w": 450,
+        "h": 24
+       },
+       "t": null
+      },
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0 > p.phone-line[data-phone-name-time]#0": {
+       "r": {
+        "x": 57,
+        "y": 236,
+        "w": 90,
+        "h": 16
+       },
+       "t": "Took 2 min"
+      }
+     }
+    },
+    "codeShown": true
+   },
+   "stopped": []
+  },
+  "SH": {
+   "project": "p1",
+   "folder": "<RUN>/p1",
+   "name": "p330-mac.tail00000.ts.net",
+   "parentOff": {
+    "open": true,
+    "title": "Share",
+    "text": "Share\n\nTurn on the door in Phone first.\n\nOpen Phone\nCancel",
+    "buttons": [
+     "Open Phone",
+     "Cancel"
+    ]
+   },
+   "parentOn": {
+    "open": true,
+    "title": "Share p1",
+    "connection": null,
+    "notes": [],
+    "buttons": [
+     {
+      "text": "Cancel",
+      "cls": "btn btn-secondary",
+      "press": null,
+      "disabled": false
+     },
+     {
+      "text": "Make link",
+      "cls": "btn btn-primary",
+      "press": "make-link",
+      "disabled": false
+     }
+    ],
+    "mode": true,
+    "segments": [
+     {
+      "id": "sessions",
+      "text": "Sessions",
+      "on": true
+     },
+     {
+      "id": "orchestrator",
+      "text": "Orchestrator",
+      "on": false
+     }
+    ],
+    "line": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (<RUN>/p1).",
+    "reachable": {
+     "title": "This Mac can be reached",
+     "state": "p330-mac.tail00000.ts.net"
+    },
+    "details": "Details",
+    "makeLink": {
+     "drawn": true,
+     "disabled": false
+    },
+    "openPhone": false,
+    "phoneWord": false,
+    "words": 34,
+    "els": {
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0": {
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 480,
+       "h": 330
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > h2.modal-title#0": {
+      "r": {
+       "x": 21,
+       "y": 21,
+       "w": 438,
+       "h": 28
+      },
+      "t": "Share p1"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-mode#0": {
+      "r": {
+       "x": 21,
+       "y": 61,
+       "w": 438,
+       "h": 28
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-mode#0 > span.sharing-mode-label#0": {
+      "r": {
+       "x": 21,
+       "y": 66,
+       "w": 40,
+       "h": 18
+      },
+      "t": "Mode"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0": {
+      "r": {
+       "x": 21,
+       "y": 101,
+       "w": 438,
+       "h": 40
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0 > span.gmux-icon.sharing-glyph#0": {
+      "r": {
+       "x": 21,
+       "y": 104,
+       "w": 14,
+       "h": 14
+      },
+      "t": ""
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0 > span#0": {
+      "r": {
+       "x": 41,
+       "y": 101,
+       "w": 418,
+       "h": 40
+      },
+      "t": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (<RUN>/p1)."
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0": {
+      "r": {
+       "x": 21,
+       "y": 153,
+       "w": 438,
+       "h": 42
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0 > div.phone-step#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+      "r": {
+       "x": 66,
+       "y": 165,
+       "w": 160,
+       "h": 18
+      },
+      "t": "This Mac can be reached"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0": {
+      "r": {
+       "x": 21,
+       "y": 207,
+       "w": 438,
+       "h": 20
+      },
+      "t": null,
+      "o": false
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0 > summary#0": {
+      "r": {
+       "x": 21,
+       "y": 207,
+       "w": 438,
+       "h": 20
+      },
+      "t": "Details"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0": {
+      "r": {
+       "x": 21,
+       "y": 281,
+       "w": 438,
+       "h": 28
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-secondary#0": {
+      "r": {
+       "x": 286,
+       "y": 281,
+       "w": 68,
+       "h": 28
+      },
+      "t": "Cancel",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-primary[data-sharing-press=make-link]#0": {
+      "r": {
+       "x": 362,
+       "y": 281,
+       "w": 97,
+       "h": 28
+      },
+      "t": "Make link",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     }
+    }
+   },
+   "live": {
+    "hooks": {
+     "ok": true,
+     "handlers": 287,
+     "watched": [
+      "pocket:setDoor",
+      "pocket:confirmDoor",
+      "pocket:recheck",
+      "sharing:proposeShare",
+      "sharing:confirmShare"
+     ],
+     "forkHooked": true,
+     "openHooked": true,
+     "errors": []
+    },
+    "proposeAtMount": 1,
+    "settingsCalls": 9
+   },
+   "off": {
+    "open": true,
+    "title": "Share p1",
+    "connection": "sheet",
+    "notes": [
+     "Your iPhone uses the same connection."
+    ],
+    "buttons": [
+     {
+      "text": "Cancel",
+      "cls": "btn btn-secondary",
+      "press": null,
+      "disabled": false
+     },
+     {
+      "text": "Turn on",
+      "cls": "btn btn-primary",
+      "press": "turn-on",
+      "disabled": false
+     }
+    ],
+    "mode": false,
+    "segments": null,
+    "line": null,
+    "reachable": null,
+    "details": null,
+    "makeLink": {
+     "drawn": false,
+     "disabled": null
+    },
+    "openPhone": false,
+    "phoneWord": false,
+    "words": 19,
+    "wordList": [
+     "Share",
+     "p1",
+     "Tailscale",
+     "on",
+     "this",
+     "Mac",
+     "Installed",
+     "Publish",
+     "this",
+     "Mac",
+     "Your",
+     "iPhone",
+     "uses",
+     "the",
+     "same",
+     "connection.",
+     "Cancel",
+     "Turn",
+     "on"
+    ],
+    "text": "Share p1\n1\nTailscale on this Mac\nInstalled\n2\nPublish this Mac\nYour iPhone uses the same connection.\nCancel\nTurn on",
+    "door": {
+     "steps": [
+      {
+       "id": "tailscale",
+       "state": "installed",
+       "title": "Tailscale on this Mac",
+       "stateText": "Installed",
+       "lines": [],
+       "actions": []
+      },
+      {
+       "id": "publish",
+       "state": "",
+       "title": "Publish this Mac",
+       "stateText": null,
+       "lines": [],
+       "actions": []
+      }
+     ],
+     "confirm": false,
+     "confirmCount": 0,
+     "face": null,
+     "added": null,
+     "lines": null,
+     "actionsDisplay": null,
+     "allow": null,
+     "approval": null,
+     "openTailscale": false
+    }
+   },
+   "ret": {
+    "focused": true,
+    "open": true,
+    "setDoor": 0,
+    "confirmDoor": 0
+   },
+   "turnOn": {
+    "clicked": true,
+    "calls": [
+     {
+      "from": "main",
+      "at": 1000,
+      "args": [
+       {
+        "on": true
+       }
+      ]
+     }
+    ]
+   },
+   "confirm": {
+    "appeared": true,
+    "publishState": "confirm",
+    "confirmCount": 1,
+    "face": [
+     [
+      "Reachable at",
+      "p330-mac.tail00000.ts.net:8443"
+     ],
+     [
+      "Your phone can",
+      "Read and answer your sessions"
+     ],
+     [
+      "Phones",
+      "None yet"
+     ],
+     [
+      "Alerts",
+      "Off"
+     ]
+    ],
+    "statusFace": [
+     [
+      "Reachable at",
+      "p330-mac.tail00000.ts.net:8443"
+     ],
+     [
+      "Your phone can",
+      "Read and answer your sessions"
+     ],
+     [
+      "Phones",
+      "None yet"
+     ],
+     [
+      "Alerts",
+      "Off"
+     ]
+    ],
+    "added": [],
+    "statusAdded": [],
+    "lines": [
+     "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+     "Publishes it with <RUN>/tailscale/tailscale",
+     "Starts answering when Tortie starts",
+     "Answers these and nothing else: blocked, sessions",
+     "Tells your phone nothing through Apple",
+     "Allows no phone yet"
+    ],
+    "statusLines": [
+     "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+     "Publishes it with <RUN>/tailscale/tailscale",
+     "Starts answering when Tortie starts",
+     "Answers these and nothing else: blocked, sessions",
+     "Tells your phone nothing through Apple",
+     "Allows no phone yet"
+    ],
+    "actionsDisplay": "flex",
+    "confirmBefore": 0
+   },
+   "allow": {
+    "clicked": true,
+    "calls": [
+     {
+      "from": "main",
+      "at": 2000,
+      "args": [
+       {
+        "linesRead": [
+         "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+         "Publishes it with <RUN>/tailscale/tailscale",
+         "Starts answering when Tortie starts",
+         "Answers these and nothing else: blocked, sessions",
+         "Tells your phone nothing through Apple",
+         "Allows no phone yet"
+        ],
+        "hashRead": "made-up-door-hash"
+       }
+      ]
+     }
+    ],
+    "statusLines": [
+     "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+     "Publishes it with <RUN>/tailscale/tailscale",
+     "Starts answering when Tortie starts",
+     "Answers these and nothing else: blocked, sessions",
+     "Tells your phone nothing through Apple",
+     "Allows no phone yet"
+    ],
+    "statusHash": "made-up-door-hash"
+   },
+   "published": {
+    "listening": true,
+    "funnelStarts": 1,
+    "doorForks": 1
+   },
+   "reask": {
+    "calls": [
+     {
+      "from": "main",
+      "at": 3000,
+      "args": [
+       "<RUN>/p1",
+       {
+        "<undefined>": true
+       }
+      ]
+     }
+    ]
+   },
+   "on": {
+    "open": true,
+    "title": "Share p1",
+    "connection": null,
+    "notes": [],
+    "buttons": [
+     {
+      "text": "Cancel",
+      "cls": "btn btn-secondary",
+      "press": null,
+      "disabled": false
+     },
+     {
+      "text": "Make link",
+      "cls": "btn btn-primary",
+      "press": "make-link",
+      "disabled": false
+     }
+    ],
+    "mode": true,
+    "segments": [
+     {
+      "id": "sessions",
+      "text": "Sessions",
+      "on": true
+     },
+     {
+      "id": "orchestrator",
+      "text": "Orchestrator",
+      "on": false
+     }
+    ],
+    "line": "Lets the first Mac that opens your link before Thu 16:09 read your Claude Code sessions of p1 (<RUN>/p1).",
+    "reachable": {
+     "title": "This Mac can be reached",
+     "state": "p330-mac.tail00000.ts.net"
+    },
+    "details": "Details",
+    "makeLink": {
+     "drawn": true,
+     "disabled": false
+    },
+    "openPhone": false,
+    "phoneWord": false,
+    "words": 34,
+    "els": {
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0": {
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 480,
+       "h": 330
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > h2.modal-title#0": {
+      "r": {
+       "x": 21,
+       "y": 21,
+       "w": 438,
+       "h": 28
+      },
+      "t": "Share p1"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-mode#0": {
+      "r": {
+       "x": 21,
+       "y": 61,
+       "w": 438,
+       "h": 28
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-mode#0 > span.sharing-mode-label#0": {
+      "r": {
+       "x": 21,
+       "y": 66,
+       "w": 40,
+       "h": 18
+      },
+      "t": "Mode"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0": {
+      "r": {
+       "x": 21,
+       "y": 101,
+       "w": 438,
+       "h": 40
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0 > span.gmux-icon.sharing-glyph#0": {
+      "r": {
+       "x": 21,
+       "y": 104,
+       "w": 14,
+       "h": 14
+      },
+      "t": ""
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0 > span#0": {
+      "r": {
+       "x": 41,
+       "y": 101,
+       "w": 418,
+       "h": 40
+      },
+      "t": "Lets the first Mac that opens your link before Thu 16:09 read your Claude Code sessions of p1 (<RUN>/p1)."
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0": {
+      "r": {
+       "x": 21,
+       "y": 153,
+       "w": 438,
+       "h": 42
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0 > div.phone-step#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+      "r": {
+       "x": 66,
+       "y": 165,
+       "w": 160,
+       "h": 18
+      },
+      "t": "This Mac can be reached"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0": {
+      "r": {
+       "x": 21,
+       "y": 207,
+       "w": 438,
+       "h": 20
+      },
+      "t": null,
+      "o": false
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0 > summary#0": {
+      "r": {
+       "x": 21,
+       "y": 207,
+       "w": 438,
+       "h": 20
+      },
+      "t": "Details"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0": {
+      "r": {
+       "x": 21,
+       "y": 281,
+       "w": 438,
+       "h": 28
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-secondary#0": {
+      "r": {
+       "x": 286,
+       "y": 281,
+       "w": 68,
+       "h": 28
+      },
+      "t": "Cancel",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-primary[data-sharing-press=make-link]#0": {
+      "r": {
+       "x": 362,
+       "y": 281,
+       "w": 97,
+       "h": 28
+      },
+      "t": "Make link",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     }
+    }
+   },
+   "cancel": {
+    "closed": true,
+    "confirmShare": 0
+   },
+   "settings": {
+    "setDoor": 0,
+    "confirmDoor": 0
+   },
+   "stopped": []
+  },
+  "REC": {
+   "parentPhone": {
+    "status": {
+     "confirmState": "confirmed",
+     "confirmHash": "made-up-door-hash",
+     "confirmLines": [
+      "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+      "Publishes it with <RUN>/tailscale/tailscale",
+      "Starts answering when Tortie starts",
+      "Answers these and nothing else: blocked, sessions",
+      "Tells your phone nothing through Apple",
+      "Allows no phone yet"
+     ]
+    },
+    "record": {
+     "read": true,
+     "row": true,
+     "hash": "made-up-door-hash",
+     "algorithm": "sha256-pocket-exec-v3",
+     "lines": [
+      "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+      "Publishes it with <RUN>/tailscale/tailscale",
+      "Starts answering when Tortie starts",
+      "Answers these and nothing else: blocked, sessions",
+      "Tells your phone nothing through Apple",
+      "Allows no phone yet"
+     ],
+     "at": 1,
+     "sealed": true
+    }
+   },
+   "headShare": {
+    "status": {
+     "confirmState": "confirmed",
+     "confirmHash": "made-up-door-hash",
+     "confirmLines": [
+      "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+      "Publishes it with <RUN>/tailscale/tailscale",
+      "Starts answering when Tortie starts",
+      "Answers these and nothing else: blocked, sessions",
+      "Tells your phone nothing through Apple",
+      "Allows no phone yet"
+     ]
+    },
+    "record": {
+     "read": true,
+     "row": true,
+     "hash": "made-up-door-hash",
+     "algorithm": "sha256-pocket-exec-v3",
+     "lines": [
+      "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+      "Publishes it with <RUN>/tailscale/tailscale",
+      "Starts answering when Tortie starts",
+      "Answers these and nothing else: blocked, sessions",
+      "Tells your phone nothing through Apple",
+      "Allows no phone yet"
+     ],
+     "at": 2,
+     "sealed": true
+    }
+   },
+   "headPhone": {
+    "status": {
+     "confirmState": "confirmed",
+     "confirmHash": "made-up-door-hash",
+     "confirmLines": [
+      "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+      "Publishes it with <RUN>/tailscale/tailscale",
+      "Starts answering when Tortie starts",
+      "Answers these and nothing else: blocked, sessions",
+      "Tells your phone nothing through Apple",
+      "Allows no phone yet"
+     ]
+    },
+    "record": {
+     "read": true,
+     "row": true,
+     "hash": "made-up-door-hash",
+     "algorithm": "sha256-pocket-exec-v3",
+     "lines": [
+      "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+      "Publishes it with <RUN>/tailscale/tailscale",
+      "Starts answering when Tortie starts",
+      "Answers these and nothing else: blocked, sessions",
+      "Tells your phone nothing through Apple",
+      "Allows no phone yet"
+     ],
+     "at": 3,
+     "sealed": true
+    }
+   },
+   "stopped": []
+  },
+  "SP": {
+   "parentOn": {
+    "inner": [
+     760,
+     532
+    ],
+    "section": "shared-projects",
+    "title": {
+     "x": 24,
+     "y": 24,
+     "w": 512,
+     "h": 28
+    },
+    "glyph": {
+     "x": 24,
+     "y": 60,
+     "w": 512,
+     "h": 20
+    },
+    "connection": false,
+    "needsDoor": false,
+    "words": 6,
+    "els": {
+     "section[data-settings-section=shared-projects]#0": {
+      "r": {
+       "x": 24,
+       "y": 24,
+       "w": 512,
+       "h": 56
+      },
+      "t": null
+     },
+     "section[data-settings-section=shared-projects]#0 > h1.set-title#0": {
+      "r": {
+       "x": 24,
+       "y": 24,
+       "w": 512,
+       "h": 28
+      },
+      "t": "Shared Projects"
+     },
+     "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0": {
+      "r": {
+       "x": 24,
+       "y": 60,
+       "w": 512,
+       "h": 20
+      },
+      "t": null
+     },
+     "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0 > span#0": {
+      "r": {
+       "x": 44,
+       "y": 60,
+       "w": 170,
+       "h": 20
+      },
+      "t": "Claude Code sessions only"
+     }
+    }
+   },
+   "live": {
+    "hooks": {
+     "ok": true,
+     "handlers": 287,
+     "watched": [
+      "pocket:setDoor",
+      "pocket:confirmDoor",
+      "pocket:recheck",
+      "sharing:proposeShare",
+      "sharing:confirmShare"
+     ],
+     "forkHooked": true,
+     "openHooked": true,
+     "errors": []
+    },
+    "scenarioTook": true,
+    "approved": true
+   },
+   "off": {
+    "drawn": true,
+    "label": "Let other Macs reach this Mac",
+    "caption": "Your iPhone uses the same connection.",
+    "switch": {
+     "label": "Let other Macs reach this Mac",
+     "checked": "false",
+     "disabled": false
+    },
+    "notes": [
+     "Your iPhone uses the same connection."
+    ],
+    "door": {
+     "steps": [
+      {
+       "id": "tailscale",
+       "state": "installed",
+       "title": "Tailscale on this Mac",
+       "stateText": "Installed",
+       "lines": [],
+       "actions": []
+      },
+      {
+       "id": "publish",
+       "state": "",
+       "title": "Publish this Mac",
+       "stateText": null,
+       "lines": [],
+       "actions": []
+      }
+     ],
+     "confirm": false,
+     "confirmCount": 0,
+     "face": null,
+     "added": null,
+     "lines": null,
+     "actionsDisplay": null,
+     "allow": null,
+     "approval": null,
+     "openTailscale": false
+    },
+    "pagePhoneWord": false,
+    "pageWords": 26
+   },
+   "lines": {
+    "switched": true,
+    "appeared": true,
+    "publishState": "confirm",
+    "allow": true
+   },
+   "approval": {
+    "allowed": true,
+    "appeared": true,
+    "publishState": "approval",
+    "stateText": "Waiting for Tailscale",
+    "text": "Tailscale needs your OK, once. Approve in Tailscale",
+    "open": {
+     "text": "Approve in Tailscale",
+     "disabled": false
+    },
+    "opened": 0
+   },
+   "published": {
+    "listening": true,
+    "connectionGone": true
+   },
+   "on": {
+    "inner": [
+     760,
+     532
+    ],
+    "section": "shared-projects",
+    "title": {
+     "x": 24,
+     "y": 24,
+     "w": 512,
+     "h": 28
+    },
+    "glyph": {
+     "x": 24,
+     "y": 60,
+     "w": 512,
+     "h": 20
+    },
+    "connection": false,
+    "needsDoor": false,
+    "words": 6,
+    "els": {
+     "section[data-settings-section=shared-projects]#0": {
+      "r": {
+       "x": 24,
+       "y": 24,
+       "w": 512,
+       "h": 56
+      },
+      "t": null
+     },
+     "section[data-settings-section=shared-projects]#0 > h1.set-title#0": {
+      "r": {
+       "x": 24,
+       "y": 24,
+       "w": 512,
+       "h": 28
+      },
+      "t": "Shared Projects"
+     },
+     "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0": {
+      "r": {
+       "x": 24,
+       "y": 60,
+       "w": 512,
+       "h": 20
+      },
+      "t": null
+     },
+     "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0 > span#0": {
+      "r": {
+       "x": 44,
+       "y": 60,
+       "w": 170,
+       "h": 20
+      },
+      "t": "Claude Code sessions only"
+     }
+    }
+   },
+   "calls": {
+    "settings": {
+     "setDoor": 1,
+     "confirmDoor": 1
+    },
+    "main": {
+     "setDoor": 0,
+     "confirmDoor": 0
+    }
+   },
+   "stopped": []
+  },
+  "FA": {
+   "live": {
+    "hooks": {
+     "ok": true,
+     "handlers": 287,
+     "watched": [
+      "pocket:setDoor",
+      "pocket:confirmDoor",
+      "pocket:recheck",
+      "sharing:proposeShare",
+      "sharing:confirmShare"
+     ],
+     "forkHooked": true,
+     "openHooked": true,
+     "errors": []
+    },
+    "forkHooked": true,
+    "scenarioTook": true,
+    "rewritten": true
+   },
+   "off": {
+    "open": true,
+    "connection": "sheet"
+   },
+   "notRunning": {
+    "appeared": true,
+    "state": "stopped",
+    "stateText": "Not running",
+    "lines": [
+     "Turn it on, then come back."
+    ],
+    "quietRetry": true,
+    "openTailscale": false,
+    "makeLink": false
+   },
+   "ret": {
+    "dispatched": true,
+    "rechecks": [
+     {
+      "from": "main",
+      "at": 5000,
+      "args": []
+     }
+    ]
+   },
+   "ready": {
+    "appeared": true,
+    "state": "ready",
+    "confirm": true
+   },
+   "cancel": {
+    "closed": true
+   },
+   "confirmDoor": 0,
+   "confirmState": "never",
+   "funnelStarts": 0,
+   "doorForks": 0,
+   "stopped": []
+  },
+  "DL": {
+   "parent": {
+    "pair1": {
+     "hash": "#phone",
+     "section": "Phone",
+     "active": "Phone",
+     "current": "page",
+     "group": null
+    },
+    "sharedBefore": {
+     "hash": "#shared-projects",
+     "section": "shared-projects",
+     "active": "Shared Projects",
+     "current": "page",
+     "group": null
+    },
+    "pair2": {
+     "hash": "#phone",
+     "section": "Phone",
+     "active": "Phone",
+     "current": "page",
+     "group": null
+    },
+    "launch": {
+     "hash": "#launch-defaults",
+     "section": "Launch defaults",
+     "active": "Launch defaults",
+     "current": "page",
+     "group": null
+    },
+    "machines": {
+     "hash": "#machines",
+     "section": "Machines",
+     "active": "Machines",
+     "current": "page",
+     "group": null
+    },
+    "shared": {
+     "hash": "#shared-projects",
+     "section": "shared-projects",
+     "active": "Shared Projects",
+     "current": "page",
+     "group": null
+    },
+    "remote": {
+     "hash": "#remote-access",
+     "section": "shared-projects",
+     "active": "Shared Projects",
+     "current": "page",
+     "group": null
+    }
+   },
+   "head": {
+    "pair1": {
+     "hash": "#phone",
+     "section": "Phone",
+     "active": "Phone",
+     "current": "page",
+     "group": null
+    },
+    "sharedBefore": {
+     "hash": "#shared-projects",
+     "section": "shared-projects",
+     "active": "Shared Projects",
+     "current": "page",
+     "group": "remote-access"
+    },
+    "pair2": {
+     "hash": "#phone",
+     "section": "Phone",
+     "active": "Phone",
+     "current": "page",
+     "group": null
+    },
+    "launch": {
+     "hash": "#launch-defaults",
+     "section": "Launch defaults",
+     "active": "Launch defaults",
+     "current": "page",
+     "group": null
+    },
+    "machines": {
+     "hash": "#machines",
+     "section": "Machines",
+     "active": "Machines",
+     "current": "page",
+     "group": "remote-access"
+    },
+    "shared": {
+     "hash": "#shared-projects",
+     "section": "shared-projects",
+     "active": "Shared Projects",
+     "current": "page",
+     "group": "remote-access"
+    },
+    "remote": {
+     "hash": "#remote-access",
+     "section": "shared-projects",
+     "active": "Shared Projects",
+     "current": "page",
+     "group": "remote-access"
+    }
+   },
+   "stopped": []
+  },
+  "RUN": {
+   "launches": 5,
+   "launched": [
+    "pa",
+    "ha",
+    "hb",
+    "hc",
+    "hd"
+   ],
+   "tailscalePreflights": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "dnsPreflights": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "precheck": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "agentsHeld": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "realTailscale": 0,
+   "samples": 400,
+   "forbidden": 0,
+   "udp": {
+    "samples": 200,
+    "leaks": 0
+   },
+   "dns": {
+    "questions": 12,
+    "problems": []
+   },
+   "manifests": [
+    {
+     "name": "pa",
+     "read": true,
+     "rows": 1,
+     "outside": [],
+     "why": null
+    },
+    {
+     "name": "ha",
+     "read": true,
+     "rows": 1,
+     "outside": [],
+     "why": null
+    },
+    {
+     "name": "hb",
+     "read": true,
+     "rows": 1,
+     "outside": [],
+     "why": null
+    },
+    {
+     "name": "hc",
+     "read": true,
+     "rows": 1,
+     "outside": [],
+     "why": null
+    },
+    {
+     "name": "hd",
+     "read": true,
+     "rows": 1,
+     "outside": [],
+     "why": null
+    }
+   ],
+   "standinLeft": 0,
+   "runLeft": 0,
+   "electronsLeft": 0,
+   "socketRead": true,
+   "socketGone": true,
+   "census": [
+    "no change",
+    "no change",
+    "no change",
+    "no change",
+    "no change"
+   ],
+   "history": {
+    "before": "1000 1700000000|200 1700000000",
+    "after": "1000 1700000000|200 1700000000",
+    "quiet": null
+   },
+   "recorders": [
+    {
+     "label": "p3782-parent",
+     "read": true,
+     "open": 0,
+     "clip": 0
+    },
+    {
+     "label": "p3782-head-share",
+     "read": true,
+     "open": 0,
+     "clip": 0
+    },
+    {
+     "label": "p3782-head-phone",
+     "read": true,
+     "open": 0,
+     "clip": 0
+    },
+    {
+     "label": "p3782-head-settings",
+     "read": true,
+     "open": 0,
+     "clip": 0
+    },
+    {
+     "label": "p3782-head-failure",
+     "read": true,
+     "open": 0,
+     "clip": 0
+    }
+   ]
+  }
+ },
+ "broken": [
+  {
+   "arm": "RAIL",
+   "name": "two rows swapped at 760",
+   "expect": "fail",
+   "mustFail": [
+    "the twelve rows in the new order at both sizes, Phone directly above Machines and Diagnostics last"
+   ],
+   "ops": [
+    {
+     "swap": [
+      "head",
+      "at760",
+      "rows"
+     ],
+     "at": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Machines left in the parent's place at 640",
+   "expect": "fail",
+   "mustFail": [
+    "the twelve rows in the new order at both sizes, Phone directly above Machines and Diagnostics last"
+   ],
+   "ops": [
+    {
+     "set": "head.at640.rows",
+     "value": [
+      {
+       "text": "General",
+       "icon": "settings-gear",
+       "r": {
+        "x": 8,
+        "y": 8,
+        "w": 183,
+        "h": 32
+       },
+       "active": true,
+       "current": "page",
+       "group": null
+      },
+      {
+       "text": "Agents",
+       "icon": "hubot",
+       "r": {
+        "x": 8,
+        "y": 42,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Keyboard",
+       "icon": "keyboard",
+       "r": {
+        "x": 8,
+        "y": 76,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Launch defaults",
+       "icon": "rocket",
+       "r": {
+        "x": 8,
+        "y": 110,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "SpecStory",
+       "icon": "svg:1460",
+       "r": {
+        "x": 8,
+        "y": 144,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Appearance",
+       "icon": "symbol-color",
+       "r": {
+        "x": 8,
+        "y": 178,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Machines",
+       "icon": "vm",
+       "r": {
+        "x": 8,
+        "y": 336,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": "remote-access"
+      },
+      {
+       "text": "Catch Me Up",
+       "icon": "comment",
+       "r": {
+        "x": 8,
+        "y": 212,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Architecture",
+       "icon": "circuit-board",
+       "r": {
+        "x": 8,
+        "y": 246,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Phone",
+       "icon": "device-mobile",
+       "r": {
+        "x": 8,
+        "y": 280,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Shared Projects",
+       "icon": "organization",
+       "r": {
+        "x": 8,
+        "y": 370,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": "remote-access"
+      },
+      {
+       "text": "Diagnostics",
+       "icon": "output",
+       "r": {
+        "x": 8,
+        "y": 408,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "the label reads Remote access",
+   "expect": "fail",
+   "mustFail": [
+    "exactly one group in the rail, labelled Remote Access by a label inside it"
+   ],
+   "ops": [
+    {
+     "set": "head.at640.groups.0.label",
+     "value": "Remote access"
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "a second group drawn",
+   "expect": "fail",
+   "mustFail": [
+    "exactly one group in the rail, labelled Remote Access by a label inside it"
+   ],
+   "ops": [
+    {
+     "push": "head.at760.groups",
+     "value": {
+      "id": "remote-access",
+      "role": "group",
+      "labelledBy": "set-nav-group-remote-access",
+      "label": "Remote Access",
+      "labelInside": true,
+      "labelR": {
+       "x": 8,
+       "y": 318,
+       "w": 183,
+       "h": 16
+      },
+      "r": {
+       "x": 8,
+       "y": 318,
+       "w": 183,
+       "h": 84
+      },
+      "rows": [
+       "Machines",
+       "Shared Projects"
+      ]
+     }
+    },
+    {
+     "set": "head.at760.roleGroups",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "the label sits outside the group",
+   "expect": "fail",
+   "mustFail": [
+    "exactly one group in the rail, labelled Remote Access by a label inside it"
+   ],
+   "ops": [
+    {
+     "set": "head.at760.groups.0.labelInside",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Shared Projects drawn outside the group",
+   "expect": "fail",
+   "mustFail": [
+    "the group holds Machines then Shared Projects and no other row"
+   ],
+   "ops": [
+    {
+     "set": "head.at760.groups.0.rows",
+     "value": [
+      "Machines"
+     ]
+    },
+    {
+     "set": "head.at760.rows.10.group",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Phone drawn inside the group",
+   "expect": "fail",
+   "mustFail": [
+    "the group holds Machines then Shared Projects and no other row"
+   ],
+   "ops": [
+    {
+     "set": "head.at640.rows.8.group",
+     "value": "remote-access"
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "the rail scrolls at 640",
+   "expect": "fail",
+   "mustFail": [
+    "every row 32 px tall inside the rail, and nothing scrolls, at both sizes"
+   ],
+   "ops": [
+    {
+     "set": "head.at640.nav.scrollHeight",
+     "value": 460
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "a row squeezed to 30 px at 640",
+   "expect": "fail",
+   "mustFail": [
+    "every row 32 px tall inside the rail, and nothing scrolls, at both sizes"
+   ],
+   "ops": [
+    {
+     "set": "head.at640.rows.3.r.h",
+     "value": 30
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "the label 1 px under Phone",
+   "expect": "fail",
+   "mustFail": [
+    "the label at least 4 px under Phone, and Diagnostics at least 4 px under the group"
+   ],
+   "ops": [
+    {
+     "set": "head.at640.groups.0.labelR.y",
+     "value": 313
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Diagnostics 2 px under the group",
+   "expect": "fail",
+   "mustFail": [
+    "the label at least 4 px under Phone, and Diagnostics at least 4 px under the group"
+   ],
+   "ops": [
+    {
+     "set": "head.at760.rows.11.r.y",
+     "value": 404
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Phone's glyph changed",
+   "expect": "fail",
+   "mustFail": [
+    "the twelve labels and glyphs are the parent's"
+   ],
+   "ops": [
+    {
+     "set": "head.at760.rows.8.icon",
+     "value": "phone"
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "↑ from Machines lands on Appearance",
+   "expect": "fail",
+   "mustFail": [
+    "↑ from Machines lands on Phone, and ↓ from Shared Projects on Diagnostics"
+   ],
+   "ops": [
+    {
+     "set": "head.up.after",
+     "value": "Appearance"
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "the rail at 640 was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "head.at640"
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "the parent read at 640 × 480 outside",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.at640.inner",
+     "value": [
+      640,
+      480
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "the parent reading draws a group, so it is not the parent",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.at760.groups",
+     "value": [
+      {
+       "id": "remote-access",
+       "role": "group",
+       "labelledBy": "set-nav-group-remote-access",
+       "label": "Remote Access",
+       "labelInside": true,
+       "labelR": {
+        "x": 8,
+        "y": 318,
+        "w": 183,
+        "h": 16
+       },
+       "r": {
+        "x": 8,
+        "y": 318,
+        "w": 183,
+        "h": 84
+       },
+       "rows": [
+        "Machines",
+        "Shared Projects"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Machines never took the focus",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head.up.focused",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "a step of the run threw, so the arm cannot be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "stopped",
+     "value": [
+      "a step: the page refused it"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "HEAD draws an element the parent does not",
+   "expect": "fail",
+   "mustFail": [
+    "every page holds the parent's elements, outside what moved between the parent's two reads"
+   ],
+   "ops": [
+    {
+     "set": [
+      "head",
+      "general",
+      "els",
+      "main.set-content#0 > section#0 > div.extra#0"
+     ],
+     "value": {
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 1,
+       "h": 1
+      },
+      "t": null
+     }
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "HEAD lost a row",
+   "expect": "fail",
+   "mustFail": [
+    "every page holds the parent's elements, outside what moved between the parent's two reads"
+   ],
+   "ops": [
+    {
+     "delete": [
+      "head",
+      "appearance",
+      "els",
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "a title 3 px lower on Keyboard",
+   "expect": "fail",
+   "mustFail": [
+    "every element where the parent drew it"
+   ],
+   "ops": [
+    {
+     "nudge": [
+      "head",
+      "keyboard",
+      "els",
+      "main.set-content#0 > section#0 > h1.set-title#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 3
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "Machines' title reworded",
+   "expect": "fail",
+   "mustFail": [
+    "every word and control state the parent's"
+   ],
+   "ops": [
+    {
+     "set": [
+      "head",
+      "machines",
+      "els",
+      "main.set-content#0 > section#0 > h1.set-title#0",
+      "t"
+     ],
+     "value": "Machine"
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "Diagnostics' words grew",
+   "expect": "fail",
+   "mustFail": [
+    "every word and control state the parent's"
+   ],
+   "ops": [
+    {
+     "push": "head.diagnostics.words",
+     "value": "more"
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "a button disabled at HEAD",
+   "expect": "fail",
+   "mustFail": [
+    "every word and control state the parent's"
+   ],
+   "ops": [
+    {
+     "set": [
+      "head",
+      "arch",
+      "els",
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > button.btn.btn-secondary#0",
+      "b",
+      "disabled"
+     ],
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "Shared Projects' title 2 px lower",
+   "expect": "fail",
+   "mustFail": [
+    "Shared Projects: the title and the glyph line where the parent drew them"
+   ],
+   "ops": [
+    {
+     "nudge": [
+      "shared",
+      "head",
+      "title"
+     ],
+     "side": "y",
+     "by": 2
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "a clock that moved between the parent's two reads reads a third value at HEAD",
+   "expect": "pass",
+   "ops": [
+    {
+     "set": [
+      "head",
+      "agents",
+      "els",
+      "main.set-content#0 > section#0 > div.set-card#0 > div.set-row#0 > div.set-row-text#0 > span.set-row-caption#0",
+      "t"
+     ],
+     "value": "Last scanned 9 s ago"
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "SpecStory was never read at HEAD",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "head.specstory"
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "Architecture's hash landed on General",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head.arch.section",
+     "value": "General"
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "the parent's General page never settled",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": [
+      "parent",
+      "general",
+      "b",
+      "els",
+      "main.set-content#0 > section#0 > div.moving#0"
+     ],
+     "value": {
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 1,
+       "h": 1
+      },
+      "t": null
+     }
+    },
+    {
+     "set": [
+      "parent",
+      "general",
+      "b",
+      "els",
+      "main.set-content#0 > section#0 > div.moving#1"
+     ],
+     "value": {
+      "r": {
+       "x": 0,
+       "y": 1,
+       "w": 1,
+       "h": 1
+      },
+      "t": null
+     }
+    },
+    {
+     "set": [
+      "parent",
+      "general",
+      "b",
+      "els",
+      "main.set-content#0 > section#0 > div.moving#2"
+     ],
+     "value": {
+      "r": {
+       "x": 0,
+       "y": 2,
+       "w": 1,
+       "h": 1
+      },
+      "t": null
+     }
+    },
+    {
+     "set": [
+      "parent",
+      "general",
+      "b",
+      "els",
+      "main.set-content#0 > section#0 > div.moving#3"
+     ],
+     "value": {
+      "r": {
+       "x": 0,
+       "y": 3,
+       "w": 1,
+       "h": 1
+      },
+      "t": null
+     }
+    },
+    {
+     "set": [
+      "parent",
+      "general",
+      "b",
+      "els",
+      "main.set-content#0 > section#0 > div.moving#4"
+     ],
+     "value": {
+      "r": {
+       "x": 0,
+       "y": 4,
+       "w": 1,
+       "h": 1
+      },
+      "t": null
+     }
+    },
+    {
+     "set": [
+      "parent",
+      "general",
+      "b",
+      "els",
+      "main.set-content#0 > section#0 > div.moving#5"
+     ],
+     "value": {
+      "r": {
+       "x": 0,
+       "y": 5,
+       "w": 1,
+       "h": 1
+      },
+      "t": null
+     }
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "Phone read at another size at HEAD",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head.phone.inner",
+     "value": [
+      640,
+      452
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "Shared Projects' title was never read at HEAD",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "shared.head.title"
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "a step of the run threw, so the arm cannot be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "stopped",
+     "value": [
+      "a step: the page refused it"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "the title 2 px lower at rest",
+   "expect": "fail",
+   "mustFail": [
+    "at rest: every rectangle and word the parent's"
+   ],
+   "ops": [
+    {
+     "nudge": [
+      "head",
+      "rest",
+      "els",
+      "section.phone-section#0 > h1.set-title#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 2
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "Allow reworded with its lines waiting",
+   "expect": "fail",
+   "mustFail": [
+    "its lines waiting: every rectangle and word the parent's"
+   ],
+   "ops": [
+    {
+     "set": [
+      "head",
+      "lines",
+      "els",
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=publish][data-phone-step-state=confirm]#0 > div.phone-step-body#0 > div.phone-block.phone-confirm[data-phone-confirm][data-phone-confirm-face=whole]#0 > div.phone-confirm-head#0 > div.phone-confirm-actions.set-config-actions#0 > button.btn.btn-primary[data-phone-action=confirm-door]#0",
+      "t"
+     ],
+     "value": "Allow now"
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "HEAD's switch drew no lines",
+   "expect": "fail",
+   "mustFail": [
+    "its lines waiting: every rectangle and word the parent's"
+   ],
+   "ops": [
+    {
+     "set": "head.lines",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "an element drawn at HEAD alone when published",
+   "expect": "fail",
+   "mustFail": [
+    "published: every rectangle and word the parent's"
+   ],
+   "ops": [
+    {
+     "set": [
+      "head",
+      "published",
+      "els",
+      "section.phone-section#0 > div.extra#0"
+     ],
+     "value": {
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 1,
+       "h": 1
+      },
+      "t": "more"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "the code never showed by itself at HEAD",
+   "expect": "fail",
+   "mustFail": [
+    "the code a first setup asks for showed by itself, as at the parent"
+   ],
+   "ops": [
+    {
+     "set": "head.codeShown",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "the name check's clock reads another minute at HEAD",
+   "expect": "pass",
+   "ops": [
+    {
+     "set": [
+      "head",
+      "published",
+      "els",
+      "section.phone-section#0 > div.set-card.phone-steps#1 > div.phone-step[data-phone-step=pair][data-phone-step-state=]#0 > div.phone-step-body#0 > div.phone-block[data-phone-stage=ready]#0 > p.phone-line[data-phone-name-time]#0",
+      "t"
+     ],
+     "value": "Took 3 min"
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "the parent's lines face was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "parent.lines"
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "the parent never showed its code",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.codeShown",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "the parent's door never published",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.published.steps.1.state",
+     "value": "confirm"
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "the rest face read at another size at HEAD",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head.rest.inner",
+     "value": [
+      700,
+      500
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "a step of the run threw, so the arm cannot be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "stopped",
+     "value": [
+      "a step: the page refused it"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the door-off sheet titled Share alone, as the parent's",
+   "expect": "fail",
+   "mustFail": [
+    "door off: the sheet titled with the project, the connection's steps 1 and 2, the one sentence, then Cancel and Turn on"
+   ],
+   "ops": [
+    {
+     "set": "off.title",
+     "value": "Share"
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "step 3 drawn in the sheet",
+   "expect": "fail",
+   "mustFail": [
+    "door off: the sheet titled with the project, the connection's steps 1 and 2, the one sentence, then Cancel and Turn on"
+   ],
+   "ops": [
+    {
+     "push": "off.door.steps",
+     "value": {
+      "id": "pair",
+      "state": "",
+      "title": "Pair your phone",
+      "stateText": null,
+      "lines": [],
+      "actions": []
+     }
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the sentence drawn twice",
+   "expect": "fail",
+   "mustFail": [
+    "door off: the sheet titled with the project, the connection's steps 1 and 2, the one sentence, then Cancel and Turn on"
+   ],
+   "ops": [
+    {
+     "push": "off.notes",
+     "value": "Your iPhone uses the same connection."
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Turn on drawn as a secondary button",
+   "expect": "fail",
+   "mustFail": [
+    "door off: the sheet titled with the project, the connection's steps 1 and 2, the one sentence, then Cancel and Turn on"
+   ],
+   "ops": [
+    {
+     "set": "off.buttons.1.cls",
+     "value": "btn btn-secondary"
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Open Phone still drawn",
+   "expect": "fail",
+   "mustFail": [
+    "door off: no Mode, no Make link, no Open Phone and no word phone"
+   ],
+   "ops": [
+    {
+     "set": "off.openPhone",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the word phone in the door-off sheet",
+   "expect": "fail",
+   "mustFail": [
+    "door off: no Mode, no Make link, no Open Phone and no word phone"
+   ],
+   "ops": [
+    {
+     "set": "off.phoneWord",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Make link drawn with the door off",
+   "expect": "fail",
+   "mustFail": [
+    "door off: no Mode, no Make link, no Open Phone and no word phone"
+   ],
+   "ops": [
+    {
+     "set": "off.makeLink",
+     "value": {
+      "drawn": true,
+      "disabled": true
+     }
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the door-off sheet holds 26 words",
+   "expect": "fail",
+   "mustFail": [
+    "door off: no more words than the spec's 19"
+   ],
+   "ops": [
+    {
+     "set": "off.words",
+     "value": 26
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Return turned the door on",
+   "expect": "fail",
+   "mustFail": [
+    "Return with the focus in the sheet presses nothing"
+   ],
+   "ops": [
+    {
+     "set": "ret.setDoor",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Return confirmed the door",
+   "expect": "fail",
+   "mustFail": [
+    "Return with the focus in the sheet presses nothing"
+   ],
+   "ops": [
+    {
+     "set": "ret.confirmDoor",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Turn on asked main for off",
+   "expect": "fail",
+   "mustFail": [
+    "Turn on is one setDoor from the main window, asking for on"
+   ],
+   "ops": [
+    {
+     "set": "turnOn.calls.0.args",
+     "value": [
+      {
+       "on": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Turn on sent setDoor twice",
+   "expect": "fail",
+   "mustFail": [
+    "Turn on is one setDoor from the main window, asking for on"
+   ],
+   "ops": [
+    {
+     "push": "turnOn.calls",
+     "value": {
+      "from": "main",
+      "at": 1001,
+      "args": [
+       {
+        "on": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the setDoor came from the Settings window",
+   "expect": "fail",
+   "mustFail": [
+    "Turn on is one setDoor from the main window, asking for on"
+   ],
+   "ops": [
+    {
+     "set": "turnOn.calls.0.from",
+     "value": "settings"
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the confirm block not laid out in the main window",
+   "expect": "fail",
+   "mustFail": [
+    "the confirm block in the sheet: main's own face and lines, its actions laid out"
+   ],
+   "ops": [
+    {
+     "set": "confirm.actionsDisplay",
+     "value": "block"
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the block's face is not main's",
+   "expect": "fail",
+   "mustFail": [
+    "the confirm block in the sheet: main's own face and lines, its actions laid out"
+   ],
+   "ops": [
+    {
+     "set": "confirm.face.0.1",
+     "value": "p330-mac.tail00000.ts.net:10000"
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the block's lines are not main's",
+   "expect": "fail",
+   "mustFail": [
+    "the confirm block in the sheet: main's own face and lines, its actions laid out"
+   ],
+   "ops": [
+    {
+     "set": "confirm.lines",
+     "value": [
+      "Publishes it with <RUN>/tailscale/tailscale",
+      "Starts answering when Tortie starts",
+      "Answers these and nothing else: blocked, sessions",
+      "Tells your phone nothing through Apple",
+      "Allows no phone yet"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "two confirm blocks in the sheet",
+   "expect": "fail",
+   "mustFail": [
+    "the confirm block in the sheet: main's own face and lines, its actions laid out"
+   ],
+   "ops": [
+    {
+     "set": "confirm.confirmCount",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "confirmed before Allow was pressed",
+   "expect": "fail",
+   "mustFail": [
+    "nothing confirmed before Allow, then one confirmDoor from the main window over the lines and hash main drew"
+   ],
+   "ops": [
+    {
+     "set": "confirm.confirmBefore",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Allow handed another hash",
+   "expect": "fail",
+   "mustFail": [
+    "nothing confirmed before Allow, then one confirmDoor from the main window over the lines and hash main drew"
+   ],
+   "ops": [
+    {
+     "set": "allow.calls.0.args.0.hashRead",
+     "value": "another-hash"
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Allow confirmed twice",
+   "expect": "fail",
+   "mustFail": [
+    "nothing confirmed before Allow, then one confirmDoor from the main window over the lines and hash main drew"
+   ],
+   "ops": [
+    {
+     "push": "allow.calls",
+     "value": {
+      "from": "main",
+      "at": 2000,
+      "args": [
+       {
+        "linesRead": [
+         "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+         "Publishes it with <RUN>/tailscale/tailscale",
+         "Starts answering when Tortie starts",
+         "Answers these and nothing else: blocked, sessions",
+         "Tells your phone nothing through Apple",
+         "Allows no phone yet"
+        ],
+        "hashRead": "made-up-door-hash"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "two door processes forked",
+   "expect": "fail",
+   "mustFail": [
+    "published: one Funnel start and one door process"
+   ],
+   "ops": [
+    {
+     "set": "published.doorForks",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "no Funnel start",
+   "expect": "fail",
+   "mustFail": [
+    "published: one Funnel start and one door process"
+   ],
+   "ops": [
+    {
+     "set": "published.funnelStarts",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the re-ask carried a second argument",
+   "expect": "fail",
+   "mustFail": [
+    "the sheet asked main for its draft once more, with the folder alone"
+   ],
+   "ops": [
+    {
+     "set": "reask.calls.0.args",
+     "value": [
+      "<RUN>/p1",
+      "orchestrator"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the sheet asked twice",
+   "expect": "fail",
+   "mustFail": [
+    "the sheet asked main for its draft once more, with the folder alone"
+   ],
+   "ops": [
+    {
+     "push": "reask.calls",
+     "value": {
+      "from": "main",
+      "at": 3000,
+      "args": [
+       "<RUN>/p1",
+       {
+        "<undefined>": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Make link 5 px lower than the parent drew it",
+   "expect": "fail",
+   "mustFail": [
+    "the door-on face is the parent's but the line's minute"
+   ],
+   "ops": [
+    {
+     "nudge": [
+      "on",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-primary[data-sharing-press=make-link]#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 5
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Make link cannot be pressed on the door-on face",
+   "expect": "fail",
+   "mustFail": [
+    "the door-on face is the parent's but the line's minute"
+   ],
+   "ops": [
+    {
+     "set": "on.makeLink.disabled",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the door-on face names another Mac",
+   "expect": "fail",
+   "mustFail": [
+    "the door-on face is the parent's but the line's minute"
+   ],
+   "ops": [
+    {
+     "set": "on.reachable.state",
+     "value": "p330-other.tail00000.ts.net"
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the line wrapped one row taller at HEAD, everything below it 20 px lower",
+   "expect": "pass",
+   "ops": [
+    {
+     "nudge": [
+      "on",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0",
+      "r"
+     ],
+     "side": "h",
+     "by": 20
+    },
+    {
+     "nudge": [
+      "on",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0",
+      "r"
+     ],
+     "side": "h",
+     "by": 20
+    },
+    {
+     "nudge": [
+      "on",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 20
+    },
+    {
+     "nudge": [
+      "on",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0 > div.phone-step#0 > div.phone-step-head#0 > span.phone-step-title#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 20
+    },
+    {
+     "nudge": [
+      "on",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 20
+    },
+    {
+     "nudge": [
+      "on",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0 > summary#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 20
+    },
+    {
+     "nudge": [
+      "on",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 20
+    },
+    {
+     "nudge": [
+      "on",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-secondary#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 20
+    },
+    {
+     "nudge": [
+      "on",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-primary[data-sharing-press=make-link]#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 20
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Cancel made a link",
+   "expect": "fail",
+   "mustFail": [
+    "Cancel closed the sheet with no link made"
+   ],
+   "ops": [
+    {
+     "set": "cancel.confirmShare",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Cancel did not close the sheet",
+   "expect": "fail",
+   "mustFail": [
+    "Cancel closed the sheet with no link made"
+   ],
+   "ops": [
+    {
+     "set": "cancel.closed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the Settings window turned the door on too",
+   "expect": "fail",
+   "mustFail": [
+    "the Settings window turned nothing on and confirmed nothing"
+   ],
+   "ops": [
+    {
+     "set": "settings.setDoor",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the parent's door-off sheet says the new words, so it is not the parent",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parentOff.text",
+     "value": "Share\n\nTurn on the connection first.\n\nCancel"
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the parent's door-on sheet could not make a link",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parentOn.makeLink.disabled",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the recorder did not take pocket:recheck",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "live.hooks.watched",
+     "value": [
+      "pocket:setDoor",
+      "pocket:confirmDoor",
+      "sharing:proposeShare",
+      "sharing:confirmShare"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "utilityProcess.fork was not counted",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "live.hooks.forkHooked",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the recorder missed the sheet's own first ask",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "live.proposeAtMount",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the recorder heard nothing from the Settings window",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "live.settingsCalls",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the run never recorded its folder",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "folder"
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the sheet was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "off",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the focus never landed on the sheet",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "ret.focused",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "a step of the run threw, so the arm cannot be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "stopped",
+     "value": [
+      "a step: the page refused it"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "REC",
+   "name": "the share path's record names another hash",
+   "expect": "fail",
+   "mustFail": [
+    "each Allow wrote the record of what main drew"
+   ],
+   "ops": [
+    {
+     "set": "headShare.record.hash",
+     "value": "h-other"
+    }
+   ]
+  },
+  {
+   "arm": "REC",
+   "name": "the Phone path wrote no pocket:door row",
+   "expect": "fail",
+   "mustFail": [
+    "each Allow wrote the record of what main drew"
+   ],
+   "ops": [
+    {
+     "set": "headPhone.record.row",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "REC",
+   "name": "the share path's Allow never happened",
+   "expect": "fail",
+   "mustFail": [
+    "each Allow wrote the record of what main drew",
+    "the share path's hash and lines are the Phone path's",
+    "the record names one algorithm on all three"
+   ],
+   "ops": [
+    {
+     "set": "headShare",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "REC",
+   "name": "the share path agreed to another hash",
+   "expect": "fail",
+   "mustFail": [
+    "the share path's hash and lines are the Phone path's"
+   ],
+   "ops": [
+    {
+     "set": "headShare.status.confirmHash",
+     "value": "h-share"
+    },
+    {
+     "set": "headShare.record.hash",
+     "value": "h-share"
+    }
+   ]
+  },
+  {
+   "arm": "REC",
+   "name": "the parent's door read other lines",
+   "expect": "fail",
+   "mustFail": [
+    "HEAD's hash and lines are the parent's"
+   ],
+   "ops": [
+    {
+     "set": "parentPhone.status.confirmLines",
+     "value": [
+      "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+      "Publishes it with <RUN>/tailscale/tailscale",
+      "Starts answering when Tortie starts",
+      "Answers these and nothing else: blocked, sessions",
+      "Tells your phone nothing through Apple"
+     ]
+    },
+    {
+     "set": "parentPhone.record.lines",
+     "value": [
+      "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+      "Publishes it with <RUN>/tailscale/tailscale",
+      "Starts answering when Tortie starts",
+      "Answers these and nothing else: blocked, sessions",
+      "Tells your phone nothing through Apple"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "REC",
+   "name": "another algorithm on the share path",
+   "expect": "fail",
+   "mustFail": [
+    "the record names one algorithm on all three"
+   ],
+   "ops": [
+    {
+     "set": "headShare.record.algorithm",
+     "value": "sha256-pocket-exec-v2"
+    }
+   ]
+  },
+  {
+   "arm": "REC",
+   "name": "each record's time is its own",
+   "expect": "pass",
+   "ops": [
+    {
+     "set": "headPhone.record.at",
+     "value": 99
+    },
+    {
+     "set": "headShare.record.sealed",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "REC",
+   "name": "the parent's Phone path was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "parentPhone"
+    }
+   ]
+  },
+  {
+   "arm": "REC",
+   "name": "the parent's record file could not be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parentPhone.record",
+     "value": {
+      "read": false,
+      "why": "ENOENT"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "REC",
+   "name": "HEAD's share record could not be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "headShare.record",
+     "value": {
+      "read": false,
+      "why": "EACCES"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "REC",
+   "name": "a step of the run threw, so the arm cannot be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "stopped",
+     "value": [
+      "a step: the page refused it"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "the switch drawn on with the door off",
+   "expect": "fail",
+   "mustFail": [
+    "door off: the connection's Settings frame, its switch off, the one sentence as its caption, steps 1 and 2"
+   ],
+   "ops": [
+    {
+     "set": "off.switch.checked",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "the switch row says the Phone words",
+   "expect": "fail",
+   "mustFail": [
+    "door off: the connection's Settings frame, its switch off, the one sentence as its caption, steps 1 and 2"
+   ],
+   "ops": [
+    {
+     "set": "off.label",
+     "value": "Let my phone reach this Mac"
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "the sentence missing from the caption",
+   "expect": "fail",
+   "mustFail": [
+    "door off: the connection's Settings frame, its switch off, the one sentence as its caption, steps 1 and 2"
+   ],
+   "ops": [
+    {
+     "set": "off.caption",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "the word phone on the page",
+   "expect": "fail",
+   "mustFail": [
+    "door off: no word phone outside the confirm block"
+   ],
+   "ops": [
+    {
+     "set": "off.pagePhoneWord",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "the page holds 30 words",
+   "expect": "fail",
+   "mustFail": [
+    "door off: no more words than the spec's 26"
+   ],
+   "ops": [
+    {
+     "set": "off.pageWords",
+     "value": 30
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "the switch drew no Allow",
+   "expect": "fail",
+   "mustFail": [
+    "its switch drew the steps and the page's own Allow"
+   ],
+   "ops": [
+    {
+     "set": "lines.publishState",
+     "value": "starting"
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "Approve in Tailscale was opened",
+   "expect": "fail",
+   "mustFail": [
+    "waiting on Tailscale: Waiting for Tailscale, Approve in Tailscale drawn and never pressed"
+   ],
+   "ops": [
+    {
+     "set": "approval.opened",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "no approval block drawn",
+   "expect": "fail",
+   "mustFail": [
+    "waiting on Tailscale: Waiting for Tailscale, Approve in Tailscale drawn and never pressed"
+   ],
+   "ops": [
+    {
+     "set": "approval.appeared",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "the connection still drawn once published",
+   "expect": "fail",
+   "mustFail": [
+    "published: the connection gone and the page the parent's"
+   ],
+   "ops": [
+    {
+     "set": "published.connectionGone",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "the door-on page's title 4 px lower",
+   "expect": "fail",
+   "mustFail": [
+    "published: the connection gone and the page the parent's"
+   ],
+   "ops": [
+    {
+     "nudge": [
+      "on",
+      "els",
+      "section[data-settings-section=shared-projects]#0 > h1.set-title#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 4
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "the main window confirmed the door",
+   "expect": "fail",
+   "mustFail": [
+    "one setDoor and one confirmDoor, from the Settings window alone"
+   ],
+   "ops": [
+    {
+     "set": "calls.main.confirmDoor",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "two setDoor from Settings",
+   "expect": "fail",
+   "mustFail": [
+    "one setDoor and one confirmDoor, from the Settings window alone"
+   ],
+   "ops": [
+    {
+     "set": "calls.settings.setDoor",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "the parent's page still asks for the door",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parentOn.needsDoor",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "the recorder did not take main's channels",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "live.hooks.ok",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "the stand-in's approval scenario did not take",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "live.scenarioTook",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "the page was never read with the door off",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "off",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "a step of the run threw, so the arm cannot be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "stopped",
+     "value": [
+      "a step: the page refused it"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "no quiet Try again",
+   "expect": "fail",
+   "mustFail": [
+    "Turn on with Tailscale stopped: step 1 Not running, its line and the quiet Try again"
+   ],
+   "ops": [
+    {
+     "set": "notRunning.quietRetry",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "step 1 says Installed",
+   "expect": "fail",
+   "mustFail": [
+    "Turn on with Tailscale stopped: step 1 Not running, its line and the quiet Try again"
+   ],
+   "ops": [
+    {
+     "set": "notRunning.stateText",
+     "value": "Installed"
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "Open Tailscale drawn under an override",
+   "expect": "fail",
+   "mustFail": [
+    "no Open Tailscale under an override, and no Make link"
+   ],
+   "ops": [
+    {
+     "set": "notRunning.openTailscale",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "Make link drawn while Tailscale is stopped",
+   "expect": "fail",
+   "mustFail": [
+    "no Open Tailscale under an override, and no Make link"
+   ],
+   "ops": [
+    {
+     "set": "notRunning.makeLink",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "the return asked main twice",
+   "expect": "fail",
+   "mustFail": [
+    "a return to the window is one recheck, from the main window"
+   ],
+   "ops": [
+    {
+     "push": "ret.rechecks",
+     "value": {
+      "from": "main",
+      "at": 5001,
+      "args": []
+     }
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "the return came from the Settings window",
+   "expect": "fail",
+   "mustFail": [
+    "a return to the window is one recheck, from the main window"
+   ],
+   "ops": [
+    {
+     "set": "ret.rechecks.0.from",
+     "value": "settings"
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "no confirm block after the return",
+   "expect": "fail",
+   "mustFail": [
+    "after the return: step 1 ready and the confirm block, in the sheet"
+   ],
+   "ops": [
+    {
+     "set": "ready.confirm",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "something confirmed the door",
+   "expect": "fail",
+   "mustFail": [
+    "Cancel: nothing confirmed and no Funnel start"
+   ],
+   "ops": [
+    {
+     "set": "confirmDoor",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "a Funnel start with nothing confirmed",
+   "expect": "fail",
+   "mustFail": [
+    "Cancel: nothing confirmed and no Funnel start"
+   ],
+   "ops": [
+    {
+     "set": "funnelStarts",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "step 1's line without its return clause",
+   "expect": "pass",
+   "ops": [
+    {
+     "set": "notRunning.lines",
+     "value": [
+      "Turn it on."
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "the scenario was never written back to running",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "live.rewritten",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "the stand-in's stopped scenario did not take",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "live.scenarioTook",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "the sheet never drew its connection",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "off.connection",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "utilityProcess.fork was not counted",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "live.forkHooked",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "FA",
+   "name": "a step of the run threw, so the arm cannot be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "stopped",
+     "value": [
+      "a step: the page refused it"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "DL",
+   "name": "Phone's row not marked the page",
+   "expect": "fail",
+   "mustFail": [
+    "Pair a Phone… opens Settings at Phone, its row active"
+   ],
+   "ops": [
+    {
+     "set": "head.pair1.current",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "DL",
+   "name": "Pair a Phone… left the hash on Shared Projects",
+   "expect": "fail",
+   "mustFail": [
+    "from Shared Projects, Pair a Phone… lands on Phone again"
+   ],
+   "ops": [
+    {
+     "set": "head.pair2.hash",
+     "value": "#shared-projects"
+    }
+   ]
+  },
+  {
+   "arm": "DL",
+   "name": "openSettings left the hash on General",
+   "expect": "fail",
+   "mustFail": [
+    "openSettings('launch-defaults') opens Launch defaults"
+   ],
+   "ops": [
+    {
+     "set": "head.launch.hash",
+     "value": "#general"
+    }
+   ]
+  },
+  {
+   "arm": "DL",
+   "name": "Machines' row outside the group",
+   "expect": "fail",
+   "mustFail": [
+    "#machines and #shared-projects open their pages, the active row inside the group"
+   ],
+   "ops": [
+    {
+     "set": "head.machines.group",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "DL",
+   "name": "#remote-access moved the page",
+   "expect": "fail",
+   "mustFail": [
+    "#remote-access moves nothing"
+   ],
+   "ops": [
+    {
+     "set": "head.remote.active",
+     "value": "Phone"
+    },
+    {
+     "set": "parent.remote.active",
+     "value": "Phone"
+    }
+   ]
+  },
+  {
+   "arm": "DL",
+   "name": "Launch defaults landed elsewhere at the parent",
+   "expect": "fail",
+   "mustFail": [
+    "every link lands where it landed at the parent"
+   ],
+   "ops": [
+    {
+     "set": "parent.launch.section",
+     "value": "General"
+    }
+   ]
+  },
+  {
+   "arm": "DL",
+   "name": "#remote-access was never read at HEAD",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "head.remote"
+    }
+   ]
+  },
+  {
+   "arm": "DL",
+   "name": "the parent's Machines row sits in a group",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.machines.group",
+     "value": "remote-access"
+    }
+   ]
+  },
+  {
+   "arm": "DL",
+   "name": "the parent's Pair a Phone… did not land on Phone",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.pair1.section",
+     "value": "General"
+    }
+   ]
+  },
+  {
+   "arm": "DL",
+   "name": "a step of the run threw, so the arm cannot be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "stopped",
+     "value": [
+      "a step: the page refused it"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a preflight refused",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-ins were preflighted before every launch"
+   ],
+   "ops": [
+    {
+     "set": "tailscalePreflights.2",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a real Tailscale seen",
+   "expect": "fail",
+   "mustFail": [
+    "no real Tailscale and nothing forbidden"
+   ],
+   "ops": [
+    {
+     "set": "realTailscale",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "UDP to a real address",
+   "expect": "fail",
+   "mustFail": [
+    "UDP to 127.0.0.1 alone"
+   ],
+   "ops": [
+    {
+     "set": "udp.leaks",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a DNS question that is not an A",
+   "expect": "fail",
+   "mustFail": [
+    "every DNS question an A, RD 0, for the stand-in's name"
+   ],
+   "ops": [
+    {
+     "set": "dns.problems",
+     "value": [
+      "1 question(s) were not A: [28]"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a launch resolved an agent",
+   "expect": "fail",
+   "mustFail": [
+    "every launch held its agents"
+   ],
+   "ops": [
+    {
+     "set": "agentsHeld.1",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "an agent in a manifest",
+   "expect": "fail",
+   "mustFail": [
+    "every manifest program the run's: a shell"
+   ],
+   "ops": [
+    {
+     "set": "manifests.0.outside",
+     "value": [
+      {
+       "id": "s",
+       "agent": "claude",
+       "argv0": "/opt/made/up/claude"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "an Electron left",
+   "expect": "fail",
+   "mustFail": [
+    "nothing this run started is left"
+   ],
+   "ops": [
+    {
+     "set": "electronsLeft",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "the scratch server still answers",
+   "expect": "fail",
+   "mustFail": [
+    "the scratch socket is gone"
+   ],
+   "ops": [
+    {
+     "set": "socketGone",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "the census saw a session appear",
+   "expect": "fail",
+   "mustFail": [
+    "his census read no change around every launch"
+   ],
+   "ops": [
+    {
+     "set": "census.3",
+     "value": "p3782-head-settings: a session APPEARED on his server"
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "his history moved while the run ran and not after",
+   "expect": "fail",
+   "mustFail": [
+    "his shell history did not move"
+   ],
+   "ops": [
+    {
+     "set": "history.after",
+     "value": "1001 1700000001|200 1700000000"
+    },
+    {
+     "set": "history.quiet",
+     "value": {
+      "again": "1001 1700000001|200 1700000000",
+      "waitedMs": 180000
+     }
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "something opened through shell",
+   "expect": "fail",
+   "mustFail": [
+    "nothing opened and his pasteboard untouched"
+   ],
+   "ops": [
+    {
+     "set": "recorders.0.open",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "his history moved again while the run started nothing: his own terminal",
+   "expect": "pass",
+   "ops": [
+    {
+     "set": "history.after",
+     "value": "1001 1700000001|200 1700000000"
+    },
+    {
+     "set": "history.quiet",
+     "value": {
+      "again": "1002 1700000002|200 1700000000",
+      "waitedMs": 180000
+     }
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a manifest could not be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "manifests.0.read",
+     "value": false
+    },
+    {
+     "set": "manifests.0.why",
+     "value": "there is no manifest"
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "his history moved and was not read again",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "history.after",
+     "value": "1001 1700000001|200 1700000000"
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a launch ended before its census",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "census.0",
+     "value": "not read: no app window"
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "tmux was never asked about the socket",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "socketRead",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a launch's recorders were never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "recorders.1.read",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "the name check asked nothing",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "dns.questions",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "no launch ran",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "launches",
+     "value": 0
+    }
+   ]
+  }
+ ]
+}

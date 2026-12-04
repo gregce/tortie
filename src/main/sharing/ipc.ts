@@ -115,7 +115,8 @@ export const SHARE_TEXT_MAX_CHARS = 131_072;
 
 /** What the owner's half reads when the door's host is not there to hand it. */
 const NO_DOOR_STATUS: SharedOwnerStatus = Object.freeze({ doorOn: false, reachable: null, macs: [], invites: [] }) as SharedOwnerStatus;
-const NO_DOOR = 'Turn on the door in Phone first.';
+/** The door's host is not there to answer (Phase 378.2: the same words as the invites' SHARE_NEEDS_DOOR, naming no page). */
+const NO_DOOR = 'Turn on the connection first.';
 
 /**
  * PHASE 379: WHAT THE THIRTEEN ORCHESTRATOR CHANNELS ARE HANDED (build/p379/

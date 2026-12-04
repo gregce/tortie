@@ -523,6 +523,7 @@
  *   P313_ONLY=A12a,A12b,A12c,A12d,A12e,A12f,A12g,A12h,A12i,A12j,A12k,A12l node build/ablation-p313.mjs  D9's twelve widenings
  *   P313_ONLY=A3,AR8i,AR10a,AR10b,AR10c,L5s node build/ablation-p313.mjs  the six Phase 378 re-anchored
  *   P313_ONLY=PR1a,PR1b,PR2a,PR3a,PR3b,PR4a,PR5a,PR5b,PR6a,PR7a,PR8a,PR9a,PR10a,WB1a,WB2a,WB3a,WB4a,WB4b,WB5a,WB6a,DS3m,DS6m,DS9m,D4e node build/ablation-p313.mjs  Phase 379's twenty-three and the one it re-anchored
+ *   P313_ONLY=SU07,SU08,SU21 node build/ablation-p313.mjs  the return's two arms and the confirm call's, read where Phase 378.2 moved them (SU21 re-pointed)
  *   P313_ALLOW_RED_BASE=1 node build/ablation-p313.mjs
  *   P313_SCRATCH=/private/var/tmp/<dir> node build/ablation-p313.mjs  the clone under that directory
  */
@@ -5431,13 +5432,18 @@ const ABLATIONS = [
     needs: ['gate', 'steps']
   },
   {
+    // RE-POINTED BY PHASE 378.2 (build/p3782/SPEC.md D15): the one confirm
+    // call moved, verbatim, out of the connected section into the module-level
+    // confirmDoorRead, which the Phone page and the connection both call, so
+    // its line is indented four spaces where it was eight. Same intent, same
+    // rule.
     n: 'SU21',
     rule: 'SU6',
     name: 'the lines sliced before they are handed back',
     why: 'the lines a person read are the lines main hashes; a sheet that hands back fewer agrees to something nobody read.',
     file: PHONE_SECTION,
-    from: '        linesRead: current.confirmLines,',
-    to: '        linesRead: current.confirmLines.slice(0, 3),',
+    from: '    linesRead: current.confirmLines,',
+    to: '    linesRead: current.confirmLines.slice(0, 3),',
     needs: ['gate']
   },
   {

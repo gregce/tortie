@@ -57,6 +57,21 @@
  * WHY THERE ARE TWO EXPORTS, on MachinesSection's precedent. `PhoneView` draws,
  * and takes everything it draws as a prop, so the unit tests can render it on
  * a server with no bridge. `PhoneSection` reads the bridge and hands it over.
+ *
+ * PHASE 378.2: FOUR EXPORTS MORE (and their two types), AND WHY THEY LIVE
+ * HERE (build/p3782/SPEC.md D3 to D5). Share Project… and Settings, Shared Projects turn the connection
+ * on where they are, through `phone/Connection.tsx`, which draws THIS page's
+ * steps 1 and 2. So the pieces a step's body is drawn from are
+ * `DoorStepPieces`, over a narrow props type with an optional pair card that
+ * only this page binds, and the three things the renderer does to the door
+ * are each written once, here: the return (`useDoorReturn`), the one confirm
+ * call (`confirmDoorRead`, handed the lines and the hash a person read) and
+ * the one switch call (`setDoorTo`). Their bodies moved verbatim out of the
+ * connected section below, which calls them where it called the code before,
+ * so this page draws and presses as it did, every rule and test that reads
+ * this file still reads them here, and the renderer still has exactly one
+ * place that confirms, starts or re-reads the door and one confirm block.
+ * The connection imports this file; nothing here imports it back.
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -70,6 +85,7 @@ import {
   POCKET_NAME_WAIT_NOTE,
   POCKET_SETUP_LINE,
   pocketDoorHonesty,
+  type PocketAllowResult,
   type PocketNameAnswer,
   type PocketNameProgress,
   type PocketPairingOffer,
@@ -757,6 +773,24 @@ function ApprovalBlock({
 }
 
 /**
+ * What a step's pieces are drawn from (Phase 378.2, build/p3782/SPEC.md D4):
+ * the door's status, whether a press is under way, the door's four presses,
+ * and, on this page alone, step 3's pair card. Narrow on purpose: the
+ * connection on the share surfaces draws the very same pieces and, handed no
+ * pair card, can pair nothing.
+ */
+export interface DoorStepProps {
+  status: PocketStatus | null;
+  busy: boolean;
+  onConfirmDoor(): void;
+  onRetryDoor(): void;
+  onOpenApproval(): void;
+  onSetupAction(action: PocketSetupAction): void;
+  /** Step 3's pair card, drawn on this page alone. Absent, a pair-card piece draws nothing. */
+  pairCard?(pair: boolean): React.JSX.Element;
+}
+
+/**
  * The setup presses' faces (Phase 333.1, §5.4.1, §5.4.8): each word, its hook,
  * and whether it is the step's one button. Drawn only for a press main listed.
  */
@@ -767,7 +801,7 @@ const SETUP_BUTTONS: Readonly<Record<PocketSetupAction, { words: string; hook: s
 };
 
 /** One press of a step's actions row, or null for a piece that is not a press. */
-function stepAction(props: StepBodyProps, piece: StepPiece, key: string): React.JSX.Element | null {
+function stepAction(props: DoorStepProps, piece: StepPiece, key: string): React.JSX.Element | null {
   const { busy } = props;
   if (piece.kind === 'setup-button') {
     const face = SETUP_BUTTONS[piece.action];
@@ -805,7 +839,7 @@ function stepAction(props: StepBodyProps, piece: StepPiece, key: string): React.
 }
 
 /** One piece of a step's body that is not a press. */
-function stepPiece(props: StepBodyProps, piece: StepPiece, key: string): React.JSX.Element | null {
+function stepPiece(props: DoorStepProps, piece: StepPiece, key: string): React.JSX.Element | null {
   const { status, busy } = props;
   switch (piece.kind) {
     case 'line':
@@ -892,7 +926,9 @@ function stepPiece(props: StepBodyProps, piece: StepPiece, key: string): React.J
         <ApprovalBlock key={key} status={status} busy={busy} onOpenApproval={props.onOpenApproval} />
       );
     case 'pair-card':
-      return <PairCard key={key} {...props} pair={piece.pair} />;
+      // Step 3's card is this page's own (Phase 378.2): the connection hands
+      // no pair card, so it draws no step 3 and can open no pairing.
+      return props.pairCard === undefined ? null : <React.Fragment key={key}>{props.pairCard(piece.pair)}</React.Fragment>;
     default:
       return null;
   }
@@ -901,9 +937,10 @@ function stepPiece(props: StepBodyProps, piece: StepPiece, key: string): React.J
 /**
  * A step's body, filled from its face's pieces in their order. Consecutive
  * presses share one actions row, so the quiet Try again sits beside the
- * step's one button.
+ * step's one button. Exported since Phase 378.2 (D4), for the connection on
+ * the share surfaces, which draws steps 1 and 2 through it.
  */
-function StepBody(props: StepBodyProps & { face: StepFace }): React.JSX.Element {
+export function DoorStepPieces(props: DoorStepProps & { face: StepFace }): React.JSX.Element {
   const out: React.JSX.Element[] = [];
   let row: React.JSX.Element[] = [];
   const endRow = (): void => {
@@ -928,6 +965,26 @@ function StepBody(props: StepBodyProps & { face: StepFace }): React.JSX.Element 
   });
   endRow();
   return <>{out}</>;
+}
+
+/**
+ * A step's body on this page: the door's pieces, with step 3's pair card bound
+ * to this page's own props. It keeps its props and its place in the steps
+ * card, because the card's body element is read as the section's props.
+ */
+function StepBody(props: StepBodyProps & { face: StepFace }): React.JSX.Element {
+  return (
+    <DoorStepPieces
+      status={props.status}
+      busy={props.busy}
+      onConfirmDoor={props.onConfirmDoor}
+      onRetryDoor={props.onRetryDoor}
+      onOpenApproval={props.onOpenApproval}
+      onSetupAction={props.onSetupAction}
+      pairCard={(pair) => <PairCard {...props} pair={pair} />}
+      face={props.face}
+    />
+  );
 }
 
 export function PhoneView(props: PhoneViewProps): React.JSX.Element {
@@ -1083,6 +1140,56 @@ export function PhoneView(props: PhoneViewProps): React.JSX.Element {
 }
 
 // ---------------------------------------------------------------------------
+// The renderer's one way to the door (Phase 378.2, build/p3782/SPEC.md D4):
+// written once, here, and called by this page and by phone/Connection.tsx
+// ---------------------------------------------------------------------------
+
+/** The bridge's door half, as a page holds it. */
+export type PocketBridge = NonNullable<ReturnType<typeof gmuxBridge>>['pocket'];
+
+/**
+ * THE RETURN (Phase 333.1, D16): coming back to the window asks main again,
+ * and so does opening the section in a window that has the focus. Main reads
+ * Tailscale only while its own `rechecks` says a read could now see the step
+ * finished, drops a return while one is under way, and counts no press. ONE
+ * listener, the existing helper, which fires on the window's focus and on the
+ * page becoming visible; no timer and no poll. Leaving the section
+ * unsubscribes, so the helper's count returns to where it was. A hook since
+ * Phase 378.2, its effect moved here verbatim, so the connection re-reads the
+ * door on a return exactly as this page does, through this one effect.
+ */
+export function useDoorReturn(api: PocketBridge | null, adopt: (s: PocketStatus) => void): void {
+  useEffect(() => {
+    if (api === null) return;
+    const off = onWindowLooked(() => {
+      void api.recheck().then(adopt).catch(() => undefined);
+    });
+    if (document.hasFocus()) void api.recheck().then(adopt).catch(() => undefined);
+    return off;
+  }, [api, adopt]);
+}
+
+/**
+ * THE ONE CONFIRM CALL (Phase 378.2, D4): handed the lines and the hash of
+ * the status the confirm block drew, unsliced and unmapped, because the lines
+ * a person read are the lines main hashes. Called only by a page's own Allow.
+ */
+export function confirmDoorRead(api: PocketBridge, current: PocketStatus): Promise<PocketAllowResult> {
+  return api.confirmDoor({
+    linesRead: current.confirmLines,
+    hashRead: current.confirmHash
+  });
+}
+
+/**
+ * THE ONE SWITCH CALL (Phase 378.2, D4): the switch's press, Try again and the
+ * share sheet's Turn on. It reads Tailscale and records no agreement.
+ */
+export function setDoorTo(api: PocketBridge, on: boolean): Promise<PocketStatus> {
+  return api.setDoor({ on });
+}
+
+// ---------------------------------------------------------------------------
 // The connected section
 // ---------------------------------------------------------------------------
 
@@ -1171,21 +1278,8 @@ export function PhoneSection(): React.JSX.Element {
     };
   }, [api, adopt]);
 
-  // THE RETURN (Phase 333.1, D16): coming back to the window asks main again,
-  // and so does opening the section in a window that has the focus. Main
-  // reads Tailscale only while its own `rechecks` says a read could now see
-  // the step finished, drops a return while one is under way, and counts no
-  // press. ONE listener, the existing helper, which fires on the window's
-  // focus and on the page becoming visible; no timer and no poll. Leaving the
-  // section unsubscribes, so the helper's count returns to where it was.
-  useEffect(() => {
-    if (api === null) return;
-    const off = onWindowLooked(() => {
-      void api.recheck().then(adopt).catch(() => undefined);
-    });
-    if (document.hasFocus()) void api.recheck().then(adopt).catch(() => undefined);
-    return off;
-  }, [api, adopt]);
+  // THE RETURN (Phase 333.1, D16), the one effect, written once above.
+  useDoorReturn(api, adopt);
 
   // THE NAME CHECK (Phase 332.1): whether this mount watched the wait, and a
   // one-second tick only while the block is drawn and the check still runs.
@@ -1311,19 +1405,14 @@ export function PhoneSection(): React.JSX.Element {
   }
 
   const confirmDoor = async (current: PocketStatus): Promise<void> => {
-    const result = await run(() =>
-      api.confirmDoor({
-        linesRead: current.confirmLines,
-        hashRead: current.confirmHash
-      })
-    );
+    const result = await run(() => confirmDoorRead(api, current));
     if (result === null) return;
     adopt(result.status);
     if (!result.allowed) setError(result.refusal);
   };
 
   const setDoor = (on: boolean): void => {
-    void run(() => api.setDoor({ on })).then((s) => {
+    void run(() => setDoorTo(api, on)).then((s) => {
       if (s !== null) adopt(s);
       else setPairAfterAllow('no');
     });

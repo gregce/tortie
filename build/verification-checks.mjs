@@ -2101,6 +2101,27 @@ export const CHECKS = [
     'probe:p379',
     `${NEEDS.electron}; a built parent checkout (P379_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
   ),
+  // PHASE 378.2 (build/p3782/SPEC.md §8): Settings groups Machines and Shared
+  // Projects under Remote Access, and Share Project… and Settings, Shared
+  // Projects turn the connection on where they are, through the Phone page's
+  // own steps, Allow and calls. FIVE Electrons through build/electron-run.mjs
+  // ONE AT A TIME, the parent first (P3782_PARENT_CHECKOUT, a built 9ed740f7,
+  // required), each on a profile of its own (no path a prefix of another),
+  // one scratch HOME and ZDOTDIR with HISTFILE=/dev/null and SHELL=/bin/sh, a
+  // short TMPDIR of the run's own and the harness socket gmux-p3782… named as
+  // every launch's tmuxSocket. The door is published through ONE Tailscale
+  // stand-in for every launch, the name check asks the DNS stand-in in the
+  // probe's process, main's UDP is sampled with lsof, every probed registry
+  // row is hidden through build/hidden-agents.mjs and `agents:list` read back,
+  // and the one session is a shell, so no agent runs, no token is spent and
+  // nothing leaves the Mac. Main's invokes, utilityProcess.fork, shell and the
+  // clipboard are recorded through main's inspector, and nothing opens.
+  // `--grader-self-test` grades build/p3782/fixtures/graders.json; it,
+  // `--preflight` and `--list-graders` start nothing.
+  electron(
+    'probe:p3782',
+    `${NEEDS.electron}; a built parent checkout (P3782_PARENT_CHECKOUT) and tmux on PATH for the helper's census; an arm whose input is absent reads UNREADABLE`
+  ),
   // PHASE 364 (build/p364/SPEC.md §8): the diagnostic Tortie he will run as his
   // everyday app, beside the normal app it must leave unchanged. Electrons
   // through build/electron-run.mjs ONE AT A TIME and never at once, each launch

@@ -5,8 +5,12 @@
  * Top to bottom, and nothing else:
  *
  *   1. The title and, with Claude Code's mark, `Claude Code sessions only`.
- *   2. When the phone door is not on: `Turn on the door in Phone first.` and
- *      `Open Phone`, because Share needs a door he already confirmed (Q6).
+ *   2. When the door is not on, the connection, turned on here (Phase 378.2,
+ *      build/p3782/SPEC.md D5 to D7; it replaced Phase 378's sentence and its
+ *      Open Phone): the Phone page's own steps 1 and 2 under a switch row
+ *      that says the iPhone uses the same connection, through
+ *      `phone/Connection.tsx`. With the door on, nothing is drawn here, so the
+ *      page is the parent's.
  *   3. ON HIS MAC, a group per shared folder, named for the project: a row per
  *      Mac that joined it (its label, `Joined today at 16:02` from the join
  *      time main keeps on disk, a two-word segmented `Read` / `Read and
@@ -27,6 +31,9 @@
  * NO EFFECT STARTS A CHECK OR A READ OF ANOTHER COMPUTER (`conformance:machines`
  * 132 reads this folder). Opening the page reads main's own sharing status and
  * this Mac's own joins, as Phone reads its status; everything else is a press.
+ * With the door off, the connection (Phase 378.2) reads main's door status and
+ * asks the Phone page's own return, through the Phone page's own calls; it
+ * turns nothing on and confirms nothing but on a press.
  *
  * WHY THERE ARE TWO EXPORTS, on PhoneSection's precedent. `SharedProjectsView`
  * draws and takes everything it draws as a prop, so the tests render it on a
@@ -92,6 +99,7 @@ import { AgentIcon, Codicon } from '../icons';
 import { lazyDoor } from '../lazy/door';
 import { RaiseConfirm, RaiseConfirmView, ShareSheet, foldersOfStatus } from '../sharing/ShareSheet';
 import { EnvPickerSheet } from './EnvPickerSheet';
+import { Connection } from './phone/Connection';
 import {
   BTN_CANCEL_INVITE,
   BTN_CHOOSE,
@@ -99,7 +107,6 @@ import {
   BTN_INVITE_MAC,
   BTN_LEAVE,
   BTN_OPEN,
-  BTN_OPEN_PHONE,
   BTN_REMOVE,
   BTN_SEND_AGAIN,
   BTN_SEND_KEYS,
@@ -108,7 +115,6 @@ import {
   FLAVOR_LABEL,
   JOINED_GROUP,
   LEVEL_LABEL,
-  NEEDS_DOOR,
   ROW_BUILDER_KEYS,
   ROW_MODE,
   ROW_YOU_GIVE,
@@ -216,7 +222,6 @@ export interface SharedProjectsViewProps {
   onCopyLink(invite: string): void;
   onCancelInvite(invite: string): void;
   onInvite(folder: string, name: string): void;
-  onOpenPhone(): void;
   onOpenJoin(id: string): void;
   onLeave(id: string): void;
   // ---- Phase 379. Each optional: a page with no Orchestrator share draws as Phase 378's. ----
@@ -324,18 +329,9 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
         <span>{CLAUDE_ONLY}</span>
       </p>
 
-      {doorOff ? (
-        <div className="set-card">
-          <div className="set-row">
-            <div className="set-row-text">
-              <span className="set-row-label">{NEEDS_DOOR}</span>
-            </div>
-            <button type="button" className="btn btn-secondary" onClick={props.onOpenPhone}>
-              {BTN_OPEN_PHONE}
-            </button>
-          </div>
-        </div>
-      ) : null}
+      {/* Phase 378.2 (D7): the connection, while main says the door is off, and
+          nothing at all once it is on. */}
+      {doorOff ? <Connection frame="settings" /> : null}
 
       {groups.map((group) => {
         const orchestrator = groupIsOrchestrator(group);
@@ -548,15 +544,14 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
 /**
  * The section as Settings mounts it: main's sharing status and this Mac's
  * joins, read when the page opens and followed through main's pushes; every
- * change a press. `onOpenPhone` moves the rail to Phone; `onOpenLaunchDefaults`
- * (Phase 379, D20) moves it to Launch defaults, where Start's refusal sends the
- * second person.
+ * change a press. `onOpenLaunchDefaults` (Phase 379, D20) moves the rail to
+ * Launch defaults, where Start's refusal sends the second person. Since Phase
+ * 378.2 nothing here sends a person to Phone: the connection is turned on on
+ * this page.
  */
 export function SharedProjectsSection({
-  onOpenPhone,
   onOpenLaunchDefaults
 }: {
-  onOpenPhone: () => void;
   onOpenLaunchDefaults?: () => void;
 }): React.JSX.Element {
   const api = gmuxBridge()?.sharing ?? null;
@@ -770,7 +765,6 @@ export function SharedProjectsSection({
           if (api !== null) press(() => api.cancelInvite(invite));
         }}
         onInvite={(folder, name) => setInviting({ folder, name })}
-        onOpenPhone={onOpenPhone}
         onOpenJoin={(id) => {
           if (api !== null) void api.openJoin(id).catch(() => undefined);
         }}
@@ -796,10 +790,6 @@ export function SharedProjectsSection({
           onClose={() => {
             setInviting(null);
             if (api !== null) void api.status().then(setStatus, () => undefined);
-          }}
-          onOpenPhone={() => {
-            setInviting(null);
-            onOpenPhone();
           }}
         />
       ) : null}

@@ -799,7 +799,7 @@ describe('H2: the door’s timer re-arms, and tells the door the window shut onl
 describe('H3: Make link records, then stores, and refuses what his press did not read', () => {
   it('H3: refuses a door that is off or not published, and mints nothing', async () => {
     const off = host();
-    expect(off.proposeShare(P1).refusal).toBe('Turn on the door in Phone first.');
+    expect(off.proposeShare(P1).refusal).toBe('Turn on the connection first.');
     const one = await publishedHost();
     const draft = one.proposeShare(P1);
     expect(draft.refusal).toBeNull();
@@ -816,7 +816,7 @@ describe('H3: Make link records, then stores, and refuses what his press did not
     await one.setPushAlerts(true);
     await settled(one);
     expect(one.status().confirmState).toBe('changed');
-    expect(one.proposeShare(P1).refusal).toBe('Turn on the door in Phone first.');
+    expect(one.proposeShare(P1).refusal).toBe('Turn on the connection first.');
   });
 
   it('H3: refuses a stale draft and a hash read over other lines', async () => {

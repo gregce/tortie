@@ -758,13 +758,23 @@ const HELPER = 'electron-run.mjs';
  * server the run made, made-up keys only, every probed registry row but the
  * stand-ins hidden and `agents:list` read back, and every stand-in and server
  * ended by pid in its `finally`.
+ * PHASE 378.2 RAISED IT BY ONE (200 TO 201), for build/p3782/probe-p3782.mjs
+ * (`probe:p3782`), Remote Access in the Settings rail and the connection turned
+ * on from Share Project… and Settings, Shared Projects: FIVE Electrons through
+ * the helper ONE AT A TIME, the parent's (`P3782_PARENT_CHECKOUT`, required)
+ * FIRST, each on a profile of its own with no path a prefix of another, one
+ * scratch HOME and ZDOTDIR with HISTFILE=/dev/null and the socket gmux-p3782…
+ * named as every launch's `tmuxSocket` (his ruling of 2026-11-02), ONE
+ * Tailscale stand-in and the DNS stand-in in the probe's process, every probed
+ * registry row hidden and `agents:list` read back, one shell and no agent,
+ * and the stand-in's children ended by pid in its `finally`.
  *
  * RAISE IT WHEN YOU ADD ONE, in the same commit, and that is not optional
  * bookkeeping. Adding a probe cannot turn this gate red, so a floor left where
  * it was is a floor that would let the probe you just added be deleted again in
  * silence, which is the drift this constant replaced a hand list to stop.
  */
-const HELPER_USER_FLOOR = 200;
+const HELPER_USER_FLOOR = 201;
 
 /**
  * This file is not a helper user, and it reads as one to its own scanner.

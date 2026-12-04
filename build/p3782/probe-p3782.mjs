@@ -1,0 +1,2417 @@
+#!/usr/bin/env node
+/**
+ * probe:p3782 — THE PHASE 378.2 APP RUN (build/p3782/SPEC.md §8): the Settings
+ * rail draws Machines and Shared Projects in ONE group, Remote Access, under
+ * Phone; with the connection off, Share Project… and Settings, Shared Projects
+ * turn it on where they are, through the Phone page's own steps, Allow and
+ * calls; and the Phone page, every other page and the door's record are the
+ * parent's. Measured in the real app, beside the parent, launch by launch.
+ *
+ * FIVE LAUNCHES, ONE AT A TIME, each through build/electron-run.mjs's
+ * `withElectron` on a profile of its own (`pa-`, `ha-`, `hb-`, `hc-`, `hd-`,
+ * no path a prefix of another), one scratch HOME and ZDOTDIR
+ * (HISTFILE=/dev/null, SHELL=/bin/sh, no TERM_SESSION_ID or TERM_PROGRAM), a
+ * short TMPDIR of the run's own, and the harness socket build/harness-socket.mjs
+ * hands this file, named as every launch's `tmuxSocket` (his ruling of
+ * 2026-11-02), so the helper reads his session names, read only, around each
+ * launch and its teardown ends the scratch server:
+ *
+ *   pa  the PARENT (`P3782_PARENT_CHECKOUT`, a BUILT 9ed740f7, required: exit 2
+ *       without it): the rail, every page with the door off, the door-off share
+ *       sheet, then the Phone page's own switch and Allow, and the door-on sheet,
+ *       page and links as the parent draws them
+ *   ha  HEAD, the share path: the rail and every page, then File → Share
+ *       Project… turning the connection on in the sheet with one Allow
+ *   hb  HEAD, the Phone path: the Phone page at rest, its lines waiting and
+ *       published, and the links
+ *   hc  HEAD, the Settings path with Tailscale's approval: Settings, Shared
+ *       Projects turning the connection on in the page
+ *   hd  HEAD, a failure and the return: Tailscale stopped under the sheet's Turn
+ *       on, then running again and the window looked at once
+ *
+ * WHAT IS REAL. The app, its windows and its door, published through the
+ * Tailscale STAND-IN (build/p330/tailscale-standin.mjs behind
+ * GMUX_TAILSCALE_BIN, ONE stand-in folder for every launch because the hashed
+ * program path is its wrapper's; preflighted by sha256 before every launch; the
+ * process table sampled every second, a real Tailscale fails the run). The name
+ * check asks build/p332/dns-standin.mjs IN THIS PROCESS on 127.0.0.1, `record`
+ * mode, preflighted before every launch; main's UDP is sampled with lsof and any
+ * peer that is not 127.0.0.1 ends the run. Every probed registry row is hidden
+ * (build/hidden-agents.mjs, every row, the checkout's own precheck asked) and
+ * the app's own `agents:list` read back: nothing resolves, and the run's one
+ * session is a shell in the folder `p1`, which makes `p1` the tab in front. NO
+ * AGENT RUNS, NO TOKEN IS SPENT, NOTHING LEAVES THE MAC.
+ *
+ * WHAT IT RECORDS IN MAIN, through main's inspector (`--inspect=0`) once a
+ * launch is up: every invoke of `pocket:setDoor`, `pocket:confirmDoor`,
+ * `pocket:recheck`, `sharing:proposeShare` and `sharing:confirmShare`, by the
+ * window that sent it (main or Settings), with its arguments and time; every
+ * `utilityProcess.fork` (the door process is the one whose module is
+ * `pocket-door.js`); and `shell.openExternal`, `openPath`, `showItemInFolder`
+ * and Electron's clipboard REPLACED by recorders, so nothing opens and nothing
+ * reads or writes his pasteboard. The native rows (File → Share Project…,
+ * Tortie → Pair a Phone…) are clicked in main, never through macOS.
+ *
+ * THE ARMS (SPEC §8), each graded on what the app drew, on main's own invoke
+ * record, on the stand-in's own log and on the profile's own record file, never
+ * on a report:
+ *   RAIL   pa, ha: the rail at 760 × 560 and 640 × 480 (set in main): the
+ *          order, the one group and its label, every row whole, the gaps, the
+ *          labels and glyphs the parent's, ↑ and ↓
+ *   PAGES  pa, ha: every page but Shared Projects with the door off, every
+ *          element's rectangle and word the parent's (what moved between two
+ *          parent reads a second apart masked and printed); Shared Projects'
+ *          title and glyph line where they were
+ *   PH     pa, hb: the Phone section at rest, with its lines waiting and
+ *          published (the code a first setup shows by itself cancelled first),
+ *          the parent's at each
+ *   SH     pa, ha: the door-off sheet; Return; Turn on; the confirm block in the
+ *          sheet; one Allow; one Funnel start and one door process; the re-ask;
+ *          the parent's door-on face; Cancel
+ *   REC    pa, ha, hb: the hash, lines and record file after each Allow, equal
+ *          across the parent's Phone path, HEAD's share path and HEAD's Phone path
+ *   SP     pa, hc: the page's connection, its switch, its Allow, Tailscale's
+ *          approval (Approve in Tailscale drawn, never pressed; the stand-in
+ *          approves), published, and the parent's door-on page
+ *   FA     hd: Tailscale stopped under Turn on, then running, one return, the
+ *          confirm block in the sheet, Cancel, nothing confirmed
+ *   DL     pa, hb: Pair a Phone… lands on Phone, from Shared Projects too;
+ *          Launch defaults; #machines and #shared-projects inside the group;
+ *          #remote-access moves nothing
+ *   RUN    all: the preflights, no real Tailscale, UDP to 127.0.0.1 alone, the
+ *          DNS questions, the agents held, every manifest program a shell,
+ *          nothing left, the socket gone, the census, his history, the recorders
+ *
+ * THE WORDS IT GRADES ARE SPELLED HERE, never read from the tree, so a
+ * constant that drifts is caught rather than agreed with.
+ *
+ * WHAT IT REFUSES TO DO. It never names his tmux server (it refuses a socket
+ * that is not a `gmux-p3782` harness socket); his session names are read only
+ * by the helper's own census around each launch. It never presses Make link,
+ * Approve in Tailscale, Get Tailscale, Open Tailscale or Copy link, never
+ * calls `pocket:setupAction` or `pocket:openApproval`, never reads the pairing
+ * code's QR, never runs a real `tailscale`, never asks real DNS, reads no
+ * keychain (`--use-mock-keychain`), opens no store but this run's scratch
+ * profiles', signals no process of its own (the helper owns the apps, the
+ * stand-in's own `endStandinProcesses` its children, each read again by `ps`
+ * first), registers nothing with LaunchServices and photographs nothing. It
+ * reads his shell history's size and modified time, under the ACCOUNT's home,
+ * and nothing else of it.
+ *
+ * HOW LONG. About a minute for every arm at both builds: 60.9 s measured by
+ * the Phase 378.2 integrator on 2026-12-04 at load averages of 4.1 falling to
+ * 2.8, the parent's launch 26 s of it. Run it by its npm script's two node
+ * commands with NPM_CONFIG_UPDATE_NOTIFIER=false: npm's update notifier asks
+ * its registry from a fresh HOME.
+ *
+ * VERIFIERS ONLY: it starts Electrons. Take the orchestrator's lock, keep
+ * `tmux` on this file's PATH (the helper's census runs it), and run it outside
+ * the history block with HOME and ZDOTDIR in scratch.
+ *
+ *   npm run build && P3782_PARENT_CHECKOUT=<a BUILT 9ed740f7> npm run -s probe:p3782
+ *   P3782_ARMS=RAIL,SH,…  the arms to run (default every arm; RUN is always read)
+ *   P3782_KEEP=1         keep the scratch world for a re-derivation
+ *   P3782_OUT_DIR=<dir>  where the report goes (default out/p3782)
+ *   node build/p3782/probe-p3782.mjs --grader-self-test   every grader on build/p3782/fixtures/graders.json; starts nothing
+ *   node build/p3782/probe-p3782.mjs --list-graders       every arm and its clauses; starts nothing
+ *   node build/p3782/probe-p3782.mjs --preflight          the parent, out/, Electron, tmux and the stand-ins; starts nothing
+ *
+ * Exit 0 when every arm passed, 1 when one failed, 2 when it could not run or
+ * an arm could not be READ. A launch refused because an agent could have run is
+ * no run, exit 2. A missing reading is UNREADABLE, never a pass and never the
+ * app's failure.
+ */
+
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { delimiter, dirname, join, resolve } from 'node:path';
+import { loadavg, userInfo } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { Script, createContext, runInContext } from 'node:vm';
+
+// A STATIC import, as every probe's: gate:electron counts the scripts that reach the helper by this line
+// (its usesHelper), and a dynamic import read as not reaching it. Importing the helper starts nothing.
+import { withElectron, withoutDevRenderer } from '../electron-run.mjs';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const J = JSON.stringify;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---------------------------------------------------------------------------
+// What the run holds the app against, BY VALUE (SPEC §5, D1, D9 and §0.1)
+// ---------------------------------------------------------------------------
+
+/** The parent this phase is measured against (SPEC: origin/main 9ed740f7, Phase 379's follow-up). */
+export const SNAPSHOT = '9ed740f7';
+/** The words, spelled here and never read from the tree. */
+export const WORDS = Object.freeze({
+  group: 'Remote Access',
+  connectionLabel: 'Let other Macs reach this Mac',
+  same: 'Your iPhone uses the same connection.',
+  turnOn: 'Turn on',
+  parentNeedsDoor: 'Turn on the door in Phone first.',
+  openPhone: 'Open Phone',
+  phoneSwitch: 'Let my phone reach this Mac',
+  stepTailscale: 'Tailscale on this Mac',
+  stepPublish: 'Publish this Mac',
+  installed: 'Installed',
+  notRunning: 'Not running',
+  turnItOnLine: 'Turn it on, then come back.',
+  turnItOn: 'Turn it on.',
+  readAllow: 'Read, then allow',
+  waiting: 'Waiting for Tailscale',
+  published: 'Published',
+  approval: 'Tailscale needs your OK, once.',
+  approve: 'Approve in Tailscale',
+  tryAgain: 'Try again',
+  allow: 'Allow',
+  details: 'Details',
+  cancel: 'Cancel',
+  makeLink: 'Make link',
+  sessions: 'Sessions',
+  orchestrator: 'Orchestrator',
+  reachable: 'This Mac can be reached',
+  lineStart: 'Lets the first Mac that opens your link',
+  share: 'Share'
+});
+/** The share sheet's title for a project. */
+export const shareTitle = (name) => `${WORDS.share} ${name}`;
+/** §5's word counts with the door off, the ceiling each face is held to. */
+export const WORD_CEILING = Object.freeze({ sheet: 19, page: 26 });
+/** D1: the rail at HEAD, in the order it is drawn. */
+export const D1_ORDER = Object.freeze(['General', 'Agents', 'Keyboard', 'Launch defaults', 'SpecStory', 'Appearance', 'Catch Me Up', 'Architecture', 'Phone', 'Machines', 'Shared Projects', 'Diagnostics']);
+/** §0.1 item 1: the parent's rail, flat. */
+export const PARENT_ORDER = Object.freeze(['General', 'Agents', 'Keyboard', 'Launch defaults', 'SpecStory', 'Appearance', 'Machines', 'Catch Me Up', 'Architecture', 'Phone', 'Shared Projects', 'Diagnostics']);
+/** The group's rows, in order. */
+export const GROUPED = Object.freeze(['Machines', 'Shared Projects']);
+export const GROUP_ID = 'remote-access';
+/** The Settings window at its own frame and at its minimum, outside and inside (§0.1 item 1). */
+export const SIZES = Object.freeze({ own: { window: [760, 560], inner: [760, 532] }, min: { window: [640, 480], inner: [640, 452] } });
+/** PAGES: every page but Shared Projects, by hash, and the label its section carries. */
+export const PAGE_LABEL = Object.freeze({
+  general: 'General',
+  agents: 'Agents',
+  keyboard: 'Keyboard',
+  'launch-defaults': 'Launch defaults',
+  specstory: 'SpecStory',
+  appearance: 'Appearance',
+  machines: 'Machines',
+  'project-line': 'Catch Me Up',
+  arch: 'Architecture',
+  phone: 'Phone',
+  diagnostics: 'Diagnostics'
+});
+export const PAGE_IDS = Object.freeze(Object.keys(PAGE_LABEL));
+/** Shared Projects' section carries no aria-label; its data hook names it. */
+export const SHARED_SECTION = 'shared-projects';
+/** The channels main's invoke recorder counts, by window. */
+export const WATCHED = Object.freeze(['pocket:setDoor', 'pocket:confirmDoor', 'pocket:recheck', 'sharing:proposeShare', 'sharing:confirmShare']);
+/** How an expression evaluated in main reaches `require` (probe:p378's). */
+const LOAD = "(typeof require === 'function' ? require : process.mainModule.require.bind(process.mainModule))";
+/** The door process's module: the one `utilityProcess.fork` the door makes. */
+export const DOOR_MODULE = /(?:^|\/)pocket-door\.js$/;
+/** The folder the run shares, by its own name; the project's name is the folder's. */
+export const PROJECT = 'p1';
+export const SHELL_NAME = 'p3782-shell';
+/** The REC paths, by name. */
+export const PATHS = Object.freeze(['parentPhone', 'headShare', 'headPhone']);
+/** The DL steps, in the order they are taken. */
+export const DL_STEPS = Object.freeze(['pair1', 'sharedBefore', 'pair2', 'launch', 'machines', 'shared', 'remote']);
+/** How long a moved history is waited on, starting nothing, before it is read again. */
+export const HISTORY_QUIET_MS = 180_000;
+/** The arms, in the order they are read. */
+export const ARM_IDS = Object.freeze(['RAIL', 'PAGES', 'PH', 'SH', 'REC', 'SP', 'FA', 'DL']);
+
+// ---------------------------------------------------------------------------
+// THE READERS' PURE PARTS, injected into the page by their source text so the
+// self-test runs the very function the page runs (probe:p3332's way)
+// ---------------------------------------------------------------------------
+
+/**
+ * One step of an element's key: its tag, its classes sorted, then its hook
+ * attributes sorted by name, each with its value (`[name=value]`, or `[name]`
+ * for an empty value). Pure. build/p3332/probe-p3332.mjs's, verbatim.
+ */
+export function stepOf(tag, classes, data) {
+  const cls = [...classes]
+    .filter((c) => c !== '')
+    .sort()
+    .map((c) => `.${c}`)
+    .join('');
+  const attrs = [...data]
+    .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+    .map(([name, value]) => (value === '' ? `[${name}]` : `[${name}=${value}]`))
+    .join('');
+  return `${tag}${cls}${attrs}`;
+}
+
+/**
+ * EVERY FINITE ANIMATION ENDS BEFORE THE READ (build/p3332/probe-p3332.mjs's,
+ * verbatim, the 333.1 reverify's fix): a switch's knob slides on a transition,
+ * and a reading taken mid-slide reads it where the next reading does not.
+ * Answers how many polls it waited and how many it finished.
+ */
+export async function settleAnimations(getAnimations, sleep, now, budgetMs = 2000) {
+  const ending = () =>
+    getAnimations().filter((a) => {
+      if (a.playState !== 'running' && a.pending !== true) return false;
+      const timing = a.effect === null || a.effect === undefined ? null : a.effect.getComputedTiming();
+      return timing !== null && Number.isFinite(timing.endTime);
+    });
+  const by = now() + budgetMs;
+  let polls = 0;
+  while (ending().length > 0 && now() < by) {
+    polls += 1;
+    await sleep(25);
+  }
+  let finished = 0;
+  for (const a of ending()) {
+    try {
+      a.finish();
+      finished += 1;
+    } catch {
+      // One that cannot finish is left as it is and counted nowhere.
+    }
+  }
+  return { polls, finished };
+}
+
+/** A key's last step names a clock: the code's countdown or the name check's quiet line (p3332's). */
+export function isClockKey(key) {
+  const last = String(key).split(' > ').at(-1) ?? '';
+  return /\[data-phone-(?:countdown|name-time)(?:=|\])/.test(last);
+}
+
+const RECT_KEYS = ['x', 'y', 'w', 'h'];
+/** Two rectangles within half a pixel on every side. */
+export const sameRect = (a, b) => a !== null && b !== null && a !== undefined && b !== undefined && RECT_KEYS.every((k) => Math.abs(a[k] - b[k]) <= 0.5);
+const near = (a, b) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 0.5;
+/** An element's words and state, the parts compared besides its rectangle. */
+const stateOf = (e) => J([e?.t ?? null, e?.b ?? null, e?.v ?? null, e?.o ?? null]);
+
+/**
+ * Two readings of one root, element by element (p3332's, with an input's value
+ * and a disclosure's open state compared beside the words): whether the key sets
+ * are identical, how many keys both hold, the keys whose rectangle moved more
+ * than 0.5, and the keys whose words or state differ. Pure.
+ */
+export function compareMaps(p, h) {
+  const pk = Object.keys(p?.els ?? {}).sort();
+  const hk = Object.keys(h?.els ?? {}).sort();
+  const both = hk.filter((k) => p.els[k] !== undefined);
+  const moved = both.filter((k) => !sameRect(p.els[k].r, h.els[k].r));
+  const reworded = both.filter((k) => stateOf(p.els[k]) !== stateOf(h.els[k]));
+  return { keysSame: J(pk) === J(hk), compared: both.length, parentOnly: pk.filter((k) => h.els[k] === undefined), headOnly: hk.filter((k) => p.els[k] === undefined), moved, reworded };
+}
+
+/**
+ * EACH LAUNCH'S OWN PATHS AS TOKENS (SPEC §8, PAGES): a profile, the HOME, the
+ * run, the harness directory, the checkout, each in its /private and its
+ * /var spellings, longest first so a profile inside the run is named as the
+ * profile. `tokens` is `[[path, token], …]`. Pure.
+ */
+export function tokenized(value, tokens) {
+  if (typeof value !== 'string') return value;
+  const pairs = [];
+  for (const [path, token] of tokens) {
+    if (typeof path !== 'string' || path.length < 2) continue;
+    pairs.push([path, token]);
+    if (path.startsWith('/private/var/')) pairs.push([path.slice('/private'.length), token]);
+    if (path.startsWith('/private/tmp/')) pairs.push([path.slice('/private'.length), token]);
+  }
+  pairs.sort((a, b) => b[0].length - a[0].length);
+  let out = value;
+  for (const [path, token] of pairs) out = out.split(path).join(token);
+  return out;
+}
+/** A reading's element map with every key, word and value tokenized. Pure. */
+export function tokenizedMap(els, tokens) {
+  const out = {};
+  for (const [k, e] of Object.entries(els ?? {})) {
+    const row = { ...e };
+    if (typeof row.t === 'string') row.t = tokenized(row.t, tokens);
+    if (typeof row.v === 'string') row.v = tokenized(row.v, tokens);
+    out[tokenized(k, tokens)] = row;
+  }
+  return out;
+}
+
+/**
+ * THE MASK (SPEC §8, PAGES): every key one of the parent's two reads holds and
+ * the other does not, and every key whose rectangle, words or state differ
+ * between them. A clock on the page is in it; a page that settled leaves it
+ * empty. Pure.
+ */
+export function maskOf(a, b) {
+  const mask = new Set();
+  const ak = a?.els ?? {};
+  const bk = b?.els ?? {};
+  for (const k of Object.keys(ak)) if (bk[k] === undefined || !sameRect(ak[k].r, bk[k].r) || stateOf(ak[k]) !== stateOf(bk[k])) mask.add(k);
+  for (const k of Object.keys(bk)) if (ak[k] === undefined) mask.add(k);
+  return mask;
+}
+
+/**
+ * One page at HEAD against the parent's first read, outside the mask the
+ * parent's two reads made: whether the key sets agree, which keys moved, which
+ * were reworded, and whether the words agree (null when the parent's own two
+ * reads disagreed on its words, which a clock does). Pure.
+ */
+export function comparePage(a, b, h) {
+  const mask = maskOf(a, b);
+  const keep = (k) => !mask.has(k);
+  const pk = Object.keys(a.els).filter(keep).sort();
+  const hk = Object.keys(h.els).filter(keep).sort();
+  const both = hk.filter((k) => a.els[k] !== undefined);
+  return {
+    mask: [...mask].sort(),
+    sameKeys: J(pk) === J(hk),
+    parentOnly: pk.filter((k) => h.els[k] === undefined),
+    headOnly: hk.filter((k) => a.els[k] === undefined),
+    moved: both.filter((k) => !sameRect(a.els[k].r, h.els[k].r)),
+    reworded: both.filter((k) => stateOf(a.els[k]) !== stateOf(h.els[k])),
+    wordsSame: J(a.words) === J(b.words) ? J(a.words) === J(h.words) : null
+  };
+}
+
+/** The four landmarks the Phone section draws with one identity each (p3332's, D37). */
+export const LANDMARKS = Object.freeze(['title', 'pairBlock', 'keyRow', 'alertsRow']);
+/**
+ * Per landmark, the elements inside it with every rectangle measured FROM THE
+ * LANDMARK'S CONTENT BOX (p3332's `landmarksOf`). Pure.
+ */
+export function landmarksOf(reading) {
+  const out = {};
+  for (const name of LANDMARKS) {
+    const key = reading?.landmarkKeys?.[name] ?? null;
+    const lm = key === null ? undefined : reading.els[key];
+    if (key === null || lm === undefined) {
+      out[name] = null;
+      continue;
+    }
+    const pad = reading.pads?.[key] ?? { top: 0, left: 0 };
+    const els = {};
+    const prefix = `${key} > `;
+    for (const [k, e] of Object.entries(reading.els)) {
+      if (!k.startsWith(prefix)) continue;
+      els[k.slice(prefix.length)] = { ...e, r: { x: e.r.x - lm.r.x - pad.left, y: e.r.y - lm.r.y - pad.top, w: e.r.w, h: e.r.h } };
+    }
+    out[name] = { key, r: lm.r, els };
+  }
+  return out;
+}
+/**
+ * THE PHONE SECTION, EQUAL (D12): the whole map's keys, rectangles and words,
+ * clocks excepted, and every landmark drawn at both or at neither with every
+ * element inside it equal. Nothing in this section may move in this phase, so
+ * there is no named set. Pure.
+ */
+export function sectionsSame(p, h) {
+  if (p === null || h === null || p === undefined || h === undefined) return false;
+  const c = compareMaps(p, h);
+  if (!c.keysSame || c.moved.length > 0 || !c.reworded.every(isClockKey)) return false;
+  const P = landmarksOf(p);
+  const H = landmarksOf(h);
+  return LANDMARKS.every((n) => {
+    if (P[n] === null || H[n] === null) return P[n] === null && H[n] === null;
+    const inner = compareMaps(P[n], H[n]);
+    return inner.keysSame && inner.moved.length === 0 && inner.reworded.every(isClockKey);
+  });
+}
+/** A page or a section equal, key, rectangle and words, with nothing masked. Pure. */
+export function mapsSame(p, h) {
+  if (p === null || h === null || p === undefined || h === undefined) return false;
+  const c = compareMaps(p, h);
+  return c.keysSame && c.moved.length === 0 && c.reworded.length === 0 && c.compared > 0;
+}
+
+/** The share line's day and minute, which is the one thing a door-on face may change (SPEC §8, SH). Pure. */
+export const minuteMasked = (text) => (typeof text === 'string' ? text.replace(/\bbefore (?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) \d{2}:\d{2}\b/g, 'before <day hh:mm>') : text);
+const isLineSeg = (seg) => /^p\.sharing-glyph-line(?:\.|\[|#)/.test(seg);
+/** Where a key sits against the share line: the line itself, inside it, holding it, or elsewhere. Pure. */
+export function linePlace(key) {
+  const segs = String(key).split(' > ');
+  const at = segs.findIndex(isLineSeg);
+  if (at === -1) return 'other';
+  return at === segs.length - 1 ? 'line' : 'inside';
+}
+/**
+ * THE DOOR-ON FACE, THE PARENT'S BUT THE LINE'S MINUTE (SPEC §8, SH). Every key
+ * the same; every word the same once the share line's day and minute are
+ * masked; every rectangle the same, but that a minute's glyphs may wrap the
+ * line onto another row: the line keeps its place and width and may change its
+ * height by `dh`, what is inside it is not measured, what holds it grows by
+ * exactly `dh`, and what lies below it moves down by exactly `dh`. Pure.
+ */
+export function compareDoorOn(p, h) {
+  const why = [];
+  const c = compareMaps(p, h);
+  if (!c.keysSame) why.push(`the elements differ (${J(c.parentOnly)} parent only, ${J(c.headOnly)} HEAD only)`);
+  const lineKey = Object.keys(p?.els ?? {}).find((k) => linePlace(k) === 'line') ?? null;
+  if (lineKey === null || h?.els?.[lineKey] === undefined) {
+    why.push('no share line was drawn at both builds');
+    return { ok: false, why };
+  }
+  const pl = p.els[lineKey].r;
+  const hl = h.els[lineKey].r;
+  const dh = hl.h - pl.h;
+  const ancestor = (k) => lineKey.startsWith(`${k} > `);
+  for (const k of Object.keys(p.els)) {
+    const he = h.els[k];
+    if (he === undefined) continue;
+    const pe = p.els[k];
+    if (J([minuteMasked(pe.t ?? null), pe.b ?? null, pe.v ?? null, pe.o ?? null]) !== J([minuteMasked(he.t ?? null), he.b ?? null, he.v ?? null, he.o ?? null])) why.push(`${k} reworded`);
+    const place = linePlace(k);
+    if (place === 'inside') continue;
+    const [a, b] = [pe.r, he.r];
+    if (place === 'line') {
+      if (!(near(a.x, b.x) && near(a.y, b.y) && near(a.w, b.w))) why.push(`${k} (the line) moved`);
+    } else if (ancestor(k)) {
+      if (!(near(a.x, b.x) && near(a.y, b.y) && near(a.w, b.w) && near(a.h + dh, b.h))) why.push(`${k} (holding the line) did not grow by exactly the line's ${String(dh)} px`);
+    } else if (a.y >= pl.y + pl.h - 0.5) {
+      if (!(near(a.x, b.x) && near(a.y + dh, b.y) && near(a.w, b.w) && near(a.h, b.h))) why.push(`${k} (below the line) did not move by exactly the line's ${String(dh)} px`);
+    } else if (!sameRect(a, b)) why.push(`${k} moved`);
+  }
+  return { ok: why.length === 0, why, dh };
+}
+
+/** An invoke's arguments with the trailing `undefined`s the preload sends dropped (`proposeShare(folder, flavor)`). Pure. */
+export function trimmedArgs(args) {
+  const out = Array.isArray(args) ? [...args] : [];
+  while (out.length > 0) {
+    const last = out[out.length - 1];
+    if (last === null || last === undefined || (typeof last === 'object' && J(last) === J({ '<undefined>': true }))) out.pop();
+    else break;
+  }
+  return out;
+}
+/** A class attribute holds every one of `names`. Pure. */
+export const hasClasses = (cls, names) => names.every((n) => String(cls ?? '').split(/\s+/).includes(n));
+/** Main's recorded calls of one channel since a moment, from one window or any: `[{ from, at, args }]`. Pure. */
+export const callsFrom = (rec, ch, since = 0, from = null) => (rec?.calls ?? []).filter((c) => c.ch === ch && c.at >= since && (from === null || c.from === from)).map((c) => ({ from: c.from, at: c.at, args: c.args }));
+/** The door processes main forked since a moment: `utilityProcess.fork` of `pocket-door.js`. Pure. */
+export const doorForksSince = (rec, since) => (rec?.forks ?? []).filter((f) => f.at >= since && DOOR_MODULE.test(f.path)).length;
+/** Whitespace folded, as a reader of drawn text folds it. Pure. */
+export const norm = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+/** Label → glyph, sorted by label: the rail's twelve rows as a set. Pure. */
+export const labelGlyphs = (rows) => (Array.isArray(rows) ? rows.map((x) => [x.text, x.icon]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)) : null);
+const texts = (rows) => (Array.isArray(rows) ? rows.map((x) => x.text) : []);
+const rowNamed = (rail, name) => (rail?.rows ?? []).find((x) => x.text === name);
+const bottomOf = (r) => r.y + r.h;
+const stepState = (reading, id) => (reading?.steps ?? []).find((s) => s.id === id)?.state ?? null;
+/** His history moved or not: 'unmoved', 'his terminal' (moved again while the run started nothing), 'held', 'unread'. */
+export function historyHeld(history) {
+  if (history?.before === history?.after) return 'unmoved';
+  if (history?.quiet === null || history?.quiet === undefined) return 'unread';
+  return history.quiet.again !== history.after ? 'his terminal' : 'held';
+}
+
+// ---------------------------------------------------------------------------
+// THE GRADERS. Each arm: a title and clauses `[name, predicate]`. A clause
+// that throws is a failed clause. UNREADABLE_WHEN is asked first.
+// ---------------------------------------------------------------------------
+
+const railsAtHead = (r) => [r?.head?.at760, r?.head?.at640];
+/** The one door-on face, as the parent draws it: Mode on Sessions, the line, the Mac reached, Details, Make link to press. */
+export function doorOnFaceDrawn(on, { project, name }) {
+  return (
+    on?.open === true &&
+    on.title === shareTitle(project) &&
+    J(on.segments) === J([{ id: 'sessions', text: WORDS.sessions, on: true }, { id: 'orchestrator', text: WORDS.orchestrator, on: false }]) &&
+    typeof on.line === 'string' &&
+    on.line.startsWith(WORDS.lineStart) &&
+    on.reachable?.title === WORDS.reachable &&
+    on.reachable?.state === name &&
+    on.details === WORDS.details &&
+    on.makeLink?.drawn === true &&
+    on.makeLink.disabled === false
+  );
+}
+const pageDiff = (r, id) => comparePage(r.parent[id].a, r.parent[id].b, r.head[id]);
+
+export const GRADERS = {
+  RAIL: {
+    title: 'the rail: Remote Access holds Machines then Shared Projects under Phone, every row whole at both sizes',
+    clauses: [
+      ['the twelve rows in the new order at both sizes, Phone directly above Machines and Diagnostics last', (r) => railsAtHead(r).every((x) => J(texts(x.rows)) === J(D1_ORDER))],
+      ['exactly one group in the rail, labelled Remote Access by a label inside it', (r) => railsAtHead(r).every((x) => x.groups.length === 1 && x.roleGroups === 1 && x.groups[0].id === GROUP_ID && x.groups[0].role === 'group' && x.groups[0].label === WORDS.group && x.groups[0].labelInside === true)],
+      ['the group holds Machines then Shared Projects and no other row', (r) => railsAtHead(r).every((x) => J(x.groups[0]?.rows) === J(GROUPED) && J(x.rows.filter((row) => row.group !== null).map((row) => row.text)) === J(GROUPED) && x.rows.filter((row) => row.group !== null).every((row) => row.group === GROUP_ID))],
+      ['every row 32 px tall inside the rail, and nothing scrolls, at both sizes', (r) => railsAtHead(r).every((x) => x.rows.length === 12 && x.rows.every((row) => Math.abs(row.r.h - 32) <= 0.5 && row.r.y >= -0.5 && bottomOf(row.r) <= x.nav.h + 0.5) && x.nav.scrollHeight <= x.nav.clientHeight)],
+      ['the label at least 4 px under Phone, and Diagnostics at least 4 px under the group', (r) =>
+        railsAtHead(r).every((x) => {
+          const g = x.groups[0];
+          const phone = rowNamed(x, 'Phone');
+          const diag = rowNamed(x, 'Diagnostics');
+          return g?.labelR !== null && g?.labelR !== undefined && phone !== undefined && diag !== undefined && g.labelR.y - bottomOf(phone.r) >= 3.5 && diag.r.y - bottomOf(g.r) >= 3.5;
+        })],
+      ["the twelve labels and glyphs are the parent's", (r) => J(labelGlyphs(r.head.at760.rows)) === J(labelGlyphs(r.parent.at760.rows)) && J(labelGlyphs(r.head.at640.rows)) === J(labelGlyphs(r.parent.at640.rows))],
+      ['↑ from Machines lands on Phone, and ↓ from Shared Projects on Diagnostics', (r) => r.head.up?.before === 'Machines' && r.head.up?.after === 'Phone' && r.head.down?.before === 'Shared Projects' && r.head.down?.after === 'Diagnostics']
+    ]
+  },
+  PAGES: {
+    title: "every other page with the door off: the parent's elements, rectangles and words; Shared Projects' title and glyph line where they were",
+    clauses: [
+      ["every page holds the parent's elements, outside what moved between the parent's two reads", (r) => PAGE_IDS.every((id) => pageDiff(r, id).sameKeys)],
+      ['every element where the parent drew it', (r) => PAGE_IDS.every((id) => pageDiff(r, id).moved.length === 0)],
+      ["every word and control state the parent's", (r) =>
+        PAGE_IDS.every((id) => {
+          const d = pageDiff(r, id);
+          return d.reworded.length === 0 && d.wordsSame !== false;
+        })],
+      ['Shared Projects: the title and the glyph line where the parent drew them', (r) => sameRect(r.shared.parent.title, r.shared.head.title) && sameRect(r.shared.parent.glyph, r.shared.head.glyph)]
+    ]
+  },
+  PH: {
+    title: "the Phone section at rest, with its lines waiting, and published: the parent's at each",
+    clauses: [
+      ["at rest: every rectangle and word the parent's", (r) => sectionsSame(r.parent.rest, r.head.rest)],
+      ["its lines waiting: every rectangle and word the parent's", (r) => sectionsSame(r.parent.lines, r.head.lines)],
+      ["published: every rectangle and word the parent's", (r) => sectionsSame(r.parent.published, r.head.published)],
+      ['the code a first setup asks for showed by itself, as at the parent', (r) => r.head.codeShown === true]
+    ]
+  },
+  SH: {
+    title: "Share Project… with the door off: the connection in the sheet, one Allow, the door turned on, and the parent's door-on face",
+    clauses: [
+      ["door off: the sheet titled with the project, the connection's steps 1 and 2, the one sentence, then Cancel and Turn on", (r) => {
+        const o = r.off;
+        const turn = (o.buttons ?? []).find((b) => b.text === WORDS.turnOn);
+        return (
+          o.open === true &&
+          o.title === shareTitle(r.project) &&
+          o.connection === 'sheet' &&
+          J(o.door.steps.map((s) => s.id)) === J(['tailscale', 'publish']) &&
+          o.door.steps[0].title === WORDS.stepTailscale &&
+          o.door.steps[1].title === WORDS.stepPublish &&
+          J(o.notes) === J([WORDS.same]) &&
+          J(o.buttons.map((b) => b.text)) === J([WORDS.cancel, WORDS.turnOn]) &&
+          turn !== undefined &&
+          hasClasses(turn.cls, ['btn', 'btn-primary']) &&
+          turn.press === 'turn-on'
+        );
+      }],
+      ['door off: no Mode, no Make link, no Open Phone and no word phone', (r) => r.off.mode === false && r.off.makeLink?.drawn === false && r.off.openPhone === false && r.off.phoneWord === false],
+      ["door off: no more words than the spec's 19", (r) => r.off.words > 0 && r.off.words <= WORD_CEILING.sheet],
+      ['Return with the focus in the sheet presses nothing', (r) => r.ret.open === true && r.ret.setDoor === 0 && r.ret.confirmDoor === 0],
+      ['Turn on is one setDoor from the main window, asking for on', (r) => r.turnOn.calls.length === 1 && r.turnOn.calls[0].from === 'main' && J(trimmedArgs(r.turnOn.calls[0].args)) === J([{ on: true }])],
+      ["the confirm block in the sheet: main's own face and lines, its actions laid out", (r) => {
+        const c = r.confirm;
+        return c.appeared === true && c.publishState === 'confirm' && c.confirmCount === 1 && Array.isArray(c.face) && c.face.length > 0 && J(c.face) === J(c.statusFace) && J(c.added) === J(c.statusAdded) && Array.isArray(c.lines) && c.lines.length > 0 && J(c.lines) === J(c.statusLines) && c.actionsDisplay === 'flex';
+      }],
+      ['nothing confirmed before Allow, then one confirmDoor from the main window over the lines and hash main drew', (r) => {
+        const a = r.allow;
+        const arg = trimmedArgs(a.calls[0]?.args ?? [])[0];
+        return r.confirm.confirmBefore === 0 && a.calls.length === 1 && a.calls[0].from === 'main' && arg !== undefined && arg !== null && J(Object.keys(arg).sort()) === J(['hashRead', 'linesRead']) && J(arg.linesRead) === J(a.statusLines) && arg.hashRead === a.statusHash;
+      }],
+      ['published: one Funnel start and one door process', (r) => r.published.listening === true && r.published.funnelStarts === 1 && r.published.doorForks === 1],
+      ['the sheet asked main for its draft once more, with the folder alone', (r) => r.reask.calls.length === 1 && r.reask.calls[0].from === 'main' && J(trimmedArgs(r.reask.calls[0].args)) === J([r.folder])],
+      ["the door-on face is the parent's but the line's minute", (r) => doorOnFaceDrawn(r.on, r) && compareDoorOn(r.parentOn, r.on).ok],
+      ['Cancel closed the sheet with no link made', (r) => r.cancel.closed === true && r.cancel.confirmShare === 0],
+      ['the Settings window turned nothing on and confirmed nothing', (r) => r.settings.setDoor === 0 && r.settings.confirmDoor === 0]
+    ]
+  },
+  REC: {
+    title: "the door's record and hash turned on through the sheet are those of a door turned on through Phone",
+    clauses: [
+      ['each Allow wrote the record of what main drew', (r) => PATHS.every((p) => {
+        const x = r[p];
+        return x.status.confirmState === 'confirmed' && x.record.row === true && x.record.hash === x.status.confirmHash && Array.isArray(x.status.confirmLines) && x.status.confirmLines.length > 0 && J(x.record.lines) === J(x.status.confirmLines);
+      })],
+      ["the share path's hash and lines are the Phone path's", (r) => r.headShare.status.confirmHash === r.headPhone.status.confirmHash && J(r.headShare.status.confirmLines) === J(r.headPhone.status.confirmLines)],
+      ["HEAD's hash and lines are the parent's", (r) => r.headPhone.status.confirmHash === r.parentPhone.status.confirmHash && J(r.headPhone.status.confirmLines) === J(r.parentPhone.status.confirmLines)],
+      ['the record names one algorithm on all three', (r) => typeof r.parentPhone.record.algorithm === 'string' && r.parentPhone.record.algorithm !== '' && PATHS.every((p) => r[p].record.algorithm === r.parentPhone.record.algorithm)]
+    ]
+  },
+  SP: {
+    title: "Settings, Shared Projects with the door off: the connection in the page, Tailscale's approval, and the parent's door-on page",
+    clauses: [
+      ["door off: the connection's Settings frame, its switch off, the one sentence as its caption, steps 1 and 2", (r) => {
+        const o = r.off;
+        return o.drawn === true && o.label === WORDS.connectionLabel && o.switch?.label === WORDS.connectionLabel && o.switch.checked === 'false' && o.switch.disabled === false && o.caption === WORDS.same && J(o.notes) === J([WORDS.same]) && J(o.door.steps.map((s) => s.id)) === J(['tailscale', 'publish']);
+      }],
+      ['door off: no word phone outside the confirm block', (r) => r.off.pagePhoneWord === false],
+      ["door off: no more words than the spec's 26", (r) => r.off.pageWords > 0 && r.off.pageWords <= WORD_CEILING.page],
+      ["its switch drew the steps and the page's own Allow", (r) => r.lines.appeared === true && r.lines.publishState === 'confirm' && r.lines.allow === true],
+      ['waiting on Tailscale: Waiting for Tailscale, Approve in Tailscale drawn and never pressed', (r) => {
+        const a = r.approval;
+        return a.appeared === true && a.publishState === 'approval' && a.stateText === WORDS.waiting && String(a.text ?? '').includes(WORDS.approval) && a.open?.text === WORDS.approve && a.opened === 0;
+      }],
+      ["published: the connection gone and the page the parent's", (r) => r.published.listening === true && r.published.connectionGone === true && mapsSame(r.parentOn, r.on)],
+      ['one setDoor and one confirmDoor, from the Settings window alone', (r) => r.calls.settings.setDoor === 1 && r.calls.settings.confirmDoor === 1 && r.calls.main.setDoor === 0 && r.calls.main.confirmDoor === 0]
+    ]
+  },
+  FA: {
+    title: 'Tailscale stopped under Turn on, then running and the window looked at once: the confirm block in the sheet, and nothing confirmed',
+    clauses: [
+      ['Turn on with Tailscale stopped: step 1 Not running, its line and the quiet Try again', (r) => {
+        const s = r.notRunning;
+        return s.appeared === true && s.state === 'stopped' && s.stateText === WORDS.notRunning && (s.lines.includes(WORDS.turnItOnLine) || s.lines.includes(WORDS.turnItOn)) && s.quietRetry === true;
+      }],
+      ['no Open Tailscale under an override, and no Make link', (r) => r.notRunning.openTailscale === false && r.notRunning.makeLink === false],
+      ['a return to the window is one recheck, from the main window', (r) => r.ret.dispatched === true && r.ret.rechecks.length === 1 && r.ret.rechecks[0].from === 'main'],
+      ['after the return: step 1 ready and the confirm block, in the sheet', (r) => r.ready.appeared === true && r.ready.state === 'ready' && r.ready.confirm === true],
+      ['Cancel: nothing confirmed and no Funnel start', (r) => r.cancel.closed === true && r.confirmDoor === 0 && r.confirmState === 'never' && r.funnelStarts === 0 && r.doorForks === 0]
+    ]
+  },
+  DL: {
+    title: 'the links land where they did: Pair a Phone… on Phone, Launch defaults, the grouped pages inside the group, #remote-access nowhere',
+    clauses: [
+      ['Pair a Phone… opens Settings at Phone, its row active', (r) => r.head.pair1.hash === '#phone' && r.head.pair1.section === 'Phone' && r.head.pair1.active === 'Phone' && r.head.pair1.current === 'page'],
+      ['from Shared Projects, Pair a Phone… lands on Phone again', (r) => r.head.sharedBefore.section === SHARED_SECTION && r.head.pair2.hash === '#phone' && r.head.pair2.section === 'Phone' && r.head.pair2.active === 'Phone'],
+      ["openSettings('launch-defaults') opens Launch defaults", (r) => r.head.launch.hash === '#launch-defaults' && r.head.launch.section === 'Launch defaults' && r.head.launch.active === 'Launch defaults'],
+      ['#machines and #shared-projects open their pages, the active row inside the group', (r) => r.head.machines.section === 'Machines' && r.head.machines.active === 'Machines' && r.head.machines.group === GROUP_ID && r.head.shared.section === SHARED_SECTION && r.head.shared.active === 'Shared Projects' && r.head.shared.group === GROUP_ID],
+      ['#remote-access moves nothing', (r) => r.head.remote.section === r.head.shared.section && r.head.remote.active === r.head.shared.active],
+      ['every link lands where it landed at the parent', (r) => DL_STEPS.every((s) => r.head[s].section === r.parent[s].section && r.head[s].active === r.parent[s].active)]
+    ]
+  },
+  RUN: {
+    title: "the run's hygiene",
+    clauses: [
+      ['the stand-ins were preflighted before every launch', (r) => r.tailscalePreflights.length === r.launches && r.tailscalePreflights.every((x) => x === true) && r.dnsPreflights.length === r.launches && r.dnsPreflights.every((x) => x === true)],
+      ['no real Tailscale and nothing forbidden', (r) => r.realTailscale === 0 && r.samples > 0 && r.forbidden === 0],
+      ['UDP to 127.0.0.1 alone', (r) => r.udp.samples > 0 && r.udp.leaks === 0],
+      ["every DNS question an A, RD 0, for the stand-in's name", (r) => Array.isArray(r.dns.problems) && r.dns.problems.length === 0],
+      ['every launch held its agents', (r) => r.precheck.length === r.launches && r.precheck.every((x) => x === true) && r.agentsHeld.length === r.launches && r.agentsHeld.every((x) => x === true)],
+      ["every manifest program the run's: a shell", (r) => r.manifests.length === r.launches && r.manifests.every((m) => m.outside.length === 0)],
+      ['nothing this run started is left', (r) => r.standinLeft === 0 && r.runLeft === 0 && r.electronsLeft === 0],
+      ['the scratch socket is gone', (r) => r.socketGone === true],
+      ["his census read no change around every launch", (r) => r.census.length === r.launches && r.census.every((c) => c === 'no change')],
+      ['his shell history did not move', (r) => ['unmoved', 'his terminal'].includes(historyHeld(r.history))],
+      ['nothing opened and his pasteboard untouched', (r) => r.recorders.length === r.launches && r.recorders.every((x) => x.open === 0 && x.clip === 0)]
+    ]
+  }
+};
+
+const isMap = (x) => x !== null && x !== undefined && typeof x === 'object' && x.els !== null && typeof x.els === 'object';
+const hooksWhole = (live) => live?.hooks?.ok === true && WATCHED.every((c) => (live.hooks.watched ?? []).includes(c));
+/** A step of the run that threw (the probe's own, never the app's answer): its arm cannot be read. */
+const stoppedWhy = (r) => (Array.isArray(r?.stopped) && r.stopped.length > 0 ? `a step of the run stopped before the arm was read: ${r.stopped.join('; ')}` : null);
+
+/**
+ * When an arm's reading cannot be graded: what is missing, or null. A step the
+ * PROBE could not take (it threw) reads UNREADABLE; what the PARENT must show
+ * for a comparison to mean anything reads UNREADABLE when it is missing; what
+ * HEAD failed to draw is graded, and fails.
+ */
+export const UNREADABLE_WHEN = {
+  RAIL: (r) => {
+    if (stoppedWhy(r) !== null) return stoppedWhy(r);
+    const all = [r?.parent?.at760, r?.parent?.at640, r?.head?.at760, r?.head?.at640];
+    if (all.some((x) => x === null || x === undefined || !Array.isArray(x.rows) || !Array.isArray(x.groups) || x.nav === null || x.nav === undefined)) return 'a rail was not read at one size or at one build';
+    if ([r.parent.at760, r.head.at760].some((x) => J(x.inner) !== J(SIZES.own.inner)) || [r.parent.at640, r.head.at640].some((x) => J(x.inner) !== J(SIZES.min.inner))) return `the Settings window was not 760 × 532 and 640 × 452 inside at both builds (${J(all.map((x) => x.inner))})`;
+    if ([r.parent.at760, r.parent.at640].some((x) => x.groups.length !== 0 || J(texts(x.rows)) !== J(PARENT_ORDER))) return "the parent's rail is not the parent's (it draws a group or another order), so equal would say nothing";
+    if (r.head.up?.focused !== true || r.head.down?.focused !== true) return 'a rail row never took the focus, so its arrow keys were not pressed on it';
+    return null;
+  },
+  PAGES: (r) => {
+    if (stoppedWhy(r) !== null) return stoppedWhy(r);
+    for (const id of PAGE_IDS) {
+      const reads = [r?.parent?.[id]?.a, r?.parent?.[id]?.b, r?.head?.[id]];
+      if (!reads.every(isMap) || !reads.every((p) => Array.isArray(p.words))) return `the ${id} page was not read at both builds (twice at the parent)`;
+      if (reads.some((p) => p.section !== PAGE_LABEL[id])) return `a read of the ${id} page showed another page, so its hash did not land`;
+      if (reads.some((p) => J(p.inner) !== J(SIZES.own.inner))) return `the ${id} page was not read at 760 × 532 at both builds`;
+      const masked = maskOf(reads[0], reads[1]).size;
+      if (masked > Math.max(5, Math.ceil(Object.keys(reads[0].els).length * 0.05))) return `the parent's ${id} page moved in ${String(masked)} elements between two reads a second apart, so it never settled`;
+    }
+    const s = r?.shared;
+    if ([s?.parent?.title, s?.parent?.glyph, s?.head?.title, s?.head?.glyph].some((x) => x === null || x === undefined)) return "Shared Projects' title and glyph line were not read at both builds";
+    return null;
+  },
+  PH: (r) => {
+    if (stoppedWhy(r) !== null) return stoppedWhy(r);
+    for (const face of ['rest', 'lines', 'published']) if (!isMap(r?.parent?.[face])) return `the parent's ${face} face was not read`;
+    if (r.parent.lines.confirm !== true || stepState(r.parent.lines, 'publish') !== 'confirm') return "the parent's own switch never drew its lines, so the lines face says nothing";
+    if (stepState(r.parent.published, 'publish') !== 'published') return "the parent's door never published, so the published face says nothing";
+    if (r.parent.codeShown !== true) return "the parent never showed its code by itself, so its published face is not the face after the section's own Cancel";
+    if (r.head === null || r.head === undefined || typeof r.head !== 'object') return 'HEAD was never read';
+    for (const face of ['rest', 'lines', 'published']) if (isMap(r.head[face]) && J(r.parent[face].inner) !== J(r.head[face].inner)) return `the ${face} face was read at another size at each build`;
+    return null;
+  },
+  SH: (r) => {
+    if (stoppedWhy(r) !== null) return stoppedWhy(r);
+    if (r?.parentOff?.open !== true || !String(r.parentOff.text ?? '').includes(WORDS.parentNeedsDoor) || !(r.parentOff.buttons ?? []).includes(WORDS.openPhone)) return "the parent's door-off sheet was not read as the parent draws it, so the parent is not the parent";
+    if (r?.parentOn?.open !== true || !isMap(r.parentOn) || r.parentOn.makeLink?.drawn !== true || r.parentOn.makeLink.disabled !== false) return "the parent's door-on sheet was not read with Make link to press";
+    if (!hooksWhole(r?.live)) return "main's invoke recorder did not take every channel it counts, so its counts say nothing";
+    if (r.live.hooks.forkHooked !== true) return "utilityProcess.fork was not counted, so the door's one fork is not known";
+    if (!(r.live.proposeAtMount >= 1)) return "the recorder did not count the sheet's own first ask, so its zeros say nothing";
+    if (!(r.live.settingsCalls >= 1)) return 'the recorder heard nothing from the Settings window, so its zeros there say nothing';
+    if (typeof r.folder !== 'string' || typeof r.name !== 'string' || typeof r.project !== 'string') return 'the run did not record its folder, its project and the stand-in name';
+    if (r.off === null || r.off === undefined) return 'the share sheet was never read';
+    if (r.off.open === true && r.ret?.focused !== true) return 'the focus never landed on the sheet itself, so Return was not pressed where it must be';
+    return null;
+  },
+  REC: (r) => {
+    if (stoppedWhy(r) !== null) return stoppedWhy(r);
+    const p = r?.parentPhone;
+    if (p?.status === null || p?.status === undefined || typeof p.status.confirmHash !== 'string' || p.status.confirmState !== 'confirmed') return "the parent's Phone path was not read confirmed after its Allow, so there is nothing to hold HEAD to";
+    if (p.record?.read !== true || p.record.row !== true) return `the parent's record file could not be read (${String(p.record?.why ?? 'no pocket:door row')})`;
+    for (const x of ['headShare', 'headPhone']) if (r[x]?.record !== undefined && r[x]?.record !== null && r[x].record.read !== true) return `HEAD's ${x} record file could not be read (${String(r[x].record.why ?? 'no reading')})`;
+    return null;
+  },
+  SP: (r) => {
+    if (stoppedWhy(r) !== null) return stoppedWhy(r);
+    if (!isMap(r?.parentOn) || r.parentOn.section !== SHARED_SECTION || r.parentOn.connection !== false || r.parentOn.needsDoor !== false) return "the parent's door-on page was not read";
+    if (!hooksWhole(r?.live)) return "main's invoke recorder did not take every channel it counts, so its counts say nothing";
+    if (r.live.scenarioTook !== true) return "the stand-in's approval scenario did not take, so Tailscale's approval face says nothing";
+    if (r.off === null || r.off === undefined) return 'the page was never read with the door off';
+    return null;
+  },
+  FA: (r) => {
+    if (stoppedWhy(r) !== null) return stoppedWhy(r);
+    if (!hooksWhole(r?.live)) return "main's invoke recorder did not take every channel it counts, so its counts say nothing";
+    if (r.live.forkHooked !== true) return 'utilityProcess.fork was not counted, so "no door process" is not known';
+    if (r.live.scenarioTook !== true) return "the stand-in's stopped scenario did not take";
+    if (r.live.rewritten !== true) return "the stand-in's scenario was not written back to running, so the return says nothing";
+    if (r.off?.open !== true || r.off.connection !== 'sheet') return 'the share sheet never drew its connection, so Turn on was not pressed';
+    return null;
+  },
+  DL: (r) => {
+    if (stoppedWhy(r) !== null) return stoppedWhy(r);
+    for (const build of ['parent', 'head']) for (const s of DL_STEPS) if (r?.[build]?.[s] === null || r?.[build]?.[s] === undefined) return `the ${s} link was not read at ${build === 'parent' ? 'the parent' : 'HEAD'}`;
+    if (r.parent.machines.group !== null) return "the parent's Machines row sits in a group, so the parent is not the parent";
+    if (r.parent.pair1.section !== 'Phone') return "the parent's own Pair a Phone… did not land on Phone, so there is nothing to hold HEAD to";
+    return null;
+  },
+  RUN: (r) => {
+    if (!(r?.launches >= 1)) return 'no launch ran';
+    if (!Array.isArray(r.manifests) || r.manifests.some((m) => m.read !== true)) return `a manifest could not be read after its app was gone (${J((r.manifests ?? []).filter((m) => m.read !== true).map((m) => m.why))})`;
+    if (typeof r.history?.before !== 'string' || typeof r.history?.after !== 'string' || r.history.before.split('|').includes('none') || r.history.after.split('|').includes('none')) return `his shell history could not be read (${J(r.history ?? null)})`;
+    if (historyHeld(r.history) === 'unread') return 'his shell history moved and was not read again after the quiet wait';
+    if (!Array.isArray(r.census) || r.census.some((c) => String(c).startsWith('not read'))) return 'a launch ended before its census was read';
+    if (r.socketRead !== true) return 'tmux was not reached to ask whether the scratch server is gone';
+    if (!Array.isArray(r.recorders) || r.recorders.some((x) => x.read !== true)) return "a launch's recorders were never read, so their zeros say nothing";
+    if (!(r.dns?.questions > 0)) return 'the name check asked nothing, so no question was graded';
+    return null;
+  }
+};
+
+/** One arm's verdict, UNREADABLE asked first: `{ state: 'pass' | 'fail' | 'unreadable', failed, why }`. */
+export function verdictOf(id, reading) {
+  if (reading === null || reading === undefined || typeof reading !== 'object') return { state: 'unreadable', failed: [], why: 'there is no reading' };
+  let why = null;
+  try {
+    why = UNREADABLE_WHEN[id]?.(reading) ?? null;
+  } catch (err) {
+    why = `the reading could not be asked whether it is whole (${String(err?.message ?? err)})`;
+  }
+  if (why !== null) return { state: 'unreadable', failed: [], why };
+  const g = grade(id, reading);
+  return { state: g.ok ? 'pass' : 'fail', failed: g.failed, why: null };
+}
+/** One arm's verdict: `{ ok, failed }`. A clause that throws is a failed clause. */
+export function grade(id, reading) {
+  const failed = [];
+  for (const [name, predicate] of GRADERS[id].clauses) {
+    let ok = false;
+    try {
+      ok = predicate(reading) === true;
+    } catch {
+      ok = false;
+    }
+    if (!ok) failed.push(name);
+  }
+  return { ok: failed.length === 0, failed };
+}
+
+// ---------------------------------------------------------------------------
+// --grader-self-test and --list-graders: start nothing
+// ---------------------------------------------------------------------------
+
+export const GRADER_FIXTURES = join(ROOT, 'build', 'p3782', 'fixtures', 'graders.json');
+
+/** A dotted path into a reading: its parent and the last key (a number for an array index). */
+function at(obj, path) {
+  const keys = String(path).split('.');
+  let o = obj;
+  for (const k of keys.slice(0, -1)) o = o[/^\d+$/.test(k) ? Number(k) : k];
+  const last = keys[keys.length - 1];
+  return { o, k: /^\d+$/.test(last) ? Number(last) : last };
+}
+/**
+ * Apply a broken fixture's ops to a copy of the honest reading. A path may hold
+ * a dot inside an element's key, so `set`, `delete` and `nudge` also take a
+ * `path` ARRAY. `nudge` adds `by` to one rectangle side.
+ */
+export function applyOps(reading, ops) {
+  const locate = (p) => {
+    if (!Array.isArray(p)) return at(reading, p);
+    let o = reading;
+    for (const k of p.slice(0, -1)) o = o[k];
+    return { o, k: p[p.length - 1] };
+  };
+  for (const op of ops) {
+    if (op.set !== undefined) {
+      const { o, k } = locate(op.set);
+      o[k] = structuredClone(op.value);
+    } else if (op.push !== undefined) {
+      const { o, k } = locate(op.push);
+      o[k].push(structuredClone(op.value));
+    } else if (op.delete !== undefined) {
+      const { o, k } = locate(op.delete);
+      if (Array.isArray(o)) o.splice(k, 1);
+      else delete o[k];
+    } else if (op.copy !== undefined && op.to !== undefined) {
+      const from = locate(op.copy);
+      const { o, k } = locate(op.to);
+      o[k] = structuredClone(from.o[from.k]);
+    } else if (op.nudge !== undefined) {
+      const { o, k } = locate(op.nudge);
+      o[k][op.side] += op.by;
+    } else if (op.swap !== undefined) {
+      const { o } = locate([...op.swap, 0]);
+      const [i, j] = op.at;
+      [o[i], o[j]] = [o[j], o[i]];
+    } else throw new Error(`an op this reader does not know: ${J(op)}`);
+  }
+  return reading;
+}
+
+async function graderSelfTest() {
+  let failures = 0;
+  const say = (ok, text) => {
+    if (!ok) failures += 1;
+    process.stdout.write(`${ok ? 'ok  ' : 'FAIL'} ${text}\n`);
+  };
+  let fixtures = null;
+  try {
+    fixtures = JSON.parse(readFileSync(GRADER_FIXTURES, 'utf8'));
+  } catch (err) {
+    say(false, `${GRADER_FIXTURES.slice(ROOT.length + 1)} does not read: ${String(err?.message ?? err)}`);
+  }
+  let clauses = 0;
+  if (fixtures !== null) {
+    const honest = fixtures.honest ?? {};
+    const broken = Array.isArray(fixtures.broken) ? fixtures.broken : [];
+    say(Object.keys(honest).length + broken.length === fixtures.readings, `the fixtures hold ${String(Object.keys(honest).length + broken.length)} readings, as their own count says (${String(fixtures.readings)})`);
+    say(J(Object.keys(honest).sort()) === J(Object.keys(GRADERS).sort()), `one honest reading per grader (${J(Object.keys(honest))})`);
+    for (const id of Object.keys(GRADERS)) {
+      const v = verdictOf(id, structuredClone(honest[id]));
+      say(v.state === 'pass', `${id}'s honest reading passes${v.state === 'pass' ? '' : ` (it read ${v.state}: ${J(v.failed)} ${v.why ?? ''})`}`);
+    }
+    const sole = new Map(Object.keys(GRADERS).map((id) => [id, new Set()]));
+    const unreadableSeen = new Set();
+    for (const c of broken) {
+      if (GRADERS[c.arm] === undefined) {
+        say(false, `the broken reading "${String(c.name)}" names ${J(c.arm)}, which is no arm`);
+        continue;
+      }
+      const unknown = (c.mustFail ?? []).filter((name) => !GRADERS[c.arm].clauses.some(([cl]) => cl === name));
+      if (unknown.length > 0) {
+        say(false, `${c.arm} "${c.name}" names ${J(unknown)}, which no clause of its grader is`);
+        continue;
+      }
+      let v;
+      try {
+        v = verdictOf(c.arm, applyOps(structuredClone(honest[c.arm]), c.ops ?? []));
+      } catch (err) {
+        say(false, `${c.arm} "${c.name}" could not be applied: ${String(err?.message ?? err)}`);
+        continue;
+      }
+      const want = J([...(c.mustFail ?? [])].sort());
+      const got = J([...v.failed].sort());
+      const right = c.expect === 'fail' ? v.state === 'fail' && want === got : v.state === c.expect;
+      say(right, `${c.arm} answers ${String(c.expect).toUpperCase()}${c.expect === 'fail' ? ` on exactly ${want}` : ''} for: ${c.name}${right ? '' : ` (it read ${v.state}: ${got} ${v.why ?? ''})`}`);
+      if (right && c.expect === 'fail' && (c.mustFail ?? []).length === 1) sole.get(c.arm).add(c.mustFail[0]);
+      if (right && c.expect === 'unreadable') unreadableSeen.add(c.arm);
+    }
+    for (const [id, g] of Object.entries(GRADERS)) {
+      for (const [name] of g.clauses) {
+        clauses += 1;
+        say(sole.get(id).has(name), `${id}: "${name}" goes red on a broken reading of its own`);
+      }
+    }
+    for (const id of Object.keys(UNREADABLE_WHEN)) say(unreadableSeen.has(id), `${id}: a reading missing what its clauses need reads UNREADABLE, never a pass or a failure`);
+  }
+  // THIS FILE'S OWN READERS, over made-up inputs.
+  {
+    say(stepOf('div', ['b', 'a', ''], [['data-phone-step', 'publish'], ['data-phone-confirm', '']]) === 'div.a.b[data-phone-confirm][data-phone-step=publish]', 'stepOf keys an element by its tag, its classes sorted and its hook attributes sorted');
+    let clock = 0;
+    const anims = [
+      { playState: 'running', pending: false, effect: { getComputedTiming: () => ({ endTime: 150 }) }, finished: false, finish() { this.finished = true; this.playState = 'finished'; } },
+      { playState: 'running', pending: false, effect: { getComputedTiming: () => ({ endTime: Infinity }) }, finished: false, finish() { this.finished = true; } }
+    ];
+    const settled = await settleAnimations(() => anims, async (ms) => { clock += ms; }, () => clock, 100);
+    say(settled.finished === 1 && anims[0].finished === true && anims[1].finished === false && settled.polls > 0, `settleAnimations waits on a finite animation, finishes it at its budget and leaves an endless one alone (${J(settled)})`);
+    say(isClockKey('a > p.phone-countdown[data-phone-countdown]#0') && isClockKey('x > span[data-phone-name-time=1]#0') && !isClockKey('a > p.phone-line#0'), 'isClockKey names the countdown and the name check line, and nothing else');
+    const tokens = [['/private/var/tmp/run', '<RUN>'], ['/private/var/tmp/run/pa-profile', '<PROFILE>'], ['/private/var/tmp/wt', '<CHECKOUT>']];
+    say(tokenized('/private/var/tmp/run/pa-profile/logs and /var/tmp/run/x and /private/var/tmp/wt/build', tokens) === '<PROFILE>/logs and <RUN>/x and <CHECKOUT>/build', 'tokenized names the profile inside the run as the profile, and reads the /var spelling too');
+    const tm = tokenizedMap({ 'div[data-shared-folder=/private/var/tmp/run/p1]#0': { r: { x: 0, y: 0, w: 1, h: 1 }, t: '/private/var/tmp/run/p1' } }, tokens);
+    say(J(Object.keys(tm)) === J(['div[data-shared-folder=<RUN>/p1]#0']) && tm['div[data-shared-folder=<RUN>/p1]#0'].t === '<RUN>/p1', 'tokenizedMap tokenizes the keys and the words');
+    const R = (x, y, w, h) => ({ x, y, w, h });
+    const pa = { words: ['a', 'now'], els: { r: { r: R(0, 0, 9, 9), t: null }, c: { r: R(0, 0, 4, 1), t: 'now' }, k: { r: R(0, 2, 4, 1), t: 'kept' } } };
+    const pb = { words: ['a', '1s'], els: { r: { r: R(0, 0, 9, 9), t: null }, c: { r: R(0, 0, 4, 1), t: '1s' }, k: { r: R(0, 2, 4, 1), t: 'kept' } } };
+    const hOk = { words: ['a', '3s'], els: { r: { r: R(0, 0, 9, 9), t: null }, c: { r: R(0, 0, 4, 1), t: '3s' }, k: { r: R(0, 2, 4, 1), t: 'kept' } } };
+    const hBad = { words: ['a', '3s'], els: { r: { r: R(0, 0, 9, 9), t: null }, c: { r: R(0, 0, 4, 1), t: '3s' }, k: { r: R(0, 2, 4, 1), t: 'gone' } } };
+    const ok1 = comparePage(pa, pb, hOk);
+    const bad1 = comparePage(pa, pb, hBad);
+    say(J(ok1.mask) === J(['c']) && ok1.sameKeys && ok1.moved.length === 0 && ok1.reworded.length === 0 && ok1.wordsSame === null && J(bad1.reworded) === J(['k']), 'comparePage masks what moved between the parent\'s two reads, compares the rest, and skips the words when the parent\'s own two disagreed');
+    say(minuteMasked('Lets … before Thu 16:02 read …') === 'Lets … before <day hh:mm> read …' && minuteMasked('before Thursday') === 'before Thursday', "minuteMasked masks the share line's day and minute and nothing else");
+    const root = 'div.modal.sharing-sheet#0';
+    const line = `${root} > p.sharing-glyph-line#0`;
+    const face = (lineH, belowY, shift = 0) => ({ els: { [root]: { r: R(0, 0, 480, 200 + lineH), t: null }, [`${root} > h2.modal-title#0`]: { r: R(21, 21, 438, 28), t: 'Share p1' }, [line]: { r: R(21, 80, 438, lineH), t: null }, [`${line} > span#0`]: { r: R(41, 80, 400, lineH), t: `Lets the first Mac before Thu 16:0${String(lineH % 10)} read` }, [`${root} > div.modal-actions#0`]: { r: R(21, belowY + shift, 438, 28), t: null } } });
+    const parentFace = face(40, 140);
+    say(compareDoorOn(parentFace, face(40, 140)).ok && compareDoorOn(parentFace, face(60, 160)).ok, 'compareDoorOn reads a line wrapped one row taller with everything below it moved by exactly that');
+    say(!compareDoorOn(parentFace, face(40, 140, 7)).ok && !compareDoorOn(parentFace, face(60, 163)).ok, 'compareDoorOn refuses an element below the line moved by anything else');
+    say(J(trimmedArgs(['/p1', { '<undefined>': true }])) === J(['/p1']) && J(trimmedArgs(['/p1', 'orchestrator'])) === J(['/p1', 'orchestrator']) && J(trimmedArgs([{ on: true }])) === J([{ on: true }]), "trimmedArgs drops the preload's trailing undefined and keeps a real second argument");
+    say(historyHeld({ before: 'a', after: 'a', quiet: null }) === 'unmoved' && historyHeld({ before: 'a', after: 'b', quiet: { again: 'c' } }) === 'his terminal' && historyHeld({ before: 'a', after: 'b', quiet: { again: 'b' } }) === 'held' && historyHeld({ before: 'a', after: 'b', quiet: null }) === 'unread', 'historyHeld: unmoved, his terminal, held and unread');
+    say(J(D1_ORDER.filter((x) => !PARENT_ORDER.includes(x))) === '[]' && D1_ORDER.length === 12 && J([...D1_ORDER].sort()) === J([...PARENT_ORDER].sort()) && D1_ORDER.indexOf('Machines') === D1_ORDER.indexOf('Phone') + 1 && D1_ORDER.at(-1) === 'Diagnostics', "D1's order moves Machines alone: the parent's twelve, Machines after Phone, Diagnostics last");
+    say(shareTitle(PROJECT) === 'Share p1' && WORDS.same.split(/\s+/).length === 6, "the share title and the one sentence's six words");
+  }
+  // THE PAGE KIT runs in a window, which this test has none of: here it is compiled, not run. It is
+  // made of this file's own constants alone.
+  {
+    let why = null;
+    try {
+      new Script(kitSource(), { filename: 'p3782-page-kit.js' });
+    } catch (err) {
+      why = String(err?.message ?? err);
+    }
+    say(why === null, `the page kit compiles${why === null ? '' : ` (${why})`}`);
+  }
+  // MAIN'S RECORDER, run in a vm over a fake electron made inside that vm (so its Map is the vm's own):
+  // each watched invoke recorded once by the window that sent it, the preload's trailing undefined kept as
+  // a marker, the handler's own answer handed back, a handler registered later wrapped too, the door's fork
+  // counted and still made, nothing opened, his pasteboard never read, and a second install no second wrap.
+  {
+    const ctx = createContext({ Buffer });
+    runInContext(
+      [
+        'var made = { forks: [], opened: [], pasteboard: [] };',
+        'var handlers = new Map();',
+        "handlers.set('pocket:setDoor', (e, a) => ({ set: a }));",
+        "handlers.set('pocket:confirmDoor', (e, a) => ({ allowed: true, read: a }));",
+        "handlers.set('pocket:recheck', () => ({ state: 'off' }));",
+        "handlers.set('sharing:proposeShare', (e, folder, flavor) => ({ folder, flavor }));",
+        "handlers.set('sharing:confirmShare', () => ({ ok: false }));",
+        "handlers.set('pocket:status', () => ({ state: 'off' }));",
+        'var fake = {',
+        '  ipcMain: { _invokeHandlers: handlers, handle(ch, fn) { handlers.set(ch, fn); } },',
+        "  utilityProcess: { fork(p) { made.forks.push(p); return { pid: 7 }; } },",
+        "  shell: { openExternal(u) { made.opened.push(u); return Promise.resolve('real'); }, openPath(p) { made.opened.push(p); return Promise.resolve('real'); }, showItemInFolder(p) { made.opened.push(p); } },",
+        "  clipboard: { readText() { made.pasteboard.push('read'); return 'his words'; }, writeText() { made.pasteboard.push('write'); } },",
+        '  nativeImage: { createEmpty() { return {}; } }',
+        '};',
+        "var require = (id) => (id === 'electron' ? fake : null);"
+      ].join('\n'),
+      ctx
+    );
+    let first = null;
+    let again = null;
+    let why = null;
+    try {
+      first = JSON.parse(runInContext(hooksSource(), ctx));
+      again = JSON.parse(runInContext(hooksSource(), ctx));
+      runInContext(
+        [
+          "var main = { sender: { getURL: () => 'file:///x/out/renderer/index.html' } };",
+          "var settings = { sender: { getURL: () => 'file:///x/out/renderer/settings/index.html#shared-projects' } };",
+          "var answers = [handlers.get('sharing:proposeShare')(main, '/p1', undefined), handlers.get('pocket:setDoor')(settings, { on: true }), handlers.get('pocket:status')(settings)];",
+          "fake.ipcMain.handle('pocket:late', () => 'late');",
+          "answers.push(handlers.get('pocket:late')(main));",
+          "fake.utilityProcess.fork('/x/out/main/pocket-door.js', [], {});",
+          "fake.utilityProcess.fork('/x/out/main/watcher-process.js', [], {});",
+          "fake.shell.openExternal('https://example.invalid/');",
+          'var pasted = fake.clipboard.readText();'
+        ].join('\n'),
+        ctx
+      );
+    } catch (err) {
+      why = String(err?.message ?? err);
+    }
+    const g = why === null ? JSON.parse(runInContext('JSON.stringify({ rec: globalThis.__p3782, answers, made, pasted })', ctx)) : null;
+    say(why === null && first?.ok === true && J(first.watched) === J([...WATCHED]) && first.forkHooked === true && first.openHooked === true && again?.again === true, `the recorder installs over every watched channel, counts forks and replaces shell, and a second install wraps nothing twice (${why ?? J({ first, again })})`);
+    const calls = g?.rec?.calls ?? [];
+    say(
+      J(calls.map((c) => [c.ch, c.from, c.args])) === J([['sharing:proposeShare', 'main', ['/p1', { '<undefined>': true }]], ['pocket:setDoor', 'settings', [{ on: true }]]]) && J(trimmedArgs(calls[0]?.args)) === J(['/p1']),
+      `each watched invoke is recorded once, by the window that sent it, the trailing undefined a marker (${J(calls.map((c) => [c.ch, c.from, c.args]))})`
+    );
+    say(J(g?.answers) === J([{ folder: '/p1' }, { set: { on: true } }, { state: 'off' }, 'late']) && g?.rec?.counts?.['pocket:late'] === 1 && g?.rec?.byFrom?.main === 2 && g?.rec?.byFrom?.settings === 2, `the handlers' own answers come back, a handler registered later is wrapped, and every invoke is counted by window (${J({ answers: g?.answers, byFrom: g?.rec?.byFrom })})`);
+    say(J(g?.made?.forks) === J(['/x/out/main/pocket-door.js', '/x/out/main/watcher-process.js']) && doorForksSince(g?.rec, 0) === 1, 'every fork is still made and counted, and the door is the fork of pocket-door.js alone');
+    say(J(g?.made?.opened) === '[]' && g?.rec?.open?.length === 1 && g?.pasted === '' && J(g?.made?.pasteboard) === '[]' && g?.rec?.clip?.length === 1, 'nothing reaches the real shell or his pasteboard: each is recorded instead');
+    say(callsFrom(g?.rec, 'pocket:setDoor', 0, 'settings').length === 1 && callsFrom(g?.rec, 'pocket:setDoor', 0, 'main').length === 0 && callsFrom(g?.rec, 'sharing:proposeShare', Date.now() + 60_000).length === 0, 'callsFrom filters by channel, window and moment');
+  }
+  process.stdout.write(failures === 0 ? `[p3782] grader self-test PASS: ${String(Object.keys(GRADERS).length)} graders, ${String(clauses)} clauses, each shown red on a broken reading of its own, every arm's UNREADABLE shown, and this file's own readers.\n` : `[p3782] grader self-test FAIL: ${String(failures)}.\n`);
+  return failures === 0;
+}
+
+if (process.argv.includes('--grader-self-test')) process.exit((await graderSelfTest()) ? 0 : 1);
+if (process.argv.includes('--list-graders')) {
+  for (const [id, g] of Object.entries(GRADERS)) {
+    process.stdout.write(`${id}: ${g.title}\n`);
+    for (const [name] of g.clauses) process.stdout.write(`  - ${name}\n`);
+  }
+  process.exit(0);
+}
+
+// ---------------------------------------------------------------------------
+// --preflight: what the run needs. It starts nothing.
+// ---------------------------------------------------------------------------
+
+/** The sources a HEAD reading is made of; out/ older than any of them is refused. */
+const SOURCES = Object.freeze([
+  'src/renderer/settings/SettingsApp.tsx',
+  'src/renderer/settings/settings.css',
+  'src/renderer/settings/PhoneSection.tsx',
+  'src/renderer/settings/phone/StepsCard.tsx',
+  'src/renderer/settings/phone/Connection.tsx',
+  'src/renderer/settings/SharedProjectsSection.tsx',
+  'src/renderer/sharing/ShareSheet.tsx',
+  'src/renderer/sharing/sharing-copy.ts',
+  'src/renderer/sharing/sharing.css',
+  'src/renderer/app/lazy-modals.tsx',
+  'src/main/pocket/invites.ts',
+  'src/main/sharing/ipc.ts'
+]);
+/** The built files a launch loads, at either checkout. */
+const BUILT = Object.freeze(['out/main/index.js', 'out/renderer/index.html', 'out/renderer/settings/index.html']);
+const ELECTRON_APP = join('node_modules', 'electron', 'dist', 'Electron.app');
+const PARENT = (process.env['P3782_PARENT_CHECKOUT'] ?? '').trim();
+
+/** `tmux` on this process's PATH, as the helper's census will look for it. */
+function tmuxOnPath() {
+  for (const dir of String(process.env['PATH'] ?? '').split(delimiter)) {
+    if (dir === '') continue;
+    try {
+      if (statSync(join(dir, 'tmux')).isFile()) return join(dir, 'tmux');
+    } catch {
+      /* not here */
+    }
+  }
+  return null;
+}
+
+function preflightProblems() {
+  const p = [];
+  if (PARENT === '') p.push(`P3782_PARENT_CHECKOUT is not set. The parent (${SNAPSHOT}, built) is the run's reference: every arm compares HEAD with it`);
+  else {
+    const parent = resolve(PARENT);
+    if (parent === ROOT) p.push('P3782_PARENT_CHECKOUT is this checkout, so the parent would be HEAD');
+    for (const f of BUILT) if (!existsSync(join(parent, f))) p.push(`${parent}/${f} is missing: build the parent checkout first`);
+    if (!existsSync(join(parent, ELECTRON_APP))) p.push(`${parent}/${ELECTRON_APP} is missing`);
+  }
+  for (const f of BUILT) if (!existsSync(join(ROOT, f))) p.push(`${join(ROOT, f)} is missing: npm run build first`);
+  if (BUILT.every((f) => existsSync(join(ROOT, f)))) {
+    const oldest = Math.min(...BUILT.map((f) => statSync(join(ROOT, f)).mtimeMs));
+    const newer = SOURCES.filter((s) => existsSync(join(ROOT, s)) && statSync(join(ROOT, s)).mtimeMs > oldest);
+    if (newer.length > 0) p.push(`out/ is older than ${newer.join(', ')}: build first`);
+  }
+  if (!existsSync(join(ROOT, ELECTRON_APP))) p.push(`${ELECTRON_APP} is missing in this checkout, and every launch runs this checkout's Electron`);
+  if (tmuxOnPath() === null) p.push("no tmux on this process's PATH, and build/electron-run.mjs's census runs it around every launch");
+  for (const f of ['build/p330/tailscale-standin.mjs', 'build/p332/dns-standin.mjs', 'build/hidden-agents.mjs', 'build/scratch-login.mjs', 'build/p3782/fixtures/graders.json']) if (!existsSync(join(ROOT, f))) p.push(`${f} is missing`);
+  if (!existsSync('/usr/bin/sqlite3')) p.push("/usr/bin/sqlite3 is missing, which reads each manifest's own copy");
+  if (!existsSync('/usr/sbin/lsof')) p.push("/usr/sbin/lsof is missing, which samples main's UDP");
+  return p;
+}
+
+if (process.argv.includes('--preflight')) {
+  const p = preflightProblems();
+  for (const x of p) process.stderr.write(`[p3782] REFUSED. ${x}\n`);
+  if (p.length === 0) process.stdout.write(`[p3782] preflight PASS: the parent ${resolve(PARENT)} is built, out/ is current, Electron is unpacked in both checkouts, tmux is on PATH, the stand-ins are here\n`);
+  process.exit(p.length === 0 ? 0 : 2);
+}
+
+// ---------------------------------------------------------------------------
+// THE RUN. Everything below starts things; nothing above does.
+// ---------------------------------------------------------------------------
+
+const { cdpEval, wsConnect } = await import('../cdp-client.mjs');
+const { pickRendererTarget } = await import('../cdp-target.mjs');
+const { AGENTS_LIST_EXPR, hiddenAgentsBesides, hiddenAgentsPrecheck, hiddenAgentsScanVerdict, standInsOnlyVerdict, writeHiddenAgents } = await import('../hidden-agents.mjs');
+const { DEFAULT_SCENARIO, endStandinProcesses, makeStandin, preflightStandin, watchForRealTailscale } = await import('../p330/tailscale-standin.mjs');
+const { NAME_SERVERS_VAR, loopbackOnlyServers, makeDnsStandin, nameQuestionProblems } = await import('../p332/dns-standin.mjs');
+const { manifestSessions, within } = await import('../scratch-login.mjs');
+
+const TAG = '[p3782]';
+const t0 = Date.now();
+const load = () => loadavg().map((x) => x.toFixed(1)).join(' ');
+const say = (l) => console.log(`${TAG} ${((Date.now() - t0) / 1000).toFixed(1).padStart(6)}s ${l}`);
+const refuse = (why) => {
+  console.error(`${TAG} REFUSED. ${why}`);
+  process.exit(2);
+};
+const run = (cmd, args, options = {}) => spawnSync(cmd, args, { encoding: 'utf8', timeout: 30_000, maxBuffer: 64 * 1024 * 1024, ...options });
+const historyStat = () =>
+  ['.zsh_history', '.bash_history']
+    .map((n) => {
+      try {
+        const s = statSync(join(userInfo().homedir, n));
+        return `${String(s.size)} ${String(Math.floor(s.mtimeMs / 1000))}`;
+      } catch {
+        return 'none';
+      }
+    })
+    .join('|');
+const HISTORY_BEFORE = historyStat();
+const SOCKET = (process.env['GMUX_TMUX_SOCKET'] ?? '').trim();
+if (!/^gmux-p3782-/.test(SOCKET)) refuse(`"${SOCKET}" is not a gmux-p3782 harness socket. Run \`npm run probe:p3782\`, which wraps this file in build/harness-socket.mjs.`);
+const HARNESS_DIR = (process.env['GMUX_HARNESS_DIR'] ?? '').trim();
+if (HARNESS_DIR === '') refuse('no GMUX_HARNESS_DIR, so there is nowhere scratch to put the HOME and the profiles.');
+{
+  const p = preflightProblems();
+  if (p.length > 0) refuse(p.join('; '));
+}
+const PARENT_ROOT = resolve(PARENT);
+const KEEP = (process.env['P3782_KEEP'] ?? '') === '1';
+const ARMS = new Set(((process.env['P3782_ARMS'] ?? '').trim() || ARM_IDS.join(',')).split(',').map((x) => x.trim()).filter((x) => x !== ''));
+for (const a of ARMS) if (!ARM_IDS.includes(a)) refuse(`P3782_ARMS names ${J(a)}, which is no arm (${ARM_IDS.join(', ')})`);
+const on = (id) => ARMS.has(id);
+const OUT = (process.env['P3782_OUT_DIR'] ?? '').trim() || join(ROOT, 'out', 'p3782');
+
+// ---------------------------------------------------------------------------
+// The scratch world
+// ---------------------------------------------------------------------------
+
+mkdirSync(join(HARNESS_DIR, 'p3782'), { recursive: true });
+const RUN = realpathSync(join(HARNESS_DIR, 'p3782'));
+const HOME = join(RUN, 'home');
+const P1 = join(RUN, PROJECT);
+const NODE_BIN = join(RUN, 'nodebin');
+const STANDIN_DIR = join(RUN, 'tailscale');
+const APP_PATH = `${NODE_BIN}:/usr/bin:/bin:/usr/sbin:/sbin`;
+const HIDDEN_PREFIX = 'p3782';
+const HIDDEN_IDS = hiddenAgentsBesides([]);
+const NAME = DEFAULT_SCENARIO.dnsName.replace(/\.$/, '');
+/** The five launches, their profiles no prefix of one another. */
+const LAUNCH = Object.freeze({
+  pa: { label: 'p3782-parent', checkout: PARENT_ROOT, profile: join(RUN, 'pa-profile') },
+  ha: { label: 'p3782-head-share', checkout: ROOT, profile: join(RUN, 'ha-profile') },
+  hb: { label: 'p3782-head-phone', checkout: ROOT, profile: join(RUN, 'hb-profile') },
+  hc: { label: 'p3782-head-settings', checkout: ROOT, profile: join(RUN, 'hc-profile') },
+  hd: { label: 'p3782-head-failure', checkout: ROOT, profile: join(RUN, 'hd-profile') }
+});
+{
+  const profiles = Object.values(LAUNCH).map((l) => l.profile);
+  if (profiles.some((a) => profiles.some((b) => a !== b && b.startsWith(a)))) refuse('one profile path is a prefix of another');
+}
+/** The run's own short TMPDIR, made once nothing can refuse any more, and removed in the `finally`. */
+const SHORT = mkdtempSync('/private/var/tmp/p3782-');
+/** Which launches the arms asked for need. */
+const NEEDS = Object.freeze({
+  pa: ['RAIL', 'PAGES', 'PH', 'SH', 'REC', 'SP', 'DL'].some(on),
+  ha: ['RAIL', 'PAGES', 'SH', 'REC'].some(on),
+  hb: ['PH', 'REC', 'DL'].some(on),
+  hc: on('SP'),
+  hd: on('FA')
+});
+/** The parent's Phone path is needed for its door-on faces, its record and its published face. */
+const PARENT_PHONE_PATH = ['PH', 'REC', 'SH', 'SP'].some(on);
+/** Each launch's own paths, as tokens (SPEC §8, PAGES). */
+const tokensFor = (L) => [
+  [L.profile, '<PROFILE>'],
+  [HOME, '<HOME>'],
+  [RUN, '<RUN>'],
+  [HARNESS_DIR, '<HARNESS>'],
+  [SHORT, '<TMPDIR>'],
+  [L.checkout, '<CHECKOUT>']
+];
+
+const report = { checkout: ROOT, parent: PARENT_ROOT, socket: SOCKET, load: { start: load() }, arms: [], readings: {}, printed: {}, timings: {} };
+let failures = 0;
+let unreadable = 0;
+function arm(id, reading) {
+  const v = verdictOf(id, reading);
+  report.readings[id] = reading;
+  if (v.state === 'unreadable') return cannotRead(id, v.why);
+  const ok = v.state === 'pass';
+  report.arms.push({ id, ok, failed: v.failed, title: GRADERS[id].title });
+  if (!ok) failures += 1;
+  say(`${ok ? 'PASS' : 'FAIL'} ${id}: ${GRADERS[id].title}${ok ? '' : `; FAILED ${J(v.failed)}`}`);
+  return undefined;
+}
+function cannotRead(id, why) {
+  unreadable += 1;
+  report.arms.push({ id, ok: null, said: why });
+  say(`UNREADABLE ${id}: ${why}`);
+}
+/** A UDP peer that is not 127.0.0.1: the one error no step may catch, because it ends the run. */
+class Leak extends Error {}
+/** The steps that threw, by name, each with its error: an arm that needed one reads UNREADABLE. */
+const stepErrors = new Map();
+/** Which steps each arm's reading is made of. */
+const STEPS_OF = Object.freeze({
+  RAIL: ['pa rail', 'ha rail', 'ha rail up', 'ha rail down'],
+  PAGES: ['pa pages', 'ha pages'],
+  PH: ['pa phone path', 'hb phone path'],
+  SH: ['pa door-off sheet', 'pa phone path', 'pa door-on sheet', 'ha share path'],
+  REC: ['pa phone path', 'ha share path', 'hb phone path'],
+  SP: ['pa phone path', 'pa door-on page', 'hc settings path'],
+  FA: ['hd failure and return'],
+  DL: ['pa links', 'hb links']
+});
+const stoppedFor = (id) => STEPS_OF[id].filter((n) => stepErrors.has(n)).map((n) => `${n}: ${stepErrors.get(n)}`);
+/** One step of a launch, timed; a step that throws leaves its reading null and is named on every arm that needed it. */
+async function step(name, body) {
+  const started = Date.now();
+  try {
+    return await body();
+  } catch (err) {
+    if (err instanceof Leak) throw err;
+    stepErrors.set(name, String(err?.message ?? err).slice(0, 400));
+    say(`a step stopped: ${name}: ${String(err?.message ?? err)}`);
+    return null;
+  } finally {
+    report.timings[name] = { ms: Date.now() - started, load: load() };
+  }
+}
+
+// ---------------------------------------------------------------------------
+// The world's guards: the Tailscale stand-in, the DNS stand-in, main's UDP
+// ---------------------------------------------------------------------------
+
+let TS = null;
+let DNS = null;
+let watch = null;
+const shims = new Set();
+const apps = new Set();
+let currentApp = 0;
+const tailscalePreflights = [];
+const dnsPreflights = [];
+const precheck = [];
+const agentsHeld = [];
+const census = [];
+const recorders = [];
+const launched = [];
+let agentsRefused = false;
+
+/** `a:1->b:2` → `b:2`, or null for a socket with no peer (p3332's). */
+export function udpPeerOf(name) {
+  const i = String(name).indexOf('->');
+  return i < 0 ? null : String(name).slice(i + 2);
+}
+const udp = { samples: 0, leaks: [] };
+function sampleUdp() {
+  const pid = currentApp;
+  if (!(pid > 0)) return;
+  udp.samples += 1;
+  const r = run('/usr/sbin/lsof', ['-a', '-p', String(pid), '-iUDP', '-n', '-P', '-F', 'n'], { timeout: 10_000 });
+  for (const name of String(r.stdout ?? '').split('\n').filter((l) => l.startsWith('n')).map((l) => l.slice(1))) {
+    const peer = udpPeerOf(name);
+    if (peer !== null && !/^127\.0\.0\.1:\d+$/.test(peer)) udp.leaks.push({ at: Date.now(), name });
+  }
+}
+const udpTimer = setInterval(sampleUdp, 2_000);
+udpTimer.unref?.();
+function stopIfLeaked() {
+  if (udp.leaks.length > 0) throw new Leak(`main sent UDP to something that is not 127.0.0.1: ${J(udp.leaks.slice(0, 3))}. The run stops here and the app is ended.`);
+}
+async function waitFor(test, ms, every = 250) {
+  const started = Date.now();
+  for (;;) {
+    stopIfLeaked();
+    const v = await test();
+    if (v) return v;
+    if (Date.now() - started >= ms) return null;
+    await sleep(every);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// The windows: the main window, its main process and the Settings window
+// ---------------------------------------------------------------------------
+
+const INHERITED = Object.fromEntries(
+  [...Object.keys(process.env).filter((n) => /^(?:CLAUDECODE|CLAUDE_|CODEX_|NODE_OPTIONS$)/.test(n)), 'TERM_SESSION_ID', 'TERM_PROGRAM', 'NVM_BIN', 'BUN_INSTALL', 'SSH_AUTH_SOCK'].map((n) => [n, undefined])
+);
+const devtoolsPort = (k) => {
+  try {
+    return Number(readFileSync(join(k.L.profile, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim());
+  } catch {
+    return 0;
+  }
+};
+async function targetsOf(k) {
+  const port = devtoolsPort(k);
+  if (!(port > 0)) return [];
+  try {
+    return await (await fetch(`http://127.0.0.1:${String(port)}/json/list`)).json();
+  } catch {
+    return [];
+  }
+}
+async function attachMainWindow(k, timeoutMs = 150_000) {
+  const started = Date.now();
+  let why = 'no DevToolsActivePort yet';
+  for (;;) {
+    const picked = pickRendererTarget(await targetsOf(k));
+    if (picked.target !== null) {
+      const cdp = await wsConnect(picked.target.webSocketDebuggerUrl);
+      await cdp.call('Runtime.enable');
+      for (let i = 0; i < 300; i += 1) {
+        if ((await cdpEval(cdp, "window.gmux !== undefined && window.gmux.pocket !== undefined && window.gmux.sharing !== undefined && typeof window.__p293 === 'object'", 10_000)) === true) return cdp;
+        await sleep(300);
+      }
+      cdp.close();
+      throw new Error('the main window never armed window.gmux and the probe registry');
+    }
+    why = picked.why;
+    if (Date.now() - started > timeoutMs) throw new Error(`no app window: ${why}`);
+    await sleep(300);
+  }
+}
+async function attachInspector(handle) {
+  for (let i = 0; i < 150; i += 1) {
+    const m = /Debugger listening on (ws:\/\/127\.0\.0\.1:\d+\/[0-9a-f-]+)/i.exec(handle.text());
+    if (m !== null) return wsConnect(m[1]);
+    await sleep(200);
+  }
+  throw new Error("main's inspector never appeared");
+}
+/** One expression in main, through its inspector. */
+async function mev(k, expr, ms = 30_000) {
+  const r = await k.main.call('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true, includeCommandLineAPI: true }, ms);
+  if (r.error || r.result?.exceptionDetails) throw new Error(`main refused: ${J(r.error ?? r.result.exceptionDetails).slice(0, 300)}`);
+  return r.result?.result?.value;
+}
+/** One expression in a window, its answer as JSON or an error. */
+async function rev(cdp, expr, ms = 60_000) {
+  return JSON.parse(await cdpEval(cdp, `(async () => { try { const v = await (${expr}); return JSON.stringify({ ok: true, value: v === undefined ? null : v }); } catch (e) { return JSON.stringify({ ok: false, error: String((e && e.message) || e) }); } })()`, ms));
+}
+async function pocketStatus(k) {
+  const got = await rev(k.cdp, 'window.gmux.pocket.status()');
+  return got.ok ? got.value : null;
+}
+async function waitStatus(k, test, ms) {
+  let last = null;
+  const ok = await waitFor(async () => {
+    last = await pocketStatus(k);
+    return last !== null && test(last);
+  }, ms, 300);
+  return { ok: ok === true, status: last };
+}
+
+/** THE PAGE KIT: every reader this run runs in a window, its pure parts by their own source. */
+function kitSource() {
+  return String.raw`(() => {
+  if (window.__p3782k) return true;
+  const stepOf = ${stepOf.toString()};
+  const settleAnimations = ${settleAnimations.toString()};
+  const KEY_DATA = /^data-(?:phone|settings|connection|sharing|shared)(?:-|$)/;
+  const OPEN_PHONE = ${J(WORDS.openPhone)};
+  const r2 = (n) => Math.round(n * 100) / 100;
+  const text = (e) => (e ? (e.textContent || '').replace(/\s+/g, ' ').trim() : null);
+  const relTo = (base) => (el) => { const b = el.getBoundingClientRect(); return { x: r2(b.x - base.x), y: r2(b.y - base.y), w: r2(b.width), h: r2(b.height) }; };
+  const stepEl = (e) => stepOf(e.tagName.toLowerCase(), (e.getAttribute('class') || '').split(/\s+/), [...e.attributes].filter((a) => KEY_DATA.test(a.name)).map((a) => [a.name, a.value]));
+  const frame = () => Promise.race([new Promise((r) => requestAnimationFrame(() => r())), new Promise((r) => setTimeout(r, 50))]);
+  const settle = async () => { await frame(); const s = await settleAnimations(() => document.getAnimations(), (ms) => new Promise((r) => setTimeout(r, ms)), () => Date.now()); await frame(); return s; };
+  const mapOf = (root, skipSel) => {
+    const rel = relTo(root.getBoundingClientRect());
+    const keys = new Map();
+    const keyOf = (e) => {
+      if (keys.has(e)) return keys.get(e);
+      const step = stepEl(e);
+      let n = 0;
+      for (let s = e.previousElementSibling; s !== null; s = s.previousElementSibling) if (stepEl(s) === step) n += 1;
+      const own = step + '#' + n;
+      const key = e === root ? own : keyOf(e.parentElement) + ' > ' + own;
+      keys.set(e, key);
+      return key;
+    };
+    const skips = skipSel ? [...root.querySelectorAll(skipSel)] : [];
+    const els = {};
+    for (const e of [root, ...root.querySelectorAll('*')]) {
+      if (skips.some((s) => s !== e && s.contains(e))) continue;
+      const row = { r: rel(e), t: e.childElementCount === 0 ? (e.textContent || '').trim() : null };
+      if (e.tagName === 'BUTTON') row.b = { checked: e.getAttribute('aria-checked'), label: e.getAttribute('aria-label'), disabled: e.disabled };
+      if (e.tagName === 'INPUT' || e.tagName === 'TEXTAREA' || e.tagName === 'SELECT') row.v = String(e.value);
+      if (e.tagName === 'DETAILS') row.o = e.open;
+      els[keyOf(e)] = row;
+    }
+    return { els, keyOf };
+  };
+  // §5's count: a disclosure by its summary, nothing aria-hidden (p378-surfaces.test.tsx's wordsOf).
+  const wordsOf = (root) => {
+    const out = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n !== null; n = walker.nextNode()) {
+      let skip = false;
+      for (let e = n.parentElement; e !== null; e = e.parentElement) {
+        if (e.getAttribute('aria-hidden') === 'true') { skip = true; break; }
+        if (e.tagName === 'DETAILS') {
+          let inSummary = false;
+          for (let f = n.parentElement; f !== null && f !== e; f = f.parentElement) if (f.tagName === 'SUMMARY' && f.parentElement === e) { inSummary = true; break; }
+          if (!inSummary) { skip = true; break; }
+        }
+        if (e === root) break;
+      }
+      if (!skip) out.push(n.nodeValue);
+    }
+    return out.join(' ').split(/\s+/).filter((w) => w.length > 0);
+  };
+  const phoneWordOf = (root) => {
+    const parts = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n !== null; n = walker.nextNode()) {
+      const p = n.parentElement;
+      if (p !== null && p.closest('[data-phone-confirm]') !== null) continue;
+      parts.push(n.nodeValue);
+    }
+    return /\bphone\b/i.test(parts.join(' '));
+  };
+  const doorFacts = (root) => {
+    const steps = [...root.querySelectorAll('[data-phone-step]')].map((s) => ({
+      id: s.getAttribute('data-phone-step'),
+      state: s.getAttribute('data-phone-step-state'),
+      title: text(s.querySelector('.phone-step-title')),
+      stateText: text(s.querySelector('.phone-step-state')),
+      lines: [...s.querySelectorAll('p.phone-line')].map(text),
+      actions: [...s.querySelectorAll('button')].map((b) => ({ text: text(b), action: b.getAttribute('data-phone-action'), cls: b.getAttribute('class') || '', disabled: b.disabled }))
+    }));
+    const confirm = root.querySelector('[data-phone-confirm]');
+    const face = confirm === null ? null : [...confirm.querySelectorAll('[data-phone-face-label]')].map((dt) => { const key = dt.getAttribute('data-phone-face-label'); return [text(dt), text(confirm.querySelector('[data-phone-face-value="' + CSS.escape(key) + '"]'))]; });
+    const added = confirm === null ? null : [...confirm.querySelectorAll('[data-phone-face-new] .phone-face-title')].map(text);
+    const lines = confirm === null ? null : [...confirm.querySelectorAll('[data-phone-confirm-details] .set-config-lines li')].map(text);
+    const actions = confirm === null ? null : confirm.querySelector('.set-config-actions');
+    const allow = confirm === null ? null : confirm.querySelector('[data-phone-action="confirm-door"]');
+    const approval = root.querySelector('[data-phone-approval]');
+    const open = approval === null ? null : approval.querySelector('[data-phone-action="open-approval"]');
+    return {
+      steps,
+      confirm: confirm !== null,
+      confirmCount: root.querySelectorAll('[data-phone-confirm]').length,
+      face,
+      added,
+      lines,
+      actionsDisplay: actions === null ? null : getComputedStyle(actions).display,
+      allow: allow === null ? null : { text: text(allow), disabled: allow.disabled },
+      approval: approval === null ? null : { text: text(approval), open: open === null ? null : { text: text(open), disabled: open.disabled } },
+      openTailscale: root.querySelector('[data-phone-action="open-tailscale"]') !== null
+    };
+  };
+  const sectionLabel = (m) => { const sec = m === null ? null : m.querySelector(':scope > section'); return sec === null ? null : (sec.getAttribute('aria-label') || sec.getAttribute('data-settings-section')); };
+  window.__p3782k = {
+    settle,
+    rail: async () => {
+      await settle();
+      const nav = document.querySelector('nav.set-nav');
+      if (nav === null) return null;
+      const nb = nav.getBoundingClientRect();
+      const rel = relTo(nb);
+      const rows = [...nav.querySelectorAll('button.set-nav-item')].map((b) => {
+        const cod = b.querySelector('.codicon');
+        const m = cod === null ? null : /(?:^|\s)codicon-([a-z0-9-]+)/.exec(cod.getAttribute('class') || '');
+        const svg = b.querySelector('.gmux-icon');
+        const g = b.closest('[data-settings-group]');
+        return { text: text(b), icon: m !== null ? m[1] : svg !== null ? 'svg:' + String((svg.innerHTML || '').length) : null, r: rel(b), active: b.classList.contains('active'), current: b.getAttribute('aria-current'), group: g !== null && nav.contains(g) ? g.getAttribute('data-settings-group') : null };
+      });
+      const groups = [...nav.querySelectorAll('[data-settings-group]')].map((g) => {
+        const lb = g.getAttribute('aria-labelledby');
+        const label = lb ? document.getElementById(lb) : null;
+        return { id: g.getAttribute('data-settings-group'), role: g.getAttribute('role'), labelledBy: lb, label: label === null ? null : (label.textContent || '').trim(), labelInside: label !== null && g.contains(label), labelR: label === null ? null : rel(label), r: rel(g), rows: [...g.querySelectorAll('button.set-nav-item')].map(text) };
+      });
+      return { inner: [innerWidth, innerHeight], nav: { w: r2(nb.width), h: r2(nb.height), clientHeight: nav.clientHeight, scrollHeight: nav.scrollHeight }, rows, groups, roleGroups: nav.querySelectorAll('[role="group"]').length };
+    },
+    railRow: (label) => { const b = [...document.querySelectorAll('nav.set-nav button.set-nav-item')].find((x) => text(x) === label); if (!b) return false; b.click(); b.focus(); return document.activeElement === b; },
+    activeRow: () => { const b = document.querySelector('nav.set-nav .set-nav-item.active'); return b === null ? null : text(b); },
+    settings: () => {
+      const m = document.querySelector('main.set-content');
+      const act = document.querySelector('nav.set-nav .set-nav-item.active');
+      const g = act === null ? null : act.closest('[data-settings-group]');
+      return { hash: location.hash, section: sectionLabel(m), active: act === null ? null : text(act), current: act === null ? null : act.getAttribute('aria-current'), group: g === null ? null : g.getAttribute('data-settings-group') };
+    },
+    page: async () => {
+      const m = document.querySelector('main.set-content');
+      if (m === null) return null;
+      m.scrollTop = 0;
+      await settle();
+      const { els } = mapOf(m, 'svg.phone-qr');
+      return { inner: [innerWidth, innerHeight], section: sectionLabel(m), words: (m.innerText || '').split(/\s+/).filter((w) => w.length > 0), count: Object.keys(els).length, els };
+    },
+    sharedPage: async () => {
+      const m = document.querySelector('main.set-content');
+      const sec = m === null ? null : m.querySelector('[data-settings-section="shared-projects"]');
+      if (sec === null) return null;
+      m.scrollTop = 0;
+      await settle();
+      const rel = relTo(m.getBoundingClientRect());
+      const t = sec.querySelector('h1.set-title');
+      const g = sec.querySelector('p.sharing-glyph-line');
+      const { els } = mapOf(sec, null);
+      return { inner: [innerWidth, innerHeight], section: sectionLabel(m), title: t === null ? null : rel(t), glyph: g === null ? null : rel(g), connection: sec.querySelector('[data-connection]') !== null, needsDoor: (sec.textContent || '').includes(${J(WORDS.parentNeedsDoor)}), words: wordsOf(sec).length, els };
+    },
+    section: async () => {
+      await settle();
+      const s = document.querySelector('section[aria-label="Phone"]');
+      if (s === null) return null;
+      const { els, keyOf } = mapOf(s, 'svg.phone-qr');
+      const titleEl = s.querySelector('h1.set-title');
+      const card = s.querySelector('[data-phone-stage]');
+      const keyEl = s.querySelector('[data-phone-key]');
+      const alertsRow = s.querySelector('[data-phone-alerts]');
+      const landmarkKeys = { title: titleEl === null ? null : keyOf(titleEl), pairBlock: card === null ? null : keyOf(card), keyRow: keyEl === null ? null : keyOf(keyEl), alertsRow: alertsRow === null ? null : keyOf(alertsRow) };
+      const pads = {};
+      for (const e of [titleEl, card, keyEl, alertsRow]) {
+        if (e === null) continue;
+        const cs = getComputedStyle(e);
+        pads[keyOf(e)] = { top: r2(parseFloat(cs.paddingTop) || 0), left: r2(parseFloat(cs.paddingLeft) || 0) };
+      }
+      const sw = [...s.querySelectorAll('button[role="switch"]')].find((b) => b.getAttribute('aria-label') === ${J(WORDS.phoneSwitch)}) || null;
+      const allow = s.querySelector('[data-phone-action="confirm-door"]');
+      return { inner: [innerWidth, innerHeight], stage: card === null ? null : card.getAttribute('data-phone-stage'), steps: [...s.querySelectorAll('[data-phone-step]')].map((x) => ({ id: x.getAttribute('data-phone-step'), state: x.getAttribute('data-phone-step-state') })), confirm: s.querySelector('[data-phone-confirm]') !== null, allowReady: allow !== null && !allow.disabled, doorSwitch: sw === null ? null : { checked: sw.getAttribute('aria-checked'), disabled: sw.disabled }, landmarkKeys, pads, els };
+    },
+    sheet: async () => {
+      await settle();
+      const m = document.querySelector('[data-sharing-sheet="share"]');
+      if (m === null) return { open: false };
+      const conn = m.querySelector('[data-connection]');
+      const mode = m.querySelector('.sharing-mode');
+      const make = m.querySelector('[data-sharing-press="make-link"]');
+      const reach = m.querySelector('.sharing-steps .phone-step[data-done="true"]');
+      const sum = m.querySelector('details.sharing-details > summary');
+      const words = wordsOf(m);
+      return {
+        open: true,
+        title: text(m.querySelector('h2.modal-title')),
+        connection: conn === null ? null : conn.getAttribute('data-connection'),
+        notes: [...m.querySelectorAll('[data-connection-note]')].map(text),
+        buttons: [...m.querySelectorAll('button')].filter((b) => b.closest('.sharing-mode') === null && b.closest('[data-phone-step]') === null).map((b) => ({ text: text(b), cls: b.getAttribute('class') || '', press: b.getAttribute('data-sharing-press'), disabled: b.disabled })),
+        mode: mode !== null,
+        segments: mode === null ? null : [...mode.querySelectorAll('[data-sharing-mode]')].map((b) => ({ id: b.getAttribute('data-sharing-mode'), text: text(b), on: b.getAttribute('aria-checked') === 'true' })),
+        line: text(m.querySelector('.sharing-glyph-line')),
+        reachable: reach === null ? null : { title: text(reach.querySelector('.phone-step-title')), state: text(reach.querySelector('.phone-step-state')) },
+        details: sum === null ? null : text(sum),
+        makeLink: make === null ? { drawn: false, disabled: null } : { drawn: true, disabled: make.disabled },
+        openPhone: [...m.querySelectorAll('button')].some((b) => text(b) === OPEN_PHONE),
+        phoneWord: phoneWordOf(m),
+        words: words.length,
+        wordList: words,
+        text: m.innerText || '',
+        door: doorFacts(m),
+        els: mapOf(m, null).els
+      };
+    },
+    connection: async (frame) => {
+      await settle();
+      const page = document.querySelector('main.set-content');
+      const sec = page === null ? null : page.querySelector('[data-settings-section="shared-projects"]');
+      const root = document.querySelector('[data-connection="' + frame + '"]');
+      if (root === null) return { drawn: false, door: { steps: [] } };
+      const row = root.querySelector('[data-connection-switch]');
+      const sw = root.querySelector('button[role="switch"]');
+      return {
+        drawn: true,
+        label: text(row === null ? null : row.querySelector('.set-row-label')),
+        caption: text(row === null ? null : row.querySelector('.set-row-caption')),
+        switch: sw === null ? null : { label: sw.getAttribute('aria-label'), checked: sw.getAttribute('aria-checked'), disabled: sw.disabled },
+        notes: [...(sec || document).querySelectorAll('[data-connection-note]')].map(text),
+        door: doorFacts(root),
+        pagePhoneWord: sec === null ? null : phoneWordOf(sec),
+        pageWords: sec === null ? null : wordsOf(sec).length
+      };
+    },
+    click: (sel) => { const b = document.querySelector(sel); if (b === null || b.disabled) return false; b.click(); return true; },
+    clickSheetButton: (label) => { const m = document.querySelector('[data-sharing-sheet="share"]'); const b = m === null ? null : [...m.querySelectorAll('button')].filter((x) => x.closest('.sharing-mode') === null && x.closest('[data-phone-step]') === null).find((x) => text(x) === label); if (!b || b.disabled) return false; b.click(); return true; },
+    enabled: (sel) => { const b = document.querySelector(sel); return b !== null && !b.disabled; },
+    present: (sel) => document.querySelector(sel) !== null,
+    // The sheet itself takes the focus, never one of its buttons: Return on a focused button is that button's
+    // own click, which says nothing about whether the sheet has a default (probe:p378's focusIn).
+    focusIn: (sel) => { const m = document.querySelector(sel); if (m === null) return false; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (!m.hasAttribute('tabindex')) m.setAttribute('tabindex', '-1'); m.focus(); return document.activeElement === m; },
+    look: () => { window.dispatchEvent(new FocusEvent('focus')); return true; }
+  };
+  return true;
+})()`;
+}
+/** Install the kit (idempotent), then run one of its calls. */
+async function kit(cdp, call, ms = 60_000) {
+  if ((await cdpEval(cdp, kitSource(), 20_000)) !== true) throw new Error('the page kit did not install');
+  const got = await rev(cdp, `window.__p3782k.${call}`, ms);
+  if (!got.ok) throw new Error(`the page refused ${call.slice(0, 80)}: ${got.error}`);
+  return got.value;
+}
+/** Until `test` holds of a kit call's answer, or `ms` passes: `{ ok, value }`. */
+async function waitKit(cdp, call, test, ms, every = 300) {
+  let last = null;
+  const ok = await waitFor(async () => {
+    last = await kit(cdp, call).catch(() => null);
+    return last !== null && test(last);
+  }, ms, every);
+  return { ok: ok === true, value: last };
+}
+/** Real key events on a window (CDP Input), the way a key reaches the focused element. */
+async function press(cdp, { key, code, vk, text, modifiers = 0 }) {
+  const base = { key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, modifiers };
+  await cdp.call('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', ...base, ...(text ? { text, unmodifiedText: text } : {}) });
+  await cdp.call('Input.dispatchKeyEvent', { type: 'keyUp', ...base });
+}
+const KEY = Object.freeze({
+  enter: { key: 'Enter', code: 'Enter', vk: 13, text: '\r' },
+  up: { key: 'ArrowUp', code: 'ArrowUp', vk: 38 },
+  down: { key: 'ArrowDown', code: 'ArrowDown', vk: 40 }
+});
+
+/** The Settings window's page, attached (and attached again when the window was replaced). */
+async function settingsWindow(k, { open = true, timeoutMs = 30_000 } = {}) {
+  if (open) await rev(k.cdp, 'window.gmux.openSettings()');
+  const started = Date.now();
+  for (;;) {
+    const t = (await targetsOf(k)).find((x) => x.type === 'page' && /\/renderer\/settings\/index\.html/.test(String(x.url)) && typeof x.webSocketDebuggerUrl === 'string');
+    if (t !== undefined) {
+      if (k.settings !== null && k.settingsId === t.id) return k.settings;
+      k.settings?.close();
+      k.settings = await wsConnect(t.webSocketDebuggerUrl);
+      k.settingsId = t.id;
+      await k.settings.call('Runtime.enable');
+      await k.settings.call('Emulation.setFocusEmulationEnabled', { enabled: true }).catch(() => null);
+      const nav = await waitFor(async () => (await cdpEval(k.settings, "document.querySelector('nav.set-nav') !== null", 10_000).catch(() => false)) === true, 20_000, 200);
+      if (nav !== true) throw new Error('Settings opened and never drew its rail');
+      return k.settings;
+    }
+    if (Date.now() - started > timeoutMs) throw new Error('no Settings window');
+    await sleep(300);
+  }
+}
+/** Move Settings to a section by its hash, and wait until the page shows it. */
+async function toSection(k, id) {
+  const s = await settingsWindow(k, { open: false });
+  await cdpEval(s, `(() => { location.hash = ${J(id)}; return true; })()`);
+  const want = PAGE_LABEL[id] ?? id;
+  const got = await waitKit(s, 'settings()', (v) => v.section === want, 15_000, 200);
+  if (!got.ok) throw new Error(`Settings never showed ${id} (it shows ${J(got.value)})`);
+  return s;
+}
+/** The Settings window resized in main, and the page read back at the size it should then be. */
+async function settingsSize(k, [w, h], inner) {
+  await mev(k, `(() => { const { BrowserWindow } = ${LOAD}('electron'); const win = BrowserWindow.getAllWindows().find((x) => String(x.webContents.getURL()).includes('/renderer/settings/')); if (!win) return false; win.setSize(${String(w)}, ${String(h)}); return true; })()`);
+  const s = await settingsWindow(k, { open: false });
+  return (await waitFor(async () => J(JSON.parse(await cdpEval(s, 'JSON.stringify([innerWidth, innerHeight])'))) === J(inner), 5_000, 100)) === true;
+}
+async function closeSettings(k) {
+  k.settings?.close();
+  k.settings = null;
+  k.settingsId = null;
+  await mev(k, `(() => { const { BrowserWindow } = ${LOAD}('electron'); const win = BrowserWindow.getAllWindows().find((x) => String(x.webContents.getURL()).includes('/renderer/settings/')); if (!win) return false; win.close(); return true; })()`);
+  await waitFor(async () => !(await targetsOf(k)).some((x) => x.type === 'page' && /\/renderer\/settings\/index\.html/.test(String(x.url))), 10_000, 200);
+}
+/** A native menu row, found by its label and clicked in main. */
+async function clickMenu(k, label) {
+  return mev(k, `(() => { const { Menu } = ${LOAD}('electron'); const top = Menu.getApplicationMenu(); const find = (items) => { for (const i of items) { if (String(i.label).startsWith(${J(label)})) return i; if (i.submenu) { const x = find(i.submenu.items); if (x) return x; } } return null; }; const item = top ? find(top.items) : null; if (!item) return 'no-item'; if (item.enabled === false) return 'disabled'; item.click(); return 'clicked'; })()`);
+}
+
+// ---------------------------------------------------------------------------
+// Main's recorders, installed through its inspector once a launch is up
+// ---------------------------------------------------------------------------
+
+function hooksSource() {
+  return `(() => {
+  const r = ${LOAD};
+  const electron = r('electron');
+  const { ipcMain, clipboard, shell, utilityProcess, nativeImage } = electron;
+  if (globalThis.__p3782) { const g = globalThis.__p3782; return JSON.stringify({ ok: true, again: true, watched: g.watched, forkHooked: g.forkHooked, openHooked: g.openHooked }); }
+  const rec = (globalThis.__p3782 = { calls: [], counts: {}, byFrom: {}, forks: [], open: [], clip: [], errors: [], watched: [], forkHooked: false, openHooked: false });
+  const WATCH = ${J(WATCHED)};
+  const UNDEF = { '<undefined>': true };
+  const kindOf = (e) => { try { const u = String(e && e.sender && e.sender.getURL ? e.sender.getURL() : ''); return u.includes('/renderer/settings/') ? 'settings' : u.includes('/renderer/index.html') ? 'main' : 'other'; } catch (x) { return 'unknown'; } };
+  const argsOf = (a) => { try { return JSON.parse(JSON.stringify(a.map((x) => (x === undefined ? UNDEF : x)))); } catch (x) { return [{ '<unserialisable>': true }]; } };
+  const wrap = (ch, fn) => function (e, ...a) {
+    const from = kindOf(e);
+    rec.counts[ch] = (rec.counts[ch] || 0) + 1;
+    rec.byFrom[from] = (rec.byFrom[from] || 0) + 1;
+    if (WATCH.includes(ch)) rec.calls.push({ ch, from, at: Date.now(), args: argsOf(a) });
+    return fn.call(this, e, ...a);
+  };
+  const map = ipcMain._invokeHandlers;
+  if (!(map instanceof Map)) return JSON.stringify({ ok: false, why: 'ipcMain holds no invoke map' });
+  for (const [ch, fn] of [...map.entries()]) map.set(ch, wrap(ch, fn));
+  const handle0 = ipcMain.handle;
+  ipcMain.handle = function (ch, fn) { return handle0.call(this, ch, wrap(ch, fn)); };
+  rec.watched = WATCH.filter((c) => map.has(c));
+  try {
+    const fork0 = utilityProcess.fork;
+    const forkW = function (modulePath, ...rest) { rec.forks.push({ at: Date.now(), path: String(modulePath) }); return fork0.call(this, modulePath, ...rest); };
+    utilityProcess.fork = forkW;
+    rec.forkHooked = utilityProcess.fork === forkW;
+  } catch (x) { rec.errors.push('fork: ' + String(x && x.message)); }
+  try {
+    for (const m of ['openExternal', 'openPath', 'showItemInFolder']) {
+      if (typeof shell[m] !== 'function') continue;
+      const w = (...a) => { rec.open.push({ at: Date.now(), m, arg: String(a[0]).slice(0, 200) }); return m === 'showItemInFolder' ? undefined : m === 'openPath' ? Promise.resolve('') : Promise.resolve(); };
+      shell[m] = w;
+      if (m === 'openExternal') rec.openHooked = shell[m] === w;
+    }
+  } catch (x) { rec.errors.push('shell: ' + String(x && x.message)); }
+  for (const m of ['readText', 'readHTML', 'readRTF', 'readFindText', 'readBookmark', 'readImage', 'readBuffer', 'availableFormats', 'has', 'read']) if (typeof clipboard[m] === 'function') clipboard[m] = () => { rec.clip.push({ at: Date.now(), m }); return m === 'availableFormats' ? [] : m === 'has' ? false : m === 'readImage' ? nativeImage.createEmpty() : m === 'readBuffer' ? Buffer.alloc(0) : m === 'readBookmark' ? { title: '', url: '' } : ''; };
+  for (const m of ['writeText', 'writeHTML', 'writeRTF', 'writeFindText', 'writeBookmark', 'writeImage', 'writeBuffer', 'write', 'clear']) if (typeof clipboard[m] === 'function') clipboard[m] = () => { rec.clip.push({ at: Date.now(), m }); };
+  return JSON.stringify({ ok: true, handlers: map.size, watched: rec.watched, forkHooked: rec.forkHooked, openHooked: rec.openHooked, errors: rec.errors });
+})()`;
+}
+/** What main recorded: the watched calls, the forks, and the recorders' counts. */
+async function recorded(k) {
+  return JSON.parse(await mev(k, 'JSON.stringify(globalThis.__p3782 ? { calls: globalThis.__p3782.calls, forks: globalThis.__p3782.forks, byFrom: globalThis.__p3782.byFrom, open: globalThis.__p3782.open.length, clip: globalThis.__p3782.clip.length, errors: globalThis.__p3782.errors } : null)'));
+}
+const logMark = () => (TS === null ? 0 : TS.readLog().length);
+const funnelStartsSince = (mark) => (TS === null ? 0 : TS.readLog().slice(mark).filter((e) => e.kind === 'funnel' && e.role !== 'decoy').length);
+
+// ---------------------------------------------------------------------------
+// Launches
+// ---------------------------------------------------------------------------
+
+/** One launch through the helper, after the preflights and the hidden agents. */
+async function launch(name, body) {
+  const L = LAUNCH[name];
+  const pre = preflightStandin(TS, TS.binPath);
+  tailscalePreflights.push(pre.ok);
+  if (!pre.ok) throw new Error(`the Tailscale preflight refused ${name}: ${pre.problems.join('; ')}`);
+  const dnsPre = await DNS.preflight(DNS.servers);
+  dnsPreflights.push(dnsPre.ok && loopbackOnlyServers(DNS.servers));
+  if (!dnsPre.ok) throw new Error(`the DNS preflight refused ${name}: ${dnsPre.problems.join('; ')}`);
+  const hp = hiddenAgentsPrecheck({ checkout: L.checkout, prefix: HIDDEN_PREFIX, home: HOME, userPath: APP_PATH, standIns: [] });
+  precheck.push(hp.ok);
+  if (!hp.ok) {
+    agentsRefused = true;
+    throw new Error(`the hidden agents' precheck refused ${name}: ${hp.said}`);
+  }
+  writeHiddenAgents(L.profile, HIDDEN_PREFIX, HIDDEN_IDS);
+  const env = withoutDevRenderer({
+    ...INHERITED,
+    HOME,
+    ZDOTDIR: HOME,
+    HISTFILE: '/dev/null',
+    SHELL: '/bin/sh',
+    PATH: APP_PATH,
+    TMPDIR: `${SHORT}/`,
+    GMUX_TMUX_SOCKET: SOCKET,
+    GMUX_PROBES: '1',
+    GMUX_LOG_FILE: '1',
+    GMUX_SPECSTORY_NO_CLOUD: '1',
+    GMUX_SPECSTORY_HOME: HOME,
+    GMUX_CONFIG_ROOT: join(L.profile, 'gmux', 'config'),
+    GMUX_HARNESS_DIR: HARNESS_DIR,
+    GMUX_TAILSCALE_BIN: TS.binPath,
+    [NAME_SERVERS_VAR]: DNS.servers
+  });
+  launched.push(name);
+  const started = Date.now();
+  const rec = { label: L.label, read: false, open: null, clip: null };
+  recorders.push(rec);
+  try {
+    const answer = await withElectron(
+      {
+        label: L.label,
+        userDataDir: L.profile,
+        cwd: L.checkout,
+        program: 'app',
+        tmuxSocket: SOCKET,
+        args: ['--remote-debugging-port=0', '--inspect=0', '--use-mock-keychain', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling'],
+        env,
+        graceMs: 8_000,
+        ceilingMs: 1_800_000
+      },
+      async (handle) => {
+        shims.add(handle.pid);
+        const k = { name, L, handle, cdp: null, main: null, settings: null, settingsId: null, hooks: null, startedAt: Date.now(), logAt: logMark() };
+        try {
+          k.cdp = await attachMainWindow(k);
+          currentApp = handle.appPid();
+          if (currentApp > 0) apps.add(currentApp);
+          k.main = await attachInspector(handle);
+          await k.cdp.call('Emulation.setFocusEmulationEnabled', { enabled: true }).catch(() => null);
+          k.hooks = JSON.parse(await mev(k, hooksSource()));
+          (report.printed.hooks ??= {})[name] = k.hooks;
+          const list = JSON.parse(await cdpEval(k.cdp, AGENTS_LIST_EXPR, 120_000));
+          const held = hiddenAgentsScanVerdict(list, HIDDEN_IDS);
+          const only = standInsOnlyVerdict(list, { standIns: [] });
+          (report.printed.agentScans ??= []).push({ name, held: held.said, only: only.said });
+          agentsHeld.push(held.ok && only.ok);
+          if (!held.ok || !only.ok) {
+            agentsRefused = true;
+            throw new Error(`agents:list says an agent resolved: ${held.said}; ${only.said}`);
+          }
+          // THE WORLD: the folder p1 and one shell in it, which puts p1 in front.
+          const added = await rev(k.cdp, `window.__p293.addProject(${J(P1)})`);
+          if (!added.ok) throw new Error(`p1 was not added: ${added.error}`);
+          const shell = await rev(k.cdp, `window.__p293.createSession(${J({ path: P1, name: SHELL_NAME })})`);
+          if (!shell.ok || typeof shell.value !== 'string') throw new Error(`the shell was not created: ${J(shell)}`);
+          await sleep(1_500);
+          return await body(k);
+        } finally {
+          try {
+            const got = await recorded(k);
+            if (got !== null) {
+              rec.read = true;
+              rec.open = got.open;
+              rec.clip = got.clip;
+            }
+          } catch {
+            /* a main that would not answer: RUN reads UNREADABLE */
+          }
+          k.settings?.close();
+          k.main?.close();
+          k.cdp?.close();
+          currentApp = 0;
+        }
+      }
+    );
+    census.push('no change');
+    say(`${L.label}: the helper read his session names before and after this launch, read only, and saw no change`);
+    return answer;
+  } catch (err) {
+    const m = String(err?.message ?? err);
+    // A census that saw a change throws its own sentence; any other throw ended the launch before the
+    // census could speak for it, which RUN reads as UNREADABLE rather than as no change.
+    census.push(/ APPEARED on | WENT from /.test(m) ? m : `not read: ${m.slice(0, 200)}`);
+    throw err;
+  } finally {
+    report.timings[`launch ${name}`] = { ms: Date.now() - started, load: load() };
+  }
+}
+
+// ---------------------------------------------------------------------------
+// The steps each launch takes
+// ---------------------------------------------------------------------------
+
+/** RAIL's reading at one build: the rail at the window's own size and at its minimum, set in main. */
+async function readRails(k) {
+  await settingsWindow(k);
+  if (!(await settingsSize(k, SIZES.own.window, SIZES.own.inner))) throw new Error('the Settings window would not take 760 × 560');
+  const s = await settingsWindow(k, { open: false });
+  const at760 = await kit(s, 'rail()');
+  if (!(await settingsSize(k, SIZES.min.window, SIZES.min.inner))) throw new Error('the Settings window would not take 640 × 480');
+  const at640 = await kit(s, 'rail()');
+  if (!(await settingsSize(k, SIZES.own.window, SIZES.own.inner))) throw new Error('the Settings window would not take 760 × 560 again');
+  return { at760, at640 };
+}
+/** ↑ from one row and ↓ from another, by real key events on the focused row. */
+async function railKey(k, from, key) {
+  const s = await settingsWindow(k, { open: false });
+  const focused = (await kit(s, `railRow(${J(from)})`)) === true;
+  await sleep(300);
+  const before = await kit(s, 'activeRow()');
+  if (focused) await press(s, key);
+  await sleep(500);
+  return { from, focused, before, after: await kit(s, 'activeRow()') };
+}
+/** A page read once it stopped changing shape: its keys the same over two reads 400 ms apart. */
+async function settledPage(s) {
+  let last = await kit(s, 'page()');
+  for (let i = 0; i < 12; i += 1) {
+    await sleep(400);
+    const next = await kit(s, 'page()');
+    if (next !== null && last !== null && J(Object.keys(next.els)) === J(Object.keys(last.els))) return next;
+    last = next;
+  }
+  return last;
+}
+/** PAGES' reading at one build: every page, the parent's twice a second apart, then Shared Projects' top. */
+async function readPages(k, { twice }) {
+  const tokens = tokensFor(k.L);
+  const out = {};
+  for (const id of PAGE_IDS) {
+    const s = await toSection(k, id);
+    const tok = (p) => (p === null ? null : { ...p, words: p.words.map((w) => tokenized(w, tokens)), els: tokenizedMap(p.els, tokens) });
+    const a = tok(await settledPage(s));
+    if (twice) {
+      await sleep(1_000);
+      out[id] = { a, b: tok(await kit(s, 'page()')) };
+    } else out[id] = a;
+  }
+  const s = await toSection(k, SHARED_SECTION);
+  const top = await kit(s, 'sharedPage()');
+  return { pages: out, shared: top === null ? null : { title: top.title, glyph: top.glyph } };
+}
+/**
+ * The Phone section once it holds `test` and then stopped changing shape (its
+ * keys and stage the same over two reads 500 ms apart), or whatever it showed
+ * when `ms` ran out: `{ ok, value }`, `ok` false when `test` never held.
+ */
+async function phoneSection(k, test, ms) {
+  const s = await settingsWindow(k, { open: false });
+  const first = await waitKit(s, 'section()', test, ms, 300);
+  if (!first.ok) return first;
+  let last = first.value;
+  for (let i = 0; i < 20; i += 1) {
+    await sleep(500);
+    const next = await kit(s, 'section()').catch(() => null);
+    if (next !== null && J(Object.keys(next.els)) === J(Object.keys(last.els)) && next.stage === last.stage) return { ok: test(next), value: next };
+    if (next !== null) last = next;
+  }
+  return { ok: test(last), value: last };
+}
+const PHONE = 'section[aria-label="Phone"]';
+/**
+ * THE PHONE PATH, at either build: the section at rest, its own switch, its
+ * lines, its own Allow and the record, published, the code a first setup shows
+ * by itself, the section's own Cancel, and the face after it.
+ */
+async function phonePath(k) {
+  const out = { rest: null, lines: null, published: null, codeShown: false, rec: null };
+  await settingsWindow(k);
+  await toSection(k, 'phone');
+  out.rest = (await phoneSection(k, (v) => v.doorSwitch !== null && v.doorSwitch.disabled === false, 20_000)).value;
+  const s = await settingsWindow(k, { open: false });
+  const switched = await kit(s, `click(${J(`${PHONE} button[role="switch"][aria-label="${WORDS.phoneSwitch}"]`)})`);
+  if (switched !== true) throw new Error("the Phone page's own switch could not be pressed");
+  const lines = await phoneSection(k, (v) => v.confirm === true && v.allowReady === true && v.steps.some((x) => x.id === 'publish' && x.state === 'confirm'), 60_000);
+  out.lines = lines.value;
+  if (!lines.ok) return out;
+  const allowed = await kit(s, `click(${J(`${PHONE} [data-phone-action="confirm-door"]`)})`);
+  if (allowed !== true) throw new Error("the Phone page's own Allow could not be pressed");
+  out.rec = await recordAfterAllow(k);
+  const listening = await waitStatus(k, (st) => st.state === 'listening', 90_000);
+  if (!listening.ok) return out;
+  // The code a first setup asks for shows by itself once the name answers; never read, cancelled at once.
+  const showing = await waitKit(s, 'section()', (v) => v.stage === 'showing', 120_000, 300);
+  out.codeShown = showing.ok;
+  if (showing.ok) {
+    await kit(s, `click(${J(`${PHONE} [data-phone-action="cancel-pairing"]`)})`);
+    await waitKit(s, 'section()', (v) => v.stage !== 'showing', 20_000, 250);
+  }
+  out.published = (await phoneSection(k, (v) => v.stage !== 'showing' && v.steps.some((x) => x.id === 'publish' && x.state === 'published'), 30_000)).value;
+  return out;
+}
+/** After an Allow: main's status once it says confirmed, and the profile's own record file. */
+async function recordAfterAllow(k) {
+  const st = await waitStatus(k, (x) => x.confirmState === 'confirmed', 30_000);
+  const status = st.status === null ? null : { confirmState: st.status.confirmState, confirmHash: st.status.confirmHash, confirmLines: [...(st.status.confirmLines ?? [])] };
+  let record = recordOf(k.L.profile);
+  for (let i = 0; i < 10 && record.read !== true; i += 1) {
+    await sleep(300);
+    record = recordOf(k.L.profile);
+  }
+  return { status, record };
+}
+/** The door's record, read from the profile's own file: `confirmations["pocket:door"]`. */
+function recordOf(profile) {
+  try {
+    const o = JSON.parse(readFileSync(join(profile, 'gmux', 'config-confirmations.json'), 'utf8'));
+    const row = o?.confirmations?.['pocket:door'];
+    if (row === undefined || row === null) return { read: true, row: false };
+    return { read: true, row: true, hash: row.hash, algorithm: row.algorithm, lines: row.lines, at: row.at, sealed: typeof o.seal === 'string' };
+  } catch (err) {
+    return { read: false, why: String(err?.message ?? err) };
+  }
+}
+/** File → Share Project… clicked in main, and the sheet as drawn once it opened. */
+async function openShareSheet(k) {
+  const clicked = await clickMenu(k, 'Share Project');
+  if (clicked !== 'clicked') throw new Error(`File → Share Project… answered ${J(clicked)}`);
+  const sheet = await waitKit(k.cdp, 'sheet()', (v) => v.open === true, 15_000, 300);
+  return sheet.value;
+}
+async function cancelSheet(k) {
+  await kit(k.cdp, `clickSheetButton(${J(WORDS.cancel)})`);
+  return (await waitKit(k.cdp, 'sheet()', (v) => v.open === false, 10_000, 250)).ok;
+}
+/**
+ * The door-off sheet once its face settled: the sheet draws its status's face
+ * only once main's first answer arrives, and HEAD's connection is a lazy chunk,
+ * so a read at the sheet's first frame can catch neither. `settledOn` is the
+ * build's own door-off face; a face that never settles is read as it is, and
+ * the grader answers it.
+ */
+async function settledSheet(k, opened, settledOn, ms = 15_000) {
+  if (opened === null || opened.open !== true) return opened;
+  return (await waitKit(k.cdp, 'sheet()', (v) => v.open === true && settledOn(v), ms, 300)).value;
+}
+/** HEAD's door-off face, settled: the connection drawn with its two steps and Turn on to press. */
+const headDoorOffDrawn = (v) => v.connection === 'sheet' && v.door.steps.length >= 2 && v.buttons.some((b) => b.press === 'turn-on' && b.disabled === false);
+/** The parent's door-off sheet, recorded as it draws it once its sentence is there. */
+async function parentDoorOff(k) {
+  const sheet = await settledSheet(k, await openShareSheet(k), (v) => String(v.text ?? '').includes(WORDS.parentNeedsDoor), 10_000);
+  const out = sheet === null ? null : { open: sheet.open, title: sheet.title, text: sheet.text, buttons: sheet.buttons.map((b) => b.text) };
+  await cancelSheet(k);
+  return out;
+}
+/** A door-on sheet: opened, read once Make link may be pressed, cancelled. */
+async function doorOnSheet(k) {
+  await openShareSheet(k);
+  const on = await waitKit(k.cdp, 'sheet()', (v) => v.open === true && v.makeLink?.drawn === true && v.makeLink.disabled === false, 30_000, 300);
+  await cancelSheet(k);
+  return on.ok ? tokenizedSheet(on.value, k) : null;
+}
+const tokenizedSheet = (v, k) => (v === null ? null : { ...v, line: tokenized(v.line, tokensFor(k.L)), els: tokenizedMap(v.els, tokensFor(k.L)) });
+/** The Shared Projects page with the door on, as drawn. */
+async function sharedDoorOn(k) {
+  await settingsWindow(k);
+  const s = await toSection(k, SHARED_SECTION);
+  const page = (await waitKit(s, 'sharedPage()', (v) => v.connection === false && v.needsDoor === false, 20_000, 300)).value;
+  return page === null ? null : { ...page, els: tokenizedMap(page.els, tokensFor(k.L)) };
+}
+/** One Settings state, after a link moved it. */
+async function settingsState(k, want) {
+  const s = await settingsWindow(k, { open: false, timeoutMs: 20_000 });
+  return (await waitKit(s, 'settings()', (v) => (want === null ? true : v.section === want), 10_000, 200)).value;
+}
+/** DL at one build: each link, and where Settings landed. */
+async function readLinks(k) {
+  const out = {};
+  await closeSettings(k);
+  if ((await clickMenu(k, 'Pair a Phone')) !== 'clicked') throw new Error('Tortie → Pair a Phone… was not clicked');
+  out.pair1 = await settingsState(k, 'Phone');
+  await toSection(k, SHARED_SECTION);
+  out.sharedBefore = await settingsState(k, SHARED_SECTION);
+  if ((await clickMenu(k, 'Pair a Phone')) !== 'clicked') throw new Error('Tortie → Pair a Phone… was not clicked again');
+  out.pair2 = await settingsState(k, 'Phone');
+  await rev(k.cdp, "window.gmux.openSettings('launch-defaults')");
+  out.launch = await settingsState(k, 'Launch defaults');
+  await toSection(k, 'machines');
+  out.machines = await settingsState(k, 'Machines');
+  await toSection(k, SHARED_SECTION);
+  out.shared = await settingsState(k, SHARED_SECTION);
+  const s = await settingsWindow(k, { open: false });
+  await cdpEval(s, "(() => { location.hash = 'remote-access'; return true; })()");
+  await sleep(800);
+  out.remote = await settingsState(k, null);
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// The run
+// ---------------------------------------------------------------------------
+
+const R = { RAIL: { parent: {}, head: {} }, PAGES: { parent: null, head: null, shared: { parent: null, head: null } }, PH: { parent: {}, head: {} }, SH: {}, REC: {}, SP: {}, FA: {}, DL: { parent: null, head: null } };
+
+try {
+  rmSync(RUN, { recursive: true, force: true });
+  mkdirSync(RUN, { recursive: true });
+  for (const dir of [HOME, P1, NODE_BIN]) mkdirSync(dir, { recursive: true });
+  symlinkSync(process.execPath, join(NODE_BIN, 'node'));
+  writeFileSync(join(P1, 'README.md'), '# Phase 378.2, the folder shared\n');
+  for (const f of ['.profile', '.zprofile', '.zshrc', '.bashrc']) writeFileSync(join(HOME, f), `export PATH="${APP_PATH}"\nexport HISTFILE=/dev/null\nPS1='p3782 $ '\n`, 'utf8');
+  writeFileSync(join(HOME, '.hushlogin'), '');
+  TS = makeStandin({ dir: STANDIN_DIR, scenario: { ...DEFAULT_SCENARIO } });
+  DNS = await makeDnsStandin({ name: NAME, mode: 'record' });
+  watch = watchForRealTailscale({ roots: () => [...shims, ...apps].filter((p) => p > 0), everyMs: 1_000 });
+  say(`measuring ${ROOT} beside the parent ${PARENT_ROOT}; socket ${SOCKET}; arms ${[...ARMS].join(',')}; load ${load()}`);
+
+  // ======================================================================
+  // pa: THE PARENT
+  // ======================================================================
+  if (NEEDS.pa) {
+    await launch('pa', async (k) => {
+      if (on('RAIL')) {
+        const rails = await step('pa rail', () => readRails(k));
+        if (rails !== null) R.RAIL.parent = rails;
+      }
+      if (on('PAGES')) {
+        const pages = await step('pa pages', () => readPages(k, { twice: true }));
+        if (pages !== null) {
+          R.PAGES.parent = pages.pages;
+          R.PAGES.shared.parent = pages.shared;
+        }
+      }
+      if (on('SH')) R.SH.parentOff = await step('pa door-off sheet', () => parentDoorOff(k));
+      if (PARENT_PHONE_PATH) {
+        const path = await step('pa phone path', () => phonePath(k));
+        if (path !== null) {
+          R.PH.parent = { rest: path.rest, lines: path.lines, published: path.published, codeShown: path.codeShown };
+          R.REC.parentPhone = path.rec;
+        }
+        if (on('SH')) R.SH.parentOn = await step('pa door-on sheet', () => doorOnSheet(k));
+        if (on('SP')) R.SP.parentOn = await step('pa door-on page', () => sharedDoorOn(k));
+      }
+      if (on('DL')) R.DL.parent = await step('pa links', () => readLinks(k));
+    });
+  }
+
+  // ======================================================================
+  // ha: HEAD, THE SHARE PATH
+  // ======================================================================
+  if (NEEDS.ha) {
+    await launch('ha', async (k) => {
+      if (on('RAIL')) {
+        const rails = await step('ha rail', () => readRails(k));
+        if (rails !== null) {
+          R.RAIL.head = rails;
+          R.RAIL.head.up = await step('ha rail up', () => railKey(k, 'Machines', KEY.up));
+          R.RAIL.head.down = await step('ha rail down', () => railKey(k, 'Shared Projects', KEY.down));
+        }
+      }
+      if (on('PAGES')) {
+        const pages = await step('ha pages', () => readPages(k, { twice: false }));
+        if (pages !== null) {
+          R.PAGES.head = pages.pages;
+          R.PAGES.shared.head = pages.shared;
+        }
+      }
+      if (on('SH') || on('REC')) {
+        await step('ha share path', async () => {
+          // Settings stays open on Shared Projects, its own connection drawn, while the sheet turns the door
+          // on: two surfaces over one door, and only the sheet's press may reach it.
+          await settingsWindow(k);
+          await toSection(k, SHARED_SECTION);
+          const live = { hooks: k.hooks, proposeAtMount: 0, settingsCalls: 0 };
+          const mark = logMark();
+          const since = Date.now();
+          const SHEET = '[data-sharing-sheet="share"]';
+          const sh = { project: PROJECT, folder: tokenized(P1, tokensFor(k.L)), name: NAME, parentOff: R.SH.parentOff ?? null, parentOn: R.SH.parentOn ?? null, live };
+          R.SH = sh;
+          const off = await settledSheet(k, await openShareSheet(k), headDoorOffDrawn);
+          sh.off = off === null ? { open: false } : { ...off, els: undefined };
+          let rec = await recorded(k);
+          live.proposeAtMount = callsFrom(rec, 'sharing:proposeShare', since, 'main').length;
+          live.settingsCalls = rec?.byFrom?.settings ?? 0;
+          // Return with the focus on the sheet itself, never on a button.
+          const focused = sh.off.open === true && (await kit(k.cdp, `focusIn(${J(SHEET)})`)) === true;
+          const beforeReturn = Date.now();
+          if (focused) await press(k.cdp, KEY.enter);
+          await sleep(900);
+          rec = await recorded(k);
+          sh.ret = { focused, open: (await kit(k.cdp, 'sheet()')).open === true, setDoor: callsFrom(rec, 'pocket:setDoor', beforeReturn).length, confirmDoor: callsFrom(rec, 'pocket:confirmDoor', beforeReturn).length };
+          // Turn on.
+          await waitKit(k.cdp, `enabled(${J(`${SHEET} button[data-sharing-press="turn-on"]`)})`, (v) => v === true, 15_000, 250);
+          const turnAt = Date.now();
+          const turned = await kit(k.cdp, `click(${J(`${SHEET} button[data-sharing-press="turn-on"]`)})`);
+          // The confirm block, in the sheet: main's own face and lines beside it.
+          const confirm = await waitKit(k.cdp, 'sheet()', (v) => v.open === true && v.door.confirm === true && v.door.allow !== null && v.door.allow.disabled === false && v.door.steps.some((x) => x.id === 'publish' && x.state === 'confirm'), 60_000, 300);
+          const st = await pocketStatus(k);
+          const now = await kit(k.cdp, 'sheet()');
+          const drawn = now.door ?? { steps: [], confirmCount: 0, face: null, added: null, lines: null, actionsDisplay: null };
+          rec = await recorded(k);
+          // Every setDoor from the press up to the block, so a second one the sheet sent by itself is counted too.
+          sh.turnOn = { clicked: turned === true, calls: callsFrom(rec, 'pocket:setDoor', turnAt) };
+          sh.confirm = {
+            appeared: confirm.ok,
+            publishState: drawn.steps.find((x) => x.id === 'publish')?.state ?? null,
+            confirmCount: drawn.confirmCount,
+            face: drawn.face,
+            statusFace: st === null ? null : st.confirmFace.rows.map((row) => [norm(row.label), norm(row.value)]),
+            added: drawn.added,
+            statusAdded: st === null ? null : st.confirmFace.added.map((a) => norm(a.title)),
+            lines: drawn.lines,
+            statusLines: st === null ? null : st.confirmLines.map(norm),
+            actionsDisplay: drawn.actionsDisplay,
+            confirmBefore: callsFrom(rec, 'pocket:confirmDoor', since).length
+          };
+          // The one Allow, from the sheet.
+          const allowAt = Date.now();
+          const allowed = confirm.ok ? await kit(k.cdp, `click(${J(`${SHEET} [data-phone-action="confirm-door"]`)})`) : false;
+          R.REC.headShare = allowed === true ? await recordAfterAllow(k) : null;
+          rec = await recorded(k);
+          sh.allow = { clicked: allowed === true, calls: callsFrom(rec, 'pocket:confirmDoor', allowAt), statusLines: st === null ? null : [...st.confirmLines], statusHash: st?.confirmHash ?? null };
+          // Published, the re-ask, and the parent's door-on face.
+          const listening = allowed === true ? await waitStatus(k, (x) => x.state === 'listening', 90_000) : { ok: false };
+          const onFace = await waitKit(k.cdp, 'sheet()', (v) => v.open === true && v.makeLink?.drawn === true && v.makeLink.disabled === false, allowed === true ? 30_000 : 1_000, 300);
+          rec = await recorded(k);
+          sh.published = { listening: listening.ok, funnelStarts: funnelStartsSince(mark), doorForks: doorForksSince(rec, since) };
+          sh.reask = { calls: callsFrom(rec, 'sharing:proposeShare', turnAt).map((c) => ({ ...c, args: c.args.map((x) => tokenized(x, tokensFor(k.L))) })) };
+          sh.on = onFace.value === null ? null : tokenizedSheet(onFace.value, k);
+          // Cancel, with no link made.
+          const closed = await cancelSheet(k);
+          rec = await recorded(k);
+          sh.cancel = { closed, confirmShare: callsFrom(rec, 'sharing:confirmShare', since).length };
+          sh.settings = { setDoor: callsFrom(rec, 'pocket:setDoor', since, 'settings').length, confirmDoor: callsFrom(rec, 'pocket:confirmDoor', since, 'settings').length };
+          report.printed.shLine = { parent: R.SH.parentOn?.line ?? null, head: sh.on?.line ?? null };
+          return true;
+        });
+      }
+    });
+  }
+
+  // ======================================================================
+  // hb: HEAD, THE PHONE PATH
+  // ======================================================================
+  if (NEEDS.hb) {
+    await launch('hb', async (k) => {
+      if (on('PH') || on('REC')) {
+        const path = await step('hb phone path', () => phonePath(k));
+        if (path !== null) {
+          R.PH.head = { rest: path.rest, lines: path.lines, published: path.published, codeShown: path.codeShown };
+          R.REC.headPhone = path.rec;
+        }
+      }
+      if (on('DL')) R.DL.head = await step('hb links', () => readLinks(k));
+    });
+  }
+
+  // ======================================================================
+  // hc: HEAD, THE SETTINGS PATH, TAILSCALE ASKING ITS APPROVAL
+  // ======================================================================
+  if (NEEDS.hc) {
+    TS.unapprove();
+    TS.setScenario({ ...DEFAULT_SCENARIO, caps: false, approval: 'wait' }, { merge: false });
+    const scenario = TS.scenario();
+    await launch('hc', async (k) => {
+      await step('hc settings path', async () => {
+        const live = { hooks: k.hooks, scenarioTook: scenario.caps === false && scenario.approval === 'wait' };
+        const sp = { parentOn: R.SP.parentOn ?? null, live };
+        R.SP = sp;
+        const since = Date.now();
+        await settingsWindow(k);
+        const s = await toSection(k, SHARED_SECTION);
+        sp.off = (await waitKit(s, `connection('settings')`, (v) => v.drawn === true && v.switch !== null && v.switch.disabled === false, 20_000, 300)).value;
+        const switched = await kit(s, `click(${J(`[data-connection="settings"] button[role="switch"][aria-label="${WORDS.connectionLabel}"]`)})`);
+        const lines = await waitKit(s, `connection('settings')`, (v) => v.door.confirm === true && v.door.allow !== null && v.door.allow.disabled === false, 60_000, 300);
+        sp.lines = { switched: switched === true, appeared: lines.ok, publishState: lines.value?.door?.steps?.find((x) => x.id === 'publish')?.state ?? null, allow: lines.value?.door?.allow?.text === WORDS.allow };
+        const allowed = lines.ok ? await kit(s, `click(${J('[data-connection="settings"] [data-phone-action="confirm-door"]')})`) : false;
+        const approval = await waitKit(s, `connection('settings')`, (v) => v.door.approval !== null && v.door.steps.some((x) => x.id === 'publish' && x.state === 'approval'), 60_000, 300);
+        let rec = await recorded(k);
+        const step2 = approval.value?.door?.steps?.find((x) => x.id === 'publish') ?? null;
+        sp.approval = { allowed: allowed === true, appeared: approval.ok, publishState: step2?.state ?? null, stateText: step2?.stateText ?? null, text: approval.value?.door?.approval?.text ?? null, open: approval.value?.door?.approval?.open ?? null, opened: rec.open };
+        // The stand-in approves by itself: Approve in Tailscale is never pressed.
+        if (approval.ok) TS.approve();
+        live.approved = approval.ok;
+        const listening = await waitStatus(k, (x) => x.state === 'listening', 90_000);
+        const gone = await waitKit(s, 'sharedPage()', (v) => v.connection === false, 30_000, 300);
+        sp.published = { listening: listening.ok, connectionGone: gone.ok };
+        const page = (await waitKit(s, 'sharedPage()', (v) => v.connection === false, 5_000, 300)).value;
+        sp.on = page === null ? null : { ...page, els: tokenizedMap(page.els, tokensFor(k.L)) };
+        rec = await recorded(k);
+        // Approve in Tailscale is never pressed: nothing reached shell from the wait to the end of the path.
+        sp.approval.opened = rec.open;
+        sp.calls = {
+          settings: { setDoor: callsFrom(rec, 'pocket:setDoor', since, 'settings').length, confirmDoor: callsFrom(rec, 'pocket:confirmDoor', since, 'settings').length },
+          main: { setDoor: callsFrom(rec, 'pocket:setDoor', since, 'main').length, confirmDoor: callsFrom(rec, 'pocket:confirmDoor', since, 'main').length }
+        };
+        return true;
+      });
+    });
+    TS.unapprove();
+    TS.setScenario({ ...DEFAULT_SCENARIO }, { merge: false });
+  }
+
+  // ======================================================================
+  // hd: HEAD, A FAILURE AND THE RETURN
+  // ======================================================================
+  if (NEEDS.hd) {
+    TS.setScenario({ ...DEFAULT_SCENARIO, backendState: 'Stopped' }, { merge: false });
+    const scenario = TS.scenario();
+    await launch('hd', async (k) => {
+      await step('hd failure and return', async () => {
+        const live = { hooks: k.hooks, forkHooked: k.hooks?.forkHooked === true, scenarioTook: scenario.backendState === 'Stopped', rewritten: false };
+        const fa = { live };
+        R.FA = fa;
+        const since = Date.now();
+        const mark = logMark();
+        const off = await settledSheet(k, await openShareSheet(k), headDoorOffDrawn);
+        fa.off = off === null ? null : { open: off.open, connection: off.connection };
+        await waitKit(k.cdp, `enabled(${J('[data-sharing-sheet="share"] button[data-sharing-press="turn-on"]')})`, (v) => v === true, 15_000, 250);
+        await kit(k.cdp, `click(${J('[data-sharing-sheet="share"] button[data-sharing-press="turn-on"]')})`);
+        const stopped = await waitKit(k.cdp, 'sheet()', (v) => v.open === true && v.door.steps.some((x) => x.id === 'tailscale' && x.state === 'stopped'), 30_000, 300);
+        const s1 = stopped.value?.door?.steps?.find((x) => x.id === 'tailscale') ?? null;
+        fa.notRunning = {
+          appeared: stopped.ok,
+          state: s1?.state ?? null,
+          stateText: s1?.stateText ?? null,
+          lines: s1?.lines ?? [],
+          quietRetry: (s1?.actions ?? []).some((a) => a.action === 'retry-door' && hasClasses(a.cls, ['set-inline-btn']) && a.text === WORDS.tryAgain),
+          openTailscale: stopped.value?.door?.openTailscale === true,
+          makeLink: stopped.value?.makeLink?.drawn === true
+        };
+        // Tailscale running again, then the window looked at once.
+        TS.setScenario({ backendState: 'Running' });
+        live.rewritten = TS.scenario().backendState === 'Running';
+        await sleep(400);
+        const lookAt = Date.now();
+        const looked = (await kit(k.cdp, 'look()')) === true;
+        const ready = await waitKit(k.cdp, 'sheet()', (v) => v.open === true && v.door.confirm === true && v.door.steps.some((x) => x.id === 'tailscale' && x.state === 'ready'), 30_000, 300);
+        await sleep(2_000);
+        let rec = await recorded(k);
+        fa.ret = { dispatched: looked, rechecks: callsFrom(rec, 'pocket:recheck', lookAt) };
+        fa.ready = { appeared: ready.ok, state: ready.value?.door?.steps?.find((x) => x.id === 'tailscale')?.state ?? null, confirm: ready.value?.door?.confirm === true };
+        const closed = await cancelSheet(k);
+        await sleep(800);
+        rec = await recorded(k);
+        const st = await pocketStatus(k);
+        fa.cancel = { closed };
+        fa.confirmDoor = callsFrom(rec, 'pocket:confirmDoor', since).length;
+        fa.confirmState = st?.confirmState ?? null;
+        fa.funnelStarts = funnelStartsSince(mark);
+        fa.doorForks = doorForksSince(rec, since);
+        return true;
+      });
+    });
+    TS.setScenario({ ...DEFAULT_SCENARIO }, { merge: false });
+  }
+
+  // ======================================================================
+  // THE ARMS, graded once every launch they need has run
+  // ======================================================================
+  if (on('RAIL')) arm('RAIL', { ...R.RAIL, stopped: stoppedFor('RAIL') });
+  if (on('PAGES')) arm('PAGES', { parent: R.PAGES.parent, head: R.PAGES.head, shared: R.PAGES.shared, stopped: stoppedFor('PAGES') });
+  if (on('PH')) arm('PH', { ...R.PH, stopped: stoppedFor('PH') });
+  if (on('SH')) arm('SH', { ...R.SH, parentOff: R.SH.parentOff ?? null, parentOn: R.SH.parentOn ?? null, stopped: stoppedFor('SH') });
+  if (on('REC')) arm('REC', { ...R.REC, stopped: stoppedFor('REC') });
+  if (on('SP')) arm('SP', { ...R.SP, stopped: stoppedFor('SP') });
+  if (on('FA')) arm('FA', { ...R.FA, stopped: stoppedFor('FA') });
+  if (on('DL')) arm('DL', { ...R.DL, stopped: stoppedFor('DL') });
+  if (on('PAGES') && R.PAGES.parent !== null && R.PAGES.head !== null) {
+    report.printed.masks = Object.fromEntries(PAGE_IDS.filter((id) => R.PAGES.parent[id]?.a && R.PAGES.parent[id]?.b).map((id) => [id, [...maskOf(R.PAGES.parent[id].a, R.PAGES.parent[id].b)]]));
+    for (const [id, keys] of Object.entries(report.printed.masks)) if (keys.length > 0) say(`PAGES masked on ${id}, because it moved between the parent's two reads: ${J(keys)}`);
+  }
+} catch (err) {
+  unreadable += 1;
+  report.error = String(err?.message ?? err);
+  say(`the run stopped, so every arm after this point is UNREADABLE: ${report.error}`);
+} finally {
+  const safely = (label, fn, fallback = null) => {
+    try {
+      return fn();
+    } catch (err) {
+      (report.ending ??= []).push(`${label}: ${String(err?.message ?? err)}`);
+      return fallback;
+    }
+  };
+  clearInterval(udpTimer);
+  const leaked = watch === null ? [] : safely('the Tailscale watcher', () => watch.stop(), []);
+  const samples = watch === null ? 0 : safely('the Tailscale watcher', () => watch.samples(), 0);
+  const ended = TS === null ? { ended: [], left: [] } : safely("the Tailscale stand-in's processes", () => endStandinProcesses(STANDIN_DIR, 1_500), { ended: [], left: ['unknown'] });
+  const dnsRows = DNS === null ? [] : safely("the DNS stand-in's log", () => DNS.log(), []);
+  if (DNS !== null) await DNS.close().catch((err) => (report.ending ??= []).push(`the DNS stand-in: ${String(err?.message ?? err)}`));
+  const table = safely('the process table', () => {
+    const r = run('/bin/ps', ['-ww', '-ax', '-o', 'pid=,ppid=,command='], { timeout: 10_000 });
+    const rows = [];
+    for (const line of String(r.stdout ?? '').split('\n')) {
+      const m = /^\s*(\d+)\s+(\d+)\s+(.*)$/.exec(line);
+      if (m !== null) rows.push({ pid: Number(m[1]), ppid: Number(m[2]), command: m[3] });
+    }
+    return rows;
+  }, []);
+  const profiles = Object.values(LAUNCH).map((l) => l.profile);
+  const runLeft = table.filter((r) => r.pid !== process.pid && (r.command.includes(RUN) || r.command.includes(SHORT))).length;
+  const electronsLeft = table.filter((r) => profiles.some((p) => r.command.includes(p)) || ((shims.has(r.pid) || apps.has(r.pid)) && /[Ee]lectron|Tortie/.test(r.command))).length;
+  const socketAsk = run('tmux', ['-L', SOCKET, 'list-sessions'], { timeout: 10_000 });
+  const socketRead = socketAsk.error === undefined && Number.isInteger(socketAsk.status);
+  const SHELLS = safely('/etc/shells', () => readFileSync('/etc/shells', 'utf8').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('/')), ['/bin/zsh', '/bin/bash', '/bin/sh']);
+  const manifests = launched
+    .map((name) => [name, LAUNCH[name]])
+    .map(([name, L]) => {
+      const m = manifestSessions(join(L.profile, 'gmux', 'manifest.db'));
+      const outside = m.read ? m.rows.filter((row) => !(within(RUN, row.argv0) || (row.agent === 'shell' && (row.argv0 === null || SHELLS.includes(row.argv0))))).map((row) => ({ id: row.id, agent: row.agent, argv0: row.argv0 })) : [];
+      return { name, read: m.read, rows: m.rows.length, outside, why: m.why };
+    });
+  const history = { before: HISTORY_BEFORE, after: historyStat(), quiet: null };
+  if (history.after !== history.before) {
+    say(`his shell history moved across the run; starting nothing for ${String(HISTORY_QUIET_MS / 1000)} s and reading it again`);
+    await sleep(HISTORY_QUIET_MS);
+    history.quiet = { again: historyStat(), waitedMs: HISTORY_QUIET_MS };
+  }
+  arm('RUN', {
+    launches: launched.length,
+    launched: [...launched],
+    tailscalePreflights,
+    dnsPreflights,
+    precheck,
+    agentsHeld,
+    realTailscale: leaked.length,
+    samples,
+    forbidden: TS === null ? 0 : safely("the stand-in's log", () => TS.forbidden().length, 1),
+    udp: { samples: udp.samples, leaks: udp.leaks.length },
+    dns: { questions: dnsRows.length, problems: nameQuestionProblems(dnsRows, NAME) },
+    manifests,
+    standinLeft: ended.left.length,
+    runLeft,
+    electronsLeft,
+    socketRead,
+    socketGone: socketRead && socketAsk.status !== 0,
+    census,
+    history,
+    recorders: recorders.map((x) => ({ label: x.label, read: x.read, open: x.open, clip: x.clip }))
+  });
+  for (const id of [...ARM_IDS.filter(on), 'RUN']) {
+    if (report.arms.some((a) => a.id === id)) continue;
+    if (report.error === undefined) cannotRead(id, 'the run never read it');
+    else report.arms.push({ id, ok: null, said: 'not read: the run stopped before it' });
+  }
+  report.load.end = load();
+  report.ms = Date.now() - t0;
+  safely('the report', () => {
+    mkdirSync(OUT, { recursive: true });
+    writeFileSync(join(OUT, 'probe-p3782.json'), `${JSON.stringify(report, null, 1)}\n`, { mode: 0o600 });
+  });
+  safely('the short TMPDIR', () => rmSync(SHORT, { recursive: true, force: true }));
+  if (!KEEP) safely('the scratch world', () => rmSync(RUN, { recursive: true, force: true }));
+  else say(`kept ${RUN} (P3782_KEEP=1): the stand-in's log under ${STANDIN_DIR}; the report in ${OUT}`);
+}
+
+say(`${String(report.arms.filter((a) => a.ok === true).length)} arm(s) passed, ${String(failures)} failed, ${String(unreadable)} could not be read; ${String(Math.round((Date.now() - t0) / 1000))} s, load ${load()}`);
+if (agentsRefused) say('a launch was refused because an agent could have run: no run, exit 2');
+process.exit(agentsRefused ? 2 : failures > 0 ? 1 : unreadable > 0 ? 2 : 0);

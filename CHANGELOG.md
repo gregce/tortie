@@ -11,6 +11,10 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 - Share a project as an orchestrator: the Mac that joins brings the project's shared folder, clones its code and starts its own Claude Code orchestrator with one press, each Mac lists the other's sessions and who holds each phase, and a phase one Mac takes is refused on the other. Takes wait while your Mac is asleep ([`3efdc7a0`](https://github.com/gregce/tortie/commit/3efdc7a0))
 - Send keys gives a Mac that joined as an orchestrator the builder keys you choose, sealed to that Mac, and you can read its Claude Code sessions from your own list and type into them once its owner allows it. A key you sent cannot be taken back ([`3efdc7a0`](https://github.com/gregce/tortie/commit/3efdc7a0))
 
+### Changed
+
+- When the connection is off, Share Project… and Settings, Shared Projects now let you turn it on where you are, with the same Allow as Phone, and Settings groups Machines and Shared Projects under Remote Access. It is the connection your iPhone uses, so turning it off in Phone stops sharing too
+
 ## 0.119.0 (2026-12-03)
 
 This release lets you share a project's Claude Code sessions with another Mac. The other Mac joins with a link you send, watches those sessions live, and types into them once you allow it.

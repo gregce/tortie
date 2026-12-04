@@ -813,7 +813,7 @@ Every screen's primary action is the visually loudest element and carries its sh
 └───────────────────────────┴────────────────────────────────────────────┘
 ```
 
-- **Nav rail**: rows `[h:32]` padding 0 12px — codicon 16 (`settings-gear` / `hubot` / `keyboard` / `rocket`) + label 13px; active: `--bg-active` + 2px `--accent` left inset; hover `--bg-raised`; ↑↓ switches sections; 1px `--border` divider to content.
+- **Nav rail**: rows `[h:32]` padding 0 12px — codicon 16 (`settings-gear` / `hubot` / `keyboard` / `rocket`) + label 13px; active: `--bg-active` + 2px `--accent` left inset; hover `--bg-raised`; ↑↓ switches sections in the drawn order; 1px `--border` divider to content; padding 8px. **One group (Phase 378.2):** Remote Access, holding Machines then Shared Projects, directly under Phone, which keeps its own row; Diagnostics stays last. Its label is the house group label (11/600 uppercase `--text-muted`, 16px tall, inset 12px to line up with the rows' marks) and the group sits 6px off the rows around it, against 2px between rows. The group is no section: it has no id, no hash and no state, and nothing collapses. A rail taller than the window scrolls; its rows never shrink.
 - **Row anatomy**: label 13px `--text-primary` left (optional caption 11px `--text-muted` below → row grows to 48); control right-aligned: Switch (DESIGN.md §3 component), dropdown `[h:24]` (native select styling per Inputs spec), size field `[h:24]` w:56 mono 12 with stepper arrows, or recorder chip. Every control: `:focus-visible` ring.
 
 ### General

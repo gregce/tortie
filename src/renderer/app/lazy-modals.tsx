@@ -47,7 +47,6 @@
  */
 
 import React from 'react';
-import { gmuxBridge } from '../bridge';
 import { lazyDoor } from '../lazy/door';
 import { useApp } from '../state/store';
 import { useClone } from '../state/clone';
@@ -115,9 +114,8 @@ export function ShortcutsOverlayLazy(): React.JSX.Element | null {
  * Phase 378. The four sharing sheets. Reads the slice's `sheet`, which is
  * null until a press or a link raises one.
  *
- * OPEN PHONE from the main window opens Settings. `settings:openWindow` takes
- * no section, so it lands where Settings last was rather than on Phone; the
- * Settings window's own Open Phone moves its rail.
+ * Since Phase 378.2 the share sheet is handed no way to Settings: with the
+ * door off it turns the connection on itself (build/p3782/SPEC.md D5).
  */
 export function SharingSheetsLazy(): React.JSX.Element | null {
   const sheet = useSharing((s) => s.sheet);
@@ -131,10 +129,6 @@ export function SharingSheetsLazy(): React.JSX.Element | null {
           folder={sheet.folder}
           name={sheet.name}
           onClose={closeSharingSheet}
-          onOpenPhone={() => {
-            closeSharingSheet();
-            void gmuxBridge()?.openSettings?.();
-          }}
         />
       );
     case 'raise':

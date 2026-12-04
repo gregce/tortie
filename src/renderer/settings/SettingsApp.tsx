@@ -9,6 +9,15 @@
  * from src/shared/keymap.ts with the recorders folded in where they belong.
  * There is deliberately no second section: two shortcut lists in one window
  * is the drift this phase exists to end.
+ *
+ * PHASE 378.2 (build/p3782/SPEC.md D1, D2; his answer of 2026-12-02, "I want
+ * to keep Phone but we should use Remote Access for Shared Projects and
+ * Machines to bucket them"): the rail draws ONE labelled group, Remote Access,
+ * holding Machines then Shared Projects, directly under Phone, which keeps its
+ * own row and page; Diagnostics stays last. The group is data on the section
+ * list (`group`), drawn by the pure `railRuns` and `SettingsRail`, with no
+ * state, no stored key and no section id of its own, so ↑↓ still walks the
+ * sections in the drawn order and every `#id` lands where it did.
  */
 
 import React, { useEffect, useState } from 'react';
@@ -60,13 +69,30 @@ type SectionId =
  */
 type RailIcon = { codicon: string } | { svg: string };
 
+/** The rail's groups (Phase 378.2): one, and it is no section. */
+export type RailGroupId = 'remote-access';
+
+/** Each group's label, drawn upper case by the stylesheet, as the house group labels are. */
+export const RAIL_GROUPS: Readonly<Record<RailGroupId, string>> = {
+  'remote-access': 'Remote Access'
+};
+
+/** One rail row: its section, its label, its mark, and the group it is drawn in, if any. */
+export interface RailSection {
+  id: SectionId;
+  label: string;
+  icon: RailIcon;
+  group?: RailGroupId;
+}
+
 /**
  * The rail, in the order it is drawn.
  *
  * Exported so `__tests__/settings-sections.test.ts` reads this array rather
- * than a copy of it. Diagnostics is last and a test holds it there.
+ * than a copy of it. Diagnostics is last and a test holds it there, and since
+ * Phase 378.2 the test holds the Remote Access group too.
  */
-export const SECTIONS: { id: SectionId; label: string; icon: RailIcon }[] = [
+export const SECTIONS: RailSection[] = [
   { id: 'general', label: 'General', icon: { codicon: 'settings-gear' } },
   { id: 'agents', label: 'Agents', icon: { codicon: 'hubot' } },
   { id: 'keyboard', label: 'Keyboard', icon: { codicon: 'keyboard' } },
@@ -94,15 +120,11 @@ export const SECTIONS: { id: SectionId; label: string; icon: RailIcon }[] = [
   // know the position of. Since Phase 87 it is appended BEFORE Diagnostics,
   // which `__tests__/settings-sections.test.ts` pins in last place.
   { id: 'appearance', label: 'Appearance', icon: { codicon: 'symbol-color' } },
-  // Phase 68 appended this one, under the same rule as Appearance above, and
-  // since Phase 87 it is appended before Diagnostics rather than at the end.
-  // The `vm` glyph, not `server` and not `remote`. A machine here is another
-  // computer a person owns and signs in to as themselves, which is what that
-  // glyph draws. `remote` already means "this branch is on a remote"
-  // everywhere else in this app.
-  { id: 'machines', label: 'Machines', icon: { codicon: 'vm' } },
+  // Phase 68 appended Machines here, after Appearance. Phase 378.2 moved it
+  // into the Remote Access group below Phone, the one row that moved.
+  //
   // Phase 138 appended this one, under the same rule as Appearance and
-  // Machines above, and before Diagnostics, which the test pins last. The
+  // Machines, and before Diagnostics, which the test pins last. The
   // `comment` glyph, because the one thing this section decides is who writes
   // a sentence. It is not `hubot`, which already means an agent row under
   // Agents, and it is not `sparkle`, which would promise more than one line.
@@ -123,15 +145,26 @@ export const SECTIONS: { id: SectionId; label: string; icon: RailIcon }[] = [
   // the one section a menu row opens straight to: Tortie → Pair a Phone…
   // loads this window at `#phone` (`sectionFromHash` below).
   { id: 'phone', label: 'Phone', icon: { codicon: 'device-mobile' } },
-  // Phase 378 appended this one, under the same rule as the sections above,
-  // and before Diagnostics, which the test pins last. Directly after Phone,
-  // because a share rides the phone door and its page sends a person there
-  // when the door is off. The `organization` glyph: people sharing one thing,
-  // which no other surface in Tortie draws, so it points nowhere else.
+  // PHASE 378.2: THE REMOTE ACCESS GROUP, directly under Phone, which keeps
+  // its own row outside it. Two rows, each a way another computer reaches
+  // this Mac's work or this Mac reaches another's, and each page unchanged.
+  //
+  // Phase 68 appended Machines (after Appearance until Phase 378.2 moved it
+  // here). The `vm` glyph, not `server` and not `remote`. A machine here is
+  // another computer a person owns and signs in to as themselves, which is
+  // what that glyph draws. `remote` already means "this branch is on a
+  // remote" everywhere else in this app.
+  { id: 'machines', label: 'Machines', icon: { codicon: 'vm' }, group: 'remote-access' },
+  // Phase 378 appended Shared Projects directly after Phone, where it still
+  // sits, now inside the group; its page turns the connection on where it is
+  // (Phase 378.2), so it no longer sends a person to Phone. The
+  // `organization` glyph: people sharing one thing, which no other surface in
+  // Tortie draws, so it points nowhere else.
   {
     id: 'shared-projects',
     label: 'Shared Projects',
-    icon: { codicon: 'organization' }
+    icon: { codicon: 'organization' },
+    group: 'remote-access'
   },
   // Phase 181 appended a Usage section here and Phase 181.1 took it away
   // again the next day, at the operator's word. The meters are a group inside
@@ -165,6 +198,83 @@ export function sectionFromHash(hash: string): SectionId | null {
 /** The window's own location hash, or '' where there is no window. */
 function locationHash(): string {
   return (globalThis as { location?: Location }).location?.hash ?? '';
+}
+
+/** A run of rail rows drawn together: a group's, or rows in no group (`group` null). */
+export interface RailRun {
+  group: RailGroupId | null;
+  sections: RailSection[];
+}
+
+/**
+ * The rail's runs, in order (Phase 378.2, D2): consecutive rows of one group
+ * make one run, and so do consecutive rows of none. Pure, so a test reads the
+ * rail's shape from the very list the window draws.
+ */
+export function railRuns(sections: readonly RailSection[]): RailRun[] {
+  const runs: RailRun[] = [];
+  for (const section of sections) {
+    const group = section.group ?? null;
+    const last = runs[runs.length - 1];
+    if (last !== undefined && last.group === group) last.sections.push(section);
+    else runs.push({ group, sections: [section] });
+  }
+  return runs;
+}
+
+export interface SettingsRailProps {
+  sections: readonly RailSection[];
+  /** The section drawn now: its row is marked active and `aria-current`. */
+  active: SectionId;
+  onSelect(id: SectionId): void;
+  /** ↑↓ on the rail, handed in. */
+  onKeyDown(e: React.KeyboardEvent): void;
+}
+
+/**
+ * The rail as drawn, from props alone (Phase 378.2, D2). A run in a group is
+ * drawn inside one element with `role="group"`, labelled by its group's label;
+ * every row is the button it always was.
+ */
+export function SettingsRail({ sections, active, onSelect, onKeyDown }: SettingsRailProps): React.JSX.Element {
+  const row = (s: RailSection): React.JSX.Element => (
+    <button
+      key={s.id}
+      type="button"
+      className={`set-nav-item${active === s.id ? ' active' : ''}`}
+      aria-current={active === s.id ? 'page' : undefined}
+      onClick={() => onSelect(s.id)}
+    >
+      {'svg' in s.icon ? (
+        <InlineSvg svg={s.icon.svg} size={16} />
+      ) : (
+        <Codicon name={s.icon.codicon} size="lg" />
+      )}
+      {s.label}
+    </button>
+  );
+  return (
+    <nav className="set-nav" aria-label="Settings sections" onKeyDown={onKeyDown}>
+      {railRuns(sections).map((run) => {
+        if (run.group === null) return run.sections.map(row);
+        const labelId = `set-nav-group-${run.group}`;
+        return (
+          <div
+            key={run.group}
+            className="set-nav-group"
+            role="group"
+            aria-labelledby={labelId}
+            data-settings-group={run.group}
+          >
+            <div id={labelId} className="set-nav-group-label">
+              {RAIL_GROUPS[run.group]}
+            </div>
+            {run.sections.map(row)}
+          </div>
+        );
+      })}
+    </nav>
+  );
 }
 
 export function SettingsApp(): React.JSX.Element {
@@ -246,28 +356,7 @@ export function SettingsApp(): React.JSX.Element {
 
   return (
     <div className="set-shell">
-      <nav
-        className="set-nav"
-        aria-label="Settings sections"
-        onKeyDown={onNavKeyDown}
-      >
-        {SECTIONS.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            className={`set-nav-item${section === s.id ? ' active' : ''}`}
-            aria-current={section === s.id ? 'page' : undefined}
-            onClick={() => setSection(s.id)}
-          >
-            {'svg' in s.icon ? (
-              <InlineSvg svg={s.icon.svg} size={16} />
-            ) : (
-              <Codicon name={s.icon.codicon} size="lg" />
-            )}
-            {s.label}
-          </button>
-        ))}
-      </nav>
+      <SettingsRail sections={SECTIONS} active={section} onSelect={setSection} onKeyDown={onNavKeyDown} />
       <main className="set-content">
         {section === 'general' ? <GeneralSection /> : null}
         {section === 'agents' ? <AgentsSection /> : null}
@@ -281,7 +370,7 @@ export function SettingsApp(): React.JSX.Element {
         {section === 'arch' ? <ArchSection /> : null}
         {section === 'phone' ? <PhoneSection /> : null}
         {section === 'shared-projects' ? (
-          <SharedProjectsSection onOpenPhone={() => setSection('phone')} onOpenLaunchDefaults={() => setSection('launch-defaults')} />
+          <SharedProjectsSection onOpenLaunchDefaults={() => setSection('launch-defaults')} />
         ) : null}
       </main>
     </div>

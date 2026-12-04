@@ -56,6 +56,24 @@
  * sentence (or `not made`) once the link was taken back, and the link field
  * goes with it, because a link main took back no longer works. Read by ONE
  * pure function, {@link shareFolderFace}.
+ *
+ * PHASE 378.2, THE CONNECTION TURNED ON WHERE YOU ARE (build/p3782/SPEC.md D5
+ * to D8, D16). With the door off, the sheet no longer sends him to Settings,
+ * Phone: under its title it draws the connection
+ * (`../settings/phone/Connection.tsx`), the Phone page's own steps 1 and 2
+ * with their confirm block and Allow, the one sentence that the iPhone uses
+ * the same connection, Cancel and Turn on, and nothing else. Until a link is
+ * made, the sheet follows main's sharing status: a push that keeps the door off
+ * asks nothing, and the push that turns it on asks main for the draft once
+ * more, exactly as the opening asked it, and draws the door-on face above, so
+ * a press lands on the face the parent drew. A sheet opened with the door on
+ * follows nothing and draws as before. The connection sits behind a door of
+ * its own, so none of it is in the main window's modals chunk, which the ⌘T
+ * sheet's first open loads. The title names the project when main's draft
+ * names none (D8: a refused draft carries an empty name). The door-off face is
+ * the one part of `ShareSheetView` not drawn from its props alone: the
+ * connection reads main's door status itself, as it does on the Settings page,
+ * and a static drawing holds its chunk first (`preloadConnection`).
  */
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -64,6 +82,7 @@ import type { SharedFlavor } from '@shared/shared-projects';
 import { gmuxBridge } from '../bridge';
 import { AgentIcon, Codicon } from '../icons';
 import { trapTabKey } from '../app/focus-trap';
+import { lazyDoor } from '../lazy/door';
 import {
   BTN_ALLOW,
   BTN_CANCEL,
@@ -71,13 +90,11 @@ import {
   BTN_COPY,
   BTN_DONE,
   BTN_MAKE_LINK,
-  BTN_OPEN_PHONE,
   DISCLOSE_DETAILS,
   FLAVOR_LABEL,
   FOLDER_MADE,
   FOLDER_NOT_MADE,
   LABEL_INVITE_LINK,
-  NEEDS_DOOR,
   ROW_MODE,
   SHARE_REACHABLE,
   STEP_SHARED_FOLDER,
@@ -85,6 +102,47 @@ import {
 } from './sharing-copy';
 import '../settings/phone-section.css';
 import './sharing.css';
+
+/**
+ * THE CONNECTION, behind a door of its own (Phase 378.2, D16). It brings the
+ * Phone page's step pieces with it, which the main window otherwise never
+ * loads; behind this door they are fetched only when a sheet with the door off
+ * opens. In the Settings window, which holds the Phone page, the module is
+ * already loaded and nothing is fetched.
+ */
+const connectionDoor = lazyDoor(() => import('../settings/phone/Connection'));
+
+/** Fetch the connection now: a drawing of the door-off face held to static markup asks it first. */
+export const preloadConnection = connectionDoor.preload;
+
+/** Focus a button through a ref the sheet holds, if it holds one. */
+function focusRef(ref: React.Ref<HTMLButtonElement> | undefined): void {
+  if (ref !== undefined && ref !== null && typeof ref !== 'function') ref.current?.focus();
+}
+
+/**
+ * The connection in the sheet, once its chunk is held; while it is in flight
+ * the sheet draws its title alone. It replaces the face the sheet drew before
+ * main's first answer, whose Cancel had the focus, so the connection's Cancel
+ * takes the focus once it is drawn, and the keyboard is the sheet's as it was.
+ */
+function SheetConnection({
+  onCancel,
+  cancelRef
+}: {
+  onCancel(): void;
+  cancelRef?: React.Ref<HTMLButtonElement>;
+}): React.JSX.Element | null {
+  const mod = connectionDoor.use(true);
+  const focused = useRef(false);
+  useEffect(() => {
+    if (mod === null || focused.current) return;
+    focused.current = true;
+    requestAnimationFrame(() => focusRef(cancelRef));
+  }, [mod, cancelRef]);
+  if (mod === null) return null;
+  return <mod.Connection frame="sheet" onCancel={onCancel} cancelRef={cancelRef} />;
+}
 
 /** The bridge's sharing member, or null where there is no preload. */
 function sharingApi(): NonNullable<ReturnType<typeof gmuxBridge>>['sharing'] | null {
@@ -355,7 +413,6 @@ export interface ShareSheetViewProps {
   busy: boolean;
   copied: boolean;
   onClose(): void;
-  onOpenPhone(): void;
   onMakeLink(): void;
   onCopy(): void;
   onCancelInvite(): void;
@@ -387,13 +444,18 @@ export function shareMayPress(
 export function ShareSheetView(props: ShareSheetViewProps): React.JSX.Element {
   const { status, draft, made, error, busy, copied } = props;
   const mode = props.mode ?? 'sessions';
-  const doorOff = status !== null && !status.doorOn;
-  const title = shareTitle(draft?.name ?? props.name);
+  // THE DOOR-OFF FACE (Phase 378.2, D5 to D7): the title and the connection,
+  // turned on here, and nothing else. A link is only ever made with the door
+  // on, so a made link never meets this face.
+  const doorOff = status !== null && !status.doorOn && made === null;
+  // D8: a refused draft carries an empty name, so the title names the project
+  // whenever main's draft names none.
+  const title = shareTitle(draft !== null && draft.name.length > 0 ? draft.name : props.name);
   // A draft of the other mode is one main has not answered over yet: nothing
   // of it is drawn, so no line is read under the wrong mode.
   const current = draft !== null && draftFlavor(draft) === mode ? draft : null;
-  const refusal = doorOff ? null : (current?.refusal ?? null);
-  const showLine = !doorOff && refusal === null && current !== null;
+  const refusal = current?.refusal ?? null;
+  const showLine = refusal === null && current !== null;
   const folder = showLine ? (props.folder ?? null) : null;
   // A link main took back (its folder could not be made) no longer works: it
   // is not drawn, and there is nothing left for Cancel invite to cancel.
@@ -415,116 +477,111 @@ export function ShareSheetView(props: ShareSheetViewProps): React.JSX.Element {
       >
         <h2 className="modal-title">{title}</h2>
 
-        {doorOff ? null : (
-          <ModeRow
-            mode={mode}
-            disabled={busy || made !== null}
-            onMode={(next) => props.onMode?.(next)}
-          />
-        )}
-
         {doorOff ? (
-          <p className="sharing-sentence" data-sharing-refusal="door">
-            {NEEDS_DOOR}
-          </p>
-        ) : refusal !== null ? (
-          <p className="sharing-sentence" data-sharing-refusal="draft">
-            {refusal}
-          </p>
-        ) : showLine ? (
+          <SheetConnection onCancel={props.onClose} cancelRef={props.cancelRef} />
+        ) : (
           <>
-            <GlyphLine text={current.line} />
-            {(status !== null && status.reachable !== null) || folder !== null ? (
-              <div className="sharing-steps">
-                {status !== null && status.reachable !== null ? <ReachableRow name={status.reachable} /> : null}
-                {folder !== null ? <FolderRow face={folder} /> : null}
+            <ModeRow
+              mode={mode}
+              disabled={busy || made !== null}
+              onMode={(next) => props.onMode?.(next)}
+            />
+
+            {refusal !== null ? (
+              <p className="sharing-sentence" data-sharing-refusal="draft">
+                {refusal}
+              </p>
+            ) : showLine ? (
+              <>
+                <GlyphLine text={current.line} />
+                {(status !== null && status.reachable !== null) || folder !== null ? (
+                  <div className="sharing-steps">
+                    {status !== null && status.reachable !== null ? <ReachableRow name={status.reachable} /> : null}
+                    {folder !== null ? <FolderRow face={folder} /> : null}
+                  </div>
+                ) : null}
+              </>
+            ) : null}
+
+            {made !== null && linkLive ? (
+              <div className="field sharing-link-field">
+                <label className="field-label" htmlFor="sharing-invite-link">
+                  {LABEL_INVITE_LINK}
+                </label>
+                <div className="field-row">
+                  <input
+                    id="sharing-invite-link"
+                    className="input input-mono"
+                    readOnly
+                    value={made.link}
+                    spellCheck={false}
+                    autoComplete="off"
+                    onFocus={(e) => e.currentTarget.select()}
+                  />
+                  <button
+                    ref={props.copyRef}
+                    type="button"
+                    className="btn btn-secondary sharing-copy"
+                    onClick={props.onCopy}
+                  >
+                    <Codicon name={copied ? 'check' : 'copy'} size="sm" />
+                    {BTN_COPY}
+                  </button>
+                </div>
               </div>
             ) : null}
-          </>
-        ) : null}
 
-        {made !== null && linkLive ? (
-          <div className="field sharing-link-field">
-            <label className="field-label" htmlFor="sharing-invite-link">
-              {LABEL_INVITE_LINK}
-            </label>
-            <div className="field-row">
-              <input
-                id="sharing-invite-link"
-                className="input input-mono"
-                readOnly
-                value={made.link}
-                spellCheck={false}
-                autoComplete="off"
-                onFocus={(e) => e.currentTarget.select()}
-              />
-              <button
-                ref={props.copyRef}
-                type="button"
-                className="btn btn-secondary sharing-copy"
-                onClick={props.onCopy}
-              >
-                <Codicon name={copied ? 'check' : 'copy'} size="sm" />
-                {BTN_COPY}
-              </button>
-            </div>
-          </div>
-        ) : null}
+            {showLine && current.details.length > 0 ? (
+              <details className="sharing-details">
+                <summary>{DISCLOSE_DETAILS}</summary>
+                <ul className="sharing-lines">
+                  {current.details.map((line, i) => (
+                    <li key={`${String(i)}:${line}`}>{line}</li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
 
-        {showLine && current.details.length > 0 ? (
-          <details className="sharing-details">
-            <summary>{DISCLOSE_DETAILS}</summary>
-            <ul className="sharing-lines">
-              {current.details.map((line, i) => (
-                <li key={`${String(i)}:${line}`}>{line}</li>
-              ))}
-            </ul>
-          </details>
-        ) : null}
+            {error !== null ? <div className="modal-error">{error}</div> : null}
 
-        {error !== null ? <div className="modal-error">{error}</div> : null}
-
-        <div className="modal-actions">
-          {made === null ? (
-            <>
-              {doorOff ? (
-                <button type="button" className="btn btn-secondary modal-action-alt" onClick={props.onOpenPhone}>
-                  {BTN_OPEN_PHONE}
-                </button>
-              ) : null}
-              <button ref={props.cancelRef} type="button" className="btn btn-secondary" onClick={props.onClose}>
-                {BTN_CANCEL}
-              </button>
-              {doorOff || refusal !== null ? null : (
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  disabled={!shareMayPress(props)}
-                  data-sharing-press="make-link"
-                  onClick={props.onMakeLink}
-                >
-                  {BTN_MAKE_LINK}
-                </button>
+            <div className="modal-actions">
+              {made === null ? (
+                <>
+                  <button ref={props.cancelRef} type="button" className="btn btn-secondary" onClick={props.onClose}>
+                    {BTN_CANCEL}
+                  </button>
+                  {refusal !== null ? null : (
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      disabled={!shareMayPress(props)}
+                      data-sharing-press="make-link"
+                      onClick={props.onMakeLink}
+                    >
+                      {BTN_MAKE_LINK}
+                    </button>
+                  )}
+                </>
+              ) : (
+                <>
+                  {linkLive ? (
+                    <button
+                      type="button"
+                      className="btn btn-secondary modal-action-alt"
+                      disabled={busy}
+                      onClick={props.onCancelInvite}
+                    >
+                      {BTN_CANCEL_INVITE}
+                    </button>
+                  ) : null}
+                  <button type="button" className="btn btn-primary" onClick={props.onClose}>
+                    {BTN_DONE}
+                  </button>
+                </>
               )}
-            </>
-          ) : (
-            <>
-              {linkLive ? (
-                <button
-                  type="button"
-                  className="btn btn-secondary modal-action-alt"
-                  disabled={busy}
-                  onClick={props.onCancelInvite}
-                >
-                  {BTN_CANCEL_INVITE}
-                </button>
-              ) : null}
-              <button type="button" className="btn btn-primary" onClick={props.onClose}>
-                {BTN_DONE}
-              </button>
-            </>
-          )}
-        </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
@@ -536,8 +593,6 @@ export interface ShareSheetProps {
   /** The project's name, for the title until main's draft names it. */
   name: string;
   onClose(): void;
-  /** Where Open Phone goes: the Phone page, or the nearest door to it. */
-  onOpenPhone(): void;
 }
 
 /**
@@ -554,7 +609,7 @@ export function proposeFor(
 }
 
 /** The share sheet as either window mounts it: it asks main and holds the press. */
-export function ShareSheet({ folder, name, onClose, onOpenPhone }: ShareSheetProps): React.JSX.Element {
+export function ShareSheet({ folder, name, onClose }: ShareSheetProps): React.JSX.Element {
   const [status, setStatus] = useState<SharedOwnerStatus | null>(null);
   const [draft, setDraft] = useState<SharedShareDraft | null>(null);
   const [made, setMade] = useState<{ link: string; invite: string | null } | null>(null);
@@ -571,6 +626,11 @@ export function ShareSheet({ folder, name, onClose, onOpenPhone }: ShareSheetPro
   const copyRef = useRef<HTMLButtonElement | null>(null);
   // Which proposal is the latest: an answer to an older one is never drawn.
   const asked = useRef(0);
+  // Phase 378.2 (D7): whether the door was seen turning on, and the mode a
+  // re-ask asks for.
+  const turnedOn = useRef(false);
+  const modeRef = useRef<SharedFlavor>(mode);
+  modeRef.current = mode;
 
   // Ask main for the line once, when the sheet opens: a draft in main's memory
   // and nothing written (D5). Its secret never comes here. The focus goes to
@@ -595,13 +655,52 @@ export function ShareSheet({ folder, name, onClose, onOpenPhone }: ShareSheetPro
     };
   }, [folder]);
 
+  // PHASE 378.2 (D7): THE DOOR TURNED ON WHILE THE SHEET IS OPEN. Once the
+  // opening's read said the door is off, and until a link is made, the sheet
+  // follows main's sharing status: a push that keeps the door off asks
+  // nothing, and the first that turns it on (pressed in this sheet's
+  // connection, or anywhere) asks main for the draft once more, exactly as the
+  // opening asked it; the sheet then draws the door-on face and follows
+  // nothing more, as the parent's never did. Main's status is read once as the
+  // follow starts, for a turn-on in the moment before it. A sheet opened with
+  // the door on never follows, and asks main what the parent asked.
+  const following = made === null && status !== null && !status.doorOn;
+  useEffect(() => {
+    const api = sharingApi();
+    if (api === null || !following) return;
+    let alive = true;
+    const heard = (s: SharedOwnerStatus): void => {
+      if (!alive || !s.doorOn || turnedOn.current) return;
+      turnedOn.current = true;
+      setStatus(s);
+      // The opening's draft was refused because the door was off: it is not
+      // drawn while main composes the new one, as a mode switch drops the old.
+      setDraft(null);
+      const ask = ++asked.current;
+      void proposeFor(api, folder, modeRef.current).then(
+        (d) => {
+          if (ask === asked.current) setDraft(d);
+        },
+        () => undefined
+      );
+      // The connection's Cancel went with it: the sheet's own takes the focus.
+      requestAnimationFrame(() => cancelRef.current?.focus());
+    };
+    const off = api.onChanged(heard);
+    void api.status().then(heard, () => undefined);
+    return () => {
+      alive = false;
+      off();
+    };
+  }, [following, folder]);
+
   useEffect(() => {
     if (made !== null) requestAnimationFrame(() => copyRef.current?.focus());
   }, [made]);
 
   // Phase 379: once an Orchestrator press is answered, follow main's status,
-  // which says when the link was taken back (D13). Only for that press: a
-  // Sessions sheet follows nothing, as the parent's did not.
+  // which says when the link was taken back (D13). Only for that press: after
+  // a Sessions press the sheet follows nothing, as the parent's did not.
   const orchestratorMade = made !== null && draftFlavor(draft) === 'orchestrator';
   useEffect(() => {
     const api = sharingApi();
@@ -638,7 +737,6 @@ export function ShareSheet({ folder, name, onClose, onOpenPhone }: ShareSheetPro
       cancelRef={cancelRef}
       copyRef={copyRef}
       onClose={onClose}
-      onOpenPhone={onOpenPhone}
       onMode={(next) => {
         const api = sharingApi();
         if (api === null || busy || made !== null || next === mode) return;

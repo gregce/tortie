@@ -13,14 +13,46 @@
   background: var(--bg-canvas);
 }
 
+/* PHASE 378.2 (build/p3782/SPEC.md D2): the rail's top and bottom padding is
+   8px (it was 12px), so the twelve rows and the Remote Access group (its
+   label and two 6px separations) fit the 640x480 window at 448px against its
+   452px with every row whole at 32px. A rail taller than the window scrolls
+   and never squeezes its rows, which a column of shrinkable items would. */
 .set-nav {
   flex: 0 0 200px;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-4);
+  overflow-y: auto;
   background: var(--bg-sidebar);
   border-right: 1px solid var(--border);
+}
+
+.set-nav > * {
+  flex-shrink: 0;
+}
+
+/* One labelled group of rows (Phase 378.2): Remote Access, holding Machines
+   and Shared Projects. Its margin sets it 6px off the rows around it (the
+   rail's 2px gap and 4px), against 2px between rows. */
+.set-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-2) 0;
+}
+
+/* The house's 11/600 uppercase group label, lined up with the rows' marks. */
+.set-nav-group-label {
+  height: var(--lh-xs);
+  line-height: var(--lh-xs);
+  padding: 0 var(--space-5);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .set-nav-item {

@@ -157,7 +157,6 @@ function shareView(over: Partial<Parameters<typeof share.ShareSheetView>[0]> = {
       busy={false}
       copied={false}
       onClose={noop}
-      onOpenPhone={noop}
       onMakeLink={noop}
       onCopy={noop}
       onCancelInvite={noop}
@@ -423,7 +422,6 @@ function page(over: Partial<Parameters<typeof settings.SharedProjectsView>[0]> =
       onCopyLink={noop}
       onCancelInvite={noop}
       onInvite={noop}
-      onOpenPhone={noop}
       onOpenJoin={noop}
       onLeave={noop}
       {...over}

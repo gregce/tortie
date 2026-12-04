@@ -13,6 +13,11 @@
  * here imports PhoneSection.tsx, and nothing here decides: the faces are
  * `checklistOf`'s, and the bodies are the sheet's.
  *
+ * Since Phase 378.2 it also frames the connection's two steps
+ * (`phone/Connection.tsx`), on Settings, Shared Projects and on the share
+ * sheet; the sheet hands its own card's classes, and the default is the Phone
+ * page's, so that page draws byte for byte as it did.
+ *
  * WHY NOT `phone/Steps.tsx`, the name the SPEC gave this file (D19). It would
  * sit beside `phone/steps.ts`, and on a case-insensitive volume (his Mac's)
  * the two cannot both be built: `./phone/Steps` is tried as `Steps.ts` first
@@ -30,11 +35,17 @@ export interface StepsCardProps {
   readonly faces: readonly StepFace[];
   /** What a step's body draws, filled by the sheet from the face's pieces. */
   body(face: StepFace): React.ReactNode;
+  /**
+   * The frame's classes (Phase 378.2, build/p3782/SPEC.md D5): Settings' card
+   * by default, as the Phone page draws it; the share sheet hands its own
+   * card's, because the main window draws no Settings card.
+   */
+  readonly className?: string;
 }
 
-export function StepsCard({ faces, body }: StepsCardProps): React.JSX.Element {
+export function StepsCard({ faces, body, className = 'set-card phone-steps' }: StepsCardProps): React.JSX.Element {
   return (
-    <div className="set-card phone-steps">
+    <div className={className}>
       {faces.map((face, i) => (
         <div
           key={face.id}

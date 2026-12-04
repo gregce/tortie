@@ -197,8 +197,13 @@ export const POCKET_JOIN_LABEL_MAX = 64;
 // The sentences a refusal says. Short, and each says nothing was made.
 // ---------------------------------------------------------------------------
 
-/** D6, D45: the door is not on, not confirmed, or not answering. */
-export const SHARE_NEEDS_DOOR = 'Turn on the door in Phone first.';
+/**
+ * D6, D45: the door is not on, not confirmed, or not answering. Since Phase
+ * 378.2 (build/p3782/SPEC.md D9) it names no page: the share surfaces turn the
+ * connection on where they are, so the sentence says what to do and nothing of
+ * where. Equal to the sharing registrar's own (`conformance:pocket` RA3).
+ */
+export const SHARE_NEEDS_DOOR = 'Turn on the connection first.';
 /** D6: {@link POCKET_INVITES_MAX} invites open. */
 export const SHARE_TOO_MANY_OPEN = 'Eight invites are open. Cancel one first.';
 /** D6: the pins the door process holds would pass DOOR_PINS_MAX. */

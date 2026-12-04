@@ -22,6 +22,15 @@
  * height, hairline, radius and the accent fill) because the share sheet draws
  * in the main window, where settings.css is not loaded; every value is still a
  * token.
+ *
+ * PHASE 378.2 (build/p3782/SPEC.md D11) restates, at the end, the five
+ * Settings rules the Phone page's step bodies use, because with the door off
+ * the share sheet draws those bodies (the connection) in the main window. Each
+ * is settings.css's declaration block byte for byte under
+ * `:where(.modal.sharing-sheet)`, which adds no specificity, so
+ * phone-section.css's two-class overrides decide inside a step exactly as on
+ * the Phone page, and in the Settings window the two equal rules change
+ * nothing. settings.css itself is never loaded in the main window.
  */
 
 .modal.sharing-sheet {
@@ -453,4 +462,109 @@
    stands in the page's flow, under no card. */
 .set-shared-note.set-shared-note-alone {
   margin: 0 0 var(--space-6);
+}
+
+/* ===================================================== Phase 378.2 (D11) */
+
+/* ------------------------------------- the connection, on the share sheet */
+
+/* The one sentence under the steps: that the iPhone uses the same connection. */
+.sharing-connection-note {
+  color: var(--text-secondary);
+}
+
+/* --------------------- settings.css's rules the step bodies use, restated */
+
+/* Byte for byte settings.css's declaration blocks, under a scope that adds no
+   specificity, so the main window draws the connection's steps as the Phone
+   page draws them (the actions row, the shut disclosures, the confirm block's
+   lines and warnings, the quiet Try again). */
+:where(.modal.sharing-sheet) .set-section-caption {
+  margin: calc(-1 * var(--space-4)) 0 var(--space-6);
+  font-size: var(--text-sm);
+  line-height: var(--lh-sm);
+  color: var(--text-secondary);
+}
+
+:where(.modal.sharing-sheet) .set-config-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+:where(.modal.sharing-sheet) .set-config-lines li {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--lh-sm);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+:where(.modal.sharing-sheet) .set-config-warning {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+  line-height: var(--lh-sm);
+  color: var(--text-secondary);
+}
+
+:where(.modal.sharing-sheet) .set-config-actions {
+  margin-top: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+:where(.modal.sharing-sheet) .set-disclosure {
+  margin-top: var(--space-5);
+}
+
+:where(.modal.sharing-sheet) .set-disclosure > summary {
+  cursor: pointer;
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+:where(.modal.sharing-sheet) .set-disclosure > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+:where(.modal.sharing-sheet) .set-disclosure[open] > summary {
+  margin-bottom: var(--space-4);
+}
+
+:where(.modal.sharing-sheet) .set-disclosure > .set-section-caption {
+  margin: 0;
+}
+
+:where(.modal.sharing-sheet) .set-disclosure > .set-section-caption + .set-section-caption {
+  margin-top: var(--space-4);
+}
+
+:where(.modal.sharing-sheet) .set-inline-btn {
+  margin-left: var(--space-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+:where(.modal.sharing-sheet) .set-inline-btn:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+:where(.modal.sharing-sheet) .set-inline-btn:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+:where(.modal.sharing-sheet) .set-inline-btn:focus-visible {
+  border-radius: var(--r-sm);
+  box-shadow: var(--focus-ring);
 }

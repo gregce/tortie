@@ -435,6 +435,28 @@
  * RM1, PS1 and RN1 through nsTableRows, which reads POCKET_ROUTES' own rows
  * and not the peer table beside it. Two hundred and twenty-seven rules in all.
  *
+ * PHASE 378.2 TURNS THE CONNECTION ON WHERE YOU ARE (build/p3782/SPEC.md §7),
+ * his answers of 2026-12-02 ("Release now, fix next" and "I want to keep Phone
+ * but we should use Remote Access for Shared Projects and Machines to bucket
+ * them"). With the door off, Share Project… and Settings, Shared Projects draw
+ * the Phone page's own steps 1 and 2 (src/renderer/settings/phone/
+ * Connection.tsx) instead of sending a person to Phone, so the renderer has two
+ * surfaces that can turn the door on and still ONE way in. Three rules joined:
+ * RA1 the confirm call, the switch call and the return each written once in
+ * PhoneSection.tsx (confirmDoorRead, setDoorTo, useDoorReturn), each page's
+ * Allow its one confirm, its turn-on only from a live press and never from an
+ * effect, a timer, a push or a promise; RA2 one data-phone-confirm element in
+ * the whole renderer, the connection drawing Phone's steps 1 and 2 through
+ * checklistOf and DoorStepPieces and pairing nothing, and the share surfaces
+ * reaching the door only through it; RA3 no word phone of the share surfaces'
+ * own, the one iPhone sentence declared once and drawn once, main's two door
+ * sentences equal. Each has its OWN SELF-TEST (`p3782SelfTest`), a plant per
+ * clause red on its rule beside a control that stays green. No rule moved: the
+ * moved code is read where it went (SU2's return in useDoorReturn, SU6's
+ * confirm call in confirmDoorRead, AR8's helper unchanged), and the door, its
+ * hash, routes and record and the phone do not change. Two hundred and
+ * thirty-one rules in all.
+ *
  * HOW IT READS. The source, parsed with the TypeScript compiler's own parser,
  * so a comment, a string and a call are each read as what they are. A rule
  * that could be satisfied by a word in a comment is not a rule, and three of
@@ -450,10 +472,10 @@
  * exist. So a missing module FAILS the rule that needed it, by name, and says
  * which module and which builder owns it.
  *
- *   node build/conformance-pocket.mjs            the gate, Phase 348's, 349's, 350's, 377's, 378's and 379's self-tests included
+ *   node build/conformance-pocket.mjs            the gate, Phase 348's, 349's, 350's, 377's, 378's, 379's and 378.2's self-tests included
  *   node build/conformance-pocket.mjs --list     the rules, and nothing run
  *   P313_NO_SELF_TEST=1 node build/conformance-pocket.mjs   the gate without
- *       Phase 348's, 349's, 350's, 377's, 378's and 379's self-tests
+ *       Phase 348's, 349's, 350's, 377's, 378's, 379's and 378.2's self-tests
  *       (ablation:p313's clone sets it, and the run says so)
  */
 
@@ -760,7 +782,12 @@ const RULES = [
   ['WB4', 'build/p379/SPEC.md D31; row W10', 'A WRITE NOT HANDED IN A SECOND IS NEVER HANDED: WAYBACK_WRITE_WAIT_MS is the literal 1,000; takeAsks drops a write older than it (an if on its .write and the wait, then continue) before it hands an ask to the hold; and a timer of WAYBACK_WRITE_WAIT_MS answers a write no hold took'],
   ['WB5', 'build/p379/SPEC.md D34; row W12', 'EVERY NAME FROM THE SECOND MAC IS HELD: wayback-client.ts imports @shared/visible-text and heldNameOf holds a name to visibleTextRefusal; every pushed list it keeps has rows whose name is held and group labels held first, the last good one kept; and no other name is taken off an answer but the kept list’s rows in waybackSessions'],
   ['WB7', 'build/p379/SPEC.md D34; row W15 (the fix round, lens B)', 'EVERY SENTENCE FROM THE SECOND MAC IS WRITTEN OUT: wayback-client.ts imports heldSentence from ./held-text, and WaybackShareClient’s screen and scrollback each answer the held answer with sentence: heldSentence(…), and never the second Mac’s answer as it came, so a bidi override, a control or a line mark it put in a sentence never reaches his strip'],
-  ['WB6', 'build/p379/SPEC.md D30; WB6', 'THE WAY BACK IS HANDED THE VERY FACTS AND WRITES THE DOOR IS: capabilities.ts calls startWaybackDoors( once and makes one PocketHost, each handed facts and writes by the same names, each name declared once as a const and never assigned again, with no spread']
+  ['WB6', 'build/p379/SPEC.md D30; WB6', 'THE WAY BACK IS HANDED THE VERY FACTS AND WRITES THE DOOR IS: capabilities.ts calls startWaybackDoors( once and makes one PocketHost, each handed facts and writes by the same names, each name declared once as a const and never assigned again, with no spread'],
+  // PHASE 378.2 (build/p3782/SPEC.md §7): the share surfaces turn the
+  // connection on where they are, through the Phone page's own steps and calls.
+  ['RA1', 'build/p3782/SPEC.md D3, D4; the attack', 'ONE WAY IN FROM THE RENDERER: across every production file under src/renderer, .confirmDoor( is called exactly once, in PhoneSection.tsx’s confirmDoorRead, .setDoor( exactly once, in its setDoorTo, and .recheck( only in its useDoorReturn; confirmDoorRead( exactly twice, once in PhoneSection.tsx and once in phone/Connection.tsx, each inside a local helper named confirmDoor whose one bare call is inside that file’s live onConfirmDoor; setDoorTo( exactly twice, one per file, each inside a local helper named setDoor called only inside live press handlers (onSetDoor, onRetryDoor, onPair; onSetDoor, onTurnOn, onRetryDoor) and never inside an effect’s, a timer’s, a push’s or a promise continuation’s callback; useDoorReturn( exactly twice, at the top level of PhoneSection and of Connection'],
+  ['RA2', 'build/p3782/SPEC.md D4, D5, D10', 'ONE CONFIRM BLOCK, PHONE’S STEPS: exactly one element under src/renderer carries data-phone-confirm and exactly one string there is confirm-door, both in PhoneSection.tsx; phone/Connection.tsx calls checklistOf( once, cut with .slice(0, 2), drops whats-this in a filter, draws <StepsCard> and <DoorStepPieces>, and names no nameCheck, nameProgress, pairable, beginPairing, allowPhone, confirmLines, confirmHash, confirmFace or routesWaiting; ShareSheet.tsx, SharedProjectsSection.tsx and lazy-modals.tsx name no pocket, confirmDoor, setDoor, recheck, confirmDoorRead, setDoorTo, useDoorReturn, confirmLines, confirmHash, confirmFace or data-phone-confirm, and the first two each draw <Connection> once, frame sheet and settings'],
+  ['RA3', 'build/p3782/SPEC.md D9', 'THE WORDS: no string, template text or JSX text in sharing-copy.ts, ShareSheet.tsx, SharedProjectsSection.tsx or phone/Connection.tsx says phone (word-bounded, any case; a module’s name and a className name styles and are not read); NEEDS_DOOR and BTN_OPEN_PHONE are declared nowhere under src/; CONNECTION_SAME is declared once, in sharing-copy.ts, names iPhone once and is read at exactly one place, a JSX site in phone/Connection.tsx; main’s SHARE_NEEDS_DOOR (invites.ts) and NO_DOOR (sharing/ipc.ts) are strings equal to each other with no phone word']
 ];
 
 if (process.argv.includes('--list')) {
@@ -24160,6 +24187,393 @@ async function p379SelfTest() {
 }
 
 // ---------------------------------------------------------------------------
+// PHASE 378.2 — the connection, turned on where you are (build/p3782/SPEC.md
+// §7, D3 to D9). With the door off, Share Project… and Settings, Shared
+// Projects draw the Phone page's own steps 1 and 2 through
+// src/renderer/settings/phone/Connection.tsx, so the renderer now has TWO
+// surfaces that can turn the door on. RA1 holds that it still has ONE way in:
+// one confirm call, one switch call and one return, each in PhoneSection.tsx,
+// each press reached only from a live press handler. RA2 holds one confirm
+// block and Phone's own steps. RA3 holds the words.
+//
+// WHAT RA1 AND RA2 CANNOT READ (the 378.2 verify's plants A3, A6 and A7):
+// they read calls by their spelling. A name bound to a helper
+// (`const later = setDoorTo`, then `later(api, true)` from a timer) is not
+// read here; p3782-connection.test.tsx's C3 catches it by what a press sends.
+// A bridge member reached by a computed name (`api['confirm' + 'Door']`) in a
+// share surface is not read by any commit gate.
+// ---------------------------------------------------------------------------
+
+const RA_RULE_IDS = ['RA1', 'RA2', 'RA3'];
+const RA_OWNER = "Phase 378.2 builder surfaces'";
+const RA_PHONE = join(ROOT, 'src', 'renderer', 'settings', 'PhoneSection.tsx');
+const RA_CONNECTION = join(ROOT, 'src', 'renderer', 'settings', 'phone', 'Connection.tsx');
+const RA_SHARE = join(ROOT, 'src', 'renderer', 'sharing', 'ShareSheet.tsx');
+const RA_PAGE = join(ROOT, 'src', 'renderer', 'settings', 'SharedProjectsSection.tsx');
+const RA_MODALS = join(ROOT, 'src', 'renderer', 'app', 'lazy-modals.tsx');
+const RA_COPY = join(ROOT, 'src', 'renderer', 'sharing', 'sharing-copy.ts');
+const RA_INVITES = join(DOMAIN, 'invites.ts');
+const RA_SHARING_IPC = join(ROOT, 'src', 'main', 'sharing', 'ipc.ts');
+/** The callbacks a press is never made from: an effect, a timer, a push or a promise's continuation (D4). */
+const RA_NOT_A_PRESS = ['useEffect', 'useLayoutEffect', 'setTimeout', 'setInterval', 'requestAnimationFrame', 'queueMicrotask', 'onChanged', 'onWindowLooked', 'subscribe', 'addEventListener', 'then', 'catch', 'finally'];
+/** The live JSX press handlers each file may turn the door on from (D4, D5). */
+const RA_SET_DOOR_PRESSES = new Map([
+  [RA_PHONE, ['onSetDoor', 'onRetryDoor', 'onPair']],
+  [RA_CONNECTION, ['onSetDoor', 'onTurnOn', 'onRetryDoor']]
+]);
+/** What the connection never names (D5): the name check, a pairing, and the confirm block's own fields. */
+const RA_CONNECTION_NEVER = ['nameCheck', 'nameProgress', 'pairable', 'beginPairing', 'allowPhone', 'confirmLines', 'confirmHash', 'confirmFace', 'routesWaiting'];
+/** What the share surfaces never name: they reach the door only through the connection (D3, D4). */
+const RA_SURFACE_NEVER = ['pocket', 'confirmDoor', 'setDoor', 'recheck', 'confirmDoorRead', 'setDoorTo', 'useDoorReturn', 'confirmLines', 'confirmHash', 'confirmFace', 'data-phone-confirm'];
+
+/** A file a Phase 378.2 rule needs, or null with the rule failed by name and its owner. */
+function raFile(path, id) {
+  if (existsSync(path)) return path;
+  fail(id, `${rel(path)} does not exist, so this rule read nothing. It is ${RA_OWNER} (build/p3782/SPEC.md §11.1). A gate that passed here would go green on the day a second way to the door was written somewhere nobody reads.`);
+  return null;
+}
+
+/** The renderer's production files. */
+const raRendererFiles = () => sourcesUnder(join(ROOT, 'src', 'renderer'));
+
+/** The calls in `files` made as `<anything>.name(`. */
+function raMemberCalls(files, name) {
+  const out = [];
+  for (const file of files) for (const call of callsOf(file)) if (ts.isPropertyAccessExpression(call.expression) && call.expression.name.text === name) out.push({ file, call });
+  return out;
+}
+
+/** The calls in `files` made as a bare `name(`. */
+function raBareCalls(files, name) {
+  const out = [];
+  for (const file of files) for (const call of callsOf(file)) if (ts.isIdentifier(call.expression) && call.expression.text === name) out.push({ file, call });
+  return out;
+}
+
+const raWhere = (list) => list.map((x) => where(x.file, x.call)).join(', ') || 'nowhere';
+
+/** Is `call` a statement of `fnName`'s own body, at its top level (a hook's place)? */
+function raTopLevelOf(call, fnName) {
+  const st = call.parent;
+  if (st === undefined || !ts.isExpressionStatement(st)) return false;
+  const body = st.parent;
+  const fn = body?.parent;
+  return body !== undefined && ts.isBlock(body) && fn !== undefined && ts.isFunctionDeclaration(fn) && fn.name?.text === fnName && fn.body === body;
+}
+
+// ---- RA1, one way in from the renderer --------------------------------------
+
+function ra1Rule() {
+  const id = 'RA1';
+  const phone = raFile(RA_PHONE, id);
+  const conn = raFile(RA_CONNECTION, id);
+  if (phone === null || conn === null) return;
+  const files = raRendererFiles();
+  // (a) to (c): the three verbs, each written once, in PhoneSection.tsx.
+  const confirms = raMemberCalls(files, 'confirmDoor');
+  checked(id);
+  if (confirms.length !== 1 || confirms[0].file !== RA_PHONE || enclosingName(confirms[0].call) !== 'confirmDoorRead') {
+    fail(id, `the renderer calls .confirmDoor( ${String(confirms.length)} time(s) (${raWhere(confirms)}); exactly once, in PhoneSection.tsx's confirmDoorRead, the one confirm call every Allow goes through, handed the lines and the hash a person read (build/p3782/SPEC.md D4)`);
+  }
+  const switches = raMemberCalls(files, 'setDoor');
+  checked(id);
+  if (switches.length !== 1 || switches[0].file !== RA_PHONE || enclosingName(switches[0].call) !== 'setDoorTo') {
+    fail(id, `the renderer calls .setDoor( ${String(switches.length)} time(s) (${raWhere(switches)}); exactly once, in PhoneSection.tsx's setDoorTo, the one switch call (D4)`);
+  }
+  const rechecks = raMemberCalls(files, 'recheck');
+  checked(id);
+  if (rechecks.length === 0) fail(id, 'the renderer calls .recheck( nowhere, so a return to the window no longer re-reads the door (Phase 333.1 D16; build/p3782/SPEC.md D4)');
+  for (const x of rechecks) {
+    checked(id);
+    if (x.file !== RA_PHONE || enclosingName(x.call) !== 'useDoorReturn') fail(id, `${where(x.file, x.call)}: .recheck( is called outside PhoneSection.tsx's useDoorReturn; the return is ONE effect, written once, which both pages call (D4)`);
+  }
+  // (d) confirmDoorRead( once per page, in a local confirmDoor helper called by the live Allow alone.
+  const reads = raBareCalls(files, 'confirmDoorRead');
+  checked(id);
+  if (reads.length !== 2 || new Set(reads.map((x) => x.file)).size !== 2 || reads.some((x) => x.file !== RA_PHONE && x.file !== RA_CONNECTION)) {
+    fail(id, `confirmDoorRead( is called ${String(reads.length)} time(s) (${raWhere(reads)}); exactly twice, once in PhoneSection.tsx and once in phone/Connection.tsx (D4)`);
+  }
+  for (const x of reads) {
+    checked(id);
+    if (enclosingName(x.call) !== 'confirmDoor') fail(id, `${where(x.file, x.call)}: confirmDoorRead( is called outside a local helper named confirmDoor, so it can be reached by something that is not the Allow (D4, AR8's shape)`);
+  }
+  for (const file of [RA_PHONE, RA_CONNECTION]) {
+    const helper = raBareCalls([file], 'confirmDoor');
+    const allows = liveJsxHandlers(file, 'onConfirmDoor');
+    checked(id);
+    if (helper.length !== 1 || !allows.some((h) => inside(helper[0].call, h))) {
+      fail(id, `${rel(file)} calls its confirmDoor helper ${String(helper.length)} time(s) (${raWhere(helper)}); exactly once, inside its live onConfirmDoor: the Allow under lines a person read is the only press that confirms the door (D4; AR8's shape, asked of both pages)`);
+    }
+  }
+  // (e) setDoorTo( once per page, in a local setDoor helper called only from live presses.
+  const sets = raBareCalls(files, 'setDoorTo');
+  checked(id);
+  if (sets.length !== 2 || new Set(sets.map((x) => x.file)).size !== 2 || sets.some((x) => x.file !== RA_PHONE && x.file !== RA_CONNECTION)) {
+    fail(id, `setDoorTo( is called ${String(sets.length)} time(s) (${raWhere(sets)}); exactly twice, once in PhoneSection.tsx and once in phone/Connection.tsx (D4)`);
+  }
+  for (const x of sets) {
+    checked(id);
+    if (enclosingName(x.call) !== 'setDoor') fail(id, `${where(x.file, x.call)}: setDoorTo( is called outside a local helper named setDoor, so the door could be turned on by something that is not a press (D4)`);
+  }
+  for (const [file, presses] of RA_SET_DOOR_PRESSES) {
+    const helper = raBareCalls([file], 'setDoor');
+    const handlers = presses.flatMap((name) => liveJsxHandlers(file, name));
+    checked(id);
+    if (helper.length === 0) fail(id, `${rel(file)} never calls its setDoor helper, so its switch, Turn on or Try again reaches nothing (D4, D5)`);
+    for (const x of helper) {
+      checked(id, 2);
+      if (!handlers.some((h) => inside(x.call, h))) fail(id, `${where(x.file, x.call)}: the setDoor helper is called outside a live ${presses.join(', ')} press handler; the door turns on from a press and nothing else (D4)`);
+      const context = RA_NOT_A_PRESS.find((name) => insideCallbackOf(x.call, name));
+      if (context !== undefined) fail(id, `${where(x.file, x.call)}: the setDoor helper is called inside a ${context}( callback; no effect, timer or push turns the door on (D4; refusal 8)`);
+    }
+  }
+  // (f) useDoorReturn( once per page, at the top level of the page's component.
+  const returns = raBareCalls(files, 'useDoorReturn');
+  checked(id);
+  const ok = returns.length === 2 && returns.some((x) => x.file === RA_PHONE && raTopLevelOf(x.call, 'PhoneSection')) && returns.some((x) => x.file === RA_CONNECTION && raTopLevelOf(x.call, 'Connection'));
+  if (!ok) fail(id, `useDoorReturn( is called ${String(returns.length)} time(s) (${raWhere(returns)}); exactly twice, at the top level of PhoneSection and of Connection, so a return re-reads the door through the one effect and nowhere else (D4)`);
+}
+
+// ---- RA2, one confirm block, Phone's steps ----------------------------------
+
+function ra2Rule() {
+  const id = 'RA2';
+  const files = raRendererFiles();
+  const blocks = [];
+  for (const file of files) for (const n of nodesOf(file)) if (ts.isJsxAttribute(n) && n.name.getText(astOf(file)) === 'data-phone-confirm') blocks.push({ file, call: n });
+  checked(id);
+  if (blocks.length !== 1 || blocks[0].file !== RA_PHONE) fail(id, `the renderer holds ${String(blocks.length)} element(s) carrying data-phone-confirm (${raWhere(blocks)}); exactly one, the Phone page's confirm block, which the connection draws through DoorStepPieces (D4, D10)`);
+  const presses = [];
+  for (const file of files) for (const { node, text } of codeStringsOf(file)) if (text === 'confirm-door') presses.push({ file, call: node });
+  checked(id);
+  if (presses.length !== 1 || presses[0].file !== RA_PHONE) fail(id, `the renderer spells 'confirm-door' ${String(presses.length)} time(s) (${raWhere(presses)}); exactly once, the confirm block's Allow in PhoneSection.tsx (D4)`);
+  const conn = raFile(RA_CONNECTION, id);
+  if (conn !== null) {
+    const sf = astOf(conn);
+    const lists = raBareCalls([conn], 'checklistOf');
+    checked(id);
+    if (lists.length !== 1) fail(id, `${rel(conn)} calls checklistOf( ${String(lists.length)} time(s); once, the Phone page's own composer (D5)`);
+    for (const x of lists) {
+      const p = x.call.parent;
+      const sliced = p !== undefined && ts.isPropertyAccessExpression(p) && p.name.text === 'slice' && p.parent !== undefined && ts.isCallExpression(p.parent) && p.parent.expression === p && p.parent.arguments.map((a) => a.getText(sf)).join(',') === '0,2';
+      checked(id);
+      if (!sliced) fail(id, `${where(conn, x.call)}: checklistOf( is not cut with .slice(0, 2), so the connection could draw step 3, the pair card (D5)`);
+    }
+    const wt = codeStringsOf(conn).filter(({ text }) => text === 'whats-this');
+    const dropped = (node) => {
+      let negated = false;
+      for (let n = node.parent; n !== undefined; n = n.parent) {
+        if ((ts.isPrefixUnaryExpression(n) && n.operator === ts.SyntaxKind.ExclamationToken) || (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.ExclamationEqualsEqualsToken)) negated = true;
+        if ((ts.isArrowFunction(n) || ts.isFunctionExpression(n)) && n.parent !== undefined && ts.isCallExpression(n.parent) && calleeName(n.parent) === 'filter') return negated;
+      }
+      return false;
+    };
+    checked(id);
+    if (wt.length === 0 || !wt.every(({ node }) => dropped(node))) fail(id, `${rel(conn)} does not drop step 1's whats-this disclosure in a filter, so it says "Only a phone you pair gets an answer" where a joined Mac makes that false (D5)`);
+    const tags = nodesOf(conn).filter(isJsxEl).map(jsxTagOf);
+    checked(id, 2);
+    if (!tags.includes('StepsCard')) fail(id, `${rel(conn)} draws no <StepsCard>; the connection's steps are drawn in the Phone page's own frame (D5)`);
+    if (!tags.includes('DoorStepPieces')) fail(id, `${rel(conn)} draws no <DoorStepPieces>; every body, the confirm block's among them, is the Phone page's own (D4, D5)`);
+    for (const n of nodesOf(conn)) {
+      const t = ts.isIdentifier(n) || ts.isStringLiteralLike(n) ? n.text : null;
+      if (t === null || !RA_CONNECTION_NEVER.includes(t)) continue;
+      checked(id);
+      fail(id, `${where(conn, n)} names ${t}. The connection pairs nothing and composes nothing of the confirm block: those are the Phone page's (D5)`);
+    }
+  }
+  for (const path of [RA_SHARE, RA_PAGE, RA_MODALS]) {
+    const file = raFile(path, id);
+    if (file === null) continue;
+    checked(id);
+    for (const n of nodesOf(file)) {
+      const t = ts.isIdentifier(n) || ts.isStringLiteralLike(n) ? n.text : null;
+      if (t === null || !RA_SURFACE_NEVER.includes(t)) continue;
+      fail(id, `${where(file, n)} names ${J(t)}. A share surface reaches the door only through phone/Connection.tsx (D3, D4)`);
+    }
+  }
+  for (const [path, frame] of [[RA_PAGE, 'settings'], [RA_SHARE, 'sheet']]) {
+    const file = raFile(path, id);
+    if (file === null) continue;
+    const drawn = nodesOf(file).filter((n) => isJsxEl(n) && /(?:^|\.)Connection$/.test(jsxTagOf(n) ?? '') && (() => {
+      const a = jsxAttributeOf(n, 'frame');
+      return a !== undefined && a.initializer !== undefined && ts.isStringLiteral(a.initializer) && a.initializer.text === frame;
+    })());
+    checked(id);
+    if (drawn.length !== 1) fail(id, `${rel(file)} draws <Connection frame="${frame}"> ${String(drawn.length)} time(s); once, where it drew a door that was off (D5, D7)`);
+  }
+}
+
+// ---- RA3, the words ---------------------------------------------------------
+
+/** Is this string a module's name: an import, an export, an import() or a require? */
+function raModuleName(node) {
+  const p = node.parent;
+  if (p === undefined) return false;
+  if ((ts.isImportDeclaration(p) || ts.isExportDeclaration(p)) && p.moduleSpecifier === node) return true;
+  return ts.isCallExpression(p) && (p.expression.kind === ts.SyntaxKind.ImportKeyword || (ts.isIdentifier(p.expression) && p.expression.text === 'require'));
+}
+
+/** Is this node inside a className attribute's value, which names styles and says nothing? */
+function raInClassName(file, node) {
+  for (let n = node.parent; n !== undefined; n = n.parent) {
+    if (ts.isJsxAttribute(n)) return n.name.getText(astOf(file)) === 'className';
+  }
+  return false;
+}
+
+/** A const's string value in a file, or null. */
+function raConstString(file, name) {
+  const d = declarationsOf([file], name);
+  if (d.length !== 1 || !ts.isVariableDeclaration(d[0].n)) return null;
+  const v = bare(d[0].n.initializer);
+  return v !== undefined && ts.isStringLiteralLike(v) ? v.text : null;
+}
+
+const RA_PHONE_WORD = /\bphone\b/i;
+
+function ra3Rule() {
+  const id = 'RA3';
+  for (const path of [RA_COPY, RA_SHARE, RA_PAGE, RA_CONNECTION]) {
+    const file = raFile(path, id);
+    if (file === null) continue;
+    const said = [
+      ...codeStringsOf(file).filter(({ node }) => !raModuleName(node) && !raInClassName(file, node)),
+      ...nodesOf(file).filter((n) => ts.isJsxText(n) && !n.containsOnlyTriviaWhiteSpaces).map((n) => ({ node: n, text: n.text }))
+    ];
+    checked(id);
+    for (const { node, text } of said) {
+      if (!RA_PHONE_WORD.test(text)) continue;
+      fail(id, `${where(file, node)} says ${J(text.trim().slice(0, 80))}. Nothing the share surfaces say of their own names the phone page: they turn the connection on where they are, and the one sentence says the iPhone uses it too (D9)`);
+    }
+  }
+  const sources = productionSources();
+  for (const gone of ['NEEDS_DOOR', 'BTN_OPEN_PHONE']) {
+    const d = declarationsOf(sources, gone);
+    checked(id);
+    for (const { file, n } of d) fail(id, `${where(file, n)} declares ${gone}; Phase 378's words for a door that was off, which sent a person to Phone, are gone (D9)`);
+  }
+  const same = declarationsOf(sources, 'CONNECTION_SAME');
+  checked(id, 2);
+  if (same.length !== 1 || same[0].file !== RA_COPY) fail(id, `CONNECTION_SAME is declared ${String(same.length)} time(s) (${same.map((x) => where(x.file, x.n)).join(', ') || 'nowhere'}); once, in sharing-copy.ts (D9)`);
+  else {
+    const text = raConstString(RA_COPY, 'CONNECTION_SAME');
+    if (text === null || (text.match(/\biPhone\b/g) ?? []).length !== 1) fail(id, `${where(RA_COPY, same[0].n)}: CONNECTION_SAME is ${J(text)}; one sentence naming the iPhone once (D9)`);
+  }
+  const drawn = [];
+  for (const file of raRendererFiles()) {
+    for (const n of referencesOf(file, 'CONNECTION_SAME')) {
+      const p = n.parent;
+      drawn.push({ file, call: n, jsx: p !== undefined && ts.isJsxExpression(p) && p.expression === n });
+    }
+  }
+  checked(id);
+  if (drawn.length !== 1 || drawn[0].file !== RA_CONNECTION || !drawn[0].jsx) fail(id, `CONNECTION_SAME is read ${String(drawn.length)} time(s) (${raWhere(drawn)}); drawn at exactly one JSX site, in phone/Connection.tsx, once per face (D9)`);
+  const needs = existsSync(RA_INVITES) ? raConstString(RA_INVITES, 'SHARE_NEEDS_DOOR') : null;
+  const noDoor = existsSync(RA_SHARING_IPC) ? raConstString(RA_SHARING_IPC, 'NO_DOOR') : null;
+  checked(id, 2);
+  if (needs === null || noDoor === null || needs !== noDoor) fail(id, `main's two door sentences read ${J(needs)} (invites.ts SHARE_NEEDS_DOOR) and ${J(noDoor)} (sharing/ipc.ts NO_DOOR); one string each, and equal, so the sheet says one thing whichever refused (D9)`);
+  for (const [name, text] of [['SHARE_NEEDS_DOOR', needs], ['NO_DOOR', noDoor]]) if (text !== null && RA_PHONE_WORD.test(text)) fail(id, `${name} is ${J(text)}; main's door sentence names no page, because the surface that says it turns the connection on itself (D9)`);
+}
+
+/** RA1 to RA3, each the one function that reads it. */
+const P3782_RULE_RUNS = [['RA1', ra1Rule], ['RA2', ra2Rule], ['RA3', ra3Rule]];
+
+/** RA1 to RA3, then a red for any rule that checked nothing. */
+async function p3782Rules() {
+  for (const [id, run] of P3782_RULE_RUNS) {
+    try {
+      await run();
+    } catch (err) {
+      fail(id, `the rule could not be read: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+  for (const id of RA_RULE_IDS) if (checks.get(id) === 0 && failures.get(id).length === 0) fail(id, 'the rule checked nothing, so it proves nothing (build/p3782/SPEC.md §7)');
+}
+
+/**
+ * EACH RA RULE'S OWN SELF-TEST (build/p3782/SPEC.md §7), Phase 379's shape:
+ * each plant breaks one clause through {@link OVERLAY}, the rule runs again
+ * over the broken source and must go red on a finding of its own; a plant
+ * whose text is not in its file exactly once is red under its rule. Beside
+ * them, each rule's CONTROL plants a comment and must stay GREEN.
+ */
+const P3782_SELF_TESTS = [
+  { rule: 'RA1', what: 'a confirm call of its own in the share sheet', file: RA_SHARE, from: "/** The bridge's sharing member, or null where there is no preload. */", to: "function confirmHere(api: { confirmDoor(input: unknown): unknown }, s: { confirmLines: string[]; confirmHash: string }): unknown {\n  return api.confirmDoor({ linesRead: s.confirmLines, hashRead: s.confirmHash });\n}\n\n/** The bridge's sharing member, or null where there is no preload. */" },
+  { rule: 'RA1', what: 'the connection turning the door on from an effect', file: RA_CONNECTION, from: '    const off = api.onChanged((s) => {\n      if (alive) adopt(s);\n    });\n', to: '    const off = api.onChanged((s) => {\n      if (alive) adopt(s);\n    });\n    void setDoorTo(api, true);\n' },
+  { rule: 'RA1', what: 'a second return in the share sheet', file: RA_SHARE, from: '  const folderFace = shareFolderFace({ draft, made, status: after, macsAtPress });', to: '  useDoorReturn(api, adopt);\n  const folderFace = shareFolderFace({ draft, made, status: after, macsAtPress });' },
+  { rule: 'RA1', what: 'Turn on that also confirms', file: RA_CONNECTION, from: '      onTurnOn={() => {\n        setDoor(true);\n      }}', to: '      onTurnOn={() => {\n        setDoor(true);\n        if (status !== null) void confirmDoor(status);\n      }}' },
+  { rule: 'RA1', control: true, what: 'a comment in the connection', file: RA_CONNECTION, from: 'export function connectionFaces(', to: '// a control comment\nexport function connectionFaces(' },
+  { rule: 'RA2', what: 'a second confirm block on the Shared Projects page', file: RA_PAGE, from: '      {doorOff ? <Connection frame="settings" /> : null}', to: '      {doorOff ? <Connection frame="settings" /> : null}\n      <div data-phone-confirm />' },
+  { rule: 'RA2', what: 'the connection drawing all three faces', file: RA_CONNECTION, from: '    .slice(0, 2)\n', to: '' },
+  { rule: 'RA2', what: 'the connection reading the confirm block’s lines', file: RA_CONNECTION, from: '  const faces = connectionFaces(status);', to: '  const faces = connectionFaces(status);\n  void status?.confirmLines;' },
+  { rule: 'RA2', what: 'the connection keeping What’s this?', file: RA_CONNECTION, from: ".map((face) => ({ ...face, body: face.body.filter((piece) => !(piece.kind === 'disclosure' && piece.which === 'whats-this')) }));", to: ".map((face) => ({ ...face, body: face.body.filter((piece) => piece.kind !== 'disclosure' || piece.which === 'whats-this') }));" },
+  { rule: 'RA2', control: true, what: 'a comment on the Shared Projects page', file: RA_PAGE, from: '      {doorOff ? <Connection frame="settings" /> : null}', to: '      {/* a control comment */}\n      {doorOff ? <Connection frame="settings" /> : null}' },
+  { rule: 'RA3', what: 'NEEDS_DOOR restored', file: RA_COPY, from: "export const BTN_TURN_ON = 'Turn on';", to: "export const BTN_TURN_ON = 'Turn on';\nexport const NEEDS_DOOR = 'Turn on the door in Phone first.';" },
+  { rule: 'RA3', what: 'Open Phone drawn in the share sheet', file: RA_SHARE, from: '        <h2 className="modal-title">{title}</h2>', to: '        <h2 className="modal-title">{title}</h2>\n        <button type="button">Open Phone</button>' },
+  { rule: 'RA3', what: 'the sentence drawn again on the Shared Projects page', file: RA_PAGE, from: '      {doorOff ? <Connection frame="settings" /> : null}', to: '      {doorOff ? <Connection frame="settings" /> : null}\n      <p>{CONNECTION_SAME}</p>' },
+  { rule: 'RA3', what: 'NO_DOOR differing from SHARE_NEEDS_DOOR', file: RA_SHARING_IPC, from: "const NO_DOOR = 'Turn on the connection first.';", to: "const NO_DOOR = 'Turn on the connection in Phone first.';" },
+  { rule: 'RA3', control: true, what: 'a comment in the words', file: RA_COPY, from: "export const BTN_TURN_ON = 'Turn on';", to: "// a control comment\nexport const BTN_TURN_ON = 'Turn on';" }
+];
+
+/** What the Phase 378.2 self-test proved, printed above the rule table. */
+const p3782SelfTestLines = [];
+
+async function p3782SelfTest() {
+  if (process.env['P313_NO_SELF_TEST'] === '1') {
+    p3782SelfTestLines.push('self-test skipped: P313_NO_SELF_TEST=1, which ablation:p313 sets for the read gate inside its clone');
+    return;
+  }
+  const runs = new Map(P3782_RULE_RUNS);
+  const covered = new Set();
+  const controlled = new Set();
+  for (const plant of P3782_SELF_TESTS) {
+    const run = runs.get(plant.rule);
+    checked(plant.rule);
+    const text = existsSync(plant.file) ? readFileSync(plant.file, 'utf8') : null;
+    const count = text === null ? 0 : text.split(plant.from).length - 1;
+    if (run === undefined || count !== 1) {
+      fail(plant.rule, `the self-test's ${plant.control === true ? 'control' : 'plant'} "${plant.what}" found its text ${String(count)} time(s) in ${rel(plant.file)}; it names it exactly once. Re-point it at the clause it reads, or ${plant.rule}'s Phase 378.2 self-test proves nothing (build/p3782/SPEC.md §7)`);
+      continue;
+    }
+    const keptFailures = new Map([...failures].map(([k, v]) => [k, [...v]]));
+    const keptChecks = new Map(checks);
+    OVERLAY.set(plant.file, text.replace(plant.from, () => plant.to));
+    overlayParsed.clear();
+    let threw = null;
+    try {
+      await run();
+    } catch (err) {
+      threw = err instanceof Error ? err.message : String(err);
+    }
+    const own = failures.get(plant.rule).slice(keptFailures.get(plant.rule).length);
+    const counted = own.filter((f) => !P348_NOT_A_FINDING.test(f));
+    OVERLAY.clear();
+    overlayParsed.clear();
+    for (const [k, v] of keptFailures) failures.set(k, v);
+    for (const [k, v] of keptChecks) checks.set(k, v);
+    checked(plant.rule);
+    if (plant.control === true) {
+      controlled.add(plant.rule);
+      if (threw !== null || own.length > 0) fail(plant.rule, `the self-test's control planted ${plant.what} in ${rel(plant.file)}, which breaks no clause, and ${plant.rule} went red (${(threw ?? own[0]).slice(0, 120)}); a rule reads its clause, never the bytes around it (build/p3782/SPEC.md §7)`);
+      else p3782SelfTestLines.push(`self-test ${plant.rule}: control, ${plant.what} → green, as it must be`);
+      continue;
+    }
+    covered.add(plant.rule);
+    if (threw !== null) {
+      fail(plant.rule, `the self-test planted ${plant.what} in ${rel(plant.file)} and ${plant.rule} threw (${threw.slice(0, 120)}) rather than reading it; a rule answers a broken source with a finding (build/p3782/SPEC.md §7)`);
+    } else if (counted.length === 0) {
+      fail(plant.rule, `the self-test planted ${plant.what} in ${rel(plant.file)} and ${plant.rule} stayed green, so it cannot see the clause it exists for (build/p3782/SPEC.md §7)`);
+    } else {
+      p3782SelfTestLines.push(`self-test ${plant.rule}: ${plant.what} → red, as it must be (${counted[0].slice(0, 90)}${counted[0].length > 90 ? '…' : ''})`);
+    }
+  }
+  for (const id of RA_RULE_IDS) {
+    if (!covered.has(id)) fail(id, `the Phase 378.2 self-test plants nothing under ${id}; every RA rule is shown red on its own clause (build/p3782/SPEC.md §7)`);
+    if (!controlled.has(id)) fail(id, `the Phase 378.2 self-test plants no control under ${id}; every RA rule is shown green beside an unedited control (build/p3782/SPEC.md §7)`);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // The run
 // ---------------------------------------------------------------------------
 
@@ -24264,7 +24678,12 @@ const PHASES = [
   // Four of its rules drive functions in memory, so it is awaited.
   ['a Mac that joined as an orchestrator', p379Rules, 'PR1'],
   // Then each PR and WB rule is shown red on its own clause, beside a control.
-  ['the Phase 379 self-test', p379SelfTest, 'PR1']
+  ['the Phase 379 self-test', p379SelfTest, 'PR1'],
+  // PHASE 378.2, the connection turned on where you are (build/p3782/SPEC.md
+  // §7): one way in from the renderer, one confirm block, the words.
+  ['the renderer’s one way to the door', p3782Rules, 'RA1'],
+  // Then each RA rule is shown red on its own clause, beside a control.
+  ['the Phase 378.2 self-test', p3782SelfTest, 'RA1']
 ];
 
 for (const [name, run, onError] of PHASES) {
@@ -24275,7 +24694,7 @@ for (const [name, run, onError] of PHASES) {
   }
 }
 
-for (const line of [...p348SelfTestLines, ...p349SelfTestLines, ...p350SelfTestLines, ...p377SelfTestLines, ...p378SelfTestLines, ...p379SelfTestLines]) process.stdout.write(`  ${line}\n`);
+for (const line of [...p348SelfTestLines, ...p349SelfTestLines, ...p350SelfTestLines, ...p377SelfTestLines, ...p378SelfTestLines, ...p379SelfTestLines, ...p3782SelfTestLines]) process.stdout.write(`  ${line}\n`);
 let red = 0;
 let total = 0;
 for (const [id, owner, title] of RULES) {

@@ -90,7 +90,8 @@ const J = '0123456789abcdef';
 const JS = `share:${J}`;
 const V64 = '9f'.repeat(32);
 const LINE = 'Lets Studio type into your Claude Code sessions of p1. They start without permission prompts.';
-const NO_DOOR = 'Turn on the door in Phone first.';
+// Phase 378.2 (build/p3782/SPEC.md D9): the door's sentence names no page.
+const NO_DOOR = 'Turn on the connection first.';
 
 /** The thirteen channels Phase 379 adds (build/p379/SPEC.md §7.1), in the spec's order. */
 const NEW_CHANNELS = [

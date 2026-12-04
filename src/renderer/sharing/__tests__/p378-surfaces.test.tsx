@@ -14,7 +14,9 @@
  * - S1, THE SHARE SHEET: its words exactly, before and after the press; Make
  *   link primary and never the default (no focus on it, no form, Return
  *   presses nothing); the lines his press sends, in the door's order; the
- *   door that is off sending him to Phone instead of offering Make link.
+ *   door that is off drawing the connection where Make link was (since Phase
+ *   378.2, which turns the connection on in the sheet rather than sending
+ *   him to Phone).
  * - S2, THE JOIN SHEET: Join dropped for 600 ms after the sheet draws and after
  *   what it draws changes, never the default, a refused link's one sentence in
  *   place of the rows; the joining sheet's three rows; the slot rule on this
@@ -66,6 +68,9 @@ const ROOT = resolve(__dirname, '../../../..');
 const read = (path: string): string => readFileSync(resolve(ROOT, path), 'utf8');
 
 const share = await import('../ShareSheet');
+// Phase 378.2: the door-off face draws the connection, which sits behind a
+// lazy door; held now, a static drawing draws it as the window does.
+await share.preloadConnection();
 const join = await import('../JoinSheet');
 const joining = await import('../JoiningSheet');
 const copy = await import('../sharing-copy');
@@ -135,7 +140,6 @@ function shareView(over: Partial<Parameters<typeof share.ShareSheetView>[0]> = {
       busy={false}
       copied={false}
       onClose={noop}
-      onOpenPhone={noop}
       onMakeLink={noop}
       onCopy={noop}
       onCancelInvite={noop}
@@ -239,12 +243,18 @@ describe('S1: the share sheet', () => {
     expect(share.shareMayPress({ status: ON, draft: DRAFT, made: { link: LINK, invite: 'i' }, busy: false })).toBe(false);
   });
 
-  it('S1: a door that is off sends him to Phone and offers no Make link (Q6)', () => {
+  // MOVED BY PHASE 378.2 (build/p3782/SPEC.md D5, D7): Q6's second half is
+  // replaced. A door that is off no longer sends him to Phone: the sheet turns
+  // the connection on where it is, and still offers no Make link.
+  it('S1: a door that is off draws the connection and offers no Make link (Q6, Phase 378.2)', () => {
     const html = shareView({ status: OFF, draft: { ...DRAFT, refusal: 'Refused.' } });
-    expect(html).toContain(copy.NEEDS_DOOR);
-    expect(html).toContain(`>${copy.BTN_OPEN_PHONE}<`);
+    expect(html).toContain('data-connection="sheet"');
+    expect(html).toContain(copy.CONNECTION_SAME);
+    expect(html).toContain(`>${copy.BTN_TURN_ON}<`);
+    expect(html).not.toContain('Open Phone');
     expect(html).not.toContain(copy.BTN_MAKE_LINK);
     expect(html).not.toContain(LINE);
+    expect(html).not.toContain('Refused.');
   });
 
   it('S1: a refused draft draws main’s one sentence and no Make link', () => {
@@ -556,7 +566,6 @@ describe('S3: the words on each surface', () => {
         onCopyLink={noop}
         onCancelInvite={noop}
         onInvite={noop}
-        onOpenPhone={noop}
         onOpenJoin={noop}
         onLeave={noop}
       />
@@ -633,17 +642,20 @@ describe('S4: the Settings page', () => {
         onCopyLink={noop}
         onCancelInvite={noop}
         onInvite={noop}
-        onOpenPhone={noop}
         onOpenJoin={noop}
         onLeave={noop}
         {...over}
       />
     );
 
-  it('S4: says the door is off with Open Phone, and nothing else, when nothing is shared', () => {
+  // MOVED BY PHASE 378.2 (build/p3782/SPEC.md D5, D7): the page turns the
+  // connection on where it is, and no longer sends him to Phone.
+  it('S4: with the door off draws the connection, and nothing else, when nothing is shared', () => {
     const html = view({ status: OFF });
-    expect(html).toContain(copy.NEEDS_DOOR);
-    expect(html).toContain(`>${copy.BTN_OPEN_PHONE}<`);
+    expect(html).toContain('data-connection="settings"');
+    expect(html).toContain(copy.CONNECTION_LABEL);
+    expect(html).toContain(copy.CONNECTION_SAME);
+    expect(html).not.toContain('Open Phone');
     expect(html).not.toContain(copy.BTN_INVITE_MAC);
   });
 
