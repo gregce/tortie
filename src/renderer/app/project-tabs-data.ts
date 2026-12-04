@@ -15,17 +15,21 @@
  *
  * Nothing here reads or writes a session's status. It rolls statuses up for a
  * dot and counts the ones that need input, and that is all.
+ *
+ * PHASE 379 (build/p379/SPEC.md D15). The sessions that roll up into a tab are
+ * the ones the tab LISTS, `sessionInProject` (src/shared/team.ts): the pair as
+ * before, or the other Mac's sessions of an Orchestrator project in this Mac's
+ * tab of that project. So a team session needing input lights the tab it is
+ * listed in and counts in its badge, as a local one does. It is the same rule
+ * the dock and the strip list by (./surfaces.ts), so the badge never counts a
+ * session the tab does not show, nor misses one it does.
  */
 
 import { useMemo } from 'react';
-import type { Project, SessionStatus } from '@shared/types';
+import type { Project, Session, SessionStatus } from '@shared/types';
 import { MACHINE_DEFAULT_COLOR } from '@shared/machines';
-import {
-  isLocalTarget,
-  sameTarget,
-  targetOfProject,
-  targetOfSession
-} from '@shared/workspace-target';
+import { sessionInProject } from '@shared/team';
+import { isLocalTarget, targetOfProject } from '@shared/workspace-target';
 import { badgeMachineOf, effectiveStatusOf, sortProjects, useApp } from '../state/store';
 import { remoteTabTooltip } from '../machines/project-tab';
 import { rollupDot } from './status';
@@ -51,6 +55,31 @@ export interface TabData {
   title: string;
 }
 
+/**
+ * What one tab rolls up from the sessions it lists: the dot, how many need
+ * input, and how many there are. Pure, so a test reads the badge directly.
+ *
+ * PHASE 90.3. The PAIR decides which sessions this tab rolls up. A bare path
+ * comparison added another machine's sessions into a local tab's dot and badge
+ * whenever the two folders had the same path. PHASE 379 (D15): the pair, or a
+ * team session in its local tab, by the one rule the tab lists by.
+ */
+export function tabRollup(
+  project: Pick<Project, 'path' | 'machineId'>,
+  sessions: readonly Session[]
+): { dot: DotKind | 'none'; attentionCount: number; sessionCount: number } {
+  const target = targetOfProject(project);
+  const statuses: SessionStatus[] = [];
+  let attentionCount = 0;
+  for (const sess of sessions) {
+    if (!sessionInProject(sess, target)) continue;
+    const status = effectiveStatusOf(sess);
+    statuses.push(status);
+    if (status === 'needs_input') attentionCount++;
+  }
+  return { dot: rollupDot(statuses), attentionCount, sessionCount: statuses.length };
+}
+
 /** The open projects, in tab order, with everything a row or a tab draws. */
 export function useProjectTabs(): TabData[] {
   const projects = useApp((s) => s.projects);
@@ -61,18 +90,8 @@ export function useProjectTabs(): TabData[] {
   return useMemo<TabData[]>(() => {
     const ordered = sortProjects(projects, tabOrder);
     return ordered.map((project) => {
-      // PHASE 90.3. The PAIR decides which sessions this tab rolls up. A bare
-      // path comparison added another machine's sessions into a local tab's
-      // dot and badge whenever the two folders had the same path.
       const target = targetOfProject(project);
-      const statuses: SessionStatus[] = [];
-      let attentionCount = 0;
-      for (const sess of sessions) {
-        if (!sameTarget(targetOfSession(sess), target)) continue;
-        const status = effectiveStatusOf(sess);
-        statuses.push(status);
-        if (status === 'needs_input') attentionCount++;
-      }
+      const { dot, attentionCount, sessionCount } = tabRollup(project, sessions);
       const state = isLocalTarget(target)
         ? undefined
         : machineStates.find((one) => one.id === project.machineId);
@@ -99,9 +118,9 @@ export function useProjectTabs(): TabData[] {
           : remoteTabTooltip(project.name, project.path, machine.label);
       return {
         project,
-        dot: rollupDot(statuses),
+        dot,
         attentionCount,
-        sessionCount: statuses.length,
+        sessionCount,
         machine,
         title
       };

@@ -211,7 +211,7 @@ const api: InstalledGmuxApi = {
   // per-agent launch-flag catalogs, feature-detected by both renderers.
   settingsGet: () => invoke('settings:get'),
   settingsSet: (patch) => invoke('settings:set', patch),
-  openSettings: () => invoke('settings:openWindow'),
+  openSettings: (section) => invoke('settings:openWindow', section),
   agentFlagPresets: () => invoke('agents:flagPresets'),
   // Phase 269: the login shell's exported variable NAMES, for the Settings
   // window's shell-variable picker, scoped in Phase 275 because the shared list

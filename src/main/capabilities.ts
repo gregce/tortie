@@ -14,10 +14,24 @@
  * drain bounds (2 s inside a 3 s race, then a 15 s second drain) and the
  * classified log lines are contract for Phase 35; do not reorder, unbound,
  * or silence them.
+ *
+ * PHASE 379 (Shared Projects, Orchestrator; build/p379/SPEC.md §5.11) adds
+ * three rules here, each read by `src/main/sharing/__tests__/
+ * p379-registrar.test.ts`. The way back's doors are handed THE VERY `facts`
+ * and `pocketWrites` this Mac's door is handed, never a copy or a second
+ * composition, so his Mac is held on the second Mac to Phase 377's limits by
+ * the same objects a phone is (row I2, `conformance:pocket` WB6). The
+ * coordinator, the keys and the setup's resume start once the session core is
+ * up and never boot it: they join the boot normal startup kicked, and a smoke
+ * or a shot never asks. And the quit stops them in its order: the peer holds,
+ * the way back's two halves and the wiring's subscriptions on the first
+ * synchronous lines, the coordinator joined after the door's join and before
+ * the core's dispose, the setup's clone beside the window's (row I3).
  */
 
 import { app, BrowserWindow, powerMonitor, session, type IpcMain } from 'electron';
 import { writeSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { disposeActionsIpc, registerActionsIpc } from './actions';
 import { registerAgentsIpc } from './agents';
 import { disposeArchIpc, registerArchIpc } from './arch/ipc';
@@ -74,9 +88,9 @@ import { registerLogIpc } from './log/ipc';
 // those same first lines, so the core's dispose holds its connection open and
 // the process ends at `will-quit` (src/main/index.ts) without closing it.
 import { flushCrashRepeats } from './log/crash';
-import { holdManifestClosesAtQuit } from './manifest/store';
+import { holdManifestClosesAtQuit, type ManifestStore } from './manifest/store';
 import { hasSaidNotice } from './notice';
-import { isHarnessLaunch } from './harness/launch-gate';
+import { isHarnessLaunch, isIsolatedLaunch } from './harness/launch-gate';
 // Phase 68: the machines domain. The watcher teardown and the live test
 // cancellation are both in the ordered disposer below.
 import { cancelLiveMachineTest } from './machines/connection-test';
@@ -118,7 +132,9 @@ import {
 } from './preview';
 import { reapGuardedChildren } from './proc/guarded';
 import {
+  CloneEngine,
   disposeProjectCloneIpc,
+  preflightClone,
   registerProjectCloneIpc,
   registerProjectCreateIpc
 } from './projects';
@@ -142,14 +158,84 @@ import { PocketHost, registerPocketIpc, type PocketSharingPort } from './pocket/
 // that keep a joined project's sessions out of everything this Mac's own door,
 // alerts, start and logins read (build/p378/SPEC.md D30).
 import { setJoinLinkReaders } from './sharing/arrival';
-import { broadcastSharing, registerSharingIpc } from './sharing/ipc';
+import { cloneFolderFor } from './sharing/store';
+import { broadcastSharing, registerSharingIpc, type SharingOrchestratorPort } from './sharing/ipc';
 import {
+  clientForJoin,
   disposeSharedProjects,
+  onSharedJoinLeft,
+  onSharedJoinsChanged,
+  orchestratorJoins,
+  ownProjectsOf,
   ownSessionsOf,
+  refreshJoinList,
+  setWaybackSessions,
   startSharedProjects,
   withoutSharedCore,
   withoutSharedFacts
 } from './sharing/sessions';
+// PHASE 379 (build/p379/SPEC.md §5.11, §7.3 to §7.8): Orchestrator. His Mac's
+// peer port (what the four peer routes answer), the coordinator of each shared
+// folder on both Macs, Send keys, the second Mac's setup, and the way back's
+// two halves: each started here and stopped in the ordered disposer below.
+import { createPeerDoor, type PeerDoor } from './sharing/peer-door';
+import {
+  folderLineFor,
+  makeHub,
+  onTeam,
+  remoteOf,
+  startOrchestrators,
+  stopOrchestrators,
+  teamFor,
+  warmRemote,
+  type MemberSeams
+} from './sharing/orchestrator';
+import {
+  forgetJoinKeys,
+  heldKeyNames,
+  keyNamesFor,
+  receiveRelease,
+  releasedKeyCount,
+  sendKeys as sendBuilderKeys,
+  setKeyNames as setBuilderKeyNames,
+  startKeys,
+  stopKeys
+} from './sharing/keys';
+import { builderKeysEnvFor } from './sharing/keys-env';
+import {
+  acceptKeys as acceptSharedKeys,
+  acceptRules as acceptSharedRules,
+  beginSetup,
+  configureSetup,
+  disposeSetup,
+  onReview as onSharedReview,
+  onSetup as onSharedSetup,
+  onStarted as onSharedStarted,
+  review as reviewSharedRules,
+  setupFor,
+  startOrchestrator,
+  startSetups
+} from './sharing/setup';
+import {
+  confirmGive,
+  lowerGive,
+  onWaybackWrote,
+  proposeGive,
+  rideHold,
+  serveAsks,
+  startWaybackDoors,
+  stopWaybackDoors,
+  waybackWriteMarks
+} from './sharing/wayback-door';
+import {
+  dropWaybackDevice,
+  onWaybackSessionsChanged,
+  startWaybackClients,
+  stopWaybackClients,
+  waybackSessions,
+  waybackTargetOf
+} from './sharing/wayback-client';
+import { onBlockedChange } from './tray/blocked-feed';
 // PHASE 317: the phone's End, implemented once outside the door's domain and
 // handed to it, beside the facts the rows carry its offer from.
 import { createPocketWrites } from './sessions/pocket-writes';
@@ -186,7 +272,7 @@ import { WakeMark } from './power/wake-mark';
 import { disposeQuickOpenIpc, registerQuickOpenIpc } from './quickopen';
 import { registerRecentsIpc } from './recents';
 import { registerRestartIpc } from './restart';
-import { registerRestoreIpc } from './restore';
+import { registerRestoreIpc, setRestoreBuilderKeys } from './restore';
 import { disposeSearchIpc, registerSearchIpc } from './search';
 import { getGmuxCore, shutdownGmuxCore, type GmuxCore } from './sessions';
 import { registerSettingsIpc } from './settings';
@@ -228,6 +314,31 @@ let pocketWakes: WakeMark | null = null;
 
 /** PHASE 378. The sharing broadcasts' unsubscribe, called on the disposer's synchronous lines. */
 let stopSharingBroadcasts: (() => void) | null = null;
+
+/**
+ * PHASE 379. His Mac's peer port (`./sharing/peer-door.ts`), held so the
+ * disposer answers every parked hold as closing on its first synchronous
+ * lines. Null until `installMainCapabilities` has run.
+ */
+let pocketPeerDoor: PeerDoor | null = null;
+
+/** PHASE 379. The Orchestrator wiring's own subscriptions, dropped on the disposer's first lines. */
+const orchestratorWiring: Array<() => void> = [];
+
+/**
+ * PHASE 379. Whether the coordinator, the keys and the setup's resume began:
+ * once, after the session core is up, and never once the quit has begun.
+ */
+let orchestratorsLife: 'idle' | 'started' | 'stopped' = 'idle';
+
+/** PHASE 379. One synchronous quit step of Shared Projects: a throw stops neither the quit nor the next step. */
+function quitStep(step: () => void): void {
+  try {
+    step();
+  } catch {
+    getLog('quit').warn('a shared project step at quit threw; the quit went on');
+  }
+}
 
 /** Resolves once any window exists: at once when one already does. */
 function firstWindow(): Promise<void> {
@@ -554,6 +665,15 @@ export function installMainCapabilities(
     rows: () => alertRoutes.blocked().rows,
     wake: wakes
   });
+  // PHASE 379 (build/p379/SPEC.md D9 to D11, D25, D31, D32; §7.3): HIS MAC'S
+  // PEER PORT, ONE, handed to the host as `peer`. The host reaches it only
+  // through `createPeerHandler`, for a Mac whose STORED scope names the four
+  // peer routes, and it answers a hub's page or decision, that Mac's own
+  // sealed release and his queued asks: never a key, never a field of the
+  // request naming the folder or the member. The host is read lazily, because
+  // it is made with this port in hand.
+  const peerDoor = createPeerDoor({ host: () => pocketHost });
+  pocketPeerDoor = peerDoor;
   pocketHost = new PocketHost({
     facts,
     writes: pocketWrites,
@@ -563,7 +683,19 @@ export function installMainCapabilities(
     alerts: alerts.port,
     // PHASE 330: on a wake, while the door is published, one check that
     // Tailscale still publishes it. It spawns only when the door is on.
-    onResume: (cb) => wakes.onResume(() => cb())
+    onResume: (cb) => wakes.onResume(() => cb()),
+    // PHASE 379: the peer port above, and what an Orchestrator share asks
+    // outside the door (D13, D28): the folder's origin as it was last read,
+    // the hub made after his press's record and store write, and how many
+    // builder keys a Mac was sent. The door's domain names none of them.
+    peer: peerDoor,
+    orchestrator: {
+      remoteOf: (folder) => remoteOf(folder),
+      makeHub: (folder, name) => makeHub(folder, name),
+      keysSent: (deviceId) => releasedKeyCount(deviceId),
+      // D6 (the integrator): the Shared folder line Settings and the share sheet draw.
+      folderLine: (folder) => folderLineFor(folder)
+    }
   });
   registerPocketIpc(ipcMain, pocketHost);
   void pocketHost.openAtLaunch();
@@ -581,10 +713,154 @@ export function installMainCapabilities(
   // Mac's own door is refused rather than spent on itself (D28).
   const sharingOwner = (): PocketSharingPort | null => pocketHost;
   const ownPublicName = (): string | null => pocketHost?.ownPublicName() ?? null;
-  registerSharingIpc(ipcMain, { owner: sharingOwner });
-  stopSharingBroadcasts = broadcastSharing({ owner: sharingOwner });
-  setJoinLinkReaders({ ownPublicName });
-  startSharedProjects({ ownPublicName });
+  // PHASE 379 (build/p379/SPEC.md §7.1, §7.7, §7.8): THE ORCHESTRATOR PORT the
+  // thirteen new channels are handed, member for member over the modules that
+  // do the work, so the registrar bounds what the window sent and names none
+  // of them. Send keys pokes the Mac's parked hold once a new generation is
+  // sealed, so the release rides an answer now rather than at that hold's next
+  // look a second later (D25, D32), and (the third fix round) pushes the
+  // sharing status, so an open Settings page knows the Mac was sent keys (D28).
+  const sharingOrchestrator: SharingOrchestratorPort = {
+    warmRemote: (folder) => warmRemote(folder),
+    team: (folder) => teamFor(folder),
+    keyNames: (folder) => keyNamesFor(folder),
+    setKeyNames: (folder, names) => setBuilderKeyNames(folder, names),
+    sendKeys: async (device) => {
+      const sent = await sendBuilderKeys(device);
+      if (sent.sent > 0) {
+        peerDoor.poke(device);
+        // THE THIRD FIX ROUND: a new generation moved the Mac's keys count, whichever surface pressed it (the
+        // main window's notice, the dock's menu, Settings), so the status is pushed to every window (D28's line).
+        pocketHost?.sharingMoved();
+      }
+      return sent;
+    },
+    setup: (joinId) => setupFor(joinId),
+    start: (input) => startOrchestrator(input),
+    review: (joinId) => reviewSharedRules(joinId),
+    acceptRules: (joinId, versionRead) => acceptSharedRules(joinId, versionRead),
+    acceptKeys: (joinId, namesRead) => acceptSharedKeys(joinId, namesRead),
+    proposeGive: (joinId) => proposeGive(joinId),
+    confirmGive: (input) => confirmGive(input),
+    lowerGive: (joinId) => lowerGive(joinId),
+    writeMarks: () => waybackWriteMarks(),
+    onTeam: (cb) => onTeam(cb),
+    onSetup: (cb) => onSharedSetup(cb),
+    onReview: (cb) => onSharedReview(cb),
+    onWrote: (cb) => onWaybackWrote(cb),
+    // THE FIX ROUND (lens C): Start made a session; the main window opens it.
+    onStarted: (cb) => onSharedStarted(cb)
+  };
+  registerSharingIpc(ipcMain, { owner: sharingOwner, orchestrator: sharingOrchestrator });
+  stopSharingBroadcasts = broadcastSharing({ owner: sharingOwner, orchestrator: sharingOrchestrator });
+  // Phase 379 (D18): the Into row names the folder the join will record, by its
+  // own rule, as the row draws it: `~/<name>` under this Mac's home.
+  setJoinLinkReaders({
+    ownPublicName,
+    intoFor: (name) => {
+      const home = homedir();
+      const folder = cloneFolderFor(name, home);
+      if (folder === null) return null;
+      return folder.startsWith(`${home}/`) ? `~/${folder.slice(home.length + 1)}` : folder;
+    }
+  });
+  // Phase 379 (D27): a restored session asks the create's own builder keys leaf,
+  // handed in so the restore path imports nothing under src/main/config/ (Phase 23).
+  setRestoreBuilderKeys(builderKeysEnvFor);
+  // PHASE 379 (D19, D20): THE SECOND MAC'S SETUP is handed what it may not
+  // import, before any join is read: its own clone engine (the code comes over
+  // https from the project's remote, never through the door, and a quit
+  // cancels it as a window's clone is cancelled) with the engine's own
+  // preflight, and the session core Start creates through, over this Mac's own
+  // projects and sessions alone. A join stored by its first hold begins its
+  // setup through the one seam the joins hand on.
+  const setupClones = new CloneEngine();
+  configureSetup({
+    cloner: () => ({
+      start: (input, sink) => setupClones.start(input, sink),
+      cancel: (cloneId) => setupClones.cancel(cloneId),
+      dispose: (timeoutMs) => setupClones.dispose(timeoutMs),
+      preflight: (input) => preflightClone(input)
+    }),
+    core: () => {
+      const core = pocketCore;
+      if (core === null) return null;
+      return {
+        listProjects: () => ownProjectsOf(core.listProjects()),
+        listSessions: () => ownSessionsOf(core.listSessions()),
+        addProject: async (path) => core.addProject(path),
+        createSession: (input) => core.createSession(input)
+      };
+    }
+  });
+  startSharedProjects({ ownPublicName, beginSetup: (joinId) => beginSetup(joinId) });
+  // PHASE 379 (D30, D31; build/p379/SPEC.md WB6): THE WAY BACK. On the second
+  // Mac its doors answer his asks over THE VERY `facts` AND `pocketWrites`
+  // THIS MAC'S DOOR IS HANDED above, so Phase 377's limits hold there by the
+  // same code and the same objects; nothing is made, read or sent before a
+  // join's hold hands it an ask. On his Mac its client queues his asks for an
+  // Orchestrator Mac's hold and signs each through the host when it is handed.
+  // Its sessions join main's one merge beside this Mac's joins.
+  startWaybackDoors({ facts, writes: pocketWrites });
+  startWaybackClients({ host: sharingOwner });
+  setWaybackSessions({
+    sessions: () => waybackSessions(),
+    targetOf: (sessionId) => waybackTargetOf(sessionId),
+    onChanged: (cb) => onWaybackSessionsChanged(cb)
+  });
+  // The list revision each Orchestrator join last followed: its list is read
+  // when its hold says the revision MOVED, never on every answer (D14).
+  const followedLists = new Map<string, string | null>();
+  const memberSeams: MemberSeams = {
+    joins: () => orchestratorJoins(),
+    clientFor: (joinId) => clientForJoin(joinId),
+    followList: (joinId, revision) => {
+      if (followedLists.has(joinId) && followedLists.get(joinId) === revision) return Promise.resolve();
+      followedLists.set(joinId, revision);
+      return refreshJoinList(joinId);
+    },
+    onJoinsChanged: (cb) => onSharedJoinsChanged(() => cb()),
+    receiveRelease: (joinId, release) => receiveRelease(joinId, release),
+    heldKeysGen: async (joinId) => (await heldKeyNames(joinId))?.gen ?? null,
+    serveAsks: (joinId, asks, post, fresh) => serveAsks(joinId, asks, post, fresh === true),
+    // THE THIRD FIX ROUND (his ruling (b)): the way back's quiet answers ride the line a hold answer frees.
+    rideHold: (joinId) => rideHold(joinId),
+    // A join left: its member cache goes with it (the clone and its folder stay, as on his Mac, Q14).
+    onJoinLeft: (cb) => onSharedJoinLeft(cb)
+  };
+  orchestratorWiring.push(
+    // A Mac he removed: its way-back sessions leave his list and every ask still waiting for it answers now.
+    pocketHost.onDeviceRemoved((deviceId) => dropWaybackDevice(deviceId)),
+    // His sessions moved: a parked hold whose Mac's list revision moved answers now, not at its next look (D32).
+    onBlockedChange(() => peerDoor.poke()),
+    // A join left on the second Mac: the keys his Mac sent it are forgotten (D26), and its followed revision.
+    onSharedJoinLeft((joinId) => {
+      followedLists.delete(joinId);
+      void forgetJoinKeys(joinId).catch(() => undefined);
+    })
+  );
+  // PHASE 379: THE CORE'S HALF STARTS ONCE THE CORE IS UP, AND NEVER BOOTS IT.
+  // The coordinator reads the manifest's shared projects, the keys read his
+  // chosen names there, and the setup resumes each join's rows, so the three
+  // start from `coreReady`, which joins the boot normal startup kicked before
+  // its first window. A smoke or a shot (`isIsolatedLaunch`) never asks: its
+  // window must not boot a core its mode did not, and `smoke:quit`'s second
+  // leg holds that nothing is open at its quit. A quit that began first
+  // starts nothing.
+  const startOrchestratorsOnce = (): void => {
+    const core = pocketCore;
+    if (core === null || orchestratorsLife !== 'idle') return;
+    orchestratorsLife = 'started';
+    const manifest = (): ManifestStore => core.manifest;
+    startKeys({ manifest, host: sharingOwner });
+    startOrchestrators({ manifest, host: sharingOwner, member: memberSeams });
+    startSetups();
+  };
+  if (!isIsolatedLaunch(process.env)) {
+    void coreReady()
+      .then(startOrchestratorsOnce)
+      .catch(() => undefined);
+  }
   // Phase 72: start keeping a copy of what sessions on other machines print.
   // It arms one timer and one subscription, and it reads nothing until a
   // machine has a live connection and rows on it, so a person with no machines
@@ -812,6 +1088,19 @@ export async function disposeMainCapabilities(): Promise<MainDisposeOutcome> {
   stopSharingBroadcasts?.();
   stopSharingBroadcasts = null;
   disposeSharedProjects();
+  // PHASE 379. And the Orchestrator's synchronous halves, on the same lines:
+  // every hold a Mac that joined as an orchestrator parked at his door is
+  // answered now as closing, so the door's join below waits for none; the way
+  // back's doors on the second Mac answer their held reads and post nothing
+  // more; his Mac's way-back client answers every ask still waiting as
+  // unanswered; and the wiring's own subscriptions go. Nothing is written and
+  // nothing is sent to any Mac. The coordinator is joined further down, before
+  // the core's dispose. Each step is guarded, so none can stop the quit.
+  orchestratorsLife = 'stopped';
+  quitStep(() => pocketPeerDoor?.close());
+  quitStep(() => stopWaybackDoors());
+  quitStep(() => stopWaybackClients());
+  for (const off of orchestratorWiring.splice(0)) quitStep(off);
   // PHASE 330. And the Funnel child's, on the same synchronous line: no new
   // child starts, every restart timer is cleared, and a start waiting on
   // Tailscale's approval stops waiting. It ends nothing; `joinFunnel()` below
@@ -946,6 +1235,19 @@ export async function disposeMainCapabilities(): Promise<MainDisposeOutcome> {
   // Synchronous, cannot throw.
   pocketHost?.pairing.cancel();
   pocketWakes?.dispose();
+  // PHASE 379 (row I3). The coordinator of every shared folder, joined HERE:
+  // after the door's own join above, so a peer request the door accepted is
+  // answered by a hub still open, and BEFORE the core's dispose below, because
+  // a hub's row is written through the manifest the core closes. Its spools,
+  // rules polls and hold loops stop, and the work in flight is given at most
+  // half a second; it ends no session and sends nothing. The keys then forget
+  // the door and the manifest.
+  try {
+    await stopOrchestrators();
+  } catch {
+    /* never block quit */
+  }
+  stopKeys();
   // Phase 18.6: a clone in flight is cancelled the same way pressing
   // Cancel cancels it, with SIGTERM and never SIGKILL, because a hard kill
   // leaves a repository mid write. Awaited first and bounded inside, so
@@ -953,6 +1255,14 @@ export async function disposeMainCapabilities(): Promise<MainDisposeOutcome> {
   // cannot wedge on a network.
   try {
     await disposeProjectCloneIpc();
+  } catch {
+    /* never block quit */
+  }
+  // PHASE 379. The second Mac's setup clone, the same way: cancelled through
+  // its own engine, its temporary folder removed and its project add joined,
+  // bounded inside, before the core's dispose below.
+  try {
+    await disposeSetup();
   } catch {
     /* never block quit */
   }

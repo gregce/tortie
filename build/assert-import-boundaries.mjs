@@ -8,6 +8,9 @@
  * seven fixtures that prove both.
  * Phase 172: the two arch facade doors, and the fourteen fixtures that
  * prove them.
+ * Phase 379: the sharing domain's wall (src/main/sharing/ may not name the
+ * logins, the push sender, the alerts, the reply writer or the Screen), and
+ * the thirteen fixtures that prove it.
  *
  * The five TypeScript projects (tsconfig.shared.json, tsconfig.main.json,
  * tsconfig.preload.json, tsconfig.web.json for production, and
@@ -314,6 +317,28 @@ const DIRECTORY_WALLS = [
       'session’s screen and TYPES its keys: the door reaches the read and ' +
       'the keys only through PocketFacts.screen and PocketWrites.keys, which ' +
       'src/main/capabilities.ts hands it (conformance:pocket R3).'
+  },
+  {
+    // PHASE 379 (build/p379/SPEC.md §9.6). Shared Projects, on both Macs. The
+    // way back answers his asks of the second Mac's own sessions with the
+    // door's own composers, so this domain reaches the phone's verbs; it
+    // reaches them ONLY through the PocketWrites src/main/capabilities.ts
+    // hands it (conformance:pocket WB6), never by naming the modules that
+    // type, read a screen, send to Apple or hold a sign-in.
+    dir: 'main/sharing/',
+    forbidden: ['main/logins/', 'main/push/', 'main/alerts/', 'main/reply/', 'main/screen/'],
+    why:
+      'Shared Projects joins this Mac to another person’s Mac: it holds a ' +
+      'joined Mac’s keys, the builder keys a Mac was sent, and since Phase 379 ' +
+      'a way for his Mac to type into the second Mac’s sessions. It may not ' +
+      'name the logins domain (a sign-in is only that person’s, and the setup ' +
+      'path reads no keychain, build/p379/SPEC.md D20), the push sender or the ' +
+      'alerts’ composition (nothing of a share goes to Apple), the reply ' +
+      'writer or the Screen (the way back reaches the press, the message, the ' +
+      'keys and the paste only through the PocketWrites ' +
+      'src/main/capabilities.ts hands it, the very object the door is handed, ' +
+      'so Phase 377’s limits hold there by the same code; conformance:pocket ' +
+      'WB1 and WB6).'
   },
   {
     dir: 'main/push/',
@@ -873,7 +898,28 @@ const FIXTURES = [
   ['main/watcher/process/p365-fixture.ts', "import type { ToWatcher } from './wire';", null],
   ['main/watcher/host.ts', "import { utilityProcess } from 'electron';", null],
   ['main/watcher/processes/p365-fixture.ts', "import { app } from 'electron';", null],
-  ['main/watcher/process/__tests__/p365-fixture.ts', "import { app } from 'electron';", null]
+  ['main/watcher/process/__tests__/p365-fixture.ts', "import { app } from 'electron';", null],
+  // Phase 379, the sharing domain's wall (build/p379/SPEC.md §9.6). Seven
+  // refusals, one per walled domain and the spellings a later round could
+  // reach for (a file in it, its directory named bare, a dynamic import, a
+  // re-export, from a nested file), and six acceptances that pin what the wall
+  // must NOT catch: the door's own composers the way back is built from, the
+  // vault's facade for the builder keys, the git runner the hub uses, the
+  // manifest's repository, a directory whose name only STARTS with screen, and
+  // the test exemption every rule keeps.
+  ['main/sharing/p379-fixture.ts', "import { loginsRoot } from '../logins/paths';", '../logins/paths'],
+  ['main/sharing/p379-fixture.ts', "import { createPushEngine } from '../push';", '../push'],
+  ['main/sharing/p379-fixture.ts', "import { createPhoneAlerts } from '../alerts';", '../alerts'],
+  ['main/sharing/p379-fixture.ts', "import { createReplyWriter } from '../reply/writer';", '../reply/writer'],
+  ['main/sharing/p379-fixture.ts', "const k = await import('../screen/keys');", '../screen/keys'],
+  ['main/sharing/p379-fixture.ts', "export { createScreenPaste } from '../screen/paste';", '../screen/paste'],
+  ['main/sharing/nested/p379-fixture.ts', "import { readStore } from '../../logins/store';", '../../logins/store'],
+  ['main/sharing/p379-fixture.ts', "import { createPocketHandler } from '../pocket/server';", null],
+  ['main/sharing/p379-fixture.ts', "import { builderKeyStoreForApp } from '../credentials';", null],
+  ['main/sharing/p379-fixture.ts', "import { runGit } from '../git/exec';", null],
+  ['main/sharing/p379-fixture.ts', "import { listSharedProjects } from '../manifest/shared-projects-repository';", null],
+  ['main/sharing/p379-fixture.ts', "import { x } from '../screenshots/shot';", null],
+  ['main/sharing/__tests__/p379-fixture.ts', "import { createReplyWriter } from '../../reply/writer';", null]
 ];
 
 function runFixtures() {

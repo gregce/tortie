@@ -58,10 +58,14 @@
  *       for the connection, as the one argument of `held.push(` in `latch`; and
  *       inside those arrows only as the object of an access or the argument of
  *       a call, never handed out of the arrow itself.
- *   S3  The six repository files hold exactly ONE `catch`, in
+ *   S3  The seven repository files hold exactly ONE `catch`, in
  *       `insertSession`, whose first statement is
  *       `if (isBrokenConnectionError(err)) throw err;`, the predicate imported
  *       from ../db/integrity and shadowed by nothing; and no promise `.catch(`.
+ *       (Six until Phase 379, which added the shared projects' repository,
+ *       src/main/manifest/shared-projects-repository.ts, build/p379/SPEC.md
+ *       §9.5; its members are on MANIFEST_OPERATIONS, which S1 reads, and a
+ *       catch planted in it is S3's own ablation.)
  *   S4  `isBrokenConnectionError` asks `instanceof … SqliteError` and reads
  *       `.code`, never `.message`, `.stack`, a template, `String(` or a
  *       pattern, and its codes are exactly D1's: `=== 'SQLITE_CORRUPT'`,
@@ -400,7 +404,10 @@ export const FILES = Object.freeze({
     'src/main/manifest/restore-journal.ts',
     'src/main/manifest/remote-executions.ts',
     'src/main/manifest/remote-folder-pins.ts',
-    'src/main/manifest/closed-remote-folders.ts'
+    'src/main/manifest/closed-remote-folders.ts',
+    // Phase 379 (build/p379/SPEC.md D1, §9.5): the seventh, the shared projects'
+    // table, every member of which the store hands through the latch.
+    'src/main/manifest/shared-projects-repository.ts'
   ]),
   capabilities: 'src/main/capabilities.ts',
   crash: 'src/main/log/crash.ts',
@@ -1038,7 +1045,7 @@ export function ruleS3(tree) {
     }
   }
   if (catches.length !== 1) {
-    f.push(`the six repository files hold ${String(catches.length)} catch clauses; exactly one may, in insertSession (${catches.map((c) => where(c.rel, c.n)).join(', ')})`);
+    f.push(`the ${String(FILES.repositories.length)} repository files hold ${String(catches.length)} catch clauses; exactly one may, in insertSession (${catches.map((c) => where(c.rel, c.n)).join(', ')})`);
   }
   for (const { rel, n } of catches) {
     const method = ancestor(n, (p) => ts.isMethodDeclaration(p));
@@ -4520,6 +4527,11 @@ export const ABLATIONS = [
     return splice(s, c.block, `{\n      ${rest.map((x) => x.getText()).join('\n      ')}\n      ${first.getText()}\n    }`);
   })],
   ['S3', ['S3'], 'the classifier shadowed in the repository', (t) => withFile(t, FILES.sessionsRepository, append('const isBrokenConnectionError = (_err: unknown): boolean => false;\nvoid isBrokenConnectionError;'))],
+  // Phase 379 (build/p379/SPEC.md §9.5): the seventh repository is read too.
+  ['S3', ['S3'], 'a catch in the shared projects repository', (t) => withFile(t, 'src/main/manifest/shared-projects-repository.ts', (s, sf) => {
+    const cls = nodesOf(sf).find((n) => ts.isClassDeclaration(n));
+    return cls === undefined ? null : beforeClassEnd(s, cls, '\n  selfTestCount(): number {\n    try {\n      return 1;\n    } catch {\n      return 0;\n    }\n  }\n');
+  })],
   // S4
   ['S4', ['S4'], "a message.includes('malformed')", (t) => withFile(t, FILES.integrity, (s, sf) => {
     const d = functionsNamed(sf, 'isBrokenConnectionError')[0];

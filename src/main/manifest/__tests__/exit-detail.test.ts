@@ -69,8 +69,8 @@ describe('migration 012', () => {
     // 017-remote-executions, so the version reads 17 and this migration's own
     // position is what stays pinned. Phase 202 appended 018, Phase 336
     // appended 019-remote-folder-pins and Phase 344 appended
-    // 020-closed-remote-folders.
-    expect(MANIFEST_SCHEMA_VERSION).toBe(20);
+    // 020-closed-remote-folders, and Phase 379 appended 021-shared-projects.
+    expect(MANIFEST_SCHEMA_VERSION).toBe(21);
     expect(MANIFEST_MIGRATION_NAMES[11]).toBe('012-exit-detail');
   });
 
@@ -189,7 +189,8 @@ describe('the exit_detail column', () => {
     raw.close();
 
     const migrated = new ManifestStore(elevenPath);
-    expect(migrated.schemaState().userVersion).toBe(20);
+    // Phase 379 appended 021-shared-projects, so the open lands on 21.
+    expect(migrated.schemaState().userVersion).toBe(21);
     expect(migrated.schemaState().minCompatible).toBe(13);
     const old = migrated.getSession('old-row');
     expect(old?.exitCode).toBe(1);

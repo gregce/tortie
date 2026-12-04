@@ -492,8 +492,15 @@ export interface SessionMachine {
    * one answered. A shared session is never restored, never ended and never
    * started from this Mac; the pane reads and writes it through the owner's door
    * (build/p378/SPEC.md D30, D31).
+   *
+   * `team` is APPENDED (Phase 379, build/p379/SPEC.md D15): present exactly
+   * when the session belongs to an Orchestrator project, and then it is THIS
+   * Mac's folder of that project, byte for byte. It decides which project LISTS
+   * the session (`sessionInProject` in src/shared/team.ts) and nothing about
+   * where a verb goes: every verb still asks `isSharedSessionId` and the
+   * session's own machine.
    */
-  shared?: { level: SharedLevel | null };
+  shared?: { level: SharedLevel | null; team?: string };
 }
 
 /**

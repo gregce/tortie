@@ -30,6 +30,7 @@ import { sweepableSlots, type KeepDeps, type LiveSession } from './keep';
 import { credentialsAreOpen, trackCredentialWork } from './lifecycle';
 import { migrateUnscopedVault, ownProfileVerdict, type MigrateResult } from './migrate';
 import { apnsKeyStore, type ApnsKeyStore } from './apns-key';
+import { builderKeyStore, type BuilderKeyStore } from './builder-keys';
 import {
   legacyKeychainVault,
   NO_LEGACY,
@@ -98,6 +99,7 @@ export {
 } from './stores';
 export { safeSwap, type SwapResult, type SwapStep, type SwapTarget } from './swap';
 export { apnsKeyStore, APNS_KEY_SLOT, type ApnsProviderKey, type ApnsKeyStore } from './apns-key';
+export { type BuilderKeysRecord, type BuilderKeyStore } from './builder-keys';
 export {
   legacyKeychainVault,
   NO_LEGACY,
@@ -544,6 +546,38 @@ export function apnsKeyDir(): string {
 export function apnsKeyStoreForApp(): ApnsKeyStore {
   return apnsKeyStore(
     apnsKeyDir(),
+    isHarnessLaunch(process.env) ? harnessSeal() : electronSeal()
+  );
+}
+
+/**
+ * Where the builder keys a Mac was sent are kept (Phase 379, build/p379/SPEC.md
+ * D26): `<userData>/gmux/sharing/builder-keys/`, beside the joins file this
+ * profile owns and never under the logins root, because they are not a login
+ * and no login's sweep or removal may reach them.
+ *
+ * The inner `gmux/` directory is one of the identifiers live data is bound to
+ * (CLAUDE.md, Phase 16.5). It stays `gmux` and is not "finished off".
+ */
+export function builderKeysDir(): string {
+  return join(app.getPath('userData'), 'gmux', 'sharing', 'builder-keys');
+}
+
+/**
+ * The builder keys' store as this launch should have it (Phase 379, D26), the
+ * same two seals {@link apnsKeyStoreForApp} picks between: `safeStorage` in a
+ * person's own launch and {@link harnessSeal} under any harness launch, so a
+ * probe keeps its made-up keys only under the mock keychain and never reaches
+ * the person's Safe Storage item. Built fresh on every call; it holds nothing
+ * but a directory and a seal.
+ *
+ * NAMED OUTSIDE THIS DOMAIN ONLY BY `src/main/sharing/` (`conformance:credentials`
+ * rule 24): the second Mac's keeper and the session's environment are the only
+ * readers a builder key has.
+ */
+export function builderKeyStoreForApp(): BuilderKeyStore {
+  return builderKeyStore(
+    builderKeysDir(),
     isHarnessLaunch(process.env) ? harnessSeal() : electronSeal()
   );
 }

@@ -94,9 +94,17 @@ export interface JoinLinkReaders {
   now(): number;
   /** This Mac's own door's public name, or null when it has none (D28's self-join check). */
   ownPublicName(): string | null;
+  /**
+   * PHASE 379 (D18): the folder an Orchestrator join would clone into, for the
+   * Into row, by the very rule the join records it with (`cloneFolderFor` in
+   * ./store.ts, handed in by src/main/capabilities.ts so this module's imports
+   * stay the four row K5 pins). Asked only for an `m=o` link the judge passed,
+   * so a Sessions link reaches no file, as at the parent. Null: none can be named.
+   */
+  intoFor(name: string): string | null;
 }
 
-let readers: JoinLinkReaders = { now: () => Date.now(), ownPublicName: () => null };
+let readers: JoinLinkReaders = { now: () => Date.now(), ownPublicName: () => null, intoFor: () => null };
 
 /**
  * Wire the readers (src/main/capabilities.ts hands `ownPublicName` from the
@@ -116,12 +124,16 @@ function arrivalOf(h: Held): SharedArrival {
   const r = h.reading;
   if (!r.ok) return { handle: h.handle, project: '', from: '', ends: 0, refusal: r.sentence };
   const judged = judgeJoinLink(r.link, readers.now(), readers.ownPublicName());
+  // Phase 379 (D18): an Orchestrator link says so, and names the clone's folder
+  // before Join. A Sessions link's arrival carries exactly Phase 378's fields.
+  const orchestrator = r.link.flavor === 'orchestrator';
   return {
     handle: h.handle,
     project: r.link.name ?? '',
     from: r.link.from,
     ends: r.link.ends,
-    refusal: judged === null ? null : judged.sentence
+    refusal: judged === null ? null : judged.sentence,
+    ...(orchestrator ? { flavor: 'orchestrator' as const, into: judged === null ? readers.intoFor(r.link.name ?? r.link.from) : null } : {})
   };
 }
 
@@ -195,7 +207,7 @@ export function claimJoinLink(handle: string): JoinLinkClaim {
 /** Tests only: empty the slot and put the readers back. */
 export function resetJoinLinkSlotForTests(): void {
   held = null;
-  readers = { now: () => Date.now(), ownPublicName: () => null };
+  readers = { now: () => Date.now(), ownPublicName: () => null, intoFor: () => null };
 }
 
 // ---------------------------------------------------------------------------

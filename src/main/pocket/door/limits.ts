@@ -107,6 +107,45 @@ export const POCKET_PAIR_BODY_CAP_BYTES = 4 * 1024;
  */
 export const POCKET_WRITE_BODY_CAPS = Object.freeze({ end: 512, choose: 512, say: 32_768, keys: 16_384, start: 512, remove: 512, paste: 131_072, rename: 2_048 } as const);
 
+/**
+ * A peer POST's body, per route (Phase 379, build/p379/SPEC.md D10, D11), the
+ * peer table's own and never a phone write's cap. The door process checks the
+ * size and never parses the body; main parses it, after the signature held.
+ * A body over it is dropped whole and never forwarded, as a write's is.
+ *
+ *   - `propose`: ONE op (D4), at most a note's 4,096 UTF-16 units of text and
+ *     the write id; the hub refuses an op over 4,096 bytes as `limit` (D5), so
+ *     the door refuses nothing the hub would take. Cap 4,096.
+ *   - `answer`: the orchestrator Mac's answers to his asks, batched by bytes
+ *     under it (D30), and the door's 15 s request clock bounds its arrival: a
+ *     whole MiB at 0.6 Mbit/s or faster, stated rather than measured. Cap
+ *     1,048,576, half the 2 MiB a phone's answer may be.
+ */
+export const POCKET_PEER_BODY_CAPS = Object.freeze({ propose: 4_096, answer: 1_048_576 } as const);
+
+/**
+ * How long main holds a `hold` before it answers with nothing new (D9, D32):
+ * twelve seconds, under the door process's {@link ANSWER_TIMEOUT_MS} (15 s),
+ * so a held request is always answered by main and never 404'd for lateness
+ * by the door (`conformance:pocket` PR8). `../peer-server.ts` turns the hold's
+ * `closing()` true at this bound, so a hold that only watches `closing()` ends
+ * at it.
+ */
+export const PEER_HOLD_MS = 12_000;
+
+/**
+ * The most file text one `pull` page carries (D10): 1,000,000 bytes, so a page
+ * is under 2 MiB as JSON with every escape (`DOOR_ANSWER_MAX_BYTES`), research
+ * 148 §13.3's "the routes must page".
+ */
+export const PEER_PULL_PAGE_BYTES = 1_000_000;
+
+/**
+ * The most bytes of his asks one `hold` answer carries (D10): the rest wait for
+ * the next hold, so a hold answer stays under 2 MiB however many asks queue.
+ */
+export const PEER_HOLD_ASKS_MAX_BYTES = 1_500_000;
+
 /** The timings a test may shorten. Production passes none of these. */
 export interface DoorTimings {
   readonly proxyHeaderMs: number;

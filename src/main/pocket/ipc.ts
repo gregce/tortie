@@ -158,11 +158,49 @@
  * to his press ({@link PocketHost.confirmShare}) and in Copy link, which
  * writes the clipboard here and answers a boolean.
  *
+ * ## An Orchestrator share (Phase 379, build/p379/SPEC.md D11 to D13, D25, D28, D31)
+ *
+ * An Orchestrator share is a Phase 378 share whose stored routes also name the
+ * four PEER routes (`hold`, `pull`, `propose`, `answer`), a table of their own
+ * that no phone is ever offered, proposed or served. The rules this host keeps
+ * for it, beside the ones above, and a later round must not undo any:
+ *
+ *   - ONE DISPATCH. Every request the door process forwards reaches main
+ *     through the one handler this host makes: a peer route (`./door/wire.ts`'s
+ *     `isDoorPeerRequest`) goes to `./peer-server.ts`'s handler and every other
+ *     request to the shipping `createPocketHandler`, unchanged, so a phone is
+ *     answered byte for byte as before. Each handler is made once, and both
+ *     ask ONE verifier ({@link PocketHost.verifyRequest}), so a nonce is spent
+ *     once whichever table its route is in.
+ *   - THE PEER SET IS POSTED EMPTY unless a held device or an open invite
+ *     names all four peer routes, and unless the composer handed a peer port.
+ *     The door process forwards a peer route only while that set names it. The
+ *     start carries it, and an update is posted only when it moves, so a door
+ *     with no Orchestrator share is told nothing it was not told before.
+ *   - THE WAY BACK IS SIGNED HERE AND NOWHERE ELSE ({@link PocketHost.signWayback}):
+ *     the door's own signing key never leaves this domain, and an ask is signed
+ *     under the REVERSE binding, the second Mac's exchange key first in the
+ *     salt, so a request signed for one direction is refused in the other.
+ *   - A DEVICE'S KEYS ARE ITS PUBLIC ONES ({@link PocketHost.deviceKeys}), and
+ *     no member of the sharing port answers a private key.
+ *   - REMOVE TAKES THE RELEASE WITH IT. The keys sealed for a Mac are dropped
+ *     through the peer port in the same press as its row, before the press's
+ *     first await, and the sharing side is told the Mac left. Keys it already
+ *     fetched stay with it, and Settings says so.
+ *   - THE HUB IS NOT THE DOOR'S. A project's remote, its hub and the keys sent
+ *     are the composition's ({@link PocketOrchestratorPort}), because this
+ *     domain spawns nothing and reads no repository: this host only asks. An
+ *     Orchestrator share is refused before his press when the project has no
+ *     https remote, its hub is made after the record and the store write, and
+ *     a hub that could not be made takes its link back (a subtraction).
+ *
  * ## What this module does not do
  *
  * It reads no credential and names neither `main/credentials/` nor
- * `main/logins/`. It sets no status. It writes no tailnet policy, holds no
- * Tailscale credential and calls no LocalAPI, by refusal (research 128 §3.2).
+ * `main/logins/`, nor (Phase 379) a builder key: what a Mac is sent reaches
+ * the door only as the peer port's answer. It sets no status. It writes no
+ * tailnet policy, holds no Tailscale credential and calls no LocalAPI, by
+ * refusal (research 128 §3.2).
  * It opens two URLs and one app, each only on a person's press: Tailscale's
  * approval page, only after `./funnel.ts`'s check says it is Tailscale's own
  * login host; and since Phase 333.1 Tailscale's download page and the
@@ -198,6 +236,8 @@
 import { app, shell, type IpcMain, type WebContents } from 'electron';
 // Its own line (Phase 333.1): the line above is an ablation's anchor, read byte for byte.
 import { clipboard } from 'electron';
+// Phase 379: the way back's nonce and the list's revision (D31, D32).
+import { createHash, randomBytes } from 'node:crypto';
 
 import {
   EVT_POCKET_CHANGED,
@@ -218,6 +258,7 @@ import {
   type PocketPairingView,
   type PocketPushKeyResult,
   type PocketRouteId,
+  type PocketSessionsAnswer,
   type PocketSetupAction,
   type PocketStatus,
   type PocketSwitchInput,
@@ -230,8 +271,11 @@ import type {
   SharedOwnerStatus,
   SharedShareDraft,
   SharedShareResult,
+  SharedTakenBack,
   SharedWroteMark
 } from '@shared/ipc/sharing';
+import { normalizeCloneUrl } from '@shared/clone-url';
+import type { SharedFlavor } from '@shared/shared-projects';
 import { LOCAL_MACHINE_ID } from '@shared/workspace-target';
 import { broadcastEvent } from '../typed-events';
 import { gmuxError } from '../errors';
@@ -246,14 +290,25 @@ import {
   pocketShutdownStarted,
   startPocketDoor,
   stopPocketDoor,
-  updatePocketDoor
+  updatePocketDoor,
+  type DoorStartInput
 } from './bind';
 import { allowedRoutesFor, proposedRoutes, servedRoutesOf, waitingRoutesOf } from './allowed-routes';
 import { createDeviceRoutes } from './device-routes';
-import { loweredScopeOf, raisedScopeOf, servedForDevice, sessionInScope } from './device-scope';
+import {
+  holdsOrchestratorRoutes,
+  isOrchestratorScope,
+  loweredScopeOf,
+  raisedScopeOf,
+  servedForDevice,
+  sessionInScope,
+  type PocketDeviceScope
+} from './device-scope';
 import { scopedPocketWrites } from './device-writes';
-import type { DoorPin, DoorSpawner } from './door/wire';
-import { PocketInvites, SHARE_MOVED } from './invites';
+import { pairingBindingOf, signRequest } from './door-crypto';
+import { POCKET_PEER_ROUTE_IDS, type PocketPeerRouteId } from './door/table';
+import { isDoorPeerRequest, type DoorPin, type DoorSpawner } from './door/wire';
+import { PocketInvites, SHARE_MOVED, isOrchestratorInvite } from './invites';
 import {
   FUNNEL_PORTS,
   TAILSCALE_DOWNLOAD_PAGE,
@@ -298,6 +353,7 @@ import {
   isPushTokenDigest,
   nameConfirmedCounts,
   nameTargetOf,
+  phoneIdOf,
   pocketRecordOnFile,
   pushTokenDigest,
   readPocketStore,
@@ -337,6 +393,8 @@ import {
   type PocketWrites
 } from './routes';
 import { createPocketHandler } from './server';
+import type { PocketHandlerDeps } from './server';
+import { createPeerHandler, type PocketPeerPort } from './peer-server';
 import {
   NO_WRITE_DEVICE,
   createPocketWriteHandler,
@@ -423,6 +481,49 @@ function raiseConsentOf(input: unknown): { device: string; linesRead: string[]; 
 }
 
 /**
+ * Is this remote one the second Mac's clone may read (Phase 379, D5, D13): one
+ * `normalizeCloneUrl` reads, as https, holding no sign-in details of its own?
+ * An http remote, a local path, a remote with a token in it and none at all are
+ * not. The very rule the hub's project file is written by
+ * (`src/main/sharing/orchestrator.ts`'s `httpsRemoteOf`), so a share this host
+ * lets through is never one the hub then refuses.
+ */
+function cloneableRemote(raw: string | null): boolean {
+  if (raw === null) return false;
+  const read = normalizeCloneUrl(raw);
+  return read !== null && read.strippedCredential !== true && read.url.startsWith('https://');
+}
+
+/**
+ * The peer port when the composer handed none (Phase 379): every route answers
+ * nothing, which the peer handler refuses `404`, and a removal drops nothing.
+ * The peer set is posted empty first, so the door process forwards it nothing.
+ */
+const ABSENT_PEER: PocketPeerPort = {
+  hold: async () => null,
+  pull: async () => null,
+  propose: async () => null,
+  answer: async () => null,
+  deviceRemoved: () => undefined
+};
+
+/**
+ * The query a joined Mac reads its list with (`SHARE_SESSIONS_TARGET`,
+ * `src/main/sharing/client.ts`), so a list's revision is composed over the
+ * very answer that Mac draws (Phase 379, D14, D32).
+ */
+const LIST_REVISION_QUERY = 'show=all&group=project&sort=recent';
+
+/** Phase 379 (D13): an Orchestrator share with no composition to make its folder. */
+const ORCHESTRATOR_UNAVAILABLE = 'Tortie cannot make a shared folder here. Nothing was changed.';
+
+/** Phase 379 (D13, row O3): an Orchestrator share of a project the second Mac could not clone. */
+const ORCHESTRATOR_NO_REMOTE = 'Orchestrator needs an https remote to clone from. Nothing was changed.';
+
+/** Phase 379 (D13): a hub that could not be made, when the composition gave no sentence of its own. */
+const HUB_NOT_MADE = 'Tortie could not make the shared folder, so the link was taken back.';
+
+/**
  * One setup press, by its closed word (Phase 333.1, D12), compared by
  * membership. Never a URL and never a path: a renderer that sends either is
  * answered with a sentence and nothing is opened.
@@ -471,6 +572,41 @@ export interface PocketAlertsPort {
   forgetKey(): Promise<void>;
   /** The host changed something: ask again whether the alerts are armed. */
   changed(): void;
+}
+
+/**
+ * WHAT AN ORCHESTRATOR SHARE ASKS OUTSIDE THE DOOR (Phase 379,
+ * build/p379/SPEC.md D1 to D3, D13, D28; rows O3, O4): this domain spawns
+ * nothing and reads no repository, so the project's remote, its hub and the
+ * keys a Mac was sent are the composition's, over `src/main/sharing/`, handed
+ * in by `src/main/capabilities.ts` and by tests alone. NO MEMBER ANSWERS A KEY:
+ * an address a clone may read, a result, a count. Absent, an Orchestrator share
+ * is refused with one sentence, and a Sessions share never asks it.
+ */
+export interface PocketOrchestratorPort {
+  /**
+   * The project's remote as its own git configuration holds it, or null when
+   * it has none: what the composition last read of the folder, asked
+   * synchronously and never a read started here. A folder it has not read yet
+   * answers null and the share is refused, the safe direction. This host
+   * decides whether the address is one a clone may read (`normalizeCloneUrl`,
+   * https, D13).
+   */
+  remoteOf(folder: string): string | null;
+  /**
+   * Make the hub, the folder and the hub row of one shared folder (D1 to D3),
+   * asked AFTER his press's record and store write (D13). Answers once made, or
+   * one sentence when it could not be, in which case the link is taken back.
+   */
+  makeHub(folder: string, name: string): Promise<{ ok: true } | { ok: false; sentence: string }>;
+  /** How many builder keys were sealed for this Mac, or null when none were (D28: Send keys, then Send again). */
+  keysSent?(deviceId: string): number | null;
+  /**
+   * PHASE 379 (D6; the integrator): one Orchestrator folder's Shared folder
+   * line, null while its folder is made and its rules read, else ONE sentence
+   * the composition wrote (this host composes no word of it).
+   */
+  folderLine?(folder: string): string | null;
 }
 
 /** What the owner needs from outside `src/main/pocket/`. */
@@ -533,6 +669,17 @@ export interface PocketHostDeps {
    * `clipboard`, read when a press is acted on.
    */
   setup?: PocketSetupSeam;
+  /**
+   * THE PEER PORT (Phase 379, build/p379/SPEC.md D11, D25, §7.3): what the four
+   * peer routes are answered with, `src/main/sharing/peer-door.ts`'s, handed in
+   * by `src/main/capabilities.ts` and tests alone. Its answers are what a hold,
+   * a pull, a proposal or an answer composed; what a Mac is sent reaches the
+   * door only as sealed bytes inside them. ABSENT, the peer set is posted
+   * empty and every peer route is refused before anything is read.
+   */
+  peer?: PocketPeerPort;
+  /** What an Orchestrator share asks outside the door (Phase 379, {@link PocketOrchestratorPort}). */
+  orchestrator?: PocketOrchestratorPort;
 }
 
 /**
@@ -543,10 +690,19 @@ export interface PocketHostDeps {
  * reaches a share through this domain. Every member answers a status, a draft,
  * a result or a boolean: NO MEMBER ANSWERS A SECRET but {@link confirmShare}'s
  * link, the one answer to his press on Make link (D7, D46).
+ *
+ * Since Phase 379 (build/p379/SPEC.md §7.3) it also hands the sharing side
+ * what an Orchestrator share needs of the door: the flavor of a share, the way
+ * back signed under this door's own key ({@link signWayback}, which answers
+ * headers and never the key), a joined Mac's PUBLIC keys, this door's exchange
+ * key, a list's revision, the write marks for a window that reloaded, and a
+ * word when a Mac is removed. Still no member answers a secret or a private
+ * key.
  */
 export interface PocketSharingPort {
   sharingStatus(): SharedOwnerStatus;
-  proposeShare(folder: string): SharedShareDraft;
+  /** Phase 379 (D13): a renderer's `flavor` that is not exactly `orchestrator` reads as a Sessions share. */
+  proposeShare(folder: string, flavor?: SharedFlavor): SharedShareDraft;
   confirmShare(input: { draft: string; linesRead: string[]; hashRead: string }): SharedShareResult;
   cancelInvite(id: string): SharedOwnerStatus;
   copyInviteLink(id: string): boolean;
@@ -557,8 +713,32 @@ export interface PocketSharingPort {
   onJoined(cb: (j: { device: string; label: string; name: string }) => void): () => void;
   onWrote(cb: (w: { sessionId: string; label: string; at: number }) => void): () => void;
   onSharingChanged(cb: () => void): () => void;
+  /**
+   * THE FIX ROUND (Phase 379, lens C): told when a link was taken back because
+   * its folder's hub could not be made after his press, so the main window says
+   * so whether or not the sheet is open. Optional: a port with none says nothing.
+   */
+  onTakenBack?(cb: (takenBack: SharedTakenBack) => void): () => void;
   /** This Mac's own public name, or null (D28: the second Mac refuses a link to its own door). */
   ownPublicName(): string | null;
+  /**
+   * Phase 379 (D30, D31; row O5): the four signature headers of one way-back
+   * ask to an Orchestrator Mac, signed by this door's own key under the REVERSE
+   * binding, or null for any device that is not one. Never the key.
+   */
+  signWayback(deviceId: string, method: 'GET' | 'POST', target: string, body: Buffer): Record<string, string> | null;
+  /** Phase 379 (D24, D31; row O6): an Orchestrator Mac's PUBLIC keys, label and scope, or null. No private key. */
+  deviceKeys(deviceId: string): { exchangeKey: string; signingKey: string; label: string; scope: PocketDeviceScope } | null;
+  /** Phase 379 (D24): this door's exchange key (`dx`), public, or null before it has one. */
+  doorExchangeKey(): string | null;
+  /** Phase 379 (D4): this door's signing key (`dk`), public, or null before it has one: his Mac's member id. */
+  doorSigningKey(): string | null;
+  /** Phase 379 (D14, D32; row O8): 12 hex over what an Orchestrator Mac's list draws, or null. Never moved by an age. */
+  listRevision(deviceId: string): string | null;
+  /** Phase 379 (D37; row O9): the write marks this run holds, for a window that reloaded. */
+  writeMarks(): SharedWroteMark[];
+  /** Phase 379 (D25, D28; row O7): told the id of every device Remove takes out. */
+  onDeviceRemoved(cb: (deviceId: string) => void): () => void;
 }
 
 /** The longest a timer is armed for: Node's own ceiling, past which it fires at once. */
@@ -793,6 +973,31 @@ export class PocketHost implements PocketSharingPort {
   private readonly joinedListeners = new Set<(joined: SharedJoinedNotice) => void>();
   private readonly wroteListeners = new Set<(wrote: SharedWroteMark) => void>();
   private readonly sharingListeners = new Set<() => void>();
+  /** Phase 379 (D25, D28): told the id of every device Remove takes out. */
+  private readonly removedListeners = new Set<(deviceId: string) => void>();
+  /**
+   * The peer set last posted to the door process, its ids joined, or null
+   * before a start carried one (Phase 379, D11): an update is posted only when
+   * the set moves.
+   */
+  private peerPosted: string | null = null;
+  /**
+   * The Orchestrator draft the share sheet shows now, by its handle, and its
+   * folder (Phase 379, D13): `./invites.ts` keeps one draft, so this keeps one,
+   * and a press on it asks the remote again before its record. Any newer
+   * proposal replaces it.
+   */
+  private orchestratorDraft: { readonly draft: string; readonly folder: string } | null = null;
+  /** Per folder, what a hub that could not be made said, until one is (Phase 379, D13). Memory only. */
+  private readonly hubRefusals = new Map<string, string>();
+  /**
+   * THE FIX ROUND (lens C): per folder, how many hubs are being made after his
+   * press now, so the status says `making` and the share sheet draws its Shared
+   * folder row running until main's word, never `made` before. Memory only.
+   */
+  private readonly hubsMaking = new Map<string, number>();
+  /** THE FIX ROUND (lens C): told when a link was taken back because its folder could not be made. */
+  private readonly takenBackListeners = new Set<(takenBack: SharedTakenBack) => void>();
   /** The Mac's name check's seams (Phase 332). */
   private readonly names: NameCheckDeps;
   /** The name check running now, or null. */
@@ -809,8 +1014,14 @@ export class PocketHost implements PocketSharingPort {
 
   readonly pairing: PocketPairing;
   readonly verifier: PocketRequestVerifier;
-  /** The request handler the door process forwards to. */
-  readonly handler: ReturnType<typeof createPocketHandler>;
+  /**
+   * The request handler the door process forwards to: since Phase 379 THE ONE
+   * DISPATCH (D11), a peer route to the peer handler and every other request
+   * to the shipping `createPocketHandler`.
+   */
+  readonly handler: DoorStartInput['handle'];
+  /** The six reads, per device (Phase 377); the same object the read switch answers through. */
+  private readonly reads: ReturnType<typeof createDeviceRoutes>;
 
   constructor(private readonly deps: PocketHostDeps) {
     this.funnel = deps.tailscale ?? defaultFunnelDeps();
@@ -857,6 +1068,9 @@ export class PocketHost implements PocketSharingPort {
       device: (phoneId) => this.deviceOf(phoneId),
       served: (phoneId) => this.deviceRoutes(phoneId)
     });
+    // PHASE 379 (D14, D32): a list's revision is composed through the very reads
+    // a device's own `/v1/sessions` is answered through.
+    this.reads = routes;
     // THE ONE WRITE PATH (Phase 317, SPEC §5.3.4). Its last check asks the
     // same three things refusal 7 asks, with nothing awaited before the act.
     const write = createPocketWriteHandler({
@@ -873,7 +1087,7 @@ export class PocketHost implements PocketSharingPort {
       // session's header names the Mac that wrote and when.
       wrote: (session, phoneId) => this.wrote(session, phoneId)
     });
-    this.handler = createPocketHandler({
+    const pocket = createPocketHandler({
       shuttingDown: () => pocketShutdownStarted(),
       // PHASE 333.12 (D8): a route a person has not allowed is refused
       // `route` before anything of the request is read, and again before a
@@ -899,18 +1113,8 @@ export class PocketHost implements PocketSharingPort {
         if (answer.state === 'refused') return this.presentToInvites(presentation);
         return answer.state === 'pending' && this.alertsCanSend() ? { state: 'pending', alerts: true } : answer;
       },
-      verify: (input) => {
-        const verdict = this.verifier.verify({
-          method: input.method,
-          target: input.target,
-          body: input.body,
-          channel: input.channel,
-          headers: input.headers
-        });
-        return verdict.ok
-          ? { ok: true, phoneId: verdict.phone.id }
-          : { ok: false, reason: verdict.reason };
-      },
+      // PHASE 379 (D11): the one verifier, which the peer handler asks too.
+      verify: (input) => this.verifyRequest(input),
       // Asked again after the answer is composed and before it is sent (the
       // Phase 316.1 fix round): `removePhone` writes the store BEFORE its first
       // await, so a phone removed while its request was in flight is refused
@@ -982,6 +1186,20 @@ export class PocketHost implements PocketSharingPort {
         }
       }
     });
+    // PHASE 379 (build/p379/SPEC.md D11, D12): the four peer routes, answered
+    // over the peer port the composer handed, only for a device whose STORED
+    // scope names them, through the same verifier and refusal 7's same asks.
+    const peer = createPeerHandler({
+      shuttingDown: () => pocketShutdownStarted(),
+      peerServed: (id) => this.peerServed(id),
+      verify: (input) => this.verifyRequest(input),
+      device: (phoneId) => this.deviceOf(phoneId),
+      stillPaired: (phoneId) => this.stillPaired(phoneId),
+      peer: deps.peer ?? ABSENT_PEER
+    });
+    // THE ONE DISPATCH (D11): a peer route to the peer handler, every other
+    // request to the shipping handler as it arrived. Nothing else is decided.
+    this.handler = (request, door) => (isDoorPeerRequest(request) ? peer(request, door) : pocket(request, door));
     // THE DOOR PROCESS DIED UNASKED. The same path as the child exiting: the
     // child is stopped first, then the whole door starts again.
     onPocketDoorExit(() => {
@@ -1035,6 +1253,23 @@ export class PocketHost implements PocketSharingPort {
    */
   private stillPaired(phoneId: string): boolean {
     return this.readStore()?.phones.some((p) => p.id === phoneId) === true;
+  }
+
+  /**
+   * THE ONE VERIFIER, ASKED BY BOTH HANDLERS (Phase 379, D11): the phone's
+   * table and the peer table are signed alike, so one clock and one nonce
+   * memory hold for both, and a nonce spent through either is spent. Answers
+   * the id the signature held for, or the refusal's word.
+   */
+  private verifyRequest(input: Parameters<PocketHandlerDeps['verify']>[0]): ReturnType<PocketHandlerDeps['verify']> {
+    const verdict = this.verifier.verify({
+      method: input.method,
+      target: input.target,
+      body: input.body,
+      channel: input.channel,
+      headers: input.headers
+    });
+    return verdict.ok ? { ok: true, phoneId: verdict.phone.id } : { ok: false, reason: verdict.reason };
   }
 
   // -------------------------------------------------------------------------
@@ -1141,6 +1376,8 @@ export class PocketHost implements PocketSharingPort {
   private postPins(): void {
     if (!pocketDoorStatus().listening) return;
     updatePocketDoor({ pins: this.pins() });
+    // PHASE 379 (D11): a device in or out can move the peer set too.
+    this.postPeer();
   }
 
   /**
@@ -1269,6 +1506,53 @@ export class PocketHost implements PocketSharingPort {
   private postRoutes(): void {
     if (!pocketDoorStatus().listening) return;
     updatePocketDoor({ routes: this.servedRoutes() });
+  }
+
+  // -------------------------------------------------------------------------
+  // The peer routes (Phase 379, build/p379/SPEC.md D11, D12)
+  // -------------------------------------------------------------------------
+
+  /**
+   * THE PEER SET (D11): all four peer routes while a held device or an open
+   * invite names all four in its stored routes, and none otherwise, and none
+   * at all when the composer handed no peer port. Read through the fields, so
+   * an invite past its end is swept first. What ONE device may reach is
+   * narrower, its own scope's peer routes, which the peer handler asks after
+   * the signature; this is what the door process may forward at all.
+   */
+  private peerRoutes(): readonly PocketPeerRouteId[] {
+    if (this.deps.peer === undefined) return [];
+    const fields = this.fields();
+    const held = fields.phones.some((phone) => isOrchestratorScope(phone.scope));
+    const open = (fields.invites ?? []).some((invite) => holdsOrchestratorRoutes(invite.routes));
+    return held || open ? POCKET_PEER_ROUTE_IDS : [];
+  }
+
+  /** Is this peer route one the door serves now (D11)? Main's own answer, which the peer handler asks first. */
+  private peerServed(id: PocketPeerRouteId): boolean {
+    return this.peerRoutes().includes(id);
+  }
+
+  /** The peer set a start message carries, remembered as the last one posted (D11). */
+  private peerAtStart(): readonly PocketPeerRouteId[] {
+    const set = this.peerRoutes();
+    this.peerPosted = set.join(',');
+    return set;
+  }
+
+  /**
+   * Hand the door process the peer set ONLY WHEN IT MOVED since the last one
+   * posted or started with (D11), so a door with no Orchestrator share is
+   * posted nothing it was not posted before. Nothing while it is not
+   * listening; the start carries it.
+   */
+  private postPeer(): void {
+    if (!pocketDoorStatus().listening) return;
+    const set = this.peerRoutes();
+    const key = set.join(',');
+    if (key === this.peerPosted) return;
+    this.peerPosted = key;
+    updatePocketDoor({ peer: set });
   }
 
   /**
@@ -1921,6 +2205,9 @@ export class PocketHost implements PocketSharingPort {
       // with its own deadline, which the door process holds itself.
       windowOpen: this.certlessOpen(),
       windowUntil: this.certlessUntil() ?? undefined,
+      // PHASE 379 (D11): the peer routes it may forward, empty unless a held
+      // device or an open invite is an Orchestrator's, remembered as posted.
+      peer: this.peerAtStart(),
       // PHASE 333.12 (D7): the routes a person allowed, and no other.
       routes: this.servedRoutes(),
       ...(this.deps.door !== undefined ? { spawn: this.deps.door } : {})
@@ -1941,6 +2228,9 @@ export class PocketHost implements PocketSharingPort {
     // PHASE 333.12 (D22): an Allow pressed between the fork and the listen
     // posted nowhere, so the served set is handed over once more now.
     this.postRoutes();
+    // PHASE 379 (D11): and the peer set, should a join or a link have moved it
+    // while the door was not yet listening (posted only when it moved).
+    this.postPeer();
     // 10, 11. The approval wait lives here, raced against the press. Every
     // way out but a counted start stops the child (inside `startFunnel`) and
     // the door process (the `finally` below).
@@ -2607,6 +2897,8 @@ export class PocketHost implements PocketSharingPort {
     const until = this.certlessUntil();
     if (until === null) updatePocketDoor({ windowOpen: false });
     else updatePocketDoor({ windowOpen: true, windowUntil: until });
+    // PHASE 379 (D11): an invite opened, cancelled or ended can move the peer set too.
+    this.postPeer();
   }
 
   /** The door process told, and the door's timer armed for what is alive now. */
@@ -2717,6 +3009,12 @@ export class PocketHost implements PocketSharingPort {
     }
   }
 
+  /** How many keys the composition sealed for this Mac (Phase 379, D28): a whole count, else null. */
+  private keysSentTo(deviceId: string): number | null {
+    const sent = this.deps.orchestrator?.keysSent?.(deviceId) ?? null;
+    return typeof sent === 'number' && Number.isInteger(sent) && sent >= 0 ? sent : null;
+  }
+
   /** A project's name as his tabs draw it, by its folder on this Mac, else the folder's last part. */
   private projectNameOf(folder: string): string {
     const open = this.deps.facts
@@ -2744,19 +3042,39 @@ export class PocketHost implements PocketSharingPort {
     for (const phone of fields.phones) {
       const scope = phone.scope;
       if (scope === undefined) continue;
-      macs.push({
+      const mac: SharedJoinedMac = {
         device: phone.id,
         label: phone.label,
         folder: scope.project,
         name: this.projectNameOf(scope.project),
         level: scope.level,
         joinedAt: joinedAt.get(phone.id) ?? this.addedAt.get(phone.id) ?? 0
-      });
+      };
+      // PHASE 379 (D28): an Orchestrator Mac says so, with how many keys it was
+      // sent (Send keys, then Send again). A Sessions Mac's row is the parent's,
+      // key for key: the contract's two fields are optional.
+      macs.push(isOrchestratorScope(scope) ? { ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id) } : mac);
     }
-    const invites: SharedOpenInvite[] = this.invites
-      .alive()
-      .map((invite) => ({ id: invite.id, folder: invite.project, name: invite.name, end: invite.end }));
-    return { doorOn: on, reachable: on ? fields.publicName : null, macs, invites };
+    // PHASE 379 (D13, D6; the integrator): an Orchestrator invite says so, and
+    // every folder an Orchestrator invite or Mac names gets its Shared folder
+    // line. With no Orchestrator share the status is the parent's key for key.
+    const orchestratorFolders = new Set<string>(macs.filter((mac) => mac.flavor === 'orchestrator').map((mac) => mac.folder));
+    const invites: SharedOpenInvite[] = this.invites.alive().map((invite) => {
+      const open: SharedOpenInvite = { id: invite.id, folder: invite.project, name: invite.name, end: invite.end };
+      if (!isOrchestratorInvite(invite)) return open;
+      orchestratorFolders.add(invite.project);
+      return { ...open, flavor: 'orchestrator' };
+    });
+    const port = this.deps.orchestrator;
+    const status: SharedOwnerStatus = { doorOn: on, reachable: on ? fields.publicName : null, macs, invites };
+    if (port?.folderLine === undefined || orchestratorFolders.size === 0) return status;
+    // THE FIX ROUND (lens C): a folder whose hub is still being made says so, and no line yet.
+    return {
+      ...status,
+      folders: [...orchestratorFolders].sort().map((folder) =>
+        (this.hubsMaking.get(folder) ?? 0) > 0 ? { folder, line: null, making: true as const } : { folder, line: port.folderLine?.(folder) ?? null }
+      )
+    };
   }
 
   /**
@@ -2768,12 +3086,38 @@ export class PocketHost implements PocketSharingPort {
    * limit of open invites, when the door's pins would pass their cap, or for
    * a folder an invite cannot carry.
    */
-  proposeShare(folder: string): SharedShareDraft {
+  proposeShare(folder: string, flavor?: SharedFlavor): SharedShareDraft {
     const asked = typeof folder === 'string' ? folder : '';
-    const drafted = this.invites.draft(asked, asked.length > 0 ? this.projectNameOf(asked) : '');
+    // PHASE 379 (D13): a newer proposal replaces the draft his press may name,
+    // as `./invites.ts` replaces its own, and the flavor is the closed pair: a
+    // renderer's word reads as the narrower share unless it is exactly
+    // `orchestrator`. A Sessions draft is drawn, and answered, as before.
+    this.orchestratorDraft = null;
+    const orchestrator = flavor === 'orchestrator';
+    // AN ORCHESTRATOR SHARE (D13, row O3) is refused, and mints nothing, when
+    // there is no composition to make its folder or the project has no remote
+    // the second Mac's clone could read; otherwise its draft's routes name the
+    // four peer routes and its one line says its folder is used too.
+    const refusal = orchestrator ? this.orchestratorRefusal(asked) : null;
+    const drafted =
+      refusal !== null
+        ? { refusal }
+        : orchestrator
+          ? this.invites.draft(asked, asked.length > 0 ? this.projectNameOf(asked) : '', 'orchestrator')
+          : this.invites.draft(asked, asked.length > 0 ? this.projectNameOf(asked) : '');
     if ('refusal' in drafted) {
-      return { draft: '', line: '', details: [], hash: '', name: '', folder: asked, refusal: drafted.refusal };
+      return {
+        draft: '',
+        line: '',
+        details: [],
+        hash: '',
+        name: '',
+        folder: asked,
+        refusal: drafted.refusal,
+        ...(orchestrator ? { flavor: 'orchestrator' as const, folderLine: null } : {})
+      };
     }
+    if (orchestrator) this.orchestratorDraft = { draft: drafted.draft, folder: drafted.invite.project };
     const line = shareLineOf(drafted.invite);
     const summary = describePocketDoor(fieldsWithInvite(this.fields(), drafted.invite));
     return {
@@ -2783,8 +3127,32 @@ export class PocketHost implements PocketSharingPort {
       hash: summary.hash,
       name: drafted.invite.name,
       folder: drafted.invite.project,
-      refusal: null
+      refusal: null,
+      // PHASE 379: an Orchestrator draft says so, with what the last hub of this
+      // folder that could not be made said. A Sessions draft is the parent's,
+      // key for key.
+      ...(orchestrator
+        ? { flavor: 'orchestrator' as const, folderLine: this.hubRefusals.get(drafted.invite.project) ?? null }
+        : {})
     };
+  }
+
+  /**
+   * Why an Orchestrator share of this folder may not be made now, or null
+   * (Phase 379, D13): no composition to make its folder, or no remote a clone
+   * may read over https. Asked at the proposal and again at his press, before
+   * anything is minted or recorded. Reads only.
+   */
+  private orchestratorRefusal(folder: string): string | null {
+    const port = this.deps.orchestrator;
+    if (port === undefined) return ORCHESTRATOR_UNAVAILABLE;
+    let remote: string | null = null;
+    try {
+      remote = port.remoteOf(folder);
+    } catch {
+      remote = null; // a composition that could not say reads as no remote: refused
+    }
+    return cloneableRemote(typeof remote === 'string' ? remote : null) ? null : ORCHESTRATOR_NO_REMOTE;
   }
 
   /**
@@ -2799,14 +3167,107 @@ export class PocketHost implements PocketSharingPort {
     const refused = (refusal: string): SharedShareResult => ({ ok: false, link: null, invite: null, refusal });
     const consent = consentOf(input);
     if (consent === null) return refused(SHARE_MOVED);
+    // PHASE 379 (D13): a press on an Orchestrator draft asks again whether its
+    // folder can be shared so, before anything is recorded.
+    const pressed = this.orchestratorDraft;
+    if (pressed !== null && pressed.draft === consent.draft) {
+      const refusal = this.orchestratorRefusal(pressed.folder);
+      if (refusal !== null) {
+        this.changed();
+        return refused(refusal);
+      }
+    }
     const made = this.invites.confirm({ draft: consent.draft, linesRead: consent.linesRead, hashRead: consent.hashRead });
     if ('refusal' in made) {
       this.changed();
       return refused(made.refusal);
     }
     this.syncWindow();
+    // PHASE 379 (D13, row O4): the record and the store write are done, so an
+    // Orchestrator share's hub, folder and hub row are made now.
+    this.makeHubFor(made.invite);
     this.changed();
     return { ok: true, link: made.link, invite: made.invite, refusal: null };
+  }
+
+  /**
+   * THE HUB OF AN ORCHESTRATOR SHARE, MADE AFTER HIS PRESS (Phase 379, D1 to
+   * D3, D13; row O4): asked once the invite his press made is recorded and
+   * stored, and only for an invite whose STORED routes name all four peer
+   * routes, so a Sessions share never asks. The composition makes the hub, the
+   * folder and the hub row; this host only waits for its word.
+   */
+  private makeHubFor(inviteId: string): void {
+    const invite = this.invites.alive().find((one) => one.id === inviteId);
+    if (invite === undefined || !holdsOrchestratorRoutes(invite.routes)) return;
+    this.orchestratorDraft = null;
+    const settle = (made: { ok: true } | { ok: false; sentence: string }): void => this.hubMade(invite.project, invite.id, made);
+    const port = this.deps.orchestrator;
+    if (port === undefined) {
+      settle({ ok: false, sentence: ORCHESTRATOR_UNAVAILABLE });
+      return;
+    }
+    let making: Promise<{ ok: true } | { ok: false; sentence: string }>;
+    try {
+      making = port.makeHub(invite.project, invite.name);
+    } catch {
+      settle({ ok: false, sentence: HUB_NOT_MADE });
+      return;
+    }
+    // THE FIX ROUND (lens C): counted as being made until main's word, so the
+    // status his press's sheet reads says `making`, never made, before it is.
+    const folder = invite.project;
+    this.hubsMaking.set(folder, (this.hubsMaking.get(folder) ?? 0) + 1);
+    const done = (): void => {
+      const left = (this.hubsMaking.get(folder) ?? 1) - 1;
+      if (left > 0) this.hubsMaking.set(folder, left);
+      else this.hubsMaking.delete(folder);
+    };
+    void making.then(
+      (made) => {
+        done();
+        settle(made);
+      },
+      () => {
+        done();
+        settle({ ok: false, sentence: HUB_NOT_MADE });
+      }
+    );
+  }
+
+  /**
+   * The composition's word on a hub (D13). Made: any earlier failure of that
+   * folder is forgotten. Not made: what it said is kept for the folder's next
+   * proposal, and THE LINK IS TAKEN BACK the way Cancel takes it, a
+   * subtraction back to the record before it (`./invites.ts`), so no Mac joins
+   * an Orchestrator share that has no folder. One log line, words only.
+   */
+  private hubMade(folder: string, inviteId: string, made: { ok: true } | { ok: false; sentence: string }): void {
+    if (made.ok) {
+      this.hubRefusals.delete(folder);
+      this.changed();
+      return;
+    }
+    this.hubRefusals.set(folder, typeof made.sentence === 'string' && made.sentence.length > 0 ? made.sentence : HUB_NOT_MADE);
+    pocketLog.warn('a shared folder could not be made, so its link was taken back');
+    const name = this.invites.alive().find((one) => one.id === inviteId)?.name ?? null;
+    if (this.invites.cancel(inviteId) === 'cancelled') {
+      this.forgetIfEmptied();
+      this.syncWindow();
+      void this.closeUnlessConfirmed();
+      // THE FIX ROUND (lens C): he is told, sheet open or not. Only for a link
+      // this took back: one a join spent, or he cancelled, is not taken back.
+      if (name !== null) {
+        for (const listener of [...this.takenBackListeners]) {
+          try {
+            listener({ name, folder });
+          } catch {
+            pocketLog.warn('a listener of a link taken back failed');
+          }
+        }
+      }
+    }
+    this.changed();
   }
 
   /**
@@ -2937,6 +3398,14 @@ export class PocketHost implements PocketSharingPort {
     };
   }
 
+  /** THE FIX ROUND (lens C): told when a link was taken back because its folder could not be made. */
+  onTakenBack(cb: (takenBack: SharedTakenBack) => void): () => void {
+    this.takenBackListeners.add(cb);
+    return () => {
+      this.takenBackListeners.delete(cb);
+    };
+  }
+
   /** Told whenever what {@link sharingStatus} answers may have moved. */
   onSharingChanged(cb: () => void): () => void {
     this.sharingListeners.add(cb);
@@ -2945,10 +3414,150 @@ export class PocketHost implements PocketSharingPort {
     };
   }
 
+  /**
+   * THE THIRD FIX ROUND (Phase 379, the second reverify's nit): what
+   * {@link sharingStatus} answers moved OUTSIDE the door, a Send keys press
+   * that sealed a new generation for a Mac (its `keysSent`), from whichever
+   * surface pressed it; so every listener is told and the status is pushed, and
+   * a Settings, Shared Projects page already open says D28's line on Remove.
+   * Nothing of the door moved, so only the sharing listeners are told: no
+   * announce and no alerts' question.
+   */
+  sharingMoved(): void {
+    for (const listener of [...this.sharingListeners]) {
+      try {
+        listener();
+      } catch (err) {
+        pocketLog.warn(`a sharing listener threw: ${err instanceof Error ? err.name : typeof err}`);
+      }
+    }
+  }
+
   /** This Mac's own public name, or null (D28). */
   ownPublicName(): string | null {
     const name = this.fields().publicName;
     return name.length > 0 ? name : null;
+  }
+
+  // -------------------------------------------------------------------------
+  // An Orchestrator share on this Mac (Phase 379, build/p379/SPEC.md §7.3)
+  // -------------------------------------------------------------------------
+
+  /**
+   * ONE WAY-BACK ASK, SIGNED BY THIS DOOR (D30, D31; rows O5, PR10): the four
+   * headers the second Mac's way-back door verifies, over exactly these bytes,
+   * for an Orchestrator Mac still stored here and for no other device. Signed
+   * with this door's own signing key, which never leaves this domain, under
+   * the REVERSE binding: the X25519 secret the forward binding uses, salted
+   * with the second Mac's exchange key FIRST and this door's second, so an ask
+   * signed for the way back is refused at this door and a request signed for
+   * this door is refused on the way back. The phone header is this door's own
+   * id (`phoneIdOf` of its signing key), the one row the second Mac keeps for
+   * it. Answers headers, or null; never the key.
+   */
+  signWayback(deviceId: string, method: 'GET' | 'POST', target: string, body: Buffer): Record<string, string> | null {
+    if (typeof deviceId !== 'string' || typeof target !== 'string' || (method !== 'GET' && method !== 'POST')) return null;
+    if (!(body instanceof Uint8Array)) return null;
+    const row = this.deviceOf(deviceId);
+    if (row === null || !isOrchestratorScope(row.scope)) return null;
+    const identity = this.readStore() === null ? null : this.identity;
+    if (identity === null) return null;
+    const timestamp = String(this.now());
+    const nonce = randomBytes(16).toString('hex');
+    try {
+      const signature = signRequest(identity.signPrivate, {
+        method,
+        target,
+        bodySha256: createHash('sha256').update(body).digest('hex'),
+        timestamp,
+        nonce,
+        // THE REVERSE BINDING: the device's exchange key first in the salt.
+        binding: pairingBindingOf(identity.exchangePrivate, row.exchangeKey, row.exchangeKey, identity.exchangePublic)
+      });
+      return {
+        'x-tortie-phone': phoneIdOf(identity.signPublic),
+        'x-tortie-timestamp': timestamp,
+        'x-tortie-nonce': nonce,
+        'x-tortie-signature': signature
+      };
+    } catch {
+      return null; // a stored key that does not read as one signs nothing
+    }
+  }
+
+  /**
+   * AN ORCHESTRATOR MAC'S PUBLIC KEYS (D24, D31; row O6): its exchange and
+   * signing keys, its own label and its stored scope, as a new object of
+   * exactly those four, or null for a phone, a Sessions Mac and an id no
+   * longer stored. The store holds no private key of a device, and nothing of
+   * this door's own is in the answer.
+   */
+  deviceKeys(deviceId: string): { exchangeKey: string; signingKey: string; label: string; scope: PocketDeviceScope } | null {
+    if (typeof deviceId !== 'string') return null;
+    const row = this.deviceOf(deviceId);
+    const scope = row?.scope;
+    if (row === null || scope === undefined || !isOrchestratorScope(scope)) return null;
+    return { exchangeKey: row.exchangeKey, signingKey: row.signingKey, label: row.label, scope };
+  }
+
+  /** This door's exchange key (`dx`), public, or null while the store cannot be read (D24's additional data). */
+  doorExchangeKey(): string | null {
+    return this.readStore() === null ? null : (this.identity?.exchangePublic ?? null);
+  }
+
+  /**
+   * This door's signing key (`dk`), public, or null while the store cannot be
+   * read (D4): his Mac's member id in the shared folder is derived from it, as
+   * the second Mac derives it from the link's `dk`. The private half never
+   * leaves this domain.
+   */
+  doorSigningKey(): string | null {
+    return this.readStore() === null ? null : (this.identity?.signPublic ?? null);
+  }
+
+  /**
+   * WHAT AN ORCHESTRATOR MAC'S LIST DRAWS, AS 12 HEX (D14, D32; row O8): the
+   * first 12 hex of sha256 over its level, its groups' labels and each row's
+   * id, name, status dot and words, whether it waits and its question, in the
+   * order of the very `/v1/sessions` answer that Mac reads, composed through
+   * its own scoped reads. Never a row's age, the answer's clock or its age
+   * note, so time passing moves nothing and the hold answers only for a change
+   * that Mac would draw. Null for any device that is not an Orchestrator Mac.
+   */
+  listRevision(deviceId: string): string | null {
+    if (typeof deviceId !== 'string') return null;
+    const row = this.deviceOf(deviceId);
+    if (row === null || !isOrchestratorScope(row.scope)) return null;
+    let answer: PocketSessionsAnswer | null;
+    try {
+      answer = this.reads.sessions(new URLSearchParams(LIST_REVISION_QUERY), deviceId);
+    } catch {
+      return null; // a list that cannot be read now has no revision
+    }
+    if (answer === null) return null;
+    const drawn = [
+      answer.level ?? null,
+      answer.groups.map((group) => group.label),
+      answer.rows.map((r) => [r.sessionId, r.name, r.statusDot, r.statusTitle, r.waiting, r.question])
+    ];
+    return createHash('sha256').update(JSON.stringify(drawn), 'utf8').digest('hex').slice(0, 12);
+  }
+
+  /**
+   * THE WRITE MARKS THIS RUN HOLDS (D37; row O9), what {@link onWrote} told,
+   * one per session, for a window that reloaded. Memory only: they still end
+   * when Tortie quits.
+   */
+  writeMarks(): SharedWroteMark[] {
+    return [...this.marks].map(([sessionId, mark]) => ({ sessionId, label: mark.label, at: mark.at }));
+  }
+
+  /** Told the id of every device Remove takes out (D25, D28), after its row is gone. */
+  onDeviceRemoved(cb: (deviceId: string) => void): () => void {
+    this.removedListeners.add(cb);
+    return () => {
+      this.removedListeners.delete(cb);
+    };
   }
 
   // -------------------------------------------------------------------------
@@ -3347,6 +3956,9 @@ export class PocketHost implements PocketSharingPort {
     this.addedAt.delete(phoneId);
     this.verifier.forget(phoneId);
     this.forgetMarks(phoneId);
+    // PHASE 379 (D25, D28; row O7): the keys sealed for it go too, and the
+    // sharing side hears it left, before this press's first await.
+    this.deviceLeft(phoneId);
     const invitesLeft = (this.fields().invites ?? []).length;
     const narrowed =
       wasConfirmed && (kept.length > 0 || invitesLeft > 0) && narrowPocketDoor(before, this.fields()) !== null;
@@ -3364,6 +3976,27 @@ export class PocketHost implements PocketSharingPort {
   private forgetMarks(phoneId: string): void {
     for (const [session, mark] of [...this.marks]) {
       if (mark.device === phoneId) this.marks.delete(session);
+    }
+  }
+
+  /**
+   * A DEVICE REMOVE TOOK OUT (Phase 379, D25, D28; row O7): the release sealed
+   * for it is dropped through the peer port, and every listener of the sharing
+   * side is told its id. Keys it already fetched stay with it: nothing here can
+   * reach another Mac. A port or listener that throws stops neither.
+   */
+  private deviceLeft(phoneId: string): void {
+    try {
+      this.deps.peer?.deviceRemoved(phoneId);
+    } catch (err) {
+      pocketLog.warn(`the peer port could not drop a release: ${err instanceof Error ? err.name : typeof err}`);
+    }
+    for (const listener of [...this.removedListeners]) {
+      try {
+        listener(phoneId);
+      } catch (err) {
+        pocketLog.warn(`a removal listener threw: ${err instanceof Error ? err.name : typeof err}`);
+      }
     }
   }
 

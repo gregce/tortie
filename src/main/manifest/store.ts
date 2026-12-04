@@ -26,6 +26,7 @@
  * - ./reconciliation.ts       the manifest judged against live tmux truth
  * - ./remote-folder-pins.ts   the `remote_folder_pins` table (Phase 336)
  * - ./closed-remote-folders.ts the `closed_remote_folders` table (Phase 344)
+ * - ./shared-projects-repository.ts the `shared_projects` table (Phase 379)
  *
  * PHASE 357: THE STORE STOPS WHEN ITS CONNECTION BREAKS. On 2026-11-05 every
  * read of the session list in one running 0.114.0 threw "database disk image
@@ -119,6 +120,11 @@ import {
 } from './remote-folder-pins';
 import type { ClosedRemoteFolder } from './closed-remote-folders';
 import {
+  SharedProjectsRepository,
+  type SharedProjectInput,
+  type SharedProjectRecord
+} from './shared-projects-repository';
+import {
   reconcileManifest,
   type LiveTmuxSession,
   type ReconcileOptions,
@@ -169,6 +175,14 @@ export {
   type RemoteFolderPin
 } from './remote-folder-pins';
 export type { ClosedRemoteFolder } from './closed-remote-folders';
+export {
+  SHARED_PROJECT_ROLES,
+  sharedProjectIdOf,
+  type SharedProjectInput,
+  type SharedProjectKey,
+  type SharedProjectRecord,
+  type SharedProjectRole
+} from './shared-projects-repository';
 export type {
   LiveTmuxSession,
   ReconcileOptions,
@@ -248,7 +262,12 @@ export const MANIFEST_OPERATIONS = Object.freeze([
   'listProjects',
   'deleteProject',
   'remoteFolderPin',
-  'setRemoteFolderPin'
+  'setRemoteFolderPin',
+  'listSharedProjects',
+  'getSharedProject',
+  'upsertSharedProject',
+  'setSharedProjectKeyNames',
+  'deleteSharedProject'
 ] as const);
 
 /** One store operation, as the latch, its log record and the seam name it. */
@@ -504,6 +523,7 @@ export class ManifestStore {
   private readonly journal: RestoreJournal;
   private readonly remoteExecutions: RemoteExecutionJournal;
   private readonly folderPins: RemoteFolderPins;
+  private readonly sharedProjects: SharedProjectsRepository;
   /** Where the file is, for the latch's one fresh check of it (Phase 357). */
   private readonly dbPath: string;
   /** The latch (Phase 357). Null until the connection breaks, then never again. */
@@ -575,6 +595,7 @@ export class ManifestStore {
       this.journal = new RestoreJournal(this.db);
       this.remoteExecutions = new RemoteExecutionJournal(this.db);
       this.folderPins = new RemoteFolderPins(this.db);
+      this.sharedProjects = new SharedProjectsRepository(this.db);
       // Phase 29: retention for removed sessions, BEFORE the attempt prune so
       // the restore attempts orphaned here are swept in the same open.
       this.pruneDiscardedSessions();
@@ -1090,6 +1111,64 @@ export class ManifestStore {
   ): void {
     this.through('setRemoteFolderPin', () =>
       this.folderPins.setRemoteFolderPin(machineId, path, identity, at)
+    );
+  }
+
+  // -------------------------------------------------------------------------
+  // Shared projects — delegated to ./shared-projects-repository.ts (Phase 379,
+  // migration 021). A project his Mac shares as an orchestrator (its hub row,
+  // and the builder key NAMES he chose for it). The repository also keeps a
+  // member role, which no caller writes in Phase 379 (its second fix round
+  // struck D1's member half). Names, never values. This store keeps the record
+  // and reads it back; `src/main/sharing/` decides when one is made or left.
+  // -------------------------------------------------------------------------
+
+  /** Phase 379. Every shared project row in the one shape; a planted row is left out. */
+  listSharedProjects(): SharedProjectRecord[] {
+    return this.through('listSharedProjects', () =>
+      this.sharedProjects.listSharedProjects()
+    );
+  }
+
+  /** Phase 379. One shared project row by its derived id, or undefined. */
+  getSharedProject(id: string): SharedProjectRecord | undefined {
+    return this.through('getSharedProject', () =>
+      this.sharedProjects.getSharedProject(id)
+    );
+  }
+
+  /**
+   * Phase 379. Record a hub row (Make link) or a member row (a role no caller
+   * writes in Phase 379), or bring one up to date, durably. The id is derived
+   * from the row's key, and a later write keeps the first instant and the
+   * chosen key names.
+   */
+  upsertSharedProject(
+    input: SharedProjectInput,
+    at: number = Date.now()
+  ): SharedProjectRecord {
+    return this.through('upsertSharedProject', () =>
+      this.sharedProjects.upsertSharedProject(input, at)
+    );
+  }
+
+  /**
+   * Phase 379. Keep the builder key NAMES he chose for one hub row, durably,
+   * sorted. Undefined when no row has that id; refuses a member row.
+   */
+  setSharedProjectKeyNames(
+    id: string,
+    names: readonly string[]
+  ): SharedProjectRecord | undefined {
+    return this.through('setSharedProjectKeyNames', () =>
+      this.sharedProjects.setSharedProjectKeyNames(id, names)
+    );
+  }
+
+  /** Phase 379. Delete one shared project row by its id, durably. True when one went. */
+  deleteSharedProject(id: string): boolean {
+    return this.through('deleteSharedProject', () =>
+      this.sharedProjects.deleteSharedProject(id)
     );
   }
 

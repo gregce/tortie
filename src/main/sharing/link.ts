@@ -11,7 +11,7 @@
  *
  * ## The grammar, exactly (D18)
  *
- *   tortie://join?v=3&h=<b64u host>&p=<8443|10000>&fp=<43>&dk=<59>&dx=<59>&ps=<22>[&n=<b64u name>]&e=<13 digits>
+ *   tortie://join?v=3&h=<b64u host>&p=<8443|10000>&fp=<43>&dk=<59>&dx=<59>&ps=<22>[&n=<b64u name>][&m=o]&e=<13 digits>
  *
  *   - At most {@link JOIN_LINK_MAX_CHARS} characters as handed, then trimmed of
  *     white space (a pasted link carries a newline).
@@ -24,7 +24,7 @@
  *     (NSDataDetector took a following `?`, `:`, `'`, `&`, `-`, `_`, `*` and
  *     `~`). That is safe only because `e`, thirteen digits, is the LAST key: the
  *     run can only be what follows its digits.
- *   - Every key exactly once, in exactly the grammar's order, `n` optional. A
+ *   - Every key exactly once, in exactly the grammar's order, `n` and `m` optional. A
  *     key the grammar does not name, a key twice or a key out of order refuses
  *     the link whole: the one composer (`joinLinkOf` in
  *     src/main/pocket/invites.ts) writes this order, so no honest link has
@@ -45,6 +45,13 @@
  *     surrogate), because the join sheet draws it beside the From row and a
  *     bidi override could reorder the two. That is exactly the name the
  *     composer will put in a link (`isInviteName`, src/main/pocket/pairing.ts).
+ *   - `m`, when present, is exactly `o`: the link is an ORCHESTRATOR invite's
+ *     (Phase 379, build/p379/SPEC.md D18), and {@link JoinLink.flavor} says
+ *     so. Absent, the link is a Sessions invite's and its keys, their order and
+ *     the reading are Phase 378's byte for byte (row P3). A 0.119.0 Mac refuses
+ *     an `m` link as an unknown key (stated, his Q3 default). The flavor is what
+ *     the LINK says: the second Mac acts on it only once the door also serves
+ *     its first `hold` (D18, `./sessions.ts`).
  *   - `e` is the minute the link ends, epoch milliseconds, thirteen digits,
  *     divisible by 60,000.
  *
@@ -127,8 +134,10 @@ export const JOIN_LINK_NAME_MAX_UNITS = 64;
 export const JOIN_LINK_AHEAD_MS = 24 * 60 * 60_000 + 60_000;
 /** An end this far gone is expired on this Mac: a minute for the two clocks (D28). */
 export const JOIN_LINK_LATE_MS = 60_000;
-/** The keys, in the grammar's order. `n` is the one optional key. */
-export const JOIN_LINK_KEYS: readonly string[] = Object.freeze(['v', 'h', 'p', 'fp', 'dk', 'dx', 'ps', 'n', 'e']);
+/** The keys, in the grammar's order. `n` and (Phase 379, D18) `m` are the optional keys. */
+export const JOIN_LINK_KEYS: readonly string[] = Object.freeze(['v', 'h', 'p', 'fp', 'dk', 'dx', 'ps', 'n', 'm', 'e']);
+/** The one value `m` may hold (Phase 379, D18): an Orchestrator invite's link. */
+const ORCHESTRATOR_MARK = 'o';
 
 const VERSION = '3';
 const MINUTE_MS = 60_000;
@@ -165,6 +174,12 @@ export interface JoinLink {
   readonly from: string;
   /** The minute the link ends, epoch ms. */
   readonly ends: number;
+  /**
+   * PHASE 379 (D18): present, and `orchestrator`, only on a link that carried
+   * `m=o`. ABSENT on every other link, so a Sessions link reads with exactly
+   * Phase 378's fields (row P3).
+   */
+  readonly flavor?: 'orchestrator';
 }
 
 /**
@@ -187,6 +202,7 @@ export type JoinLinkReason =
   | 'dx'
   | 'ps'
   | 'n'
+  | 'm'
   | 'e'
   | 'ahead'
   | 'expired'
@@ -367,7 +383,7 @@ export function parseJoinLink(text: unknown): JoinLinkReading {
     values.set(key, part.slice(eq + 1));
     order.push(key);
   }
-  const expected = JOIN_LINK_KEYS.filter((k) => k !== 'n' || values.has('n'));
+  const expected = JOIN_LINK_KEYS.filter((k) => (k !== 'n' || values.has('n')) && (k !== 'm' || values.has('m')));
   if (order.length !== expected.length || order.some((k, i) => k !== expected[i])) return refused('order');
 
   if (values.get('v') !== VERSION) return refused('v');
@@ -388,6 +404,7 @@ export function parseJoinLink(text: unknown): JoinLinkReading {
     name = projectNameOf(values.get('n'));
     if (name === null) return refused('n');
   }
+  if (values.has('m') && values.get('m') !== ORCHESTRATOR_MARK) return refused('m');
   const ends = minuteOf(values.get('e'));
   if (ends === null) return refused('e');
 
@@ -402,7 +419,8 @@ export function parseJoinLink(text: unknown): JoinLinkReading {
       ps,
       name,
       from: host.split('.')[0] as string,
-      ends
+      ends,
+      ...(values.has('m') ? { flavor: 'orchestrator' as const } : {})
     }
   };
 }

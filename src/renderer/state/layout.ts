@@ -23,17 +23,20 @@
  * useApp.setActiveSession, and the active surface is DERIVED as the surface
  * containing the active session — so ⌘J jumps, quick-create, restore and
  * every existing selection path light the right surface for free.
+ *
+ * Phase 379 (build/p379/SPEC.md D15, D17): a project's sessions are the ones it
+ * LISTS (`sessionInProject`, so the other Mac's sessions of an Orchestrator
+ * project are in this Mac's tab of it), and every order an action reads puts
+ * the team's single surfaces after this Mac's own (`teamLast`), which is the
+ * order the strip and the dock draw. A record is never rewritten for it: the
+ * order is applied where it is read, and a reorder writes the order it drew.
  */
 
 import { create } from 'zustand';
 import { SHARED_MACHINE_PREFIX, isSharedMachineId } from '@shared/shared-projects';
+import { sessionInProject, teamFolderOf } from '@shared/team';
 import type { Project, Session } from '@shared/types';
-import {
-  sameTarget,
-  targetKey,
-  targetOfProject,
-  targetOfSession
-} from '@shared/workspace-target';
+import { targetKey, targetOfProject } from '@shared/workspace-target';
 import { loadLocal, saveLocal, useApp } from './store';
 import {
   leaf,
@@ -298,6 +301,40 @@ export function deriveSurfaces(
   return surfaces;
 }
 
+/**
+ * PHASE 379 (build/p379/SPEC.md D15, D17). THE OTHER MAC'S SINGLE SESSIONS COME
+ * AFTER THIS MAC'S OWN, in every order a person reads or drags.
+ *
+ * A tab on this Mac lists the other Mac's sessions of an Orchestrator project
+ * (`sessionInProject`), and the dock draws them in a section of their own
+ * (../app/TeamSection.tsx) under its own rows. A drag in the dock is measured
+ * against the rows of ITS list and committed as an index into this order
+ * (../app/split/surface-dnd.ts), so the two must agree: with a team session
+ * ahead of a local one in a record, a local row dragged to the foot of the
+ * list landed above the row it was dropped under. So every derivation that a
+ * drag or a selection reads puts the team's single surfaces last, in the order
+ * they had, and the dock's own list is then exactly this order's head. A split
+ * that holds a team session is one of this Mac's surfaces and stays where it
+ * is. A project with no team session is returned exactly as derived.
+ */
+export function teamLast(surfaces: Surface[], teamIds: ReadonlySet<string>): Surface[] {
+  if (teamIds.size === 0) return surfaces;
+  const own: Surface[] = [];
+  const team: Surface[] = [];
+  for (const surf of surfaces) {
+    if (!surf.isGroup && teamIds.has(surf.id)) team.push(surf);
+    else own.push(surf);
+  }
+  return team.length === 0 ? surfaces : [...own, ...team];
+}
+
+/** The ids of the team sessions among a project's sessions (D15). */
+export function teamIdsOf(sessions: readonly Session[]): Set<string> {
+  const ids = new Set<string>();
+  for (const s of sessions) if (teamFolderOf(s) !== null) ids.add(s.id);
+  return ids;
+}
+
 /** The surface containing a session id (defaults to the last surface). */
 export function surfaceOf(
   surfaces: Surface[],
@@ -326,15 +363,18 @@ export function focusedLeafOf(
   return surface.leafIds[0] ?? '';
 }
 
-/** Convenience: derived surfaces for the store's current state. */
+/**
+ * Convenience: derived surfaces for the store's current state, in the order the
+ * strip and the dock draw them (Phase 379: the team's singles last).
+ */
 function currentSurfaces(
   state: LayoutState,
   projectPath: string,
   sessions: Session[]
 ): Surface[] {
-  return deriveSurfaces(
-    state.layouts[layoutKeyOf(projectPath)],
-    sessions.map((x) => x.id)
+  return teamLast(
+    deriveSurfaces(state.layouts[layoutKeyOf(projectPath)], sessions.map((x) => x.id)),
+    teamIdsOf(sessions)
   );
 }
 
@@ -419,12 +459,19 @@ export const useLayout = create<LayoutState>((set, get) => {
    * PHASE 90.3 made this compare the PAIR. A bare path comparison put a session
    * on another machine into the layout of a tab on this Mac whenever the two
    * folders happened to have the same path.
+   *
+   * PHASE 379 (build/p379/SPEC.md D15). The pair, or a team session in its
+   * local tab: `sessionInProject`, the one rule the dock, the strip and the
+   * region list by (../app/surfaces.ts). So the other Mac's sessions of an
+   * Orchestrator project order, split and pop out in this Mac's tab of it as
+   * the surfaces that draw them do, and a record never disagrees with the
+   * surfaces derived beside it.
    */
   const projectSessions = (projectPath: string): Session[] => {
     const target = targetOfLayoutKey(projectPath);
     return useApp
       .getState()
-      .sessions.filter((x) => sameTarget(targetOfSession(x), target));
+      .sessions.filter((x) => sessionInProject(x, target));
   };
 
   return {
@@ -492,7 +539,11 @@ export const useLayout = create<LayoutState>((set, get) => {
       const next = [...surfaces];
       const moved = next.splice(from, 1);
       next.splice(target, 0, ...moved);
-      write(projectPath, toLayoutState(next, prev));
+      // Phase 379: the order written is the order drawn, the team's singles
+      // last; a move that draws the same order writes nothing.
+      const ordered = teamLast(next, teamIdsOf(sessions));
+      if (ordered.every((surf, i) => surf.id === surfaces[i]?.id)) return;
+      write(projectPath, toLayoutState(ordered, prev));
     },
 
     splitWith(projectPath, targetLeafId, edge, draggedId) {

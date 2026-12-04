@@ -807,7 +807,7 @@ const PIPED_GATE_FLOOR = 18;
 
 // A row is the most bytes one run of the gate wrote, stdout and stderr together, under its harness.
 const PIPED_MEASURED = [
-  ['build/p313/hostile-client.mjs', 42_917, 'ablation:p313 A4s, 02739f4d'],
+  ['build/p313/hostile-client.mjs', 46_479, 'green, direct, 409 arms, Phase 379 (44,794 at 68e59e0b; a red run drops the 3,349-byte PASS paragraph)'],
   ['build/conformance-machines.mjs', 38_890, 'green, direct, 02739f4d (red 38,790, ablation:p340 a010a, d87d414c)'],
   ['build/conformance-ios.mjs', 38_488, '--json green, direct, 02739f4d (red 38,369, ablation:p316 a1, d87d414c)'],
   ['build/p293/conformance-manager.mjs', 13_089, 'ablation:p293 arm 1, d87d414c'],

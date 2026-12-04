@@ -165,13 +165,17 @@ async function startDoor(
   door = createDoorListener((message) => {
     messages.push(message);
     if (message.kind === 'request') {
-      requests.push(message.request);
+      // Phase 379: the door hands main a DoorForwarded. A door started with no
+      // peer set forwards no peer request (D11, row L1), so each one here is a
+      // phone's; the assertion only names that, and changes nothing at run time.
+      const request = message.request as DoorRequest;
+      requests.push(request);
       const answer =
         options.answer === undefined
-          ? message.request.route === 'pair'
+          ? request.route === 'pair'
             ? { status: 200 as const, body: '{"state":"pending"}' }
             : { status: 200 as const, body: '{"ok":true}' }
-          : options.answer(message.request);
+          : options.answer(request);
       if (answer !== null) {
         setImmediate(() => door?.receive({ kind: 'answer', id: message.id, ...answer }));
       }

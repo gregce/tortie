@@ -147,6 +147,17 @@ describe('openSettingsWindow opens no window into a quitting app (Phase 362, D9)
     expect(win.focuses).toBe(1);
   });
 
+  it('Phase 379’s fix round (lens C): a press may name Launch defaults, and only the closed words are a section', () => {
+    expect(settings.settingsSectionOf('launch-defaults')).toBe('launch-defaults');
+    expect(settings.settingsSectionOf('phone')).toBe('phone');
+    for (const raw of ['general', 'Launch-defaults', '#launch-defaults', 'launch-defaults ', '', null, undefined, 1, {}]) {
+      expect(settings.settingsSectionOf(raw)).toBeUndefined();
+    }
+    settings.openSettingsWindow(settings.settingsSectionOf('launch-defaults'));
+    expect(h.constructed).toHaveLength(1);
+    expect(JSON.stringify(h.constructed[0]!.loads[0])).toContain('launch-defaults');
+  });
+
   it('a Settings window torn down before the quit is not up: quitting, nothing new is made', () => {
     settings.openSettingsWindow();
     h.constructed[0]!.destroyed = true;

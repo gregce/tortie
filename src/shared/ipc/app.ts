@@ -410,6 +410,15 @@ import type {
 } from '../settings';
 import type { LaunchableAgentId } from '../types';
 
+/**
+ * The Settings pages a press may open Settings straight at: Phase 316.1's
+ * `phone` (the menu's Pair a Phone…) and, since Phase 379's fix round,
+ * `launch-defaults` (the setup sheet's Open Launch defaults, which opened
+ * Settings on its last page). Main takes only these words
+ * (`settingsSectionOf`, src/main/settings/window.ts).
+ */
+export type SettingsOpenSection = 'phone' | 'launch-defaults';
+
 /** Main → renderers (ALL windows): the persisted settings changed. */
 export const EVT_SETTINGS_CHANGED = 'settings:changed' as const;
 
@@ -434,8 +443,13 @@ export interface SettingsInvokeChannelMap {
   'settings:get': { req: []; res: GmuxSettings };
   /** Shallow patch; resolves the full post-patch settings. */
   'settings:set': { req: [patch: GmuxSettingsPatch]; res: GmuxSettings };
-  /** Open/focus the single-instance Settings window. */
-  'settings:openWindow': { req: []; res: void };
+  /**
+   * Open/focus the single-instance Settings window. Since Phase 379's fix
+   * round it may name the one page a press sends a person to
+   * ({@link SettingsOpenSection}); main takes only those words, anything else
+   * opens Settings where it was.
+   */
+  'settings:openWindow': { req: [section?: SettingsOpenSection]; res: void };
   /** Launch-flag preset catalogs per launchable agent (static per build). */
   'agents:flagPresets': { req: []; res: AgentFlagCatalogs };
   /**
@@ -496,10 +510,11 @@ export interface SettingsInvokeChannelMap {
  * that has no preload at all.
  */
 export interface GmuxSettingsExtras {
+  // (Phase 379's fix round: `openSettings` may name a page, {@link SettingsOpenSection}.)
   settingsGet(): Promise<GmuxSettings>;
   settingsSet(patch: GmuxSettingsPatch): Promise<GmuxSettings>;
-  /** Open/focus the Settings window (activity-bar gear; menu uses main). */
-  openSettings(): Promise<void>;
+  /** Open/focus the Settings window (activity-bar gear; menu uses main), at a named page or where it was. */
+  openSettings(section?: SettingsOpenSection): Promise<void>;
   agentFlagPresets(): Promise<AgentFlagCatalogs>;
   /**
    * The login shell's exported variable NAMES, filtered to the ones this list

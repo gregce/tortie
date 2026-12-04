@@ -31,9 +31,20 @@
  * {@link SharedSessionPage}, its held name and its reply offer alone. A read or
  * write that could not reach the owner answers `null` (a read) or a refusal (a
  * write), and the client never retries a write (D29).
+ *
+ * PHASE 379 APPENDS ORCHESTRATOR (build/p379/SPEC.md §7.1), and moves nothing a
+ * Sessions share reads: `sharing:proposeShare` gains an optional flavor, four
+ * answers gain optional fields at their ends (absent means `sessions`), and
+ * thirteen channels and three events are added after Phase 378's. On his Mac:
+ * the team, the builder key names and Send keys, the write marks. On the second
+ * Mac: the setup, Start, Review and its two Accepts, and You give. The same two
+ * refusals bind them: no answer carries a link, a key's value, a secret or a
+ * sealed blob, and a press that records names what the person READ (the rules
+ * version, the key names, the give line), so the record is over what the sheet
+ * showed (refusal 8).
  */
 
-import type { SharedLevel } from '../shared-projects';
+import type { SharedFlavor, SharedLevel } from '../shared-projects';
 import type {
   PocketKeyItem,
   PocketReplyOffer,
@@ -43,7 +54,7 @@ import type {
   PocketWriteAnswer
 } from './pocket';
 
-export type { SharedLevel } from '../shared-projects';
+export type { SharedFlavor, SharedLevel } from '../shared-projects';
 
 /** A Mac that joined one of his folders by a link (D11, D45). */
 export interface SharedJoinedMac {
@@ -58,6 +69,18 @@ export interface SharedJoinedMac {
   level: SharedLevel;
   /** Epoch ms of the join, kept on disk (D11). */
   joinedAt: number;
+  /**
+   * APPENDED (Phase 379, D13). What the invite it joined by shared; absent
+   * means `sessions`, so a Mac a build before this one listed reads as a
+   * Sessions join and never wider.
+   */
+  flavor?: SharedFlavor;
+  /**
+   * APPENDED (Phase 379, D28). How many builder keys were last sealed to it,
+   * null before the first Send keys, absent for a Sessions Mac. A count, never
+   * a name or a value.
+   */
+  keysSent?: number | null;
 }
 
 /** An invite he made and nobody has used yet. Never its secret (D7). */
@@ -67,6 +90,30 @@ export interface SharedOpenInvite {
   name: string;
   /** The epoch minute the link stops working (ms). */
   end: number;
+  /**
+   * APPENDED (Phase 379, D13; the integrator). `orchestrator` on an
+   * Orchestrator invite's link, read from its stored routes; absent on a
+   * Sessions invite, whose row is the parent's key for key.
+   */
+  flavor?: SharedFlavor;
+}
+
+/**
+ * APPENDED (Phase 379, D6; the integrator). One Orchestrator folder's Shared
+ * folder line: null while its folder is made and its rules read, else ONE
+ * sentence from main (the folder refused on this Mac, or the rules file that
+ * stopped a version, by its path and reason).
+ */
+export interface SharedFolderLine {
+  folder: string;
+  line: string | null;
+  /**
+   * APPENDED (Phase 379's fix round, lens C): present, and true, while main is
+   * still making this folder's hub and folder after his press, so the share
+   * sheet draws the Shared folder row running until it is made, never `made`
+   * before. Absent once made or refused.
+   */
+  making?: true;
 }
 
 /** What Settings, Shared Projects and the Shared with section draw on his Mac. */
@@ -77,6 +124,12 @@ export interface SharedOwnerStatus {
   reachable: string | null;
   macs: SharedJoinedMac[];
   invites: SharedOpenInvite[];
+  /**
+   * APPENDED (Phase 379, D6; the integrator). One line per folder an
+   * Orchestrator invite or Mac names; absent while there is none, so a status
+   * with no Orchestrator share is the parent's key for key.
+   */
+  folders?: SharedFolderLine[];
 }
 
 /**
@@ -92,6 +145,14 @@ export interface SharedShareDraft {
   name: string;
   folder: string;
   refusal: string | null;
+  /** APPENDED (Phase 379, D13). The flavor the line was composed for; absent means `sessions`. */
+  flavor?: SharedFlavor;
+  /**
+   * APPENDED (Phase 379, D6, D13). The sheet's Shared folder line, an
+   * Orchestrator draft's alone (`made`, or the file the rules could not take
+   * and why); null or absent for a Sessions draft.
+   */
+  folderLine?: string | null;
 }
 
 /** His press on Make link (D5). `link` is the ONE answer that carries a secret (D7). */
@@ -114,6 +175,19 @@ export interface SharedArrival {
   from: string;
   ends: number;
   refusal: string | null;
+  /**
+   * APPENDED (Phase 379, D18). `orchestrator` exactly when the link carried
+   * `m=o`; absent means `sessions`. The join sheet draws You get, You give and
+   * Into for an Orchestrator link alone.
+   */
+  flavor?: SharedFlavor;
+  /**
+   * APPENDED (Phase 379, D18). The folder the code will be cloned into
+   * (`~/<name>`, the first free `~/<name>-<n>`, or an existing clone of the
+   * share's remote), as the Into row draws it; null or absent for a Sessions
+   * link.
+   */
+  into?: string | null;
 }
 
 /** A project this Mac joined (D30). */
@@ -131,6 +205,17 @@ export interface SharedJoin {
   answering: boolean;
   /** The level the owner's last sessions answer said, null before one (D31). */
   level: SharedLevel | null;
+  /**
+   * APPENDED (Phase 379, D18). `orchestrator` only when the link said `m=o`
+   * AND the owner's door served this Mac's first hold; absent means `sessions`.
+   */
+  flavor?: SharedFlavor;
+  /**
+   * APPENDED (Phase 379, D29). What THIS Mac gives his Mac back through the way
+   * back: `read` from the join, `read-write` only after the second person's
+   * confirmation; null or absent for a Sessions join, which gives nothing.
+   */
+  give?: SharedLevel | null;
 }
 
 /**
@@ -171,6 +256,140 @@ export interface SharedJoinProgress {
   refusal: string | null;
 }
 
+// ---------------------------------------------------------------------------
+// PHASE 379 — Orchestrator (build/p379/SPEC.md §7.1). Appended; nothing above
+// moves but the optional fields at the ends of four answers.
+//
+// WHAT NEVER CROSSES THIS BRIDGE, STILL. A builder key's VALUE never reaches
+// the renderer, in either direction: the renderer chooses NAMES
+// (`setKeyNames`), main reads the values from his login shell at his press on
+// Send keys, seals them and answers counts and one sentence (D24). No answer
+// below carries a link, a key, a secret or a sealed blob, so Phase 378's rule
+// that exactly one answer carries a link (`conformance:pocket` SP3) still
+// reads `sharing:confirmShare` alone.
+// ---------------------------------------------------------------------------
+
+/**
+ * One phase a Mac holds, as the team section draws it (D16, D17). `member` is
+ * 12 hex derived from the holder's signing key; `label` is THIS Mac's own name
+ * for that member (a joined device's stored label on his Mac, the join's From
+ * on the second Mac), never a file's; `you` is true for this Mac's own claim,
+ * which the badge draws in its quiet form. `since` is the hub's clock at the
+ * take (epoch ms).
+ */
+export interface SharedTeamClaim {
+  key: string;
+  stage: string;
+  member: string;
+  label: string;
+  you: boolean;
+  since: number;
+}
+
+/**
+ * The team of one Orchestrator folder (D16), read by main from the tree it
+ * last materialized and pushed per folder. It writes nothing: no surface that
+ * draws it can take, free or note.
+ */
+export interface SharedTeam {
+  /** This Mac's folder of the project. */
+  folder: string;
+  other: { member: string; label: string; answering: boolean };
+  /** The release claim excluded. */
+  claims: SharedTeamClaim[];
+  release: SharedTeamClaim | null;
+  /** The other Mac's, his Mac only. */
+  setup: { step: 'folder' | 'code' | 'keys' | 'ready'; percent: number | null } | null;
+  /** Epoch ms the state was last known current: the `, as of HH:MM` the release row adds while the other Mac does not answer (D17). */
+  asOf: number;
+  /** State files that did not parse, each dropped whole, with a reason word. */
+  dropped: { path: string; reason: string }[];
+}
+
+/** Where one row of the setup sheet stands (D19). */
+export type SharedSetupState = 'next' | 'running' | 'done' | 'failed';
+
+/**
+ * One of the setup sheet's six rows (D19), kept in the join record so it
+ * survives a relaunch. `detail` is the row's right-hand words, `percent` the
+ * bar's (null for no bar), `sub` the line under it (null for none).
+ */
+export interface SharedSetupRow {
+  id: 'joined' | 'folder' | 'remote' | 'code' | 'keys' | 'claude';
+  state: SharedSetupState;
+  label: string;
+  detail: string;
+  percent: number | null;
+  sub: string | null;
+}
+
+/**
+ * The second Mac's setup of one Orchestrator join (D19, D20). `ready` is
+ * Start's enablement; `started` is true once Start made the orchestrator;
+ * `refusal` is Start's one sentence when it was refused, null otherwise.
+ */
+export interface SharedSetup {
+  joinId: string;
+  name: string;
+  from: string;
+  folder: string;
+  rows: SharedSetupRow[];
+  ready: boolean;
+  started: boolean;
+  refusal: string | null;
+}
+
+/**
+ * What Review shows before Accept (D20, D21): the pending rules version and
+ * each file it changes, whole (`before` null for a new file, `after` null for a
+ * deleted one), and the key names when a release's name set is new, null when
+ * no names wait.
+ */
+export interface SharedRulesReview {
+  joinId: string;
+  from: string;
+  version: string;
+  files: { path: string; before: string | null; after: string | null }[];
+  keyNames: string[] | null;
+}
+
+/**
+ * Builder keys of one Orchestrator project on his Mac (D23, D28): the NAMES he
+ * chose, how many names his login shell offers that both rules allow, and to
+ * how many Macs the keys were sent. Never a value.
+ */
+export interface SharedKeysState {
+  chosen: string[];
+  offered: number;
+  sentTo: number;
+}
+
+/** His press on Send keys (D24, D28): counts and the notice's one sentence. Never a name or a value. */
+export interface SharedSendKeysResult {
+  sent: number;
+  failed: number;
+  sentence: string;
+}
+
+/**
+ * The second person's press on Start (D20). `sentence` is the refusal when
+ * `ok` is false; `openLaunchDefaults` is true when the refusal is the missing
+ * sealed Skip all permissions default, so the sheet draws Open Launch defaults.
+ */
+export interface SharedStartResult {
+  ok: boolean;
+  sessionId: string | null;
+  sentence: string | null;
+  openLaunchDefaults: boolean;
+}
+
+/** What waits for Review on the second Mac (D21): a changed rule, and how many new key names. */
+export interface SharedReviewPending {
+  joinId: string;
+  rules: boolean;
+  keys: number;
+}
+
 /**
  * The `sharing:*` invoke channels, as the INTERFACE the facade joins into
  * `GmuxInvokeChannelMap` (the closure tests in src/shared/__tests__/ read every
@@ -181,8 +400,11 @@ export interface SharingInvokeChannelMap {
   // ---- On the Mac that owns the sessions (delegated to `PocketSharingPort`) ----
   /** Everything Settings, Shared Projects and the Shared with section draw. Reads only. */
   'sharing:status': { req: []; res: SharedOwnerStatus };
-  /** The share sheet's line for a folder. Mints a secret into memory only; nothing is written (D5). */
-  'sharing:proposeShare': { req: [folder: string]; res: SharedShareDraft };
+  /**
+   * The share sheet's line for a folder. Mints a secret into memory only; nothing is written (D5).
+   * Phase 379 (D13): `flavor` is the sheet's Mode; absent means `sessions`, whose line is byte for byte the parent's.
+   */
+  'sharing:proposeShare': { req: [folder: string, flavor?: SharedFlavor]; res: SharedShareDraft };
   /** His press on Make link: the record, then the store; answers the link once (D5, D7). */
   'sharing:confirmShare': {
     req: [input: { draft: string; linesRead: string[]; hashRead: string }];
@@ -261,6 +483,40 @@ export interface SharingInvokeChannelMap {
     req: [input: { sessionId: string; question: string; mark: string; marker: string }];
     res: PocketWriteAnswer;
   };
+
+  // ---- Phase 379, Orchestrator (build/p379/SPEC.md §7.1). Appended. ----
+  /** The team of the Orchestrator folder `folder` names on this Mac (D16), or null when it has none. Reads only. */
+  'sharing:team': { req: [folder: string]; res: SharedTeam | null };
+  /** His Mac: the builder key NAMES chosen for a folder, and what his login shell offers (D23). Never a value. */
+  'sharing:keyNames': { req: [folder: string]; res: SharedKeysState };
+  /** His Mac: replace the chosen names. Each held to `envPassthroughRefusal` and `receivedKeyNameRefusal` in main (D23). */
+  'sharing:setKeyNames': { req: [input: { folder: string; names: string[] }]; res: SharedKeysState };
+  /** His press on Send keys for one joined Mac: read, seal and keep a new generation (D24, D28). */
+  'sharing:sendKeys': { req: [device: string]; res: SharedSendKeysResult };
+  /** The write marks main holds in memory, read at hydration beside `sharing:status` (D37). */
+  'sharing:writeMarks': { req: []; res: SharedWroteMark[] };
+  /** The second Mac: one join's setup, its six rows (D19), or null for a join that is not an Orchestrator. */
+  'sharing:setup': { req: [joinId: string]; res: SharedSetup | null };
+  /**
+   * The second person's press on Start (D20): the rules version and the key names they READ are named, so
+   * the record is over what was on the sheet (refusal 8). Creates at most one session.
+   */
+  'sharing:start': {
+    req: [input: { joinId: string; versionRead: string; namesRead: string[] }];
+    res: SharedStartResult;
+  };
+  /** What Review shows (D20, D21): the pending rules files whole and any new key names; null when nothing waits. */
+  'sharing:review': { req: [joinId: string]; res: SharedRulesReview | null };
+  /** Accept a changed rule: the record over the version READ, then the files (D21). */
+  'sharing:acceptRules': { req: [input: { joinId: string; versionRead: string }]; res: SharedSetup | null };
+  /** Accept a release's new key names: the record over the names READ (D21). */
+  'sharing:acceptKeys': { req: [input: { joinId: string; namesRead: string[] }]; res: SharedSetup | null };
+  /** The second Mac: the line You give's raise would record (D29), or null for a join with no way back. */
+  'sharing:proposeGive': { req: [joinId: string]; res: { line: string } | null };
+  /** The second person's Allow on that line: the record over the line READ, then the join's level (D29). */
+  'sharing:confirmGive': { req: [input: { joinId: string; lineRead: string }]; res: SharedJoin[] };
+  /** Lower You give to Read: a narrowing, no press beyond this one (D29). */
+  'sharing:lowerGive': { req: [joinId: string]; res: SharedJoin[] };
 }
 
 /** The `sharing:*` channels under the spec's own name (build/p378/SPEC.md §6.1). */
@@ -276,6 +532,36 @@ export const EVT_SHARING_ARRIVAL = 'sharing:arrival' as const; // []  (pull with
 export const EVT_SHARING_JOINED = 'sharing:joined' as const; // [joined: { device: string; label: string; name: string }]
 export const EVT_SHARING_WROTE = 'sharing:wrote' as const; // [wrote: { sessionId: string; label: string; at: number }]
 export const EVT_SHARING_JOINS = 'sharing:joins' as const; // [joins: SharedJoin[]]
+// Phase 379 (build/p379/SPEC.md §7.1). Each shares its name with an invoke
+// channel, as `sharing:joins` already does: an invoke and an event are two
+// namespaces to Electron, and the event says that what the channel reads moved
+// (the team and the setup whole; for Review, what waits, which the channel then
+// reads whole).
+export const EVT_SHARING_TEAM = 'sharing:team' as const; // [team: SharedTeam]
+export const EVT_SHARING_SETUP = 'sharing:setup' as const; // [setup: SharedSetup]
+export const EVT_SHARING_REVIEW = 'sharing:review' as const; // [pending: SharedReviewPending]
+// Phase 379's fix round (lens C), appended. `started`: Start made a session,
+// in whichever window it was pressed, so the main window opens it.
+// `takenBack`: a shared folder could not be made, so its link was taken back,
+// which the main window says as a notice whether or not the sheet is open.
+export const EVT_SHARING_STARTED = 'sharing:started' as const; // [started: SharedStarted]
+export const EVT_SHARING_TAKEN_BACK = 'sharing:takenBack' as const; // [takenBack: SharedTakenBack]
+
+/** Start made the orchestrator session of a join (the fix round): the main window opens it. */
+export interface SharedStarted {
+  joinId: string;
+  sessionId: string;
+}
+
+/**
+ * A link main took back because its shared folder could not be made (the fix
+ * round): the notice's facts. Why it was not made is the share sheet's Shared
+ * folder line the next time he shares the folder.
+ */
+export interface SharedTakenBack {
+  name: string;
+  folder: string;
+}
 
 /** A Mac joined one of his folders: the notice's one fact (D14). */
 export interface SharedJoinedNotice {
@@ -298,6 +584,13 @@ export interface SharingEventPayloadMap {
   'sharing:joined': [joined: SharedJoinedNotice];
   'sharing:wrote': [wrote: SharedWroteMark];
   'sharing:joins': [joins: SharedJoin[]];
+  // Phase 379, appended.
+  'sharing:team': [team: SharedTeam];
+  'sharing:setup': [setup: SharedSetup];
+  'sharing:review': [pending: SharedReviewPending];
+  // Phase 379's fix round, appended.
+  'sharing:started': [started: SharedStarted];
+  'sharing:takenBack': [takenBack: SharedTakenBack];
 }
 
 /**
@@ -307,7 +600,7 @@ export interface SharingEventPayloadMap {
 export interface GmuxSharingExtras {
   sharing: {
     status(): Promise<SharedOwnerStatus>;
-    proposeShare(folder: string): Promise<SharedShareDraft>;
+    proposeShare(folder: string, flavor?: SharedFlavor): Promise<SharedShareDraft>;
     confirmShare(input: { draft: string; linesRead: string[]; hashRead: string }): Promise<SharedShareResult>;
     cancelInvite(invite: string): Promise<SharedOwnerStatus>;
     copyInviteLink(invite: string): Promise<boolean>;
@@ -341,5 +634,25 @@ export interface GmuxSharingExtras {
     onJoined(cb: (joined: SharedJoinedNotice) => void): () => void;
     onWrote(cb: (wrote: SharedWroteMark) => void): () => void;
     onJoins(cb: (joins: SharedJoin[]) => void): () => void;
+    // Phase 379, Orchestrator (build/p379/SPEC.md §7.1), appended.
+    team(folder: string): Promise<SharedTeam | null>;
+    keyNames(folder: string): Promise<SharedKeysState>;
+    setKeyNames(input: { folder: string; names: string[] }): Promise<SharedKeysState>;
+    sendKeys(device: string): Promise<SharedSendKeysResult>;
+    writeMarks(): Promise<SharedWroteMark[]>;
+    setup(joinId: string): Promise<SharedSetup | null>;
+    start(input: { joinId: string; versionRead: string; namesRead: string[] }): Promise<SharedStartResult>;
+    review(joinId: string): Promise<SharedRulesReview | null>;
+    acceptRules(input: { joinId: string; versionRead: string }): Promise<SharedSetup | null>;
+    acceptKeys(input: { joinId: string; namesRead: string[] }): Promise<SharedSetup | null>;
+    proposeGive(joinId: string): Promise<{ line: string } | null>;
+    confirmGive(input: { joinId: string; lineRead: string }): Promise<SharedJoin[]>;
+    lowerGive(joinId: string): Promise<SharedJoin[]>;
+    onTeam(cb: (team: SharedTeam) => void): () => void;
+    onSetup(cb: (setup: SharedSetup) => void): () => void;
+    onReview(cb: (pending: SharedReviewPending) => void): () => void;
+    // Phase 379's fix round (lens C), appended.
+    onStarted(cb: (started: SharedStarted) => void): () => void;
+    onTakenBack(cb: (takenBack: SharedTakenBack) => void): () => void;
   };
 }

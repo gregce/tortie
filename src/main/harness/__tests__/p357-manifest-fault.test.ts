@@ -155,7 +155,8 @@ describe('parseManifestFaultFile drops a file whole', () => {
   });
 
   it('takes every operation the store names but close', () => {
-    expect(MANIFEST_OPERATIONS.length).toBe(48);
+    // Phase 379 added the five shared-projects members (build/p379/SPEC.md D1): 48 + 5.
+    expect(MANIFEST_OPERATIONS.length).toBe(53);
     for (const operation of MANIFEST_OPERATIONS) {
       const read = parseManifestFaultFile(JSON.stringify({ seq: 3, fail: { operation, code: 'SQLITE_CORRUPT' } }));
       if (operation === 'close') {

@@ -416,6 +416,40 @@
  * nothing left too, so the unconditional forget is planted beside it) and
  * `L5s` (the phone's start is handed the core without the shared sessions).
  *
+ * PHASE 379 ADDED TWENTY-FOUR (build/p379/SPEC.md §9.2, §9.3), 933 entries
+ * in all, and its FIX ROUND two more, 935 (`PR3c`, an answered peer POST
+ * refused by refusal 7; `WB7a`, a raw screen sentence passed on from the
+ * second Mac; each with `alsoRed: ['orchestrator']`), at the end of the
+ * table, for a Mac that joins as an orchestrator:
+ * `PR1a` to `PR10a`, at least one per PR rule and the SPEC's own §9.3 list (a
+ * peer id appended to the contract's route ids and a fifth peer route, a
+ * phone served the peer routes, an await before the peer answer's return and
+ * the device check dropped, peer requests handed to the phone's handler, a
+ * peer route forwarded with an empty set and no body cap, a lowering that
+ * drops the peer routes, an Orchestrator invite with the read list alone, a
+ * hold of 16 s, the door importing the keys module, the forward binding on
+ * the way back), `WB1a` to `WB6a` one per WB rule (the way back's window
+ * open, a pair ask let through, a listen in the way-back door, no wait bound
+ * and a wait of ten seconds, a raw name passed on, fresh facts handed to the
+ * way back), and `DS1m`, `DS3m`, `DS6m` and `DS9m`, one per clause the phase
+ * moved in an older rule (a level's list kept beside the way back's served
+ * set, a second scope in the way-back door, the dispatch handing phone
+ * requests to the peer handler, his side of the way back naming the device
+ * writes). One more driven check joined, `orchestrator`, the phase's
+ * door, listener, host, way-back and registrar vitest files in the clone, this
+ * harness's own tag as `unit` is; an arm whose edit is a §9.1 row's must
+ * redden it too, so fifteen arms carry `alsoRed: ['orchestrator']` (each was
+ * measured reddening it). The other nine are read by their gate rule alone,
+ * because no vitest row can see their edit: an await before the return
+ * (`PR3a`), an import (`PR9a`), the window answering true (`WB1a`), the
+ * hand-over clause, whose write the vitest's clock still settles by its timer
+ * (`WB4a`), a constant the vitest reads by name (`WB4b`, which asks the gate
+ * alone), and the four moved clauses (`DS6m` also reddens `PR4`, its
+ * `alsoRed`). One arm was RE-ANCHORED on a line the phase rewrote, keeping
+ * its intent and its rule: `D4e` (the host's deps go on past onResume now, the
+ * peer port and the orchestrator port after it, so its names dep rides the
+ * onResume line).
+ *
  * An ablation that leaves the check green is a hole in the check. An ablation
  * that reddens only rules OTHER than its own is a finding about the check
  * rather than about the build, and it is printed as one.
@@ -488,6 +522,7 @@
  *   P313_ONLY=SP1a,SP1b,SP2a,SP2b,SP2c,SP3a,SP3b,SP3c,SP3d,SP4a,SP4b,SP5a,SP5b,SP5c,SP6a,SP6b,SP7a,SP7b,SP7c,SP8a,SP9a,SP10a,SP10b node build/ablation-p313.mjs  Phase 378's SP arms
  *   P313_ONLY=A12a,A12b,A12c,A12d,A12e,A12f,A12g,A12h,A12i,A12j,A12k,A12l node build/ablation-p313.mjs  D9's twelve widenings
  *   P313_ONLY=A3,AR8i,AR10a,AR10b,AR10c,L5s node build/ablation-p313.mjs  the six Phase 378 re-anchored
+ *   P313_ONLY=PR1a,PR1b,PR2a,PR3a,PR3b,PR4a,PR5a,PR5b,PR6a,PR7a,PR8a,PR9a,PR10a,WB1a,WB2a,WB3a,WB4a,WB4b,WB5a,WB6a,DS3m,DS6m,DS9m,D4e node build/ablation-p313.mjs  Phase 379's twenty-three and the one it re-anchored
  *   P313_ALLOW_RED_BASE=1 node build/ablation-p313.mjs
  *   P313_SCRATCH=/private/var/tmp/<dir> node build/ablation-p313.mjs  the clone under that directory
  */
@@ -594,6 +629,11 @@ const DEVICE_WRITES = 'src/main/pocket/device-writes.ts';
 const INVITES = 'src/main/pocket/invites.ts';
 const DOOR_CRYPTO = 'src/main/pocket/door-crypto.ts';
 const SHARING_CONTRACT = 'src/shared/ipc/sharing.ts';
+// PHASE 379: the peer handler, the way back on both Macs, and the wiring that
+// hands the way back the door's own facts and writes.
+const PEER_SERVER = 'src/main/pocket/peer-server.ts';
+const WAYBACK_DOOR = 'src/main/sharing/wayback-door.ts';
+const WAYBACK_CLIENT = 'src/main/sharing/wayback-client.ts';
 
 /**
  * The checks this harness runs inside the clone, in order. Each prints its
@@ -654,7 +694,12 @@ const CHECKS = [
   // over the invite, the door's host and the listener, DRIVEN in the clone,
   // for the arms whose edit is a row's "red without it" (A1 to A18, P1 and H1
   // to H7, L1 to L3). `[p313 shares]` is this harness's own tag, as `unit` is.
-  ['shares', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p378-invite.test.ts', 'src/main/pocket/__tests__/p378-door.test.ts', 'src/main/pocket/door/__tests__/p378-listener.test.ts'], { tag: 'shares', relative: true }]
+  ['shares', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p378-invite.test.ts', 'src/main/pocket/__tests__/p378-door.test.ts', 'src/main/pocket/door/__tests__/p378-listener.test.ts'], { tag: 'shares', relative: true }],
+  // PHASE 379 (build/p379/SPEC.md §9.1, §9.3): the phase's door, listener,
+  // host, way-back and registrar files, DRIVEN in the clone, for the arms whose
+  // edit is a §9.1 row's "red without it" (R1 to R12, L1 to L4, O1 to O9, W1 to
+  // W14, I1 to I4). `[p313 orchestrator]` is this harness's own tag, as `unit` is.
+  ['orchestrator', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p379-door.test.ts', 'src/main/pocket/door/__tests__/p379-peer-listener.test.ts', 'src/main/pocket/__tests__/p379-host.test.ts', 'src/main/sharing/__tests__/p379-wayback.test.ts', 'src/main/sharing/__tests__/p379-registrar.test.ts'], { tag: 'orchestrator', relative: true }]
 ];
 
 /**
@@ -1998,8 +2043,11 @@ const ABLATIONS = [
     name: 'production hands the host its own name deps',
     why: 'only a development build’s GMUX_POCKET_NAME_SERVERS may point the check at anything but the real zone servers, and only at loopback.',
     file: CAPABILITIES,
-    from: '    onResume: (cb) => wakes.onResume(() => cb())\n  });',
-    to: '    onResume: (cb) => wakes.onResume(() => cb()),\n    names: undefined\n  });',
+    // RE-ANCHORED BY PHASE 379: the host's deps now go on past onResume (the
+    // peer port and the orchestrator port follow it), so the plant rides the
+    // onResume line and keeps its intent, a names dep handed by production.
+    from: '    onResume: (cb) => wakes.onResume(() => cb()),\n',
+    to: '    onResume: (cb) => wakes.onResume(() => cb()),\n    names: undefined,\n',
     needs: ['gate']
   },
   // PHASE 332.1 (build/p3321/SPEC.md §8.2): the one clock the sheet's progress
@@ -10253,6 +10301,294 @@ const ABLATIONS = [
     from: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];",
     to: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], scope.invite];",
     needs: ['gate', 'shares']
+  },
+  // -------------------------------------------------------------------------
+  // PHASE 379 (build/p379/SPEC.md §9.2, §9.3): a Mac that joined as an
+  // orchestrator. At least one arm per PR and WB rule, the SPEC's own list
+  // first, each red on the rule that owns it; an arm whose edit is a §9.1 row's
+  // "red without it" reddens `orchestrator` too, the phase's five vitest files
+  // in the clone. Then one arm for each clause the phase MOVED in an older rule
+  // (DS3, DS6, DS9), so the room it made them is shown to hold no more.
+  // -------------------------------------------------------------------------
+  {
+    n: 'PR1a',
+    rule: 'PR1',
+    alsoRed: ['orchestrator'],
+    name: 'a peer id appended to the contract’s route ids',
+    why: 'D11, §0.1 item 4: a route id of the phone’s contract is proposed to every person’s Phone page and served to every phone once allowed; a peer route there is a phone route nobody agreed to.',
+    file: SHARED,
+    from: "  'rename'\n] as const;\n\nexport type PocketRouteId = (typeof POCKET_ROUTE_IDS)[number];",
+    to: "  'rename',\n  'hold'\n] as const;\n\nexport type PocketRouteId = (typeof POCKET_ROUTE_IDS)[number];",
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'PR1b',
+    rule: 'PR1',
+    alsoRed: ['orchestrator'],
+    name: 'a fifth peer route, push',
+    why: 'D11: the peer table is exactly hold, pull, propose and answer; push names Apple’s push in this tree, and a fifth route is one no consent covers.',
+    file: TABLE,
+    from: "  { id: 'answer', method: 'POST', path: '/v1/answer' }\n]);",
+    to: "  { id: 'answer', method: 'POST', path: '/v1/answer' },\n  { id: 'push' as never, method: 'POST', path: '/v1/push' }\n]);",
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'PR2a',
+    rule: 'PR2',
+    alsoRed: ['orchestrator'],
+    name: 'a phone served the peer routes',
+    why: 'D12, row R2: a phone has no scope and reaches NO peer route; given the four, any phone could hold, pull and propose on a shared folder.',
+    file: DEVICE_SCOPE,
+    from: '  if (scope === undefined) return NO_PEER_ROUTES;',
+    to: '  if (scope === undefined) return POCKET_PEER_ROUTE_IDS;',
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'PR3a',
+    rule: 'PR3',
+    name: 'an await before the peer answer’s return',
+    why: 'D11: refusal 7 holds only while nothing is awaited from its first ask to the return; an await there lets a Remove land between the ask and the answer that leaves.',
+    file: PEER_SERVER,
+    from: "    if (closing()) return refuse('shutdown');\n    // Nothing to answer",
+    to: "    if (closing()) return refuse('shutdown');\n    await Promise.resolve();\n    // Nothing to answer",
+    needs: ['gate']
+  },
+  {
+    n: 'PR3b',
+    rule: 'PR3',
+    alsoRed: ['orchestrator'],
+    name: 'the device’s own peer routes dropped from the peer handler',
+    why: 'D12, row R6: the port is asked only for a device whose STORED scope names the route; without the check a phone, a Sessions Mac or a Mac of another folder reaches the hub.',
+    file: PEER_SERVER,
+    from: "    if (!reaches(device, request.route)) return refuse('route');\n",
+    to: '',
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'PR4a',
+    rule: 'PR4',
+    alsoRed: ['orchestrator'],
+    name: 'peer requests handed to the phone’s handler',
+    why: 'D11, row O1: one dispatch on the table a request is of; a peer request answered by the phone’s handler is refused route at best, and the peer handler’s own refusals never run.',
+    file: IPC,
+    from: '(isDoorPeerRequest(request) ? peer(request, door) : pocket(request, door))',
+    to: '(isDoorPeerRequest(request) ? pocket(request, door) : pocket(request, door))',
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'PR5a',
+    rule: 'PR5',
+    alsoRed: ['orchestrator'],
+    name: 'a peer route forwarded with an empty set',
+    why: 'D11, row L1: the door process forwards a peer route only while main’s posted set names it; a start with no set forwarding all four opens the peer table to every paired key before main said so.',
+    file: LISTENER,
+    from: '        peerServed = [...(message.peer ?? [])];',
+    to: "        peerServed = [...(message.peer ?? ['hold', 'pull', 'propose', 'answer'])];",
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'PR5b',
+    rule: 'PR5',
+    alsoRed: ['orchestrator'],
+    name: 'no body cap on a peer POST',
+    why: 'D10, row L3: a propose is at most 4,096 bytes and an answer 1 MiB; uncapped, one body that never ends holds a slot of the door’s 32 and main’s memory with it.',
+    file: LISTENER,
+    from: '    return route.reads ? POCKET_READ_BODY_CAP_BYTES : POCKET_PEER_BODY_CAPS[route.id as keyof typeof POCKET_PEER_BODY_CAPS];',
+    to: '    return route.reads ? POCKET_READ_BODY_CAP_BYTES : Number.MAX_SAFE_INTEGER;',
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'PR6a',
+    rule: 'PR6',
+    alsoRed: ['orchestrator'],
+    name: 'a lowering that drops the peer routes',
+    why: 'D12, row R4: Orchestrator ends only by Remove; a lowering that takes the shared folder away ends it with no press.',
+    file: DEVICE_SCOPE,
+    from: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id))),',
+    to: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id))),',
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'PR7a',
+    rule: 'PR7',
+    alsoRed: ['orchestrator'],
+    name: 'an Orchestrator invite with the read list alone',
+    why: 'D13, row R5: the four peer routes in the invite’s stored routes ARE the flavor, hashed; without them his press on Orchestrator records a Sessions share and the joined Mac reaches no folder.',
+    file: DEVICE_SCOPE,
+    from: "    flavor === 'orchestrator' ? [...POCKET_LEVEL_ROUTES[level], ...POCKET_ORCHESTRATOR_ROUTES] : POCKET_LEVEL_ROUTES[level];",
+    to: '    POCKET_LEVEL_ROUTES[level];',
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'PR8a',
+    rule: 'PR8',
+    alsoRed: ['orchestrator'],
+    name: 'a hold of 16 s',
+    why: 'D10, D32: the door process answers 404 at 15 s; a hold longer than that is answered by the door’s timer, never by main, and every idle hold reads as a failure.',
+    file: LIMITS,
+    from: 'export const PEER_HOLD_MS = 12_000;',
+    to: 'export const PEER_HOLD_MS = 16_000;',
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'PR9a',
+    rule: 'PR9',
+    name: 'the door importing the keys module',
+    why: 'D25: the hand-over is composed outside src/main/pocket/ and reaches the door only as sealed bytes in the port’s answer; a door that names the keys can be made to hand them to anyone it answers.',
+    file: PEER_SERVER,
+    from: "import { PEER_HOLD_MS } from './door/limits';",
+    to: "import { PEER_HOLD_MS } from './door/limits';\nimport { releaseFor } from '../sharing/keys';\nvoid releaseFor;",
+    needs: ['gate']
+  },
+  {
+    n: 'PR10a',
+    rule: 'PR10',
+    alsoRed: ['orchestrator'],
+    name: 'the forward binding on the way back',
+    why: 'D30, D31, row O5: the way back is signed under the REVERSE binding, so an ask signed for one direction is refused in the other; the forward one lets a request signed for his door be replayed down the way back.',
+    file: IPC,
+    from: 'binding: pairingBindingOf(identity.exchangePrivate, row.exchangeKey, row.exchangeKey, identity.exchangePublic)',
+    to: 'binding: pairingBindingOf(identity.exchangePrivate, row.exchangeKey, identity.exchangePublic, row.exchangeKey)',
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'WB1a',
+    rule: 'WB1',
+    name: 'the way back’s pairing window answering true',
+    why: 'D30: the way-back door is the shipping handler with the window shut; open, a certificate-less /pair could be answered on the second Mac.',
+    file: WAYBACK_DOOR,
+    from: '      pairingWindowOpen: () => false,',
+    to: '      pairingWindowOpen: () => true,',
+    needs: ['gate']
+  },
+  {
+    n: 'WB2a',
+    rule: 'WB2',
+    alsoRed: ['orchestrator'],
+    name: 'a pair ask let through the seven',
+    why: 'D30, row W2: an ask whose route is not one of the seven is dropped before doorRequestOf bounds it; pair among them reaches the door’s own checks on the second Mac.',
+    file: WAYBACK_DOOR,
+    from: "  'scrollback',\n  'choose',",
+    to: "  'scrollback',\n  'pair',\n  'choose',",
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'WB3a',
+    rule: 'WB3',
+    alsoRed: ['orchestrator'],
+    name: 'a listen in the way-back door',
+    why: 'D33, row W14: no listener opens on the second Mac and it needs no Tailscale; a listen there is a door nobody published or confirmed.',
+    file: WAYBACK_DOOR,
+    from: 'export function startWaybackDoors(deps: WaybackDoorDeps): void {',
+    to: "export function startWaybackDoors(deps: WaybackDoorDeps): void {\n  (deps as unknown as { server: { listen(port: number, host: string): void } }).server?.listen(0, '127.0.0.1');",
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'WB4a',
+    rule: 'WB4',
+    name: 'no wait bound at the way back’s hand-over',
+    why: 'D31, row W10: a write not handed to a hold within a second is never handed, so a key typed while the second Mac is away cannot land eleven seconds later into a prompt that moved on.',
+    file: WAYBACK_CLIENT,
+    from: '    if (item.write && t - item.at > WAYBACK_WRITE_WAIT_MS) {\n      item.settle(NOT_SENT);\n      continue;\n    }\n',
+    to: '',
+    needs: ['gate']
+  },
+  {
+    n: 'WB4b',
+    rule: 'WB4',
+    name: 'a wait of ten seconds before a write is given up',
+    why: 'D31, row W10: one second, longer than a hold’s leg through Funnel and shorter than a person notices a key gone missing; ten seconds is the stale key the attack measured.',
+    file: WAYBACK_CLIENT,
+    from: 'export const WAYBACK_WRITE_WAIT_MS = 1_000;',
+    to: 'export const WAYBACK_WRITE_WAIT_MS = 10_000;',
+    // The W10 vitest reads the constant by name, so a changed value is
+    // invisible to it; WB4 reads the literal and is this arm's one owner.
+    needs: ['gate']
+  },
+  {
+    n: 'WB5a',
+    rule: 'WB5',
+    alsoRed: ['orchestrator'],
+    name: 'a raw name passed on from the second Mac',
+    why: 'D34, row W12: a name from another Mac is drawn in his window; unheld, a bidi override or an invisible character makes one session read as another.',
+    file: WAYBACK_CLIENT,
+    from: '  const rows = raw.rows.map((row) => ({ ...row, name: sessionNameOf(row.name) }));',
+    to: '  const rows = raw.rows.map((row) => ({ ...row, name: row.name }));',
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'WB6a',
+    rule: 'WB6',
+    alsoRed: ['orchestrator'],
+    name: 'fresh facts handed to the way back',
+    why: 'D30, WB6: the way back answers with the very facts the door is handed, so Phase 377’s limits hold on the second Mac by the same objects; other facts are a second composition nobody reviewed.',
+    file: CAPABILITIES,
+    from: '  startWaybackDoors({ facts, writes: pocketWrites });',
+    to: '  startWaybackDoors({ facts: withoutSharedFacts(facts), writes: pocketWrites });',
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'PR3c',
+    rule: 'PR3',
+    alsoRed: ['orchestrator'],
+    name: 'an answered peer POST refused by refusal 7',
+    why: 'D11 (the fix round, lens B): a take the hub decided while a Remove landed has acted; answered 404, the removed Mac’s command says nothing was done when its take landed.',
+    file: PEER_SERVER,
+    from: "    if (request.method === 'POST' && answer !== null && answer !== undefined) return { status: 200, body: JSON.stringify(answer), acted: true };\n",
+    to: '',
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'WB7a',
+    rule: 'WB7',
+    alsoRed: ['orchestrator'],
+    name: 'a raw screen sentence passed on from the second Mac',
+    why: 'D34 (the fix round, lens B, row W15): a screen’s sentence is the strip’s whole text; unwritten, a bidi override, a control or a line mark the second Mac put there is drawn in his strip.',
+    file: WAYBACK_CLIENT,
+    from: '        return screenAnswerHolds(raw) ? { ...raw, sentence: heldSentence(raw.sentence) } : null;',
+    to: '        return screenAnswerHolds(raw) ? raw : null;',
+    needs: ['gate', 'orchestrator']
+  },
+  {
+    n: 'DS1m',
+    rule: 'DS1',
+    name: 'a level’s list kept beside the way back’s served set',
+    why: 'Phase 379 moved DS1 to admit the way-back door’s served set under its one name, WAYBACK_ROUTES, and only as WB2’s seven; a second list of a level’s shape beside it is a level declared outside device-scope.ts, which servedForDevice no longer decides.',
+    file: WAYBACK_DOOR,
+    from: 'export const WAYBACK_ROUTES: readonly PocketRouteId[] = Object.freeze<PocketRouteId[]>([',
+    to: "export const WAYBACK_SPARE: readonly PocketRouteId[] = Object.freeze<PocketRouteId[]>(['session', 'screen', 'scrollback', 'choose', 'say', 'keys', 'paste']);\nexport const WAYBACK_ROUTES: readonly PocketRouteId[] = Object.freeze<PocketRouteId[]>([",
+    needs: ['gate']
+  },
+  {
+    n: 'DS3m',
+    rule: 'DS3',
+    name: 'a second scope composed in the way-back door',
+    why: 'Phase 379 moved DS3 to admit the way back’s one row (waybackRowOf); a scope composed anywhere else there is one nobody reviewed.',
+    file: WAYBACK_DOOR,
+    from: '  return { id: record.id, from: record.from, name: record.name, dk: record.dk, dx: record.dx, device: record.device, clone: block.clone, give: block.give };',
+    to: '  return { id: record.id, from: record.from, name: record.name, dk: record.dk, dx: record.dx, device: record.device, clone: block.clone, give: block.give, scope: undefined } as never;',
+    needs: ['gate']
+  },
+  {
+    n: 'DS6m',
+    rule: 'DS6',
+    alsoRed: ['PR4'],
+    name: 'the dispatch handing phone requests to the peer handler',
+    why: 'Phase 379 re-read DS6 over the dispatch: the handler handed deviceServes must be the one every phone request reaches, or a phone’s read is answered past its device’s served list.',
+    file: IPC,
+    from: '(isDoorPeerRequest(request) ? peer(request, door) : pocket(request, door))',
+    to: '(isDoorPeerRequest(request) ? pocket(request, door) : peer(request, door))',
+    needs: ['gate']
+  },
+  {
+    n: 'DS9m',
+    rule: 'DS9',
+    name: 'his side of the way back naming the device writes',
+    why: 'Phase 379 moved DS9 to let only the way-back door name the device reads and writes; any other file of the sharing domain naming them is a second door.',
+    file: WAYBACK_CLIENT,
+    from: "import type { PeerAsk } from '../pocket/peer-server';",
+    to: "import type { PeerAsk } from '../pocket/peer-server';\nimport { scopedPocketWrites } from '../pocket/device-writes';\nvoid scopedPocketWrites;",
+    needs: ['gate']
   }
 ];
 

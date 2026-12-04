@@ -33,10 +33,34 @@
  * Both windows carry the S6 sheet chrome (`styles/app.css`, which globals.css
  * imports). Each sheet is a VIEW drawn from props alone, which the tests
  * render, and a component that holds its state and asks main.
+ *
+ * PHASE 379, MODE (build/p379/SPEC.md D13, §6, Q10). Under the title, `Mode`
+ * with two segments, `Sessions` and `Orchestrator`; Sessions is where the sheet
+ * opens, and a Sessions share asks main exactly as the parent asked
+ * (`proposeShare(folder)`, no second argument), so its line, its hash and its
+ * link are the parent's byte for byte. Choosing Orchestrator asks main for an
+ * Orchestrator draft (`proposeShare(folder, 'orchestrator')`): main's ONE line
+ * then also says the joined Mac uses the project's shared folder, which is the
+ * fact his press records, and the steps card gains `Shared folder`. A segment
+ * pressed asks main again and draws nothing of the old draft meanwhile, and
+ * Make link is pressed only over a draft of the mode drawn, so a press can
+ * never record one mode's line under the other's face. After the press the
+ * segments are off: the mode is the invite's, and a joined Mac is never
+ * switched between modes (Q10).
+ *
+ * THE SHARED FOLDER ROW (D13). Main makes the hub, the folder and the hub row
+ * AFTER the record and the store write, and when it cannot, it takes the link
+ * back the way Cancel does. So the row is `next` before the press (or main's
+ * sentence for why this folder could not be made last time), and after it the
+ * row follows main's status: `made` once main says the folder is made, main's
+ * sentence (or `not made`) once the link was taken back, and the link field
+ * goes with it, because a link main took back no longer works. Read by ONE
+ * pure function, {@link shareFolderFace}.
  */
 
 import React, { useEffect, useRef, useState } from 'react';
 import type { SharedOwnerStatus, SharedShareDraft } from '@shared/ipc';
+import type { SharedFlavor } from '@shared/shared-projects';
 import { gmuxBridge } from '../bridge';
 import { AgentIcon, Codicon } from '../icons';
 import { trapTabKey } from '../app/focus-trap';
@@ -49,9 +73,14 @@ import {
   BTN_MAKE_LINK,
   BTN_OPEN_PHONE,
   DISCLOSE_DETAILS,
+  FLAVOR_LABEL,
+  FOLDER_MADE,
+  FOLDER_NOT_MADE,
   LABEL_INVITE_LINK,
   NEEDS_DOOR,
+  ROW_MODE,
   SHARE_REACHABLE,
+  STEP_SHARED_FOLDER,
   shareTitle
 } from './sharing-copy';
 import '../settings/phone-section.css';
@@ -113,15 +142,198 @@ function GlyphLine({ text }: { text: string }): React.JSX.Element {
 /** The one step row, done: this Mac can be reached at its public name. */
 function ReachableRow({ name }: { name: string }): React.JSX.Element {
   return (
-    <div className="sharing-steps">
-      <div className="phone-step" data-done="true">
-        <div className="phone-step-head">
+    <div className="phone-step" data-done="true">
+      <div className="phone-step-head">
+        <Codicon name="check" className="phone-step-mark phone-step-done" />
+        <span className="phone-step-title">{SHARE_REACHABLE}</span>
+        <span className="phone-step-state" title={name}>
+          {name}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Phase 379: the shared folder row and the Mode control
+// ---------------------------------------------------------------------------
+
+/**
+ * Where the Shared folder row stands (D13): not made yet, being made, made,
+ * made with main's sentence beside it (`warn`: the rules file that did not
+ * read and why, D6, or why this folder could not be made the last time), or
+ * not made, the link taken back, with main's sentence or
+ * {@link FOLDER_NOT_MADE} when main named none (`failed`).
+ */
+export type ShareFolderFace =
+  | { readonly face: 'next' }
+  | { readonly face: 'running' }
+  | { readonly face: 'done' }
+  | { readonly face: 'warn'; readonly line: string }
+  | { readonly face: 'failed'; readonly line: string };
+
+/**
+ * One folder main says it shares as an Orchestrator, as an owner status may
+ * carry it: `line` null once its hub and folder are made, else main's one
+ * sentence. NOT YET IN THE CONTRACT: `SharedOwnerStatus` names no such field
+ * at this phase's spec (§7.1), so it is read here as optional and only when
+ * main sends it; the surfaces builder's report names the field for the
+ * integrator. Until main sends it, the press's own answer and the invite's
+ * life are what the row reads.
+ */
+export interface ShareFolderState {
+  readonly folder: string;
+  readonly line: string | null;
+  /** THE FIX ROUND (lens C): main is still making this folder's hub after his press. */
+  readonly making?: true;
+}
+
+/** The folders an owner status carries (see {@link ShareFolderState}), or null when it carries none. */
+export function foldersOfStatus(status: SharedOwnerStatus | null): readonly ShareFolderState[] | null {
+  const raw = (status as (SharedOwnerStatus & { folders?: unknown }) | null)?.folders;
+  if (!Array.isArray(raw)) return null;
+  const out: ShareFolderState[] = [];
+  for (const one of raw as unknown[]) {
+    if (one === null || typeof one !== 'object') continue;
+    const { folder, line, making } = one as { folder?: unknown; line?: unknown; making?: unknown };
+    if (typeof folder !== 'string') continue;
+    if (line !== null && typeof line !== 'string') continue;
+    out.push({ folder, line: line === null || line === '' ? null : line, ...(making === true ? { making: true as const } : {}) });
+  }
+  return out;
+}
+
+/** The flavor a draft was composed for: absent means the parent's Sessions share (§7.1). */
+export function draftFlavor(draft: Pick<SharedShareDraft, 'flavor'> | null): SharedFlavor {
+  return draft?.flavor === 'orchestrator' ? 'orchestrator' : 'sessions';
+}
+
+/**
+ * THE SHARED FOLDER ROW, read once (D13). Null for a Sessions draft, a
+ * refused draft or none: the row is an Orchestrator draft's alone.
+ *
+ * Before the press: `next`, or main's sentence for this folder (`warn`).
+ *
+ * After it, over `status`, which the caller hands only once main has answered
+ * the press (a status read before it does not hold the invite the press
+ * opened): main takes the link back when the folder cannot be made, so an
+ * invite gone with no Mac of this folder joined since is `failed`, and one gone
+ * because a Mac joined is a share that went through. While the link lives, what
+ * main's status says of the folder decides. A status that names no folders at
+ * all comes from a main with no word for the folder: its row reads `made` while
+ * the link lives, and `failed` once main takes the link back. THE FIX ROUND
+ * (lens C): main's status names the folder `making` from his press until its
+ * hub is made or refused, so the row is `running` until then and `made` only
+ * once it is (it said `made` before main had made the folder, and when making
+ * failed with the sheet closed he heard nothing; main's `sharing:takenBack`
+ * now says that in the main window).
+ */
+export function shareFolderFace(input: {
+  draft: SharedShareDraft | null;
+  made: { link: string; invite: string | null } | null;
+  /** Main's status since the press answered, or null until one arrives. */
+  status: SharedOwnerStatus | null;
+  /** This folder's Mac device ids when the press was answered, to tell a join from a link taken back. */
+  macsAtPress: readonly string[] | null;
+}): ShareFolderFace | null {
+  const { draft, made, status } = input;
+  if (draft === null || draft.refusal !== null || draftFlavor(draft) !== 'orchestrator') return null;
+  if (made === null) {
+    const line = draft.folderLine ?? null;
+    return line === null || line === '' ? { face: 'next' } : { face: 'warn', line };
+  }
+  if (status === null) return { face: 'running' };
+  const folders = foldersOfStatus(status);
+  const known = folders?.find((f) => f.folder === draft.folder);
+  const alive = made.invite !== null && status.invites.some((i) => i.id === made.invite);
+  if (!alive) {
+    const before = new Set(input.macsAtPress ?? []);
+    const joined = status.macs.some((m) => m.folder === draft.folder && !before.has(m.device));
+    if (!joined) return { face: 'failed', line: known?.line ?? FOLDER_NOT_MADE };
+  }
+  // THE FIX ROUND (lens C): while main is still making the folder it is running, never `made` before it is.
+  if (known !== undefined && known.making === true) return { face: 'running' };
+  if (known !== undefined) return known.line === null ? { face: 'done' } : { face: 'warn', line: known.line };
+  return folders === null || !alive ? { face: 'done' } : { face: 'running' };
+}
+
+/** The Shared folder row, in the steps card's style (D13). */
+function FolderRow({ face }: { face: ShareFolderFace }): React.JSX.Element {
+  const state = face.face === 'done' ? FOLDER_MADE : face.face === 'failed' || face.face === 'warn' ? face.line : null;
+  return (
+    <div
+      className="phone-step"
+      data-sharing-step="folder"
+      data-done={face.face === 'done' ? 'true' : undefined}
+      data-current={face.face === 'running' ? 'true' : undefined}
+      data-failed={face.face === 'failed' ? 'true' : undefined}
+    >
+      <div className="phone-step-head">
+        {face.face === 'done' ? (
           <Codicon name="check" className="phone-step-mark phone-step-done" />
-          <span className="phone-step-title">{SHARE_REACHABLE}</span>
-          <span className="phone-step-state" title={name}>
-            {name}
+        ) : face.face === 'running' ? (
+          <span className="phone-step-mark sharing-spin" aria-hidden="true" />
+        ) : face.face === 'failed' ? (
+          <Codicon name="error" className="phone-step-mark phone-step-done sharing-step-failed" />
+        ) : face.face === 'warn' ? (
+          <Codicon name="warning" className="phone-step-mark phone-step-done sharing-step-warn" />
+        ) : (
+          <span className="phone-step-mark phone-step-num" aria-hidden="true">
+            2
           </span>
-        </div>
+        )}
+        <span className="phone-step-title">{STEP_SHARED_FOLDER}</span>
+        {state !== null ? (
+          <span className="phone-step-state" title={state}>
+            {state}
+          </span>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+/** The two modes, in the segments' order: the narrower share first. */
+const MODES: readonly SharedFlavor[] = ['sessions', 'orchestrator'];
+
+/**
+ * `Mode` and its two segments (D13, Q10): the chosen mode filled. Off while a
+ * press is under way and after the press, when the mode is the invite's.
+ */
+function ModeRow({
+  mode,
+  disabled,
+  onMode
+}: {
+  mode: SharedFlavor;
+  disabled: boolean;
+  onMode: (mode: SharedFlavor) => void;
+}): React.JSX.Element {
+  return (
+    <div className="sharing-mode">
+      <span className="sharing-mode-label" id="sharing-mode-label">
+        {ROW_MODE}
+      </span>
+      <div className="sharing-segments" role="radiogroup" aria-labelledby="sharing-mode-label">
+        {MODES.map((one) => {
+          const on = one === mode;
+          return (
+            <button
+              key={one}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              className={on ? 'sharing-segment on' : 'sharing-segment'}
+              disabled={disabled}
+              data-sharing-mode={one}
+              onClick={() => {
+                if (!on) onMode(one);
+              }}
+            >
+              {FLAVOR_LABEL[one]}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
@@ -149,21 +361,43 @@ export interface ShareSheetViewProps {
   onCancelInvite(): void;
   cancelRef?: React.Ref<HTMLButtonElement>;
   copyRef?: React.Ref<HTMLButtonElement>;
+  /** Phase 379: the mode the segments show. Absent reads as Sessions, where the sheet opens. */
+  mode?: SharedFlavor;
+  /** Phase 379: a segment pressed. */
+  onMode?(mode: SharedFlavor): void;
+  /** Phase 379: the Shared folder row, from {@link shareFolderFace}; absent or null draws none. */
+  folder?: ShareFolderFace | null;
 }
 
-/** Whether Make link may be pressed: a draft main did not refuse, the door on, no press under way. */
-export function shareMayPress(view: Pick<ShareSheetViewProps, 'status' | 'draft' | 'made' | 'busy'>): boolean {
+/**
+ * Whether Make link may be pressed: a draft main did not refuse, OF THE MODE
+ * DRAWN (Phase 379), the door on, no press under way.
+ */
+export function shareMayPress(
+  view: Pick<ShareSheetViewProps, 'status' | 'draft' | 'made' | 'busy'> & { mode?: SharedFlavor }
+): boolean {
   const doorOff = view.status !== null && !view.status.doorOn;
-  return !view.busy && view.draft !== null && view.draft.refusal === null && !doorOff && view.made === null;
+  const sameMode = draftFlavor(view.draft) === (view.mode ?? 'sessions');
+  return (
+    !view.busy && view.draft !== null && view.draft.refusal === null && sameMode && !doorOff && view.made === null
+  );
 }
 
 /** The share sheet as drawn, from props alone (the tests render this). */
 export function ShareSheetView(props: ShareSheetViewProps): React.JSX.Element {
   const { status, draft, made, error, busy, copied } = props;
+  const mode = props.mode ?? 'sessions';
   const doorOff = status !== null && !status.doorOn;
   const title = shareTitle(draft?.name ?? props.name);
-  const refusal = doorOff ? null : (draft?.refusal ?? null);
-  const showLine = !doorOff && refusal === null && draft !== null;
+  // A draft of the other mode is one main has not answered over yet: nothing
+  // of it is drawn, so no line is read under the wrong mode.
+  const current = draft !== null && draftFlavor(draft) === mode ? draft : null;
+  const refusal = doorOff ? null : (current?.refusal ?? null);
+  const showLine = !doorOff && refusal === null && current !== null;
+  const folder = showLine ? (props.folder ?? null) : null;
+  // A link main took back (its folder could not be made) no longer works: it
+  // is not drawn, and there is nothing left for Cancel invite to cancel.
+  const linkLive = made !== null && folder?.face !== 'failed';
   return (
     <div
       className="modal-scrim"
@@ -181,6 +415,14 @@ export function ShareSheetView(props: ShareSheetViewProps): React.JSX.Element {
       >
         <h2 className="modal-title">{title}</h2>
 
+        {doorOff ? null : (
+          <ModeRow
+            mode={mode}
+            disabled={busy || made !== null}
+            onMode={(next) => props.onMode?.(next)}
+          />
+        )}
+
         {doorOff ? (
           <p className="sharing-sentence" data-sharing-refusal="door">
             {NEEDS_DOOR}
@@ -191,12 +433,17 @@ export function ShareSheetView(props: ShareSheetViewProps): React.JSX.Element {
           </p>
         ) : showLine ? (
           <>
-            <GlyphLine text={draft.line} />
-            {status !== null && status.reachable !== null ? <ReachableRow name={status.reachable} /> : null}
+            <GlyphLine text={current.line} />
+            {(status !== null && status.reachable !== null) || folder !== null ? (
+              <div className="sharing-steps">
+                {status !== null && status.reachable !== null ? <ReachableRow name={status.reachable} /> : null}
+                {folder !== null ? <FolderRow face={folder} /> : null}
+              </div>
+            ) : null}
           </>
         ) : null}
 
-        {made !== null ? (
+        {made !== null && linkLive ? (
           <div className="field sharing-link-field">
             <label className="field-label" htmlFor="sharing-invite-link">
               {LABEL_INVITE_LINK}
@@ -224,11 +471,11 @@ export function ShareSheetView(props: ShareSheetViewProps): React.JSX.Element {
           </div>
         ) : null}
 
-        {showLine && draft.details.length > 0 ? (
+        {showLine && current.details.length > 0 ? (
           <details className="sharing-details">
             <summary>{DISCLOSE_DETAILS}</summary>
             <ul className="sharing-lines">
-              {draft.details.map((line, i) => (
+              {current.details.map((line, i) => (
                 <li key={`${String(i)}:${line}`}>{line}</li>
               ))}
             </ul>
@@ -262,14 +509,16 @@ export function ShareSheetView(props: ShareSheetViewProps): React.JSX.Element {
             </>
           ) : (
             <>
-              <button
-                type="button"
-                className="btn btn-secondary modal-action-alt"
-                disabled={busy}
-                onClick={props.onCancelInvite}
-              >
-                {BTN_CANCEL_INVITE}
-              </button>
+              {linkLive ? (
+                <button
+                  type="button"
+                  className="btn btn-secondary modal-action-alt"
+                  disabled={busy}
+                  onClick={props.onCancelInvite}
+                >
+                  {BTN_CANCEL_INVITE}
+                </button>
+              ) : null}
               <button type="button" className="btn btn-primary" onClick={props.onClose}>
                 {BTN_DONE}
               </button>
@@ -291,6 +540,19 @@ export interface ShareSheetProps {
   onOpenPhone(): void;
 }
 
+/**
+ * Ask main for a draft of one mode. A Sessions draft is asked exactly as the
+ * parent asked it, with no second argument, so the bytes main sees for a
+ * Sessions share do not move (row P3).
+ */
+export function proposeFor(
+  api: { proposeShare(folder: string, flavor?: SharedFlavor): Promise<SharedShareDraft> },
+  folder: string,
+  mode: SharedFlavor
+): Promise<SharedShareDraft> {
+  return mode === 'orchestrator' ? api.proposeShare(folder, 'orchestrator') : api.proposeShare(folder);
+}
+
 /** The share sheet as either window mounts it: it asks main and holds the press. */
 export function ShareSheet({ folder, name, onClose, onOpenPhone }: ShareSheetProps): React.JSX.Element {
   const [status, setStatus] = useState<SharedOwnerStatus | null>(null);
@@ -299,21 +561,31 @@ export function ShareSheet({ folder, name, onClose, onOpenPhone }: ShareSheetPro
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [mode, setMode] = useState<SharedFlavor>('sessions');
+  // Phase 379: main's status SINCE the press answered (the Shared folder row
+  // reads it), and this folder's Macs at that moment, to tell a join from a
+  // link main took back.
+  const [after, setAfter] = useState<SharedOwnerStatus | null>(null);
+  const [macsAtPress, setMacsAtPress] = useState<readonly string[] | null>(null);
   const cancelRef = useRef<HTMLButtonElement | null>(null);
   const copyRef = useRef<HTMLButtonElement | null>(null);
+  // Which proposal is the latest: an answer to an older one is never drawn.
+  const asked = useRef(0);
 
   // Ask main for the line once, when the sheet opens: a draft in main's memory
   // and nothing written (D5). Its secret never comes here. The focus goes to
-  // Cancel, so a stray Return cancels and never shares.
+  // Cancel, so a stray Return cancels and never shares. The sheet opens on
+  // Sessions, asked exactly as the parent asked it.
   useEffect(() => {
     const api = sharingApi();
     if (api === null) return;
     let alive = true;
-    void Promise.all([api.status(), api.proposeShare(folder)]).then(
+    const ask = ++asked.current;
+    void Promise.all([api.status(), proposeFor(api, folder, 'sessions')]).then(
       ([s, d]) => {
         if (!alive) return;
         setStatus(s);
-        setDraft(d);
+        if (ask === asked.current) setDraft(d);
       },
       () => undefined
     );
@@ -327,6 +599,31 @@ export function ShareSheet({ folder, name, onClose, onOpenPhone }: ShareSheetPro
     if (made !== null) requestAnimationFrame(() => copyRef.current?.focus());
   }, [made]);
 
+  // Phase 379: once an Orchestrator press is answered, follow main's status,
+  // which says when the link was taken back (D13). Only for that press: a
+  // Sessions sheet follows nothing, as the parent's did not.
+  const orchestratorMade = made !== null && draftFlavor(draft) === 'orchestrator';
+  useEffect(() => {
+    const api = sharingApi();
+    if (api === null || !orchestratorMade) return;
+    let alive = true;
+    void api.status().then(
+      (s) => {
+        if (alive) setAfter(s);
+      },
+      () => undefined
+    );
+    const off = api.onChanged((s) => {
+      if (alive) setAfter(s);
+    });
+    return () => {
+      alive = false;
+      off();
+    };
+  }, [orchestratorMade]);
+
+  const folderFace = shareFolderFace({ draft, made, status: after, macsAtPress });
+
   return (
     <ShareSheetView
       name={name}
@@ -336,20 +633,42 @@ export function ShareSheet({ folder, name, onClose, onOpenPhone }: ShareSheetPro
       error={error}
       busy={busy}
       copied={copied}
+      mode={mode}
+      folder={folderFace}
       cancelRef={cancelRef}
       copyRef={copyRef}
       onClose={onClose}
       onOpenPhone={onOpenPhone}
+      onMode={(next) => {
+        const api = sharingApi();
+        if (api === null || busy || made !== null || next === mode) return;
+        // The old draft is not drawn while main composes the new one, and Make
+        // link waits for a draft of the mode drawn (`shareMayPress`).
+        setMode(next);
+        setDraft(null);
+        setError(null);
+        const ask = ++asked.current;
+        void proposeFor(api, folder, next).then(
+          (d) => {
+            if (ask === asked.current) setDraft(d);
+          },
+          () => undefined
+        );
+      }}
       onMakeLink={() => {
         const api = sharingApi();
-        if (api === null || draft === null || !shareMayPress({ status, draft, made, busy })) return;
+        if (api === null || draft === null || !shareMayPress({ status, draft, made, busy, mode })) return;
         setBusy(true);
         setError(null);
         void api.confirmShare({ draft: draft.draft, linesRead: shareLinesRead(draft), hashRead: draft.hash }).then(
           (result) => {
             setBusy(false);
-            if (result.ok && result.link !== null) setMade({ link: result.link, invite: result.invite });
-            else setError(result.refusal);
+            if (result.ok && result.link !== null) {
+              setMacsAtPress(
+                (status?.macs ?? []).filter((m) => m.folder === draft.folder).map((m) => m.device)
+              );
+              setMade({ link: result.link, invite: result.invite });
+            } else setError(result.refusal);
           },
           () => setBusy(false)
         );

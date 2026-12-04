@@ -20,10 +20,15 @@
  *   no tab, folder reachable   open the folder as a tab, then do the above
  *   the open was refused       one sentence naming what could not be reached
  *
- * WHAT DECIDES "a tab already matches" DID NOT CHANGE. It is the Phase 90.3
- * pair, being `sameTarget(targetOfProject(p), targetOfSession(session))`.
- * Nothing here compares bare paths, because the same path on two computers is
- * two folders.
+ * WHAT DECIDES "a tab already matches" IS THE TAB THAT LISTS THE SESSION. It
+ * was the Phase 90.3 pair, being `sameTarget(targetOfProject(p),
+ * targetOfSession(session))`, and since Phase 379 it is `sessionInProject`
+ * (src/shared/team.ts, build/p379/SPEC.md D15): that pair as before, or, for
+ * the other Mac's session of an Orchestrator project, this Mac's tab of the
+ * project, found by the session's team folder. Such a session has no tab of
+ * its own, so when no tab lists it the folder opened is that team folder on
+ * this Mac, never its pair, which names the other Mac's door. Nothing here
+ * compares bare paths, because the same path on two computers is two folders.
  *
  * IT NEVER ENDS ANYTHING. Every refusal says so out loud, because a person who
  * asked to be taken to an agent and was refused reads the refusal as the agent
@@ -32,9 +37,10 @@
  */
 
 import type { Session } from '@shared/types';
+import { sessionInProject, teamFolderOf } from '@shared/team';
 import type { WorkspaceTarget } from '@shared/workspace-target';
 import {
-  sameTarget,
+  localTarget,
   targetOfProject,
   targetOfSession,
   workspaceTarget
@@ -182,21 +188,25 @@ export async function jumpToSession(sessionId: string): Promise<JumpResult> {
   }
   // PHASE 90.3. The pair, so a session on another machine lands in that
   // machine's tab rather than in a tab on this Mac that happens to have the
-  // same folder path.
+  // same folder path. PHASE 379 (D15): the tab that LISTS it, which for a team
+  // session is this Mac's tab of its Orchestrator project.
   const target =
     targetOfSession(session) ??
     workspaceTarget(session.projectPath, session.machine?.id);
-  const project = s.projects.find((p) => sameTarget(targetOfProject(p), target));
+  const project = s.projects.find((p) => sessionInProject(session, targetOfProject(p)));
   if (project) {
     s.setActiveProject(project.id);
     land(session.id);
     return { ok: true };
   }
 
-  // No tab names this folder on this computer, so one is opened. The path a
-  // person reads is the same string the ⌘J row draws.
-  const shown = displayPath(target.path, target.machineId);
-  const result = await s.openTargetProject(target);
+  // No tab lists it, so one is opened. The path a person reads is the same
+  // string the ⌘J row draws. A team session's tab is its team folder on this
+  // Mac (D15): its pair names the other Mac's door, which no tab here opens.
+  const team = teamFolderOf(session);
+  const opening = team === null ? target : localTarget(team);
+  const shown = displayPath(opening.path, opening.machineId);
+  const result = await s.openTargetProject(opening);
   if (result.ok) {
     if (!hadATabBefore(session)) {
       useApp
@@ -207,7 +217,7 @@ export async function jumpToSession(sessionId: string): Promise<JumpResult> {
     return { ok: true };
   }
 
-  const message = targetOpenRefusal(result, shown, labelOf(session, target));
+  const message = targetOpenRefusal(result, shown, labelOf(session, opening));
   useApp.getState().toast('error', message, { sticky: true });
   return { ok: false, message };
 }

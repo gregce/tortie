@@ -88,6 +88,31 @@
  *   paired phone's over-cap body keeps today's drain and 404, so no answer a
  *   phone reads moves.
  *
+ * ## The peer table (Phase 379, build/p379/SPEC.md D11)
+ *
+ * A Mac that joined as an orchestrator speaks to this door through the four
+ * routes of `./table.ts`'s peer table: `GET /v1/hold`, `GET /v1/pull`,
+ * `POST /v1/propose` and `POST /v1/answer`. The request handler looks one up
+ * only when the phone's table has no row for the method and path, and walks
+ * it through the very refusals above as a row with the flags a phone's row
+ * carries, fixed: signed, alive outside any window, and a `GET` that reads
+ * while a `POST` writes. So:
+ *
+ * - **It is forwarded only while main's posted PEER set names it.** The set
+ *   the handler asks (`served`) is the routes a person allowed AND the peer
+ *   routes main posted, each kept from its own field of main's messages, so a
+ *   new served set never moves the peer set and the other way round. A start
+ *   with no peer set forwards none.
+ * - **A socket with no certificate reaches none of them**, as it reaches no
+ *   route but `/pair`.
+ * - **A peer `POST` is a write here**: it takes no query string, its body is
+ *   capped by its own row (`POCKET_PEER_BODY_CAPS`) and dropped whole over it,
+ *   a late answer CUTS its connection and is never a 404, and a revoked socket
+ *   lets its answer out whole. A peer `GET` carries its query, its body the
+ *   signed read cap.
+ * - **Nothing here parses a peer body**, and main answers a peer request
+ *   through `../peer-server.ts` alone.
+ *
  * ## Two things measured rather than assumed
  *
  * - **An `http.Server` that never listens does not enforce `headersTimeout`
@@ -129,13 +154,20 @@ import {
   MAX_CONNECTIONS,
   PER_SOURCE_MAX,
   POCKET_PAIR_BODY_CAP_BYTES,
+  POCKET_PEER_BODY_CAPS,
   POCKET_WRITE_BODY_CAPS,
   createSourceLimiter,
   type DoorTimings
 } from './limits';
 import { readProxyV2 } from './proxy-v2';
 import { sendPocket } from './send';
-import { matchPocketRoute, type PocketRoute } from './table';
+import {
+  matchPocketPeerRoute,
+  matchPocketRoute,
+  type PocketPeerRoute,
+  type PocketPeerRouteId,
+  type PocketRoute
+} from './table';
 import {
   DOOR_REFUSAL_WORDS,
   DOOR_TARGET_MAX_CHARS,
@@ -143,10 +175,10 @@ import {
   presentationOf,
   signatureHeadersOf,
   toDoorOf,
+  type DoorForwarded,
   type DoorPin,
   type DoorPresentation,
   type DoorRefusalWord,
-  type DoorRequest,
   type DoorWriteRoute,
   type FromDoor
 } from './wire';
@@ -156,6 +188,37 @@ export const DOOR_MAX_HEADER_BYTES = 8 * 1024;
 
 /** The five keys `/pair`'s outer JSON has, and no sixth. */
 const PRESENTATION_KEYS = 'ct,ek,iv,sig,tag';
+
+/**
+ * A peer route as the request handler walks it (Phase 379, D11): its row of
+ * the peer table, carrying the three flags a phone's row carries, FIXED, so it
+ * passes the same refusals: signed, never window-only, and `reads` exactly for
+ * a `GET`, so a peer `POST` is a write in every rule below.
+ */
+interface PeerRow {
+  readonly peer: PocketPeerRoute;
+  readonly id: PocketPeerRouteId;
+  readonly method: 'GET' | 'POST';
+  readonly path: string;
+  readonly reads: boolean;
+  readonly windowOnly: false;
+  readonly signed: true;
+}
+
+/** A row of either table, as the request handler walks it. */
+type DoorRow = PocketRoute | PeerRow;
+
+/** The peer table's row for this method and path, as a {@link PeerRow}, or null. */
+function peerRowFor(method: string, pathname: string): PeerRow | null {
+  const peer = matchPocketPeerRoute(method, pathname);
+  if (peer === null) return null;
+  return { peer, id: peer.id, method: peer.method, path: peer.path, reads: peer.method === 'GET', windowOnly: false, signed: true };
+}
+
+/** Is this row the peer table's (Phase 379)? */
+function isPeerRow(route: DoorRow): route is PeerRow {
+  return 'peer' in route;
+}
 
 /** What a test may count. Nothing here is a value from the wire. */
 export interface DoorListenerStats {
@@ -186,7 +249,8 @@ export interface DoorListenerStats {
   readonly forwarded: number;
   /**
    * Writes whose connection was CUT because main's answer was late (Phase
-   * 317). Never answered 404: main may have acted on them.
+   * 317). Never answered 404: main may have acted on them. Since Phase 379 a
+   * peer `POST` (`propose`, `answer`) counts here too, for the same reason.
    */
   readonly writesCut: number;
   /** TLS sockets past the pin check and still open. */
@@ -268,8 +332,13 @@ function spkiPinOfPeer(tlsSocket: TLSSocket): string | null {
 /**
  * The most bytes a route's body may be (refusal 5). A read's is the signed
  * read cap, `/pair`'s its own, and a write's its row's own cap (Phase 317).
+ * Phase 379 (D10, D11): a peer `GET`'s is the signed read cap and a peer
+ * `POST`'s its row's own peer cap, never a phone write's.
  */
-function bodyCapOf(route: PocketRoute): number {
+function bodyCapOf(route: DoorRow): number {
+  if (isPeerRow(route)) {
+    return route.reads ? POCKET_READ_BODY_CAP_BYTES : POCKET_PEER_BODY_CAPS[route.id as keyof typeof POCKET_PEER_BODY_CAPS];
+  }
   if (route.reads) return route.signed ? POCKET_READ_BODY_CAP_BYTES : POCKET_PAIR_BODY_CAP_BYTES;
   return POCKET_WRITE_BODY_CAPS[route.id as DoorWriteRoute];
 }
@@ -346,8 +415,23 @@ export function createDoorListener(
    * The routes this door answers (Phase 333.12, D7): this build's routes a
    * person allowed, from the start message and replaced by an update that
    * carries them. Empty until the start, so nothing is served before it.
+   *
+   * PHASE 379 (D11): AND the peer routes main posted, so the one served check
+   * the request handler asks covers a row of either table. Each half is kept
+   * from its own field of main's messages ({@link allowedServed},
+   * {@link peerServed}) and `served` is rebuilt from both whenever one moves,
+   * so a new served set never moves the peer set, or the other way round. The
+   * two tables' ids are disjoint, so a peer id here serves only a peer row.
    */
-  let served = new Set<PocketRouteId>();
+  let served = new Set<PocketRouteId | PocketPeerRouteId>();
+  /** The routes a person allowed, as main last posted them (Phase 333.12). */
+  let allowedServed: readonly PocketRouteId[] = [];
+  /** The peer routes main last posted (Phase 379, D11): none until a start or an update names them. */
+  let peerServed: readonly PocketPeerRouteId[] = [];
+  /** `served` again from its two halves. */
+  const serveNow = (): void => {
+    served = new Set<PocketRouteId | PocketPeerRouteId>([...allowedServed, ...peerServed]);
+  };
 
   let netServer: NetServer | null = null;
   let tlsServer: TlsServer | null = null;
@@ -555,7 +639,9 @@ export function createDoorListener(
     const raw = req.url ?? '';
     if (!raw.startsWith('/') || raw.startsWith('//')) return refuseRequest(res, 'route');
     const url = new URL(raw, `https://${host.name}`);
-    const route = matchPocketRoute(req.method ?? '', url.pathname);
+    // PHASE 379 (D11): the peer table is asked only when the phone's has no
+    // row, and its row walks every refusal below as a phone's row does.
+    const route: DoorRow | null = matchPocketRoute(req.method ?? '', url.pathname) ?? peerRowFor(req.method ?? '', url.pathname);
     if (route === null) return refuseRequest(res, 'route');
     if (!served.has(route.id)) return refuseRequest(res, 'route');
     // A WRITE TAKES NO QUERY STRING (Phase 317): its target is its path,
@@ -582,7 +668,7 @@ export function createDoorListener(
     // Revoked while its body was read: nothing of it is forwarded.
     if (cutIfRevoked(tlsSocket, state)) return;
 
-    let request: DoorRequest;
+    let request: DoorForwarded;
     if (route.id === 'pair') {
       const presentation = presentationOfBody(body);
       if (presentation === null) return refuseRequest(res, 'malformed');
@@ -594,7 +680,11 @@ export function createDoorListener(
       if (target.length > DOOR_TARGET_MAX_CHARS || headers === null || state.channel === null) {
         return refuseRequest(res, 'malformed');
       }
-      request = route.reads
+      // PHASE 379 (D11): a peer request crosses in its own arm, its method its
+      // row's exactly; a phone's in the arm its row names, as before.
+      request = isPeerRow(route)
+        ? { route: route.id, method: route.method, target, headers, body: new Uint8Array(body), channel: state.channel }
+        : route.reads
         ? {
             route: route.id as Exclude<typeof route.id, 'pair' | DoorWriteRoute>,
             method: 'GET',
@@ -834,7 +924,10 @@ export function createDoorListener(
         // Phase 378 (D12): the deadline main named, or none.
         windowUntil = message.windowUntil ?? null;
         pins = new Map(message.pins.map((p) => [p.spkiSha256, p.phoneId]));
-        served = new Set(message.routes);
+        allowedServed = [...message.routes];
+        // Phase 379 (D11): the peer set main named, or none.
+        peerServed = [...(message.peer ?? [])];
+        serveNow();
         start(message.tls);
         return;
       }
@@ -843,7 +936,11 @@ export function createDoorListener(
         if (message.windowOpen !== undefined) applyWindow(message.windowOpen, message.windowUntil ?? null);
         // Phase 333.12 (D7): the served set replaced whole. No socket is cut;
         // the next request on any of them is asked against the new set.
-        if (message.routes !== undefined) served = new Set(message.routes);
+        if (message.routes !== undefined) allowedServed = [...message.routes];
+        // Phase 379 (D11): the peer set replaced whole, the same way, and only
+        // when the update names it.
+        if (message.peer !== undefined) peerServed = [...message.peer];
+        if (message.routes !== undefined || message.peer !== undefined) serveNow();
         return;
       case 'answer': {
         const entry = pending.get(message.id);

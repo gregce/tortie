@@ -1,0 +1,1963 @@
+{
+ "note": "probe:p379 recorded readings (build/p379/probe-p379.mjs --grader-self-test): the integrator’s run of the probe on 3e87955d, 2026-12-03, 18 passed and WB failed, every scratch path replaced by /Users/someone/p379, graded by the reviewed graders. `recorded` is each arm’s reading as the run wrote it, with what the reviewed graders must answer and why; `completed` adds to two of them what the reviewed probe reads, from the run’s kept world; `broken` breaks either. Written by the probe review. IL (added by the third fix round) is that round's own run of the probe, recorded as it wrote it (counts and booleans only).",
+ "readings": 46,
+ "recorded": {
+  "PA": {
+   "expect": "pass",
+   "why": "as the integrator graded it",
+   "reading": {
+    "paired": true,
+    "ids": {
+     "std": "e7cc6774-4ac0-4d89-ab0f-3efa7349e608",
+     "rec": "86813121-e565-4099-82ab-f96e972cb407",
+     "two": "704412dc-9f58-4a8e-8972-f908410c6eb3",
+     "shell": "07a9320d-64ef-4e58-84bd-d09763cbde77"
+    },
+    "hellos": {
+     "std": true,
+     "two": true,
+     "rec": true
+    },
+    "orchestratorBridge": false,
+    "reads": {
+     "blocked": {
+      "status": 200,
+      "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170721,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170699,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170669,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796313177068,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+     },
+     "sessions": {
+      "status": 200,
+      "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313177072,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+     },
+     "sessions all": {
+      "status": 200,
+      "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313177113,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+     },
+     "sessions agent=claude": {
+      "status": 200,
+      "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313177116,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+     },
+     "session shell": {
+      "status": 200,
+      "body": "{\"session\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p379-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796313177120}"
+     }
+    },
+    "screen": {
+     "status": 200,
+     "rows": [
+      "p379 $"
+     ],
+     "capture": [
+      "p379 $",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    "keys": {
+     "status": 200,
+     "outcome": "done",
+     "body": "{\"verb\":\"keys\",\"write\":\"4048862554d53f0a0810724dbab3f087\",\"outcome\":\"done\",\"reason\":null,\"sentence\":null}",
+     "write": "4048862554d53f0a0810724dbab3f087",
+     "captureHas": true
+    },
+    "unknown": {
+     "GET /v1/session unknown": {
+      "status": 404,
+      "body": ""
+     },
+     "GET /v1/screen unknown": {
+      "status": 404,
+      "body": ""
+     },
+     "POST /v1/choose unknown": {
+      "status": 200,
+      "body": "{\"verb\":\"choose\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     },
+     "POST /v1/say unknown": {
+      "status": 200,
+      "body": "{\"verb\":\"say\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     },
+     "POST /v1/keys unknown": {
+      "status": 200,
+      "body": "{\"verb\":\"keys\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     },
+     "POST /v1/paste unknown": {
+      "status": 200,
+      "body": "{\"verb\":\"paste\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     }
+    },
+    "sessionsShare": {
+     "joined": "allowed",
+     "certKey": true,
+     "reads": {
+      "sessions": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":2,\"omitted\":0,\"at\":1796313178051,\"ageNote\":\"\",\"level\":\"read\"}"
+      },
+      "session std": {
+       "status": 200,
+       "body": "{\"session\":{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170669,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"none\"},\"catchUp\":{\"ask\":null,\"outcome\":\"started 10:52, nothing asked yet\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"coverage\":\"unavailable\",\"reason\":\"not-yet\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":null,\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796313178054}"
+      }
+     },
+     "keysAtRead": {
+      "status": 404,
+      "body": ""
+     },
+     "recorderBytes": 0,
+     "names": [
+      "p379-rec",
+      "p379-std"
+     ]
+    },
+    "manifest": {
+     "read": true,
+     "version": 20,
+     "minimum": 13,
+     "table": false,
+     "sessions": [
+      {
+       "id": "07a9320d-64ef-4e58-84bd-d09763cbde77",
+       "sha": "1171a6618d2b57bc6237a601ac50ef6ab68e3f74aea9c9dbc87fc49950e157c3"
+      },
+      {
+       "id": "704412dc-9f58-4a8e-8972-f908410c6eb3",
+       "sha": "5a086cc1223e736190f836a5aa39721c54814f51c1abc57de2fca24d59e25dd6"
+      },
+      {
+       "id": "86813121-e565-4099-82ab-f96e972cb407",
+       "sha": "6fcc1346873740188af5d5f6dd37d5561cfac415ce2a6a13b5bfce6d32d3051e"
+      },
+      {
+       "id": "e7cc6774-4ac0-4d89-ab0f-3efa7349e608",
+       "sha": "8e576692620e45c09766e13b4f90c20c246e6531b62013476c30ea1aee7ae5b9"
+      }
+     ]
+    }
+   }
+  },
+  "H0": {
+   "expect": "pass",
+   "why": "as the integrator graded it",
+   "reading": {
+    "presses": 0,
+    "atLaunch": {
+     "confirmState": "confirmed",
+     "state": "listening"
+    },
+    "reads": {
+     "blocked": {
+      "status": 200,
+      "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170721,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170699,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170669,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796313189750,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+     },
+     "sessions": {
+      "status": 200,
+      "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313189756,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+     },
+     "sessions all": {
+      "status": 200,
+      "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313189763,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+     },
+     "sessions agent=claude": {
+      "status": 200,
+      "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313189766,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+     },
+     "session shell": {
+      "status": 200,
+      "body": "{\"session\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p379-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796313189770}"
+     }
+    },
+    "screen": {
+     "status": 200,
+     "rows": [
+      "p379 $"
+     ],
+     "capture": [
+      "p379 $",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    "keys": {
+     "status": 200,
+     "outcome": "done",
+     "body": "{\"verb\":\"keys\",\"write\":\"762c6a1f9463bf6842079c474db82ce6\",\"outcome\":\"done\",\"reason\":null,\"sentence\":null}",
+     "write": "762c6a1f9463bf6842079c474db82ce6",
+     "captureHas": true
+    },
+    "unknown": {
+     "GET /v1/session unknown": {
+      "status": 404,
+      "body": ""
+     },
+     "GET /v1/screen unknown": {
+      "status": 404,
+      "body": ""
+     },
+     "POST /v1/choose unknown": {
+      "status": 200,
+      "body": "{\"verb\":\"choose\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     },
+     "POST /v1/say unknown": {
+      "status": 200,
+      "body": "{\"verb\":\"say\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     },
+     "POST /v1/keys unknown": {
+      "status": 200,
+      "body": "{\"verb\":\"keys\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     },
+     "POST /v1/paste unknown": {
+      "status": 200,
+      "body": "{\"verb\":\"paste\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     }
+    },
+    "sessionsShare": {
+     "reads": {
+      "sessions": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":2,\"omitted\":0,\"at\":1796313190675,\"ageNote\":\"\",\"level\":\"read\"}"
+      },
+      "session std": {
+       "status": 200,
+       "body": "{\"session\":{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170669,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"none\"},\"catchUp\":{\"ask\":null,\"outcome\":\"started 10:52, nothing asked yet\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"coverage\":\"unavailable\",\"reason\":\"not-yet\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":null,\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796313190679}"
+      }
+     },
+     "keysAtRead": {
+      "status": 404,
+      "body": ""
+     },
+     "recorderBytes": 0,
+     "names": [
+      "p379-rec",
+      "p379-std"
+     ]
+    },
+    "manifest": {
+     "read": true,
+     "version": 21,
+     "minimum": 13,
+     "table": true,
+     "sessions": [
+      {
+       "id": "07a9320d-64ef-4e58-84bd-d09763cbde77",
+       "sha": "1171a6618d2b57bc6237a601ac50ef6ab68e3f74aea9c9dbc87fc49950e157c3"
+      },
+      {
+       "id": "704412dc-9f58-4a8e-8972-f908410c6eb3",
+       "sha": "5a086cc1223e736190f836a5aa39721c54814f51c1abc57de2fca24d59e25dd6"
+      },
+      {
+       "id": "86813121-e565-4099-82ab-f96e972cb407",
+       "sha": "6fcc1346873740188af5d5f6dd37d5561cfac415ce2a6a13b5bfce6d32d3051e"
+      },
+      {
+       "id": "e7cc6774-4ac0-4d89-ab0f-3efa7349e608",
+       "sha": "8e576692620e45c09766e13b4f90c20c246e6531b62013476c30ea1aee7ae5b9"
+      }
+     ]
+    },
+    "parent": {
+     "orchestratorBridge": false,
+     "reads": {
+      "blocked": {
+       "status": 200,
+       "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170721,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170699,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170669,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796313177068,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+      },
+      "sessions": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313177072,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+      },
+      "sessions all": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313177113,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+      },
+      "sessions agent=claude": {
+       "status": 200,
+       "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313177116,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+      },
+      "session shell": {
+       "status": 200,
+       "body": "{\"session\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p379-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796313177120}"
+      }
+     },
+     "unknown": {
+      "GET /v1/session unknown": {
+       "status": 404,
+       "body": ""
+      },
+      "GET /v1/screen unknown": {
+       "status": 404,
+       "body": ""
+      },
+      "POST /v1/choose unknown": {
+       "status": 200,
+       "body": "{\"verb\":\"choose\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+      },
+      "POST /v1/say unknown": {
+       "status": 200,
+       "body": "{\"verb\":\"say\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+      },
+      "POST /v1/keys unknown": {
+       "status": 200,
+       "body": "{\"verb\":\"keys\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+      },
+      "POST /v1/paste unknown": {
+       "status": 200,
+       "body": "{\"verb\":\"paste\",\"write\":\"0123456789abcdef0123456789abcdef\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+      }
+     },
+     "keys": {
+      "body": "{\"verb\":\"keys\",\"write\":\"4048862554d53f0a0810724dbab3f087\",\"outcome\":\"done\",\"reason\":null,\"sentence\":null}",
+      "write": "4048862554d53f0a0810724dbab3f087"
+     },
+     "sessionsShare": {
+      "joined": "allowed",
+      "certKey": true,
+      "reads": {
+       "sessions": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"none\"}}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":2,\"omitted\":0,\"at\":1796313178051,\"ageNote\":\"\",\"level\":\"read\"}"
+       },
+       "session std": {
+        "status": 200,
+        "body": "{\"session\":{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170669,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"none\"},\"catchUp\":{\"ask\":null,\"outcome\":\"started 10:52, nothing asked yet\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"coverage\":\"unavailable\",\"reason\":\"not-yet\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":null,\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796313178054}"
+       }
+      },
+      "keysAtRead": {
+       "status": 404,
+       "body": ""
+      },
+      "recorderBytes": 0,
+      "names": [
+       "p379-rec",
+       "p379-std"
+      ]
+     },
+     "manifest": {
+      "read": true,
+      "version": 20,
+      "minimum": 13,
+      "table": false,
+      "sessions": [
+       {
+        "id": "07a9320d-64ef-4e58-84bd-d09763cbde77",
+        "sha": "1171a6618d2b57bc6237a601ac50ef6ab68e3f74aea9c9dbc87fc49950e157c3"
+       },
+       {
+        "id": "704412dc-9f58-4a8e-8972-f908410c6eb3",
+        "sha": "5a086cc1223e736190f836a5aa39721c54814f51c1abc57de2fca24d59e25dd6"
+       },
+       {
+        "id": "86813121-e565-4099-82ab-f96e972cb407",
+        "sha": "6fcc1346873740188af5d5f6dd37d5561cfac415ce2a6a13b5bfce6d32d3051e"
+       },
+       {
+        "id": "e7cc6774-4ac0-4d89-ab0f-3efa7349e608",
+        "sha": "8e576692620e45c09766e13b4f90c20c246e6531b62013476c30ea1aee7ae5b9"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "OS": {
+   "expect": "pass",
+   "why": "as the integrator graded it",
+   "reading": {
+    "menuItem": true,
+    "modes": [
+     "orchestrator",
+     "sessions"
+    ],
+    "modeOn": "orchestrator",
+    "expectLine": "Lets the first Mac that opens your link before Fri 10:53 read your Claude Code sessions of p1 (/Users/someone/p379/p1) and use its shared folder.",
+    "line": "Lets the first Mac that opens your link before Fri 10:53 read your Claude Code sessions of p1 (/Users/someone/p379/p1) and use its shared folder.",
+    "after": {
+     "copy": true,
+     "done": true,
+     "words": 44
+    },
+    "returnMadeLink": false,
+    "confirmCounterLive": true,
+    "link": {
+     "ok": true,
+     "why": "",
+     "keys": [
+      "v",
+      "h",
+      "p",
+      "fp",
+      "dk",
+      "dx",
+      "ps",
+      "n",
+      "m",
+      "e"
+     ],
+     "mode": "o",
+     "host": "p379-owner.tail00000.ts.net",
+     "port": 10000,
+     "name": "p1",
+     "from": "p379-owner",
+     "end": 1796399580000,
+     "fpIsDoor": true,
+     "sha": "b099b3bc024fcce304c77be6ff20d52f92411a92b136e75b25c075b38b05a6f6"
+    },
+    "folderRow": "made",
+    "inviteRoutes": [
+     "answer",
+     "blocked",
+     "hold",
+     "propose",
+     "pull",
+     "screen",
+     "scrollback",
+     "session",
+     "sessions",
+     "turns"
+    ],
+    "door": {
+     "before": {
+      "confirmState": "confirmed",
+      "state": "listening",
+      "hash": "b79670653524f8544fa8f54231e5b8d2b49e2b2a225a8d95fde3de8abb5c215f"
+     },
+     "after": {
+      "confirmState": "confirmed",
+      "state": "listening",
+      "hash": "e61f27b7bec453af188f093c86b7ea9d2148468188c6d99f704c9dcb56b4aa38"
+     },
+     "recordMoved": true
+    },
+    "hub": {
+     "bare": true,
+     "tip": "42dd9e406e501f2f627fddef2d17644db42116a2",
+     "count": 2
+    },
+    "folder": {
+     "gitignore": "*\n",
+     "markerNamesShare": true
+    },
+    "repo": {
+     "before": {
+      "status": "",
+      "refs": "refs/heads/main 4791723e88dfa12f3ed4809651589c07c700f191\nrefs/remotes/origin/HEAD 4791723e88dfa12f3ed4809651589c07c700f191\nrefs/remotes/origin/main 4791723e88dfa12f3ed4809651589c07c700f191\n",
+      "stash": "",
+      "index": "72177d937a4fa7fe9923ed100a1731b89e592a0fb4d1fcda98961281a35e0324",
+      "exclude": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "config": "9532f6fa198d2a85183ec0a676de46cf79ae59cb0015b43138da40dfaa32658b",
+      "worktrees": "worktree /Users/someone/p379/p1\nHEAD 4791723e88dfa12f3ed4809651589c07c700f191\nbranch refs/heads/main\n\n"
+     },
+     "after": {
+      "status": "",
+      "refs": "refs/heads/main 4791723e88dfa12f3ed4809651589c07c700f191\nrefs/remotes/origin/HEAD 4791723e88dfa12f3ed4809651589c07c700f191\nrefs/remotes/origin/main 4791723e88dfa12f3ed4809651589c07c700f191\n",
+      "stash": "",
+      "index": "72177d937a4fa7fe9923ed100a1731b89e592a0fb4d1fcda98961281a35e0324",
+      "exclude": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "config": "9532f6fa198d2a85183ec0a676de46cf79ae59cb0015b43138da40dfaa32658b",
+      "worktrees": "worktree /Users/someone/p379/p1\nHEAD 4791723e88dfa12f3ed4809651589c07c700f191\nbranch refs/heads/main\n\n"
+     }
+    }
+   }
+  },
+  "OJ": {
+   "expect": "pass",
+   "why": "as the integrator graded it",
+   "reading": {
+    "cold": {
+     "emitted": true,
+     "readyAtEmit": false,
+     "prevented": true,
+     "sheet": {
+      "project": true,
+      "from": true,
+      "youGet": true,
+      "youGive": true,
+      "into": true,
+      "claudeOnly": true,
+      "join": true,
+      "words": 30
+     },
+     "projects": 0,
+     "sessions": 0
+    },
+    "warm": {
+     "emitted": true,
+     "prevented": true,
+     "sheet": {
+      "project": true,
+      "from": true,
+      "youGet": true,
+      "youGive": true,
+      "into": true,
+      "claudeOnly": true,
+      "join": true,
+      "words": 30
+     }
+    },
+    "relayConns": 0,
+    "dnsQuestions": 0,
+    "net": {
+     "toDoor": 0,
+     "tsLookups": 0,
+     "requests": 0
+    },
+    "hooksLive": true,
+    "returnPress": {
+     "joinCalls": 0,
+     "sheetOpen": true,
+     "relayConns": 0
+    },
+    "moments": [
+     {
+      "rows": {
+       "joined": "done",
+       "folder": "done",
+       "remote": "done",
+       "code": "running",
+       "keys": "next",
+       "claude": "done"
+      },
+      "cacheFiles": 1,
+      "cloned": false,
+      "headIsServed": false,
+      "agrees": true
+     },
+     {
+      "rows": {
+       "joined": "done",
+       "folder": "done",
+       "remote": "done",
+       "code": "running",
+       "keys": "next",
+       "claude": "done"
+      },
+      "cacheFiles": 1,
+      "cloned": false,
+      "headIsServed": false,
+      "agrees": true
+     },
+     {
+      "rows": {
+       "joined": "done",
+       "folder": "done",
+       "remote": "done",
+       "code": "done",
+       "keys": "next",
+       "claude": "done"
+      },
+      "cacheFiles": 1,
+      "cloned": true,
+      "headIsServed": true,
+      "agrees": true
+     }
+    ],
+    "done": {
+     "joined": "done",
+     "folder": "done",
+     "remote": "done",
+     "code": "done",
+     "keys": "next",
+     "claude": "done"
+    },
+    "clone": {
+     "headIsServed": true,
+     "originIsShared": true
+    },
+    "presses": {
+     "join": 1,
+     "start": 0,
+     "acceptRules": 0,
+     "acceptKeys": 0,
+     "give": 0
+    }
+   }
+  },
+  "KS": {
+   "expect": "pass",
+   "why": "as the integrator graded it",
+   "reading": {
+    "offered": true,
+    "chosen": 3,
+    "notice": {
+     "matches": true,
+     "actions": [
+      "Send keys",
+      "Remove"
+     ],
+     "words": 3
+    },
+    "sent": {
+     "matches": true
+    },
+    "keysRow": {
+     "state": "done",
+     "matches": true
+    }
+   }
+  },
+  "ST": {
+   "expect": "unreadable",
+   "why": "the run predates the review: it read no launch line tied to the hello",
+   "reading": {
+    "ready": {
+     "face": "ready",
+     "line": true,
+     "startDefault": false,
+     "words": 34
+    },
+    "pressedStart": true,
+    "made": {
+     "count": 1,
+     "name": "orchestrator",
+     "inClone": true
+    },
+    "standin": {
+     "skip": true,
+     "names": 3,
+     "values": 3,
+     "envRead": true
+    },
+    "presses": {
+     "join": 1,
+     "start": 1,
+     "acceptRules": 0,
+     "acceptKeys": 0,
+     "give": 0
+    }
+   }
+  },
+  "SEC": {
+   "expect": "unreadable",
+   "why": "the run read no count of the logs and manifests it searched, no answer count, no tmux controls, and its message log after the keyed create had left it",
+   "reading": {
+    "canaries": 3,
+    "files": {
+     "searched": 2136,
+     "hits": [],
+     "roots": 4,
+     "controls": 4,
+     "skipped": 0,
+     "excluded": 5
+    },
+    "logs": {
+     "hits": 0
+    },
+    "manifests": {
+     "hits": 0
+    },
+    "ps": {
+     "processes": 21,
+     "commandHits": 0,
+     "envOutside": 0,
+     "envInside": 1,
+     "controls": 16
+    },
+    "ipc": {
+     "owner": {
+      "whole": true,
+      "hits": 0
+     },
+     "joiner": {
+      "whole": true,
+      "hits": 0
+     }
+    },
+    "tmux": {
+     "read": true,
+     "environment": 0,
+     "messages": 0,
+     "lines": 1001
+    },
+    "dump": {
+     "read": true,
+     "made": true,
+     "hits": 0,
+     "control": true,
+     "bytes": 1598432
+    },
+    "sealed": {
+     "owner": {
+      "opened": true,
+      "plainAtRest": false,
+      "canaries": 3
+     },
+     "joiner": {
+      "opened": true,
+      "files": 1,
+      "canaries": 3
+     }
+    }
+   }
+  },
+  "TT": {
+   "expect": "pass",
+   "why": "as the integrator graded it",
+   "reading": {
+    "owner": {
+     "section": true,
+     "rows": [
+      "orchestrator"
+     ],
+     "phases": true,
+     "words": 37,
+     "chrome": 6
+    },
+    "joiner": {
+     "section": true,
+     "header": "p379-owner",
+     "rows": [
+      "p379-rec",
+      "p379-std"
+     ],
+     "phases": true,
+     "words": 38,
+     "chrome": 6
+    }
+   }
+  },
+  "TK": {
+   "expect": "unreadable",
+   "why": "the run did not read the hub's own claim",
+   "reading": {
+    "joiner": {
+     "code": 0,
+     "out": "555 is yours"
+    },
+    "owner": {
+     "code": 1,
+     "out": "(held line, label hashed)",
+     "heldByJoiner": true
+    },
+    "rows": {
+     "owner": true,
+     "joiner": true,
+     "ms": 230
+    }
+   }
+  },
+  "RC": {
+   "expect": "unreadable",
+   "why": "the run did not read the hub's own claims",
+   "reading": {
+    "rounds": 200,
+    "oneDone": 200,
+    "bothDone": 0,
+    "noneDone": 0
+   }
+  },
+  "CU": {
+   "expect": "unreadable",
+   "why": "the run did not read the joiner behind at the line’s return",
+   "reading": {
+    "cut": true,
+    "commits": 50,
+    "equal": true,
+    "files": 264
+   }
+  },
+  "RL": {
+   "expect": "pass",
+   "why": "as the integrator graded it",
+   "reading": {
+    "beforeAccept": "old",
+    "notice": {
+     "matches": true,
+     "actions": [
+      "Review"
+     ]
+    },
+    "sheet": {
+     "file": true
+    },
+    "accepted": true,
+    "afterAccept": "new",
+    "again": true
+   }
+  },
+  "WB": {
+   "expect": "unreadable",
+   "why": "the run recorded no tmux id for the second Mac's capture, and no reading of the second Mac's own status before his keys",
+   "reading": {
+    "listed": true,
+    "screens": {
+     "idle": {
+      "owner": [
+       " ▐▛███▛█   Claude Code v2.1.287",
+       "▝▜██████▀  Opus 5.5 · API Usage Billing",
+       " ▝▝   ▝▝   /private/tmp/p318cap-claude-71621/proj-claude",
+       "",
+       "",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "❯",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "  ⏸ manual mode on · ? for shortcuts · ← for agents                                                 ◐ medium · /effo"
+      ],
+      "joiner": [
+       " ▐▛███▛█   Claude Code v2.1.287",
+       "▝▜██████▀  Opus 5.5 · API Usage Billing",
+       " ▝▝   ▝▝   /private/tmp/p318cap-claude-71621/proj-claude",
+       "",
+       "",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "❯",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "  ⏸ manual mode on · ? for shortcuts · ← for agents                                                 ◐ medium · /effo"
+      ]
+     },
+     "ask": {
+      "owner": [
+       " ▐▛███▛█   Claude Code v2.1.287",
+       "▝▜██████▀  Opus 5.5 · API Usage Billing",
+       " ▝▝   ▝▝   /Users/someone/p379/joiner-home/p1",
+       "",
+       "",
+       "❯ P318-ONE run the command the stand-in names",
+       "",
+       "⏺ Bash(ls p379)",
+       "  ⎿  Waiting…",
+       "",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       " Bash command",
+       " Tip: auto mode handles these prompts for you — choose \"switch to auto mode\" below",
+       " Run the command the stand-in names",
+       "╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌",
+       " ls p379",
+       "╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌",
+       " Do you want to proceed?",
+       " ❯ 1. Yes",
+       "   2. Yes, and always allow access to /Users/someone/p379",
+       "   3. Yes, and switch to auto mode · auto mode handles these prompts for you",
+       "   4. No",
+       "",
+       " Esc to cancel · Tab to amend"
+      ],
+      "joiner": [
+       " ▐▛███▛█   Claude Code v2.1.287",
+       "▝▜██████▀  Opus 5.5 · API Usage Billing",
+       " ▝▝   ▝▝   /Users/someone/p379/joiner-home/p1",
+       "",
+       "",
+       "❯ P318-ONE run the command the stand-in names",
+       "",
+       "⏺ Bash(ls p379)",
+       "  ⎿  Waiting…",
+       "",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       " Bash command",
+       " Tip: auto mode handles these prompts for you — choose \"switch to auto mode\" below",
+       " Run the command the stand-in names",
+       "╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌",
+       " ls p379",
+       "╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌",
+       " Do you want to proceed?",
+       " ❯ 1. Yes",
+       "   2. Yes, and always allow access to /Users/someone/p379",
+       "   3. Yes, and switch to auto mode · auto mode handles these prompts for you",
+       "   4. No",
+       "",
+       " Esc to cancel · Tab to amend"
+      ]
+     },
+     "alt": {
+      "owner": [
+       " ▐▛███▛█   Claude Code v2.1.287",
+       "▝▜██████▀  Opus 5.5 · API Usage Billing",
+       " ▝▝   ▝▝   /private/tmp/p318cap-claude-71621/proj-claude",
+       "",
+       "",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "❯",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "  ⏸ manual mode on · ? for shortcuts · ← for agents                                                 ◐ medium · /effo"
+      ],
+      "joiner": [
+       " ▐▛███▛█   Claude Code v2.1.287",
+       "▝▜██████▀  Opus 5.5 · API Usage Billing",
+       " ▝▝   ▝▝   /private/tmp/p318cap-claude-71621/proj-claude",
+       "",
+       "",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "❯",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "  ⏸ manual mode on · ? for shortcuts · ← for agents                                                 ◐ medium · /effo"
+      ]
+     },
+     "again": {
+      "owner": [
+       " ▐▛███▛█   Claude Code v2.1.287",
+       "▝▜██████▀  Opus 5.5 · API Usage Billing",
+       " ▝▝   ▝▝   /private/tmp/p318cap-claude-71621/proj-claude",
+       "",
+       "",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "❯",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "  ⏸ manual mode on · ? for shortcuts · ← for agents                                                 ◐ medium · /effo"
+      ],
+      "joiner": [
+       " ▐▛███▛█   Claude Code v2.1.287",
+       "▝▜██████▀  Opus 5.5 · API Usage Billing",
+       " ▝▝   ▝▝   /private/tmp/p318cap-claude-71621/proj-claude",
+       "",
+       "",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "❯",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "  ⏸ manual mode on · ? for shortcuts · ← for agents                                                 ◐ medium · /effo"
+      ]
+     },
+     "rows": {
+      "owner": [
+       " ▐▛███▛█   Claude Code v2.1.287",
+       "▝▜██████▀  Opus 5.5 · API Usage Billing",
+       " ▝▝   ▝▝   /private/tmp/p318cap-claude-71621/proj-claude",
+       "",
+       "",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "❯",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "  ⏸ manual mode on · ? for shortcuts · ← for agents                                                 ◐ medium · /effo"
+      ],
+      "joiner": [
+       " ▐▛███▛█   Claude Code v2.1.287",
+       "▝▜██████▀  Opus 5.5 · API Usage Billing",
+       " ▝▝   ▝▝   /private/tmp/p318cap-claude-71621/proj-claude",
+       "",
+       "",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "❯",
+       "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+       "  ⏸ manual mode on · ? for shortcuts · ← for agents                                                 ◐ medium · /effo"
+      ]
+     }
+    },
+    "focused": true,
+    "atRead": {
+     "asks": 0,
+     "bytes": 0,
+     "strip": true,
+     "live": true
+    },
+    "raise": {
+     "lineOk": true,
+     "allowed": true
+    },
+    "typed": {
+     "landed": false,
+     "answers": [
+      {
+       "outcome": "done",
+       "reason": null,
+       "ms": 27
+      },
+      {
+       "outcome": "done",
+       "reason": null,
+       "ms": 26
+      },
+      {
+       "outcome": "done",
+       "reason": null,
+       "ms": 26
+      }
+     ],
+     "readChars": 3,
+     "readP379": [
+      true,
+      false,
+      false,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  "WL": {
+   "expect": "unreadable",
+   "why": "the run did not read its own two instrument ports, which were two of the three listeners at each build",
+   "reading": {
+    "parent": {
+     "read": true,
+     "listening": [
+      "127.0.0.1:62464",
+      "127.0.0.1:62471",
+      "127.0.0.1:62474"
+     ]
+    },
+    "head": {
+     "read": true,
+     "listening": [
+      "127.0.0.1:62474",
+      "127.0.0.1:63506",
+      "127.0.0.1:63517"
+     ]
+    },
+    "tailscale": {
+     "joinerCalls": 0,
+     "real": 0
+    }
+   }
+  },
+  "DL": {
+   "expect": "pass",
+   "why": "as the integrator graded it",
+   "reading": {
+    "samples": [
+     90,
+     59,
+     90,
+     58,
+     86,
+     55,
+     84,
+     56,
+     86,
+     60,
+     84,
+     58,
+     82,
+     58,
+     80,
+     58,
+     77,
+     57,
+     76,
+     59
+    ],
+    "middle": 68,
+    "slowest": 90,
+    "path": "loopback: his main, his door, the relay, the second Mac’s held request, its way-back door, its pane, its next screen answer, back"
+   }
+  },
+  "WR": {
+   "expect": "pass",
+   "why": "as the integrator graded it",
+   "reading": {
+    "before": {
+     "moves": 5,
+     "refreshes": 10,
+     "perMove": 2
+    },
+    "after": {
+     "moves": 5,
+     "refreshes": 0,
+     "perMove": 0
+    }
+   }
+  },
+  "RM": {
+   "expect": "pass",
+   "why": "as the integrator graded it",
+   "reading": {
+    "removed": true,
+    "macsAfter": 0,
+    "fromSettings": true,
+    "keepsNotice": true,
+    "holdRefused": true,
+    "strip": "p379-owner is not answering. Takes and notes wait.",
+    "command": {
+     "out": "not answered: p379-owner is not answering. Takes and notes wait.",
+     "code": 2,
+     "ms": 228
+    },
+    "sectionGone": true
+   }
+  },
+  "PH": {
+   "expect": "pass",
+   "why": "as the integrator graded it",
+   "reading": {
+    "h0": {
+     "blocked": {
+      "status": 200,
+      "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170721,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170699,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170669,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796313189750,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+     },
+     "sessions": {
+      "status": 200,
+      "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313189756,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+     },
+     "sessions all": {
+      "status": 200,
+      "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313189763,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+     },
+     "sessions agent=claude": {
+      "status": 200,
+      "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313189766,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+     },
+     "session shell": {
+      "status": 200,
+      "body": "{\"session\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p379-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796313189770}"
+     }
+    },
+    "points": [
+     {
+      "at": "OS",
+      "reads": {
+       "blocked": {
+        "status": 200,
+        "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170721,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170699,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170669,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796313198752,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+       },
+       "sessions": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313198786,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "sessions all": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313198789,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "sessions agent=claude": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313198792,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "session shell": {
+        "status": 200,
+        "body": "{\"session\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p379-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796313198795}"
+       }
+      }
+     },
+     {
+      "at": "relaunch",
+      "reads": {
+       "blocked": {
+        "status": 200,
+        "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170721,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170699,\"seenAtWake\":false,\"ageText\":\"1m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170669,\"seenAtWake\":false,\"ageText\":\"1m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796313234394,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+       },
+       "sessions": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313234400,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "sessions all": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313234407,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "sessions agent=claude": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313234411,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "session shell": {
+        "status": 200,
+        "body": "{\"session\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p379-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796313234414}"
+       }
+      }
+     },
+     {
+      "at": "OJ",
+      "reads": {
+       "blocked": {
+        "status": 200,
+        "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170721,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170699,\"seenAtWake\":false,\"ageText\":\"1m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170669,\"seenAtWake\":false,\"ageText\":\"1m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796313241547,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+       },
+       "sessions": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313241550,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "sessions all": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313241552,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "sessions agent=claude": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"1m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"now\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313241555,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "session shell": {
+        "status": 200,
+        "body": "{\"session\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"now\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p379-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796313241558}"
+       }
+      }
+     },
+     {
+      "at": "WB",
+      "reads": {
+       "blocked": {
+        "status": 200,
+        "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"2m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170721,\"seenAtWake\":false,\"ageText\":\"3m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170699,\"seenAtWake\":false,\"ageText\":\"3m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170669,\"seenAtWake\":false,\"ageText\":\"3m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796313394349,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+       },
+       "sessions": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"2m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313394352,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "sessions all": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"2m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313394354,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "sessions agent=claude": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313394357,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "session shell": {
+        "status": 200,
+        "body": "{\"session\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"2m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p379-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796313394360}"
+       }
+      }
+     },
+     {
+      "at": "RM",
+      "reads": {
+       "blocked": {
+        "status": 200,
+        "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"2m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"project\":\"p2\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170721,\"seenAtWake\":false,\"ageText\":\"3m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170699,\"seenAtWake\":false,\"ageText\":\"3m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"project\":\"p1\",\"machine\":null,\"agent\":\"claude\",\"agentLabel\":\"Claude Code\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170669,\"seenAtWake\":false,\"ageText\":\"3m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"othersOmitted\":0,\"at\":1796313401693,\"emptyLine\":\"Nothing needs you\",\"ageNote\":\"\"}"
+       },
+       "sessions": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"2m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313401728,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "sessions all": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"2m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":3,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313401731,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "sessions agent=claude": {
+        "status": 200,
+        "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":\"claude\",\"machine\":null},\"rows\":[{\"sessionId\":\"86813121-e565-4099-82ab-f96e972cb407\",\"name\":\"p379-rec\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"e7cc6774-4ac0-4d89-ab0f-3efa7349e608\",\"name\":\"p379-std\",\"group\":0,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true},{\"sessionId\":\"704412dc-9f58-4a8e-8972-f908410c6eb3\",\"name\":\"p379-two\",\"group\":1,\"machine\":null,\"statusDot\":\"idle\",\"statusTitle\":\"Idle\",\"ageText\":\"3m\",\"waiting\":false,\"question\":null,\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true}],\"groups\":[{\"id\":\"SSxjwpe2hsuro9M5\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"count\":2,\"omitted\":0,\"waiting\":false,\"collapsed\":false},{\"id\":\"ot5qBtehrDsgEV2T\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"count\":1,\"omitted\":0,\"waiting\":false,\"collapsed\":false}],\"agents\":[{\"id\":\"claude\",\"label\":\"Claude Code\"},{\"id\":\"shell\",\"label\":\"shell\"}],\"machines\":[{\"id\":\"local\",\"label\":null}],\"total\":4,\"omitted\":0,\"at\":1796313401734,\"ageNote\":\"\",\"renames\":true,\"start\":{\"state\":\"offered\",\"projects\":[{\"id\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"label\":\"p1\",\"machine\":null,\"folder\":null,\"place\":\"local\"},{\"id\":\"453b7c52-c82e-43d4-a78a-cad5acd5738b\",\"label\":\"p2\",\"machine\":null,\"folder\":null,\"place\":\"local\"}],\"places\":[{\"id\":\"local\",\"ready\":true,\"read\":true,\"agents\":[\"claude\",\"codex\"]}],\"agents\":[{\"id\":\"claude\",\"name\":\"Claude Code\",\"icon\":\"claude\",\"danger\":null},{\"id\":\"codex\",\"name\":\"Codex CLI\",\"icon\":\"codex\",\"danger\":null}],\"chosen\":\"2fa531f9-6dbd-4504-8227-65940ab4ae8d\",\"defaultAgent\":\"claude\"}}"
+       },
+       "session shell": {
+        "status": 200,
+        "body": "{\"session\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"name\":\"p379-shell\",\"project\":\"p1\",\"machine\":null,\"agent\":\"shell\",\"agentLabel\":\"shell\",\"statusLabel\":\"idle\",\"statusTitle\":\"Idle\",\"statusDot\":\"idle\",\"question\":null,\"choices\":[],\"blockedSince\":1796313170773,\"seenAtWake\":false,\"ageText\":\"2m\",\"end\":{\"state\":\"offered\",\"batch\":true},\"rename\":true,\"catchUp\":{\"ask\":null,\"outcome\":\"no agent here\"},\"lastAnswer\":null,\"turnCount\":0,\"handoff\":null,\"activity\":{\"sessionId\":\"07a9320d-64ef-4e58-84bd-d09763cbde77\",\"coverage\":\"not-applicable\",\"reason\":\"shell\",\"userMessages\":null,\"agentMessages\":null,\"lastMessageAt\":null,\"lastMessageBy\":null,\"lastMessageClock\":null,\"readAt\":null},\"lastMessageText\":null,\"endConfirm\":{\"title\":\"End 'p379-shell'?\",\"body\":\"This stops what is running in it. The scrollback is saved first, so you can restore this session later.\",\"confirmLabel\":\"End session\"},\"reply\":{\"question\":null,\"mark\":null,\"pressable\":[],\"command\":null,\"canSay\":false},\"screen\":true},\"at\":1796313401736}"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "RUN": {
+   "expect": "pass",
+   "why": "as the integrator graded it",
+   "reading": {
+    "tailscalePreflights": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "dnsPreflights": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "agentsHeld": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "resolved": true,
+    "hiddenUnresolved": true,
+    "manifest": {
+     "read": true,
+     "rows": 4,
+     "outside": [],
+     "why": null
+    },
+    "realTailscale": 0,
+    "forbidden": 0,
+    "standinLeft": 0,
+    "agentsLeft": 0,
+    "runLeft": 0,
+    "electronsLeft": 0,
+    "serversOpen": 0,
+    "childrenLeft": 0,
+    "socketsRead": true,
+    "socketsGone": true,
+    "census": [
+     "no change",
+     "no change"
+    ],
+    "history": {
+     "before": "741022 1796267056|23166 1790702242",
+     "after": "741022 1796267056|23166 1790702242",
+     "quiet": null
+    },
+    "protocolRead": true,
+    "protocolCalls": 0,
+    "spawnLeaks": 0
+   }
+  },
+  "IL": {
+   "expect": "pass",
+   "why": "the third fix round's own run of the probe (2026-12-03, 20 passed): no pane 1, his way-back pane 1, one pane 2, every line passed as Funnel passes it",
+   "reading": {
+    "windows": {
+     "none": {
+      "start": 1,
+      "max": 1,
+      "min": 1,
+      "changes": 0,
+      "ms": 26000,
+      "phoneLeft": 3
+     },
+     "wayback": {
+      "start": 1,
+      "max": 1,
+      "min": 1,
+      "changes": 0,
+      "ms": 26001,
+      "phoneLeft": 3
+     },
+     "one": {
+      "start": 2,
+      "max": 2,
+      "min": 2,
+      "changes": 0,
+      "ms": 26002,
+      "phoneLeft": 2
+     }
+    },
+    "live": {
+     "found": {
+      "wayback": true,
+      "ownLocal": true,
+      "hisOnJoiner": true,
+      "orchestrator": true
+     },
+     "noneOwner": true,
+     "noneJoiner": true,
+     "noneWaybackDrawn": 0,
+     "noneHisDrawn": 0,
+     "wayback": true,
+     "waybackRows": true,
+     "oneOwner": true,
+     "oneJoiner": true,
+     "oneWaybackDrawn": 0,
+     "oneRows": true
+    },
+    "relay": {
+     "lines": 5,
+     "held": 5,
+     "heldAfterHalfClose": 0,
+     "doorOpenAtEnd": 2
+    }
+   }
+  }
+ },
+ "completed": {
+  "ST": {
+   "expect": "pass",
+   "filled": "standin.argv, envNames, inClone, launchPid and runnerPid: the stand-in's own launch line and hello in the run's kept world",
+   "reading": {
+    "ready": {
+     "face": "ready",
+     "line": true,
+     "startDefault": false,
+     "words": 34
+    },
+    "pressedStart": true,
+    "made": {
+     "count": 1,
+     "name": "orchestrator",
+     "inClone": true
+    },
+    "standin": {
+     "skip": true,
+     "names": 3,
+     "values": 3,
+     "envRead": true,
+     "argv": [
+      "--settings",
+      "/Users/someone/p379/joiner-profile/gmux/hooks/claude/99fb0ad0-8663-4a76-8edd-a7ca006def6f.json",
+      "--session-id",
+      "bdea5780-bd57-4b09-91c5-a8303f5581e4",
+      "--dangerously-skip-permissions"
+     ],
+     "envNames": [
+      "AI_AGENT",
+      "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN",
+      "COLOR",
+      "COLORTERM",
+      "COMMAND_MODE",
+      "COREPACK_ENABLE_AUTO_PIN",
+      "EDITOR",
+      "GIT_SSL_CAINFO",
+      "GMUX_HARNESS_DIR",
+      "GMUX_HARNESS_SHARE_DIAL",
+      "GMUX_LOG_FILE",
+      "GMUX_MANAGED",
+      "GMUX_POCKET_NAME_SERVERS",
+      "GMUX_PROBES",
+      "GMUX_SESSION_ID",
+      "GMUX_SPECSTORY_HOME",
+      "GMUX_SPECSTORY_NO_CLOUD",
+      "GMUX_TAILSCALE_BIN",
+      "GMUX_TMUX_SOCKET",
+      "HISTFILE",
+      "HOME",
+      "INIT_CWD",
+      "LANG",
+      "LESS",
+      "LOGNAME",
+      "LSCOLORS",
+      "LS_COLORS",
+      "LaunchInstanceID",
+      "MallocNanoZone",
+      "NODE",
+      "NODE_OPTIONS",
+      "NPM_CONFIG_UPDATE_NOTIFIER",
+      "NVM_CD_FLAGS",
+      "NVM_DIR",
+      "NVM_INC",
+      "NoDefaultCurrentDirectoryInExePath",
+      "P379A_API_KEY",
+      "P379B_TOKEN",
+      "P379C_SECRET",
+      "P379_KEEP",
+      "P379_OUT_DIR",
+      "P379_PARENT_CHECKOUT",
+      "P379_PASTE_TEXT",
+      "P379_PS_CONTROL",
+      "PAGER",
+      "PATH",
+      "PWD",
+      "RBENV_SHELL",
+      "SECURITYSESSIONID",
+      "SHELL",
+      "SHLVL",
+      "TERM",
+      "TERM_PROGRAM",
+      "TERM_PROGRAM_VERSION",
+      "TMPDIR",
+      "TMUX",
+      "TMUX_PANE",
+      "TMUX_TMPDIR",
+      "USER",
+      "VISUAL",
+      "XPC_FLAGS",
+      "XPC_SERVICE_NAME",
+      "ZDOTDIR",
+      "ZSH",
+      "_",
+      "__CFBundleIdentifier",
+      "__CF_USER_TEXT_ENCODING",
+      "npm_command",
+      "npm_config_cache",
+      "npm_config_global_prefix",
+      "npm_config_globalconfig",
+      "npm_config_init_module",
+      "npm_config_local_prefix",
+      "npm_config_node_gyp",
+      "npm_config_noproxy",
+      "npm_config_npm_version",
+      "npm_config_prefix",
+      "npm_config_user_agent",
+      "npm_config_userconfig",
+      "npm_execpath",
+      "npm_lifecycle_event",
+      "npm_lifecycle_script",
+      "npm_node_execpath",
+      "npm_package_engines_node",
+      "npm_package_json",
+      "npm_package_name",
+      "npm_package_version"
+     ],
+     "inClone": true,
+     "launchPid": 82136,
+     "runnerPid": 82136
+    },
+    "presses": {
+     "join": 1,
+     "start": 1,
+     "acceptRules": 0,
+     "acceptKeys": 0,
+     "give": 0
+    }
+   }
+  },
+  "TK": {
+   "expect": "pass",
+   "filled": "hub: the claim of 555 at the hub's tip, read by git in the run's kept world, and each folder's own member id",
+   "reading": {
+    "joiner": {
+     "code": 0,
+     "out": "555 is yours"
+    },
+    "owner": {
+     "code": 1,
+     "out": "(held line, label hashed)",
+     "heldByJoiner": true
+    },
+    "rows": {
+     "owner": true,
+     "joiner": true,
+     "ms": 230
+    },
+    "hub": {
+     "holder": "009aa887b513",
+     "joiner": "009aa887b513",
+     "owner": "e767cb33a977"
+    }
+   }
+  }
+ },
+ "broken": [
+  {
+   "from": "recorded",
+   "arm": "PA",
+   "name": "the Sessions joiner's keys at Read answered 404 with a body",
+   "expect": "fail",
+   "mustFail": [
+    "the Sessions joiner's keys at Read were not served and the recorder read nothing"
+   ],
+   "ops": [
+    {
+     "set": "sessionsShare.keysAtRead.body",
+     "value": "{\"outcome\":\"refused\"}"
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "H0",
+   "name": "the parent run is missing",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "parent"
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "H0",
+   "name": "the parent's blocked read was refused, and HEAD's alike: graded equal before the review",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.reads.blocked.status",
+     "value": 500
+    },
+    {
+     "set": "parent.reads.blocked.body",
+     "value": ""
+    },
+    {
+     "set": "reads.blocked.status",
+     "value": 500
+    },
+    {
+     "set": "reads.blocked.body",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "OS",
+   "name": "the project's refs moved",
+   "expect": "fail",
+   "mustFail": [
+    "the project's status, refs, stash, index, info/exclude, config and worktree list are what they were"
+   ],
+   "ops": [
+    {
+     "set": "repo.after.refs",
+     "value": "refs/heads/main 0000000000000000000000000000000000000000\n"
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "OJ",
+   "name": "the sheet's Code row says done, git says the clone's HEAD is not the served one",
+   "expect": "fail",
+   "mustFail": [
+    "the setup reached every row Start needs done, each row agreeing with the disk and git at three moments"
+   ],
+   "ops": [
+    {
+     "set": "moments.2.headIsServed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "OJ",
+   "name": "graded on the sheet's words: Code done at the second moment with no clone on disk, the drive's own verdict agreeing",
+   "expect": "fail",
+   "mustFail": [
+    "the setup reached every row Start needs done, each row agreeing with the disk and git at three moments"
+   ],
+   "ops": [
+    {
+     "set": "moments.1.rows.code",
+     "value": "done"
+    },
+    {
+     "set": "moments.1.agrees",
+     "value": true
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "KS",
+   "name": "his notice offered Remove alone",
+   "expect": "fail",
+   "mustFail": [
+    "his joined notice names the Mac and the project, with Send keys then Remove"
+   ],
+   "ops": [
+    {
+     "set": "notice.actions",
+     "value": [
+      "Remove"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "completed",
+   "arm": "ST",
+   "name": "the stand-in's own argv held no skip flag",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-in's own argv holds the skip flag, in the clone's folder"
+   ],
+   "ops": [
+    {
+     "set": "standin.argv",
+     "value": [
+      "--settings",
+      "/Users/someone/p379/joiner-profile/gmux/hooks/claude/x.json"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "completed",
+   "arm": "ST",
+   "name": "the launch line read is another launch's",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "standin.launchPid",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "SEC",
+   "name": "a canary in his release at rest, beside a search that read nothing",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "sealed.owner.plainAtRest",
+     "value": true
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "TT",
+   "name": "his dock mounted, no team section",
+   "expect": "fail",
+   "mustFail": [
+    "his dock: the joiner's section lists orchestrator",
+    "his dock: a Phases section"
+   ],
+   "ops": [
+    {
+     "set": "owner",
+     "value": {
+      "dock": true,
+      "section": false,
+      "rows": [],
+      "phases": false,
+      "words": 0,
+      "chrome": 0
+     }
+    }
+   ]
+  },
+  {
+   "from": "completed",
+   "arm": "TK",
+   "name": "the commands say the joiner took 555, the hub's tip holds it for his Mac",
+   "expect": "fail",
+   "mustFail": [
+    "the hub's tip holds 555 for the joiner's member, not his"
+   ],
+   "ops": [
+    {
+     "copy": "hub.owner",
+     "to": "hub.holder"
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "RC",
+   "name": "the race recorded before the review, with a round that took the key twice",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "bothDone",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "CU",
+   "name": "the line never cut",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "cut",
+     "value": false
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "RL",
+   "name": "the changed-rule notice never came",
+   "expect": "fail",
+   "mustFail": [
+    "the notice says his Mac changed a rule, with Review"
+   ],
+   "ops": [
+    {
+     "set": "notice",
+     "value": {
+      "matches": false,
+      "actions": []
+     }
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "WB",
+   "name": "his list never showed the orchestrator: graded, never unreadable",
+   "expect": "fail",
+   "mustFail": [
+    "his dock lists the joiner's orchestrator",
+    "five screens, every row of his pane the joiner's own capture-pane",
+    "at Read, 100 keys sent no ask and reached nothing, and the strip says Read only",
+    "the second person's raise: D29's line, one Allow",
+    "once the second Mac reads its session idle, the picture his Mac is served is not asking",
+    "after the raise his keys land in the stand-in's own log"
+   ],
+   "ops": [
+    {
+     "set": "listed",
+     "value": false
+    },
+    {
+     "delete": "screens"
+    },
+    {
+     "delete": "atRead"
+    },
+    {
+     "delete": "raise"
+    },
+    {
+     "delete": "typed"
+    },
+    {
+     "delete": "focused"
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "WL",
+   "name": "two empty lists of listeners",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.listening",
+     "value": []
+    },
+    {
+     "set": "head.listening",
+     "value": []
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "DL",
+   "name": "nineteen keys timed",
+   "expect": "fail",
+   "mustFail": [
+    "twenty keys were timed"
+   ],
+   "ops": [
+    {
+     "delete": "samples.19"
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "WR",
+   "name": "the relaunch counted four moves",
+   "expect": "fail",
+   "mustFail": [
+    "both halves were counted"
+   ],
+   "ops": [
+    {
+     "set": "after.moves",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "RM",
+   "name": "the joiner's command answered 2 with another line",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's command answered that his Mac is not answering"
+   ],
+   "ops": [
+    {
+     "set": "command.out",
+     "value": "not answered: Tortie is not running on this Mac."
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "PH",
+   "name": "one point's sessions answer moved",
+   "expect": "fail",
+   "mustFail": [
+    "every point's reads equal H0's but the named clock fields"
+   ],
+   "ops": [
+    {
+     "set": "points.2.reads.sessions.body",
+     "value": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":null,\"machine\":null},\"rows\":[],\"groups\":[]}"
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "PH",
+   "name": "H0's reads were never recorded",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "h0",
+     "value": null
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "RUN",
+   "name": "one census read",
+   "expect": "fail",
+   "mustFail": [
+    "his census read no change across the launches that name a socket"
+   ],
+   "ops": [
+    {
+     "set": "census",
+     "value": [
+      "no change"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "recorded",
+   "arm": "IL",
+   "name": "the way-back state read as the second reverify read it through Funnel, two lines",
+   "expect": "fail",
+   "mustFail": [
+    "his way-back pane open and idle, none on the second Mac: one line, never more (the second reverify read two for about 4.5 s of every hold cycle)"
+   ],
+   "ops": [
+    {
+     "set": "windows.wayback.max",
+     "value": 2
+    }
+   ]
+  }
+ ]
+}

@@ -708,6 +708,67 @@ export const MIGRATIONS: readonly SqliteMigration[] = [
         );
       `);
     }
+  },
+  {
+    // Phase 379: `shared_projects`, one row per project this Mac shares as an
+    // orchestrator or joined as one (build/p379/SPEC.md D1).
+    //
+    // WHAT IT HOLDS. On his Mac, the HUB row: the project's folder, written at
+    // Make link beside the hub and the shared folder that press makes, and the
+    // NAMES of the builder keys he chose for it. The table also keeps a MEMBER
+    // role (the folder a second Mac's code was cloned into and the join it came
+    // from), which no caller writes in Phase 379: its second fix round struck
+    // D1's member half (nothing reads such a row, and the sealed joins file is
+    // the second Mac's one record of a join). Every row's id is derived, never
+    // chosen: the first 32 hex of sha256 over `tortie-share-hub-v1\n` and the
+    // folder for a hub, over `tortie-share-member-v1\n` and the join id for a
+    // member. ./shared-projects-repository.ts owns every read and write.
+    //
+    // NAMES, NEVER VALUES. `key_names` is a JSON array of shell variable names,
+    // each `^[A-Z][A-Z0-9_]{0,63}$`, which no value can hide in because none
+    // holds an `=`. No key value reaches this column, this table or this file,
+    // the rule `env_passthrough` (migration 011) set for its names. The backup
+    // ring copies this file whole, so a value written here would be copied
+    // with it into every generation.
+    //
+    // WHY A TABLE AND NOT A COLUMN. A share belongs to a folder, not to a
+    // session or a tab: `sessions` rows end and `projects` rows are deleted
+    // with a tab, and a closed tab must not end a share. The key is
+    // `UNIQUE(role, folder)`, so one folder has at most one hub row and at
+    // most one member row, and the folder is stored byte for byte.
+    //
+    // ADDITIVE, NOT BREAKING, by the rule in research 27 section 4.3, and the
+    // minimum stays at 13. It is a NEW TABLE, so the test is the one migrations
+    // 015, 017, 019 and 020 answered: a build at schema 13 to 20 has never
+    // heard of this table, never writes a row into it and never reads one.
+    // There is no row it can write that this build reads wrongly, and no row
+    // this build writes that it reads wrongly. Such a build cannot share a
+    // project as an orchestrator at all, so a row it does not read is a share
+    // it has no way to serve. Nothing on the restore path reads the table and
+    // no launch depends on it.
+    //
+    // `CREATE TABLE IF NOT EXISTS`, as every table migration here is, because
+    // `/usr/bin/sqlite3 .recover` rebuilds from the FINAL schema and can bring
+    // the table back with no bookkeeping row beside it (see
+    // `verifyManifestOpenable` in ./store.ts).
+    //
+    // So MANIFEST_SCHEMA_VERSION moves to 21 and
+    // MANIFEST_MIN_COMPATIBLE_VERSION STAYS AT 13.
+    name: '021-shared-projects',
+    up: (db) => {
+      db.exec(`
+        CREATE TABLE IF NOT EXISTS shared_projects (
+          id         TEXT NOT NULL PRIMARY KEY,
+          role       TEXT NOT NULL,
+          folder     TEXT NOT NULL,
+          name       TEXT NOT NULL,
+          join_id    TEXT,
+          key_names  TEXT,
+          created_at INTEGER NOT NULL,
+          UNIQUE(role, folder)
+        );
+      `);
+    }
   }
 ];
 
@@ -729,7 +790,7 @@ export const MANIFEST_APPLICATION_ID = 0x54525445;
  * one. Keep it that way: a number that has to be reasoned about is a number
  * that gets set wrong under time pressure.
  */
-export const MANIFEST_SCHEMA_VERSION = 20;
+export const MANIFEST_SCHEMA_VERSION = 21;
 
 /**
  * The oldest schema version whose code may still write this manifest.
@@ -871,6 +932,25 @@ export const MANIFEST_SCHEMA_VERSION = 20;
  * close writes it again. Nothing on the restore path reads the table and no
  * launch depends on it, so the migration is additive by the same rule as 015,
  * 017 and 019 and the number does not move.
+ *
+ * PHASE 379 LEFT IT AT 13 TOO, and this paragraph is the record of that
+ * decision. Migration 021 adds the `shared_projects` table. A build at schema
+ * 13 to 20 has never heard of that table, so it writes no row into it and reads
+ * none. There is no row it can write that this build reads wrongly, and no row
+ * this build writes that it reads wrongly, because it does not read the table
+ * at all. What such a build lacks is the record of a project shared as an
+ * orchestrator, and it lacks with it the whole of serving one: it holds no hub
+ * and serves no peer route, so it serves a Mac that joined as an orchestrator
+ * Read alone and never wider, and that Mac's takes wait (build/p379/SPEC.md
+ * D12 and §4.9). A file such a build opens and this build then opens again keeps
+ * every row: the older build's stamp moves `user_version` back to its own
+ * number, the migration row for 021 stays, the table and its rows stay, and
+ * nothing is re-run (build/p379/SPEC.md §9.1, rows M1 to M4, which drive the
+ * parent's own shipping store over the file). The table holds names and never
+ * a key's value, so nothing an older build leaves in it can be secret. Nothing
+ * on the restore path reads the table and no launch depends on it, so the
+ * migration is additive by the same rule as 015, 017, 019 and 020 and the
+ * number does not move.
  */
 export const MANIFEST_MIN_COMPATIBLE_VERSION = 13;
 

@@ -34,20 +34,37 @@
  *  - ON THE SECOND MAC, a tab on a project it JOINED (`machineId` `share:…`)
  *    offers no new session: the + and its options are not drawn and there is
  *    no ⌘T stub, because a session there starts on his Mac or not at all.
+ *
+ * PHASE 379 (build/p379/SPEC.md D15, D17, D28, §10). An Orchestrator project
+ * is one project on two Macs, and this Mac's tab of it lists the other Mac's
+ * sessions too (./surfaces.ts). The dock draws them in ./TeamSection.tsx, under
+ * this list and above Shared with: the other Mac's sessions, the Phases each
+ * Mac holds, the release row and, on his Mac during the second Mac's setup,
+ * its setup line. So this list holds this Mac's own rows (and any split), its
+ * count and its stub count them alone, and the order a drag is measured in is
+ * exactly the head of the tab's order (../state/layout.ts `teamLast`). A
+ * project with no team draws the dock it drew. And a `Shared with` row of a Mac
+ * that joined AS AN ORCHESTRATOR gains `Send Keys` in its native menu, after
+ * Read and write: his press seals the builder keys he chose to that Mac (D24),
+ * and main says what was sent and that Remove cannot take it back.
  */
 
 import React, { useRef } from 'react';
 import type { SharedJoinedMac } from '@shared/ipc';
 import type { Session } from '@shared/types';
 import { keyDisplay } from '@shared/keymap';
+import { teamFolderOf } from '@shared/team';
 import { isLocalTarget, targetOfProject } from '@shared/workspace-target';
 import { effectiveStatusOf, useApp } from '../state/store';
+import type { MenuItemSpec } from '../state/store';
 import {
+  isOrchestratorMac,
   isSharedProject,
   lowerJoinedMac,
   macsSharingFolder,
   openRaiseSheet,
   removeJoinedMac,
+  sendKeysTo,
   useSharing
 } from '../state/sharing-slice';
 import {
@@ -55,6 +72,7 @@ import {
   LEVEL_CHIP,
   LEVEL_LABEL,
   MENU_REMOVE,
+  MENU_SEND_KEYS,
   SHARED_WITH,
   removeBody,
   removeTitle
@@ -107,6 +125,8 @@ import { SessionRail } from './SessionRail';
 // foot of the sessions pane in both densities, and the top strip has its own.
 import { UsageMeter } from './UsageMeter';
 import { useProjectSurfaces } from './surfaces';
+// Phase 379 (D17). The other Mac's sessions and the Phases, for a tab on this Mac.
+import { TeamSection } from './TeamSection';
 
 function DockRow({
   session,
@@ -290,11 +310,13 @@ function GroupDockRow({
  * One Mac that joined his folder (D44): its label and its level, and the
  * native menu that changes either. The ✓ marks the level it has, the way the
  * strip's overflow menu marks the tab on screen.
+ *
+ * PHASE 379 (§10, D28). A Mac that joined as an orchestrator also offers Send
+ * Keys, after Read and write and before Remove…: his press, the same as the
+ * notice's and Settings', and nothing about a key passes through the menu.
  */
 function SharedWithRow({ mac, name }: { mac: SharedJoinedMac; name: string }): React.JSX.Element {
   const setMenu = useApp((s) => s.setMenu);
-  const setConfirm = useApp((s) => s.setConfirm);
-  const mark = (on: boolean): string => (on ? '✓ ' : '');
   return (
     <li
       className="dock-shared-row"
@@ -305,33 +327,7 @@ function SharedWithRow({ mac, name }: { mac: SharedJoinedMac; name: string }): R
         setMenu({
           x: e.clientX,
           y: e.clientY,
-          items: [
-            {
-              label: `${mark(mac.level === 'read')}${LEVEL_LABEL.read}`,
-              run: () => {
-                if (mac.level !== 'read') lowerJoinedMac(mac.device);
-              }
-            },
-            {
-              label: `${mark(mac.level === 'read-write')}${LEVEL_LABEL['read-write']}`,
-              run: () => {
-                if (mac.level !== 'read-write') openRaiseSheet(mac.device);
-              }
-            },
-            'sep',
-            {
-              label: MENU_REMOVE,
-              destructive: true,
-              run: () =>
-                setConfirm({
-                  title: removeTitle(mac.label),
-                  body: removeBody(name),
-                  confirmLabel: BTN_REMOVE,
-                  destructive: true,
-                  onConfirm: () => removeJoinedMac(mac.device)
-                })
-            }
-          ]
+          items: sharedWithMenuItems(mac, name)
         });
       }}
     >
@@ -340,6 +336,44 @@ function SharedWithRow({ mac, name }: { mac: SharedJoinedMac; name: string }): R
       <span className="dock-shared-level">{LEVEL_CHIP[mac.level]}</span>
     </li>
   );
+}
+
+/**
+ * The row's native menu, built when it opens and drawn by main through
+ * `ui:popupMenu` (`setMenu`), never in the DOM. Exported for p379-team.test.tsx
+ * (TM7), which reads its rows for a Sessions Mac and an Orchestrator Mac.
+ */
+export function sharedWithMenuItems(mac: SharedJoinedMac, name: string): (MenuItemSpec | 'sep')[] {
+  const mark = (on: boolean): string => (on ? '✓ ' : '');
+  return [
+    {
+      label: `${mark(mac.level === 'read')}${LEVEL_LABEL.read}`,
+      run: () => {
+        if (mac.level !== 'read') lowerJoinedMac(mac.device);
+      }
+    },
+    {
+      label: `${mark(mac.level === 'read-write')}${LEVEL_LABEL['read-write']}`,
+      run: () => {
+        if (mac.level !== 'read-write') openRaiseSheet(mac.device);
+      }
+    },
+    // Phase 379 (§10): an Orchestrator Mac alone.
+    ...(isOrchestratorMac(mac) ? [{ label: MENU_SEND_KEYS, run: () => sendKeysTo(mac.device) }] : []),
+    'sep',
+    {
+      label: MENU_REMOVE,
+      destructive: true,
+      run: () =>
+        useApp.getState().setConfirm({
+          title: removeTitle(mac.label),
+          body: removeBody(name),
+          confirmLabel: BTN_REMOVE,
+          destructive: true,
+          onConfirm: () => removeJoinedMac(mac.device)
+        })
+    }
+  ];
 }
 
 /**
@@ -440,6 +474,15 @@ export function SessionDock(): React.JSX.Element | null {
   // is on this Mac: the two the dock draws differently (D32, D44).
   const joined = isSharedProject(project);
   const local = isLocalTarget(targetOfProject(project));
+  // PHASE 379 (D15, D17). This list draws this Mac's own rows and any split;
+  // the other Mac's single sessions are the team section's, and they are the
+  // tail of the tab's order (../state/layout.ts `teamLast`), so this list is its
+  // head and a drag measured against it lands where it is dropped. With no team
+  // session both are the whole list, as before.
+  const listSurfaces = surfaces.filter(
+    (surf) => surf.isGroup || teamFolderOf(sessionsById.get(surf.id) ?? {}) === null
+  );
+  const ownCount = projectSessions.filter((x) => teamFolderOf(x) === null).length;
 
   /**
    * The list's own keys, one implementation for both densities (S4).
@@ -452,14 +495,17 @@ export function SessionDock(): React.JSX.Element | null {
    * one key that moves the keyboard into the terminal.
    */
   const onListKeyDown = (e: React.KeyboardEvent): void => {
-    if (surfaces.length === 0) return;
-    const idx = surfaces.findIndex((x) => x.id === activeSurface?.id);
+    // Phase 379: the rows of the list that holds the keyboard. The collapsed
+    // rail draws every surface; the expanded list draws this Mac's own.
+    const rows = collapsed ? surfaces : listSurfaces;
+    if (rows.length === 0) return;
+    const idx = rows.findIndex((x) => x.id === activeSurface?.id);
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       const next =
         e.key === 'ArrowDown'
-          ? surfaces[Math.min(idx + 1, surfaces.length - 1)]
-          : surfaces[Math.max(idx - 1, 0)];
+          ? rows[Math.min(idx + 1, rows.length - 1)]
+          : rows[Math.max(idx - 1, 0)];
       if (next) {
         const leafId = next.leafIds[0];
         if (leafId !== undefined) {
@@ -560,8 +606,8 @@ export function SessionDock(): React.JSX.Element | null {
       {/* Band slice: SESSIONS n · spacer · ＜ ＋ ˅ ([h:36], S4). */}
       <div className="dock-toolbar">
         <span className="dock-title">Sessions</span>
-        {projectSessions.length > 0 ? (
-          <span className="dock-count num">{projectSessions.length}</span>
+        {ownCount > 0 ? (
+          <span className="dock-count num">{ownCount}</span>
         ) : null}
         <span className="dock-spacer" />
         {collapseButton}
@@ -593,7 +639,7 @@ export function SessionDock(): React.JSX.Element | null {
           </>
         )}
       </div>
-      {projectSessions.length === 0 ? (
+      {listSurfaces.length === 0 ? (
         joined ? null : (
           <div className="dock-stub">
             No sessions yet — press {keyDisplay('session.new')}.
@@ -608,7 +654,7 @@ export function SessionDock(): React.JSX.Element | null {
           tabIndex={0}
           onKeyDown={onListKeyDown}
         >
-          {surfaces.map((surf) => {
+          {listSurfaces.map((surf) => {
             if (surf.isGroup) {
               const members = surf.leafIds
                 .map((id) => sessionsById.get(id))
@@ -648,6 +694,16 @@ export function SessionDock(): React.JSX.Element | null {
           ) : null}
         </ul>
       )}
+      {/* PHASE 379 (D17). The other Mac's sessions and the Phases, for a tab
+          on this Mac that is an Orchestrator project; nothing otherwise. */}
+      {local ? (
+        <TeamSection
+          folder={project.path}
+          sessions={projectSessions}
+          selectedId={activeLeafId === '' ? null : activeLeafId}
+          now={now}
+        />
+      ) : null}
       {/* PHASE 378 (D44). The Macs that joined this folder, on his Mac only. */}
       {local ? <SharedWithSection folder={project.path} name={project.name} /> : null}
       {/* Phase 181. The foot of the sessions pane, which is the placement the

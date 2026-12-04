@@ -173,10 +173,11 @@ describe('migration 016, the project_tombstone column', () => {
       // What this file pins is that migration 016 runs and that the minimum
       // does not move, and both are still true. Phase 202 appended 018 and
       // Phase 336 appended 019-remote-folder-pins and Phase 344 appended
-      // 020-closed-remote-folders, so the open lands on 20.
-      expect(version?.user_version).toBe(20);
+      // 020-closed-remote-folders, and Phase 379 appended 021-shared-projects,
+      // so the open lands on 21.
+      expect(version?.user_version).toBe(21);
       db.close();
-      expect(MANIFEST_SCHEMA_VERSION).toBe(20);
+      expect(MANIFEST_SCHEMA_VERSION).toBe(21);
       expect(MANIFEST_MIN_COMPATIBLE_VERSION).toBe(13);
     } finally {
       store.close();

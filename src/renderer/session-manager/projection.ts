@@ -39,6 +39,12 @@
  * tabs, and the renderer has no list of closed projects, so a closed
  * project's group is derived from its sessions: its label is the name the tab
  * had when it closed, or the folder's own name.
+ *
+ * A SHARED ROW OFFERS NOTHING (Phase 379, build/p379/SPEC.md D36). A session
+ * whose id begins `share:` runs on another Mac: the gates answer every verb
+ * false for it, its menu is the shared session's own (session-actions.tsx), and
+ * its one button is drawn off with the reason `SHARED_SESSION_ELSEWHERE`, End
+ * while it is live and Restore once it ended, as an unreachable row's End is.
  */
 
 import type { MachineStateView } from '@shared/ipc';
@@ -72,6 +78,7 @@ import {
   type SessionActionGates,
   type SessionHandback
 } from '@shared/session-gates';
+import { isSharedSessionId, SHARED_SESSION_ELSEWHERE } from '@shared/shared-projects';
 import { effectiveStatusOf } from '../state/store';
 import {
   END_UNREACHABLE_TITLE,
@@ -261,6 +268,16 @@ function primaryOf(
       title: pastRestoreTitle(session, input),
       busy
     };
+  }
+  // PHASE 379 (build/p379/SPEC.md D36). A shared session runs on another Mac
+  // and the gates offer it no verb, so the one button is drawn OFF with the
+  // reason, as an unreachable row's End is: End while it is live, Restore once
+  // it ended. Before this the gates' false End fell through to a Restore drawn
+  // off with no reason on a live row.
+  if (isSharedSessionId(session.id)) {
+    return gates.ended
+      ? { verb: 'restore', enabled: false, title: SHARED_SESSION_ELSEWHERE, busy }
+      : { verb: 'end', enabled: false, title: SHARED_SESSION_ELSEWHERE };
   }
   if (gates.canEnd) return { verb: 'end', enabled: true, title: null };
   if (gates.unknown) {

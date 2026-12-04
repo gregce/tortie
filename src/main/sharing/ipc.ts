@@ -27,6 +27,26 @@
  * anything is asked, and a value that is not one is refused as no session or
  * no input, never passed on. Nothing here logs: not a link, not a key, not a
  * name, not a word a person typed.
+ *
+ * PHASE 379 ADDS THIRTEEN CHANNELS AND THREE EVENTS (build/p379/SPEC.md §7.1),
+ * and they keep the same two rules. Each is HANDED to the Orchestrator port
+ * (`SharingOrchestratorPort`) and to nothing else: `../capabilities.ts`
+ * composes it over `./orchestrator.ts`, `./keys.ts`, `./setup.ts` and
+ * `./wayback-door.ts`, so this file names none of them at run time and decides
+ * none of what they do. On his Mac: the team a folder's list draws (D16), the
+ * builder key NAMES and his press on Send keys (D23, D24, D28), and the write
+ * marks a window reads when it loads (D37). On the second Mac: the setup's six
+ * rows, Start, Review and its two Accepts (D19 to D21), and You give (D29).
+ * A press that records names what the person READ (the rules version, the key
+ * names, the give line), and that value is handed on as read, never filled in
+ * here, so the record is over what the sheet showed (refusal 8). No answer
+ * carries a key's value, a link or a sealed blob: a key travels from his login
+ * shell to the seal inside `./keys.ts`, and the window only ever sends names.
+ * Every join a second-Mac channel names is ONE spelling, its 16 hex, read from
+ * itself or from its `share:` project id; anything else is no join.
+ * `sharing:proposeShare` gains the sheet's Mode: an Orchestrator draft reads
+ * the project's origin first, so the host's `remoteOf` answers what the folder
+ * holds now, and a Sessions draft is handed on exactly as it was (row P3).
  */
 
 import type { IpcMain } from 'electron';
@@ -50,13 +70,33 @@ import {
   type SharedShareDraft,
   type SharedShareResult
 } from '@shared/ipc/sharing';
-import { isSharedSessionId } from '@shared/shared-projects';
+// PHASE 379 (build/p379/SPEC.md §7.1): the Orchestrator channels' events and
+// answers, beside Phase 378's.
+import {
+  EVT_SHARING_REVIEW,
+  EVT_SHARING_SETUP,
+  EVT_SHARING_STARTED,
+  EVT_SHARING_TAKEN_BACK,
+  EVT_SHARING_TEAM,
+  type SharedJoin,
+  type SharedKeysState,
+  type SharedReviewPending,
+  type SharedRulesReview,
+  type SharedSendKeysResult,
+  type SharedSetup,
+  type SharedStartResult,
+  type SharedStarted,
+  type SharedTeam,
+  type SharedWroteMark
+} from '@shared/ipc/sharing';
+import { SHARED_KEYS_MAX, isSharedSessionId } from '@shared/shared-projects';
 import type { PocketSharingPort } from '../pocket/ipc';
 import { broadcastEvent } from '../typed-events';
 import { handle } from '../typed-ipc';
 import { pasteJoinLink, takeJoinArrival } from './arrival';
 import {
   SHARE_SESSION_GONE,
+  joinIdOfMachine,
   joinShared,
   leaveSharedProject,
   onSharedJoinsChanged,
@@ -77,9 +117,63 @@ export const SHARE_TEXT_MAX_CHARS = 131_072;
 const NO_DOOR_STATUS: SharedOwnerStatus = Object.freeze({ doorOn: false, reachable: null, macs: [], invites: [] }) as SharedOwnerStatus;
 const NO_DOOR = 'Turn on the door in Phone first.';
 
+/**
+ * PHASE 379: WHAT THE THIRTEEN ORCHESTRATOR CHANNELS ARE HANDED (build/p379/
+ * SPEC.md §7.1, §7.7, §7.8). `../capabilities.ts` composes it, member for
+ * member, over `./orchestrator.ts`, `./keys.ts`, `./setup.ts` and
+ * `./wayback-door.ts`; every value it is handed has been bounded here first.
+ * No member answers a key's value, a link or a sealed blob.
+ */
+export interface SharingOrchestratorPort {
+  /** His Mac, before an Orchestrator draft: the project's origin read again, so the host's `remoteOf` answers it (D13). */
+  warmRemote(folder: string): Promise<unknown>;
+  /** The team of the Orchestrator folder `folder` names on this Mac, or null (D16). */
+  team(folder: string): SharedTeam | null;
+  /** His Mac: the builder key names chosen for a folder, and what his login shell offers (D23). */
+  keyNames(folder: string): Promise<SharedKeysState>;
+  /** His Mac: replace the chosen names, kept whole or not at all (D23). */
+  setKeyNames(folder: string, names: readonly string[]): Promise<SharedKeysState>;
+  /** His press on Send keys for one joined Mac (D24, D28). `''` is no Mac, which the keys module refuses. */
+  sendKeys(device: string): Promise<SharedSendKeysResult>;
+  /** The second Mac: one join's six rows, or null (D19). */
+  setup(joinId: string): SharedSetup | null;
+  /** The second person's press on Start, over what the sheet read (D20). */
+  start(input: { joinId: string; versionRead: string; namesRead: string[] }): Promise<SharedStartResult>;
+  /** What Review shows, or null when nothing waits (D20, D21). */
+  review(joinId: string): SharedRulesReview | null;
+  /** Accept a changed rule over the version read (D21). */
+  acceptRules(joinId: string, versionRead: string): boolean;
+  /** Accept a release's names over the names read (D21). */
+  acceptKeys(joinId: string, namesRead: readonly string[]): boolean;
+  /** D29's line for one join, or null. */
+  proposeGive(joinId: string): { line: string } | null;
+  /** The second person's Allow on that line, compared whole (D29). */
+  confirmGive(input: { joinId: string; lineRead: string }): boolean;
+  /** Back to Read, with no press beyond this one (D29). */
+  lowerGive(joinId: string): boolean;
+  /** The second Mac: the marks his writes left on this Mac's own sessions (D30, D37). Memory only. */
+  writeMarks(): SharedWroteMark[];
+  onTeam(cb: (team: SharedTeam) => void): () => void;
+  onSetup(cb: (setup: SharedSetup) => void): () => void;
+  onReview(cb: (pending: SharedReviewPending) => void): () => void;
+  /** The second Mac: a write of his landed on one of this Mac's sessions (D30). */
+  onWrote(cb: (mark: SharedWroteMark) => void): () => void;
+  /**
+   * THE FIX ROUND (lens C): Start made a join's session, in whichever window
+   * it was pressed, so the main window opens it. Optional: a port with none
+   * sends no such event, as before.
+   */
+  onStarted?(cb: (started: SharedStarted) => void): () => void;
+}
+
 export interface SharingIpcDeps {
   /** The door's host, as `PocketSharingPort`, or null before it is built. */
   owner(): PocketSharingPort | null;
+  /**
+   * PHASE 379: the Orchestrator port. Absent (a test, or a build that composed
+   * none), every Phase 379 channel answers its nothing and no event is sent.
+   */
+  orchestrator?: SharingOrchestratorPort;
 }
 
 const isText = (value: unknown, max: number): value is string => typeof value === 'string' && value.length <= max;
@@ -119,15 +213,95 @@ function asShared<T extends { sessionId: string }>(answer: T | null, sessionId: 
   return answer === null ? null : { ...answer, sessionId };
 }
 
+// ---------------------------------------------------------------------------
+// PHASE 379: the bounds the Orchestrator channels hold the window's values to
+// ---------------------------------------------------------------------------
+
+/** The longest folder a channel takes, as `sharing:proposeShare` already bounds one. */
+export const SHARE_FOLDER_MAX_CHARS = 4_096;
+/** The longest builder key name: D23's shape is at most 64 characters. */
+export const SHARE_KEY_NAME_MAX_CHARS = 64;
+/** The longest rules version a press may name: a version is 64 hex (D6), and nothing longer is one. */
+export const SHARE_VERSION_MAX_CHARS = 64;
+/** The longest give line a press may name (D29's line, which main drew). */
+export const SHARE_GIVE_LINE_MAX_CHARS = 4_096;
+
+const JOIN_HEX = /^[0-9a-f]{16}$/;
+
+/** A folder: a string of 1 to {@link SHARE_FOLDER_MAX_CHARS} characters. */
+const isFolder = (value: unknown): value is string =>
+  typeof value === 'string' && value.length > 0 && value.length <= SHARE_FOLDER_MAX_CHARS;
+
+/** A join's one spelling, its 16 hex, read from itself or from its `share:` project id; null for anything else. */
+function joinIdIn(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  return JOIN_HEX.test(raw) ? raw : joinIdOfMachine(raw);
+}
+
+/**
+ * Builder key names as the window sends them: at most `SHARED_KEYS_MAX`, each
+ * a string of 1 to {@link SHARE_KEY_NAME_MAX_CHARS} characters. A copy, or null
+ * for anything else. The rules a name must pass are the keys module's (D23);
+ * this is only how much the window may hand it.
+ */
+function keyNamesIn(raw: unknown): string[] | null {
+  if (!Array.isArray(raw) || raw.length > SHARED_KEYS_MAX) return null;
+  const out: string[] = [];
+  for (const name of raw as unknown[]) {
+    if (typeof name !== 'string' || name.length === 0 || name.length > SHARE_KEY_NAME_MAX_CHARS) return null;
+    out.push(name);
+  }
+  return out;
+}
+
+/** The builder keys of a folder there is none to ask about: nothing chosen, nothing offered, sent to no Mac. */
+const noKeys = (): SharedKeysState => ({ chosen: [], offered: 0, sentTo: 0 });
+
+/** Start, refused before anything: what the setup itself answers for a join it does not know. */
+const notStarted = (): SharedStartResult => ({ ok: false, sessionId: null, sentence: null, openLaunchDefaults: false });
+
+/**
+ * The write marks a window that loads draws (D37): the ones his Mac's door
+ * holds and the ones the way back left on this Mac's own sessions, one per
+ * session, the later kept when both name one.
+ */
+function marksOf(...lists: ReadonlyArray<readonly SharedWroteMark[]>): SharedWroteMark[] {
+  const bySession = new Map<string, SharedWroteMark>();
+  for (const list of lists) {
+    for (const mark of list) {
+      const known = bySession.get(mark.sessionId);
+      if (known === undefined || mark.at > known.at) bySession.set(mark.sessionId, mark);
+    }
+  }
+  return [...bySession.values()];
+}
+
+/** Before an Orchestrator draft, the project's origin read again; a read that fails leaves the host to refuse the share. */
+async function warmedRemote(port: SharingOrchestratorPort | undefined, folder: string): Promise<void> {
+  if (port === undefined) return;
+  try {
+    await port.warmRemote(folder);
+  } catch {
+    // The host's `remoteOf` then answers what it last read, or nothing, and a share with no https remote is refused.
+  }
+}
+
 export function registerSharingIpc(ipcMain: IpcMain, deps: SharingIpcDeps): void {
   const owner = deps.owner;
 
   // ---- On the Mac that owns the sessions: handed to the door's host ----
   handle(ipcMain, 'sharing:status', () => owner()?.sharingStatus() ?? NO_DOOR_STATUS);
-  handle(ipcMain, 'sharing:proposeShare', (_e, folder): SharedShareDraft => {
+  handle(ipcMain, 'sharing:proposeShare', async (_e, folder, flavor): Promise<SharedShareDraft> => {
     const port = owner();
     if (port === null || !isText(folder, 4_096)) {
       return { draft: '', line: '', details: [], hash: '', name: '', folder: typeof folder === 'string' ? folder : '', refusal: NO_DOOR };
+    }
+    // PHASE 379 (D13): an Orchestrator draft only when the sheet said exactly
+    // that, after the project's origin is read again; anything else is a
+    // Sessions draft, handed on with no flavor, as it always was (row P3).
+    if (flavor === 'orchestrator') {
+      await warmedRemote(deps.orchestrator, folder);
+      return port.proposeShare(folder, 'orchestrator');
     }
     return port.proposeShare(folder);
   });
@@ -243,12 +417,98 @@ export function registerSharingIpc(ipcMain: IpcMain, deps: SharingIpcDeps): void
     if (target === null) return gone('choose');
     return target.client.choose(target.ownerId, { question: input.question, mark: input.mark, marker: input.marker });
   });
+
+  // ---- Phase 379, Orchestrator: each handed to the Orchestrator port, and only bounded ----
+  const orchestrator = deps.orchestrator;
+
+  // His Mac: the team a folder's list draws, the builder key names, Send keys, the marks.
+  handle(ipcMain, 'sharing:team', (_e, folder): SharedTeam | null =>
+    orchestrator !== undefined && isFolder(folder) ? orchestrator.team(folder) : null
+  );
+  handle(ipcMain, 'sharing:keyNames', async (_e, folder): Promise<SharedKeysState> =>
+    orchestrator !== undefined && isFolder(folder) ? orchestrator.keyNames(folder) : noKeys()
+  );
+  handle(ipcMain, 'sharing:setKeyNames', async (_e, input): Promise<SharedKeysState> => {
+    const fields = objectIn(input);
+    const folder = fields?.['folder'];
+    if (orchestrator === undefined || !isFolder(folder)) return noKeys();
+    const names = keyNamesIn(fields?.['names']);
+    // Names the window may not hand change nothing: the state as it stands.
+    return names === null ? orchestrator.keyNames(folder) : orchestrator.setKeyNames(folder, names);
+  });
+  handle(ipcMain, 'sharing:sendKeys', async (_e, device): Promise<SharedSendKeysResult> => {
+    if (orchestrator === undefined) return { sent: 0, failed: 0, sentence: NO_DOOR };
+    // A value that is no Mac's id goes on as no Mac, which the keys module refuses before it reads anything.
+    return orchestrator.sendKeys(isId(device) ? device : '');
+  });
+  handle(ipcMain, 'sharing:writeMarks', (): SharedWroteMark[] => marksOf(owner()?.writeMarks() ?? [], orchestrator?.writeMarks() ?? []));
+
+  // The second Mac: the setup, Start, Review and its two Accepts, You give.
+  handle(ipcMain, 'sharing:setup', (_e, joinId): SharedSetup | null => {
+    const id = joinIdIn(joinId);
+    return orchestrator !== undefined && id !== null ? orchestrator.setup(id) : null;
+  });
+  handle(ipcMain, 'sharing:start', async (_e, input): Promise<SharedStartResult> => {
+    const fields = objectIn(input);
+    const id = joinIdIn(fields?.['joinId']);
+    const versionRead = fields?.['versionRead'];
+    const namesRead = keyNamesIn(fields?.['namesRead']);
+    if (orchestrator === undefined || id === null || !isText(versionRead, SHARE_VERSION_MAX_CHARS) || namesRead === null) return notStarted();
+    return orchestrator.start({ joinId: id, versionRead, namesRead });
+  });
+  handle(ipcMain, 'sharing:review', (_e, joinId): SharedRulesReview | null => {
+    const id = joinIdIn(joinId);
+    return orchestrator !== undefined && id !== null ? orchestrator.review(id) : null;
+  });
+  handle(ipcMain, 'sharing:acceptRules', (_e, input): SharedSetup | null => {
+    const fields = objectIn(input);
+    const id = joinIdIn(fields?.['joinId']);
+    if (orchestrator === undefined || id === null) return null;
+    const versionRead = fields?.['versionRead'];
+    // A version the window may not hand accepts nothing: the setup as it stands.
+    if (isText(versionRead, SHARE_VERSION_MAX_CHARS)) orchestrator.acceptRules(id, versionRead);
+    return orchestrator.setup(id);
+  });
+  handle(ipcMain, 'sharing:acceptKeys', (_e, input): SharedSetup | null => {
+    const fields = objectIn(input);
+    const id = joinIdIn(fields?.['joinId']);
+    if (orchestrator === undefined || id === null) return null;
+    const namesRead = keyNamesIn(fields?.['namesRead']);
+    if (namesRead !== null) orchestrator.acceptKeys(id, namesRead);
+    return orchestrator.setup(id);
+  });
+  handle(ipcMain, 'sharing:proposeGive', (_e, joinId): { line: string } | null => {
+    const id = joinIdIn(joinId);
+    return orchestrator !== undefined && id !== null ? orchestrator.proposeGive(id) : null;
+  });
+  handle(ipcMain, 'sharing:confirmGive', (_e, input): SharedJoin[] => {
+    const fields = objectIn(input);
+    const id = joinIdIn(fields?.['joinId']);
+    const lineRead = fields?.['lineRead'];
+    if (orchestrator !== undefined && id !== null && isText(lineRead, SHARE_GIVE_LINE_MAX_CHARS)) {
+      orchestrator.confirmGive({ joinId: id, lineRead });
+    }
+    return sharedJoins();
+  });
+  handle(ipcMain, 'sharing:lowerGive', (_e, joinId): SharedJoin[] => {
+    const id = joinIdIn(joinId);
+    if (orchestrator !== undefined && id !== null) orchestrator.lowerGive(id);
+    return sharedJoins();
+  });
+}
+
+/** An object the window sent, its fields readable one by one; null for anything else. */
+function objectIn(value: unknown): Record<string, unknown> | null {
+  return value !== null && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
 }
 
 /**
  * Broadcast what moved, to every window: the owner's status when his door's
  * sharing changed, a Mac that joined (the notice, once per device, D14), a
  * write a joined Mac landed (the header's mark, D40), and this Mac's own joins.
+ * Since Phase 379, from the Orchestrator port: a folder's team (D16), a join's
+ * setup (D19), what waits for Review (D21), and a write of his the way back
+ * landed on this Mac's own session, as the same header's mark (D30).
  * Answers the unsubscribe the disposer calls.
  */
 export function broadcastSharing(deps: SharingIpcDeps): () => void {
@@ -258,8 +518,19 @@ export function broadcastSharing(deps: SharingIpcDeps): () => void {
     offs.push(port.onSharingChanged(() => broadcastEvent(EVT_SHARING_CHANGED, port.sharingStatus())));
     offs.push(port.onJoined((joined) => broadcastEvent(EVT_SHARING_JOINED, joined)));
     offs.push(port.onWrote((wrote) => broadcastEvent(EVT_SHARING_WROTE, wrote)));
+    // THE FIX ROUND (lens C): a link main took back because its folder could not be made.
+    if (port.onTakenBack !== undefined) offs.push(port.onTakenBack((takenBack) => broadcastEvent(EVT_SHARING_TAKEN_BACK, takenBack)));
   }
   offs.push(onSharedJoinsChanged((joins) => broadcastEvent(EVT_SHARING_JOINS, joins)));
+  const orchestrator = deps.orchestrator;
+  if (orchestrator !== undefined) {
+    offs.push(orchestrator.onTeam((team) => broadcastEvent(EVT_SHARING_TEAM, team)));
+    offs.push(orchestrator.onSetup((setup) => broadcastEvent(EVT_SHARING_SETUP, setup)));
+    offs.push(orchestrator.onReview((pending) => broadcastEvent(EVT_SHARING_REVIEW, pending)));
+    offs.push(orchestrator.onWrote((wrote) => broadcastEvent(EVT_SHARING_WROTE, wrote)));
+    // THE FIX ROUND (lens C): Start made a session; the main window opens it.
+    if (orchestrator.onStarted !== undefined) offs.push(orchestrator.onStarted((started) => broadcastEvent(EVT_SHARING_STARTED, started)));
+  }
   return () => {
     for (const off of offs.splice(0)) off();
   };

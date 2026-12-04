@@ -255,6 +255,30 @@
  *      composition that reads the key a person chose, and the harness push
  *      seam, and by nothing else; the scanner is proved on fixtures and on the
  *      live tree with a third caller planted, which must read red.
+ *  24. THE SECOND FAMILY OF SLOTS, THE BUILDER KEYS A MAC WAS SENT, IS SEALED
+ *      AND NO LOGIN DOOR CAN NAME IT (Phase 379, build/p379/SPEC.md D26). The
+ *      domain holds sixteen files since this phase (fifteen before it), the
+ *      sixteenth `builder-keys.ts`, a second store over the one backend as
+ *      `apns-key.ts` is. Scanned, over the tree and over every ablated copy: it
+ *      builds exactly one `sealedVault(dir, seal, NO_LEGACY)`, writes only
+ *      through `safeSwap(vaultTarget(backend, slot), payload)`, reads only
+ *      through `backend.get`, touches no file itself, names no keychain, no
+ *      `security`, no legacy arm and no `-i`, logs nothing, compares a record's
+ *      keys with its four WHOLE, and composes its slots under a prefix with no
+ *      provider dot; and over `src/`, nothing outside this domain and tests
+ *      names the store but `src/main/sharing/`, proved on fixtures and on the
+ *      live tree with a reader planted in the door, which must read red.
+ *      DRIVEN, through the pinned tsx over the SHIPPING `builder-keys.ts` and
+ *      `vault.ts` with an injected seal and made-up names: the slot is
+ *      `keys-<16 hex join id>`, `isSlotName` answers false for it and
+ *      `vaultPut` refuses it with nothing written; a record round trips, 0600
+ *      in 0700, the planted canary in no file the store wrote; a record with
+ *      one key more, one with a name the received-key rule refuses, and one
+ *      for a join id that is not one are refused whole; a seal that cannot be
+ *      made keeps nothing; a plaintext record planted at the slot reads null;
+ *      and a forget leaves neither the slot nor its staged place. Two
+ *      ablations, the seal dropped and a provider dot in the slot, each move
+ *      rule 24's own reading.
  */
 
 import { spawnSync } from 'node:child_process';
@@ -1604,6 +1628,435 @@ const APNS_APP_DOOR_FIXTURES = [
   notes.push(
     `rule 23 (e): apnsKeyStoreForApp named by ${namers.join(' and ')}; ${String(behaved)} of ${String(APNS_APP_DOOR_FIXTURES.length)} fixtures behaved; a third caller planted in the live tree ${ablationRed ? 'reads red' : 'READ GREEN'}`
   );
+}
+
+// ---------------------------------------------------------------------------
+// RULE 24 (Phase 379, build/p379/SPEC.md D26, §9.4). THE SECOND FAMILY OF
+// SLOTS: the builder keys a Mac was sent, kept in Tortie's own sealed store
+// beside the Apple push key and never where a login's door can reach them.
+// Scanned, over the tree and over every ablated copy, the way rule 23 is; and
+// DRIVEN, through the pinned tsx, over the SHIPPING `builder-keys.ts` and
+// `vault.ts` with an injected seal and a made-up canary that is searched for in
+// every file the store wrote. No real key, no keychain, nothing under a home.
+// ---------------------------------------------------------------------------
+
+/**
+ * Rule 24's reading of one `builder-keys.ts`, as one comparable value: the
+ * shape the store holds (one sealed vault with no legacy arm, one write through
+ * the one write, one read through the seal, no file of its own, no log line)
+ * and the slot it composes, which must carry no provider dot.
+ */
+function builderKeySitesOf(text) {
+  const code = stripComments(text);
+  const prefix = /\bexport const BUILDER_KEYS_SLOT_PREFIX\s*=\s*'([^']*)'/.exec(code);
+  return {
+    namesKeychain: /keychain/i.test(code),
+    namesSecurity: /security/i.test(code),
+    namesLegacy: /\blegacyKeychainVault\b/.test(code),
+    namesRunner: /\bdefaultSecurityRunner\b/.test(code),
+    namesI: /['"`]-i['"`]/.test(code),
+    sealedBackends: (code.match(/\bsealedVault\(dir, seal, NO_LEGACY\)/g) ?? []).length,
+    anyBackends: (code.match(/\bsealedVault\s*\(/g) ?? []).length,
+    swapWrites: (code.match(/\bsafeSwap\(vaultTarget\(backend, slot\), payload\)/g) ?? []).length,
+    anySwaps: (code.match(/\bsafeSwap\s*\(/g) ?? []).length,
+    gets: (code.match(/\bawait backend\.get\(slot\)/g) ?? []).length,
+    fileTouches: (
+      code.match(
+        /\b(?:readFileSync|readFile|readTextNoFollowSync|writeFileSync|writeFile|writeNoFollowSync|renameSync|renameNoFollowSync|appendFileSync|createWriteStream|createReadStream|openSync)\s*\(|node:fs|backend\.put\s*\(|\.commit\s*\(/g
+      ) ?? []
+    ).length,
+    logs: writesALog(text),
+    slotPrefix: prefix === null ? null : prefix[1],
+    // The record is compared WHOLE: its keys sorted against the four, by length and one by one.
+    wholeRecord: /keys\.length !== RECORD_KEYS\.length \|\| keys\.some\(\(k, i\) => k !== RECORD_KEYS\[i\]\)/.test(code)
+  };
+}
+
+function builderKeySites(dir) {
+  const path = join(dir, 'builder-keys.ts');
+  if (!existsSync(path)) return { absent: true };
+  return builderKeySitesOf(readFileSync(path, 'utf8'));
+}
+
+/** Is one reading the shape rule 24 asks for? */
+function builderKeyReadingHolds(r) {
+  return (
+    r.absent !== true &&
+    !r.namesKeychain &&
+    !r.namesSecurity &&
+    !r.namesLegacy &&
+    !r.namesRunner &&
+    !r.namesI &&
+    r.sealedBackends === 1 &&
+    r.anyBackends === 1 &&
+    r.swapWrites === 1 &&
+    r.anySwaps === 1 &&
+    r.gets === 1 &&
+    r.fileTouches === 0 &&
+    !r.logs &&
+    typeof r.slotPrefix === 'string' &&
+    r.slotPrefix.length > 0 &&
+    !r.slotPrefix.includes('.') &&
+    r.wholeRecord
+  );
+}
+
+const BUILDER_KEY_FIXTURES = [
+  {
+    name: 'the shipping shape',
+    text:
+      "import { safeSwap } from './swap';\n" +
+      "import { NO_LEGACY, sealedVault, stagedSlotFor, vaultTarget, type VaultSeal } from './vault';\n" +
+      "export const BUILDER_KEYS_SLOT_PREFIX = 'keys-';\n" +
+      "const RECORD_KEYS = ['gen', 'names', 'v', 'values'] as const;\n" +
+      'export function checkBuilderKeysRecord(input) {\n' +
+      '  const keys = Object.keys(input).sort();\n' +
+      '  if (keys.length !== RECORD_KEYS.length || keys.some((k, i) => k !== RECORD_KEYS[i])) return null;\n' +
+      '}\n' +
+      'export function builderKeyStore(dir, seal) {\n' +
+      '  const backend = sealedVault(dir, seal, NO_LEGACY);\n' +
+      '  const written = await safeSwap(vaultTarget(backend, slot), payload);\n' +
+      '  const text = await backend.get(slot);\n' +
+      '}\n',
+    holds: true
+  },
+  {
+    name: 'the seal dropped',
+    text:
+      "export const BUILDER_KEYS_SLOT_PREFIX = 'keys-';\n" +
+      '  if (keys.length !== RECORD_KEYS.length || keys.some((k, i) => k !== RECORD_KEYS[i])) return null;\n' +
+      '  const backend = sealedVault(dir, { wrap: (t) => t, open: (b) => b }, NO_LEGACY);\n' +
+      '  const written = await safeSwap(vaultTarget(backend, slot), payload);\n' +
+      '  const text = await backend.get(slot);\n',
+    holds: false
+  },
+  {
+    name: 'a provider dot in the slot, so a login door can name it',
+    text:
+      "export const BUILDER_KEYS_SLOT_PREFIX = 'claude.';\n" +
+      '  if (keys.length !== RECORD_KEYS.length || keys.some((k, i) => k !== RECORD_KEYS[i])) return null;\n' +
+      '  const backend = sealedVault(dir, seal, NO_LEGACY);\n' +
+      '  const written = await safeSwap(vaultTarget(backend, slot), payload);\n' +
+      '  const text = await backend.get(slot);\n',
+    holds: false
+  },
+  {
+    name: 'a legacy keychain arm handed in',
+    text:
+      "export const BUILDER_KEYS_SLOT_PREFIX = 'keys-';\n" +
+      '  if (keys.length !== RECORD_KEYS.length || keys.some((k, i) => k !== RECORD_KEYS[i])) return null;\n' +
+      '  const backend = sealedVault(dir, seal, legacyKeychainVault(defaultSecurityRunner(), dir));\n' +
+      '  const written = await safeSwap(vaultTarget(backend, slot), payload);\n' +
+      '  const text = await backend.get(slot);\n',
+    holds: false
+  },
+  {
+    name: 'a second write beside the one write',
+    text:
+      "export const BUILDER_KEYS_SLOT_PREFIX = 'keys-';\n" +
+      '  if (keys.length !== RECORD_KEYS.length || keys.some((k, i) => k !== RECORD_KEYS[i])) return null;\n' +
+      '  const backend = sealedVault(dir, seal, NO_LEGACY);\n' +
+      '  const written = await safeSwap(vaultTarget(backend, slot), payload);\n' +
+      '  await backend.put(slot, payload);\n' +
+      '  const text = await backend.get(slot);\n',
+    holds: false
+  },
+  {
+    name: 'a log line in the store',
+    text:
+      "export const BUILDER_KEYS_SLOT_PREFIX = 'keys-';\n" +
+      '  if (keys.length !== RECORD_KEYS.length || keys.some((k, i) => k !== RECORD_KEYS[i])) return null;\n' +
+      '  const backend = sealedVault(dir, seal, NO_LEGACY);\n' +
+      "  log.info('kept the keys');\n" +
+      '  const written = await safeSwap(vaultTarget(backend, slot), payload);\n' +
+      '  const text = await backend.get(slot);\n',
+    holds: false
+  },
+  {
+    name: 'a record read field by field instead of whole',
+    text:
+      "export const BUILDER_KEYS_SLOT_PREFIX = 'keys-';\n" +
+      '  const backend = sealedVault(dir, seal, NO_LEGACY);\n' +
+      '  const written = await safeSwap(vaultTarget(backend, slot), payload);\n' +
+      '  const text = await backend.get(slot);\n',
+    holds: false
+  },
+  {
+    name: 'a sentence about the keychain and a log line in comments only',
+    text:
+      '// the keychain, security and log.info are never reached from here\n' +
+      "export const BUILDER_KEYS_SLOT_PREFIX = 'keys-';\n" +
+      '  if (keys.length !== RECORD_KEYS.length || keys.some((k, i) => k !== RECORD_KEYS[i])) return null;\n' +
+      '  const backend = sealedVault(dir, seal, NO_LEGACY);\n' +
+      '  const written = await safeSwap(vaultTarget(backend, slot), payload);\n' +
+      '  const text = await backend.get(slot);\n',
+    holds: true
+  }
+];
+
+/**
+ * The files, outside the credentials domain and tests, that name the second
+ * family's store: its module, its factory, its door for the app or its types.
+ * Every one must sit under src/main/sharing/ (D26): the second Mac's keeper and
+ * the session's environment are the only readers a builder key has.
+ */
+const BUILDER_KEY_NAMES = /\bbuilderKeyStoreForApp\b|\bbuilderKeyStore\b|\bBuilderKeyStore\b|\bBuilderKeysRecord\b|builder-keys/;
+function builderKeyNamers(files) {
+  const out = [];
+  for (const [rel, text] of files) {
+    if (rel.startsWith('src/main/credentials/')) continue;
+    if (/(?:^|\/)__tests__\//.test(rel) || /\.test\.tsx?$/.test(rel)) continue;
+    if (BUILDER_KEY_NAMES.test(stripComments(text))) out.push(rel);
+  }
+  return out.sort();
+}
+const builderKeyNamersHold = (namers) => namers.every((rel) => rel.startsWith('src/main/sharing/'));
+const BUILDER_KEY_NAMER_FIXTURES = [
+  {
+    name: 'the shipping shape',
+    files: [
+      ['src/main/sharing/keys.ts', "import { builderKeyStoreForApp } from '../credentials';\nconst store = builderKeyStoreForApp();\n"],
+      ['src/main/sharing/keys-env.ts', 'const record = await builderKeyStoreForApp().read(joinId);\n'],
+      ['src/main/credentials/index.ts', 'export function builderKeyStoreForApp(): BuilderKeyStore {}\n']
+    ],
+    holds: true
+  },
+  {
+    name: 'the door naming the store (the ablation)',
+    files: [
+      ['src/main/sharing/keys.ts', 'const store = builderKeyStoreForApp();\n'],
+      ['src/main/pocket/p379-reader.ts', "const k = await (await import('../credentials')).builderKeyStoreForApp().read(id);\n"]
+    ],
+    holds: false
+  },
+  {
+    name: 'the renderer naming its module',
+    files: [['src/renderer/p379-fixture.ts', "import type { BuilderKeysRecord } from '../main/credentials/builder-keys';\n"]],
+    holds: false
+  },
+  {
+    name: 'a comment elsewhere and a test calling it',
+    files: [
+      ['src/main/capabilities.ts', '// the keys are read through builderKeyStoreForApp, in src/main/sharing\n'],
+      ['src/main/sharing/__tests__/p379-keys.test.ts', 'builderKeyStoreForApp: () => fake,\n'],
+      ['src/main/sharing/keys.ts', 'const store = builderKeyStoreForApp();\n']
+    ],
+    holds: true
+  }
+];
+
+{
+  let behaved = 0;
+  for (const f of BUILDER_KEY_FIXTURES) {
+    if (builderKeyReadingHolds(builderKeySitesOf(f.text)) === f.holds) behaved += 1;
+    else failures.push(`${TAG} rule 24's scanner misread its fixture "${f.name}"`);
+  }
+  for (const f of BUILDER_KEY_NAMER_FIXTURES) {
+    if (builderKeyNamersHold(builderKeyNamers(f.files)) === f.holds) behaved += 1;
+    else failures.push(`${TAG} rule 24's importer reader misread its fixture "${f.name}"`);
+  }
+  notes.push(`${String(behaved)} of ${String(BUILDER_KEY_FIXTURES.length + BUILDER_KEY_NAMER_FIXTURES.length)} rule 24 fixtures behaved`);
+}
+
+const liveBuilderKeys = builderKeySites(DOMAIN);
+check(
+  liveBuilderKeys.absent !== true,
+  `${TAG} RULE 24 CANNOT RUN: the domain has no builder-keys.ts, so the builder keys a Mac was sent have no sealed store of their own (build/p379/SPEC.md D26)`
+);
+if (liveBuilderKeys.absent !== true) {
+  check(
+    !liveBuilderKeys.namesKeychain && !liveBuilderKeys.namesSecurity && !liveBuilderKeys.namesLegacy && !liveBuilderKeys.namesRunner && !liveBuilderKeys.namesI,
+    `${TAG} builder-keys.ts names a keychain, security, the legacy arm, the runner or the -i token in its code. The builder keys are a sealed file and nothing in their store may reach a keychain.`
+  );
+  check(
+    liveBuilderKeys.sealedBackends === 1 && liveBuilderKeys.anyBackends === 1,
+    `${TAG} builder-keys.ts builds ${String(liveBuilderKeys.anyBackends)} sealed vault(s), ${String(liveBuilderKeys.sealedBackends)} of them sealedVault(dir, seal, NO_LEGACY). There is one, over the seal it was handed and no legacy arm (D26).`
+  );
+  check(
+    liveBuilderKeys.swapWrites === 1 && liveBuilderKeys.anySwaps === 1,
+    `${TAG} builder-keys.ts writes through ${String(liveBuilderKeys.anySwaps)} safeSwap call(s), ${String(liveBuilderKeys.swapWrites)} of them safeSwap(vaultTarget(backend, slot), payload). The keys are written by the one write and nothing else (D26).`
+  );
+  check(
+    liveBuilderKeys.gets === 1 && liveBuilderKeys.fileTouches === 0,
+    `${TAG} builder-keys.ts reads its slot ${String(liveBuilderKeys.gets)} time(s) through backend.get and touches a file itself ${String(liveBuilderKeys.fileTouches)} time(s). A key read past the seal answers a plaintext file an agent planted.`
+  );
+  check(!liveBuilderKeys.logs, `${TAG} builder-keys.ts writes a log line, so a key has somewhere to land (D26)`);
+  check(
+    typeof liveBuilderKeys.slotPrefix === 'string' && liveBuilderKeys.slotPrefix.length > 0 && !liveBuilderKeys.slotPrefix.includes('.'),
+    `${TAG} builder-keys.ts composes its slots under ${JSON.stringify(liveBuilderKeys.slotPrefix)}. The second family's prefix carries NO provider dot, so isSlotName answers false for it and no door of the logins domain can name a builder key (D26).`
+  );
+  check(
+    liveBuilderKeys.wholeRecord,
+    `${TAG} builder-keys.ts does not compare a record's keys with its four, by length and one by one, so a record with one key more is not refused whole (D26)`
+  );
+}
+{
+  const srcRoot = join(repoRoot, 'src');
+  const tree = sourceFilesBelow(srcRoot).map((f) => [f.slice(repoRoot.length + 1), readFileSync(f, 'utf8')]);
+  const namers = builderKeyNamers(tree);
+  check(
+    builderKeyNamersHold(namers),
+    `${TAG} the builder keys' store is named outside the credentials domain and tests by ${namers.filter((r) => !r.startsWith('src/main/sharing/')).join(', ')}. Outside this domain only src/main/sharing/ may name it: the second Mac's keeper and the session's environment are the only readers a builder key has (D26).`
+  );
+  // THE ABLATION, over the live tree: a reader planted in the door must go red.
+  const planted = [...tree, ['src/main/pocket/p379-planted-reader.ts', 'export const k = () => builderKeyStoreForApp().read(id);\n']];
+  const ablationRed = !builderKeyNamersHold(builderKeyNamers(planted));
+  check(ablationRed, `${TAG} rule 24 stayed green with a reader of the builder keys planted in the door, so its importer clause cannot fail`);
+  notes.push(
+    `rule 24: the builder keys' store named outside the domain by ${namers.join(' and ') || 'nothing'}, all under src/main/sharing/; a reader planted in the door ${ablationRed ? 'reads red' : 'READ GREEN'}`
+  );
+}
+
+/**
+ * RULE 24'S DRIVEN HALF, written here and run through the pinned tsx over the
+ * SHIPPING `builder-keys.ts` and `vault.ts` of the domain directory it is
+ * handed (`P379_R24_MODULES`), so an ablated copy is driven exactly as the tree
+ * is. Its seal is base64 behind a marker, its keys made-up names and a canary,
+ * its one folder a scratch directory under the system's temporary folder that
+ * it removes in a `finally`. It prints one JSON line of booleans, counts and
+ * modes and nothing of a value.
+ */
+const RULE24_DRIVER = `import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const M = process.env['P379_R24_MODULES'] ?? 'src/main/credentials';
+const bk: any = await import(pathToFileURL(resolve(M, 'builder-keys.ts')).href);
+const vault: any = await import(pathToFileURL(resolve(M, 'vault.ts')).href);
+const MARK = 'p379-r24-sealed:';
+const seal = {
+  wrap: (t: string) => MARK + Buffer.from(t, 'utf8').toString('base64'),
+  open: (b: string) => (b.startsWith(MARK) ? Buffer.from(b.slice(MARK.length), 'base64').toString('utf8') : null)
+};
+const noSeal = { wrap: () => null, open: () => null };
+const CANARY = 'p379r24CANARYvalue0123456789abcdef';
+const JOIN = '0123456789abcdef';
+const scratch = mkdtempSync(join(tmpdir(), 'p379-r24-'));
+const out: Record<string, unknown> = {};
+const filesUnder = (d: string): string[] => {
+  if (!existsSync(d)) return [];
+  const found: string[] = [];
+  for (const e of readdirSync(d, { withFileTypes: true })) {
+    const p = join(d, e.name);
+    if (e.isDirectory()) found.push(...filesUnder(p));
+    else found.push(p);
+  }
+  return found;
+};
+try {
+  const dir = join(scratch, 'keys');
+  const store = bk.builderKeyStore(dir, seal);
+  const slot: string | null = bk.builderKeysSlotFor(JOIN);
+  out.slot = slot === null ? null : slot.replace(JOIN, '<join>');
+  out.slotIsLoginSlot = vault.isSlotName(slot);
+  const other = vault.sealedVault(join(scratch, 'vault'), seal, vault.NO_LEGACY);
+  const put = await vault.vaultPut(other, slot, CANARY);
+  out.vaultPutRefused = put.ok === false;
+  out.vaultPutWroteNothing = filesUnder(join(scratch, 'vault')).length === 0;
+  out.vaultGetNull = (await vault.vaultGet(other, slot)) === null;
+  const record = { gen: 1, names: ['P379A_API_KEY', 'P379B_TOKEN'], values: { P379A_API_KEY: CANARY, P379B_TOKEN: CANARY + 'b' } };
+  const kept = await store.keep(JOIN, record);
+  out.kept = kept.ok === true;
+  const file = join(dir, String(slot) + '.cred');
+  out.filePresent = existsSync(file);
+  out.fileHoldsCanary = out.filePresent === true && readFileSync(file, 'utf8').includes(CANARY);
+  out.fileMode = out.filePresent === true ? statSync(file).mode & 0o777 : null;
+  out.dirMode = existsSync(dir) ? statSync(dir).mode & 0o777 : null;
+  const read = await store.read(JOIN);
+  out.readBack = read !== null && JSON.stringify(read) === JSON.stringify({ gen: 1, names: record.names, values: record.values });
+  out.stagedLeft = existsSync(join(dir, String(slot) + '.pending.cred'));
+  const extraJoin = '1111111111111111';
+  const extra = await store.keep(extraJoin, { ...record, extra: true });
+  out.extraRefused = extra.ok === false && !existsSync(join(dir, String(bk.builderKeysSlotFor(extraJoin)) + '.cred'));
+  const badJoin = '2222222222222222';
+  const bad = await store.keep(badJoin, { gen: 1, names: ['GITHUB_TOKEN', 'PERL5LIB'], values: { GITHUB_TOKEN: CANARY, PERL5LIB: 'x' } });
+  out.badNameRefused = bad.ok === false && !existsSync(join(dir, String(bk.builderKeysSlotFor(badJoin)) + '.cred'));
+  const sealless = join(scratch, 'sealless');
+  const ns = await bk.builderKeyStore(sealless, noSeal).keep(JOIN, record);
+  out.noSealKeptNothing = ns.ok === false && filesUnder(sealless).length === 0;
+  const planted = join(scratch, 'planted');
+  mkdirSync(planted, { recursive: true, mode: 0o700 });
+  writeFileSync(join(planted, String(slot) + '.cred'), JSON.stringify({ v: 1, ...record }));
+  out.plantedReadsNull = (await bk.builderKeyStore(planted, seal).read(JOIN)) === null;
+  out.badJoinRefused =
+    bk.builderKeysSlotFor('../x') === null && (await store.keep('../x', record)).ok === false && (await store.read('../x')) === null;
+  out.canaryInStoreFiles = filesUnder(dir).filter((p) => readFileSync(p, 'utf8').includes(CANARY)).length;
+  await store.forget(JOIN);
+  out.forgotten = !existsSync(file) && !existsSync(join(dir, String(slot) + '.pending.cred'));
+} catch (err) {
+  out.threw = err instanceof Error ? err.name : typeof err;
+} finally {
+  rmSync(scratch, { recursive: true, force: true });
+}
+process.stdout.write(JSON.stringify(out) + '\\n');
+`;
+
+/** Rule 24's driven reading of one domain directory, or `{ error }`. Its driver lives a moment under src/main and is removed in a finally. */
+function builderKeysDriven(modulesDir) {
+  const at = join(repoRoot, 'src/main', `.p204-ablation-${process.pid.toString(36)}-r24-${String(Math.random()).slice(2, 10)}`);
+  mkdirSync(at, { recursive: true });
+  try {
+    const driver = join(at, 'rule24-driver.mts');
+    writeFileSync(driver, RULE24_DRIVER);
+    const run = spawnSync(process.execPath, [tsxCli(), '--tsconfig', 'tsconfig.node.json', driver], {
+      encoding: 'utf8',
+      cwd: repoRoot,
+      maxBuffer: 4 * 1024 * 1024,
+      env: { ...process.env, P379_R24_MODULES: modulesDir }
+    });
+    if (run.status !== 0) return { error: `rule 24's driver did not run: ${(run.stderr || '').slice(-400) || '(no output)'}` };
+    const line = run.stdout.trim().split('\n').pop() ?? '';
+    try {
+      return JSON.parse(line);
+    } catch {
+      return { error: `rule 24's driver printed no JSON: ${run.stdout.slice(0, 300)}` };
+    }
+  } finally {
+    rmSync(at, { recursive: true, force: true });
+  }
+}
+
+const liveBuilderDriven = liveBuilderKeys.absent === true ? { absent: true } : builderKeysDriven(DOMAIN);
+if (liveBuilderKeys.absent !== true) {
+  const d = liveBuilderDriven;
+  if ('error' in d) {
+    failures.push(`${TAG} RULE 24'S DRIVEN HALF COULD NOT RUN: ${d.error}`);
+  } else {
+    check(d.threw === undefined, `${TAG} rule 24's drive threw (${String(d.threw)}) rather than answering; a store answers a refusal, never a throw`);
+    check(
+      d.slot === 'keys-<join>' && d.slotIsLoginSlot === false,
+      `${TAG} THE SECOND FAMILY'S SLOT IS ${JSON.stringify(d.slot)}, and isSlotName answers ${String(d.slotIsLoginSlot)} for it. A builder key lives at keys-<16 hex join id>, which no login door can name (D26).`
+    );
+    check(
+      d.vaultPutRefused === true && d.vaultPutWroteNothing === true && d.vaultGetNull === true,
+      `${TAG} THE LOGINS' DOORS REACH THE SECOND FAMILY: vaultPut refused ${String(d.vaultPutRefused)}, wrote nothing ${String(d.vaultPutWroteNothing)}, vaultGet null ${String(d.vaultGetNull)} for a builder key's slot (D26)`
+    );
+    check(
+      d.kept === true && d.readBack === true && d.forgotten === true && d.stagedLeft === false,
+      `${TAG} the builder keys did not round trip: kept ${String(d.kept)}, read back ${String(d.readBack)}, staged place left ${String(d.stagedLeft)}, forgotten ${String(d.forgotten)}`
+    );
+    check(
+      d.filePresent === true && d.fileHoldsCanary === false && d.canaryInStoreFiles === 0,
+      `${TAG} A BUILDER KEY IS ON DISK IN THE CLEAR: the planted canary is in ${String(d.canaryInStoreFiles)} file(s) the store wrote (file present ${String(d.filePresent)}). Only the sealed blob is kept (D24, D26).`
+    );
+    check(
+      d.fileMode === 0o600 && d.dirMode === 0o700,
+      `${TAG} the builder keys' file has mode ${d.fileMode === null ? 'none' : Number(d.fileMode).toString(8)} in a directory of mode ${d.dirMode === null ? 'none' : Number(d.dirMode).toString(8)}, rather than 0600 in 0700`
+    );
+    check(
+      d.extraRefused === true && d.badNameRefused === true && d.badJoinRefused === true,
+      `${TAG} A RECORD THAT DOES NOT HOLD WAS KEPT: one key more refused whole ${String(d.extraRefused)}, a name the received-key rule refuses refused whole ${String(d.badNameRefused)}, a join id that is not one refused ${String(d.badJoinRefused)} (D23, D26)`
+    );
+    check(d.noSealKeptNothing === true, `${TAG} a seal that could not be made did not keep NOTHING: a builder key is never on disk unsealed (D26)`);
+    check(
+      d.plantedReadsNull === true,
+      `${TAG} A PLAINTEXT RECORD PLANTED AT A BUILDER KEY'S SLOT WAS ANSWERED. A file anything running as this user wrote is not a key Tortie kept, and a session would be handed it.`
+    );
+    notes.push(
+      'rule 24: the builder keys round trip sealed at keys-<join>, 0600 in 0700, the canary in no file the store wrote, isSlotName false and vaultPut refused for the slot, a record with a key more, a refused name or no join refused whole, no seal keeps nothing, a planted plaintext record reads null'
+    );
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -3163,6 +3616,39 @@ const ABLATIONS = [
       }
     ]
   },
+  // -------------------------------------------------------------------------
+  // PHASE 379, rule 24 (build/p379/SPEC.md §9.4). Two ablations of the second
+  // family's store, one per clause the SPEC names: the seal it hands the vault
+  // replaced by one that seals nothing, so the file holds the keys; and a
+  // provider dot in its slot, so isSlotName answers true and every door of the
+  // logins domain can name a builder key. Each must move rule 24's own
+  // reading, driven or scanned. Neither touches a file the credentials probe
+  // drives, so the probe is not run for them (`probe: false`).
+  // -------------------------------------------------------------------------
+  {
+    name: 'the builder keys handed a seal that seals nothing, so the file holds the keys',
+    owns: ['builderKeys', 'builderKeysSource'],
+    probe: false,
+    edits: [
+      {
+        file: 'builder-keys.ts',
+        from: '  const backend = sealedVault(dir, seal, NO_LEGACY);',
+        to: '  const backend = sealedVault(dir, { wrap: (t: string) => t, open: (b: string) => b }, NO_LEGACY);'
+      }
+    ]
+  },
+  {
+    name: 'a provider dot in the builder keys’ slot, so a login door can name it',
+    owns: ['builderKeys', 'builderKeysSource'],
+    probe: false,
+    edits: [
+      {
+        file: 'builder-keys.ts',
+        from: "export const BUILDER_KEYS_SLOT_PREFIX = 'keys-';",
+        to: "export const BUILDER_KEYS_SLOT_PREFIX = 'claude.';"
+      }
+    ]
+  },
   {
     name: "a size cap put back into Tortie's own store",
     edits: [
@@ -4112,6 +4598,9 @@ try {
   const liveSitesReading = JSON.stringify(liveSites);
   const liveLineCapReading = JSON.stringify(liveLineCap);
   const liveApnsReading = JSON.stringify(liveApns);
+  // PHASE 379, rule 24: the second family's two readings, scanned and driven.
+  const liveBuilderKeysReading = JSON.stringify(liveBuilderKeys);
+  const liveBuilderDrivenReading = JSON.stringify(liveBuilderDriven);
   let red = 0;
   for (const [i, ablation] of ABLATIONS.entries()) {
     const dir = join(mainDir, `${ABLATION_PREFIX}${String(i)}`);
@@ -4153,10 +4642,13 @@ try {
       writeFileSync(target, before.replace(edit.from, edit.to));
     }
     if (!applied) continue;
-    const ablated = runProbe(dir);
-    const got = verdict(ablated);
+    // PHASE 379: an arm on a file the credentials probe never drives (rule 24's
+    // two, `probe: false`) is judged on its own readings alone, so it does not
+    // pay for a probe run that cannot move.
+    const ablated = ablation.probe === false ? null : runProbe(dir);
+    const got = ablated === null ? null : verdict(ablated);
     const was = verdict(live);
-    if (got[0] === 'error') {
+    if (got !== null && got[0] === 'error') {
       // A PROBE THAT CANNOT RUN IS NOT AN ABLATION THAT WENT RED. Two earlier
       // versions of this gate counted it as one and proved nothing at all, so
       // it is a finding rather than a pass.
@@ -4165,7 +4657,19 @@ try {
       );
       continue;
     }
-    const moved = VERDICT_PARTS.filter((_, at) => got[at] !== was[at]);
+    const moved = got === null ? [] : VERDICT_PARTS.filter((_, at) => got[at] !== was[at]);
+    // RULE 24 IS READ FROM SOURCE AND DRIVEN (Phase 379), over the ablated
+    // copy. The scanned reading is compared for every arm, as rule 23's is; the
+    // drive runs for an arm that owns it, because it spawns the pinned tsx.
+    if (JSON.stringify(builderKeySites(dir)) !== liveBuilderKeysReading) moved.push('builderKeysSource');
+    if (ablation.owns?.includes('builderKeys') === true) {
+      const drivenAblated = builderKeysDriven(dir);
+      if ('error' in drivenAblated) {
+        failures.push(`${TAG} the ablation "${ablation.name}" stopped rule 24's driver running instead of moving a reading, so it proves nothing: ${String(drivenAblated.error).slice(0, 300)}`);
+        continue;
+      }
+      if (JSON.stringify(drivenAblated) !== liveBuilderDrivenReading) moved.push('builderKeys');
+    }
     // RULE 20b IS READ FROM SOURCE (Phase 281), so the ablated copy is scanned
     // as well as probed. A call site whose account stopped being the vendor
     // rule's moves this reading even where no world the probe builds can tell.

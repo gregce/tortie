@@ -20,6 +20,16 @@
  * after what it draws changes, a press on Join is DROPPED: a page or an agent
  * can fire a link while he types, and the press he meant for something else
  * must not land on Join.
+ *
+ * PHASE 379, AN ORCHESTRATOR LINK (build/p379/SPEC.md D18, D29, §6). A link
+ * whose arrival main reads as `orchestrator` (its `m=o`) draws, after Project
+ * and From: `You get` `Sessions and its folder`; `You give` `Your sessions, to
+ * read`, because joining gives his Mac this Mac's Claude Code sessions of the
+ * project to read, and the second person consents to that way back BEFORE
+ * anything is sent (THE CAP; research 148 Q4, his yes); and `Into` with the
+ * folder the code is cloned into, named before Join (main composes it). 30
+ * words. A Sessions link draws Phase 378's three rows and its 21 words byte
+ * for byte. Join's rules above hold for both, unchanged.
  */
 
 import React, { useEffect, useRef } from 'react';
@@ -40,11 +50,45 @@ import {
   JOIN_TITLE,
   LABEL_INVITE_LINK,
   ROW_FROM,
+  ROW_INTO,
   ROW_PROJECT,
   ROW_YOU_GET,
-  YOU_GET_READ
+  ROW_YOU_GIVE,
+  YOU_GET_ORCHESTRATOR,
+  YOU_GET_READ,
+  YOU_GIVE_READ
 } from './sharing-copy';
 import './sharing.css';
+
+/** Whether an arrival is an Orchestrator link: main said so (`m=o`); absent means Sessions (§7.1). */
+export function arrivalIsOrchestrator(arrival: Pick<SharedArrival, 'flavor'> | null): boolean {
+  return arrival?.flavor === 'orchestrator';
+}
+
+/**
+ * The rows a readable link fills, in order (D18, D43): what Phase 378 drew for
+ * a Sessions link, and for an Orchestrator link what it gets, what it gives
+ * and where the code goes. One composer, so the sheet and its test cannot
+ * disagree on an order.
+ */
+export function joinRowsOf(arrival: SharedArrival): { label: string; value: string }[] {
+  if (!arrivalIsOrchestrator(arrival)) {
+    return [
+      { label: ROW_PROJECT, value: arrival.project },
+      { label: ROW_FROM, value: arrival.from },
+      { label: ROW_YOU_GET, value: YOU_GET_READ }
+    ];
+  }
+  const rows = [
+    { label: ROW_PROJECT, value: arrival.project },
+    { label: ROW_FROM, value: arrival.from },
+    { label: ROW_YOU_GET, value: YOU_GET_ORCHESTRATOR },
+    { label: ROW_YOU_GIVE, value: YOU_GIVE_READ }
+  ];
+  const into = arrival.into ?? null;
+  if (into !== null && into !== '') rows.push({ label: ROW_INTO, value: into });
+  return rows;
+}
 
 /** How long Join stays inert after the sheet draws or its rows change (D23). */
 export const JOIN_INERT_MS = 600;
@@ -117,18 +161,12 @@ export function JoinSheetView({ arrival, onJoin, onCancel, onPasteText, fieldRef
           </p>
         ) : readable ? (
           <dl className="sharing-rows">
-            <div className="sharing-row">
-              <dt>{ROW_PROJECT}</dt>
-              <dd>{arrival.project}</dd>
-            </div>
-            <div className="sharing-row">
-              <dt>{ROW_FROM}</dt>
-              <dd>{arrival.from}</dd>
-            </div>
-            <div className="sharing-row">
-              <dt>{ROW_YOU_GET}</dt>
-              <dd>{YOU_GET_READ}</dd>
-            </div>
+            {joinRowsOf(arrival).map((row) => (
+              <div key={row.label} className="sharing-row">
+                <dt>{row.label}</dt>
+                <dd title={row.label === ROW_INTO ? row.value : undefined}>{row.value}</dd>
+              </div>
+            ))}
           </dl>
         ) : null}
         <p className="sharing-glyph-line">

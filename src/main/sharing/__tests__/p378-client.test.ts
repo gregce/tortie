@@ -543,7 +543,7 @@ describe('p378 — the client of another Mac\'s door', () => {
     const target = sessions.sharedTargetOf(`${joinedId}:s-claude-p1`)!;
     let release: () => void = () => undefined;
     // Start from a door that holds no line this client no longer counts.
-    await vi.waitFor(() => expect(lines.open).toBeLessThanOrEqual(target.client.counts().lines), { timeout: 5_000 });
+    await vi.waitFor(() => expect(lines.open).toBeLessThanOrEqual((target.client as InstanceType<typeof client.ShareClient>).counts().lines), { timeout: 5_000 });
     screenGate = new Promise<void>((r) => {
       release = r;
     });
@@ -563,7 +563,8 @@ describe('p378 — the client of another Mac\'s door', () => {
       screenGate = null;
       const answers = await Promise.all(polls);
       expect(answers.every((a) => a !== null)).toBe(true);
-      const counts = target.client.counts();
+      // Phase 379: sharedTargetOf answers D31's eight members; a Phase 378 join's client is still a ShareClient.
+      const counts = (target.client as InstanceType<typeof client.ShareClient>).counts();
       expect(counts.pollsPeak).toBeLessThanOrEqual(client.SHARE_POLLS_MAX);
       expect(counts.linesPeak).toBeLessThanOrEqual(3);
       expect(screensHeldPeak).toBeLessThanOrEqual(2);
@@ -1000,7 +1001,8 @@ describe('p378 — the sharing registrar', () => {
     const owner = fakeOwner();
     ipcHandlers.clear();
     registerSharingIpc({} as never, { owner: () => owner.port as never });
-    expect([...ipcHandlers.keys()].filter((c) => c.startsWith('sharing:')).length).toBe(23);
+    // Phase 379 registers its 13 channels beside Phase 378's 23 (build/p379/SPEC.md §7.1).
+    expect([...ipcHandlers.keys()].filter((c) => c.startsWith('sharing:')).length).toBe(36);
     expect(await call('sharing:status')).toBe(owner.status);
     await call('sharing:proposeShare', P1);
     await call('sharing:removeMac', 'dev-1');

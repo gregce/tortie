@@ -349,7 +349,13 @@ const CALLS: { readonly [K in Exclude<ManifestOperation, 'close'>]: (s: Store, l
   listProjects: (s) => s.listProjects(),
   deleteProject: (s) => s.deleteProject('p1'),
   remoteFolderPin: (s) => s.remoteFolderPin('m1', '/p/0'),
-  setRemoteFolderPin: (s) => s.setRemoteFolderPin('m1', '/p/0', '1:2')
+  setRemoteFolderPin: (s) => s.setRemoteFolderPin('m1', '/p/0', '1:2'),
+  // Phase 379 added the five shared project members (migration 021).
+  listSharedProjects: (s) => s.listSharedProjects(),
+  getSharedProject: (s) => s.getSharedProject('0'.repeat(32)),
+  upsertSharedProject: (s) => s.upsertSharedProject({ role: 'hub', folder: '/p/0', name: 'p0' }),
+  setSharedProjectKeyNames: (s) => s.setSharedProjectKeyNames('0'.repeat(32), ['P357_KEY']),
+  deleteSharedProject: (s) => s.deleteSharedProject('0'.repeat(32))
 };
 
 /** The three that answer instead of refusing, and what they answer. */
@@ -859,10 +865,11 @@ describe('whichever member meets the break, the store stops once', () => {
 });
 
 describe('every member passes through the latch under its own name', () => {
-  it('MANIFEST_OPERATIONS is frozen, has 48 names, and is the class’s members exactly', () => {
+  // Phase 379 added five (the shared project members), so 48 became 53.
+  it('MANIFEST_OPERATIONS is frozen, has 53 names, and is the class’s members exactly', () => {
     expect(Object.isFrozen(MANIFEST_OPERATIONS)).toBe(true);
-    expect(MANIFEST_OPERATIONS).toHaveLength(48);
-    expect(new Set(MANIFEST_OPERATIONS).size).toBe(48);
+    expect(MANIFEST_OPERATIONS).toHaveLength(53);
+    expect(new Set(MANIFEST_OPERATIONS).size).toBe(53);
     const onThePrototype = Object.getOwnPropertyNames(ManifestStore.prototype).filter(
       (name) => !['constructor', 'stoppedReading', 'through', 'quiet', 'latch'].includes(name)
     );

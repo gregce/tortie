@@ -220,6 +220,27 @@
  *     `PocketStore.forgetWhenEmpty` says one is owed, and the host pays it
  *     when the last invite goes with no device left.
  *
+ * ## An Orchestrator invite and device (Phase 379)
+ *
+ * A Mac may join as an orchestrator (build/p379/SPEC.md D11 to D13): it also
+ * takes in the folder's shared folder, through the door's peer table. Nothing
+ * here grew a key for it, and three rules keep that so:
+ *
+ *   - THE FLAVOR IS THE STORED ROUTES. An Orchestrator invite's and device's
+ *     `routes` hold the four peer routes beside the level's list
+ *     (`./device-scope.ts`'s `holdsOrchestratorRoutes`, the one spelling), so
+ *     the invite's slot and the device's tuple are the five keys and the eight
+ *     facts they were, hashed under the same algorithm, and 0.119.0 reads and
+ *     hashes them equal. No peer route is ever in `routes` of the door's
+ *     fields: the allowed set is the phone's table alone.
+ *   - THE LINES SAY IT, AND ONLY FOR IT: {@link shareLineOf} and the scoped
+ *     device's line add `and use its shared folder`; a Sessions invite's and
+ *     device's lines are the ones they drew, byte for byte.
+ *   - THE JOIN IS UNCHANGED: {@link isPocketFulfilment} compares the device's
+ *     stored routes with the invite's whole, so a join writes exactly the
+ *     routes his press agreed to, and a raise or a lowering keeps them
+ *     (`raisedScopeOf`, `loweredScopeOf`), the lowering still a subtraction.
+ *
  * ## What this module does not do
  *
  * It spawns nothing and it has no import that could. It opens no socket, binds
@@ -256,7 +277,9 @@ import { openSealedText, sealText } from '../config/seal';
 import { allowedRoutesOf } from './allowed-routes';
 import {
   POCKET_DEVICE_AGENT,
+  holdsOrchestratorRoutes,
   isLowerHex,
+  isOrchestratorScope,
   isPocketScopeProject,
   loweredScopeOf,
   pocketDeviceScopeOf,
@@ -630,9 +653,20 @@ function clauseListOf(clauses: readonly string[]): string {
 }
 
 /**
+ * PHASE 379 (build/p379/SPEC.md D13): the words an Orchestrator invite's line
+ * and an Orchestrator device's line add, once, at their end: his press is the
+ * consent for the shared folder too, so the line he reads says so.
+ */
+const SHARED_FOLDER_CLAUSE = ' and use its shared folder';
+
+/**
  * PHASE 377 (build/p377/SPEC.md §5, D6): the one line a scoped device draws,
  * its hashed facts in words. The agent is always Claude Code (D1), so its
  * name is the line's own; the level is the scope's, in his two words.
+ *
+ * PHASE 379 (build/p379/SPEC.md D13): a device whose stored scope holds the
+ * four peer routes ({@link isOrchestratorScope}) adds that it may use the
+ * folder's shared folder. Every other device's line is the one it drew.
  */
 function scopedDeviceLine(phone: PocketPhoneFields, scope: PocketDeviceScope): string {
   const reach = scope.level === 'read' ? 'read' : 'read and write to';
@@ -640,7 +674,7 @@ function scopedDeviceLine(phone: PocketPhoneFields, scope: PocketDeviceScope): s
     phone.signingKey,
     phone.exchangeKey,
     phone.clientKey
-  )}, to ${reach} the Claude Code sessions in ${scope.project}`;
+  )}, to ${reach} the Claude Code sessions in ${scope.project}${isOrchestratorScope(scope) ? SHARED_FOLDER_CLAUSE : ''}`;
 }
 
 /** The day a share line names, by `Date#getDay`, in English whatever the Mac's language (D3). */
@@ -654,14 +688,19 @@ const SHARE_LINE_DAYS = Object.freeze(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri',
  * end IS a whole minute and nothing is let in at or after the minute he read
  * (case E1). The hash covers the end, never this rendering of it, so a move to
  * another time zone redraws the line and asks nothing again.
+ *
+ * PHASE 379 (build/p379/SPEC.md D13): an Orchestrator invite, the one whose
+ * stored routes hold the four peer routes, adds `and use its shared folder`
+ * before the full stop. A Sessions invite's line is the one it drew.
  */
 export function shareLineOf(invite: PocketInviteFields): string {
   const end = new Date(invite.end);
   const two = (n: number): string => String(n).padStart(2, '0');
   const day = SHARE_LINE_DAYS[end.getDay()] ?? '';
+  const orchestrator = holdsOrchestratorRoutes(invite.routes);
   return (
     `Lets the first Mac that opens your link before ${day} ${two(end.getHours())}:${two(end.getMinutes())} ` +
-    `read your Claude Code sessions of ${invite.name} (${invite.project}).`
+    `read your Claude Code sessions of ${invite.name} (${invite.project})${orchestrator ? SHARED_FOLDER_CLAUSE : ''}.`
   );
 }
 

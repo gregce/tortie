@@ -4,6 +4,13 @@ Each commit appears once under Added, Changed or Fixed. Every bullet stays on on
 
 The operator set the style on 2026-08-23 by rewriting every entry, and it binds every entry after. An item is one or two sentences. It says what a person can now do or what no longer goes wrong, in plain words, and then stops. A limit that a person will hit goes in the same item in one clause, e.g. "Saves have no undo", and a limit nobody will hit stays in the commit body. No measured numbers unless the number is the point. No build story, no file names, no gate names. The lead paragraph says what the release is about in two or three sentences and lists nothing.
 
+## Unreleased
+
+### Added
+
+- Share a project as an orchestrator: the Mac that joins brings the project's shared folder, clones its code and starts its own Claude Code orchestrator with one press, each Mac lists the other's sessions and who holds each phase, and a phase one Mac takes is refused on the other. Takes wait while your Mac is asleep
+- Send keys gives a Mac that joined as an orchestrator the builder keys you choose, sealed to that Mac, and you can read its Claude Code sessions from your own list and type into them once its owner allows it. A key you sent cannot be taken back
+
 ## 0.119.0 (2026-12-03)
 
 This release lets you share a project's Claude Code sessions with another Mac. The other Mac joins with a link you send, watches those sessions live, and types into them once you allow it.

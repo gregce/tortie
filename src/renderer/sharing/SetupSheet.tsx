@@ -1,0 +1,370 @@
+/**
+ * The setup sheet, on the SECOND Mac (Phase 379, build/p379/SPEC.md D19 to
+ * D22; his brief G8, mocks o2 and o4): where one Orchestrator join's setup
+ * stands, in six rows drawn in the Phone page's step style, and Start.
+ *
+ * THE ROWS ARE MAIN'S. `src/main/sharing/setup.ts` composes every row's label,
+ * its right-hand words, its bar and the line under it (`SharedSetupRow`) and
+ * keeps them in the join record, so a relaunch draws where the setup stood;
+ * this sheet draws main's bytes and composes none of them. A row is done (the
+ * check), running (the turn), failed (the error mark) or next (its number);
+ * Claude Code's row carries its mark. The Code row's bar is the clone engine's
+ * own (`.clone-bar`), showing git's percent within its phase and never a
+ * number git did not print.
+ *
+ * TWO FACES. While a row Start needs still runs: title `Setting up <name>`
+ * and `Hide`, which closes the sheet while the setup goes on (Settings, Shared
+ * Projects, `Set up` brings it back). Once every row Start needs is done:
+ * title `<name> is ready`, the line `Starts without permission prompts.`, and
+ * `Review`, `Later`, `Start`. Review draws the version's rules files whole and
+ * the key names under the rows (`RulesReviewBody`); Later closes. Main's one
+ * sentence, when Start is refused for want of the sealed Skip all permissions
+ * default, takes the line's place with `Open Launch defaults`, which opens
+ * Settings (where it last was: the bridge names no section, as Phase 378's
+ * Open Phone). 33 words a face, at most.
+ *
+ * START IS NEVER THE DEFAULT. No form, no focus on it, and Return on the sheet
+ * presses nothing (`sheetKeyDown`); it is off until main's review answered, so
+ * the press names the rules version and the key names the sheet READ, and
+ * main records exactly those (refusal 8). A press while one runs is that one.
+ * Once it answers, the sheet closes: the orchestrator runs in the clone's
+ * project, whose tab the clone opened.
+ *
+ * IT NAMES NO WINDOW'S STORE. The main window's sharing sheets
+ * (`../app/lazy-modals.tsx`) and the Settings window's `Set up` each hand it
+ * the join and their own close, so the Settings window loads none of the main
+ * window's stores with it, the rule the share sheet keeps. Every colour and
+ * measure is a token; its two inline styles (the bar's width, a failed row's
+ * mark) are token-only because the phase gives it no stylesheet of its own.
+ */
+
+import React, { useEffect, useRef, useState } from 'react';
+import type { SharedRulesReview, SharedSetup, SharedSetupRow } from '@shared/ipc';
+import { gmuxBridge } from '../bridge';
+import { AgentIcon, Codicon } from '../icons';
+import { RulesReviewBody, bareJoinId } from './RuleSheet';
+import { sheetKeyDown } from './ShareSheet';
+import {
+  BTN_HIDE,
+  BTN_LATER,
+  BTN_OPEN_LAUNCH_DEFAULTS,
+  BTN_REVIEW,
+  BTN_START,
+  STARTS_WITHOUT_PROMPTS,
+  readyTitle,
+  setupTitle
+} from './sharing-copy';
+import '../settings/phone-section.css';
+import '../app/clone-repo.css';
+import './sharing.css';
+
+/** The bridge's sharing member, or null where there is no preload. */
+function sharingApi(): NonNullable<ReturnType<typeof gmuxBridge>>['sharing'] | null {
+  const api = gmuxBridge()?.sharing;
+  return api === undefined || api === null ? null : api;
+}
+
+/** The bar runs the step's width: the step body lays its children out at their own width. */
+const BAR_STYLE: React.CSSProperties = { alignSelf: 'stretch', marginTop: 0 };
+/** A failed row's mark, in the error colour, in the slot the number and the check share. */
+const FAILED_STYLE: React.CSSProperties = { color: 'var(--error)' };
+
+/** One row's mark: done, running, failed or next. */
+function RowMark({ row, index }: { row: SharedSetupRow; index: number }): React.JSX.Element {
+  switch (row.state) {
+    case 'done':
+      return <Codicon name="check" className="phone-step-mark phone-step-done" />;
+    case 'running':
+      return <span className="phone-step-mark sharing-spin" aria-hidden="true" />;
+    case 'failed':
+      return (
+        <span className="phone-step-mark phone-step-num" style={FAILED_STYLE} aria-hidden="true">
+          <Codicon name="error" size="sm" />
+        </span>
+      );
+    case 'next':
+      return (
+        <span className="phone-step-mark phone-step-num" aria-hidden="true">
+          {String(index + 1)}
+        </span>
+      );
+  }
+}
+
+/** One of the six rows, as main composed it. */
+function SetupRowView({ row, index }: { row: SharedSetupRow; index: number }): React.JSX.Element {
+  const bar = row.state === 'running' && row.percent !== null;
+  return (
+    <div
+      className="phone-step"
+      data-setup-row={row.id}
+      data-state={row.state}
+      data-done={row.state === 'done' ? 'true' : undefined}
+      data-current={row.state === 'running' ? 'true' : undefined}
+    >
+      <div className="phone-step-head">
+        <RowMark row={row} index={index} />
+        <span className="phone-step-title">
+          {row.id === 'claude' ? <AgentIcon agent="claude" size={14} className="sharing-glyph" /> : null}
+          {row.label}
+        </span>
+        {row.detail.length > 0 ? (
+          <span className="phone-step-state" title={row.detail}>
+            {row.detail}
+          </span>
+        ) : null}
+      </div>
+      {bar || row.sub !== null ? (
+        <div className="phone-step-body">
+          {bar ? (
+            <div
+              className="clone-bar"
+              style={BAR_STYLE}
+              role="progressbar"
+              aria-label={row.label}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={row.percent ?? 0}
+            >
+              <div className="clone-bar-fill" style={{ width: `${String(row.percent ?? 0)}%` }} />
+            </div>
+          ) : null}
+          {row.sub !== null ? <p className="phone-line">{row.sub}</p> : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export interface SetupSheetViewProps {
+  setup: SharedSetup;
+  /** Main's review once it answered: what Review shows and what Start names. Null until then. */
+  review: SharedRulesReview | null;
+  /** Review was pressed: the files and the names are drawn under the rows. */
+  reviewing: boolean;
+  /** A Start is in flight. */
+  busy: boolean;
+  /** The last press's refusal, main's one sentence, or null. */
+  refused: string | null;
+  /** Whether that refusal is the missing sealed danger default. */
+  openLaunchDefaults: boolean;
+  onHide(): void;
+  onLater(): void;
+  onReview(): void;
+  onStart(): void;
+  onOpenLaunchDefaults(): void;
+}
+
+/** PURE. Whether Start may be pressed now. */
+export function startMayPress(props: Pick<SetupSheetViewProps, 'setup' | 'review' | 'busy' | 'refused' | 'openLaunchDefaults'>): boolean {
+  const blocked = props.setup.refusal !== null || (props.refused !== null && props.openLaunchDefaults);
+  return props.setup.ready && !props.setup.started && props.review !== null && !props.busy && !blocked;
+}
+
+/** The sheet as drawn, from props alone (the tests render this). */
+export function SetupSheetView(props: SetupSheetViewProps): React.JSX.Element {
+  const { setup, review, reviewing } = props;
+  const ready = setup.ready && !setup.started;
+  const title = ready ? readyTitle(setup.name) : setupTitle(setup.name);
+  // Main's live refusal (the danger default is not sealed) or the last press's.
+  const sentence = setup.refusal ?? props.refused;
+  const toLaunchDefaults = setup.refusal !== null || props.openLaunchDefaults;
+  return (
+    <div className="modal-scrim">
+      <div
+        className="modal sharing-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        data-sharing-sheet="setup"
+        data-setup-face={ready ? 'ready' : 'setting-up'}
+        // Escape is Hide while it sets up and Later once ready; Return presses nothing.
+        onKeyDown={(e) => sheetKeyDown(e, ready ? props.onLater : props.onHide)}
+      >
+        <h2 className="modal-title">{title}</h2>
+        <div className="sharing-steps phone-steps">
+          {setup.rows.map((row, i) => (
+            <SetupRowView key={row.id} row={row} index={i} />
+          ))}
+        </div>
+        {ready ? (
+          sentence !== null ? (
+            <p className="sharing-sentence" data-setup-refusal="">
+              {sentence}
+            </p>
+          ) : (
+            <p className="phone-line" data-setup-line="">
+              {STARTS_WITHOUT_PROMPTS}
+            </p>
+          )
+        ) : null}
+        {ready && reviewing && review !== null ? <RulesReviewBody review={review} /> : null}
+        <div className="modal-actions">
+          {ready ? (
+            <>
+              {sentence !== null && toLaunchDefaults ? (
+                <button type="button" className="btn btn-secondary modal-action-alt" onClick={props.onOpenLaunchDefaults}>
+                  {BTN_OPEN_LAUNCH_DEFAULTS}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn-secondary modal-action-alt"
+                  disabled={review === null}
+                  aria-pressed={reviewing}
+                  onClick={props.onReview}
+                >
+                  {BTN_REVIEW}
+                </button>
+              )}
+              <button type="button" className="btn btn-secondary" onClick={props.onLater}>
+                {BTN_LATER}
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={!startMayPress(props)}
+                data-sharing-press="start"
+                onClick={props.onStart}
+              >
+                {BTN_START}
+              </button>
+            </>
+          ) : (
+            <button type="button" className="btn btn-secondary" onClick={props.onHide}>
+              {BTN_HIDE}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Open Launch defaults from the main window: the sheet closes and the Settings
+ * window opens AT Launch defaults (the fix round, lens C: the bridge named no
+ * section, so Settings landed on the page it last showed, General on a fresh
+ * profile). The Settings window's own mount moves its rail instead.
+ */
+export function openLaunchDefaults(close: () => void): void {
+  close();
+  void gmuxBridge()?.openSettings?.('launch-defaults');
+}
+
+/**
+ * The setup sheet as a window mounts it: the main window's sharing sheets
+ * (`../app/lazy-modals.tsx`) and the Settings window's `Set up`
+ * (`../settings/SharedProjectsSection.tsx`) each hand it the join and their
+ * own close. It names neither window's store, so the Settings window loads no
+ * store of the main window's with it (the rule the share sheet keeps). Main's
+ * setup is read on open and followed through `sharing:setup`, and once it is
+ * ready main's review is read for Start's two reads.
+ */
+export function SetupSheet(props: {
+  joinId: string;
+  onClose: () => void;
+  onOpenLaunchDefaults?: () => void;
+}): React.JSX.Element | null {
+  const joinId = bareJoinId(props.joinId);
+  const closeRef = useRef(props.onClose);
+  closeRef.current = props.onClose;
+  const [setup, setSetup] = useState<SharedSetup | null>(null);
+  const [review, setReview] = useState<SharedRulesReview | null>(null);
+  const [reviewing, setReviewing] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [refused, setRefused] = useState<{ sentence: string | null; launch: boolean } | null>(null);
+
+  // The setup, read on open and followed.
+  useEffect(() => {
+    const api = sharingApi();
+    if (api === null) return;
+    let live = true;
+    void api.setup(joinId).then(
+      (next) => {
+        if (!live) return;
+        // Not an Orchestrator join (left, or kept as a Sessions join): nothing to draw.
+        if (next === null) closeRef.current();
+        else setSetup(next);
+      },
+      () => undefined
+    );
+    const off = api.onSetup((next) => {
+      if (!live || bareJoinId(next.joinId) !== joinId) return;
+      setSetup(next);
+      // Main's live refusal is in the setup itself; a press's answer is about the
+      // moment it was pressed, so a setup that moved since asks the sheet again.
+      setRefused(null);
+    });
+    return () => {
+      live = false;
+      off();
+    };
+  }, [joinId]);
+
+  // Once ready, main's review: the version and the names Start will name. Read
+  // again whenever main's setup moves while the sheet is up.
+  const readyKey = setup !== null && setup.ready && !setup.started ? JSON.stringify(setup.rows) : null;
+  useEffect(() => {
+    const api = sharingApi();
+    if (api === null || readyKey === null) return;
+    let live = true;
+    void api.review(joinId).then(
+      (next) => {
+        if (live) setReview(next);
+      },
+      () => undefined
+    );
+    return () => {
+      live = false;
+    };
+  }, [joinId, readyKey]);
+
+  if (setup === null) return null;
+
+  const start = (): void => {
+    const api = sharingApi();
+    if (api === null || review === null || busy) return;
+    setBusy(true);
+    setRefused(null);
+    void api
+      .start({ joinId, versionRead: review.version, namesRead: review.keyNames ?? [] })
+      .then(
+        (answer) => {
+          setBusy(false);
+          if (answer.ok) {
+            // The orchestrator runs in the clone's project. Main added that
+            // project, and a window lists projects only when it asks, so main
+            // tells every window the session Start made (`sharing:started`)
+            // and the MAIN window opens it, whichever window this sheet is in
+            // (the fix round, lens C: pressed in Settings, it was opened
+            // nowhere).
+            closeRef.current();
+            return;
+          }
+          setRefused({ sentence: answer.sentence, launch: answer.openLaunchDefaults });
+          // A rule or a name moved since the sheet read it: read them again.
+          if (!answer.openLaunchDefaults) void api.review(joinId).then(setReview, () => undefined);
+        },
+        () => {
+          setBusy(false);
+        }
+      );
+  };
+
+  return (
+    <SetupSheetView
+      setup={setup}
+      review={review}
+      reviewing={reviewing}
+      busy={busy}
+      refused={refused?.sentence ?? null}
+      openLaunchDefaults={refused?.launch ?? false}
+      onHide={() => closeRef.current()}
+      onLater={() => closeRef.current()}
+      onReview={() => setReviewing((r) => !r)}
+      onStart={start}
+      onOpenLaunchDefaults={props.onOpenLaunchDefaults ?? (() => openLaunchDefaults(() => closeRef.current()))}
+    />
+  );
+}

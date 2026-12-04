@@ -45,7 +45,7 @@ import {
   sharedRefusedEnvKeys,
   updateSettings
 } from './store';
-import { openSettingsWindow } from './window';
+import { openSettingsWindow, settingsSectionOf } from './window';
 
 // ---------------------------------------------------------------------------
 // Flag catalogs → renderer-safe views (static per build; renderers cache)
@@ -150,8 +150,11 @@ export function registerSettingsIpc(ipc: IpcMain): void {
     return next;
   });
 
-  handle(ipc, 'settings:openWindow', () => {
-    openSettingsWindow();
+  // PHASE 379's fix round (lens C): a press may name the page it sends a person
+  // to; only the closed words open there (`settingsSectionOf`), anything else
+  // opens Settings where it was, as before.
+  handle(ipc, 'settings:openWindow', (_e, section) => {
+    openSettingsWindow(settingsSectionOf(section));
   });
 
   handle(ipc, 'agents:flagPresets', () => getFlagCatalogViews());

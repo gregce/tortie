@@ -401,6 +401,40 @@
  * moved; the behaviour is the vitest rows of p3781-held-names.test.ts. Two
  * hundred and eleven rules in all.
  *
+ * PHASE 379 LETS A MAC JOIN AS AN ORCHESTRATOR (build/p379/SPEC.md §9.2), his
+ * words of 2026-12-01 ("the more advanced orchestrator mode that pairs the
+ * repos, workflow files, git repos, etc.") and his yes of 2026-12-02. The door
+ * gains a SECOND table, POCKET_PEER_ROUTES (hold, pull, propose, answer), that
+ * no phone is ever offered, proposed or served, reached through ONE dispatch on
+ * the route id and answered by its own handler, src/main/pocket/peer-server.ts,
+ * only for a device whose stored scope names the four; and on the second Mac a
+ * way-back door answers his signed asks with the door's own composers over its
+ * own sessions. Sixteen rules joined: PR1 the peer table (and no peer id in
+ * the phone's table, the contract, the ledger, an allowed set or a line), PR2 a
+ * phone reaches none, PR3 the peer handler's order and refusal 7, DRIVEN over
+ * twelve cases, PR4 the one dispatch, PR5 the door process forwarding a peer
+ * route only while its posted set names it, its caps, PR6 a raise and a
+ * lowering keeping the peer routes, PR7 an Orchestrator invite and a door with
+ * none unchanged, PR8 the hold bounded below the door's answer clock and ended
+ * at once on closing, DRIVEN, PR9 the release reaching the door only as the
+ * port's answer, PR10 the way back signed here alone under the reverse binding;
+ * WB1 the way-back door the shipping handler over one row, WB2 its seven routes
+ * before doorRequestOf, WB3 no listener on the second Mac, WB4 a write not
+ * handed in a second never handed, WB5 every name from the second Mac held to
+ * visibleTextRefusal, WB6 the way back handed the very facts and writes the
+ * door is, WB7 (the fix round, lens B) every screen's and page's sentence from
+ * the second Mac written out by heldSentence before it leaves. Each has its OWN SELF-TEST (`p379SelfTest`), a plant per clause red
+ * on its rule beside a control that stays green. Moved on purpose, each naming
+ * the phase: DS1 (the way-back door's served set, WAYBACK_ROUTES, is admitted
+ * under that one name and only as WB2's seven), DS3 (the way back's one row,
+ * waybackRowOf, and the host's deviceKeys reading a stored scope back may hold
+ * a property named scope), DS6 (re-read over the dispatch: the handler handed
+ * deviceServes is the one the dispatch hands every request that is not a
+ * peer's), DS9 (only src/main/sharing/ may name the scope's module outside the
+ * domain, and only its way-back door the device reads and writes), and NS1,
+ * RM1, PS1 and RN1 through nsTableRows, which reads POCKET_ROUTES' own rows
+ * and not the peer table beside it. Two hundred and twenty-seven rules in all.
+ *
  * HOW IT READS. The source, parsed with the TypeScript compiler's own parser,
  * so a comment, a string and a call are each read as what they are. A rule
  * that could be satisfied by a word in a comment is not a rule, and three of
@@ -416,14 +450,14 @@
  * exist. So a missing module FAILS the rule that needed it, by name, and says
  * which module and which builder owns it.
  *
- *   node build/conformance-pocket.mjs            the gate, Phase 348's, 349's, 350's, 377's and 378's self-tests included
+ *   node build/conformance-pocket.mjs            the gate, Phase 348's, 349's, 350's, 377's, 378's and 379's self-tests included
  *   node build/conformance-pocket.mjs --list     the rules, and nothing run
  *   P313_NO_SELF_TEST=1 node build/conformance-pocket.mjs   the gate without
- *       Phase 348's, 349's, 350's, 377's and 378's self-tests (ablation:p313's
- *       clone sets it, and the run says so)
+ *       Phase 348's, 349's, 350's, 377's, 378's and 379's self-tests
+ *       (ablation:p313's clone sets it, and the run says so)
  */
 
-import { createHash } from 'node:crypto';
+import { createHash, generateKeyPairSync } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -708,7 +742,25 @@ const RULES = [
   ['SP7', 'build/p378/SPEC.md D12; research 148 §5; rows L1, L2', 'ONE REQUEST A CERTIFICATE-LESS SOCKET, AND ITS BODY CUT AT THE CAP: in door/listener.ts a request on a socket whose state.channel === null is answered with Connection: close and the socket is destroyed once the answer is out; readCapped( is handed state.channel === null as its cut, exactly, and cuts only under it, so a paired phone’s over-cap body is drained and refused as today'],
   ['SP8', 'build/p378/SPEC.md D6, D10; row A17', 'ALLOW COUNTS THE INVITES: PocketPairing.allow()’s DOOR_PINS_MAX refusal counts the phones and the open invites together, so a 64th row allowed after a Share never leaves the join refused (case B1)'],
   ['SP9', 'build/p378/SPEC.md D31; rows H7, P1', 'THE LEVEL ON THE SCOPED PATH ONLY: device-routes.ts names level only after the phone’s path has returned, read from the device’s own stored scope; and DRIVEN over a recording createPocketRoutes: a phone’s sessions answer is the phone composer’s own object with no level, and a held device’s carries its scope’s level as its last key'],
-  ['SP10', 'build/p378/SPEC.md D15; rows A9, A11', 'EVERY SUBTRACTION BY THE HASHED TEXT: every return of isPocketSubtraction that can answer true compares canonicalPocketText( with canonicalPocketText(; and DRIVEN: one phone gone, alerts off, one invite gone and one held device lowered from read-write to read with its routes narrowed to the read list are subtractions, and a raise, an invite added, a device added and a lowering that keeps its routes are not']
+  ['SP10', 'build/p378/SPEC.md D15; rows A9, A11', 'EVERY SUBTRACTION BY THE HASHED TEXT: every return of isPocketSubtraction that can answer true compares canonicalPocketText( with canonicalPocketText(; and DRIVEN: one phone gone, alerts off, one invite gone and one held device lowered from read-write to read with its routes narrowed to the read list are subtractions, and a raise, an invite added, a device added and a lowering that keeps its routes are not'],
+  // PHASE 379 (build/p379/SPEC.md §9.2): a Mac that joined as an orchestrator.
+  ['PR1', 'build/p379/SPEC.md D11; row R1', 'THE PEER TABLE IS A TABLE OF ITS OWN: POCKET_PEER_ROUTES is exactly hold GET /v1/hold, pull GET /v1/pull, propose POST /v1/propose and answer POST /v1/answer, frozen, each row id, method and path alone, matched by equality (DRIVEN); and no peer id is in POCKET_ROUTES, the contract’s POCKET_ROUTE_IDS, the route ledger, pocketRouteIds(), an allowed set allowedRoutesOf accepts (DRIVEN) or a confirm line describePocketDoor draws over an Orchestrator invite and device (DRIVEN)'],
+  ['PR2', 'build/p379/SPEC.md D12; rows R2, R3', 'A PHONE REACHES NO PEER ROUTE: peerRoutesForDevice is declared once, in device-scope.ts; DRIVEN, servedForDevice answers the door’s set itself for no scope and an Orchestrator device what it answers the same Sessions device, peerRoutesForDevice answers none for a phone and a Sessions scope and only ids of the four, ∩ the stored routes, for a scope, and isOrchestratorScope is all four'],
+  ['PR3', 'build/p379/SPEC.md D11, D12; rows R6, R7', 'THE PEER HANDLER’S ORDER: createPeerHandler’s handler refuses the quit, then a route main did not post, then a signature that does not hold, then a device whose stored scope does not reach the route, before deps.peer, and after it refusal 7 (the quit, still paired, still posted, still the device’s) with nothing awaited from its first ask to the return; every refusal is { status: 404, body: null }; and DRIVEN over a recording deps: twelve cases each refused before anything later is asked, an answered peer POST marked acted and a read not, and (the fix round, lens B) a POST the port answered leaving BEFORE refusal 7, so a take decided while a Remove landed is answered as decided and never 404'],
+  ['PR4', 'build/p379/SPEC.md D11; row O1', 'ONE DISPATCH: ipc.ts calls createPocketHandler(, createPocketWriteHandler( and createPeerHandler( once each; this.handler is assigned once, as isDoorPeerRequest(r) ? <the peer handler>(r, d) : <the phone handler>(r, d), each handler named nowhere else; startPocketDoor( is handed handle: this.handler; and DRIVEN, isDoorPeerRequest is true for the four peer routes and false for every phone route'],
+  ['PR5', 'build/p379/SPEC.md D10, D11; rows L1 to L4, R8 to R10', 'THE DOOR PROCESS FORWARDS A PEER ROUTE ONLY WHILE ITS SET NAMES IT: listener.ts’s peerServed starts empty and is assigned only from message.peer, the served set is built from the allowed set and it alone, a peer row is signed, never window-only and a write for a POST, its body capped by POCKET_PEER_BODY_CAPS, and the late answer’s cut decided by !route.reads; and DRIVEN through the wire, the caps exactly propose 4,096 and answer 1 MiB, a body one byte over dropped, a POST with a query and a phone route refused, and a start with no peer set forwarding none'],
+  ['PR6', 'build/p379/SPEC.md D12; row R4', 'A RAISE AND A LOWERING KEEP THE PEER ROUTES: DRIVEN, raisedScopeOf and loweredScopeOf of an Orchestrator scope store the level’s list ∪ the four and of a Sessions scope exactly what they stored before; isPocketSubtraction’s lowering composes through devicesWithScope(…, loweredScopeOf), and DRIVEN a lowering that kept the peer routes is a subtraction and one that took them is not'],
+  ['PR7', 'build/p379/SPEC.md D13; rows R5, P3', 'AN ORCHESTRATOR INVITE, AND A DOOR WITH NONE UNCHANGED: the draft’s routes are scopeRoutesFor(\'read\', <flavor>) and, DRIVEN, an Orchestrator invite’s are the read list ∪ the four and a Sessions invite’s the read list as before; the parent’s fixture fields hash to ad177978… and draw the parent’s nine lines; a Sessions invite’s share line is the parent’s and an Orchestrator one’s adds “and use its shared folder”; an Orchestrator invite hashes apart'],
+  ['PR8', 'build/p379/SPEC.md D10, D32; row R11', 'THE HOLD IS BOUNDED BELOW THE DOOR’S ANSWER CLOCK: PEER_HOLD_MS and PEER_HOLD_MS + PEER_HOLD_GRACE_MS below ANSWER_TIMEOUT_MS; and DRIVEN, a hold whose port never answers ends within 900 ms of its door beginning to stop, and the closing() the port was handed turns true'],
+  ['PR9', 'build/p379/SPEC.md D25', 'THE RELEASE REACHES THE DOOR ONLY AS THE PORT’S ANSWER: no file under src/main/pocket/ names the credentials domain, the builder keys, the keys’ environment or src/main/sharing/keys, nor releaseFor, dropRelease, receiveRelease, builderKeyStore, builderKeyStoreForApp, builderKeysEnvFor, sendKeys or forgetJoinKeys; and PocketPeerPort is exactly hold, pull, propose, answer and deviceRemoved, the four answering Promise<unknown | null>'],
+  ['PR10', 'build/p379/SPEC.md D30, D31; row O5', 'THE WAY BACK IS SIGNED HERE AND NOWHERE ELSE: outside pairing.ts and door-crypto.ts, signPrivate is read and signRequest( called only inside PocketHost.signWayback, which signs once with the door identity’s signPrivate under ONE binding salted the REVERSE way, pairingBindingOf(<id>.exchangePrivate, <device>, <device>, <id>.exchangePublic), while the forward binding salts the door first; and DRIVEN over X25519 keys made here, the two directions differ and the reverse one is what the second Mac derives'],
+  ['WB1', 'build/p379/SPEC.md D30; rows W1 to W5', 'THE WAY-BACK DOOR IS THE SHIPPING HANDLER OVER ONE ROW: wayback-door.ts calls createPocketHandler( and createPocketWriteHandler( once each and makes one PocketRequestVerifier whose phones are at most one row; the handler’s pairingWindowOpen answers false and present null, its verify asks that verifier, its deviceServes answers through servedForDevice over the row’s stored scope, and its write is a createPocketWriteHandler( whose device is the scoped writes'],
+  ['WB2', 'build/p379/SPEC.md D30; row W2', 'SEVEN ROUTES, AND NOTHING BEFORE THEM: WAYBACK_ROUTES is declared once, exactly session, screen, scrollback, choose, say, keys and paste; and wayback-door.ts calls doorRequestOf( once, after an if of the same function that returns when WAYBACK_ROUTES does not hold the route it hands it'],
+  ['WB3', 'build/p379/SPEC.md D33; row W14', 'NO LISTENER ON THE SECOND MAC: nothing under src/main/sharing/ calls listen(, createServer(, createSocket( or startPocketDoor(, nor forks a utilityProcess'],
+  ['WB4', 'build/p379/SPEC.md D31; row W10', 'A WRITE NOT HANDED IN A SECOND IS NEVER HANDED: WAYBACK_WRITE_WAIT_MS is the literal 1,000; takeAsks drops a write older than it (an if on its .write and the wait, then continue) before it hands an ask to the hold; and a timer of WAYBACK_WRITE_WAIT_MS answers a write no hold took'],
+  ['WB5', 'build/p379/SPEC.md D34; row W12', 'EVERY NAME FROM THE SECOND MAC IS HELD: wayback-client.ts imports @shared/visible-text and heldNameOf holds a name to visibleTextRefusal; every pushed list it keeps has rows whose name is held and group labels held first, the last good one kept; and no other name is taken off an answer but the kept list’s rows in waybackSessions'],
+  ['WB7', 'build/p379/SPEC.md D34; row W15 (the fix round, lens B)', 'EVERY SENTENCE FROM THE SECOND MAC IS WRITTEN OUT: wayback-client.ts imports heldSentence from ./held-text, and WaybackShareClient’s screen and scrollback each answer the held answer with sentence: heldSentence(…), and never the second Mac’s answer as it came, so a bidi override, a control or a line mark it put in a sentence never reaches his strip'],
+  ['WB6', 'build/p379/SPEC.md D30; WB6', 'THE WAY BACK IS HANDED THE VERY FACTS AND WRITES THE DOOR IS: capabilities.ts calls startWaybackDoors( once and makes one PocketHost, each handed facts and writes by the same names, each name declared once as a const and never assigned again, with no spread']
 ];
 
 if (process.argv.includes('--list')) {
@@ -15726,8 +15778,17 @@ const nsSorted = (o) => J(Object.fromEntries(Object.entries(o ?? {}).sort(([a], 
 /** Every literal row of a table file: `{ id, method, path, … }` for each object literal holding an id and a path. */
 function nsTableRows(table) {
   const rows = [];
+  // MOVED BY PHASE 379 (build/p379/SPEC.md D11, §9.2): door/table.ts holds a
+  // SECOND table, POCKET_PEER_ROUTES, whose four rows are never a phone's, so
+  // the rows read here are POCKET_ROUTES' own elements and nothing else; the
+  // peer table is PR1's to read. NS1, RM1, PS1 and RN1 read through this.
+  const decl = nodesOf(table).find((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === 'POCKET_ROUTES');
+  let list = decl?.initializer === undefined ? undefined : bare(decl.initializer);
+  if (list !== undefined && ts.isCallExpression(list) && calleeName(list) === 'freeze') list = bare(list.arguments[0]);
+  const inPhoneTable = (n) => list !== undefined && ts.isArrayLiteralExpression(list) && list.elements.includes(n);
   for (const n of nodesOf(table)) {
     if (!ts.isObjectLiteralExpression(n)) continue;
+    if (decl !== undefined && !inPhoneTable(n)) continue;
     const row = {};
     for (const p of n.properties) {
       if (!ts.isPropertyAssignment(p) || memberName(p) === null) continue;
@@ -20616,6 +20677,13 @@ function ds1LevelsRule() {
       const holderName = holder !== undefined && (ts.isVariableDeclaration(holder) || ts.isPropertyAssignment(holder)) && holder.name !== undefined ? holder.name.getText() : '';
       const levelShaped = words.includes('screen') && ['choose', 'say', 'keys', 'paste'].some((w) => words.includes(w)) && !['pair', 'end', 'start', 'remove', 'rename'].some((w) => words.includes(w));
       if (!levelShaped && !/level/i.test(holderName)) continue;
+      // MOVED BY PHASE 379 (build/p379/SPEC.md D30, §9.2): the way-back door's
+      // own SERVED SET, WAYBACK_ROUTES in src/main/sharing/wayback-door.ts,
+      // the role the host's servedRoutes() plays for his door, is not a level:
+      // servedForDevice narrows it by his row's level, so what a level serves
+      // is still decided here alone. It is admitted under that one name, in
+      // that one file, and only as exactly WB2's seven.
+      if (file === join(ROOT, 'src', 'main', 'sharing', 'wayback-door.ts') && holderName === 'WAYBACK_ROUTES' && J([...words].sort()) === J([...WB_SEVEN].sort())) continue;
       checked(id);
       fail(id, `${where(file, n)} declares a list of routes ${J(words)}${holderName === '' ? '' : ` as ${holderName}`} that is a level's (the reads with what a level writes, or a list named for a level); a level is declared once, in ${rel(scope)} (D7)`);
     }
@@ -20914,6 +20982,30 @@ function ds3StoreRule() {
     checked(id);
     if (fn === null) fail(id, `${rel(pairing)} declares no single ${name}, one of the two composers Phase 378 lets write a scope (build/p378/SPEC.md D9, D16); a scope written anywhere else is one nobody reviewed`);
   }
+  // MOVED BY PHASE 379 (build/p379/SPEC.md D29, D30, §7.3, §9.2), two more, each
+  // by name and each required to exist: the second Mac's way-back door gives
+  // his Mac's ONE row a scope composed from this Mac's own sealed join record
+  // and the second person's give (waybackRowOf, never a store another process
+  // writes and never anything a request carries), and the host's deviceKeys
+  // answers an Orchestrator Mac's stored scope back as it reads it (`scope`
+  // read off the stored row, `<row>?.scope` or `<row>.scope`, widened by nothing).
+  const WAYBACK_DOOR = join(ROOT, 'src', 'main', 'sharing', 'wayback-door.ts');
+  const waybackRow = existsSync(WAYBACK_DOOR) ? oneFunction(WAYBACK_DOOR, 'waybackRowOf') : null;
+  checked(id);
+  if (waybackRow === null) fail(id, `${existsSync(WAYBACK_DOOR) ? rel(WAYBACK_DOOR) : 'src/main/sharing/wayback-door.ts'} declares no single waybackRowOf, the one composer Phase 379 lets give the way back's row a scope (build/p379/SPEC.md D29, D30)`);
+  const ipcFile = existsSync(AR_IPC) ? AR_IPC : null;
+  const deviceKeys = ipcFile === null ? null : methodOf(ipcFile, 'PocketHost', 'deviceKeys');
+  checked(id);
+  if (deviceKeys === null) fail(id, `${rel(AR_IPC)}: PocketHost declares no deviceKeys, which answers an Orchestrator Mac's PUBLIC keys and its stored scope (build/p379/SPEC.md §7.3, row O6)`);
+  /** The host's deviceKeys answer: its `scope` value is a name bound in deviceKeys to the stored row's own `.scope`. */
+  const readBackScope = (n) => {
+    if (deviceKeys === null || !inside(n, deviceKeys)) return false;
+    const value = ts.isShorthandPropertyAssignment(n) ? n.name : bare(n.initializer);
+    if (value === undefined || !ts.isIdentifier(value)) return false;
+    const decl = descendantsOf(deviceKeys).find((d) => ts.isVariableDeclaration(d) && ts.isIdentifier(d.name) && d.name.text === value.text);
+    const init = decl?.initializer === undefined ? undefined : bare(decl.initializer);
+    return init !== undefined && ts.isPropertyAccessExpression(init) && init.name.text === 'scope' && ts.isIdentifier(bare(init.expression));
+  };
   for (const file of productionSources()) {
     const src = sourceOf(file);
     if (!src.includes('scope')) continue;
@@ -20923,7 +21015,9 @@ function ds3StoreRule() {
       checked(id);
       if (file === pairing && scopedRowOf !== null && inside(n, scopedRowOf)) continue;
       if (file === pairing && composers.some(({ fn }) => fn !== null && inside(n, fn))) continue;
-      fail(id, `${where(file, n)}: an object literal holds a property named scope; a stored row is given one only as it is read whole (scopedPhoneRowOf) and, since Phase 378, by the join's device (joinedDeviceOf) and a level a person moves (devicesWithScope), so no other path can widen what a device reaches`);
+      if (file === WAYBACK_DOOR && waybackRow !== null && inside(n, waybackRow)) continue;
+      if (file === AR_IPC && readBackScope(n)) continue;
+      fail(id, `${where(file, n)}: an object literal holds a property named scope; a stored row is given one only as it is read whole (scopedPhoneRowOf) and, since Phase 378, by the join's device (joinedDeviceOf) and a level a person moves (devicesWithScope), and since Phase 379 by the way back's one row (waybackRowOf) and the host's deviceKeys reading a stored scope back, so no other path can widen what a device reaches`);
     }
   }
   // (e) DRIVEN: what the writer seals. A seal stub that keeps the text and seals nothing, so nothing is written.
@@ -21227,6 +21321,15 @@ function ds6IpcRule() {
     };
     handed('createPocketHandler', 'deviceServes', 'deviceServes');
     handed('createPocketWriteHandler', 'device', 'writeDevice');
+    // RE-READ OVER THE DISPATCH BY PHASE 379 (build/p379/SPEC.md D11, §9.2):
+    // the door is handed ONE dispatch, so the handler createPocketHandler(
+    // made with deviceServes above must be the one that dispatch hands every
+    // request that is not a peer's, or a phone's request could reach a
+    // handler that never asked which device it was (PR4 reads the rest).
+    const dispatch = p379Dispatch(ipc);
+    const pocketCall = callsOf(ipc).find((c) => calleeName(c) === 'createPocketHandler');
+    checked(id);
+    if (dispatch.pocketDecl === null || pocketCall === undefined || bare(dispatch.pocketDecl.initializer) !== pocketCall) fail(id, `${rel(ipc)}: the handler createPocketHandler( makes with deviceServes is not the one the host's one dispatch hands every request that is not a peer's, so the door could answer a phone's read past its device's served list (D8; moved by build/p379/SPEC.md D11)`);
   }
   if (routesFile !== null) {
     // createDeviceRoutes calls createPocketRoutes( exactly twice: at its top level over deps.facts, and over scopedPocketFacts(.
@@ -21558,14 +21661,27 @@ function ds9PushRule() {
     checked(id);
     if (first === undefined || !ts.isIfStatement(first) || squash(codeOfNode(ipc, first.expression)) !== `${v}.scope!==undefined` || !ts.isContinueStatement(first.thenStatement) || first.elseStatement !== undefined) fail(id, `${push === null ? rel(ipc) : where(ipc, push)}: pushDestinations' loop does not open with if (${v}.scope !== undefined) continue;; a held device is never a push destination, so his sessions' names go to Apple only for a phone he paired (D14)`);
   }
+  // MOVED BY PHASE 379 (build/p379/SPEC.md D12, D30, §9.2): the second Mac's
+  // way-back door answers his asks with the door's OWN composers over its own
+  // sessions, so src/main/sharing/wayback-door.ts names the device reads and
+  // writes (WB1 holds how), and the sharing side asks the scope's one spelling
+  // of "Orchestrator" (isOrchestratorScope). So: outside src/main/pocket/, only
+  // src/main/sharing/ may name device-scope, only its wayback-door.ts may name
+  // device-routes or device-writes, and nothing in src/shared/, the preload or
+  // the renderer names any of the three (D20: the contract does not move).
+  const WAYBACK_DOOR = join(ROOT, 'src', 'main', 'sharing', 'wayback-door.ts');
   for (const file of productionSources()) {
     if (file.startsWith(`${DOMAIN}/`)) continue;
     const src = sourceOf(file);
     if (!/device-(?:scope|routes|writes)/.test(src)) continue;
     for (const { node, text } of codeStringsOf(file)) {
-      if (!/device-(?:scope|routes|writes)/.test(text)) continue;
+      const named = /device-(scope|routes|writes)/.exec(text);
+      if (named === null) continue;
       checked(id);
-      fail(id, `${where(file, node)} names ${J(text)}; the scope, the levels and the device routes live in src/main/pocket/ alone, and the contract does not move (D20)`);
+      const inSharing = file.startsWith(`${SP_SHARING}/`);
+      if (inSharing && named[1] === 'scope') continue;
+      if (file === WAYBACK_DOOR && /^\.\.\/pocket\/device-(?:routes|writes|scope)$/.test(text)) continue;
+      fail(id, `${where(file, node)} names ${J(text)}; the scope, the levels and the device routes live in src/main/pocket/ alone (D20), and since Phase 379 only src/main/sharing/ may name the scope and only its way-back door the device reads and writes, which it answers his asks with (build/p379/SPEC.md D30)`);
     }
   }
   checked(id);
@@ -21631,6 +21747,15 @@ const P377_SELF_TESTS = [
   { rule: 'DS8', what: 'the real id handed through to the phone’s verbs', file: DS_WRITES, from: '(sees(sessionId) ? sessionId : POCKET_NO_SESSION)', to: 'sessionId' },
   { rule: 'DS8', control: true, what: 'a comment in the wrapper', file: DS_WRITES, from: '  return {\n    end:', to: '  // a control comment\n  return {\n    end:' },
   { rule: 'DS9', what: 'the push skip removed', file: AR_IPC, from: '      if (phone.scope !== undefined) continue;\n', to: '' },
+  // PHASE 379 (build/p379/SPEC.md §9.2): plants for the clauses DS1, DS3 and
+  // DS9 moved, so the room the phase made them is shown to hold no more: DS1
+  // admits the way back's served set under its one name and only as WB2's
+  // seven, so a second list of a level's shape beside it, or the set narrowed,
+  // still reads red.
+  { rule: 'DS1', what: 'a level’s list kept beside the way back’s served set (Phase 379)', file: join(ROOT, 'src', 'main', 'sharing', 'wayback-door.ts'), from: 'export const WAYBACK_ROUTES: readonly PocketRouteId[] = Object.freeze<PocketRouteId[]>([', to: "export const WAYBACK_SPARE: readonly PocketRouteId[] = Object.freeze<PocketRouteId[]>(['session', 'screen', 'scrollback', 'choose', 'say', 'keys', 'paste']);\nexport const WAYBACK_ROUTES: readonly PocketRouteId[] = Object.freeze<PocketRouteId[]>([" },
+  { rule: 'DS1', what: 'the way back’s served set narrowed to six (Phase 379)', file: join(ROOT, 'src', 'main', 'sharing', 'wayback-door.ts'), from: "  'keys',\n  'paste'\n]);", to: "  'keys'\n]);" },
+  { rule: 'DS3', what: 'a second scope composed in the way-back door (Phase 379)', file: join(ROOT, 'src', 'main', 'sharing', 'wayback-door.ts'), from: '  return { id: record.id, from: record.from, name: record.name, dk: record.dk, dx: record.dx, device: record.device, clone: block.clone, give: block.give };', to: '  return { id: record.id, from: record.from, name: record.name, dk: record.dk, dx: record.dx, device: record.device, clone: block.clone, give: block.give, scope: undefined } as never;' },
+  { rule: 'DS9', what: 'his side of the way back naming the device writes (Phase 379)', file: join(ROOT, 'src', 'main', 'sharing', 'wayback-client.ts'), from: "import type { PeerAsk } from '../pocket/peer-server';", to: "import type { PeerAsk } from '../pocket/peer-server';\nimport { scopedPocketWrites } from '../pocket/device-writes';\nvoid scopedPocketWrites;" },
   { rule: 'DS9', control: true, what: 'a comment in pushDestinations', file: AR_IPC, from: '      if (phone.scope !== undefined) continue;\n', to: '      // a control comment\n      if (phone.scope !== undefined) continue;\n' }
 ];
 
@@ -22801,6 +22926,1240 @@ async function p378SelfTest() {
 }
 
 // ---------------------------------------------------------------------------
+// PHASE 379 — a Mac that joined as an orchestrator: the peer table, its
+// handler, the dispatch, the scope that keeps its peer routes, and the way back
+// (build/p379/SPEC.md §9.2). PR1 to PR10 and WB1 to WB7 (WB7 the fix round's).
+// ---------------------------------------------------------------------------
+
+const PR_RULE_IDS = ['PR1', 'PR2', 'PR3', 'PR4', 'PR5', 'PR6', 'PR7', 'PR8', 'PR9', 'PR10'];
+const WB_RULE_IDS = ['WB1', 'WB2', 'WB3', 'WB4', 'WB5', 'WB6', 'WB7'];
+const P379_RULE_IDS = [...PR_RULE_IDS, ...WB_RULE_IDS];
+const P379_OWNER = {
+  door: "Phase 379 builder door's",
+  host: "Phase 379 builder host's",
+  wayback: "Phase 379 builder wayback's",
+  wiring: "Phase 379 builder wiring's"
+};
+const PR_PEER_SERVER = join(DOMAIN, 'peer-server.ts');
+const PR_LIMITS = join(DOMAIN, 'door', 'limits.ts');
+const PR_CRYPTO = join(DOMAIN, 'door-crypto.ts');
+const WB_DOOR = join(ROOT, 'src', 'main', 'sharing', 'wayback-door.ts');
+const WB_CLIENT = join(ROOT, 'src', 'main', 'sharing', 'wayback-client.ts');
+const WB_CAPABILITIES = join(ROOT, 'src', 'main', 'capabilities.ts');
+/** D11: the peer table, exactly, in its order. */
+const PR_PEER_ROWS = Object.freeze([
+  ['hold', 'GET', '/v1/hold'],
+  ['pull', 'GET', '/v1/pull'],
+  ['propose', 'POST', '/v1/propose'],
+  ['answer', 'POST', '/v1/answer']
+]);
+const PR_PEER_IDS = Object.freeze(PR_PEER_ROWS.map(([id]) => id));
+/** D12: an Orchestrator scope's stored peer routes, sorted as the store holds them. */
+const PR_ORCHESTRATOR = Object.freeze(['answer', 'hold', 'propose', 'pull']);
+/** D30, WB2: the seven routes the way back serves (a set; the file keeps the ledger's order). */
+const WB_SEVEN = Object.freeze(['session', 'screen', 'scrollback', 'choose', 'say', 'keys', 'paste']);
+/** D10: the peer POST caps. */
+const PR_PEER_CAPS = Object.freeze({ propose: 4_096, answer: 1_048_576 });
+
+/** A file a Phase 379 rule needs, or null with the rule failed by name and its owner. */
+function p379File(path, id, owner) {
+  if (existsSync(path)) return path;
+  fail(id, `${rel(path)} does not exist, so this rule read nothing. It is ${owner} (build/p379/SPEC.md §13.1). A gate that passed here would go green on the day a Mac reaches a door through a route nobody reads.`);
+  return null;
+}
+
+/** A module loaded in memory for a Phase 379 rule, or null with the rule failed by name. */
+function p379Load(path, id, stubs = AR_STUBS) {
+  try {
+    return zLoad(path, stubs);
+  } catch (err) {
+    fail(id, `${rel(path)} could not be loaded in memory to be driven: ${err instanceof Error ? err.message : String(err)}`);
+    return null;
+  }
+}
+
+/** An Orchestrator scope (D12): a five-key scope whose stored routes are the level's list ∪ the four, sorted. */
+function prScope(level, overrides = {}) {
+  const base = spScope(level);
+  return { ...base, routes: [...base.routes, ...PR_ORCHESTRATOR].sort(), ...overrides };
+}
+
+/** `if (<cond>) return <refuse-call>;`, its condition squashed, or null. */
+function prRefusalIf(file, st) {
+  if (st === undefined || !ts.isIfStatement(st) || st.elseStatement !== undefined) return null;
+  const then = st.thenStatement;
+  const ret = ts.isReturnStatement(then) ? then : ts.isBlock(then) && then.statements.length === 1 && ts.isReturnStatement(then.statements[0]) ? then.statements[0] : null;
+  if (ret === null || ret.expression === undefined) return null;
+  const e = bare(ret.expression);
+  if (!ts.isCallExpression(e) || calleeName(e) !== 'refuse') return null;
+  return squash(codeOfNode(file, st.expression));
+}
+
+/**
+ * THE HOST'S ONE DISPATCH (D11), read once and shared by PR4 and DS6: the one
+ * assignment to `this.handler`, an arrow of two parameters whose body is
+ * `isDoorPeerRequest(<r>) ? <peer>(<r>, <d>) : <pocket>(<r>, <d>)`, with `<peer>`
+ * bound to `createPeerHandler(` and `<pocket>` to `createPocketHandler(`.
+ */
+function p379Dispatch(ipc) {
+  const out = { problems: [], pocketDecl: null, peerDecl: null, arrow: null };
+  const assigns = nodesOf(ipc).filter((n) => ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken && squash(n.left.getText()) === 'this.handler');
+  if (assigns.length !== 1) {
+    out.problems.push(`${rel(ipc)} assigns this.handler ${String(assigns.length)} time(s); once, the ONE dispatch (build/p379/SPEC.md D11)`);
+    return out;
+  }
+  const arrow = bare(assigns[0].right);
+  if (arrow === undefined || !ts.isArrowFunction(arrow) || arrow.parameters.length !== 2 || ts.isBlock(arrow.body)) {
+    out.problems.push(`${where(ipc, assigns[0])}: this.handler is not an arrow of two parameters whose body is one expression; the dispatch decides one thing, the table a request is of (D11)`);
+    return out;
+  }
+  out.arrow = arrow;
+  const [r, d] = arrow.parameters.map((p) => p.name.getText());
+  const body = bare(arrow.body);
+  if (!ts.isConditionalExpression(body)) {
+    out.problems.push(`${where(ipc, arrow)}: the dispatch's body is ${J(squash(body.getText()).slice(0, 80))}, not isDoorPeerRequest(${r}) ? <peer>(…) : <pocket>(…) (D11)`);
+    return out;
+  }
+  const test = bare(body.condition);
+  if (!ts.isCallExpression(test) || calleeName(test) !== 'isDoorPeerRequest' || test.arguments.length !== 1 || bare(test.arguments[0]).getText() !== r) {
+    out.problems.push(`${where(ipc, body)}: the dispatch asks ${J(squash(body.condition.getText()))}; it asks isDoorPeerRequest(${r}) and nothing else (D11)`);
+  }
+  const handedBoth = (call) => {
+    const c = bare(call);
+    return c !== undefined && ts.isCallExpression(c) && ts.isIdentifier(c.expression) && c.arguments.length === 2 && bare(c.arguments[0]).getText() === r && bare(c.arguments[1]).getText() === d ? c.expression.text : null;
+  };
+  const peerName = handedBoth(body.whenTrue);
+  const pocketName = handedBoth(body.whenFalse);
+  const declOfName = (name) => (name === null ? null : nodesOf(ipc).find((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === name && n.initializer !== undefined) ?? null);
+  const peerDecl = declOfName(peerName);
+  const pocketDecl = declOfName(pocketName);
+  const madeBy = (decl, factory) => decl !== null && ts.isCallExpression(bare(decl.initializer)) && calleeName(bare(decl.initializer)) === factory;
+  if (!madeBy(peerDecl, 'createPeerHandler')) out.problems.push(`${where(ipc, body)}: a peer request is handed to ${J(peerName)}, which is not the handler createPeerHandler( made, with the request and the door as they arrived (D11)`);
+  if (!madeBy(pocketDecl, 'createPocketHandler')) out.problems.push(`${where(ipc, body)}: every other request is handed to ${J(pocketName)}, which is not the handler createPocketHandler( made, with the request and the door as they arrived, so a phone is not answered by the shipping handler unchanged (D11, row P1)`);
+  out.peerDecl = madeBy(peerDecl, 'createPeerHandler') ? peerDecl : null;
+  out.pocketDecl = madeBy(pocketDecl, 'createPocketHandler') ? pocketDecl : null;
+  return out;
+}
+
+// ---- PR1, the peer table ------------------------------------------------------------
+
+function pr1TableRule() {
+  const id = 'PR1';
+  const table = p379File(NS_TABLE, id, P379_OWNER.door);
+  if (table === null) return;
+  const mod = p379Load(table, id);
+  if (mod === null) return;
+  checked(id, 3);
+  const rows = mod.POCKET_PEER_ROUTES;
+  if (!Array.isArray(rows) || !Object.isFrozen(rows)) fail(id, `${rel(table)}: POCKET_PEER_ROUTES is ${Array.isArray(rows) ? 'not frozen' : 'not exported as an array'}; a closed table nothing can push a row onto (D11)`);
+  else {
+    const shape = rows.map((r) => [r?.id, r?.method, r?.path]);
+    if (J(shape) !== J(PR_PEER_ROWS)) fail(id, `${rel(table)}: POCKET_PEER_ROUTES holds ${J(shape)}; it holds exactly ${J(PR_PEER_ROWS)}, never push, which names Apple's push in this tree (D11)`);
+    for (const r of rows) if (J(Object.keys(r ?? {}).sort()) !== J(['id', 'method', 'path'])) fail(id, `${rel(table)}: the peer row ${J(r)} carries keys beyond id, method and path; a peer row is read by those three alone (§7.2)`);
+  }
+  if (J(mod.POCKET_PEER_ROUTE_IDS) !== J(PR_PEER_IDS)) fail(id, `${rel(table)}: POCKET_PEER_ROUTE_IDS is ${J(mod.POCKET_PEER_ROUTE_IDS)}; it is exactly ${J(PR_PEER_IDS)} (§7.2)`);
+  // matchPocketPeerRoute: equality on the method and the path, nothing else.
+  checked(id);
+  if (typeof mod.matchPocketPeerRoute !== 'function') fail(id, `${rel(table)} exports no matchPocketPeerRoute to drive (§7.2)`);
+  else {
+    for (const [rid, method, path] of PR_PEER_ROWS) {
+      checked(id);
+      if (mod.matchPocketPeerRoute(method, path)?.id !== rid) fail(id, `matchPocketPeerRoute(${method}, ${path}) does not answer the ${rid} row (D11)`);
+      const other = method === 'GET' ? 'POST' : 'GET';
+      for (const [m, p] of [[other, path], [method, `${path}/`], [method, path.toUpperCase()], [method, `${path}?x=1`], [method.toLowerCase(), path]]) {
+        checked(id);
+        if (mod.matchPocketPeerRoute(m, p) !== null) fail(id, `matchPocketPeerRoute(${J(m)}, ${J(p)}) answers a row; the peer table matches its method and its path by equality and nothing else (D11)`);
+      }
+    }
+  }
+  // No peer id in the phone's table, the contract's ids, the ledger, the allowed set or the lines.
+  const phoneIds = Array.isArray(mod.POCKET_ROUTES) ? mod.POCKET_ROUTES.map((r) => r.id) : null;
+  checked(id);
+  if (phoneIds === null || phoneIds.some((r) => PR_PEER_IDS.includes(r))) fail(id, `${rel(table)}: POCKET_ROUTES ${phoneIds === null ? 'could not be read' : `holds ${J(phoneIds.filter((r) => PR_PEER_IDS.includes(r)))}`}; no peer route is a row of the phone's table, which every person's Phone page proposes and every phone is served once allowed (D11, §0.1 item 4)`);
+  const contract = existsSync(AR_CONTRACT) ? p379Load(AR_CONTRACT, id) : null;
+  checked(id);
+  if (contract === null || !Array.isArray(contract.POCKET_ROUTE_IDS) || contract.POCKET_ROUTE_IDS.some((r) => PR_PEER_IDS.includes(r))) fail(id, `${rel(AR_CONTRACT)}: POCKET_ROUTE_IDS ${contract === null ? 'could not be read' : 'names a peer route'}; the peer ids are not the contract's route ids, so no phone's wire or frozen set moves (D11)`);
+  const ledger = existsSync(AR_LEDGER) ? p379Load(AR_LEDGER, id) : null;
+  checked(id, 2);
+  const ledgerIds = Array.isArray(ledger?.POCKET_ROUTE_LEDGER) ? ledger.POCKET_ROUTE_LEDGER.map((r) => r.id) : null;
+  if (ledgerIds === null || ledgerIds.some((r) => PR_PEER_IDS.includes(r))) fail(id, `${rel(AR_LEDGER)}: POCKET_ROUTE_LEDGER ${ledgerIds === null ? 'could not be read' : 'holds a peer route'}; the ledger is the phone's routes alone (D11)`);
+  if (ledger !== null && Array.isArray(ledger.POCKET_LEDGER_IDS) && ledger.POCKET_LEDGER_IDS.some((r) => PR_PEER_IDS.includes(r))) fail(id, `${rel(AR_LEDGER)}: POCKET_LEDGER_IDS names a peer route (D11)`);
+  const routesFile = join(DOMAIN, 'routes.ts');
+  const ids = existsSync(routesFile) ? oneFunction(routesFile, 'pocketRouteIds') : null;
+  checked(id);
+  if (ids === null || !/return POCKET_ROUTES\.map\(/.test(codeOfNode(routesFile, ids))) fail(id, `${rel(routesFile)}: pocketRouteIds does not answer POCKET_ROUTES' ids and nothing else, so the door's served set could be handed a peer route (D11)`);
+  const allowed = existsSync(AR_ALLOWED) ? p379Load(AR_ALLOWED, id) : null;
+  checked(id);
+  if (allowed === null || typeof allowed.allowedRoutesOf !== 'function') fail(id, `${rel(AR_ALLOWED)} exports no allowedRoutesOf to drive (D11)`);
+  else {
+    for (const pid of PR_PEER_IDS) {
+      checked(id);
+      if (allowed.allowedRoutesOf([...DS_ELEVEN, pid]) !== null) fail(id, `allowedRoutesOf accepts a stored allowed set holding ${pid}; a peer route is never an allowed route, so no Allow can serve it to a phone (D11)`);
+    }
+  }
+  // The lines: an Orchestrator invite and device are drawn, and no line spells a peer route.
+  const pairing = existsSync(AR_PAIRING) ? dsLoad(AR_PAIRING, id) : null;
+  if (pairing !== null && typeof pairing.describePocketDoor === 'function') {
+    try {
+      const fields = { ...JSON.parse(J(DS_FIELDS)), invites: [spInvite({ routes: [...DS_LEVELS.read, ...PR_ORCHESTRATOR].sort() })] };
+      fields.phones = [fields.phones[0], { ...fields.phones[1], pushToken: '', pushEnvironment: '', scope: prScope('read') }];
+      const lines = pairing.describePocketDoor(fields).lines;
+      checked(id, 2);
+      const spelled = lines.filter((l) => PR_PEER_ROWS.some(([, , path]) => l.includes(path)));
+      if (spelled.length > 0) fail(id, `describePocketDoor spells a peer route's path in ${J(spelled.map((l) => l.slice(0, 80)))}; the confirm lines name the phone's routes alone, and an Orchestrator share says it in words (D11, D13)`);
+      const served = lines.find((l) => l.startsWith('Answers these and nothing else:'));
+      const listed = served === undefined ? [] : served.slice('Answers these and nothing else:'.length).split(',').map((w) => w.trim());
+      if (served === undefined || listed.some((w) => PR_PEER_IDS.includes(w))) fail(id, `describePocketDoor's served line ${served === undefined ? 'is missing' : `lists ${J(listed.filter((w) => PR_PEER_IDS.includes(w)))}`}; it lists the routes a person allowed of the phone's table and never a peer route (D11)`);
+    } catch (err) {
+      fail(id, `describePocketDoor threw over an Orchestrator invite and device: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+}
+
+// ---- PR2, a phone reaches no peer route ----------------------------------------------
+
+function pr2ServedRule() {
+  const id = 'PR2';
+  const scopeFile = p379File(DS_SCOPE, id, P379_OWNER.door);
+  if (scopeFile === null) return;
+  checked(id);
+  if (functionsNamed(scopeFile, 'peerRoutesForDevice').length !== 1) fail(id, `${rel(scopeFile)} declares peerRoutesForDevice ${String(functionsNamed(scopeFile, 'peerRoutesForDevice').length)} time(s); ONE answer to which peer routes a device reaches (D12)`);
+  for (const file of domainFiles) {
+    if (file === scopeFile) continue;
+    checked(id);
+    if (functionsNamed(file, 'peerRoutesForDevice').length > 0) fail(id, `${rel(file)} declares a second peerRoutesForDevice; a device's peer routes are answered in device-scope.ts alone (D12)`);
+  }
+  const mod = p379Load(scopeFile, id);
+  if (mod === null) return;
+  checked(id, 2);
+  if (typeof mod.peerRoutesForDevice !== 'function' || typeof mod.servedForDevice !== 'function' || typeof mod.isOrchestratorScope !== 'function') {
+    fail(id, `${rel(scopeFile)} exports no peerRoutesForDevice, servedForDevice or isOrchestratorScope to drive (§7.2)`);
+    return;
+  }
+  try {
+    const door = Object.freeze(['pair', 'blocked', 'session', 'turns', 'sessions', 'screen', 'scrollback', 'choose', 'say', 'keys', 'paste', 'end']);
+    checked(id, 8);
+    if (mod.servedForDevice(door, undefined) !== door) fail(id, 'servedForDevice(door, undefined) does not answer the door’s set itself; a phone is answered exactly as before, the same array (D12, row R2)');
+    const none = mod.peerRoutesForDevice(undefined);
+    if (!Array.isArray(none) || none.length !== 0 || !Object.isFrozen(none)) fail(id, `peerRoutesForDevice(undefined) answers ${J(none)}; a phone reaches NO peer route, a frozen empty list (D12, row R2)`);
+    const orch = mod.peerRoutesForDevice(prScope('read'));
+    if (J(orch) !== J(PR_PEER_IDS)) fail(id, `peerRoutesForDevice over an Orchestrator scope answers ${J(orch)}; it answers the four, in the peer table's order, ${J(PR_PEER_IDS)} (D12, row R3)`);
+    const sessions = mod.peerRoutesForDevice(spScope('read-write'));
+    if (!Array.isArray(sessions) || sessions.length !== 0) fail(id, `peerRoutesForDevice over a Sessions scope answers ${J(sessions)}; none (D12, row R3)`);
+    const partial = mod.peerRoutesForDevice(spScope('read', { routes: [...DS_LEVELS.read, 'hold', 'zzzz', 'session'].sort() }));
+    if (J(partial) !== J(['hold'])) fail(id, `peerRoutesForDevice over a scope storing hold and a made-up id answers ${J(partial)}; only ids of the four, ∩ the stored routes (D12)`);
+    // servedForDevice answers an Orchestrator device what it answers the same Sessions device.
+    for (const level of ['read', 'read-write']) {
+      checked(id);
+      if (J(mod.servedForDevice(door, prScope(level))) !== J(mod.servedForDevice(door, spScope(level)))) fail(id, `servedForDevice answers an Orchestrator device at ${level} other than the same Sessions device; it answers every route it answered before, exactly as before, and never a peer route (D12)`);
+    }
+    checked(id, 4);
+    if (mod.isOrchestratorScope(prScope('read')) !== true) fail(id, 'isOrchestratorScope answers false for a scope storing all four peer routes (D12)');
+    if (mod.isOrchestratorScope(spScope('read')) !== false || mod.isOrchestratorScope(undefined) !== false) fail(id, 'isOrchestratorScope answers true for a Sessions scope or a phone (D12)');
+    if (mod.isOrchestratorScope(spScope('read', { routes: [...DS_LEVELS.read, 'answer', 'hold', 'pull'].sort() })) !== false) fail(id, 'isOrchestratorScope answers true for a scope storing three of the four peer routes; it is all four (D12)');
+  } catch (err) {
+    fail(id, `the device scope threw when driven: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+// ---- PR3, the peer handler's order ----------------------------------------------------
+
+function pr3HandlerRule() {
+  const id = 'PR3';
+  const file = p379File(PR_PEER_SERVER, id, P379_OWNER.door);
+  if (file === null) return undefined;
+  const factory = oneFunction(file, 'createPeerHandler');
+  checked(id);
+  if (factory === null) {
+    fail(id, `${rel(file)} declares no single createPeerHandler (§7.3)`);
+    return undefined;
+  }
+  // The handler it returns.
+  const handler = (() => {
+    for (const ret of ownReturnsOf(factory)) {
+      const e = bare(ret.expression);
+      if (e !== undefined && (ts.isFunctionExpression(e) || ts.isArrowFunction(e))) return e;
+    }
+    return null;
+  })();
+  checked(id);
+  if (handler === null || !ts.isBlock(handler.body)) {
+    fail(id, `${rel(file)}: createPeerHandler returns no function with a body to read (§7.3)`);
+    return undefined;
+  }
+  const stmts = handler.body.statements;
+  const conds = stmts.map((s) => prRefusalIf(file, s));
+  const at = (re) => conds.findIndex((c) => c !== null && re.test(c));
+  const closingAt = at(/^(?:closing\(\)|deps\.shuttingDown\(\)(?:\|\|door\.stopping\(\))?)$/);
+  const servedAt = at(/^!deps\.peerServed\(request\.route\)$/);
+  const verifyAt = stmts.findIndex((s) => descendantsOf(s).some((n) => ts.isCallExpression(n) && squash(n.expression.getText()) === 'deps.verify'));
+  const verdictAt = at(/^!\w+\.ok$/);
+  const peerCallAt = stmts.findIndex((s) => descendantsOf(s).some((n) => ts.isCallExpression(n) && /^deps\.peer\.(?:hold|pull|propose|answer)$/.test(squash(n.expression.getText()))));
+  // The device's own peer routes, asked before the port: peerRoutesForDevice, directly or through a helper of the file that asks it.
+  const reachHelpers = new Set(['peerRoutesForDevice']);
+  for (const fn of nodesOf(file)) {
+    if (!(ts.isFunctionDeclaration(fn) && fn.name !== undefined)) continue;
+    if (descendantsOf(fn).some((n) => ts.isCallExpression(n) && calleeName(n) === 'peerRoutesForDevice')) reachHelpers.add(fn.name.text);
+  }
+  const asksReach = (c) => c !== null && [...reachHelpers].some((h) => c.includes(`${h}(`));
+  const reachAt = conds.findIndex((c, i) => i < (peerCallAt === -1 ? Infinity : peerCallAt) && asksReach(c));
+  checked(id, 6);
+  if (closingAt === -1) fail(id, `${where(file, handler)}: the handler does not refuse, first, a request that arrived during the quit or at a door that is stopping (refusal 1; D11)`);
+  if (servedAt === -1) fail(id, `${where(file, handler)}: the handler does not refuse a peer route main has not posted (!deps.peerServed(request.route)) before the signature (D11)`);
+  if (verifyAt === -1 || verdictAt === -1) fail(id, `${where(file, handler)}: the handler does not ask deps.verify( and refuse a signature that does not hold (refusal 6)`);
+  if (reachAt === -1) fail(id, `${where(file, handler)}: the handler does not refuse a device whose STORED scope does not reach this route (peerRoutesForDevice, or a helper of the file that asks it) before the port; a phone, a Sessions Mac and a device of another folder reach none (D12)`);
+  if (peerCallAt === -1) fail(id, `${where(file, handler)}: the handler never hands the request to deps.peer (§7.3)`);
+  const order = [closingAt, servedAt, verifyAt, verdictAt, reachAt, peerCallAt];
+  if (order.every((i) => i !== -1) && order.some((v, i) => i > 0 && v <= order[i - 1])) fail(id, `${where(file, handler)}: the handler asks in the order ${J(order)} (statement indices of: closing, the posted set, verify, its verdict, the device's peer routes, the port); the order is exactly that, so a route nobody may use spends no nonce and no port is asked for a device that does not reach it (D11, D12)`);
+  // Refusal 7: after the port, the quit, still paired, still posted, still the device's, then the answer, nothing awaited.
+  const after = peerCallAt === -1 ? [] : stmts.slice(peerCallAt + 1);
+  const r7 = after.map((s) => prRefusalIf(file, s));
+  const need = [
+    ['the quit', (c) => /deps\.shuttingDown\(\)|closing\(\)/.test(c)],
+    ['still paired', (c) => /^!deps\.stillPaired\(verifiedPhone\)$/.test(c)],
+    ['still posted', (c) => /^!deps\.peerServed\(request\.route\)$/.test(c)],
+    ['still the device’s', (c) => asksReach(c) && /deps\.device\(verifiedPhone\)/.test(c)]
+  ];
+  for (const [what, test] of need) {
+    checked(id);
+    if (!r7.some((c) => c !== null && test(c))) fail(id, `${where(file, handler)}: after the port answers, the handler does not refuse again for ${what} (refusal 7), so an answer composed while the device was removed, lowered or the door stopped leaves anyway (D11)`);
+  }
+  const firstR7 = after.findIndex((s, i) => r7[i] !== null);
+  const tail = firstR7 === -1 ? [] : after.slice(firstR7);
+  checked(id);
+  if (tail.some((s) => descendantsOf(s).some((n) => ts.isAwaitExpression(n)))) fail(id, `${where(file, handler)}: something is awaited between refusal 7's first ask and the answer's return; nothing is, so what leaves is what the device was still allowed when it left (D11)`);
+  // Every refusal is a 404 with no body.
+  const refuse = descendantsOf(factory).find((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === 'refuse');
+  const refuseBody = refuse?.initializer === undefined ? '' : squash(codeOfNode(file, refuse.initializer));
+  checked(id);
+  if (!/return\{status:404,body:null\}/.test(refuseBody)) fail(id, `${rel(file)}: the handler's refuse does not answer { status: 404, body: null }; every refusal is a 404 with no body (D11)`);
+  // DRIVEN, over a recording deps.
+  const mod = p379Load(file, id);
+  if (mod === null || typeof mod.createPeerHandler !== 'function') {
+    if (mod !== null) fail(id, `${rel(file)} exports no createPeerHandler to drive (§7.3)`);
+    return undefined;
+  }
+  const orchestrator = { id: 'devA', label: 'Mac', signingKey: 's', exchangeKey: 'x', clientKey: 'c', pushToken: '', pushEnvironment: '', scope: prScope('read') };
+  const sessionsDevice = { ...orchestrator, scope: spScope('read') };
+  const phone = { ...orchestrator, scope: undefined };
+  const make = (over = {}) => {
+    const calls = [];
+    let deviceCalls = 0;
+    const deps = {
+      shuttingDown: () => over.shuttingDown?.() ?? false,
+      peerServed: (r) => {
+        calls.push(`served:${r}`);
+        return over.peerServed?.(r) ?? true;
+      },
+      verify: () => {
+        calls.push('verify');
+        return over.verify?.() ?? { ok: true, phoneId: 'devA' };
+      },
+      device: (pid) => {
+        deviceCalls += 1;
+        calls.push('device');
+        return 'device' in over ? over.device(pid, deviceCalls) : orchestrator;
+      },
+      stillPaired: () => over.stillPaired?.() ?? true,
+      peer: {
+        hold: async (dev) => {
+          calls.push(`peer:hold:${dev?.id}`);
+          return over.answer ?? { tip: null };
+        },
+        pull: async (dev) => {
+          calls.push(`peer:pull:${dev?.id}`);
+          if (over.throws === true) throw new Error('the port failed');
+          return over.answer === undefined ? { page: 1 } : over.answer;
+        },
+        propose: async (dev) => {
+          calls.push(`peer:propose:${dev?.id}`);
+          return over.answer ?? { outcome: 'done' };
+        },
+        answer: async (dev) => {
+          calls.push(`peer:answer:${dev?.id}`);
+          return over.answer ?? { ok: true };
+        },
+        deviceRemoved: () => undefined
+      }
+    };
+    return { handle: mod.createPeerHandler(deps), calls };
+  };
+  const req = (route, method) => ({ route, method, target: `/v1/${route}`, headers: {}, body: new Uint8Array(0), channel: 'devA' });
+  const door = { stopping: () => false };
+  return (async () => {
+    const cases = [
+      ['the quit', { shuttingDown: () => true }, req('pull', 'GET'), 404, (c) => !c.includes('verify')],
+      ['a route main did not post', { peerServed: () => false }, req('pull', 'GET'), 404, (c) => !c.includes('verify')],
+      ['a signature that does not hold', { verify: () => ({ ok: false, reason: 'signature' }) }, req('pull', 'GET'), 404, (c) => !c.includes('device') && !c.some((x) => x.startsWith('peer:'))],
+      ['an id no longer stored', { device: () => null }, req('pull', 'GET'), 404, (c) => !c.some((x) => x.startsWith('peer:'))],
+      ['a phone', { device: () => phone }, req('pull', 'GET'), 404, (c) => !c.some((x) => x.startsWith('peer:'))],
+      ['a Sessions Mac', { device: () => sessionsDevice }, req('propose', 'POST'), 404, (c) => !c.some((x) => x.startsWith('peer:'))],
+      ['an Orchestrator Mac', {}, req('pull', 'GET'), 200, (c) => c.includes('peer:pull:devA')],
+      ['still paired no more', { stillPaired: () => false }, req('pull', 'GET'), 404, (c) => c.includes('peer:pull:devA')],
+      ['posted no more', { peerServed: (() => { let n = 0; return () => (n += 1) === 1; })() }, req('pull', 'GET'), 404, (c) => c.includes('peer:pull:devA')],
+      ['lowered to a Sessions scope while it answered', { device: (_pid, n) => (n === 1 ? orchestrator : sessionsDevice) }, req('pull', 'GET'), 404, (c) => c.includes('peer:pull:devA')],
+      ['a port with nothing to answer', { answer: null }, req('pull', 'GET'), 404, () => true],
+      ['a port that throws', { throws: true }, req('pull', 'GET'), 404, () => true],
+      ['a propose the port answered while the Mac was removed', { stillPaired: () => false, device: (_pid, n) => (n === 1 ? orchestrator : null) }, req('propose', 'POST'), 200, (c) => c.includes('peer:propose:devA')]
+    ];
+    try {
+      for (const [what, over, request, status, callsHold] of cases) {
+        const { handle, calls } = make(over);
+        const got = await handle(request, door);
+        checked(id);
+        if (got?.status !== status) fail(id, `createPeerHandler answers ${what} with ${J(got?.status)}; it answers ${String(status)} (D11, D12, rows R6, R7)`);
+        else if (!callsHold(calls)) fail(id, `createPeerHandler, for ${what}, asked ${J(calls)}; a refusal is made before anything later is asked (D11)`);
+        if (status === 404 && got?.body !== null) fail(id, `createPeerHandler's 404 for ${what} carries a body; every refusal answers no body (D11)`);
+      }
+      const { handle } = make();
+      const posted = await handle(req('propose', 'POST'), door);
+      checked(id, 2);
+      if (posted?.status !== 200 || posted.acted !== true) fail(id, `an answered propose leaves ${J(posted)}; a peer POST the port answered is marked acted, so it is never replaced by a 404 after it acted (D11)`);
+      const read = await handle(req('pull', 'GET'), door);
+      if (read?.acted !== undefined) fail(id, `an answered pull is marked acted; only a peer POST is (D11)`);
+      const removed = await make({ stillPaired: () => false, device: (_pid, n) => (n === 1 ? orchestrator : null) }).handle(req('propose', 'POST'), door);
+      checked(id);
+      if (removed?.status !== 200 || removed.acted !== true) fail(id, `a propose the port answered while its Mac was removed leaves ${J(removed)}; a peer POST the port answered has acted and leaves marked acted before refusal 7, never a 404 (D11; the fix round)`);
+    } catch (err) {
+      fail(id, `createPeerHandler threw when driven: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  })();
+}
+
+// ---- PR4, the host's one dispatch --------------------------------------------------
+
+function pr4DispatchRule() {
+  const id = 'PR4';
+  const ipc = p379File(AR_IPC, id, P379_OWNER.host);
+  if (ipc === null) return;
+  for (const factory of ['createPocketHandler', 'createPocketWriteHandler', 'createPeerHandler']) {
+    const n = callsOf(ipc).filter((c) => calleeName(c) === factory).length;
+    checked(id);
+    if (n !== 1) fail(id, `${rel(ipc)} calls ${factory}( ${String(n)} time(s); once each, so the phone's handler, its write path and the peer handler are each made once (D11)`);
+  }
+  const d = p379Dispatch(ipc);
+  checked(id);
+  for (const p of d.problems) fail(id, p);
+  // The door is handed the dispatch, and each handler is reached through it alone.
+  const starts = callsOf(ipc).filter((c) => calleeName(c) === 'startPocketDoor');
+  for (const s of starts) {
+    const arg = bare(s.arguments[0]);
+    const prop = arg !== undefined && ts.isObjectLiteralExpression(arg) ? propOf(arg, 'handle') : undefined;
+    checked(id);
+    if (prop === undefined || squash(prop.getText()) !== 'this.handler') fail(id, `${where(ipc, s)}: startPocketDoor( is not handed handle: this.handler, the one dispatch (D11)`);
+  }
+  for (const decl of [d.pocketDecl, d.peerDecl]) {
+    if (decl === null) continue;
+    const name = decl.name.text;
+    let scope = decl.parent;
+    while (scope !== undefined && !(ts.isFunctionLike(scope) || ts.isSourceFile(scope))) scope = scope.parent;
+    const isRead = (n) => {
+      const p = n.parent;
+      if (p === undefined) return false;
+      if (ts.isPropertyAccessExpression(p) && p.name === n) return false;
+      if ((ts.isPropertyAssignment(p) || ts.isPropertySignature(p) || ts.isPropertyDeclaration(p) || ts.isMethodDeclaration(p)) && p.name === n) return false;
+      return true;
+    };
+    const uses = (scope === undefined ? [] : descendantsOf(scope)).filter((n) => ts.isIdentifier(n) && n.text === name && n !== decl.name && isRead(n) && (d.arrow === null || !inside(n, d.arrow)));
+    checked(id);
+    if (uses.length > 0) fail(id, `${where(ipc, uses[0])}: ${name} is named outside the dispatch; the handler createPocketHandler( or createPeerHandler( made is reached through the one dispatch and nothing else (D11)`);
+  }
+  // isDoorPeerRequest, DRIVEN: the four peer routes and no phone route.
+  const wire = existsSync(AR_WIRE) ? p379Load(AR_WIRE, id) : null;
+  checked(id);
+  if (wire === null || typeof wire.isDoorPeerRequest !== 'function') fail(id, `${rel(AR_WIRE)} exports no isDoorPeerRequest to drive (D11)`);
+  else {
+    for (const pid of PR_PEER_IDS) {
+      checked(id);
+      if (wire.isDoorPeerRequest({ route: pid }) !== true) fail(id, `isDoorPeerRequest answers false for ${pid}; a peer request reaches the peer handler (D11)`);
+    }
+    for (const rid of DS_ROUTE_IDS) {
+      checked(id);
+      if (wire.isDoorPeerRequest({ route: rid }) !== false) fail(id, `isDoorPeerRequest answers true for the phone route ${rid}; every phone request reaches the shipping handler unchanged (D11, row O1)`);
+    }
+  }
+}
+
+// ---- PR5, the door process and the peer set -------------------------------------------
+
+function pr5ListenerRule() {
+  const id = 'PR5';
+  const listener = p379File(AR_LISTENER, id, P379_OWNER.door);
+  if (listener !== null) {
+    // The peer set: none until a start or an update names it, assigned only from message.peer.
+    const decl = constNamed(listener, 'peerServed') ?? nodesOf(listener).find((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === 'peerServed');
+    checked(id);
+    if (decl === undefined || decl === null || decl.initializer === undefined || squash(decl.initializer.getText()) !== '[]') fail(id, `${rel(listener)}: peerServed is not declared starting empty ([]), so a peer route could be forwarded before main posted one (D11, row L1)`);
+    const assigns = nodesOf(listener).filter((n) => ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken && squash(n.left.getText()) === 'peerServed');
+    checked(id);
+    if (assigns.length === 0) fail(id, `${rel(listener)} never assigns peerServed; a posted peer set is never forwarded (D11)`);
+    for (const a of assigns) {
+      checked(id);
+      if (!/^\[\.\.\.\(?message\.peer(\?\?\[\])?\)?\]$/.test(squash(a.right.getText()))) fail(id, `${where(listener, a)}: peerServed is assigned ${J(squash(a.right.getText()))}; it is assigned from the message main posted, message.peer (or none on a start), and nothing else (D11)`);
+    }
+    // The served check covers a peer row only through peerServed.
+    const servedAssigns = nodesOf(listener).filter((n) => ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken && squash(n.left.getText()) === 'served');
+    for (const a of servedAssigns) {
+      const ids = descendantsOf(a.right).filter((m) => ts.isIdentifier(m)).map((m) => m.text);
+      checked(id);
+      if (!ids.includes('peerServed') || ids.some((x) => !['Set', 'allowedServed', 'peerServed', 'PocketRouteId', 'PocketPeerRouteId'].includes(x))) fail(id, `${where(listener, a)}: the served set is built from ${J([...new Set(ids)])}; it is the allowed set and the posted peer set and nothing else (D11)`);
+    }
+    // The peer row: signed, never window-only, a POST a write; its body capped by the peer caps.
+    const rowFor = oneFunction(listener, 'peerRowFor');
+    checked(id);
+    if (rowFor === null || !/reads:peer\.method==='GET'/.test(squash(codeOfNode(listener, rowFor))) || !/windowOnly:false/.test(squash(codeOfNode(listener, rowFor))) || !/signed:true/.test(squash(codeOfNode(listener, rowFor)))) fail(id, `${rel(listener)}: peerRowFor does not make a peer row signed, never window-only, and reading exactly for a GET, so a peer POST is not a write in every refusal (D11)`);
+    const cap = oneFunction(listener, 'bodyCapOf');
+    checked(id);
+    if (cap === null || !/POCKET_PEER_BODY_CAPS\[/.test(codeOfNode(listener, cap))) fail(id, `${rel(listener)}: bodyCapOf does not cap a peer POST by POCKET_PEER_BODY_CAPS (D10, row L3)`);
+    const cut = nodesOf(listener).find((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === 'write' && n.initializer !== undefined && squash(n.initializer.getText()) === '!route.reads');
+    checked(id);
+    if (cut === undefined) fail(id, `${rel(listener)}: the late answer's cut is not decided by !route.reads, so a forwarded peer POST could be answered 404 after main acted (D11, row R10)`);
+  }
+  // The caps, DRIVEN through the wire.
+  const limits = existsSync(PR_LIMITS) ? p379Load(PR_LIMITS, id) : null;
+  checked(id, 2);
+  if (limits === null || J(limits.POCKET_PEER_BODY_CAPS) !== J(PR_PEER_CAPS) || !Object.isFrozen(limits.POCKET_PEER_BODY_CAPS)) fail(id, `${rel(PR_LIMITS)}: POCKET_PEER_BODY_CAPS is ${J(limits?.POCKET_PEER_BODY_CAPS)}; it is exactly ${J(PR_PEER_CAPS)}, frozen (D10)`);
+  const wire = existsSync(AR_WIRE) ? p379Load(AR_WIRE, id) : null;
+  if (wire === null || typeof wire.doorPeerRequestOf !== 'function' || typeof wire.toDoorOf !== 'function') {
+    checked(id);
+    fail(id, `${rel(AR_WIRE)} exports no doorPeerRequestOf or toDoorOf to drive (D11)`);
+    return;
+  }
+  const headers = { 'x-tortie-phone': 'devA', 'x-tortie-timestamp': '1800000000000', 'x-tortie-nonce': 'a'.repeat(32), 'x-tortie-signature': 'sig' };
+  const request = (route, method, target, bytes) => wire.doorPeerRequestOf({ route, method, target, headers, body: new Uint8Array(bytes), channel: 'devA' });
+  try {
+    const cases = [
+      ['a propose at its cap', request('propose', 'POST', '/v1/propose', PR_PEER_CAPS.propose), true],
+      ['a propose one byte over', request('propose', 'POST', '/v1/propose', PR_PEER_CAPS.propose + 1), false],
+      ['an answer one byte over a MiB', request('answer', 'POST', '/v1/answer', PR_PEER_CAPS.answer + 1), false],
+      ['a POST with a query', request('propose', 'POST', '/v1/propose?x=1', 4), false],
+      ['a GET with a query', request('pull', 'GET', '/v1/pull?since=x', 0), true],
+      ['a hold as a POST', request('hold', 'POST', '/v1/hold', 0), false],
+      ['a phone route as a peer one', request('session', 'GET', '/v1/session?id=a', 0), false]
+    ];
+    for (const [what, got, ok] of cases) {
+      checked(id);
+      if ((got !== null) !== ok) fail(id, `doorPeerRequestOf ${ok ? 'refuses' : 'admits'} ${what}; a peer request is its row's method, its row's target and at most its row's cap (D10, D11, rows L2, L3)`);
+    }
+    const start = { kind: 'start', generation: 1, tls: { key: 'k', cert: 'c' }, pins: [], host: { name: 'mac.example.ts.net', port: 8443 }, windowOpen: false, routes: ['session'] };
+    const plain = wire.toDoorOf(start);
+    const named = wire.toDoorOf({ ...start, peer: ['hold', 'pull'] });
+    const mixed = wire.toDoorOf({ ...start, peer: ['hold', 'session'] });
+    const twice = wire.toDoorOf({ ...start, peer: ['hold', 'hold'] });
+    checked(id, 4);
+    if (plain === null || 'peer' in plain) fail(id, `a start with no peer set reads as ${J(plain)}; it forwards no peer route (D11, row L1)`);
+    if (named === null || J(named.peer) !== J(['hold', 'pull'])) fail(id, `a start naming hold and pull reads as ${J(named?.peer)}; it carries that set (D11)`);
+    if (mixed !== null || twice !== null) fail(id, 'a start whose peer set names a phone route or a peer route twice is not dropped whole (D11)');
+    const update = wire.toDoorOf({ kind: 'update', peer: [] });
+    checked(id);
+    if (update === null || J(update.peer) !== J([])) fail(id, `an update emptying the peer set reads as ${J(update)}; it carries the empty set, so a door stops forwarding at once (D11)`);
+  } catch (err) {
+    fail(id, `the wire threw when driven: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+// ---- PR6, a raise and a lowering keep the peer routes ---------------------------------
+
+function pr6KeepRule() {
+  const id = 'PR6';
+  const scopeFile = p379File(DS_SCOPE, id, P379_OWNER.door);
+  if (scopeFile === null) return;
+  const mod = p379Load(scopeFile, id);
+  if (mod === null) return;
+  checked(id);
+  if (typeof mod.raisedScopeOf !== 'function' || typeof mod.loweredScopeOf !== 'function' || typeof mod.scopeRoutesFor !== 'function') {
+    fail(id, `${rel(scopeFile)} exports no raisedScopeOf, loweredScopeOf or scopeRoutesFor to drive (D12)`);
+    return;
+  }
+  try {
+    const raised = mod.raisedScopeOf(prScope('read'));
+    const lowered = mod.loweredScopeOf(prScope('read-write'));
+    checked(id, 4);
+    if (J(raised.routes) !== J([...DS_LEVELS['read-write'], ...PR_ORCHESTRATOR].sort())) fail(id, `raisedScopeOf an Orchestrator scope stores ${J(raised.routes)}; it keeps the four peer routes beside the read-write list, so a raise never ends Orchestrator (D12, row R4)`);
+    if (J(lowered.routes) !== J([...DS_LEVELS.read, ...PR_ORCHESTRATOR].sort())) fail(id, `loweredScopeOf an Orchestrator scope stores ${J(lowered.routes)}; it keeps the four peer routes beside the read list, so a lowering never ends Orchestrator (D12, row R4)`);
+    if (J(mod.raisedScopeOf(spScope('read')).routes) !== J(mod.scopeRoutesFor('read-write'))) fail(id, 'raisedScopeOf a Sessions scope no longer stores exactly the read-write list it stored before (D12)');
+    if (J(mod.loweredScopeOf(spScope('read-write')).routes) !== J([...DS_LEVELS.read].sort())) fail(id, 'loweredScopeOf a Sessions scope no longer stores exactly the read list it stored before (D12)');
+  } catch (err) {
+    fail(id, `the scope composers threw when driven: ${err instanceof Error ? err.message : String(err)}`);
+  }
+  // isPocketSubtraction's lowering composes through loweredScopeOf, read and driven.
+  const pairingFile = existsSync(AR_PAIRING) ? AR_PAIRING : null;
+  if (pairingFile === null) return;
+  const sub = oneFunction(pairingFile, 'isPocketSubtraction');
+  checked(id);
+  if (sub === null || !descendantsOf(sub).some((n) => ts.isCallExpression(n) && calleeName(n) === 'devicesWithScope' && n.arguments.length === 3 && bare(n.arguments[2]).getText() === 'loweredScopeOf')) fail(id, `${rel(pairingFile)}: isPocketSubtraction's lowering does not compose its expectation through devicesWithScope(…, loweredScopeOf), so a lowering that kept the peer routes would read as no subtraction (D12, row R4)`);
+  const pairing = dsLoad(pairingFile, id);
+  if (pairing === null || typeof pairing.isPocketSubtraction !== 'function' || typeof mod.loweredScopeOf !== 'function') return;
+  try {
+    const fields = { ...JSON.parse(J(DS_FIELDS)), invites: [] };
+    const device = { ...fields.phones[1], pushToken: '', pushEnvironment: '' };
+    const before = { ...fields, phones: [fields.phones[0], { ...device, scope: prScope('read-write') }] };
+    const kept = { ...fields, phones: [fields.phones[0], { ...device, scope: mod.loweredScopeOf(prScope('read-write')) }] };
+    const dropped = { ...fields, phones: [fields.phones[0], { ...device, scope: spScope('read') }] };
+    checked(id, 2);
+    if (pairing.isPocketSubtraction(before, kept) !== true) fail(id, 'isPocketSubtraction refuses an Orchestrator Mac lowered to Read with its peer routes kept; a lowering only takes away (D12, row R4)');
+    if (pairing.isPocketSubtraction(before, dropped) !== false) fail(id, 'isPocketSubtraction admits a lowering that also took the peer routes away; that is not loweredScopeOf of the scope, so it is not the press his lowering made (D12)');
+  } catch (err) {
+    fail(id, `isPocketSubtraction threw when driven: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+// ---- PR7, an Orchestrator invite, and a door with none unchanged ------------------------
+
+function pr7InviteRule() {
+  const id = 'PR7';
+  const invites = p379File(SP_INVITES, id, P379_OWNER.door);
+  if (invites !== null) {
+    const draft = oneFunction(invites, 'draftNow');
+    const routesProp = draft === null ? undefined : descendantsOf(draft).find((n) => ts.isPropertyAssignment(n) && memberName(n) === 'routes');
+    checked(id);
+    if (routesProp === undefined || !/^scopeRoutesFor\('read',\w+\)$/.test(squash(routesProp.initializer.getText()))) fail(id, `${draft === null ? rel(invites) : where(invites, draft)}: the draft's routes are ${routesProp === undefined ? 'not read' : J(squash(routesProp.initializer.getText()))}; they are scopeRoutesFor('read', <the flavor>), the one composer of an invite's stored copy (D13)`);
+  }
+  const scopeFile = existsSync(DS_SCOPE) ? DS_SCOPE : null;
+  const scope = scopeFile === null ? null : p379Load(scopeFile, id);
+  if (scope !== null && typeof scope.scopeRoutesFor === 'function') {
+    checked(id, 3);
+    if (J(scope.scopeRoutesFor('read', 'orchestrator')) !== J([...DS_LEVELS.read, ...PR_ORCHESTRATOR].sort())) fail(id, `scopeRoutesFor('read', 'orchestrator') answers ${J(scope.scopeRoutesFor('read', 'orchestrator'))}; an Orchestrator invite's routes are the read list ∪ the four, sorted (D13, row R5)`);
+    if (J(scope.scopeRoutesFor('read')) !== J([...DS_LEVELS.read].sort())) fail(id, 'scopeRoutesFor(\'read\') no longer answers the read list it answered before (D13, row R5)');
+    if (J(scope.scopeRoutesFor('read', 'sessions')) !== J(scope.scopeRoutesFor('read'))) fail(id, 'a Sessions flavor stores other routes than no flavor (D13)');
+  }
+  // canonicalPocketText and describePocketDoor unchanged for a door with no Orchestrator row: 377's fixture hash and lines.
+  const pairing = existsSync(AR_PAIRING) ? dsLoad(AR_PAIRING, id) : null;
+  if (pairing === null || typeof pairing.pocketExecutionHash !== 'function' || typeof pairing.describePocketDoor !== 'function') return;
+  try {
+    const fields = { ...JSON.parse(J(DS_FIELDS)), invites: [] };
+    checked(id, 2);
+    if (pairing.pocketExecutionHash(fields) !== DS_PARENT_HASH) fail(id, `the parent's fixture fields hash to ${pairing.pocketExecutionHash(fields)}; a door with no Orchestrator row hashes byte for byte as at the parent, ${DS_PARENT_HASH} (D13, row R5)`);
+    if (J(pairing.describePocketDoor(fields).lines) !== J(DS_PARENT_LINES)) fail(id, 'the parent\'s fixture fields no longer draw the parent\'s nine lines (D13, row R5)');
+    const sessionsInvite = spInvite();
+    const orchInvite = spInvite({ routes: [...DS_LEVELS.read, ...PR_ORCHESTRATOR].sort() });
+    if (typeof pairing.shareLineOf === 'function') {
+      checked(id, 2);
+      if (pairing.shareLineOf(sessionsInvite) !== spShareLine(sessionsInvite)) fail(id, 'a Sessions invite\'s share line is no longer the parent\'s words (D13, row P3)');
+      const want = spShareLine(orchInvite).replace(/\.$/, ' and use its shared folder.');
+      if (pairing.shareLineOf(orchInvite) !== want) fail(id, `an Orchestrator invite's share line is ${J(pairing.shareLineOf(orchInvite))}; it is the Sessions line with " and use its shared folder" before its full stop (D13)`);
+    }
+    const withSessions = pairing.pocketExecutionHash({ ...fields, invites: [sessionsInvite] });
+    const withOrch = pairing.pocketExecutionHash({ ...fields, invites: [orchInvite] });
+    checked(id);
+    if (withSessions === withOrch) fail(id, 'an Orchestrator invite hashes as the same Sessions invite; its routes are a hashed fact, so his press on Orchestrator is the consent for the folder too (D13)');
+  } catch (err) {
+    fail(id, `the hash or the lines threw when driven: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+// ---- PR8, the hold's bound -----------------------------------------------------------------
+
+function pr8HoldRule() {
+  const id = 'PR8';
+  const limits = p379File(PR_LIMITS, id, P379_OWNER.door);
+  if (limits === null) return undefined;
+  const hold = constNumber(limits, 'PEER_HOLD_MS');
+  const answer = constNumber(limits, 'ANSWER_TIMEOUT_MS');
+  const server = existsSync(PR_PEER_SERVER) ? PR_PEER_SERVER : null;
+  const grace = server === null ? null : constNumber(server, 'PEER_HOLD_GRACE_MS');
+  checked(id, 2);
+  if (hold === null || answer === null || !(hold < answer)) fail(id, `${rel(limits)}: PEER_HOLD_MS is ${String(hold)} and ANSWER_TIMEOUT_MS ${String(answer)}; the hold answers below the door's answer bound, so a held request is answered by main and never 404'd for lateness (D10, D32)`);
+  if (hold !== null && answer !== null && (grace === null || !(hold + grace < answer))) fail(id, `${server === null ? 'src/main/pocket/peer-server.ts' : rel(server)}: PEER_HOLD_GRACE_MS is ${String(grace)}; the hold and its grace end before the door's ${String(answer)} ms (D32)`);
+  if (server === null) return undefined;
+  // The port's closing() holds once the door closes or the hold has lasted PEER_HOLD_MS.
+  const handler = oneFunction(server, 'createPeerHandler');
+  const holdCall = handler === null ? undefined : descendantsOf(handler).find((n) => ts.isCallExpression(n) && squash(n.expression.getText()) === 'deps.peer.hold');
+  checked(id);
+  if (holdCall === undefined) {
+    fail(id, `${rel(server)}: the peer handler never hands a hold to deps.peer.hold( (D32)`);
+    return undefined;
+  }
+  // DRIVEN: a port that never answers, a door that begins to stop.
+  const mod = p379Load(server, id);
+  if (mod === null || typeof mod.createPeerHandler !== 'function') return undefined;
+  let stopping = false;
+  let sawClosing = null;
+  const device = { id: 'devA', label: 'Mac', signingKey: 's', exchangeKey: 'x', clientKey: 'c', pushToken: '', pushEnvironment: '', scope: prScope('read') };
+  const handle = mod.createPeerHandler({
+    shuttingDown: () => false,
+    peerServed: () => true,
+    verify: () => ({ ok: true, phoneId: 'devA' }),
+    device: () => device,
+    stillPaired: () => true,
+    peer: {
+      hold: (_dev, _query, closing) => {
+        sawClosing = closing;
+        return new Promise(() => undefined);
+      },
+      pull: async () => null,
+      propose: async () => null,
+      answer: async () => null,
+      deviceRemoved: () => undefined
+    }
+  });
+  return (async () => {
+    const started = Date.now();
+    // Both timers are held (never unref'd): the handler's own poll is unref'd,
+    // and this drive must keep the process up until the hold has answered.
+    const stopper = setTimeout(() => {
+      stopping = true;
+    }, 30);
+    let lateTimer;
+    const answered = await Promise.race([
+      handle({ route: 'hold', method: 'GET', target: '/v1/hold', headers: {}, body: new Uint8Array(0), channel: 'devA' }, { stopping: () => stopping }),
+      new Promise((resolve) => {
+        lateTimer = setTimeout(() => resolve('late'), 3_000);
+      })
+    ]);
+    clearTimeout(lateTimer);
+    clearTimeout(stopper);
+    const took = Date.now() - started;
+    checked(id, 2);
+    if (answered === 'late' || answered?.status !== 404) fail(id, `a hold whose port never answers did not end within 3 s of its door beginning to stop (${answered === 'late' ? 'still held' : J(answered)}); the hold answers at once on closing (D32, row R11)`);
+    // 900 ms: an honest hold ends within one 100 ms poll of the door closing, and
+    // one that waits for the hold's own bound and grace takes at least 1,100 ms,
+    // so a loaded machine's late timers leave room on both sides.
+    else if (took > 900) fail(id, `a hold ended ${String(took)} ms after its door began to stop; it ends at once on closing, never after the hold's own grace (D32)`);
+    if (typeof sawClosing !== 'function' || sawClosing() !== true) fail(id, 'the closing() the port was handed did not turn true once the door began to stop; a hold that only watches it must end then (D32)');
+  })();
+}
+
+// ---- PR9, the release reaches the door only as the port's answer -------------------------
+
+function pr9KeysRule() {
+  const id = 'PR9';
+  const names = /\b(?:releaseFor|dropRelease|receiveRelease|builderKeyStore|builderKeyStoreForApp|builderKeysEnvFor|sendKeys|forgetJoinKeys)\b/;
+  for (const file of domainFiles) {
+    for (const { text: spec } of specifiersOf(file)) {
+      checked(id);
+      if (/(?:^|\/)credentials(?:\/|$)|builder-keys|keys-env|(?:^|\/)sharing\/keys(?:\.ts)?$/.test(spec)) fail(id, `${rel(file)} names ${J(spec)}; nothing under src/main/pocket/ names the credentials domain, the builder keys or the keys' environment, so a key reaches the door only as the peer port's sealed answer (D25)`);
+    }
+    for (const n of nodesOf(file)) {
+      if (!ts.isIdentifier(n) || !names.test(n.text)) continue;
+      checked(id);
+      fail(id, `${where(file, n)} names ${n.text}; the keys' composition lives in src/main/sharing/ and reaches the door only through the peer port (D25)`);
+    }
+  }
+  const server = p379File(PR_PEER_SERVER, id, P379_OWNER.door);
+  if (server === null) return;
+  const port = interfaceOf(server, 'PocketPeerPort');
+  checked(id);
+  if (port === null) {
+    fail(id, `${rel(server)} declares no PocketPeerPort (§7.3)`);
+    return;
+  }
+  const members = Object.fromEntries(port.members.map((m) => [memberName(m), m.type === undefined ? null : squash(m.type.getText())]));
+  for (const m of ['hold', 'pull', 'propose', 'answer']) {
+    checked(id);
+    if (members[m] !== 'Promise<unknown|null>') fail(id, `${rel(server)}: PocketPeerPort.${m} answers ${J(members[m])}; it answers Promise<unknown | null>, the object the door sends back as it is, so the door holds no type of a key or a release (D25)`);
+  }
+  checked(id);
+  if (J(Object.keys(members).sort()) !== J(['answer', 'deviceRemoved', 'hold', 'propose', 'pull'])) fail(id, `${rel(server)}: PocketPeerPort holds ${J(Object.keys(members))}; exactly hold, pull, propose, answer and deviceRemoved (§7.3)`);
+}
+
+// ---- PR10, the way back signed here and nowhere else --------------------------------------
+
+function pr10SignRule() {
+  const id = 'PR10';
+  const ipc = p379File(AR_IPC, id, P379_OWNER.host);
+  if (ipc === null) return;
+  const sign = methodOf(ipc, 'PocketHost', 'signWayback');
+  checked(id);
+  if (sign === null) {
+    fail(id, `${rel(ipc)}: PocketHost declares no signWayback (§7.3, row O5)`);
+    return;
+  }
+  // signPrivate is read, outside pairing.ts, only inside signWayback; signRequest( called, outside door-crypto.ts and pairing.ts, only there.
+  for (const file of domainFiles) {
+    if (file === AR_PAIRING || file === PR_CRYPTO) continue;
+    for (const n of nodesOf(file)) {
+      if (ts.isPropertyAccessExpression(n) && n.name.text === 'signPrivate') {
+        checked(id);
+        if (!(file === ipc && inside(n, sign))) fail(id, `${where(file, n)} reads the door identity's signPrivate outside signWayback; the door's signing key signs the way back there and nowhere else, and never leaves this domain (D31)`);
+      }
+      if (ts.isCallExpression(n) && calleeName(n) === 'signRequest') {
+        checked(id);
+        if (!(file === ipc && inside(n, sign))) fail(id, `${where(file, n)} calls signRequest( outside signWayback; main signs nothing a phone would send, and only the way back's asks (D31)`);
+      }
+    }
+  }
+  const signs = descendantsOf(sign).filter((n) => ts.isCallExpression(n) && calleeName(n) === 'signRequest');
+  checked(id);
+  if (signs.length !== 1 || !/\.signPrivate$/.test(squash(signs[0].arguments[0]?.getText() ?? ''))) fail(id, `${where(ipc, sign)}: signWayback ${signs.length === 1 ? `signs with ${J(signs[0].arguments[0]?.getText())}` : `calls signRequest( ${String(signs.length)} time(s)`}; once, with the door identity's signPrivate (D31)`);
+  const binds = descendantsOf(sign).filter((n) => ts.isCallExpression(n) && calleeName(n) === 'pairingBindingOf');
+  checked(id);
+  if (binds.length !== 1) fail(id, `${where(ipc, sign)}: signWayback derives ${String(binds.length)} binding(s); one, the reverse of the forward binding (D30, D31)`);
+  else {
+    const a = binds[0].arguments.map((x) => squash(x.getText()));
+    if (a.length !== 4 || !/\.exchangePrivate$/.test(a[0]) || a[1] !== a[2] || !/\.exchangePublic$/.test(a[3]) || /\.exchangePublic$/.test(a[2])) fail(id, `${where(ipc, binds[0])}: signWayback binds with ${J(a)}; the REVERSE binding salts the device's exchange key first and this door's second, pairingBindingOf(<identity>.exchangePrivate, <device>, <device>, <identity>.exchangePublic), so an ask signed for the way back is refused at this door and a request signed for this door on the way back (D30, D31, row O5)`);
+  }
+  // The forward binding stays the other way round, and the two differ, DRIVEN with keys made here.
+  const forward = existsSync(AR_PAIRING) ? oneFunction(AR_PAIRING, 'pairingBinding') : null;
+  const fwd = forward === null ? undefined : descendantsOf(forward).find((n) => ts.isCallExpression(n) && calleeName(n) === 'pairingBindingOf');
+  checked(id);
+  if (fwd === undefined || !/\.exchangePublic$/.test(squash(fwd.arguments[2]?.getText() ?? ''))) fail(id, `${rel(AR_PAIRING)}: the forward binding no longer salts this door's exchange key first, so the two directions could no longer be told apart (D30)`);
+  const crypto = existsSync(PR_CRYPTO) ? p379Load(PR_CRYPTO, id) : null;
+  if (crypto !== null && typeof crypto.pairingBindingOf === 'function') {
+    try {
+      const door = generateKeyPairSync('x25519');
+      const device = generateKeyPairSync('x25519');
+      const spki = (k) => k.publicKey.export({ format: 'der', type: 'spki' }).toString('base64url');
+      const fw = crypto.pairingBindingOf(door.privateKey, spki(device), spki(door), spki(device));
+      const rv = crypto.pairingBindingOf(door.privateKey, spki(device), spki(device), spki(door));
+      const deviceSide = crypto.pairingBindingOf(device.privateKey, spki(door), spki(device), spki(door));
+      checked(id, 2);
+      if (fw === rv) fail(id, 'the forward and the reverse binding of one pairing are equal; the salt order would tell no direction apart (D30)');
+      if (rv !== deviceSide) fail(id, 'the reverse binding his door derives differs from the one the second Mac derives with its own key; the way back would verify nothing (D30)');
+    } catch (err) {
+      fail(id, `pairingBindingOf threw when driven: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+}
+
+// ---- WB1, the way-back door is the shipping handler over one row ------------------------
+
+function wb1HandlerRule() {
+  const id = 'WB1';
+  const file = p379File(WB_DOOR, id, P379_OWNER.wayback);
+  if (file === null) return;
+  const handlers = callsOf(file).filter((c) => calleeName(c) === 'createPocketHandler');
+  const writers = callsOf(file).filter((c) => calleeName(c) === 'createPocketWriteHandler');
+  const verifiers = nodesOf(file).filter((n) => ts.isNewExpression(n) && n.expression.getText() === 'PocketRequestVerifier');
+  checked(id, 3);
+  if (handlers.length !== 1) fail(id, `${rel(file)} calls createPocketHandler( ${String(handlers.length)} time(s); once, the SHIPPING handler a phone is answered by (D30)`);
+  if (writers.length !== 1) fail(id, `${rel(file)} calls createPocketWriteHandler( ${String(writers.length)} time(s); once (D30)`);
+  if (verifiers.length !== 1) fail(id, `${rel(file)} makes ${String(verifiers.length)} PocketRequestVerifier(s); one, over his Mac's one row (D30)`);
+  if (handlers.length !== 1) return;
+  const arg = bare(handlers[0].arguments[0]);
+  if (arg === undefined || !ts.isObjectLiteralExpression(arg)) {
+    fail(id, `${where(file, handlers[0])}: createPocketHandler( is not handed an object literal this rule can read (D30)`);
+    return;
+  }
+  const answersLiteral = (name, kind) => {
+    const p = propOf(arg, name);
+    const fn = p === undefined ? undefined : bare(p);
+    const body = fn !== undefined && (ts.isArrowFunction(fn) || ts.isFunctionExpression(fn)) ? (ts.isBlock(fn.body) ? (fn.body.statements.length === 1 && ts.isReturnStatement(fn.body.statements[0]) ? fn.body.statements[0].expression : undefined) : fn.body) : undefined;
+    return body !== undefined && bare(body).kind === kind;
+  };
+  checked(id, 2);
+  if (!answersLiteral('pairingWindowOpen', ts.SyntaxKind.FalseKeyword)) fail(id, `${where(file, arg)}: the way-back door's pairingWindowOpen does not answer false and nothing else; /pair never opens on the way back (D30, row W2)`);
+  if (!answersLiteral('present', ts.SyntaxKind.NullKeyword)) fail(id, `${where(file, arg)}: the way-back door's present does not answer null and nothing else (D30)`);
+  const verify = propOf(arg, 'verify');
+  checked(id);
+  if (verify === undefined || !/\.verifier\.verify\(|\bverifier\.verify\(/.test(squash(verify.getText()))) fail(id, `${where(file, arg)}: the way-back door's verify does not ask its PocketRequestVerifier (D30)`);
+  if (verifiers.length === 1) {
+    const vArg = bare(verifiers[0].arguments?.[0]);
+    const phones = vArg !== undefined && ts.isObjectLiteralExpression(vArg) ? propOf(vArg, 'phones') : undefined;
+    const fn = phones === undefined ? undefined : bare(phones);
+    const arrays = fn === undefined ? [] : descendantsOf(fn).filter((n) => ts.isArrayLiteralExpression(n));
+    checked(id);
+    if (fn === undefined || arrays.length === 0 || arrays.some((a) => a.elements.length > 1)) fail(id, `${where(file, verifiers[0])}: the verifier's phones are not his Mac's ONE row (an array of at most one element), so a request from any other key could verify (D30)`);
+  }
+  const serves = propOf(arg, 'deviceServes');
+  checked(id);
+  if (serves === undefined || !descendantsOf(serves).some((n) => ts.isCallExpression(n) && calleeName(n) === 'servedForDevice' && n.arguments.length === 2 && /\.scope$/.test(squash(n.arguments[1].getText())))) fail(id, `${where(file, arg)}: the way-back door's deviceServes does not answer through servedForDevice over the row's stored scope, so Phase 377's levels would not hold for his Mac on the second Mac (D30)`);
+  const write = propOf(arg, 'write');
+  const writeCall = write === undefined ? undefined : bare(write);
+  checked(id);
+  if (writeCall === undefined || !ts.isCallExpression(writeCall) || calleeName(writeCall) !== 'createPocketWriteHandler') fail(id, `${where(file, arg)}: the way-back door's write is not a createPocketWriteHandler( (D30)`);
+  else {
+    const wArg = bare(writeCall.arguments[0]);
+    const device = wArg !== undefined && ts.isObjectLiteralExpression(wArg) ? propOf(wArg, 'device') : undefined;
+    checked(id);
+    if (device === undefined || !descendantsOf(device).some((n) => ts.isCallExpression(n) && calleeName(n) === 'scopedPocketWrites')) fail(id, `${where(file, writeCall)}: the way-back write path's device is not the scoped writes (scopedPocketWrites), so a session outside the scope would be written (D30, row W3)`);
+  }
+}
+
+// ---- WB2, seven routes, and nothing before them ------------------------------------------
+
+function wb2RoutesRule() {
+  const id = 'WB2';
+  const file = p379File(WB_DOOR, id, P379_OWNER.wayback);
+  if (file === null) return;
+  const decls = nodesOf(file).filter((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === 'WAYBACK_ROUTES');
+  checked(id);
+  if (decls.length !== 1) {
+    fail(id, `${rel(file)} declares WAYBACK_ROUTES ${String(decls.length)} time(s); once (D30)`);
+    return;
+  }
+  let list = bare(decls[0].initializer);
+  if (list !== undefined && ts.isCallExpression(list) && calleeName(list) === 'freeze') list = bare(list.arguments[0]);
+  const words = list !== undefined && ts.isArrayLiteralExpression(list) && list.elements.every((e) => ts.isStringLiteralLike(e)) ? list.elements.map((e) => e.text) : null;
+  checked(id);
+  if (words === null || words.length !== WB_SEVEN.length || J([...words].sort()) !== J([...WB_SEVEN].sort())) fail(id, `${where(file, decls[0])}: WAYBACK_ROUTES is ${J(words)}; it is exactly the seven, ${J(WB_SEVEN)}, and never /pair, start, end, remove, rename, blocked, turns or sessions (D30, row W2)`);
+  const requests = callsOf(file).filter((c) => calleeName(c) === 'doorRequestOf');
+  checked(id);
+  if (requests.length !== 1) {
+    fail(id, `${rel(file)} calls doorRequestOf( ${String(requests.length)} time(s); once (D30)`);
+    return;
+  }
+  const call = requests[0];
+  const obj = bare(call.arguments[0]);
+  const routeValue = obj !== undefined && ts.isObjectLiteralExpression(obj) ? propOf(obj, 'route') : undefined;
+  const routeName = routeValue === undefined ? null : squash(routeValue.getText());
+  // An earlier if, in the call's own function, that returns when WAYBACK_ROUTES does not hold the route.
+  let fn = call.parent;
+  while (fn !== undefined && !(ts.isFunctionDeclaration(fn) || ts.isMethodDeclaration(fn) || ts.isArrowFunction(fn) || ts.isFunctionExpression(fn))) fn = fn.parent;
+  const guards = fn === undefined ? [] : descendantsOf(fn).filter((n) => {
+    if (!ts.isIfStatement(n) || n.getStart() > call.getStart()) return false;
+    const cond = squash(codeOfNode(file, n.expression));
+    const returns = descendantsOf(n.thenStatement).some((m) => ts.isReturnStatement(m));
+    return returns && routeName !== null && new RegExp(`!\\(?\\(?WAYBACK_ROUTES(?:asreadonlystring\\[\\])?\\)?\\.includes\\(${routeName}\\)`).test(cond);
+  });
+  checked(id);
+  if (guards.length === 0) fail(id, `${where(file, call)}: no earlier statement of the ask's function drops a route WAYBACK_ROUTES does not hold (!WAYBACK_ROUTES.includes(${String(routeName)}) and a return) before doorRequestOf( bounds it; anything else is answered 404 before the door's own checks (D30, WB2)`);
+}
+
+// ---- WB3, no listener on the second Mac ---------------------------------------------------
+
+function wb3ListenRule() {
+  const id = 'WB3';
+  const files = spSharingFiles();
+  checked(id);
+  if (files.length === 0) {
+    fail(id, 'src/main/sharing/ holds no production file to read (D33)');
+    return;
+  }
+  for (const file of files) {
+    for (const c of callsOf(file)) {
+      const name = calleeName(c);
+      const text = squash(c.expression.getText());
+      checked(id);
+      if (name === 'listen' || name === 'createServer' || name === 'startPocketDoor' || text === 'utilityProcess.fork' || /^(?:net|http|https|tls|dgram)\.(?:createServer|createSocket)$/.test(text) || name === 'createSocket') fail(id, `${where(file, c)} calls ${text}(; no listener opens on the second Mac and nothing under src/main/sharing/ forks a process: the way back rides that Mac's own client lines (D33, row W14)`);
+    }
+  }
+}
+
+// ---- WB4, a write not handed in a second is never handed --------------------------------
+
+function wb4WaitRule() {
+  const id = 'WB4';
+  const file = p379File(WB_CLIENT, id, P379_OWNER.wayback);
+  if (file === null) return;
+  checked(id);
+  if (constNumber(file, 'WAYBACK_WRITE_WAIT_MS') !== 1_000) fail(id, `${rel(file)}: WAYBACK_WRITE_WAIT_MS is ${String(constNumber(file, 'WAYBACK_WRITE_WAIT_MS'))}; it is 1,000, one literal, so a key typed while the second Mac is away is answered "Nothing was sent" and never lands late (D31, row W10)`);
+  const take = oneFunction(file, 'takeAsks');
+  checked(id);
+  if (take === null) {
+    fail(id, `${rel(file)} declares no single takeAsks (§7.6)`);
+    return;
+  }
+  // Before an ask is handed (pushed onto what the hold carries), a write older than the wait is settled and skipped.
+  const pushes = descendantsOf(take).filter((n) => ts.isCallExpression(n) && calleeName(n) === 'push');
+  const handed = pushes.find((p) => p.arguments.length === 1);
+  const check = descendantsOf(take).find((n) => ts.isIfStatement(n) && /\.write/.test(n.expression.getText()) && /WAYBACK_WRITE_WAIT_MS/.test(n.expression.getText()) && descendantsOf(n.thenStatement).some((m) => ts.isContinueStatement(m)));
+  checked(id);
+  if (check === undefined || handed === undefined || check.getStart() > handed.getStart()) fail(id, `${where(file, take)}: takeAsks does not drop a write older than WAYBACK_WRITE_WAIT_MS (an if on its .write and the wait, then continue) before it hands an ask to the hold (D31, WB4)`);
+  // And the timer that answers a write nobody handed.
+  const timers = nodesOf(file).filter((n) => ts.isCallExpression(n) && calleeName(n) === 'setTimeout' && n.arguments[1] !== undefined && bare(n.arguments[1]).getText() === 'WAYBACK_WRITE_WAIT_MS');
+  checked(id);
+  if (timers.length === 0) fail(id, `${rel(file)} arms no timer of WAYBACK_WRITE_WAIT_MS, so a write no hold took waits until the answer's fifteen seconds (D31, row W10)`);
+}
+
+// ---- WB5, every name from the second Mac held to visibleTextRefusal ------------------------
+
+function wb5NamesRule() {
+  const id = 'WB5';
+  const file = p379File(WB_CLIENT, id, P379_OWNER.wayback);
+  if (file === null) return;
+  const imported = specifiersOf(file).some((s) => s.text === '@shared/visible-text');
+  const held = oneFunction(file, 'heldNameOf');
+  checked(id, 2);
+  if (!imported) fail(id, `${rel(file)} does not import @shared/visible-text (D34)`);
+  if (held === null || !descendantsOf(held).some((n) => ts.isCallExpression(n) && calleeName(n) === 'visibleTextRefusal')) fail(id, `${held === null ? rel(file) : where(file, held)}: heldNameOf does not hold a name to visibleTextRefusal, which refuses the bidi, control, line and invisible shapes sessionNameRefusal lets through (D34, row W12)`);
+  // The functions that hold: heldNameOf, and any that answer its call.
+  const holders = new Set(['heldNameOf']);
+  for (let round = 0; round < 3; round += 1) {
+    for (const n of nodesOf(file)) {
+      if (!(ts.isFunctionDeclaration(n) && n.name !== undefined)) continue;
+      if (descendantsOf(n).some((m) => ts.isCallExpression(m) && holders.has(calleeName(m) ?? ''))) holders.add(n.name.text);
+    }
+  }
+  const heldCall = (e) => {
+    const b = bare(e);
+    return b !== undefined && ts.isCallExpression(b) && holders.has(calleeName(b) ?? '');
+  };
+  // Every assignment to a pushed list keeps held rows and labels.
+  const assigns = nodesOf(file).filter((n) => ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isPropertyAccessExpression(n.left) && n.left.name.text === 'list');
+  checked(id);
+  if (assigns.length === 0) fail(id, `${rel(file)} never keeps a pushed list; the way back's list is pushed and held (D30, D34)`);
+  for (const a of assigns) {
+    const right = bare(a.right);
+    if (right.kind === ts.SyntaxKind.NullKeyword) continue;
+    let fn = a.parent;
+    while (fn !== undefined && !(ts.isFunctionDeclaration(fn) || ts.isMethodDeclaration(fn))) fn = fn.parent;
+    const local = (name) => (fn === undefined ? undefined : descendantsOf(fn).find((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === name && n.initializer !== undefined));
+    const prop = (name) => (ts.isObjectLiteralExpression(right) ? right.properties.find((p) => memberName(p) === name) : undefined);
+    const rows = prop('rows');
+    const groups = prop('groups');
+    const rowsDecl = rows !== undefined && ts.isShorthandPropertyAssignment(rows) ? local('rows') : rows !== undefined && ts.isPropertyAssignment(rows) && ts.isIdentifier(bare(rows.initializer)) ? local(bare(rows.initializer).text) : undefined;
+    const groupsDecl = groups !== undefined && ts.isShorthandPropertyAssignment(groups) ? local('groups') : groups !== undefined && ts.isPropertyAssignment(groups) && ts.isIdentifier(bare(groups.initializer)) ? local(bare(groups.initializer).text) : undefined;
+    const nameHeld = rowsDecl !== undefined && descendantsOf(rowsDecl.initializer).some((n) => ts.isPropertyAssignment(n) && memberName(n) === 'name' && heldCall(n.initializer));
+    const labelHeld =
+      groupsDecl !== undefined &&
+      descendantsOf(groupsDecl.initializer).some((n) => {
+        if (!(ts.isPropertyAssignment(n) && memberName(n) === 'label')) return false;
+        const first = (() => {
+          let e = bare(n.initializer);
+          while (e !== undefined && ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken) e = bare(e.left);
+          return e;
+        })();
+        if (heldCall(first)) return true;
+        if (first !== undefined && ts.isIdentifier(first)) {
+          const d = descendantsOf(groupsDecl.initializer).find((m) => ts.isVariableDeclaration(m) && ts.isIdentifier(m.name) && m.name.text === first.text);
+          return d?.initializer !== undefined && heldCall(d.initializer);
+        }
+        return false;
+      });
+    checked(id, 2);
+    if (!nameHeld) fail(id, `${where(file, a)}: a pushed list is kept with rows whose name is not held (rows built with name: <a holder>(…), heldNameOf or what calls it); a name from the second Mac is drawn in his window and could read as another (D34, row W12)`);
+    if (!labelHeld) fail(id, `${where(file, a)}: a pushed list is kept with group labels not held to visibleTextRefusal, the last good one kept (D34)`);
+  }
+  // A session page's name, and no other name read straight off an answer.
+  for (const n of nodesOf(file)) {
+    if (!(ts.isPropertyAssignment(n) && memberName(n) === 'name')) continue;
+    const value = bare(n.initializer);
+    if (heldCall(value)) continue;
+    if (value !== undefined && ts.isPropertyAccessExpression(value) && value.name.text === 'name') {
+      let fn = n.parent;
+      while (fn !== undefined && !(ts.isFunctionDeclaration(fn) || ts.isMethodDeclaration(fn))) fn = fn.parent;
+      const fnName = fn?.name?.getText() ?? '';
+      // waybackSessions draws the KEPT list's rows, which only the holding assignment above writes.
+      if (fnName === 'waybackSessions' && /\.list\b/.test(fn.getText())) continue;
+      checked(id);
+      fail(id, `${where(file, n)}: name is taken as ${J(value.getText())} from an answer, not through heldNameOf; every name from the second Mac is held before it leaves this module (D34, WB5)`);
+    }
+  }
+}
+
+// ---- WB7, every sentence from the second Mac written out (the fix round, lens B) -----------
+
+function wb7SentencesRule() {
+  const id = 'WB7';
+  const file = p379File(WB_CLIENT, id, P379_OWNER.wayback);
+  if (file === null) return;
+  const imported = nodesOf(file).some(
+    (n) =>
+      ts.isImportDeclaration(n) &&
+      ts.isStringLiteral(n.moduleSpecifier) &&
+      n.moduleSpecifier.text === './held-text' &&
+      n.importClause?.namedBindings !== undefined &&
+      ts.isNamedImports(n.importClause.namedBindings) &&
+      n.importClause.namedBindings.elements.some((e) => e.name.text === 'heldSentence' && e.propertyName === undefined)
+  );
+  checked(id);
+  if (!imported) fail(id, `${rel(file)} does not import heldSentence from ./held-text, Phase 378.1's one writer of a door's sentence (D34; the fix round)`);
+  const cls = nodesOf(file).find((n) => ts.isClassDeclaration(n) && n.name !== undefined && n.name.text === 'WaybackShareClient');
+  checked(id);
+  if (cls === undefined) {
+    fail(id, `${rel(file)} declares no WaybackShareClient, the client his pane draws a way-back session through (D31)`);
+    return;
+  }
+  for (const name of ['screen', 'scrollback']) {
+    const method = cls.members.find((m) => ts.isMethodDeclaration(m) && m.name !== undefined && m.name.getText() === name);
+    checked(id, 2);
+    if (method === undefined) {
+      fail(id, `${where(file, cls)}: WaybackShareClient has no ${name} method to read (D31)`);
+      continue;
+    }
+    const written = descendantsOf(method).some((n) => {
+      if (!(ts.isPropertyAssignment(n) && memberName(n) === 'sentence')) return false;
+      const value = bare(n.initializer);
+      return value !== undefined && ts.isCallExpression(value) && calleeName(value) === 'heldSentence';
+    });
+    if (!written) fail(id, `${where(file, method)}: WaybackShareClient.${name} answers with no sentence: heldSentence(…); the second Mac's sentence is the strip's whole text and is written out before it leaves (D34; the fix round, row W15)`);
+    // No arm answers the held answer as it came: a conditional whose arm is the bare answer the hold test read.
+    const raw = descendantsOf(method).find((n) => ts.isConditionalExpression(n) && [n.whenTrue, n.whenFalse].some((arm) => { const b = bare(arm); return b !== undefined && ts.isIdentifier(b) && b.text === 'raw'; }));
+    if (raw !== undefined) fail(id, `${where(file, raw)}: WaybackShareClient.${name} answers the second Mac's answer as it came (raw); its sentence is written out first (D34; the fix round)`);
+  }
+}
+
+// ---- WB6, the way back is handed the very facts and writes the door is ---------------------
+
+function wb6SameObjectsRule() {
+  const id = 'WB6';
+  const file = p379File(WB_CAPABILITIES, id, P379_OWNER.wiring);
+  if (file === null) return;
+  const starts = callsOf(file).filter((c) => calleeName(c) === 'startWaybackDoors');
+  const hosts = nodesOf(file).filter((n) => ts.isNewExpression(n) && n.expression.getText() === 'PocketHost');
+  checked(id, 2);
+  if (starts.length !== 1) fail(id, `${rel(file)} calls startWaybackDoors( ${String(starts.length)} time(s); once (D30, WB6)`);
+  if (hosts.length !== 1) fail(id, `${rel(file)} makes ${String(hosts.length)} PocketHost(s); one (WB6)`);
+  if (starts.length !== 1 || hosts.length !== 1) return;
+  const valueOf = (obj, name) => {
+    const p = obj.properties.find((m) => memberName(m) === name);
+    if (p === undefined) return null;
+    if (ts.isShorthandPropertyAssignment(p)) return p.name.text;
+    if (ts.isPropertyAssignment(p) && ts.isIdentifier(bare(p.initializer))) return bare(p.initializer).text;
+    return `<${squash(p.getText()).slice(0, 40)}>`;
+  };
+  const wbArg = bare(starts[0].arguments[0]);
+  const hostArg = bare(hosts[0].arguments?.[0]);
+  checked(id);
+  if (wbArg === undefined || !ts.isObjectLiteralExpression(wbArg) || hostArg === undefined || !ts.isObjectLiteralExpression(hostArg)) {
+    fail(id, `${rel(file)}: startWaybackDoors( or new PocketHost( is not handed an object literal this rule can read (WB6)`);
+    return;
+  }
+  for (const name of ['facts', 'writes']) {
+    const a = valueOf(wbArg, name);
+    const b = valueOf(hostArg, name);
+    checked(id);
+    if (a === null || b === null || a !== b || a.startsWith('<')) fail(id, `${where(file, starts[0])}: the way back is handed ${name} ${J(a)} where the door's host is handed ${J(b)}; it is handed THE VERY object the door is, one name, so Phase 377's limits hold on the second Mac by the same code and the same facts (D30, WB6)`);
+    else {
+      const decls = nodesOf(file).filter((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === a);
+      const list = decls[0]?.parent;
+      const assigned = nodesOf(file).filter((n) => ts.isBinaryExpression(n) && n.operatorToken.kind >= ts.SyntaxKind.FirstAssignment && n.operatorToken.kind <= ts.SyntaxKind.LastAssignment && ts.isIdentifier(bare(n.left)) && bare(n.left).text === a);
+      checked(id, 2);
+      if (decls.length !== 1 || list === undefined || !ts.isVariableDeclarationList(list) || (list.flags & ts.NodeFlags.Const) === 0) fail(id, `${rel(file)} declares ${a} ${String(decls.length)} time(s)${decls.length === 1 ? ', not as a const' : ''}; once, as a const, so both are handed one object (WB6)`);
+      if (assigned.length > 0) fail(id, `${where(file, assigned[0])}: ${a} is assigned again, so the door and the way back could be handed two objects (WB6)`);
+    }
+  }
+  checked(id);
+  if (wbArg.properties.some((p) => ts.isSpreadAssignment(p))) fail(id, `${where(file, starts[0])}: startWaybackDoors( is spread an object; it is handed the facts and the writes by name (WB6)`);
+}
+
+/** PR1 to WB7, each the one function that reads it. */
+const P379_RULE_RUNS = [
+  ['PR1', pr1TableRule], ['PR2', pr2ServedRule], ['PR3', pr3HandlerRule], ['PR4', pr4DispatchRule], ['PR5', pr5ListenerRule],
+  ['PR6', pr6KeepRule], ['PR7', pr7InviteRule], ['PR8', pr8HoldRule], ['PR9', pr9KeysRule], ['PR10', pr10SignRule],
+  ['WB1', wb1HandlerRule], ['WB2', wb2RoutesRule], ['WB3', wb3ListenRule], ['WB4', wb4WaitRule], ['WB5', wb5NamesRule], ['WB6', wb6SameObjectsRule], ['WB7', wb7SentencesRule]
+];
+
+/** PR1 to WB7, then a red for any rule that checked nothing. */
+async function p379Rules() {
+  for (const [id, run] of P379_RULE_RUNS) {
+    try {
+      await run();
+    } catch (err) {
+      fail(id, `the rule could not be read: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+  for (const id of P379_RULE_IDS) if (checks.get(id) === 0 && failures.get(id).length === 0) fail(id, 'the rule checked nothing, so it proves nothing (build/p379/SPEC.md §9.2)');
+}
+
+/**
+ * EACH PR AND WB RULE'S OWN SELF-TEST (build/p379/SPEC.md §9.2: "asked again
+ * over an in-memory copy with its rule broken, red on its own id beside an
+ * unedited control"). Phase 378's shape: each plant breaks one clause through
+ * {@link OVERLAY}, the rule runs again over the broken source, and it must go
+ * red on a finding of its own; a plant whose text is not in its file exactly
+ * once is red under its rule. Beside them, each rule's CONTROL plants a comment
+ * in a file the rule reads and must stay GREEN. ablation:p313 breaks the same
+ * clauses on disk and sets P313_NO_SELF_TEST=1 there.
+ */
+const P379_SELF_TESTS = [
+  { rule: 'PR1', what: 'a fifth peer route, push', file: NS_TABLE, from: "  { id: 'answer', method: 'POST', path: '/v1/answer' }\n]);", to: "  { id: 'answer', method: 'POST', path: '/v1/answer' },\n  { id: 'push' as never, method: 'POST', path: '/v1/push' }\n]);" },
+  { rule: 'PR1', what: 'the peer match by prefix', file: NS_TABLE, from: '  for (const route of POCKET_PEER_ROUTES) {\n    if (route.method === method && route.path === pathname) return route;', to: '  for (const route of POCKET_PEER_ROUTES) {\n    if (route.method === method && pathname.startsWith(route.path)) return route;' },
+  { rule: 'PR1', control: true, what: 'a comment above the peer table', file: NS_TABLE, from: 'export const POCKET_PEER_ROUTES: readonly PocketPeerRoute[] = Object.freeze([', to: '// a control comment\nexport const POCKET_PEER_ROUTES: readonly PocketPeerRoute[] = Object.freeze([' },
+  { rule: 'PR2', what: 'a phone given the peer routes', file: DS_SCOPE, from: '  if (scope === undefined) return NO_PEER_ROUTES;', to: '  if (scope === undefined) return POCKET_PEER_ROUTE_IDS;' },
+  { rule: 'PR2', what: 'a scope reaching every peer route whatever it stores', file: DS_SCOPE, from: '  return Object.freeze(POCKET_PEER_ROUTE_IDS.filter((id) => isOrchestratorRoute(id) && stored.includes(id)));', to: '  return stored.length > 0 ? POCKET_PEER_ROUTE_IDS : NO_PEER_ROUTES;' },
+  { rule: 'PR2', control: true, what: 'a comment in peerRoutesForDevice', file: DS_SCOPE, from: '  if (scope === undefined) return NO_PEER_ROUTES;', to: '  // a control comment\n  if (scope === undefined) return NO_PEER_ROUTES;' },
+  { rule: 'PR3', what: 'the device’s peer routes not asked before the port', file: PR_PEER_SERVER, from: "    if (!reaches(device, request.route)) return refuse('route');\n", to: '' },
+  { rule: 'PR3', what: 'an await before the answer’s return', file: PR_PEER_SERVER, from: "    if (closing()) return refuse('shutdown');\n    // Nothing to answer", to: "    if (closing()) return refuse('shutdown');\n    await Promise.resolve();\n    // Nothing to answer" },
+  { rule: 'PR3', what: 'refusal 7 without the still-paired ask', file: PR_PEER_SERVER, from: "    if (!deps.stillPaired(verifiedPhone)) return refuse('unpaired');\n", to: '' },
+  { rule: 'PR3', what: 'an answered propose refused by refusal 7', file: PR_PEER_SERVER, from: "    if (request.method === 'POST' && answer !== null && answer !== undefined) return { status: 200, body: JSON.stringify(answer), acted: true };\n", to: '' },
+  { rule: 'PR3', control: true, what: 'a comment in the peer handler', file: PR_PEER_SERVER, from: "    if (!deps.peerServed(request.route)) return refuse('route');\n    // REFUSAL 6.", to: "    if (!deps.peerServed(request.route)) return refuse('route');\n    // a control comment\n    // REFUSAL 6." },
+  { rule: 'PR4', what: 'peer requests handed to the phone’s handler', file: AR_IPC, from: '(isDoorPeerRequest(request) ? peer(request, door) : pocket(request, door))', to: '(isDoorPeerRequest(request) ? pocket(request, door) : pocket(request, door))' },
+  { rule: 'PR4', what: 'the dispatch deciding by the method, not the table', file: AR_IPC, from: '(isDoorPeerRequest(request) ? peer(request, door) : pocket(request, door))', to: "(request.method === 'POST' ? peer(request, door) : pocket(request, door))" },
+  { rule: 'PR4', control: true, what: 'a comment above the dispatch', file: AR_IPC, from: '    this.handler = (request, door) =>', to: '    // a control comment\n    this.handler = (request, door) =>' },
+  { rule: 'PR5', what: 'a peer route forwarded with no set posted', file: AR_LISTENER, from: '        peerServed = [...(message.peer ?? [])];', to: '        peerServed = [...(message.peer ?? POCKET_PEER_ROUTE_IDS)];' },
+  { rule: 'PR5', what: 'a peer POST capped as a read', file: AR_LISTENER, from: '    return route.reads ? POCKET_READ_BODY_CAP_BYTES : POCKET_PEER_BODY_CAPS[route.id as keyof typeof POCKET_PEER_BODY_CAPS];', to: '    return POCKET_READ_BODY_CAP_BYTES;' },
+  { rule: 'PR5', what: 'a peer POST read as a read, so never cut', file: AR_LISTENER, from: "reads: peer.method === 'GET', windowOnly: false, signed: true", to: 'reads: true, windowOnly: false, signed: true' },
+  { rule: 'PR5', control: true, what: 'a comment above the peer row', file: AR_LISTENER, from: "  return { peer, id: peer.id, method: peer.method, path: peer.path, reads: peer.method === 'GET', windowOnly: false, signed: true };", to: "  // a control comment\n  return { peer, id: peer.id, method: peer.method, path: peer.path, reads: peer.method === 'GET', windowOnly: false, signed: true };" },
+  { rule: 'PR6', what: 'a lowering that drops the peer routes', file: DS_SCOPE, from: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id))),', to: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id))),' },
+  { rule: 'PR6', what: 'a raise that drops the peer routes', file: DS_SCOPE, from: "    routes: withKeptPeerRoutes(scopeRoutesFor('read-write'), scope),", to: "    routes: scopeRoutesFor('read-write')," },
+  { rule: 'PR6', control: true, what: 'a comment in loweredScopeOf', file: DS_SCOPE, from: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id))),', to: '    // a control comment\n    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id))),' },
+  { rule: 'PR7', what: 'an Orchestrator invite with the read list alone', file: DS_SCOPE, from: "    flavor === 'orchestrator' ? [...POCKET_LEVEL_ROUTES[level], ...POCKET_ORCHESTRATOR_ROUTES] : POCKET_LEVEL_ROUTES[level];", to: '    POCKET_LEVEL_ROUTES[level];' },
+  { rule: 'PR7', what: 'the draft composing its routes past the one composer', file: SP_INVITES, from: "      routes: scopeRoutesFor('read', flavor),", to: "      routes: flavor === 'orchestrator' ? [...scopeRoutesFor('read'), 'answer', 'hold', 'propose', 'pull'].sort() as never : scopeRoutesFor('read')," },
+  { rule: 'PR7', control: true, what: 'a comment in the draft', file: SP_INVITES, from: "      routes: scopeRoutesFor('read', flavor),", to: "      // a control comment\n      routes: scopeRoutesFor('read', flavor)," },
+  { rule: 'PR8', what: 'a hold of 16 s', file: PR_LIMITS, from: 'export const PEER_HOLD_MS = 12_000;', to: 'export const PEER_HOLD_MS = 16_000;' },
+  { rule: 'PR8', what: 'a hold that never ends on closing', file: PR_PEER_SERVER, from: '      if (closing()) {\n        resolve(null);\n        return;\n      }\n', to: '' },
+  { rule: 'PR8', control: true, what: 'a comment above the hold', file: PR_LIMITS, from: 'export const PEER_HOLD_MS = 12_000;', to: '// a control comment\nexport const PEER_HOLD_MS = 12_000;' },
+  { rule: 'PR9', what: 'the door importing the keys module', file: PR_PEER_SERVER, from: "import { PEER_HOLD_MS } from './door/limits';", to: "import { PEER_HOLD_MS } from './door/limits';\nimport { releaseFor } from '../sharing/keys';\nvoid releaseFor;" },
+  { rule: 'PR9', what: 'the port typed with a key', file: PR_PEER_SERVER, from: '  hold(device: PocketPhoneFields, query: URLSearchParams, closing: () => boolean): Promise<unknown | null>;', to: '  hold(device: PocketPhoneFields, query: URLSearchParams, closing: () => boolean): Promise<{ keys: { values: Record<string, string> } } | null>;' },
+  { rule: 'PR9', control: true, what: 'a comment in the port', file: PR_PEER_SERVER, from: '  deviceRemoved(deviceId: string): void;\n}', to: '  // a control comment\n  deviceRemoved(deviceId: string): void;\n}' },
+  { rule: 'PR10', what: 'the forward binding on the way back', file: AR_IPC, from: 'binding: pairingBindingOf(identity.exchangePrivate, row.exchangeKey, row.exchangeKey, identity.exchangePublic)', to: 'binding: pairingBindingOf(identity.exchangePrivate, row.exchangeKey, identity.exchangePublic, row.exchangeKey)' },
+  { rule: 'PR10', what: 'a second reader of the door’s signing key', file: AR_IPC, from: '  doorExchangeKey(): string | null {', to: '  doorSignKeyForTests(): unknown {\n    return this.identity?.signPrivate ?? null;\n  }\n\n  doorExchangeKey(): string | null {' },
+  { rule: 'PR10', control: true, what: 'a comment in signWayback', file: AR_IPC, from: '        // THE REVERSE BINDING: the device\'s exchange key first in the salt.\n', to: '        // a control comment\n        // THE REVERSE BINDING: the device\'s exchange key first in the salt.\n' },
+  { rule: 'WB1', what: 'the way back’s pairing window open', file: WB_DOOR, from: '      pairingWindowOpen: () => false,', to: '      pairingWindowOpen: () => true,' },
+  { rule: 'WB1', what: 'the way back’s writes not scoped', file: WB_DOOR, from: '            writes: scopedPocketWrites(this.s.writes, sees),', to: '            writes: this.s.writes,' },
+  { rule: 'WB1', control: true, what: 'a comment above the shipping handler', file: WB_DOOR, from: '    this.handle = createPocketHandler({', to: '    // a control comment\n    this.handle = createPocketHandler({' },
+  { rule: 'WB2', what: 'a pair ask let through', file: WB_DOOR, from: "  'scrollback',\n  'choose',", to: "  'scrollback',\n  'pair',\n  'choose'," },
+  { rule: 'WB2', what: 'the seven asked after the door’s bounds', file: WB_DOOR, from: "    if (typeof route !== 'string' || !(WAYBACK_ROUTES as readonly string[]).includes(route)) {", to: "    if (typeof route !== 'string') {" },
+  { rule: 'WB2', control: true, what: 'a comment above the seven', file: WB_DOOR, from: "    if (typeof route !== 'string' || !(WAYBACK_ROUTES as readonly string[]).includes(route)) {", to: "    // a control comment\n    if (typeof route !== 'string' || !(WAYBACK_ROUTES as readonly string[]).includes(route)) {" },
+  { rule: 'WB3', what: 'a listen in the way-back door', file: WB_DOOR, from: 'export function startWaybackDoors(deps: WaybackDoorDeps): void {', to: "export function startWaybackDoors(deps: WaybackDoorDeps): void {\n  (deps as unknown as { server: { listen(port: number, host: string): void } }).server.listen(0, '127.0.0.1');" },
+  { rule: 'WB3', control: true, what: 'a comment above the doors’ start', file: WB_DOOR, from: 'export function startWaybackDoors(deps: WaybackDoorDeps): void {', to: '// a control comment\nexport function startWaybackDoors(deps: WaybackDoorDeps): void {' },
+  { rule: 'WB4', what: 'no wait bound at the hand-over', file: WB_CLIENT, from: '    if (item.write && t - item.at > WAYBACK_WRITE_WAIT_MS) {\n      item.settle(NOT_SENT);\n      continue;\n    }\n', to: '' },
+  { rule: 'WB4', what: 'a wait of ten seconds', file: WB_CLIENT, from: 'export const WAYBACK_WRITE_WAIT_MS = 1_000;', to: 'export const WAYBACK_WRITE_WAIT_MS = 10_000;' },
+  { rule: 'WB4', control: true, what: 'a comment above the wait', file: WB_CLIENT, from: 'export const WAYBACK_WRITE_WAIT_MS = 1_000;', to: '// a control comment\nexport const WAYBACK_WRITE_WAIT_MS = 1_000;' },
+  { rule: 'WB5', what: 'a raw name passed on', file: WB_CLIENT, from: '  const rows = raw.rows.map((row) => ({ ...row, name: sessionNameOf(row.name) }));', to: '  const rows = raw.rows.map((row) => ({ ...row, name: row.name }));' },
+  { rule: 'WB5', what: 'a name held to nothing but a trim', file: WB_CLIENT, from: '  return cut.length > 0 && visibleTextRefusal(cut) === null ? cut : null;', to: '  return cut.length > 0 ? cut : null;' },
+  { rule: 'WB5', control: true, what: 'a comment in heldNameOf', file: WB_CLIENT, from: '  return cut.length > 0 && visibleTextRefusal(cut) === null ? cut : null;', to: '  // a control comment\n  return cut.length > 0 && visibleTextRefusal(cut) === null ? cut : null;' },
+  { rule: 'WB6', what: 'fresh facts handed to the way back', file: WB_CAPABILITIES, from: '  startWaybackDoors({ facts, writes: pocketWrites });', to: '  startWaybackDoors({ facts: withoutSharedFacts(facts), writes: pocketWrites });' },
+  { rule: 'WB6', what: 'other writes handed to the way back', file: WB_CAPABILITIES, from: '  startWaybackDoors({ facts, writes: pocketWrites });', to: '  startWaybackDoors({ facts, writes: { ...pocketWrites } });' },
+  { rule: 'WB6', what: 'the facts declared with let', file: WB_CAPABILITIES, from: '  const facts = withoutSharedFacts(createPocketFacts({', to: '  let facts = withoutSharedFacts(createPocketFacts({' },
+  { rule: 'WB6', what: 'the facts assigned again before the way back starts', file: WB_CAPABILITIES, from: '  startWaybackDoors({ facts, writes: pocketWrites });', to: '  facts = withoutSharedFacts(facts);\n  startWaybackDoors({ facts, writes: pocketWrites });' },
+  { rule: 'WB6', control: true, what: 'a comment above the way back’s start', file: WB_CAPABILITIES, from: '  startWaybackDoors({ facts, writes: pocketWrites });', to: '  // a control comment\n  startWaybackDoors({ facts, writes: pocketWrites });' },
+  { rule: 'WB7', what: 'a raw screen passed on', file: WB_CLIENT, from: '        return screenAnswerHolds(raw) ? { ...raw, sentence: heldSentence(raw.sentence) } : null;', to: '        return screenAnswerHolds(raw) ? raw : null;' },
+  { rule: 'WB7', what: 'a raw page passed on', file: WB_CLIENT, from: '    return scrollbackAnswerHolds(raw) ? { ...raw, sentence: heldSentence(raw.sentence) } : null;', to: '    return scrollbackAnswerHolds(raw) ? raw : null;' },
+  { rule: 'WB7', control: true, what: 'a comment in scrollback', file: WB_CLIENT, from: "    // A page refused says the second Mac's sentence in the strip, written out (WB7).", to: "    // a control comment\n    // A page refused says the second Mac's sentence in the strip, written out (WB7)." }
+];
+
+/** What the Phase 379 self-test proved, printed above the rule table. */
+const p379SelfTestLines = [];
+
+async function p379SelfTest() {
+  if (process.env['P313_NO_SELF_TEST'] === '1') {
+    p379SelfTestLines.push('self-test skipped: P313_NO_SELF_TEST=1, which ablation:p313 sets for the read gate inside its clone');
+    return;
+  }
+  const runs = new Map(P379_RULE_RUNS);
+  const covered = new Set();
+  const controlled = new Set();
+  for (const plant of P379_SELF_TESTS) {
+    const run = runs.get(plant.rule);
+    checked(plant.rule);
+    const text = existsSync(plant.file) ? readFileSync(plant.file, 'utf8') : null;
+    const count = text === null ? 0 : text.split(plant.from).length - 1;
+    if (run === undefined || count !== 1) {
+      fail(plant.rule, `the self-test's ${plant.control === true ? 'control' : 'plant'} "${plant.what}" found its text ${String(count)} time(s) in ${rel(plant.file)}; it names it exactly once. Re-point it at the clause it reads, or ${plant.rule}'s Phase 379 self-test proves nothing (build/p379/SPEC.md §9.2)`);
+      continue;
+    }
+    const keptFailures = new Map([...failures].map(([k, v]) => [k, [...v]]));
+    const keptChecks = new Map(checks);
+    OVERLAY.set(plant.file, text.replace(plant.from, () => plant.to));
+    overlayParsed.clear();
+    let threw = null;
+    try {
+      await run();
+    } catch (err) {
+      threw = err instanceof Error ? err.message : String(err);
+    }
+    const own = failures.get(plant.rule).slice(keptFailures.get(plant.rule).length);
+    const counted = own.filter((f) => !P348_NOT_A_FINDING.test(f));
+    OVERLAY.clear();
+    overlayParsed.clear();
+    for (const [k, v] of keptFailures) failures.set(k, v);
+    for (const [k, v] of keptChecks) checks.set(k, v);
+    checked(plant.rule);
+    if (plant.control === true) {
+      controlled.add(plant.rule);
+      if (threw !== null || own.length > 0) fail(plant.rule, `the self-test's control planted ${plant.what} in ${rel(plant.file)}, which breaks no clause, and ${plant.rule} went red (${(threw ?? own[0]).slice(0, 120)}); a rule reads its clause, never the bytes around it (build/p379/SPEC.md §9.2)`);
+      else p379SelfTestLines.push(`self-test ${plant.rule}: control, ${plant.what} → green, as it must be`);
+      continue;
+    }
+    covered.add(plant.rule);
+    if (threw !== null) {
+      fail(plant.rule, `the self-test planted ${plant.what} in ${rel(plant.file)} and ${plant.rule} threw (${threw.slice(0, 120)}) rather than reading it; a rule answers a broken source with a finding (build/p379/SPEC.md §9.2)`);
+    } else if (counted.length === 0) {
+      fail(plant.rule, `the self-test planted ${plant.what} in ${rel(plant.file)} and ${plant.rule} stayed green, so it cannot see the clause it exists for (build/p379/SPEC.md §9.2)`);
+    } else {
+      p379SelfTestLines.push(`self-test ${plant.rule}: ${plant.what} → red, as it must be (${counted[0].slice(0, 90)}${counted[0].length > 90 ? '…' : ''})`);
+    }
+  }
+  for (const id of P379_RULE_IDS) {
+    if (!covered.has(id)) fail(id, `the Phase 379 self-test plants nothing under ${id}; every PR and WB rule is shown red on its own clause (build/p379/SPEC.md §9.2)`);
+    if (!controlled.has(id)) fail(id, `the Phase 379 self-test plants no control under ${id}; every PR and WB rule is shown green beside an unedited control (build/p379/SPEC.md §9.2)`);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // The run
 // ---------------------------------------------------------------------------
 
@@ -22900,7 +24259,12 @@ const PHASES = [
   // §8.2). Five of its rules drive functions in memory, so it is awaited.
   ['a Mac joins a shared project by a link', p378Rules, 'SP1'],
   // Then each SP rule is shown red on its own clause, beside a control.
-  ['the Phase 378 self-test', p378SelfTest, 'SP1']
+  ['the Phase 378 self-test', p378SelfTest, 'SP1'],
+  // PHASE 379, a Mac that joined as an orchestrator (build/p379/SPEC.md §9.2).
+  // Four of its rules drive functions in memory, so it is awaited.
+  ['a Mac that joined as an orchestrator', p379Rules, 'PR1'],
+  // Then each PR and WB rule is shown red on its own clause, beside a control.
+  ['the Phase 379 self-test', p379SelfTest, 'PR1']
 ];
 
 for (const [name, run, onError] of PHASES) {
@@ -22911,7 +24275,7 @@ for (const [name, run, onError] of PHASES) {
   }
 }
 
-for (const line of [...p348SelfTestLines, ...p349SelfTestLines, ...p350SelfTestLines, ...p377SelfTestLines, ...p378SelfTestLines]) process.stdout.write(`  ${line}\n`);
+for (const line of [...p348SelfTestLines, ...p349SelfTestLines, ...p350SelfTestLines, ...p377SelfTestLines, ...p378SelfTestLines, ...p379SelfTestLines]) process.stdout.write(`  ${line}\n`);
 let red = 0;
 let total = 0;
 for (const [id, owner, title] of RULES) {

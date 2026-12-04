@@ -23,6 +23,13 @@
  * already admitted in a comment. DESIGN-SPEC S15 says nothing is ever stacked
  * on the sheet, and this was the one thing that still was.
  *
+ * PHASE 379 — TWO PRESSES ON ONE TOAST (build/p379/SPEC.md D28). An
+ * Orchestrator Mac's join notice carries `Send keys` and `Remove`. The store's
+ * `actions` are drawn after the one `action`, in order, at most two, each the
+ * same text button that runs its press and dismisses the toast. The one
+ * `action` is drawn exactly as before, so every notice that asks for no
+ * `actions` draws the same element in the same place.
+ *
  * So while the sheet is open the stack is PORTALLED into a strip the sheet
  * renders itself, `[data-sm="toast-outlet"]`, which sits between the scroller
  * and the footer as a `flex: 0 0 auto` row. The strip takes its height from the
@@ -60,6 +67,8 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { useApp } from '../state/store';
+import { TOAST_ACTIONS_MAX } from '../state/notices-slice';
+import type { Toast } from '../state/notices-slice';
 import { Codicon } from '../icons';
 
 /* Codicon ids per toast kind (round 1 — codicons carry all UI chrome). */
@@ -75,6 +84,58 @@ const ICONS = {
  * the strip or watches for it.
  */
 const OUTLET = '[data-sm="toast-outlet"]';
+
+/**
+ * The presses a toast draws, in order: its one `action` as it always was, then
+ * its `actions` (Phase 379, D28), at most {@link TOAST_ACTIONS_MAX}. Pure, so
+ * the order and the cap are held by a test rather than read off a render.
+ */
+export function toastPresses(toast: Pick<Toast, 'action' | 'actions'>): { label: string; run: () => void }[] {
+  const presses: { label: string; run: () => void }[] = [];
+  if (toast.action) presses.push(toast.action);
+  for (const press of (toast.actions ?? []).slice(0, TOAST_ACTIONS_MAX)) presses.push(press);
+  return presses;
+}
+
+/**
+ * One toast as drawn: its icon, its text, each press as a text button that
+ * runs and then dismisses, and the × a sticky one carries. A view of its props
+ * alone, so the tests render it with no store.
+ */
+export function ToastRow({ toast, dismiss }: { toast: Toast; dismiss: (id: number) => void }): React.JSX.Element {
+  const sticky = toast.sticky ?? toast.kind === 'error';
+  return (
+    <div className={`toast${sticky ? ' toast-sticky' : ''}`}>
+      <span className={`toast-icon ${toast.kind}`}>
+        <Codicon name={ICONS[toast.kind]} size="lg" />
+      </span>
+      <span className="toast-text">{toast.text}</span>
+      {toastPresses(toast).map((press, i) => (
+        <button
+          key={`${String(i)}:${press.label}`}
+          type="button"
+          className="btn-text"
+          onClick={() => {
+            press.run();
+            dismiss(toast.id);
+          }}
+        >
+          {press.label}
+        </button>
+      ))}
+      {sticky ? (
+        <button
+          type="button"
+          className="icon-btn"
+          aria-label="Dismiss"
+          onClick={() => dismiss(toast.id)}
+        >
+          <Codicon name="close" size="md" />
+        </button>
+      ) : null}
+    </div>
+  );
+}
 
 export function Toasts(): React.JSX.Element | null {
   const toasts = useApp((s) => s.toasts);
@@ -131,39 +192,9 @@ export function Toasts(): React.JSX.Element | null {
       {hidden > 0 ? (
         <div className="toast-overflow num">+{hidden} more</div>
       ) : null}
-      {visible.map((toast) => {
-        const sticky = toast.sticky ?? toast.kind === 'error';
-        return (
-          <div key={toast.id} className={`toast${sticky ? ' toast-sticky' : ''}`}>
-            <span className={`toast-icon ${toast.kind}`}>
-              <Codicon name={ICONS[toast.kind]} size="lg" />
-            </span>
-            <span className="toast-text">{toast.text}</span>
-            {toast.action ? (
-              <button
-                type="button"
-                className="btn-text"
-                onClick={() => {
-                  toast.action?.run();
-                  dismissToast(toast.id);
-                }}
-              >
-                {toast.action.label}
-              </button>
-            ) : null}
-            {sticky ? (
-              <button
-                type="button"
-                className="icon-btn"
-                aria-label="Dismiss"
-                onClick={() => dismissToast(toast.id)}
-              >
-                <Codicon name="close" size="md" />
-              </button>
-            ) : null}
-          </div>
-        );
-      })}
+      {visible.map((toast) => (
+        <ToastRow key={toast.id} toast={toast} dismiss={dismissToast} />
+      ))}
     </div>
   );
 

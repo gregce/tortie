@@ -35,6 +35,7 @@ export {
   armableResumeArgv,
   restoreRecordOf,
   restoreSessionInTmux,
+  setRestoreBuilderKeys,
   DECLINE_UNWRAP_FAILED,
   type ArmableResume,
   type ArmableResumeOptions,

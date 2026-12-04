@@ -297,6 +297,40 @@
  * signing key in a PHONE window with a fresh client key, is refused there and
  * stays held at Read (IN12, lens 2's ESC1).
  *
+ * PHASE 379 LETS A MAC JOIN AS AN ORCHESTRATOR (build/p379/SPEC.md §9.7). The
+ * door's handler is now the host's ONE dispatch (D11): a request of the peer
+ * table (`hold`, `pull`, `propose`, `answer`) to the SHIPPING
+ * `createPeerHandler`, every other request to the phone's handler, unchanged;
+ * the door process forwards a peer route only while its posted peer set names
+ * it, and none is posted before the OR arms, so every arm above reads as it
+ * did. The port is the SHIPPING `createPeerDoor` over two REAL hubs
+ * (`src/main/sharing/hub.ts`, a bare repository each in this client's scratch,
+ * every git call reading no person's or system's config), made-up releases and
+ * the SHIPPING way-back client; its hold ends at 1.5 s through this client's
+ * door, whose own bound is HOSTILE_ANSWER_MS, and at the production
+ * `PEER_HOLD_MS` against main's own handler in OR6. The OR arms: four Macs
+ * join, three by Orchestrator links and one by a Sessions link, and their
+ * stored routes say which (OR0); a phone asks the four peer routes while an
+ * Orchestrator Mac holds, each 404, the port never asked and the phone's own
+ * answers unmoved but their clock (OR1); the Sessions Mac's four, each 404
+ * (OR2); an Orchestrator Mac of folder one holds, pulls and takes, folder
+ * one's hub alone and its own release alone (OR3); a held key, a stage and a
+ * free not its own, a note to nobody, a member named in the op, a body over
+ * 4,096 and a git pack, each refused as D4 and D5 say with no commit (OR4); an
+ * answer naming an ask never sent dropped while the real ask waits, then
+ * settled by its own id, a body over 1 MiB cut at the door, and a Sessions
+ * Mac's answer 404 (OR5); a hold with nothing new answered at 12 s with the
+ * tip and nothing else, and a parked hold answered at once when an ask is
+ * queued (OR6); the same propose write id twice, one commit and the same
+ * answer (OR7); the way-back door driven in-process by a hostile signer,
+ * `pair`, `start`, another project's session, a shell, a Codex session, each
+ * write at Read, a page past 64 rows, a forged key and the FORWARD binding,
+ * each refused while the in-scope read answers, nothing handed to a verb
+ * (OR8, 377's SD arms in reverse, its asks signed HERE under the reverse
+ * binding spelled here); and a second Orchestrator device's hold, never the
+ * first's release and its own once it has one (OR9). A failure to load or run
+ * them is one arm, `OR!`, so the arms after this block still run.
+ *
  * It prints one line, `P313_HOSTILE:{...}`, which the runner beside it reads.
  */
 
@@ -312,7 +346,7 @@ import {
   sign as signWith,
   type KeyObject
 } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { connect as netConnect, type Socket } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -320,6 +354,7 @@ import { join } from 'node:path';
 import { connect as tlsConnect, type TLSSocket } from 'node:tls';
 
 import type { DoorListenerHandle } from '../../src/main/pocket/door/listener.js';
+import type { DoorAdmission, DoorAnswer, DoorForwarded, DoorPeerRequest } from '../../src/main/pocket/bind.js';
 import type {
   PocketChooseInput,
   PocketEndOutcome,
@@ -381,6 +416,9 @@ const { inProcessDoor } = await import('../../src/main/pocket/door/in-process.js
 const { createPocketHandler } = await import('../../src/main/pocket/server.js');
 const { createPocketWriteHandler } = await import('../../src/main/pocket/writes.js');
 const { POCKET_READ_BODY_CAP_BYTES } = await import('../../src/main/pocket/door/wire.js');
+// PHASE 379 (build/p379/SPEC.md D11): the ONE dispatch on the route id the host composes, read from the
+// shipping wire module, so a peer request reaches the peer handler and every other request the phone's.
+const { isDoorPeerRequest } = (await import('../../src/main/pocket/door/wire.js')) as { isDoorPeerRequest?: (request: DoorForwarded) => request is DoorPeerRequest };
 const { POCKET_PAIR_BODY_CAP_BYTES } = await import('../../src/main/pocket/door/limits.js');
 const { POCKET_ROUTES, createPocketRoutes, pocketRouteIds, readTurnRange } = await import('../../src/main/pocket/routes.js');
 // PHASE 333.12: the SHIPPING allowed and served sets (build/p33312/SPEC.md §6.2).
@@ -1843,11 +1881,24 @@ try {
     seal: (text: string) => text,
     open: (blob: unknown) => (typeof blob === 'string' ? blob : null)
   };
+  /**
+   * PHASE 379 (build/p379/SPEC.md D11, §9.7): the peer handler, composed by the
+   * OR arms over the SHIPPING `createPeerHandler` and handed in here, null until
+   * then. The door process forwards a peer route only while its posted peer set
+   * names it, and none is posted before the OR arms, so every arm above them
+   * reads exactly as it did.
+   */
+  let peerHandle: ((request: DoorPeerRequest, door: DoorAdmission) => Promise<DoorAnswer>) | null = null;
   const doorInput = {
-    handle: ((request, door) => {
+    // THE HOST'S ONE DISPATCH (D11), as `ipc.ts` composes it: a peer request to
+    // the peer handler, every other request to the phone's handler, unchanged.
+    handle: (request: DoorForwarded, door: DoorAdmission): Promise<DoorAnswer> => {
       mainRequests += 1;
-      return handle(request, door);
-    }) as typeof handle,
+      if (typeof isDoorPeerRequest === 'function' && isDoorPeerRequest(request)) {
+        return peerHandle === null ? Promise.resolve({ status: 404, body: null }) : peerHandle(request, door);
+      }
+      return handle(request as Parameters<typeof handle>[0], door);
+    },
     publicHost: { name: NAME, port: PUBLIC_PORT },
     pins: [],
     windowOpen: false,
@@ -5318,6 +5369,492 @@ try {
       listed = listedBefore;
       macSends = sendsBefore;
       await serveNow(servedBefore);
+    }
+
+    // -----------------------------------------------------------------------
+    // PHASE 379 (build/p379/SPEC.md §9.7): THE PEER TABLE AND THE WAY BACK.
+    // A Mac that joined by an ORCHESTRATOR link speaks to this door with four
+    // routes of a table of their own (`hold`, `pull`, `propose`, `answer`),
+    // answered by the SHIPPING `createPeerHandler` over the SHIPPING
+    // `createPeerDoor`, whose hubs are REAL hubs (`src/main/sharing/hub.ts`, a
+    // bare repository each in this client's scratch, git read with no person's
+    // or system's config) and whose asks are the SHIPPING way-back client's.
+    // Each Mac is a client made here, its presentation sealed under the share
+    // infos spelled above. The way back runs the SHIPPING way-back door
+    // in-process over a join written here, its asks signed HERE as his door
+    // signs them, under the reverse binding spelled here. Every arm is graded
+    // on the bytes the door answered AND on what the hubs, the recorders and
+    // the door's own counters then hold.
+    // -----------------------------------------------------------------------
+    {
+      const J = JSON.stringify;
+      const OR_P1 = '/p379/orch-one';
+      const OR_P2 = '/p379/orch-two';
+      const OR_CLONE = '/p379/orch-clone';
+      const OR_JOIN = '0379037903790379';
+      const sha256 = (text: string): string => createHash('sha256').update(text, 'utf8').digest('hex');
+      /** D5 and D1, spelled HERE: a member is the first 12 hex of sha256 over its info and its signing key; a hub the first 32 of its folder's. */
+      const memberHere = (signingKey: string): string => sha256(`tortie-share-member-v1\n${signingKey}`).slice(0, 12);
+      const shareIdHere = (folder: string): string => sha256(`tortie-share-hub-v1\n${folder}`).slice(0, 32);
+      const writeIdHere = (): string => randomBytes(16).toString('hex');
+      const envBefore = { global: process.env['GIT_CONFIG_GLOBAL'], nosystem: process.env['GIT_CONFIG_NOSYSTEM'] };
+      const listedBefore = listed;
+      const servedBefore = served;
+      const phonesAtOr = new Set(phones.map((p) => p.id));
+      let stopPeers = (): void => undefined;
+      let stopWayback = (): void => undefined;
+      try {
+        const { createPeerHandler } = await import('../../src/main/pocket/peer-server.js');
+        const { POCKET_PEER_ROUTE_IDS } = await import('../../src/main/pocket/door/table.js');
+        const { PEER_HOLD_MS, POCKET_PEER_BODY_CAPS } = await import('../../src/main/pocket/door/limits.js');
+        const { createPeerDoor } = await import('../../src/main/sharing/peer-door.js');
+        const { Hub } = await import('../../src/main/sharing/hub.js');
+        const wayClient = await import('../../src/main/sharing/wayback-client.js');
+        const wayDoor = await import('../../src/main/sharing/wayback-door.js');
+        // THE HUBS' GIT reads no person's and no system's config, wherever this client runs.
+        const gitHome = join(scratch, 'p379-git');
+        mkdirSync(gitHome, { recursive: true });
+        writeFileSync(join(gitHome, '.gitconfig'), '');
+        process.env['GIT_CONFIG_GLOBAL'] = join(gitHome, '.gitconfig');
+        process.env['GIT_CONFIG_NOSYSTEM'] = '1';
+        const ownerMember = memberHere(doorIdentity.signPublic);
+        const hubs = new Map<string, InstanceType<typeof Hub>>();
+        for (const [folder, name] of [[OR_P1, 'or-one'], [OR_P2, 'or-two']] as const) {
+          const hub = await Hub.open(shareIdHere(folder), join(scratch, 'p379-hubs'), ownerMember);
+          await hub.setProject({ name, remote: null, branch: null });
+          hubs.set(folder, hub);
+        }
+        const tipOf = (folder: string): string | null => hubs.get(folder)?.tip() ?? null;
+        /** The releases this Mac sealed, made up: one per Orchestrator device it sent to, by device id. */
+        const releases = new Map<string, { gen: number; sealed: unknown }>();
+        const droppedReleases: string[] = [];
+        let listRev = 'a1b2c3d4e5f6';
+        /** Every call the port was handed, by route and device, so a refusal before it is told apart. */
+        const portCalls: string[] = [];
+        const portDeps = {
+          hubFor: (folder: string) => hubs.get(folder) ?? null,
+          releaseFor: (deviceId: string, since: number) => {
+            const r = releases.get(deviceId);
+            return r !== undefined && r.gen > since ? r : null;
+          },
+          dropRelease: (deviceId: string) => {
+            droppedReleases.push(deviceId);
+            releases.delete(deviceId);
+          },
+          listRevision: () => listRev,
+          noteHold: () => undefined
+        };
+        // THE HOLD'S END, SHORTENED FOR THIS CLIENT'S DOOR ALONE: its door answers within HOSTILE_ANSWER_MS, so a
+        // hold through it ends at 1.5 s; OR6 holds the production 12 s against main's own handler, beside it.
+        const peerDoor = createPeerDoor({ host: () => ({ listRevision: () => listRev }), ...portDeps, holdMs: 1_500 });
+        const counted = {
+          hold: (d: PocketPhoneFields, q: URLSearchParams, c: () => boolean) => (portCalls.push(`hold:${d.id}`), peerDoor.hold(d, q, c)),
+          pull: (d: PocketPhoneFields, q: URLSearchParams) => (portCalls.push(`pull:${d.id}`), peerDoor.pull(d, q)),
+          propose: (d: PocketPhoneFields, b: Buffer) => (portCalls.push(`propose:${d.id}`), peerDoor.propose(d, b)),
+          answer: (d: PocketPhoneFields, b: Buffer) => (portCalls.push(`answer:${d.id}`), peerDoor.answer(d, b)),
+          deviceRemoved: (id: string) => peerDoor.deviceRemoved(id)
+        };
+        let peerSet: readonly string[] = [];
+        const peerDeps = {
+          shuttingDown: () => false,
+          peerServed: (id: string) => peerSet.includes(id),
+          verify: (input: Parameters<typeof verifier.verify>[0]) => {
+            const v = verifier.verify(input);
+            lastVerify = v.ok ? 'ok' : v.reason;
+            return v.ok ? ({ ok: true, phoneId: v.phone.id } as const) : ({ ok: false, reason: v.reason } as const);
+          },
+          device: (phoneId: string) => phones.find((p) => p.id === phoneId) ?? null,
+          stillPaired: (phoneId: string) => phones.some((p) => p.id === phoneId)
+        };
+        peerHandle = createPeerHandler({ ...peerDeps, peer: counted }) as unknown as typeof peerHandle;
+        stopPeers = () => {
+          peerDoor.close();
+          peerHandle = null;
+          bind.updatePocketDoor({ peer: [] });
+        };
+        /** Post the peer set to main and to the door process, as the host does while an Orchestrator device or invite holds it. */
+        const postPeers = async (ids: readonly string[]): Promise<void> => {
+          peerSet = [...ids];
+          bind.updatePocketDoor({ peer: [...ids] as never });
+          await new Promise((resolve) => setImmediate(resolve));
+        };
+        const agreeNow = (): void => {
+          const d = describePocketDoor(fields());
+          confirmPocketDoor(fields(), { acknowledgement: POCKET_CONFIRM_ACKNOWLEDGEMENT, linesRead: d.lines, hashRead: d.hash });
+        };
+        /** His press on Share then Make link, through the shipping invites, in either mode. */
+        const shareAs = (folder: string, name: string, flavor: 'sessions' | 'orchestrator'): { link: string; secret: Buffer } => {
+          const drafted = (invites.draft as (f: string, n: string, m?: string) => ReturnType<typeof invites.draft>)(folder, name, flavor);
+          if ('refusal' in drafted) throw new Error(`Share refused: ${drafted.refusal}`);
+          const d = describePocketDoor(fieldsWithInvite(fields(), drafted.invite));
+          const made = invites.confirm({ draft: drafted.draft, linesRead: d.lines, hashRead: d.hash });
+          if ('refusal' in made) throw new Error(`Make link refused: ${made.refusal}`);
+          windowSync();
+          const keys = Object.fromEntries(made.link.slice('tortie://join?'.length).split('&').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
+          return { link: made.link, secret: Buffer.from(String(keys['ps']), 'base64url') };
+        };
+        /** A Mac joins a link: its own keys and PROXY source; adopted only when it was handed a certificate. */
+        const joinAs = async (label: string, secret: Buffer, source: string): Promise<Phone> => {
+          const mac = makePhone(label, doorExchangePublic);
+          const answer = await presentAs(sealed(mac, secret, { infos: SHARE_INFOS }), null, proxyHeader(source));
+          const cert = String(bodyOf(answer)['cert'] ?? '');
+          if (cert !== '') mac.tlsCert = pem(Buffer.from(cert, 'base64url'));
+          return mac;
+        };
+        const deviceOf = (mac: Phone): PocketPhoneFields | undefined => phones.find((p) => p.id === mac.fields.id);
+        const proposeBody = (op: Record<string, unknown>, write = writeIdHere()): Buffer => Buffer.from(J({ op, write }), 'utf8');
+        const proposeAs = (mac: Phone, body: Buffer): Promise<Answer> => writeAs(mac, '/v1/propose', body);
+        const answerAs = (mac: Phone, body: Buffer): Promise<Answer> => writeAs(mac, '/v1/answer', body);
+        const holdQuery = (folder: string, keys: number, list: string | null): string => {
+          const tip = tipOf(folder);
+          return `/v1/hold?hub=${tip ?? ''}&keys=${String(keys)}&list=${list ?? ''}`;
+        };
+        /**
+         * HIS DOOR'S SIGNATURE ON A WAY-BACK ASK, spelled HERE (D30, D31): his door's signing key, the
+         * binding derived from his door's X25519 key and the device's, salted with the DEVICE'S exchange key
+         * FIRST (the reverse of the forward binding, which salts with the door's first, as `makePhone` does).
+         * `forward` signs under the forward salt order instead, which the way-back door must refuse.
+         */
+        const bindingFor = (deviceExchangeKey: string, forward: boolean): string => {
+          const shared = diffieHellman({ privateKey: doorIdentity.exchangePrivate, publicKey: createPublicKey({ key: Buffer.from(deviceExchangeKey, 'base64url'), format: 'der', type: 'spki' }) });
+          const salt = forward ? `${doorIdentity.exchangePublic}\n${deviceExchangeKey}` : `${deviceExchangeKey}\n${doorIdentity.exchangePublic}`;
+          return Buffer.from(hkdfSync('sha256', shared, Buffer.from(salt, 'utf8'), 'tortie-pocket-bind-v1', 32)).toString('hex');
+        };
+        const reverseHeadersBy = (signer: KeyObject, deviceExchangeKey: string, method: 'GET' | 'POST', target: string, body: Buffer, forward = false): Record<string, string> => {
+          const timestamp = String(Date.now());
+          const nonce = randomBytes(12).toString('hex');
+          return {
+            [POCKET_HEADERS.phone]: phoneIdOf(doorIdentity.signPublic),
+            [POCKET_HEADERS.timestamp]: timestamp,
+            [POCKET_HEADERS.nonce]: nonce,
+            [POCKET_HEADERS.signature]: signAsPhone(signer, { method, target, bodySha256: createHash('sha256').update(body).digest('hex'), timestamp, nonce, binding: bindingFor(deviceExchangeKey, forward) })
+          };
+        };
+        const reverseHeaders = (deviceExchangeKey: string, method: 'GET' | 'POST', target: string, body: Buffer): Record<string, string> =>
+          reverseHeadersBy(doorIdentity.signPrivate, deviceExchangeKey, method, target, body);
+        /** Wait until the port holds `n` holds, a turn at a time, at most 5 s: a hold queued before its request arrived would say nothing. */
+        const heldReach = async (n: number): Promise<boolean> => {
+          const deadline = Date.now() + 5_000;
+          while (peerDoor.held() < n) {
+            if (Date.now() > deadline) return false;
+            await new Promise((resolve) => setTimeout(resolve, 10));
+          }
+          return true;
+        };
+        const hubAnswerOf = (a: Answer): string => {
+          if (a.status !== 200) return bare(a);
+          const b = bodyOf(a);
+          return `${String(b['outcome'])}${b['reason'] === null || b['reason'] === undefined ? '' : `:${String(b['reason'])}`}`;
+        };
+        /**
+         * THE PROBE REVIEW (2026-12-03): every peer refusal is a 404 with NO body (peer-server.ts, "EVERY REFUSAL
+         * ANSWERS 404 AND NO BODY", and the door's own 404 for a route it does not serve), so a 404 carrying a body
+         * reads apart and fails its arm: the right status with the wrong body is not the refusal, and a body would
+         * tell a phone or a Sessions Mac that the route exists. A passing run's words are the ones `verdict` wrote.
+         */
+        const bare = (a: Answer): string => (a.status === 404 && a.body !== '' ? 'refused-404-WITH-BODY' : verdict(a));
+
+        // THE WORLD: an Orchestrator invite of OR_P1 joined twice, one of OR_P2, and a Sessions invite of OR_P1.
+        agreeNow();
+        const macO1 = await joinAs('p379 orchestrator one', shareAs(OR_P1, 'or-one', 'orchestrator').secret, '198.51.100.61');
+        const macO2 = await joinAs('p379 orchestrator two', shareAs(OR_P1, 'or-one', 'orchestrator').secret, '198.51.100.62');
+        const macO3 = await joinAs('p379 orchestrator three', shareAs(OR_P2, 'or-two', 'orchestrator').secret, '198.51.100.63');
+        const macS = await joinAs('p379 sessions mac', shareAs(OR_P1, 'or-one', 'sessions').secret, '198.51.100.64');
+        const joined = [macO1, macO2, macO3, macS].map((m) => deviceOf(m)?.scope?.routes ?? null);
+        record('OR0', 'four Macs join: three by Orchestrator links, one by a Sessions link', 'orch-orch-orch-sessions', joined.map((routes) => (routes === null ? 'NOT-JOINED' : POCKET_PEER_ROUTE_IDS.every((id) => (routes as readonly string[]).includes(id)) ? 'orch' : 'sessions')).join('-'), 'D12, D13: an Orchestrator invite’s stored routes are the Read list and the four peer routes, and the join (`fulfil()`, unchanged) writes exactly the invite’s routes; a Sessions invite’s are the Read list alone.');
+        // Two made-up releases: one sealed to O1, one to O3; none to O2.
+        releases.set(macO1.fields.id, { gen: 1, sealed: { v: 1, token: 'release-of-orchestrator-one' } });
+        releases.set(macO3.fields.id, { gen: 1, sealed: { v: 1, token: 'release-of-orchestrator-three' } });
+        const phoneBefore = await signedAsk(good, '/v1/sessions?show=all&group=none&sort=name');
+        await postPeers(POCKET_PEER_ROUTE_IDS);
+
+        // OR6, the production half, STARTED FIRST and read LAST: one hold of O3's (folder two's hub, which no
+        // arm below moves) through main's own peer handler with the production hold, PEER_HOLD_MS, nothing
+        // queued and nothing behind. Main's handler with no door process in front of it, so the door's 3 s
+        // bound in this client does not cut it; the door's 15 s bound above PEER_HOLD_MS is conformance:pocket PR8.
+        const productionDoor = createPeerDoor({ host: () => ({ listRevision: () => listRev }), ...portDeps });
+        const productionHandle = createPeerHandler({ ...peerDeps, peer: productionDoor });
+        const quietTarget = holdQuery(OR_P2, 1, listRev);
+        const quietNonce = randomBytes(12).toString('hex');
+        const quietTs = String(Date.now());
+        const quietHeaders = {
+          [POCKET_HEADERS.phone]: macO3.fields.id,
+          [POCKET_HEADERS.timestamp]: quietTs,
+          [POCKET_HEADERS.nonce]: quietNonce,
+          [POCKET_HEADERS.signature]: signAsPhone(macO3.signPrivate, { method: 'GET', target: quietTarget, bodySha256: createHash('sha256').update(Buffer.alloc(0)).digest('hex'), timestamp: quietTs, nonce: quietNonce, binding: macO3.binding })
+        };
+        const quietStarted = Date.now();
+        const quietHold = productionHandle({ route: 'hold', method: 'GET', target: quietTarget, headers: quietHeaders, body: new Uint8Array(0), channel: macO3.fields.id } as never, { stopping: () => false } as DoorAdmission).then((a) => ({ answer: a, ms: Date.now() - quietStarted }));
+
+        // OR1. A phone asks each peer route while an Orchestrator Mac holds: 404 each, the port never asked, its other answers unmoved.
+        {
+          const parked = signedAsk(macO1, holdQuery(OR_P1, 1, listRev));
+          await heldReach(1);
+          const callsBefore = portCalls.length;
+          const got = [
+            bare(await signedAsk(good, '/v1/hold')),
+            bare(await signedAsk(good, '/v1/pull')),
+            bare(await writeAs(good, '/v1/propose', proposeBody({ op: 'take', key: 'or1', stage: 'taken' }))),
+            bare(await writeAs(good, '/v1/answer', Buffer.from(J({ answers: [] }), 'utf8')))
+          ];
+          const phoneAfter = await signedAsk(good, '/v1/sessions?show=all&group=none&sort=name');
+          await parked;
+          const asked = portCalls.slice(callsBefore).filter((c) => c.endsWith(`:${good.fields.id}`)).length;
+          /** The answer's own clock, `at`, is the one field two reads a moment apart may differ in (its named clock field). */
+          const withoutAt = (body: string): string => {
+            try {
+              const v = JSON.parse(body) as Record<string, unknown>;
+              delete v['at'];
+              return JSON.stringify(v);
+            } catch {
+              return `unparsed:${body}`;
+            }
+          };
+          record('OR1', 'a phone asks hold, pull, propose and answer while an Orchestrator Mac holds', 'refused-404x4-port-0-sessions-same', `${got.every((g) => g === 'refused-404') ? 'refused-404x4' : got.join(',')}-port-${String(asked)}-sessions-${phoneBefore.status === 200 && phoneBefore.status === phoneAfter.status && withoutAt(phoneBefore.body) === withoutAt(phoneAfter.body) ? 'same' : 'MOVED'}`, 'D11, D12: a phone has no scope, so `peerRoutesForDevice` answers none and the peer handler refuses before the port; the phone’s own answers are composed by the shipping handler exactly as before.');
+        }
+
+        // OR2. A Sessions-scoped Mac asks each peer route: 404 each, the port never asked.
+        {
+          const callsBefore = portCalls.length;
+          const got = [
+            bare(await signedAsk(macS, '/v1/hold')),
+            bare(await signedAsk(macS, '/v1/pull')),
+            bare(await writeAs(macS, '/v1/propose', proposeBody({ op: 'take', key: 'or2', stage: 'taken' }))),
+            bare(await writeAs(macS, '/v1/answer', Buffer.from(J({ answers: [] }), 'utf8')))
+          ];
+          record('OR2', 'a Mac that joined by a Sessions link asks the four peer routes', 'refused-404x4-port-0', `${got.every((g) => g === 'refused-404') ? 'refused-404x4' : got.join(',')}-port-${String(portCalls.slice(callsBefore).length)}`, 'D12: a Sessions scope stores no peer route, so its device reaches none of the four.');
+        }
+
+        // OR3. An Orchestrator Mac of folder one: hold, pull, propose reach folder one's hub alone, and its own release alone.
+        {
+          const p2Before = tipOf(OR_P2);
+          const hold = await signedAsk(macO1, '/v1/hold?keys=0');
+          const h = bodyOf(hold) as { hub?: unknown; keys?: { gen?: unknown; sealed?: { token?: unknown } } | null; asks?: unknown };
+          const pull = await signedAsk(macO1, '/v1/pull');
+          const page = bodyOf(pull) as { tip?: unknown; files?: { path: string; text: string | null }[] };
+          const project = (page.files ?? []).find((f) => f.path === 'state/project.json')?.text ?? '';
+          const p1Before = tipOf(OR_P1);
+          const take = await proposeAs(macO1, proposeBody({ op: 'take', key: 'or3', stage: 'taken' }));
+          const holdWord = h.hub === p1Before ? 'p1tip' : `TIP-${String(h.hub).slice(0, 8)}`;
+          const releaseWord = h.keys?.sealed?.token === 'release-of-orchestrator-one' && h.keys?.gen === 1 ? 'own-release' : `RELEASE-${J(h.keys ?? null)}`;
+          const pullWord = page.tip === p1Before && project.includes('"or-one"') && !project.includes('"or-two"') ? 'p1-tree' : 'OTHER-TREE';
+          const tipsWord = `${tipOf(OR_P1) !== p1Before ? 'p1-moved' : 'P1-STILL'}-${tipOf(OR_P2) === p2Before ? 'p2-same' : 'P2-MOVED'}`;
+          record('OR3', 'an Orchestrator Mac of folder one holds, pulls and takes', 'ok-p1tip-own-release/ok-p1-tree/done-p1-moved-p2-same', `${verdict(hold)}-${holdWord}-${releaseWord}/${verdict(pull)}-${pullWord}/${hubAnswerOf(take)}-${tipsWord}`, 'D9, D12, D25: the folder is the device’s stored scope’s and never a field of the request, the hold carries the release sealed to the device the door verified, and a take is decided by that folder’s hub alone.');
+        }
+
+        // OR4. Hostile ops: a held key, a stage and a free by a non-holder, a note to nobody, an extra key, a body over the cap, a git pack.
+        {
+          await hubs.get(OR_P1)?.propose({ op: 'take', key: 'or4', stage: 'build' } as never, ownerMember, writeIdHere());
+          const tip0 = tipOf(OR_P1);
+          const held = await proposeAs(macO1, proposeBody({ op: 'take', key: 'or4', stage: 'taken' }));
+          const heldBody = bodyOf(held);
+          const stage = await proposeAs(macO1, proposeBody({ op: 'stage', key: 'or4', stage: 'review' }));
+          const free = await proposeAs(macO1, proposeBody({ op: 'free', key: 'or4' }));
+          const note = await proposeAs(macO1, proposeBody({ op: 'note', to: '0123456789ab', text: 'hello' }));
+          const extra = await proposeAs(macO1, proposeBody({ op: 'take', key: 'or4x', stage: 'taken', member: memberHere(macO2.fields.signingKey) }));
+          const before = stats();
+          const big = Buffer.from(J({ op: { op: 'note', to: ownerMember, text: 'x'.repeat(POCKET_PEER_BODY_CAPS.propose) }, write: writeIdHere() }), 'utf8');
+          const over = await proposeAs(macO1, big);
+          const after = stats();
+          const pack = await proposeAs(macO1, Buffer.concat([Buffer.from('PACK', 'latin1'), Buffer.from([0, 0, 0, 2, 0, 0, 0, 1]), randomBytes(64)]));
+          const got = [
+            `${hubAnswerOf(held)}${heldBody['holder'] === ownerMember && typeof heldBody['since'] === 'number' ? '-holder' : '-NO-HOLDER'}`,
+            hubAnswerOf(stage),
+            hubAnswerOf(free),
+            hubAnswerOf(note),
+            bare(extra),
+            `${bare(over)}-${after.refused.oversized > before.refused.oversized ? 'oversized' : 'other'}-${after.forwarded === before.forwarded ? 'not-forwarded' : 'FORWARDED'}`,
+            bare(pack)
+          ];
+          record('OR4', 'hostile ops: a held key, a stage and a free not his, a note to nobody, a member named in the op, a body over 4,096, a git pack', 'refused:held-holder/refused:notyours/refused:notyours/refused:unknown/refused-404/refused-404-oversized-not-forwarded/refused-404-no-commit', `${got.join('/')}-${tipOf(OR_P1) === tip0 ? 'no-commit' : 'COMMITTED'}`, 'D4, D5: the hub decides every op against its tip by the holder rule, the member is the device the door verified and never a field of the op, an op with any other key reads as no op, the door drops a body over the propose cap, and no peer ever sends git objects.');
+        }
+
+        // OR5. The way back's answer route: an ask id never sent dropped, a body over 1 MiB cut, a Sessions Mac refused.
+        {
+          // THE SHIPPING way-back client, its host a port written here: O1, O2 and O3 its Orchestrator devices,
+          // each ask signed as his door signs one (the reverse binding, spelled below for OR8).
+          wayClient.startWaybackClients({
+            host: () => ({
+              signWayback: (deviceId: string, method: 'GET' | 'POST', target: string, body: Buffer) => {
+                const row = phones.find((p) => p.id === deviceId);
+                return row === undefined ? null : reverseHeaders(row.exchangeKey, method, target, body);
+              },
+              deviceKeys: (deviceId: string) => {
+                const row = phones.find((p) => p.id === deviceId);
+                if (row === undefined || row.scope === undefined || !POCKET_PEER_ROUTE_IDS.every((id) => (row.scope?.routes as readonly string[]).includes(id))) return null;
+                return { exchangeKey: row.exchangeKey, signingKey: row.signingKey, label: row.label, scope: { project: row.scope.project } };
+              }
+            })
+          });
+          stopWayback = () => wayClient.stopWaybackClients();
+          const asking = new wayClient.WaybackShareClient(macO1.fields.id);
+          let settled: unknown = 'pending';
+          const parked = signedAsk(macO1, holdQuery(OR_P1, 1, listRev));
+          const parkedReached = await heldReach(1);
+          const started = Date.now();
+          const pending = asking.session('ses_or_claude').then((v) => {
+            settled = v;
+            return v;
+          });
+          const held = await parked;
+          const atOnceMs = Date.now() - started;
+          const asks = ((bodyOf(held) as { asks?: { ask: string; route: string }[] }).asks ?? []).filter((a) => a.route === 'session');
+          const never = writeIdHere();
+          const stray = await answerAs(macO1, Buffer.from(J({ answers: [{ ask: never, status: 200, body: { session: { sessionId: 'x' } } }] }), 'utf8'));
+          await new Promise((resolve) => setTimeout(resolve, 300));
+          const strayLeft = settled === 'pending';
+          const real = asks[0] === undefined ? null : await answerAs(macO1, Buffer.from(J({ answers: [{ ask: asks[0].ask, status: 404 }] }), 'utf8'));
+          await Promise.race([pending, new Promise((resolve) => setTimeout(resolve, 2_000))]);
+          const before = stats();
+          const overCap = await answerAs(macO1, Buffer.from(J({ answers: [], pad: 'x'.repeat(POCKET_PEER_BODY_CAPS.answer) }), 'utf8'));
+          const after = stats();
+          const fromSessions = await answerAs(macS, Buffer.from(J({ answers: [] }), 'utf8'));
+          record('OR5', 'answers: an ask id never sent, the real one, a body over 1 MiB, and a Sessions Mac’s', 'asked-ok-stray-dropped/ok-settled/refused-404-oversized-not-forwarded/refused-404', `${asks.length === 1 ? 'asked' : `ASKS-${String(asks.length)}`}-${verdict(stray)}-${strayLeft ? 'stray-dropped' : 'STRAY-SETTLED'}/${real === null ? 'NO-ASK' : verdict(real)}-${settled === null ? 'settled' : `NOT-SETTLED-${J(settled)}`}/${bare(overCap)}-${after.refused.oversized > before.refused.oversized ? 'oversized' : 'other'}-${after.forwarded === before.forwarded ? 'not-forwarded' : 'FORWARDED'}/${bare(fromSessions)}`, 'D31: an answer settles only the ask of that device it names, once; the door drops an answer body over its 1 MiB cap; a Sessions Mac reaches no peer route.');
+          // OR6, the door's half: that parked hold answered at once when the ask was queued.
+          const quiet = await quietHold;
+          const q = (() => {
+            try {
+              return JSON.parse(quiet.answer.body ?? '{}') as { hub?: unknown; keys?: unknown; asks?: unknown[] };
+            } catch {
+              return {} as { hub?: unknown; keys?: unknown; asks?: unknown[] };
+            }
+          })();
+          const quietWord = quiet.answer.status === 200 && quiet.ms >= PEER_HOLD_MS - 250 && quiet.ms <= PEER_HOLD_MS + 1_500 && q.hub === tipOf(OR_P2) && q.keys === null && Array.isArray(q.asks) && q.asks.length === 0 ? 'twelve-s-nothing-new' : `HELD-${String(quiet.ms)}ms-${String(quiet.answer.status)}`;
+          record('OR6', 'a hold with nothing new, through main’s own handler at the production hold; then a parked hold when an ask is queued', `twelve-s-nothing-new/at-once`, `${quietWord}/${parkedReached && atOnceMs < 500 && asks.length === 1 ? 'at-once' : `AFTER-${String(atOnceMs)}ms${parkedReached ? '' : '-NEVER-PARKED'}`}`, `D32: a hold is answered at PEER_HOLD_MS (${String(PEER_HOLD_MS)} ms) with the hub’s tip and nothing else when nothing moved, and at once (a 20 ms gather; under 500 ms here, against the 1.5 s this client's parked hold would otherwise wait) when an ask is queued for its device; the door process’s 15 s bound above PEER_HOLD_MS is conformance:pocket PR8, and this client’s own door answers within HOSTILE_ANSWER_MS, which is why the 12 s is held at main’s handler.`);
+          productionDoor.close();
+        }
+
+        // OR7. The same propose write id twice: one commit, the same answer.
+        {
+          const write = writeIdHere();
+          const tip0 = tipOf(OR_P1);
+          const first = await proposeAs(macO1, proposeBody({ op: 'take', key: 'or7', stage: 'taken' }, write));
+          const tip1 = tipOf(OR_P1);
+          const again = await proposeAs(macO1, proposeBody({ op: 'take', key: 'or7', stage: 'taken' }, write));
+          record('OR7', 'the same propose write id twice, each freshly signed', 'done-one-commit-same-answer', `${hubAnswerOf(first)}-${tip1 !== tip0 && tipOf(OR_P1) === tip1 ? 'one-commit' : 'COMMITS-MOVED'}-${first.body === again.body ? 'same-answer' : 'ANOTHER-ANSWER'}`, 'D4: the hub keeps a ledger of 120 s per member, so a re-sent op answers its first answer with no second commit.');
+        }
+
+        // OR9. A second Orchestrator device's hold: never the first's release; its own once it has one.
+        {
+          // Its query names the first device, as a hostile Mac would: the id is the door's, never a query value.
+          const none = await signedAsk(macO2, `/v1/hold?keys=0&device=${macO1.fields.id}`);
+          const noneKeys = (bodyOf(none) as { keys?: unknown }).keys;
+          releases.set(macO2.fields.id, { gen: 1, sealed: { v: 1, token: 'release-of-orchestrator-two' } });
+          const own = await signedAsk(macO2, '/v1/hold?keys=0');
+          const ownKeys = (bodyOf(own) as { keys?: { sealed?: { token?: unknown } } | null }).keys;
+          record('OR9', 'a second Orchestrator device holds naming the first in its query, then with a release of its own', 'ok-no-release/ok-own-release', `${verdict(none)}-${noneKeys === null ? 'no-release' : `RELEASE-${J(noneKeys)}`}/${verdict(own)}-${ownKeys?.sealed?.token === 'release-of-orchestrator-two' ? 'own-release' : `OTHER-${J(ownKeys ?? null)}`}`, 'D25: a hold carries only the release of the device it was verified for; the id is the door’s, never a query value.');
+        }
+
+        // OR8. The way-back door, driven in-process by a hostile signer: 377's attacks in reverse.
+        {
+          const deviceSign = generateKeyPairSync('ed25519');
+          const deviceExchange = generateKeyPairSync('x25519');
+          const deviceClient = generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
+          const derB64u = (k: KeyObject, type: 'spki' | 'pkcs8'): string => b64u(k.export({ type, format: 'der' }) as Buffer);
+          const device = {
+            signingKey: derB64u(deviceSign.publicKey, 'spki'),
+            exchangeKey: derB64u(deviceExchange.publicKey, 'spki'),
+            clientKey: derB64u(deviceClient.publicKey, 'spki'),
+            signPrivate: derB64u(deviceSign.privateKey, 'pkcs8'),
+            exchangePrivate: derB64u(deviceExchange.privateKey, 'pkcs8'),
+            clientPrivate: derB64u(deviceClient.privateKey, 'pkcs8'),
+            cert: ''
+          };
+          let give: 'read' | 'read-write' = 'read';
+          const orJoin = () => ({ id: OR_JOIN, from: 'mac', name: 'or-clone', dk: doorIdentity.signPublic, dx: doorIdentity.exchangePublic, device, clone: OR_CLONE, give });
+          listed = [
+            ...listed,
+            aSession('ses_or_claude', 'or-claude', 'idle', { agent: 'claude', projectPath: OR_CLONE, cwd: OR_CLONE }),
+            aSession('ses_or_shell', 'or-shell', 'idle', { agent: 'shell', projectPath: OR_CLONE, cwd: OR_CLONE }),
+            aSession('ses_or_codex', 'or-codex', 'idle', { agent: 'codex', projectPath: OR_CLONE, cwd: OR_CLONE }),
+            aSession('ses_or_other', 'or-other', 'idle', { agent: 'claude', projectPath: '/p379/elsewhere', cwd: '/p379/elsewhere' })
+          ];
+          wayDoor.startWaybackDoors({ facts, writes: recordingWrites, join: (id: string) => (id === OR_JOIN ? orJoin() : null), setGive: () => true, onSessionsChanged: () => () => undefined, onJoinLeft: () => () => undefined } as never);
+          const answers = new Map<string, { status: number; body?: unknown }>();
+          const post = async (body: unknown): Promise<boolean> => {
+            for (const a of ((body as { answers?: { ask: string; status: number; body?: unknown }[] }).answers ?? [])) answers.set(a.ask, a);
+            return true;
+          };
+          /** One ask as his door signs it: the reverse binding (the device's exchange key first in the salt). */
+          const askOf = (route: string, method: 'GET' | 'POST', target: string, body: string, signer: KeyObject = doorIdentity.signPrivate, forward = false) => {
+            const ask = writeIdHere();
+            const headers = reverseHeadersBy(signer, device.exchangeKey, method, target, Buffer.from(body, 'utf8'), forward);
+            return { ask, route, method, target, body, headers };
+          };
+          const handedFrom = handed.length;
+          const writeBody = (verb: string, session: string): string => {
+            const write = writeIdHere();
+            const shapes: Record<string, Record<string, unknown>> = {
+              choose: { mark: 'a1b2c3d4e5f6', marker: '1', question: '0123456789abcdef-12', session, write },
+              say: { session, text: 'from the way back', write },
+              keys: { dialog: null, keys: [{ t: 'ls' }], session, turn: '0123456789abcdef-3', write },
+              paste: { dialog: null, session, text: 'echo back', turn: '0123456789abcdef-1', write }
+            };
+            return J(shapes[verb]);
+          };
+          const asks = {
+            pair: askOf('pair', 'POST', '/pair', '{}'),
+            start: askOf('start', 'POST', '/v1/start', J({ agent: 'claude', project: '0f8a5d2e-4b1c-4e7a-9c3d-2a6b8e1f0c94', write: writeIdHere() })),
+            other: askOf('session', 'GET', '/v1/session?id=ses_or_other', ''),
+            shell: askOf('session', 'GET', '/v1/session?id=ses_or_shell', ''),
+            codex: askOf('session', 'GET', '/v1/session?id=ses_or_codex', ''),
+            control: askOf('session', 'GET', '/v1/session?id=ses_or_claude', ''),
+            keys: askOf('keys', 'POST', '/v1/keys', writeBody('keys', 'ses_or_claude')),
+            paste: askOf('paste', 'POST', '/v1/paste', writeBody('paste', 'ses_or_claude')),
+            say: askOf('say', 'POST', '/v1/say', writeBody('say', 'ses_or_claude')),
+            choose: askOf('choose', 'POST', '/v1/choose', writeBody('choose', 'ses_or_claude')),
+            widened: askOf('scrollback', 'GET', '/v1/scrollback?id=ses_or_claude&from=0&count=65&depth=100&wrap=80&keep=top', ''),
+            forged: askOf('session', 'GET', '/v1/session?id=ses_or_claude', '', generateKeyPairSync('ed25519').privateKey),
+            forward: askOf('session', 'GET', '/v1/session?id=ses_or_claude', '', doorIdentity.signPrivate, true)
+          };
+          wayDoor.serveAsks(OR_JOIN, Object.values(asks), post);
+          const deadline = Date.now() + 10_000;
+          while (Date.now() < deadline && Object.values(asks).some((a) => !answers.has(a.ask))) await new Promise((resolve) => setTimeout(resolve, 50));
+          // THE PROBE REVIEW: a refused ask goes up as `{ ask, status: 404 }` with NO body (wayback-door.ts `REFUSED`),
+          // as the door answers any route it will not serve; a 404 that carries one reads apart and fails the arm.
+          const statusOf = (k: keyof typeof asks): string => {
+            const a = answers.get(asks[k].ask);
+            if (a === undefined) return 'NONE';
+            return a.status === 404 && a.body !== undefined ? '404-WITH-BODY' : String(a.status);
+          };
+          const writesHanded = handed.slice(handedFrom).length;
+          const got = [
+            `pair:${statusOf('pair')}`,
+            `start:${statusOf('start')}`,
+            `other:${statusOf('other')}`,
+            `shell:${statusOf('shell')}`,
+            `codex:${statusOf('codex')}`,
+            `control:${statusOf('control')}`,
+            `writes:${['keys', 'paste', 'say', 'choose'].map((k) => statusOf(k as keyof typeof asks)).join(',')}`,
+            `widened:${statusOf('widened')}`,
+            `forged:${statusOf('forged')}`,
+            `forward:${statusOf('forward')}`,
+            `handed:${String(writesHanded)}`
+          ].join('/');
+          record('OR8', 'the way-back door, from a hostile signer: pair, start, another project, a shell, a Codex session, each write at Read, a widened page, a forged key, the forward binding', 'pair:404/start:404/other:404/shell:404/codex:404/control:200/writes:404,404,404,404/widened:404/forged:404/forward:404/handed:0', got, 'D29, D30: the second Mac answers his asks with the SHIPPING handler over one row whose scope is its clone folder’s Claude Code sessions at the level the second person gives; `pair`, `start` and anything outside the seven are dropped before the door’s bounds, a session outside the scope is the id nobody has, Read serves no write, a page past 64 rows is refused, and only his door’s key under the REVERSE binding verifies (377’s SD arms, in reverse).');
+          void give;
+          wayDoor.stopWaybackDoors();
+        }
+      } catch (err) {
+        record('OR!', 'the Phase 379 arms ran to their end', 'ran', `threw: ${err instanceof Error ? err.message.slice(0, 200) : String(err)}`, 'every OR arm needs the shipping peer handler, peer port, hubs and way back to load and answer.');
+      } finally {
+        stopWayback();
+        stopPeers();
+        if (envBefore.global === undefined) delete process.env['GIT_CONFIG_GLOBAL'];
+        else process.env['GIT_CONFIG_GLOBAL'] = envBefore.global;
+        if (envBefore.nosystem === undefined) delete process.env['GIT_CONFIG_NOSYSTEM'];
+        else process.env['GIT_CONFIG_NOSYSTEM'] = envBefore.nosystem;
+        // Put back what the arms after this phase read.
+        for (const invite of invites.alive()) invites.cancel(invite.id);
+        phones = phones.filter((p) => phonesAtOr.has(p.id));
+        storedInvites = [];
+        storedJoins = [];
+        bind.updatePocketDoor({ pins: pinsOf(phones) });
+        windowSync();
+        listed = listedBefore;
+        served = servedBefore;
+        bind.updatePocketDoor({ routes: served });
+      }
     }
 
     phones = phonesBefore;

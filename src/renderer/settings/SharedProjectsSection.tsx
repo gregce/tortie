@@ -31,32 +31,106 @@
  * WHY THERE ARE TWO EXPORTS, on PhoneSection's precedent. `SharedProjectsView`
  * draws and takes everything it draws as a prop, so the tests render it on a
  * server with no bridge. `SharedProjectsSection` reads the bridge.
+ *
+ * PHASE 379, ORCHESTRATOR'S ROWS (build/p379/SPEC.md D23, D28, D29, §6, Q10,
+ * Q13). A group with no Orchestrator Mac and no Orchestrator link draws Phase
+ * 378's rows and words, with ONE drawing moved on purpose (named by the fix
+ * round, lens A): a Mac's `Read` / `Read and write` is drawn as the bordered
+ * segmented box Settings draws elsewhere (`.set-shared-actions >
+ * .set-segments`, sharing.css), where Phase 378 drew two bare words, so the
+ * same words sit in a 24 px box 5 px further left. An Orchestrator group, on
+ * his Mac, gains:
+ *
+ *   - `Mode` `Orchestrator` as the card's first row, a LABEL: the mode is
+ *     chosen per invite on the share sheet and a joined Mac is never switched
+ *     between modes (Q10).
+ *   - on each Orchestrator Mac's row, `Send keys`, which reads the values of
+ *     the names he chose from his login shell at the press, seals them to that
+ *     Mac and answers main's one sentence, drawn under the group; after the
+ *     first send it reads `Send again`, a press that reads the values again
+ *     (Tortie does not watch his shell for a replaced key, Q13). A Remove of a
+ *     Mac that was sent keys says it keeps them (D28).
+ *   - under Invite a Mac, `Builder keys` with `<chosen> of <offered> · sent to
+ *     <n> Mac` and `Choose…`, the shell-variable picker in its builder scope
+ *     (D23): NAMES only, each held to `envPassthroughRefusal` and
+ *     `receivedKeyNameRefusal` here and again in main.
+ *   - `Shared folder` with main's sentence, only while main has one for the
+ *     folder (D6: a rules file that did not read), so at rest the page draws
+ *     §6's words.
+ *
+ * ON THE SECOND MAC, an Orchestrator join's row draws `Set up` until Start and
+ * `Open` after it (D19), and under it `You give` with `Read` / `Read and
+ * write` (D29): RAISING ASKS, as his raise does, over main's line ("Lets <his
+ * Mac> type into your Claude Code sessions of <name>. They start without
+ * permission prompts."), with Allow and Cancel; lowering is a narrowing and
+ * needs no press beyond its own.
+ *
+ * SET UP OPENS THE SETUP SHEET OVER THIS PAGE, as Invite a Mac opens the share
+ * sheet over it. The main window's store (`openSetupSheet`) is that window's
+ * own module: called here it would raise a sheet in a store this window never
+ * draws, so this page mounts the setup builder's sheet itself, through the
+ * bridge alone.
+ *
+ * NO EFFECT STARTS A CHECK OR A READ OF ANOTHER COMPUTER, still: the reads this
+ * phase adds are main's own memory and this Mac's own store (a join's setup),
+ * and the builder keys line, which main composes from his own login shell's
+ * exported NAMES when an Orchestrator group is on the page.
  */
 
-import React, { useCallback, useEffect, useState } from 'react';
-import type { SharedJoin, SharedJoinedMac, SharedOpenInvite, SharedOwnerStatus } from '@shared/ipc';
-import type { SharedLevel } from '@shared/shared-projects';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type {
+  SharedJoin,
+  SharedJoinedMac,
+  SharedKeysState,
+  SharedOpenInvite,
+  SharedOwnerStatus,
+  SharedSetup
+} from '@shared/ipc';
+import type { SharedFlavor, SharedLevel } from '@shared/shared-projects';
 import { gmuxBridge } from '../bridge';
 import { AgentIcon, Codicon } from '../icons';
-import { RaiseConfirm, ShareSheet } from '../sharing/ShareSheet';
+import { lazyDoor } from '../lazy/door';
+import { RaiseConfirm, RaiseConfirmView, ShareSheet, foldersOfStatus } from '../sharing/ShareSheet';
+import { EnvPickerSheet } from './EnvPickerSheet';
 import {
   BTN_CANCEL_INVITE,
+  BTN_CHOOSE,
   BTN_COPY_LINK,
   BTN_INVITE_MAC,
   BTN_LEAVE,
   BTN_OPEN,
   BTN_OPEN_PHONE,
   BTN_REMOVE,
+  BTN_SEND_AGAIN,
+  BTN_SEND_KEYS,
+  BTN_SET_UP,
   CLAUDE_ONLY,
+  FLAVOR_LABEL,
   JOINED_GROUP,
   LEVEL_LABEL,
   NEEDS_DOOR,
+  ROW_BUILDER_KEYS,
+  ROW_MODE,
+  ROW_YOU_GIVE,
   SHARED_PROJECTS_TITLE,
+  STEP_SHARED_FOLDER,
+  builderKeysLine,
   joinedAtLine,
   joinedRow,
+  keepsKeysNotice,
   linkOpenUntil
 } from '../sharing/sharing-copy';
 import '../sharing/sharing.css';
+
+/**
+ * The setup sheet, behind a door of its own (Phase 379, D19). It is the setup
+ * builder's sheet, which the main window mounts from its own store and which
+ * reaches that store to land on the clone's tab after Start; behind this door
+ * nothing of it is in the Settings window until `Set up` is pressed. Handed
+ * its join and its close as props, it draws over this page through the bridge
+ * alone, as the share sheet does for Invite a Mac.
+ */
+const setupDoor = lazyDoor(() => import('../sharing/SetupSheet'));
 
 /** One shared folder: its name, the Macs that joined it and its open invites. */
 export interface SharedFolderGroup {
@@ -64,6 +138,47 @@ export interface SharedFolderGroup {
   name: string;
   macs: SharedJoinedMac[];
   invites: SharedOpenInvite[];
+}
+
+/**
+ * The mode an open invite was made in. `SharedOpenInvite` names no flavor in
+ * this phase's contract (§7.1), so it is read as an optional field and only
+ * when main sends it; absent reads as Sessions, never wider. The surfaces
+ * builder's report names the field for the integrator.
+ */
+export function inviteFlavor(invite: SharedOpenInvite): SharedFlavor {
+  return (invite as SharedOpenInvite & { flavor?: unknown }).flavor === 'orchestrator' ? 'orchestrator' : 'sessions';
+}
+
+/** Whether a joined Mac joined as an orchestrator (D13): main said so; absent means Sessions. */
+export function macIsOrchestrator(mac: Pick<SharedJoinedMac, 'flavor'>): boolean {
+  return mac.flavor === 'orchestrator';
+}
+
+/** Whether a group is shared as an orchestrator: a Mac or an open link of it is one (Q10). */
+export function groupIsOrchestrator(group: SharedFolderGroup): boolean {
+  return group.macs.some(macIsOrchestrator) || group.invites.some((i) => inviteFlavor(i) === 'orchestrator');
+}
+
+/** Whether a join on this Mac is an Orchestrator join (D18): main said so; absent means Sessions. */
+export function joinIsOrchestrator(join: Pick<SharedJoin, 'flavor'>): boolean {
+  return join.flavor === 'orchestrator';
+}
+
+/** The send button's word: `Send keys` before the first send, `Send again` after it (D28, Q13). */
+export function sendKeysLabel(mac: Pick<SharedJoinedMac, 'keysSent'>): string {
+  return mac.keysSent === null || mac.keysSent === undefined ? BTN_SEND_KEYS : BTN_SEND_AGAIN;
+}
+
+/** Whether a removed Mac keeps keys it was sent, so its Remove says so (D28). */
+export function keepsKeys(mac: Pick<SharedJoinedMac, 'keysSent'>): boolean {
+  return typeof mac.keysSent === 'number' && mac.keysSent > 0;
+}
+
+/** The join row's open button: `Set up` until Start made the orchestrator, `Open` after it (D19). */
+export function joinOpenLabel(join: Pick<SharedJoin, 'flavor'>, setup: Pick<SharedSetup, 'started'> | undefined): string {
+  if (!joinIsOrchestrator(join)) return BTN_OPEN;
+  return setup?.started === true ? BTN_OPEN : BTN_SET_UP;
 }
 
 /**
@@ -104,6 +219,59 @@ export interface SharedProjectsViewProps {
   onOpenPhone(): void;
   onOpenJoin(id: string): void;
   onLeave(id: string): void;
+  // ---- Phase 379. Each optional: a page with no Orchestrator share draws as Phase 378's. ----
+  /** His Mac: the builder keys state of each Orchestrator folder, by folder. */
+  keys?: Readonly<Record<string, SharedKeysState>>;
+  /** The second Mac: each Orchestrator join's setup, by join id. */
+  setups?: Readonly<Record<string, SharedSetup>>;
+  /** One line a press answered with, by folder (his Mac) or by join id. */
+  notes?: Readonly<Record<string, string>>;
+  onSendKeys?(device: string): void;
+  onChooseKeys?(folder: string, name: string): void;
+  onSetUp?(joinId: string): void;
+  onGive?(joinId: string, level: SharedLevel): void;
+}
+
+/** The two levels, in the segments' order. */
+const LEVELS: readonly SharedLevel[] = ['read', 'read-write'];
+
+/**
+ * You give's two-word segmented control, on the second Mac (D29): the level
+ * his Mac has here, pressed. Read and write opens a confirmation; Read lowers.
+ */
+function GiveSegments({
+  join,
+  busy,
+  onGive
+}: {
+  join: SharedJoin;
+  busy: boolean;
+  onGive: (joinId: string, level: SharedLevel) => void;
+}): React.JSX.Element {
+  const level: SharedLevel = join.give === 'read-write' ? 'read-write' : 'read';
+  return (
+    <div className="set-segments" role="radiogroup" aria-label={ROW_YOU_GIVE}>
+      {LEVELS.map((one) => {
+        const on = level === one;
+        return (
+          <button
+            key={one}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            className={on ? 'set-segment on' : 'set-segment'}
+            disabled={busy}
+            data-shared-give={one}
+            onClick={() => {
+              if (!on) onGive(join.id, one);
+            }}
+          >
+            {LEVEL_LABEL[one]}
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 /** The two-word segmented control: the level the Mac has, pressed. */
@@ -147,6 +315,7 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
   const { status, joins, now, busy, copied } = props;
   const groups = sharedFolderGroups(status);
   const doorOff = status !== null && !status.doorOn;
+  const folders = foldersOfStatus(status);
   return (
     <section data-settings-section="shared-projects">
       <h1 className="set-title">{SHARED_PROJECTS_TITLE}</h1>
@@ -168,12 +337,35 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
         </div>
       ) : null}
 
-      {groups.map((group) => (
+      {groups.map((group) => {
+        const orchestrator = groupIsOrchestrator(group);
+        const keys = orchestrator ? props.keys?.[group.folder] : undefined;
+        const folderLine = orchestrator ? (folders?.find((f) => f.folder === group.folder)?.line ?? null) : null;
+        const note = props.notes?.[group.folder];
+        return (
         <div key={group.folder} data-shared-folder={group.folder}>
           <div className="set-group-label" title={group.folder}>
             {group.name}
           </div>
           <div className="set-card">
+            {orchestrator ? (
+              <div className="set-row" data-shared-mode="orchestrator">
+                <div className="set-row-text">
+                  <span className="set-row-label">{ROW_MODE}</span>
+                </div>
+                <span className="set-shared-mode">{FLAVOR_LABEL.orchestrator}</span>
+              </div>
+            ) : null}
+            {folderLine !== null ? (
+              <div className="set-row" data-shared-folder-line="true">
+                <div className="set-row-text">
+                  <span className="set-row-label">{STEP_SHARED_FOLDER}</span>
+                  <span className="set-row-caption" title={folderLine}>
+                    {folderLine}
+                  </span>
+                </div>
+              </div>
+            ) : null}
             {group.macs.map((mac) => (
               <div key={mac.device} className="set-row tall" data-shared-device={mac.device}>
                 <div className="set-row-text">
@@ -182,6 +374,17 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
                 </div>
                 <div className="set-shared-actions">
                   <LevelSegments mac={mac} busy={busy} onLevel={props.onLevel} />
+                  {macIsOrchestrator(mac) ? (
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      disabled={busy}
+                      data-shared-send-keys={mac.device}
+                      onClick={() => props.onSendKeys?.(mac.device)}
+                    >
+                      {sendKeysLabel(mac)}
+                    </button>
+                  ) : null}
                   <button
                     type="button"
                     className="btn btn-secondary"
@@ -220,6 +423,11 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
               </div>
             ))}
           </div>
+          {note !== undefined && note.length > 0 ? (
+            <p className="set-shared-note" role="status">
+              {note}
+            </p>
+          ) : null}
           <div className="set-shared-invite">
             <button
               type="button"
@@ -230,40 +438,106 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
               {BTN_INVITE_MAC}
             </button>
           </div>
-        </div>
-      ))}
-
-      {joins.length > 0 ? (
-        <>
-          <div className="set-group-label">{JOINED_GROUP}</div>
-          <div className="set-card">
-            {joins.map((join) => (
-              <div key={join.id} className="set-row" data-shared-join={join.id}>
+          {orchestrator ? (
+            <div className="set-card set-shared-keys" data-shared-keys={group.folder}>
+              <div className="set-row tall">
                 <div className="set-row-text">
-                  <span className="set-row-label" title={join.folder}>
-                    {joinedRow(join.name, join.from)}
-                  </span>
+                  <span className="set-row-label">{ROW_BUILDER_KEYS}</span>
+                  {keys !== undefined ? (
+                    <span className="set-row-caption">
+                      {builderKeysLine(keys.chosen.length, keys.offered, keys.sentTo)}
+                    </span>
+                  ) : null}
                 </div>
                 <div className="set-shared-actions">
                   <button
                     type="button"
                     className="btn btn-secondary"
                     disabled={busy}
-                    onClick={() => props.onOpenJoin(join.id)}
+                    onClick={() => props.onChooseKeys?.(group.folder, group.name)}
                   >
-                    {BTN_OPEN}
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    disabled={busy}
-                    onClick={() => props.onLeave(join.id)}
-                  >
-                    {BTN_LEAVE}
+                    {BTN_CHOOSE}
                   </button>
                 </div>
               </div>
-            ))}
+            </div>
+          ) : null}
+        </div>
+        );
+      })}
+
+      {/* A line whose group went with the press that said it: removing a
+          folder's last Mac takes its group away, and `<label> keeps the keys
+          it was sent.` must still be said (D28). */}
+      {Object.entries(props.notes ?? {})
+        .filter(([key, line]) => line.length > 0 && key.startsWith('/') && !groups.some((g) => g.folder === key))
+        .map(([key, line]) => (
+          <p key={key} className="set-shared-note set-shared-note-alone" role="status" data-shared-note={key}>
+            {line}
+          </p>
+        ))}
+
+      {joins.length > 0 ? (
+        <>
+          <div className="set-group-label">{JOINED_GROUP}</div>
+          <div className="set-card">
+            {joins.map((join) => {
+              const orchestrator = joinIsOrchestrator(join);
+              const setup = props.setups?.[join.id];
+              const openLabel = joinOpenLabel(join, setup);
+              return (
+                <React.Fragment key={join.id}>
+                  <div className="set-row" data-shared-join={join.id}>
+                    <div className="set-row-text">
+                      <span className="set-row-label" title={join.folder}>
+                        {joinedRow(join.name, join.from)}
+                      </span>
+                    </div>
+                    <div className="set-shared-actions">
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        disabled={busy}
+                        data-shared-join-open={openLabel === BTN_SET_UP ? 'setup' : 'open'}
+                        onClick={() => {
+                          if (openLabel === BTN_SET_UP) props.onSetUp?.(join.id);
+                          else props.onOpenJoin(join.id);
+                        }}
+                      >
+                        {openLabel}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        disabled={busy}
+                        onClick={() => props.onLeave(join.id)}
+                      >
+                        {BTN_LEAVE}
+                      </button>
+                    </div>
+                  </div>
+                  {orchestrator ? (
+                    <div className="set-row" data-shared-give-row={join.id}>
+                      <div className="set-row-text">
+                        <span className="set-row-label">{ROW_YOU_GIVE}</span>
+                      </div>
+                      <div className="set-shared-actions">
+                        <GiveSegments join={join} busy={busy} onGive={(id, level) => props.onGive?.(id, level)} />
+                      </div>
+                    </div>
+                  ) : null}
+                  {props.notes?.[join.id] !== undefined && (props.notes[join.id] ?? '').length > 0 ? (
+                    <div className="set-row" data-shared-join-note={join.id}>
+                      <div className="set-row-text">
+                        <span className="set-row-caption" role="status">
+                          {props.notes[join.id]}
+                        </span>
+                      </div>
+                    </div>
+                  ) : null}
+                </React.Fragment>
+              );
+            })}
           </div>
         </>
       ) : null}
@@ -274,9 +548,17 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
 /**
  * The section as Settings mounts it: main's sharing status and this Mac's
  * joins, read when the page opens and followed through main's pushes; every
- * change a press. `onOpenPhone` moves the rail to Phone.
+ * change a press. `onOpenPhone` moves the rail to Phone; `onOpenLaunchDefaults`
+ * (Phase 379, D20) moves it to Launch defaults, where Start's refusal sends the
+ * second person.
  */
-export function SharedProjectsSection({ onOpenPhone }: { onOpenPhone: () => void }): React.JSX.Element {
+export function SharedProjectsSection({
+  onOpenPhone,
+  onOpenLaunchDefaults
+}: {
+  onOpenPhone: () => void;
+  onOpenLaunchDefaults?: () => void;
+}): React.JSX.Element {
   const api = gmuxBridge()?.sharing ?? null;
   const [status, setStatus] = useState<SharedOwnerStatus | null>(null);
   const [joins, setJoins] = useState<readonly SharedJoin[]>([]);
@@ -330,6 +612,78 @@ export function SharedProjectsSection({ onOpenPhone }: { onOpenPhone: () => void
     );
   }, []);
 
+  // ---- Phase 379 (D19, D23, D28, D29) ----
+  const [keys, setKeys] = useState<Readonly<Record<string, SharedKeysState>>>({});
+  const [setups, setSetups] = useState<Readonly<Record<string, SharedSetup>>>({});
+  const [notes, setNotes] = useState<Readonly<Record<string, string>>>({});
+  const [choosing, setChoosing] = useState<{ folder: string; name: string; chosen: readonly string[] } | null>(null);
+  const [giving, setGiving] = useState<string | null>(null);
+  const [settingUp, setSettingUp] = useState<string | null>(null);
+  const setupMod = setupDoor.use(settingUp !== null);
+
+  /** One line a press answered with, under its group or its join, until the next one there. */
+  const sayNote = useCallback((key: string, line: string): void => {
+    setNotes((n) => ({ ...n, [key]: line }));
+  }, []);
+
+  // The folders shared as an orchestrator, and the Orchestrator joins: what
+  // the reads below are keyed by, as one string each so a status that moves
+  // nothing else asks nothing again.
+  const orchestratorFolders = useMemo(
+    () => sharedFolderGroups(status).filter(groupIsOrchestrator).map((g) => g.folder),
+    [status]
+  );
+  const orchestratorFolderKey = orchestratorFolders.join('\n');
+  const orchestratorJoins = useMemo(() => joins.filter(joinIsOrchestrator).map((j) => j.id), [joins]);
+  const orchestratorJoinKey = orchestratorJoins.join('\n');
+
+  // His Mac: the builder keys line of each Orchestrator folder on the page,
+  // asked when the set of folders changes. Main composes it from his login
+  // shell's exported NAMES; no value ever comes here.
+  useEffect(() => {
+    if (api === null || typeof api.keyNames !== 'function' || orchestratorFolders.length === 0) return;
+    let alive = true;
+    for (const folder of orchestratorFolders) {
+      void api.keyNames(folder).then(
+        (state) => {
+          if (alive) setKeys((k) => ({ ...k, [folder]: state }));
+        },
+        () => undefined
+      );
+    }
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [api, orchestratorFolderKey]);
+
+  // The second Mac: each Orchestrator join's setup, from this Mac's own store,
+  // and every push of it, so `Set up` turns to `Open` when Start made the
+  // orchestrator.
+  useEffect(() => {
+    if (api === null || typeof api.setup !== 'function' || orchestratorJoins.length === 0) return;
+    let alive = true;
+    for (const id of orchestratorJoins) {
+      void api.setup(id).then(
+        (setup) => {
+          if (alive && setup !== null) setSetups((s) => ({ ...s, [id]: setup }));
+        },
+        () => undefined
+      );
+    }
+    const off =
+      typeof api.onSetup === 'function'
+        ? api.onSetup((setup) => {
+            if (alive) setSetups((s) => ({ ...s, [setup.joinId]: setup }));
+          })
+        : () => undefined;
+    return () => {
+      alive = false;
+      off();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [api, orchestratorJoinKey]);
+
   return (
     <>
       <SharedProjectsView
@@ -338,13 +692,68 @@ export function SharedProjectsSection({ onOpenPhone }: { onOpenPhone: () => void
         now={now}
         busy={busy || api === null}
         copied={copied}
+        keys={keys}
+        setups={setups}
+        notes={notes}
         onLevel={(device, level) => {
           if (api === null) return;
           if (level === 'read') press(() => api.setLevel({ device, level: 'read' }));
           else setRaising(device);
         }}
         onRemove={(device) => {
-          if (api !== null) press(() => api.removeMac(device));
+          if (api === null) return;
+          // Remove cannot take a sent key back, so the Remove of a Mac that was
+          // sent keys says it keeps them once it is gone (D28).
+          const before = status?.macs.find((m) => m.device === device);
+          setBusy(true);
+          void api.removeMac(device).then(
+            (s) => {
+              setStatus(s);
+              setBusy(false);
+              if (before !== undefined && keepsKeys(before) && !s.macs.some((m) => m.device === device)) {
+                sayNote(before.folder, keepsKeysNotice(before.label));
+              }
+            },
+            () => setBusy(false)
+          );
+        }}
+        onSendKeys={(device) => {
+          if (api === null || typeof api.sendKeys !== 'function') return;
+          const mac = status?.macs.find((m) => m.device === device);
+          setBusy(true);
+          void api.sendKeys(device).then(
+            (result) => {
+              setBusy(false);
+              if (mac !== undefined && result.sentence.length > 0) sayNote(mac.folder, result.sentence);
+              // What the press moved (the Mac's count, the folder's `sent to`)
+              // is main's to say again.
+              void api.status().then(setStatus, () => undefined);
+              if (mac !== undefined && typeof api.keyNames === 'function') {
+                void api.keyNames(mac.folder).then((state) => setKeys((k) => ({ ...k, [mac.folder]: state })), () => undefined);
+              }
+            },
+            () => setBusy(false)
+          );
+        }}
+        onChooseKeys={(folder, name) => {
+          setChoosing({ folder, name, chosen: keys[folder]?.chosen ?? [] });
+        }}
+        onSetUp={(joinId) => setSettingUp(joinId)}
+        onGive={(joinId, level) => {
+          if (api === null) return;
+          if (level === 'read-write') {
+            setGiving(joinId);
+            return;
+          }
+          if (typeof api.lowerGive !== 'function') return;
+          setBusy(true);
+          void api.lowerGive(joinId).then(
+            (j) => {
+              setJoins(j);
+              setBusy(false);
+            },
+            () => setBusy(false)
+          );
         }}
         onCopyLink={(invite) => {
           if (api === null) return;
@@ -394,6 +803,109 @@ export function SharedProjectsSection({ onOpenPhone }: { onOpenPhone: () => void
           }}
         />
       ) : null}
+      {choosing !== null ? (
+        <EnvPickerSheet
+          target={{ kind: 'builder', folder: choosing.folder, name: choosing.name }}
+          initialTicked={choosing.chosen}
+          onCancel={() => setChoosing(null)}
+          onCommit={(names) => {
+            const folder = choosing.folder;
+            setChoosing(null);
+            if (api === null || typeof api.setKeyNames !== 'function') return;
+            setBusy(true);
+            void api.setKeyNames({ folder, names }).then(
+              (state) => {
+                setKeys((k) => ({ ...k, [folder]: state }));
+                setBusy(false);
+              },
+              () => setBusy(false)
+            );
+          }}
+        />
+      ) : null}
+      {giving !== null ? (
+        <GiveConfirm joinId={giving} onClose={() => setGiving(null)} onDone={setJoins} />
+      ) : null}
+      {settingUp !== null && setupMod !== null ? (
+        <setupMod.SetupSheet
+          key={settingUp}
+          joinId={settingUp}
+          onClose={() => setSettingUp(null)}
+          onOpenLaunchDefaults={() => {
+            setSettingUp(null);
+            onOpenLaunchDefaults?.();
+          }}
+        />
+      ) : null}
     </>
+  );
+}
+
+/**
+ * The confirmation You give's raise needs, on the second Mac (D29): main's line
+ * as it would then read, the fact the second person's press records, with
+ * Cancel and Allow. Drawn by the raise's own view; Cancel takes the focus.
+ */
+export function GiveConfirm({
+  joinId,
+  onClose,
+  onDone
+}: {
+  joinId: string;
+  onClose(): void;
+  /** This Mac's joins after the press, whichever way main answered. */
+  onDone(joins: SharedJoin[]): void;
+}): React.JSX.Element | null {
+  const [proposal, setProposal] = useState<{ line: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const cancelRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const api = gmuxBridge()?.sharing ?? null;
+    if (api === null || typeof api.proposeGive !== 'function') {
+      onClose();
+      return;
+    }
+    let alive = true;
+    void api.proposeGive(joinId).then(
+      (p) => {
+        if (!alive) return;
+        if (p === null) onClose();
+        else setProposal(p);
+      },
+      () => {
+        if (alive) onClose();
+      }
+    );
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [joinId]);
+
+  useEffect(() => {
+    if (proposal !== null) requestAnimationFrame(() => cancelRef.current?.focus());
+  }, [proposal]);
+
+  if (proposal === null) return null;
+  return (
+    <RaiseConfirmView
+      lines={[proposal.line]}
+      busy={busy}
+      cancelRef={cancelRef}
+      onClose={onClose}
+      onAllow={() => {
+        const api = gmuxBridge()?.sharing ?? null;
+        if (api === null || busy) return;
+        setBusy(true);
+        void api.confirmGive({ joinId, lineRead: proposal.line }).then(
+          (joins) => {
+            onDone(joins);
+            onClose();
+          },
+          () => onClose()
+        );
+      }}
+    />
   );
 }

@@ -50,6 +50,32 @@
  * and raised scopes a person's press writes are composed here, once each
  * ({@link loweredScopeOf}, {@link raisedScopeOf}).
  *
+ * ## An orchestrator's scope keeps its five keys (Phase 379)
+ *
+ * A Mac that joins by an Orchestrator link also takes in the folder's shared
+ * folder through the door's peer table (`./door/table.ts`'s
+ * `POCKET_PEER_ROUTES`, build/p379/SPEC.md D11, D12). Its scope is the same
+ * five keys and the same hashed tuple: its stored `routes` are the level's list
+ * and {@link POCKET_ORCHESTRATOR_ROUTES}, sorted, 14 at Read and write, inside
+ * the 16. Three rules hold it, and a later round must not undo any of them:
+ *
+ *   - {@link servedForDevice} answers every route it answered before, exactly as
+ *     before: the four are not phone routes, the door's served set never holds
+ *     one, so the intersection drops them for every device.
+ *   - {@link peerRoutesForDevice} is the ONE answer to "which peer routes does
+ *     this device reach": the four ∩ its stored routes for a scope, none for a
+ *     phone. Nothing reads a peer route from a level, so no level grants one.
+ *   - {@link raisedScopeOf} and {@link loweredScopeOf} KEEP the stored peer
+ *     routes, so a raise or a lowering never ends Orchestrator, and a lowering
+ *     is still a subtraction (`./pairing.ts`'s `isPocketSubtraction` composes
+ *     through it). For a scope with no peer route each answers what it answered
+ *     before, byte for byte, so a Sessions device's hash never moves.
+ *
+ * 0.119.0's reader (this file at `68e59e0b`) reads such a scope WHOLE, because
+ * its route ids are 1 to 16 lowercase letters, and hashes it equal, because
+ * the tuple did not change; it serves it Read alone, its peer ids unknown
+ * there and never served. A downgrade is never wider (D12).
+ *
  * ## What this module does not do
  *
  * It is PURE: no file, no Electron, no clock, no log. It decides; the door,
@@ -57,8 +83,10 @@
  */
 
 import type { PocketRouteId } from '@shared/ipc/pocket';
+import type { SharedFlavor } from '@shared/shared-projects';
 import type { Session } from '@shared/types';
 import { LOCAL_MACHINE_ID } from '@shared/workspace-target';
+import { POCKET_PEER_ROUTE_IDS, type PocketPeerRouteId } from './door/table';
 
 /** The one agent a scoped device reaches (D1): Claude Code's registry id. Never configurable. */
 export const POCKET_DEVICE_AGENT = 'claude' as const;
@@ -110,6 +138,14 @@ export const POCKET_LEVEL_ROUTES: Readonly<Record<PocketDeviceLevel, readonly Po
     'paste'
   ])
 });
+
+/**
+ * PHASE 379 (build/p379/SPEC.md D12): the peer routes an Orchestrator join's
+ * stored scope carries beside its level's list, sorted: the door's peer table
+ * (`./door/table.ts`'s `POCKET_PEER_ROUTE_IDS`) and nothing else. Never a
+ * level's: no level grants one, and {@link servedForDevice} never serves one.
+ */
+export const POCKET_ORCHESTRATOR_ROUTES: readonly string[] = Object.freeze(['answer', 'hold', 'propose', 'pull']);
 
 /** The keys a stored scope has, sorted: exactly these and no other (Phase 378, D2). */
 const SCOPE_KEYS = ['agent', 'invite', 'level', 'project', 'routes'] as const;
@@ -214,9 +250,31 @@ export function servedForDevice(
  * The stored copy a press writes for a level (D2): the level's one list,
  * sorted, frozen. The invite's routes ({@link POCKET_LEVEL_ROUTES}`.read`'s)
  * and a raise's are composed here and nowhere else.
+ *
+ * PHASE 379 (build/p379/SPEC.md D12, D13): an Orchestrator invite's copy is the
+ * level's list ∪ {@link POCKET_ORCHESTRATOR_ROUTES}, sorted. With no flavor, or
+ * `sessions`, it is the level's list alone, the array it always was.
  */
-export function scopeRoutesFor(level: PocketDeviceLevel): readonly PocketRouteId[] {
-  return Object.freeze([...POCKET_LEVEL_ROUTES[level]].sort());
+export function scopeRoutesFor(level: PocketDeviceLevel, flavor?: SharedFlavor): readonly PocketRouteId[] {
+  const routes: readonly string[] =
+    flavor === 'orchestrator' ? [...POCKET_LEVEL_ROUTES[level], ...POCKET_ORCHESTRATOR_ROUTES] : POCKET_LEVEL_ROUTES[level];
+  return Object.freeze([...routes].sort() as PocketRouteId[]);
+}
+
+/** Is this stored route id one of the peer table's (D12)? */
+function isOrchestratorRoute(id: string): boolean {
+  return POCKET_ORCHESTRATOR_ROUTES.includes(id);
+}
+
+/**
+ * D12: a level's stored copy with the scope's own peer routes KEPT, sorted,
+ * frozen. A scope that holds none is answered `levelRoutes` itself, so a
+ * Sessions device's raise writes exactly the copy it wrote before this phase.
+ */
+function withKeptPeerRoutes(levelRoutes: readonly PocketRouteId[], scope: PocketDeviceScope): readonly PocketRouteId[] {
+  const kept = scope.routes.filter((id) => isOrchestratorRoute(id));
+  if (kept.length === 0) return levelRoutes;
+  return Object.freeze([...levelRoutes, ...kept].sort());
 }
 
 /**
@@ -224,6 +282,10 @@ export function scopeRoutesFor(level: PocketDeviceLevel): readonly PocketRouteId
  * routes narrowed to the read list, every other key the same. A lowering only
  * takes away, so the door records it as a subtraction (`./pairing.ts`'s
  * `isPocketSubtraction` composes its expectation through this).
+ *
+ * PHASE 379 (D12): the stored peer routes are KEPT, because a lowering takes
+ * the four writes away and never the shared folder: Orchestrator ends only by
+ * Remove. A scope with none narrows exactly as before.
  */
 export function loweredScopeOf(scope: PocketDeviceScope): PocketDeviceScope {
   const read = POCKET_LEVEL_ROUTES.read;
@@ -231,7 +293,7 @@ export function loweredScopeOf(scope: PocketDeviceScope): PocketDeviceScope {
     project: scope.project,
     level: 'read',
     agent: POCKET_DEVICE_AGENT,
-    routes: Object.freeze(scope.routes.filter((id) => read.includes(id))),
+    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id))),
     invite: scope.invite
   });
 }
@@ -240,15 +302,53 @@ export function loweredScopeOf(scope: PocketDeviceScope): PocketDeviceScope {
  * D16: the scope a raise writes, only through a person's press over the line
  * it draws: `read-write`, its stored routes the read-write list
  * ({@link scopeRoutesFor}), every other key the same.
+ *
+ * PHASE 379 (D12): with its stored peer routes KEPT ({@link withKeptPeerRoutes}),
+ * so a raise never ends Orchestrator; a scope with none is raised exactly as
+ * before.
  */
 export function raisedScopeOf(scope: PocketDeviceScope): PocketDeviceScope {
   return Object.freeze({
     project: scope.project,
     level: 'read-write',
     agent: POCKET_DEVICE_AGENT,
-    routes: scopeRoutesFor('read-write'),
+    routes: withKeptPeerRoutes(scopeRoutesFor('read-write'), scope),
     invite: scope.invite
   });
+}
+
+/**
+ * PHASE 379 (D12, D13): does this stored copy of routes hold every one of the
+ * four peer routes? The ONE spelling of "Orchestrator", asked of a device's
+ * scope ({@link isOrchestratorScope}), of an invite (`./invites.ts`) and of the
+ * lines a person reads (`./pairing.ts`), so the three can never disagree.
+ */
+export function holdsOrchestratorRoutes(routes: readonly string[]): boolean {
+  return POCKET_ORCHESTRATOR_ROUTES.every((id) => routes.includes(id));
+}
+
+/**
+ * PHASE 379 (D12): is this an Orchestrator join's scope, every one of the four
+ * peer routes stored? A phone (no scope) and a Sessions device are not.
+ */
+export function isOrchestratorScope(scope: PocketDeviceScope | undefined): boolean {
+  return scope !== undefined && holdsOrchestratorRoutes(scope.routes);
+}
+
+/** None, frozen: a phone's peer routes, and a Sessions device's. */
+const NO_PEER_ROUTES: readonly PocketPeerRouteId[] = Object.freeze([]);
+
+/**
+ * PHASE 379 (D12): the peer routes THIS device reaches, in the peer table's
+ * order: the four ∩ its stored routes for a scope, NONE for a phone. The one
+ * answer `../peer-server.ts` asks, before the port and again after it. A stored
+ * route is the door's own record of what his press agreed to; nothing a device
+ * sends is read into it.
+ */
+export function peerRoutesForDevice(scope: PocketDeviceScope | undefined): readonly PocketPeerRouteId[] {
+  if (scope === undefined) return NO_PEER_ROUTES;
+  const stored: readonly string[] = scope.routes;
+  return Object.freeze(POCKET_PEER_ROUTE_IDS.filter((id) => isOrchestratorRoute(id) && stored.includes(id)));
 }
 
 /**

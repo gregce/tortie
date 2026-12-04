@@ -1,0 +1,4282 @@
+#!/usr/bin/env node
+/**
+ * probe:p379 — THE PHASE 379 APP RUN (build/p379/SPEC.md §11): one project
+ * shared as an ORCHESTRATOR from one scratch Tortie to a second one, the link
+ * arriving by `open-url`, the second Mac joining, bringing the shared folder
+ * through the door and cloning the code over https, starting its orchestrator
+ * with two presses (Join and Start), taking phases against his Mac, getting his
+ * made-up builder keys sealed to it, and his Mac reading and (once the second
+ * person allows it) writing the second Mac's orchestrator through the one
+ * pairing, all measured through the REAL door beside the parent, the phone and
+ * a Sessions share answered as the parent answers them throughout.
+ *
+ * TWO SCRATCH TORTIES AT ONCE (research 148 §7), each through
+ * build/electron-run.mjs's `withElectron`, each with its own profile, HOME
+ * (ZDOTDIR the same, HISTFILE=/dev/null, SHELL=/bin/sh, no TERM_SESSION_ID or
+ * TERM_PROGRAM), TMPDIR, TMUX_TMPDIR and tmux socket:
+ *
+ *   OWNER   `<run>/owner-profile`, socket `gmux-p379o…`, its door published
+ *           through the Tailscale STAND-IN on public 10000 (the stand-in says
+ *           8443 is held, as his own door holds it on his Mac);
+ *   JOINER  `<run>/joiner-profile`, socket `gmux-p379j…`, its door never on.
+ *
+ * Neither profile path is a prefix of the other, because the helper's teardown
+ * ends every process whose command line holds the launch's profile path (the
+ * slip research 148 §7 measured). The sockets are composed from the one
+ * build/harness-socket.mjs hands this file (`gmux-p379-…` becomes
+ * `gmux-p379o-…` and `gmux-p379j-…`), and each copy's TMUX_TMPDIR and TMPDIR
+ * are short folders of this run's own under /private/var/tmp, so no socket of
+ * either is on his server and no ssh ControlMaster path is his.
+ *
+ * THE LAUNCHES, never two of one copy at once:
+ *
+ *   1. OWNER at the PARENT (`P379_PARENT_CHECKOUT`, a BUILT 3e87955d, required:
+ *      exit 2 without it): the door on and confirmed, the phone paired, the
+ *      world made, a SESSIONS share joined by this file's own node client, the
+ *      phone's and that client's answers recorded (PA);
+ *   2. JOINER at the PARENT, alone: its listening sockets read, then quit (WL's
+ *      parent half);
+ *   3. OWNER at HEAD on the same profile, with no press (H0), Orchestrator
+ *      Share (OS), his first rule, and his project's refreshes per hub move in
+ *      the launch that made the folder (WR's first half);
+ *   4. OWNER at HEAD again, the relaunch WR's second half reads, and, while it
+ *      runs,
+ *   5. the JOINER at HEAD (OJ to RM, SEC), so the two run at once.
+ *
+ * Only each copy's LAST launch names its socket (4 and 5), so the sessions PA
+ * made live through every arm and the helper's census reads his session names,
+ * read only, around those two launches; its teardown ends each scratch server.
+ *
+ * WHAT IS REAL. The owner's door, published through the STAND-IN Tailscale
+ * (build/p330/tailscale-standin.mjs behind GMUX_TAILSCALE_BIN, preflighted by
+ * sha256 before every launch, the process table sampled every second: a real
+ * Tailscale FAILS the run); each copy's name check asks its OWN
+ * build/p332/dns-standin.mjs IN THIS PROCESS on 127.0.0.1; the phone is
+ * build/p316/node-phone.mjs, paired through the stand-in's forwarder with
+ * mutual TLS. The joiner dials the owner's door through GMUX_HARNESS_SHARE_DIAL
+ * (378 D33) on a relay of THIS file's own on 127.0.0.1, which writes the PROXY
+ * v2 header Funnel's ingress writes, from a source of its own (198.51.100.20),
+ * and which CU cuts and restores (and, for IL alone, passes a client's
+ * half-close on and holds the door's side until the door closes it); the Sessions joiner of PA and H0 is this
+ * file's own node client through a second relay from a third source.
+ *
+ * THE CODE IS SERVED HERE. A bare repository this run makes (`<run>/served/
+ * p1.git`, a README and six megabytes of random blobs, so the second Mac's Code
+ * row is seen running), served by `git http-backend` behind a node https server
+ * on 127.0.0.1 with a CA and a leaf certificate this run makes with LibreSSL
+ * (/usr/bin/openssl), trusted only through GIT_SSL_CAINFO in the joiner's
+ * environment and in this file's own git. The owner's project P1 is this file's
+ * own clone of it, so P1's `origin` is that https URL and an Orchestrator share
+ * of P1 can be made (D13). Every git this file runs itself has HOME and
+ * GIT_CONFIG_GLOBAL in scratch and GIT_CONFIG_NOSYSTEM=1; the app's own clone
+ * reads the joiner's scratch HOME and nothing else. No repository, remote,
+ * credential or git config of his is read.
+ *
+ * THE LINK NEVER REACHES LAUNCHSERVICES. No `open`, no `lsregister`, no Apple
+ * Event, no `osascript`, no `setAsDefaultProtocolClient`: the link reaches the
+ * joiner's main as an `open-url` EVENT, emitted in main. COLD: a preload this
+ * file writes at run time (NODE_OPTIONS `--require`, the joiner's main only,
+ * guarded on `process.type === 'browser'`) reads the link from a file this run
+ * made OUTSIDE both profiles and HOMEs, deletes it, and emits the event before
+ * `ready`. WARM: through the joiner's main inspector with the window up. The
+ * same preload records every DNS lookup, outgoing socket and HTTP request and
+ * every invoke answer, REPLACES the protocol-client calls and Electron's
+ * clipboard with recorders that never call the real ones, and starts Crashpad
+ * with `ignoreSystemCrashHandler`, so the one deliberate crash SEC makes is a
+ * dump in the joiner's own scratch profile and never a report under his
+ * ~/Library/Logs/DiagnosticReports (it changes nothing Tortie decides). The
+ * owner gets the same recorders through its inspector once it is up.
+ *
+ * THE AGENTS ARE STAND-INS. `claude` and `codex` resolve, in each copy's
+ * scratch login shell, to build/p318/stand-in.mjs's wrappers; this file's
+ * `claude` wrapper is p318's with three changes: it first logs ITS OWN argv,
+ * its folder and the NAMES of its environment (never a value) to a file in the
+ * stand-ins' folder; it hands the stand-in a LINK to the `--settings` file
+ * Tortie writes under the profile (so a session outlives the launch that made
+ * it); and a session started in `<p1>/p379-rec` is build/p337/key-recorder.mjs
+ * instead. Every other probed row is hidden (build/hidden-agents.mjs, its
+ * precheck asked) and each copy's own `agents:list` is read back: exit 2 unless
+ * only the stand-ins resolved. NO VENDOR PROCESS RUNS AND NO MODEL TURN IS
+ * SPENT. The second Mac's `orchestrator` is that stand-in, and this file reads
+ * its environment's VALUES with `ps -E` of its own pid, and nobody else's.
+ *
+ * THE KEYS ARE MADE UP. Three names (`P379A_API_KEY`, `P379B_TOKEN`,
+ * `P379C_SECRET`) with canary values minted per run live in the OWNER's
+ * scratch dotfiles (every file a login shell reads, so whichever shell the app
+ * asks finds them); no key of his is read, and no value is ever printed: every
+ * reading carries a count, a sha256 or a boolean in its place.
+ *
+ * THE ARMS (SPEC §11), each graded on the stand-ins' own logs, this file's own
+ * `capture-pane`, this file's own git and file reads and the words the apps
+ * drew, never on a verb's report:
+ *   PA   the parent as owner: the door on, the phone paired, its reads, a
+ *        Sessions share and this file's node joiner, the manifest at 20
+ *   H0   HEAD on the same profile: confirmed with no press; the manifest at 21
+ *        with every parent row; the phone's and the Sessions joiner's answers
+ *        the parent's but the named clock fields
+ *   OS   Share Project… with Mode Orchestrator: the sheet, D13's line, Make
+ *        link, the link with `m=o`, the hub and the folder made, the project's
+ *        repository untouched
+ *   OJ   the link at the joiner, cold and warm: the Orchestrator join sheet,
+ *        nothing sent before Join; Join; the six setup rows to done, read
+ *        against the disk and git at three moments; only Join pressed
+ *   KS   Send keys on his notice: the joiner's Keys row and his sentence
+ *   ST   Start on the joiner (its danger default planted by the settings
+ *        store's own write): ONE session, the skip flag, every canary in its
+ *        environment; only Join and Start pressed in all
+ *   SEC  every canary searched as bytes and base64: every file under both
+ *        profiles and HOMEs, both logs, both manifests and WALs, every process's
+ *        arguments, the joiner's environments, every invoke answer, the joiner's
+ *        tmux environment and message log, a crash dump of the joiner's main
+ *   TT   the team in both docks
+ *   TK   `shared take 555` on the joiner, then on his Mac
+ *   RC   200 rounds of both commands racing one key
+ *   CU   the joiner's line cut while his Mac makes 50 commits, then restored
+ *   RL   a rules edit, read by the joiner before and after Accept, and again
+ *   WB   his dock lists the joiner's orchestrator; five screens; 100 keys at
+ *        Read; the second person's raise; his keys land
+ *   IL   (the third fix round, his ruling (b)) the idle join's lines AS THE
+ *        DOOR COUNTS THEM: the joiner's relay passes every line opened from
+ *        here as Funnel's ingress does (the client's half-close on to the
+ *        door, the door's side held until the door closes it), every line is
+ *        cut first, and each state is held 16 s then counted 26 s: no pane on
+ *        either Mac (1), his way-back pane open (1), one pane on the joiner
+ *        (2); the lines a phone behind the same address is left, printed
+ *   WL   the joiner's listening sockets beside the parent joiner's
+ *   DL   20 keys from his way-back pane: printed
+ *   WR   his project's refreshes per hub move, before and after a relaunch:
+ *        printed
+ *   RM   Remove from his Settings: the joiner refused, its strip and command
+ *        say so, his section gone, `<label> keeps the keys it was sent.`
+ *   PH   the phone throughout: its answers H0's but the clock
+ *   RUN  hygiene
+ *
+ * WHAT IT NEVER PRINTS. A link, its secret or keys, a canary value, and the
+ * joining Mac's label (which the joining copy chooses, and may be a computer's
+ * name): every reading carries a sha256 or a boolean in their place.
+ *
+ * WHAT IT REFUSES TO DO. It never names the person's tmux server (it refuses a
+ * socket that is not a `gmux-p379` harness socket); his session names are read
+ * only by the helper's own census around the two launches that name a socket.
+ * It binds no real interface and dials nothing but 127.0.0.1, never runs a real
+ * `tailscale`, never asks real DNS, reads no keychain and no credential (every
+ * Electron runs `--use-mock-keychain`), opens no store but this run's scratch
+ * profiles', reads `ps -E` only for processes of this run, and signals only the
+ * pids this run started or whose command line names this run's folder, each
+ * read again by `ps` first, never by pattern. No screenshot. It reads his shell
+ * history's size and modified time, under the ACCOUNT's home, and nothing else.
+ *
+ * HOW LONG. Not yet measured; the spec budgets 25 to 45 minutes (IL adds about 2.5).
+ *
+ * VERIFIERS ONLY: it starts Electrons. Take the orchestrator's lock.
+ *
+ *   npm run build && P379_PARENT_CHECKOUT=<a BUILT 3e87955d> npm run -s probe:p379
+ *   P379_ARMS=OS,OJ,…   the arms to run (default all; PA, H0 and RUN are always read)
+ *   P379_KEEP=1         keep the scratch world for a re-derivation
+ *   P379_OUT_DIR=<dir>  where the report goes (default out/p379)
+ *   node build/p379/probe-p379.mjs --grader-self-test   every grader on build/p379/fixtures/graders.json and on the
+ *                                                       probe review's recorded.json (the integrator's own run on
+ *                                                       3e87955d, scrubbed); starts nothing
+ *   node build/p379/probe-p379.mjs --list-graders       every arm and its clauses; starts nothing
+ *   node build/p379/probe-p379.mjs --preflight          the parent, out/, the stand-ins, openssl, git, tmux on PATH,
+ *                                                       and (the fix round) the hub reader over a scratch hub it makes
+ *                                                       and removes; starts only git
+ *
+ * Exit 0 when every arm passed, 1 when one failed, 2 when it could not run or
+ * an arm could not be READ. A launch refused because an agent other than the
+ * stand-ins could run is no run, exit 2. A missing reading is UNREADABLE, never
+ * a pass and never the app's failure.
+ */
+
+import { spawn, spawnSync } from 'node:child_process';
+import {
+  createCipheriv,
+  createDecipheriv,
+  createHash,
+  createPrivateKey,
+  createPublicKey,
+  diffieHellman,
+  generateKeyPairSync,
+  hkdfSync,
+  randomBytes,
+  sign as signWith
+} from 'node:crypto';
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  readlinkSync,
+  realpathSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync
+} from 'node:fs';
+import { createServer as httpsServer } from 'node:https';
+import { createServer as netServer, connect as netConnect } from 'node:net';
+import { loadavg, tmpdir, userInfo } from 'node:os';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// A STATIC import, as every probe's: gate:electron counts the scripts that reach the helper by this line
+// (its usesHelper), and a dynamic import read as not reaching it. Importing the helper starts nothing.
+import { withElectron, withoutDevRenderer } from '../electron-run.mjs';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const J = JSON.stringify;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const sha = (x) => createHash('sha256').update(x).digest('hex');
+
+// ---------------------------------------------------------------------------
+// What the run holds the app against, BY VALUE
+// ---------------------------------------------------------------------------
+
+/**
+ * The parent this phase is measured against: origin/main 3e87955d, 0.119.0 (Phases 377, 378, 378.1 and
+ * 378.3). The phase was specified and built on 68e59e0b and moved onto it before integration (SPEC §As built).
+ */
+export const SNAPSHOT = '3e87955d';
+/** The owner's public name, made up; its first label is the join sheet's From and his Mac's name on the second Mac. */
+export const OWNER_NAME = 'p379-owner.tail00000.ts.net';
+export const JOINER_NAME = 'p379-joiner.tail00000.ts.net';
+export const FROM = 'p379-owner';
+/** The public port: the stand-in says 8443 is held, so the door takes 10000 (research 148 §7). */
+export const PUBLIC_PORT = 10000;
+/** The PROXY v2 sources the two relays write (TEST-NET-2), apart from the stand-in's 203.0.113.7. */
+export const JOINER_SOURCE = '198.51.100.20';
+export const SESSIONS_SOURCE = '198.51.100.30';
+/** The project's name as the link carries it: the folder's own name. */
+export const PROJECT_NAME = 'p1';
+export const NAMES = Object.freeze({ std: 'p379-std', rec: 'p379-rec', shell: 'p379-shell', two: 'p379-two' });
+/** The one session Start makes on the second Mac (D20). */
+export const ORCHESTRATOR_NAME = 'orchestrator';
+/** Claude Code's flag that turns its permission prompts off (src/main/agents/flags.ts). */
+export const SKIP_FLAG = '--dangerously-skip-permissions';
+export const LABEL_PHONE = 'p379 phone';
+export const LABEL_SESSIONS = 'p379 sessions mac';
+/** What the phone types into the P1 shell at each build, with no Enter (PA, H0). */
+export const KEYS_TEXT = '# p379';
+/** What this run pastes: never his pasteboard. */
+export const PASTE_TEXT = 'p379 paste';
+/** The fields an answer may carry that a clock moves, each named, and nothing else (as probe:p378's H0). */
+export const CLOCK_FIELDS = Object.freeze(['at', 'ageText', 'blockedSince', 'lastMessageText', 'turn', 'revision']);
+/** How long a moved history is waited on, starting nothing, before it is read again. */
+export const HISTORY_QUIET_MS = 180_000;
+/** The made-up builder key names (D23's allow shape: an upper-case name ending _API_KEY, _TOKEN or _SECRET). */
+export const KEY_NAMES = Object.freeze(['P379A_API_KEY', 'P379B_TOKEN', 'P379C_SECRET']);
+/** The brief's ceilings (SPEC §6: "the brief's word counts are the ceiling"). */
+export const WORDS = Object.freeze({ shareOrch: 45, joinOrch: 30, setup: 38, ready: 42, rule: 33, notice: 10, team: 20, strip: 9 });
+/** The id nobody has, and a question id of the right shape. */
+export const UNKNOWN = 'no-such-session-0';
+export const FIXTURE_W = '0123456789abcdef0123456789abcdef';
+export const FIXTURE_Q = '0379037903790379-1';
+/** The phone's reads at every point (PA, H0, PH). */
+export const READ_KEYS = Object.freeze(['blocked', 'sessions', 'sessions all', 'sessions agent=claude', 'session shell']);
+/** The Sessions joiner's reads (PA, H0): its list and one page of a session in its scope. */
+export const SJ_READ_KEYS = Object.freeze(['sessions', 'session std']);
+/** The unknown-id entries the phone asks at PA and H0, by key: method, target, body (probe:p377's shapes). */
+export const UNKNOWN_ENTRIES = Object.freeze([
+  ['GET /v1/session unknown', 'GET', `/v1/session?id=${UNKNOWN}`, null],
+  ['GET /v1/screen unknown', 'GET', `/v1/screen?id=${UNKNOWN}`, null],
+  ['POST /v1/choose unknown', 'POST', '/v1/choose', { mark: 'abcdefabcdef', marker: '1', question: FIXTURE_Q, session: UNKNOWN, write: FIXTURE_W }],
+  ['POST /v1/say unknown', 'POST', '/v1/say', { session: UNKNOWN, text: 'hello', write: FIXTURE_W }],
+  ['POST /v1/keys unknown', 'POST', '/v1/keys', { dialog: null, keys: [{ t: 'x' }], session: UNKNOWN, turn: FIXTURE_Q, write: FIXTURE_W }],
+  ['POST /v1/paste unknown', 'POST', '/v1/paste', { dialog: null, session: UNKNOWN, text: 'x', turn: FIXTURE_Q, write: FIXTURE_W }]
+]);
+/** D12: the Read list, sorted, and an Orchestrator invite's stored routes (the Read list and the four peer routes). */
+export const READ_ROUTES = Object.freeze(['blocked', 'screen', 'scrollback', 'session', 'sessions', 'turns']);
+export const PEER_ROUTES = Object.freeze(['answer', 'hold', 'propose', 'pull']);
+export const ORCH_ROUTES = Object.freeze([...READ_ROUTES, ...PEER_ROUTES].sort());
+/** D7: the two HKDF infos an invite's presentation is sealed and challenged under, and the proof's algorithm (378's). */
+export const SHARE_PAIR_INFO = 'tortie-share-pair-v1';
+export const SHARE_CHALLENGE_INFO = 'tortie-share-challenge-v1';
+export const PRESENT_ALGORITHM = 'tortie-pocket-present-v1';
+/** D24: the release's HKDF info and the first line of its additional data. */
+export const SHARE_KEYS_INFO = 'tortie-share-keys-v1';
+export const SHARE_KEYS_AAD = 'tortie-share-keys-seal-v1';
+/** D1: the hub's share id, the first 32 hex of sha256 over this info and his folder. */
+export const HUB_ID_INFO = 'tortie-share-hub-v1';
+/** D8: the command waits this long for an answer before it says Tortie did not answer. */
+export const COMMAND_WAIT_S = 15;
+/** D32 and D10: a hold answers within 12 s; a take on one Mac is seen on the other within one hold and its gather. */
+export const ONE_HOLD_MS = 12_000 + 3_000;
+/** RC: the rounds of the race (the entry's "200 times"). */
+export const RACE_ROUNDS = 200;
+/** CU: the commits his Mac makes while the joiner's line is cut (the entry's "a clone that missed 50 commits"). */
+export const CATCH_UP_COMMITS = 50;
+/** WR and DL: what is printed. */
+export const WR_MOVES = 5;
+export const DL_KEYS = 20;
+/**
+ * WB (the probe review): the turn that ends the `ask` screen's question the agent's own way before his keys are
+ * typed, long enough for the second Mac's activity reader to see it working (its slowest tick is 2 s) before its
+ * `Stop`, so the session leaves `needs_input` by its own behaviour and never by a key of his.
+ */
+export const WB_TURN_MS = 4_000;
+/**
+ * IL (the third fix round, his ruling (b) of 2026-12-03): the lines an idle Orchestrator join holds AS THE DOOR
+ * COUNTS THEM, at most D14's in each state, whatever the moment: no pane on either Mac, 1; his way-back pane open and
+ * none on the second Mac, 1; one pane on the second Mac and none on his, 2 (the parent's Sessions join: 1 and 2).
+ * A state is held IL_SETTLE_MS first (a pane closed lets its held read end, 10 s, and its line close, 4 s), then
+ * counted IL_WINDOW_MS (two holds and more).
+ */
+export const IL_D14 = Object.freeze({ none: 1, wayback: 1, one: 2 });
+export const IL_SETTLE_MS = 16_000;
+export const IL_WINDOW_MS = 26_000;
+/** The door's lines for one source (`PER_SOURCE_MAX`): what a phone behind the same public address is left is this less the join's. */
+export const IL_SOURCE_LINES = 4;
+
+// ---------------------------------------------------------------------------
+// THIS FILE'S OWN READINGS (Method 1): transcribed from SPEC §4, §6 and D18,
+// never imported from the app, so the app is held to the spec.
+// ---------------------------------------------------------------------------
+
+const DAYS = Object.freeze(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
+const pad2 = (n) => String(n).padStart(2, '0');
+/** D13 (378's D3 form): the one hashed line the share sheet draws, local time, 24-hour; an Orchestrator share adds the shared folder. */
+export function shareLineOf(name, folder, end, orchestrator = false) {
+  const d = new Date(end);
+  return `Lets the first Mac that opens your link before ${DAYS[d.getDay()]} ${pad2(d.getHours())}:${pad2(d.getMinutes())} read your Claude Code sessions of ${name} (${folder})${orchestrator ? ' and use its shared folder' : ''}.`;
+}
+/** D29: the line the second person confirms to give his Mac Read and write. */
+export const giveLineOf = (mac, name) => `Lets ${mac} type into your Claude Code sessions of ${name}. They start without permission prompts.`;
+/** HH:MM of an epoch, local time. */
+export const clockOf = (at) => {
+  const d = new Date(at);
+  return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+};
+/** §6's words, by value. */
+export const STARTS_LINE = 'Starts without permission prompts.';
+export const stripRead = (from) => `Read only. ${from} has not let this Mac write.`;
+export const STRIP_RW = 'Read and write.';
+/** The pane's two sentences for a key it did not send (src/shared/screen-copy.ts), read by WB's diagnostic. */
+export const QUESTION_MOVED_LINE = 'The question on this session changed since your terminal was drawn. Nothing was typed.';
+export const NOT_TYPABLE_LINE = 'This session cannot take keys now. Nothing was typed.';
+export const takesWaitStrip = (mac) => `${mac} is not answering. Takes and notes wait.`;
+export const noticeOf = (label, name) => `${label} joined ${name}.`;
+export const sentKeysOf = (n, label) => `Sent ${String(n)} keys to ${label}. Remove cannot take them back.`;
+export const keepsKeysOf = (label) => `${label} keeps the keys it was sent.`;
+export const ruleChangedOf = (mac) => `${mac} changed a rule.`;
+export const keysRowOf = (n, mac) => `${String(n)} from ${mac}, sealed`;
+/** The command's lines (§6): what an agent reads. */
+export const takenOf = (key) => `${key} is yours`;
+export const heldOf = (key, label) => new RegExp(`^refused\\. ${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} is held by ${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} since [0-9]{2}:[0-9]{2}Z$`);
+export const notAnsweringOf = (mac) => `not answered: ${mac} is not answering. Takes and notes wait.`;
+/** A surface's words, as a person reads them: runs of non-space. */
+export const wordsOf = (text) => String(text ?? '').split(/\s+/).filter((w) => w !== '').length;
+/** D1: the hub's share id for his folder. */
+export const hubIdOf = (folder) => sha(`${HUB_ID_INFO}\n${folder}`).slice(0, 32);
+/** The door's id for a signing key (phoneIdOf, Phase 313): the first 32 hex of sha256. */
+export const deviceIdOf = (signingKey) => sha(`tortie-pocket-id-v1\n${signingKey}`).slice(0, 32);
+
+const B64U = /^[A-Za-z0-9_-]+$/;
+/**
+ * D18's grammar with Phase 379's one key, read by THIS file: `m=o` after `n`
+ * and before `e` for an Orchestrator link, absent for a Sessions link.
+ */
+export function joinLinkOf(text) {
+  const t = String(text ?? '');
+  const no = (why) => ({ ok: false, why });
+  if (t.length > 1024) return no('longer than 1,024 characters');
+  const m = /^tortie:\/\/join\?(.*)$/.exec(t);
+  if (m === null) return no('not tortie://join?');
+  const pairs = m[1].split('&').map((p) => {
+    const at = p.indexOf('=');
+    return at === -1 ? [p, null] : [p.slice(0, at), p.slice(at + 1)];
+  });
+  const keys = pairs.map(([k]) => k);
+  const base = ['v', 'h', 'p', 'fp', 'dk', 'dx', 'ps'];
+  const want = keys.includes('m') ? [...base, 'n', 'm', 'e'] : keys.includes('n') ? [...base, 'n', 'e'] : [...base, 'e'];
+  if (J(keys) !== J(want)) return no(`the keys are ${keys.join(',')}, not ${want.join(',')} in that order`);
+  const v = Object.fromEntries(pairs);
+  if (v.v !== '3') return no('v is not 3');
+  if (v.m !== undefined && v.m !== 'o') return no('m is not exactly o');
+  if (!['8443', '10000'].includes(v.p)) return no('p is not 8443 or 10000');
+  for (const [k, len] of [['fp', 43], ['dk', 59], ['dx', 59], ['ps', 22]]) if (typeof v[k] !== 'string' || v[k].length !== len || !B64U.test(v[k])) return no(`${k} is not ${String(len)} base64url characters`);
+  if (!/^\d{13}$/.test(String(v.e))) return no('e is not 13 digits');
+  if (!B64U.test(String(v.h))) return no('h is not base64url');
+  const host = Buffer.from(v.h, 'base64url').toString('utf8');
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)*\.ts\.net$/.test(host)) return no('h is not a name in ts.net');
+  const name = v.n === undefined ? null : B64U.test(v.n) ? Buffer.from(v.n, 'base64url').toString('utf8') : null;
+  if (v.n !== undefined && name === null) return no('n is not base64url');
+  const keyOf = (s, type) => {
+    try {
+      return createPublicKey({ key: Buffer.from(s, 'base64url'), format: 'der', type: 'spki' }).asymmetricKeyType === type;
+    } catch {
+      return false;
+    }
+  };
+  if (!keyOf(v.dk, 'ed25519')) return no('dk is not an Ed25519 key');
+  if (!keyOf(v.dx, 'x25519')) return no('dx is not an X25519 key');
+  return { ok: true, why: '', keys, host, port: Number(v.p), fp: v.fp, dk: v.dk, dx: v.dx, ps: v.ps, name, mode: v.m ?? null, end: Number(v.e), from: host.split('.')[0] };
+}
+
+/** Every form a secret could be written in: raw, base64url, base64 with and without padding, hex either case. */
+export function secretForms(text) {
+  const raw = Buffer.from(String(text), 'utf8');
+  const b64 = raw.toString('base64');
+  return { raw, text: [...new Set([raw.toString('utf8'), raw.toString('base64url'), b64, b64.replace(/=+$/, ''), raw.toString('hex'), raw.toString('hex').toUpperCase()])] };
+}
+/** The same forms for a 16-byte secret written as base64url (a link's `ps`). */
+export function linkSecretForms(psB64u) {
+  const raw = Buffer.from(String(psB64u), 'base64url');
+  const b64 = raw.toString('base64');
+  return { raw, text: [...new Set([raw.toString('base64url'), b64, b64.replace(/=+$/, ''), raw.toString('hex'), raw.toString('hex').toUpperCase()])] };
+}
+/** True when `buf` holds any form of any of `secrets` (each a forms object). */
+export function holdsSecret(buf, secrets) {
+  const b = Buffer.isBuffer(buf) ? buf : Buffer.from(String(buf), 'utf8');
+  return secrets.some((s) => b.includes(s.raw) || s.text.some((t) => b.includes(Buffer.from(t, 'utf8'))));
+}
+/**
+ * SEC's reading of tmux's message log at the keyed create (THE FIX ROUND, lens
+ * B): read, its control (the create's own `GMUX_SESSION_ID=<id>` pair, which
+ * the create's `new-session` line carries as `-e`), the canaries' hits and
+ * the line count. Pure, so the self-test drives it over recorded logs.
+ */
+export function atCreateOf(msgs, id, canaries) {
+  const text = String(msgs ?? '');
+  return {
+    read: msgs !== null && msgs !== undefined,
+    control: typeof id === 'string' && id.length > 0 && text.includes(`GMUX_SESSION_ID=${id}`),
+    hits: holdsSecret(text, canaries) ? 1 : 0,
+    lines: text.length === 0 ? 0 : text.split('\n').length
+  };
+}
+
+/** Every key in CLOCK_FIELDS removed, at every depth, key order kept. */
+export function withoutClock(value) {
+  if (Array.isArray(value)) return value.map(withoutClock);
+  if (value !== null && typeof value === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) if (!CLOCK_FIELDS.includes(k)) out[k] = withoutClock(v);
+    return out;
+  }
+  return value;
+}
+/**
+ * THE LISTS WHOSE ORDER IS THE CLOCK'S (probe:p378's review): `blocked`'s
+ * `rows` and `others`, and a sessions answer's `rows` under `sort=recent`, are
+ * compared as SETS in `sessionId` order, every field of every row still
+ * compared; every other array keeps its order.
+ */
+export function withoutClockOrder(answer) {
+  if (answer === null || typeof answer !== 'object' || Array.isArray(answer)) return answer;
+  const clockOrdered = answer.asked === undefined || answer.asked?.sort === 'recent';
+  if (!clockOrdered) return answer;
+  const out = { ...answer };
+  for (const key of ['rows', 'others']) {
+    const list = out[key];
+    if (Array.isArray(list) && list.every((r) => r !== null && typeof r === 'object' && typeof r.sessionId === 'string')) {
+      out[key] = [...list].sort((x, y) => (x.sessionId < y.sessionId ? -1 : x.sessionId > y.sessionId ? 1 : 0));
+    }
+  }
+  return out;
+}
+/** Two answers' bodies equal, JSON key order and value, but the clock fields and the order the clock sets; two empty bodies are equal. */
+export function sameButClock(a, b) {
+  if (a === b) return true;
+  try {
+    return J(withoutClock(withoutClockOrder(JSON.parse(a)))) === J(withoutClock(withoutClockOrder(JSON.parse(b))));
+  } catch {
+    return false;
+  }
+}
+/** The KEYS of an answer at every depth, as one sorted list of paths (H0's "P1's and P3's keys byte for byte"). */
+export function keyPathsOf(text) {
+  let v;
+  try {
+    v = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  const out = new Set();
+  const walk = (x, at) => {
+    if (Array.isArray(x)) for (const y of x) walk(y, `${at}[]`);
+    else if (x !== null && typeof x === 'object') for (const [k, y] of Object.entries(x)) { out.add(`${at}.${k}`); walk(y, `${at}.${k}`); }
+  };
+  walk(v, '');
+  return [...out].sort();
+}
+/** A recorded write answer's body with its write id swapped. */
+export const withWrite = (body, from, to) => String(body).split(`"write":"${from}"`).join(`"write":"${to}"`);
+/** Rows with trailing spaces gone and trailing blank rows dropped. */
+export function trimRows(rows) {
+  if (!Array.isArray(rows)) return null;
+  const out = rows.map((r) => String(r).replace(/\s+$/, ''));
+  while (out.length > 0 && out[out.length - 1] === '') out.pop();
+  return out;
+}
+/** A door screen's rows as text (runs joined). */
+export function rowsOfScreen(lines) {
+  if (!Array.isArray(lines)) return null;
+  return trimRows(lines.map((line) => (Array.isArray(line) ? line.map((run) => String(run?.text ?? '')).join('') : '')));
+}
+/** Equal row for row once trimmed, and not both empty. */
+export const rowsEqual = (a, b) => Array.isArray(a) && Array.isArray(b) && J(trimRows(a)) === J(trimRows(b)) && trimRows(a).length > 0;
+/** The screen the door answered is the screen tmux holds: a 200, rows read both ways, equal row for row. */
+export const screenMatches = (s) => s?.status === 200 && rowsEqual(s.rows, s.capture);
+/** His history moved or not: 'unmoved', 'his terminal' (moved again while the run started nothing), 'held', 'unread'. */
+export function historyHeld(history) {
+  if (history?.before === history?.after) return 'unmoved';
+  if (history?.quiet === null || history?.quiet === undefined) return 'unread';
+  return history.quiet.again !== history.after ? 'his terminal' : 'held';
+}
+/** The seven parts of a repository D2 says the folder never moves, each as text: equal or not. */
+export const REPO_PARTS = Object.freeze(['status', 'refs', 'stash', 'index', 'exclude', 'config', 'worktrees']);
+export function repoSame(before, after) {
+  if (before === null || after === null || typeof before !== 'object' || typeof after !== 'object') return false;
+  return REPO_PARTS.every((p) => typeof before[p] === 'string' && before[p] === after[p]);
+}
+/** The middle of a list of numbers, and its slowest. */
+export function middleOf(xs) {
+  const s = [...xs].filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
+  if (s.length === 0) return null;
+  return s.length % 2 === 1 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+}
+/** Two trees, path → sha256, equal path for path and not empty. */
+export function treesEqual(a, b) {
+  if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') return false;
+  const ka = Object.keys(a).sort();
+  return ka.length > 0 && J(ka) === J(Object.keys(b).sort()) && ka.every((k) => a[k] === b[k]);
+}
+
+/**
+ * D24, spelled HERE: open a release sealed to a device's X25519 key. The salt
+ * is `<epk>\n<device exchange key>` (the keys builder's choice; D24 names the
+ * info, the cipher and the additional data and leaves the salt to the build).
+ * Null when anything does not hold.
+ */
+export function openReleaseHere(sealed, devicePrivatePkcs8B64u, deviceExchangeKey, doorExchangeKey, deviceId, gen) {
+  try {
+    if (sealed === null || typeof sealed !== 'object') return null;
+    const priv = createPrivateKey({ key: Buffer.from(devicePrivatePkcs8B64u, 'base64url'), format: 'der', type: 'pkcs8' });
+    const shared = diffieHellman({ privateKey: priv, publicKey: createPublicKey({ key: Buffer.from(sealed.epk, 'base64url'), format: 'der', type: 'spki' }) });
+    const key = Buffer.from(hkdfSync('sha256', shared, Buffer.from(`${sealed.epk}\n${deviceExchangeKey}`, 'utf8'), SHARE_KEYS_INFO, 32));
+    const d = createDecipheriv('aes-256-gcm', key, Buffer.from(sealed.iv, 'base64url'));
+    d.setAAD(Buffer.from(`${SHARE_KEYS_AAD}\n${doorExchangeKey}\n${deviceId}\n${String(gen)}`, 'utf8'));
+    d.setAuthTag(Buffer.from(sealed.tag, 'base64url'));
+    return Buffer.concat([d.update(Buffer.from(sealed.ct, 'base64url')), d.final()]);
+  } catch {
+    return null;
+  }
+}
+/** The seal of D24, spelled HERE for the self-test's round trip. */
+export function sealReleaseHere(plain, deviceExchangeKey, doorExchangeKey, deviceId, gen) {
+  const eph = generateKeyPairSync('x25519');
+  const epk = eph.publicKey.export({ format: 'der', type: 'spki' }).toString('base64url');
+  const shared = diffieHellman({ privateKey: eph.privateKey, publicKey: createPublicKey({ key: Buffer.from(deviceExchangeKey, 'base64url'), format: 'der', type: 'spki' }) });
+  const key = Buffer.from(hkdfSync('sha256', shared, Buffer.from(`${epk}\n${deviceExchangeKey}`, 'utf8'), SHARE_KEYS_INFO, 32));
+  const iv = randomBytes(12);
+  const c = createCipheriv('aes-256-gcm', key, iv);
+  c.setAAD(Buffer.from(`${SHARE_KEYS_AAD}\n${doorExchangeKey}\n${deviceId}\n${String(gen)}`, 'utf8'));
+  const ct = Buffer.concat([c.update(plain), c.final()]);
+  return { v: 1, epk, iv: iv.toString('base64url'), ct: ct.toString('base64url'), tag: c.getAuthTag().toString('base64url') };
+}
+
+// ---------------------------------------------------------------------------
+// THE GRADERS. Each arm: a title and clauses `[name, predicate]`. A clause
+// that throws is a failed clause. UNREADABLE_WHEN is asked first.
+// ---------------------------------------------------------------------------
+
+const every = (o, f) => o !== null && typeof o === 'object' && Object.keys(o).length > 0 && Object.values(o).every(f);
+const sameKeys = (a, b) => a !== null && b !== null && typeof a === 'object' && typeof b === 'object' && J(Object.keys(a).sort()) === J(Object.keys(b).sort());
+const WORLD = ['std', 'rec', 'shell', 'two'];
+const worldWhole = (ids) => ids !== null && typeof ids === 'object' && WORLD.every((k) => typeof ids[k] === 'string' && ids[k] !== '');
+/** The phone's reads and the parent's, key for key and equal but the clock. */
+const readsLikeParent = (reads, parent, keys = READ_KEYS) => every(parent, () => true) && sameKeys(reads, parent) && J(Object.keys(parent).sort()) === J([...keys].sort()) && Object.keys(parent).every((k) => reads?.[k]?.status === parent[k].status && sameButClock(reads[k].body, parent[k].body));
+const parsedOrNull = (text) => {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+};
+/** An object holding exactly `keys`, no more and no fewer. */
+const holdsExactly = (o, keys) => o !== null && typeof o === 'object' && !Array.isArray(o) && J(Object.keys(o).sort()) === J([...keys].sort());
+const PRESS_KINDS = ['join', 'start', 'acceptRules', 'acceptKeys', 'give'];
+/** The second Mac's presses, counted by its own invoke recorder: exactly the ones named, once each. */
+const pressedOnly = (presses, named) => holdsExactly(presses, PRESS_KINDS) && PRESS_KINDS.every((k) => presses[k] === (named.includes(k) ? 1 : 0));
+/**
+ * THE PROBE REVIEW (2026-12-03): the rules below decide from what a reading HOLDS (the disk, git, a log, a
+ * process's own argv), never from a verdict the drive composed beside it, so a drive that came to read the sheet's
+ * words in place of the disk would no longer pass.
+ */
+/** D19's proof: one moment of the setup agrees with the disk and git: a Shared folder row done has the cache on disk, a Code row done has the clone with the served HEAD, any other Code row has no clone, and Joined is done. */
+export const momentAgrees = (m) =>
+  m !== null &&
+  typeof m === 'object' &&
+  m.rows !== null &&
+  typeof m.rows === 'object' &&
+  m.rows.joined === 'done' &&
+  (m.rows.folder !== 'done' || (Number.isInteger(m.cacheFiles) && m.cacheFiles > 0)) &&
+  (m.rows.code === 'done' ? m.cloned === true && m.headIsServed === true : m.cloned === false);
+/** D33 and WL: the listeners a launch holds once this file's own two instruments (DevTools, main's inspector) are taken out. */
+export const ownListeners = (x) => (Array.isArray(x?.listening) ? x.listening.filter((a) => !(x.instruments ?? []).some((p) => a === `127.0.0.1:${String(p)}`)) : null);
+/** The five screens WB compares, each read from the second Mac's own tmux (`from` its `$`-id there). */
+const SCREEN_KEYS = ['idle', 'ask', 'alt', 'again', 'rows'];
+const screensCaptured = (screens) => holdsExactly(screens, SCREEN_KEYS) && SCREEN_KEYS.every((k) => /^\$\d+$/.test(String(screens[k]?.from ?? '')));
+const screensEqual = (screens) => holdsExactly(screens, SCREEN_KEYS) && SCREEN_KEYS.every((k) => rowsEqual(screens[k]?.owner, screens[k]?.joiner));
+/** The hub's claim readings carry both folders' member ids, 12 lowercase hex each, and they differ. */
+const membersRead = (h) => h !== null && typeof h === 'object' && /^[0-9a-f]{12}$/.test(String(h.joiner)) && /^[0-9a-f]{12}$/.test(String(h.owner)) && h.joiner !== h.owner;
+
+export const GRADERS = {
+  PA: {
+    title: 'the parent: the phone pairs, a Sessions share is joined, the answers recorded, the manifest at 20',
+    clauses: [
+      ['the phone paired with the parent', (r) => r.paired === true],
+      ["every read of the phone's answered 200", (r) => every(r.reads, (x) => x.status === 200) && J(Object.keys(r.reads).sort()) === J([...READ_KEYS].sort())],
+      ["the shell's screen is what tmux holds", (r) => screenMatches(r.screen)],
+      ["the phone's keys landed in the shell", (r) => r.keys?.status === 200 && r.keys.outcome === 'done' && r.keys.captureHas === true],
+      ['the stand-ins said hello and the recorder its ready line', (r) => r.hellos?.std === true && r.hellos?.two === true && r.hellos?.rec === true],
+      ["the Sessions joiner joined by the parent's link and listed its folder's two Claude Code sessions", (r) => r.sessionsShare?.joined === 'allowed' && r.sessionsShare?.certKey === true && J(r.sessionsShare?.names) === J([NAMES.rec, NAMES.std].sort())],
+      ["the Sessions joiner's keys at Read were not served and the recorder read nothing", (r) => r.sessionsShare?.keysAtRead?.status === 404 && r.sessionsShare.keysAtRead.body === '' && r.sessionsShare.recorderBytes === 0],
+      ['the manifest read at version 20 with every session of the world', (r) => r.manifest?.version === 20 && WORLD.every((k) => (r.manifest?.sessions ?? []).some((s) => s.id === r.ids?.[k]))]
+    ]
+  },
+  H0: {
+    title: "HEAD on the parent's profile: confirmed with no press, the manifest at 21, the phone's and the Sessions joiner's answers the parent's",
+    clauses: [
+      ['the door reads confirmed and listens with no press', (r) => r.presses === 0 && r.atLaunch?.confirmState === 'confirmed' && r.atLaunch?.state === 'listening'],
+      ["the phone's reads equal the parent's but the named clock fields", (r) => readsLikeParent(r.reads, r.parent?.reads)],
+      ["an id nobody has: every answer byte for byte the parent's", (r) => every(r.parent?.unknown, () => true) && sameKeys(r.unknown, r.parent.unknown) && J(Object.keys(r.parent.unknown).sort()) === J(UNKNOWN_ENTRIES.map(([k]) => k).sort()) && Object.keys(r.parent.unknown).every((k) => r.unknown?.[k]?.status === r.parent.unknown[k].status && r.unknown[k].body === r.parent.unknown[k].body)],
+      ["the phone's keys landed in the shell, answered as at the parent", (r) => r.keys?.status === 200 && r.keys.outcome === 'done' && r.keys.captureHas === true && r.keys.body === withWrite(r.parent?.keys?.body ?? '', r.parent?.keys?.write ?? '', r.keys.write)],
+      ["the Sessions joiner's reads equal the parent's but the named clock fields, key for key", (r) => readsLikeParent(r.sessionsShare?.reads, r.parent?.sessionsShare?.reads, SJ_READ_KEYS) && SJ_READ_KEYS.every((k) => J(keyPathsOf(r.sessionsShare.reads[k].body)) === J(keyPathsOf(r.parent.sessionsShare.reads[k].body)))],
+      ["the Sessions joiner's keys at Read answered byte for byte as at the parent, and nothing typed", (r) => r.sessionsShare?.keysAtRead?.status === r.parent?.sessionsShare?.keysAtRead?.status && r.sessionsShare.keysAtRead.body === r.parent.sessionsShare.keysAtRead.body && r.sessionsShare.recorderBytes === 0],
+      ['the manifest is at 21 with its minimum 13 and the shared projects table, every parent session kept with its name, agent and argv', (r) => r.manifest?.version === 21 && r.manifest?.minimum === 13 && r.manifest?.table === true && Array.isArray(r.parent?.manifest?.sessions) && r.parent.manifest.sessions.length > 0 && r.parent.manifest.sessions.every((p) => (r.manifest.sessions ?? []).some((h) => h.id === p.id && h.sha === p.sha))],
+      ['no answer to the phone carries a level', (r) => Object.values(r.reads ?? {}).every((x) => !Object.prototype.hasOwnProperty.call(parsedOrNull(x.body) ?? {}, 'level'))]
+    ]
+  },
+  OS: {
+    title: 'Share Project… with Mode Orchestrator: the sheet, D13’s line, Make link, the hub and the folder, the repository untouched',
+    clauses: [
+      ['Share Project… opens the sheet, and Mode offers Sessions and Orchestrator', (r) => r.menuItem === true && J(r.modes) === J(['orchestrator', 'sessions']) && r.modeOn === 'orchestrator'],
+      ["the sheet draws D13's Orchestrator line: the folder, the minute and the shared folder", (r) => typeof r.expectLine === 'string' && r.line === r.expectLine],
+      ["after the press the sheet holds its words, no more than the brief's", (r) => r.after?.copy === true && r.after?.done === true && r.after?.words > 0 && r.after.words <= WORDS.shareOrch],
+      ['Make link is not the default: Return made no link', (r) => r.returnMadeLink === false && r.confirmCounterLive === true],
+      ["the link is D18's with m=o after n and before e, for this door, this port and this project", (r) => r.link?.ok === true && r.link.mode === 'o' && J(r.link.keys) === J(['v', 'h', 'p', 'fp', 'dk', 'dx', 'ps', 'n', 'm', 'e']) && r.link.host === OWNER_NAME && r.link.port === PUBLIC_PORT && r.link.name === PROJECT_NAME && r.link.fpIsDoor === true],
+      ['the Shared folder row says made', (r) => r.folderRow === 'made'],
+      ['the door still reads confirmed, its hash and the record moved by the invite', (r) => r.door?.before?.confirmState === 'confirmed' && r.door?.after?.confirmState === 'confirmed' && r.door?.after?.state === 'listening' && typeof r.door?.before?.hash === 'string' && r.door.before.hash !== r.door.after?.hash && r.door.recordMoved === true],
+      ["the invite's stored routes are the Read list and the four peer routes", (r) => J(r.inviteRoutes) === J(ORCH_ROUTES)],
+      ['the hub was made: a bare repository under his profile with a tip', (r) => r.hub?.bare === true && /^[0-9a-f]{40}$/.test(String(r.hub?.tip))],
+      ['the folder was made: a .gitignore of * and the marker naming this share', (r) => r.folder?.gitignore === '*\n' && r.folder?.markerNamesShare === true],
+      ["the project's status, refs, stash, index, info/exclude, config and worktree list are what they were", (r) => repoSame(r.repo?.before, r.repo?.after)]
+    ]
+  },
+  OJ: {
+    title: 'the link at the joiner, cold and warm: the Orchestrator join sheet, nothing sent before Join; Join; the setup to done, against the disk and git',
+    clauses: [
+      ['the cold link, emitted before ready, fills the Orchestrator join sheet', (r) => r.cold?.emitted === true && r.cold.readyAtEmit === false && r.cold.prevented === true && r.cold.sheet?.youGet === true && r.cold.sheet?.youGive === true && r.cold.sheet?.into === true],
+      ['the warm link fills it: Project, From, You get, You give and Into', (r) => r.warm?.emitted === true && r.warm.sheet?.project === true && r.warm.sheet?.from === true && r.warm.sheet?.youGet === true && r.warm.sheet?.youGive === true && r.warm.sheet?.into === true && r.warm.sheet?.claudeOnly === true],
+      ['nothing was sent before Join: no connection, no DNS question, no request', (r) => r.relayConns === 0 && r.dnsQuestions === 0 && r.net?.toDoor === 0 && r.net?.tsLookups === 0 && r.net?.requests === 0],
+      ["the join sheet holds no more than the brief's words", (r) => r.warm?.sheet?.words > 0 && r.warm.sheet.words <= WORDS.joinOrch],
+      ['Join is not the default: Return presses nothing', (r) => r.returnPress?.joinCalls === 0 && r.returnPress?.sheetOpen === true && r.returnPress?.relayConns === 0],
+      ['the setup reached every row Start needs done, each row agreeing with the disk and git at three moments', (r) => Array.isArray(r.moments) && r.moments.length === 3 && r.moments.every(momentAgrees) && r.moments[2].rows.code === 'done' && r.done?.joined === 'done' && r.done?.folder === 'done' && r.done?.remote === 'done' && r.done?.code === 'done' && r.done?.claude === 'done'],
+      ["the clone is the share's code: its HEAD the served repository's and its origin the share's remote", (r) => r.clone?.headIsServed === true && r.clone?.originIsShared === true],
+      ['only Join was pressed', (r) => pressedOnly(r.presses, ['join'])]
+    ]
+  },
+  KS: {
+    title: 'Send keys on his notice: his sentence, and the joiner’s Keys row',
+    clauses: [
+      ['the three made-up names were offered and chosen', (r) => r.offered === true && r.chosen === KEY_NAMES.length],
+      ['his joined notice names the Mac and the project, with Send keys then Remove', (r) => r.notice?.matches === true && J(r.notice?.actions) === J(['Send keys', 'Remove']) && r.notice?.words <= WORDS.notice],
+      ['Send keys said its sentence: the count, the Mac, and that Remove cannot take them back', (r) => r.sent?.matches === true],
+      ["the joiner's Keys row reads the count, his Mac and sealed", (r) => r.keysRow?.matches === true && r.keysRow?.state === 'done']
+    ]
+  },
+  ST: {
+    title: 'Start on the joiner: ONE session, the skip flag, every canary in its environment, only Join and Start pressed',
+    clauses: [
+      ['the ready sheet says Starts without permission prompts., and Start is not the default', (r) => r.ready?.face === 'ready' && r.ready?.line === true && r.ready?.startDefault === false && r.ready?.words <= WORDS.ready],
+      ['Start made ONE session, named orchestrator, in the clone’s folder', (r) => r.made?.count === 1 && r.made?.name === ORCHESTRATOR_NAME && r.made?.inClone === true],
+      ["the stand-in's own argv holds the skip flag, in the clone's folder", (r) => Array.isArray(r.standin?.argv) && r.standin.argv.includes(SKIP_FLAG) && r.standin.inClone === true],
+      ['its environment holds every canary, by name and by value', (r) => Array.isArray(r.standin?.envNames) && KEY_NAMES.every((n) => r.standin.envNames.includes(n)) && r.standin?.values === KEY_NAMES.length],
+      ['only Join and Start were pressed in all', (r) => pressedOnly(r.presses, ['join', 'start'])]
+    ]
+  },
+  SEC: {
+    title: 'every canary: only inside the two sealed stores and the stand-in session’s environment',
+    clauses: [
+      ['no file under either profile or HOME holds one, but the dotfiles they were planted in', (r) => Array.isArray(r.files?.hits) && r.files.hits.length === 0],
+      ['neither log, manifest nor WAL holds one', (r) => r.logs?.hits === 0 && r.manifests?.hits === 0],
+      ['no process of the run carries one in its arguments', (r) => r.ps?.commandHits === 0],
+      ["no joiner process but the stand-in session's carries one in its environment", (r) => r.ps?.envOutside === 0 && r.ps?.envInside > 0],
+      ['no invoke answer of either main carries one', (r) => r.ipc?.owner?.hits === 0 && r.ipc?.joiner?.hits === 0],
+      ["the joiner's tmux holds none in its session or global environment, or its message log", (r) => r.tmux?.environment === 0 && r.tmux?.messages === 0 && r.tmux?.atCreate?.hits === 0],
+      ["the joiner's crash dump holds none", (r) => r.dump?.hits === 0],
+      ["his sealed release and the joiner's sealed slot each hold every canary, opened in their own mains", (r) => r.sealed?.owner?.canaries === KEY_NAMES.length && r.sealed?.joiner?.canaries === KEY_NAMES.length && r.sealed?.owner?.plainAtRest === false]
+    ]
+  },
+  TT: {
+    title: 'the team in both docks',
+    clauses: [
+      ["his dock: the joiner's section lists orchestrator", (r) => r.owner?.section === true && (r.owner?.rows ?? []).includes(ORCHESTRATOR_NAME)],
+      ['his dock: a Phases section', (r) => r.owner?.phases === true],
+      ["the joiner's dock: his section, headed by his Mac, lists his two Claude Code sessions", (r) => r.joiner?.section === true && r.joiner?.header === FROM && J([...(r.joiner?.rows ?? [])].sort()) === J([NAMES.rec, NAMES.std].sort())],
+      ["the joiner's dock: a Phases section", (r) => r.joiner?.phases === true],
+      // THE INTEGRATOR (2026-12-03): §6 holds the section's CHROME to the brief (≤ 17, the mocks 16 to 20); its
+      // session rows and claims are data, and the run's world holds ten claims by TT (WR's hub moves), so the
+      // words outside the session and claim rows are counted, the whole printed beside them.
+      ['each section holds no more words than the brief’s', (r) => (r.owner?.chrome ?? r.owner?.words) <= WORDS.team && (r.joiner?.chrome ?? r.joiner?.words) <= WORDS.team]
+    ]
+  },
+  TK: {
+    title: '`shared take 555` on the joiner, then on his Mac: yours, then refused, both docks within one hold, the hub holding it for the joiner',
+    clauses: [
+      ["the joiner's command took 555", (r) => r.joiner?.code === 0 && r.joiner?.out === takenOf('555')],
+      ["his command was refused, held by the joiner's label since HH:MMZ", (r) => r.owner?.code === 1 && r.owner?.heldByJoiner === true],
+      ['both Phases sections show 555 within one hold', (r) => r.rows?.owner === true && r.rows?.joiner === true && r.rows?.ms <= ONE_HOLD_MS],
+      // THE PROBE REVIEW: the commands' lines are the clients' report; the hub's own refs say who holds the key.
+      ["the hub's tip holds 555 for the joiner's member, not his", (r) => membersRead(r.hub) && r.hub.holder === r.hub.joiner]
+    ]
+  },
+  RC: {
+    title: '200 rounds of both commands racing one key: exactly one done each round, and the hub agrees',
+    clauses: [
+      ['200 rounds ran', (r) => r.rounds === RACE_ROUNDS],
+      ['exactly one done each round', (r) => r.oneDone === RACE_ROUNDS && r.bothDone === 0 && r.noneDone === 0],
+      // THE PROBE REVIEW: graded on the hub's refs, never the commands' report alone: every round's key is held at
+      // the hub's tip, by the member of the Mac whose command said done.
+      ["the hub's tip holds every round's key, each by the Mac whose command said done", (r) => membersRead(r.hub) && r.hub.held === RACE_ROUNDS && r.hub.agrees === RACE_ROUNDS]
+    ]
+  },
+  CU: {
+    title: "the joiner's line cut while his Mac makes 50 commits; restored, its folder the hub's tree",
+    clauses: [
+      ["the joiner's line was cut while his Mac made 50 commits", (r) => r.cut === true && r.commits === CATCH_UP_COMMITS],
+      ["once restored, the joiner's folder equals the hub's tree file for file", (r) => r.equal === true && r.files > 0]
+    ]
+  },
+  RL: {
+    title: 'a rules edit: the old copy until Accept, the new after, asked again',
+    clauses: [
+      ["before Accept the joiner's session reads the old rule", (r) => r.beforeAccept === 'old'],
+      ['the notice says his Mac changed a rule, with Review', (r) => r.notice?.matches === true && J(r.notice?.actions) === J(['Review'])],
+      ['the rule sheet shows the changed file', (r) => r.sheet?.file === true],
+      ['after Accept the session reads the new rule', (r) => r.afterAccept === 'new'],
+      ['a one-byte change asks again', (r) => r.again === true]
+    ]
+  },
+  WB: {
+    title: "his dock lists the joiner's orchestrator; five screens; 100 keys at Read send nothing; the raise; the question ended on both Macs; his keys land",
+    clauses: [
+      ["his dock lists the joiner's orchestrator", (r) => r.listed === true],
+      // THE PROBE REVIEW: and the question the stand-in drew is in it, so the two sides were compared after they
+      // MOVED, never on a picture neither had redrawn yet.
+      ["five screens, every row of his pane the joiner's own capture-pane", (r) => screensEqual(r.screens) && J(trimRows(r.screens.ask.joiner)) !== J(trimRows(r.screens.idle.joiner))],
+      ['at Read, 100 keys sent no ask and reached nothing, and the strip says Read only', (r) => r.atRead?.asks === 0 && r.atRead?.bytes === 0 && r.atRead?.strip === true],
+      ["the second person's raise: D29's line, one Allow", (r) => r.raise?.lineOk === true && r.raise?.allowed === true],
+      // THE PROBE REVIEW: the picture his Mac is served says what the second Mac's own list says: not asking.
+      ["once the second Mac reads its session idle, the picture his Mac is served is not asking", (r) => r.typed?.ready?.notAsking === true && r.typed.ready.asking === false],
+      ["after the raise his keys land in the stand-in's own log", (r) => r.typed?.landed === true]
+    ]
+  },
+  IL: {
+    title: 'the idle Orchestrator join holds at most D14’s lines as the door counts them, in every state, at every moment',
+    clauses: [
+      ['no pane on either Mac: the join holds one line, never more, as the door counts it (the parent’s Sessions join: 1)', (r) => r.windows?.none?.max === IL_D14.none && r.live?.noneWaybackDrawn === 0 && r.live?.noneHisDrawn === 0],
+      ['his way-back pane open and idle, none on the second Mac: one line, never more (the second reverify read two for about 4.5 s of every hold cycle)', (r) => r.windows?.wayback?.max === IL_D14.wayback && r.live?.wayback === true && r.live?.waybackRows === true],
+      ['one pane on the second Mac, none on his: at most two lines (the parent’s Sessions join: 2)', (r) => Number.isInteger(r.windows?.one?.max) && r.windows.one.max >= 1 && r.windows.one.max <= IL_D14.one && r.live?.oneJoiner === true && r.live?.oneRows === true],
+      ['every line counted was passed as Funnel passes it (the door’s side held until the door closed it)', (r) => Number.isInteger(r.relay?.held) && r.relay.held >= 1 && r.relay.held === r.relay.lines]
+    ]
+  },
+  WL: {
+    title: "the joiner listens on what the parent's joiner listened on, and no Tailscale ran for it",
+    clauses: [
+      // THE PROBE REVIEW: this file's own two instruments taken out, ONE listener is left at each build, on 127.0.0.1
+      // (the hook route), as many as the parent's; before, two empty lists read equal.
+      ["the joiner's listening sockets are the parent joiner's: the hook route on 127.0.0.1 alone", (r) => {
+        const head = ownListeners(r.head);
+        const parent = ownListeners(r.parent);
+        return Array.isArray(head) && Array.isArray(parent) && head.length === 1 && parent.length === 1 && head[0].startsWith('127.0.0.1:') && parent[0].startsWith('127.0.0.1:') && r.head.listening.every((a) => a.startsWith('127.0.0.1:'));
+      }],
+      ['no Tailscale ran with the joiner’s environment', (r) => r.tailscale?.joinerCalls === 0 && r.tailscale?.real === 0]
+    ]
+  },
+  DL: {
+    title: 'the way back’s delay, from his keys write to the first changed screen: printed, never graded',
+    clauses: [['twenty keys were timed', (r) => Array.isArray(r.samples) && r.samples.length >= DL_KEYS && Number.isFinite(r.middle) && Number.isFinite(r.slowest)]]
+  },
+  WR: {
+    title: "his project's refreshes per hub move before and after a relaunch: printed, never graded",
+    clauses: [['both halves were counted', (r) => r.before?.moves === WR_MOVES && r.after?.moves === WR_MOVES && Number.isInteger(r.before?.refreshes) && Number.isInteger(r.after?.refreshes)]]
+  },
+  RM: {
+    title: 'Remove from his Settings: the joiner refused, its strip and command say so, his section gone, the keys it keeps said',
+    clauses: [
+      ['Remove took the Mac out of his list', (r) => r.removed === true && r.macsAfter === 0],
+      ["the joiner's hold was refused", (r) => r.holdRefused === true],
+      ["the joiner's strip says his Mac is not answering and takes wait", (r) => r.strip === takesWaitStrip(FROM)],
+      ["the joiner's command answered that his Mac is not answering", (r) => r.command?.code === 2 && r.command?.out === notAnsweringOf(FROM)],
+      ["his dock's section for the joiner is gone", (r) => r.sectionGone === true],
+      ['he was told the Mac keeps the keys it was sent', (r) => r.keepsNotice === true]
+    ]
+  },
+  PH: {
+    title: "the phone throughout: at every point its answers H0's but the clock",
+    clauses: [
+      ["every point's reads equal H0's but the named clock fields", (r) => Array.isArray(r.points) && r.points.length >= 4 && r.points.every((p) => readsLikeParent(p.reads, r.h0))],
+      ['no answer to the phone carries a level', (r) => r.points.every((p) => Object.values(p.reads ?? {}).every((x) => !Object.prototype.hasOwnProperty.call(parsedOrNull(x.body) ?? {}, 'level')))]
+    ]
+  },
+  RUN: {
+    title: "the run's hygiene",
+    clauses: [
+      ['the stand-ins resolved and no hidden agent did', (r) => r.resolved === true && r.hiddenUnresolved === true],
+      ['every launch held its agents to the stand-ins', (r) => r.agentsHeld.length >= 4 && r.agentsHeld.every((x) => x === true)],
+      ['no real Tailscale, nothing forbidden, the stand-ins preflighted', (r) => r.tailscalePreflights.length > 0 && r.tailscalePreflights.every((x) => x === true) && r.dnsPreflights.length > 0 && r.dnsPreflights.every((x) => x === true) && r.realTailscale === 0 && r.forbidden === 0],
+      ["every manifest program is the run's", (r) => r.manifest?.outside?.length === 0],
+      ['everything this run started ended: stand-ins, servers, relays, children, apps', (r) => r.standinLeft === 0 && r.agentsLeft === 0 && r.runLeft === 0 && r.electronsLeft === 0 && r.serversOpen === 0 && r.childrenLeft === 0],
+      ['both scratch sockets are gone', (r) => r.socketsGone === true],
+      ['his census read no change across the launches that name a socket', (r) => Array.isArray(r.census) && r.census.length === 2 && r.census.every((c) => c === 'no change')],
+      ['his shell history did not move', (r) => ['unmoved', 'his terminal'].includes(historyHeld(r.history))],
+      ['no tortie: registration: no protocol client call in either main and none in this run', (r) => r.protocolCalls === 0 && r.spawnLeaks === 0]
+    ]
+  }
+};
+
+/** The four roots the canary search walks: both profiles and both HOMEs. */
+export const SEARCH_ROOTS = 4;
+
+/**
+ * The first rule a reading meets, as its why, or null: each rule `[test, why]`, asked in order and lazily. A why
+ * that answers null ends the asking with the reading graded (WB's first rule).
+ */
+const whyOf = (r, rules) => {
+  for (const [test, why] of rules) if (test(r)) return typeof why === 'function' ? why(r) : why;
+  return null;
+};
+/** Every read of a set answered 200. */
+const allAnswered = (reads) => reads !== null && typeof reads === 'object' && Object.keys(reads).length > 0 && Object.values(reads).every((x) => x?.status === 200);
+/**
+ * When an arm's reading cannot be graded: what is missing, or null. Each zero
+ * a clause rests on has its LIVENESS reading here (probe:p378's review), so a
+ * recorder that recorded nothing is UNREADABLE and never a pass. THE PROBE
+ * REVIEW (2026-12-03) added a liveness reading to every zero it found without
+ * one, and took out the UNREADABLEs that a live run could only reach by the
+ * app failing (WB's list, TT's section, RL's notice, OJ's last moment), so
+ * those read FAIL as they are.
+ */
+export const UNREADABLE_WHEN = {
+  PA: (r) =>
+    whyOf(r, [
+      [(x) => !worldWhole(x.ids), 'a session of the world is missing'],
+      [(x) => x.orchestratorBridge !== false, 'this launch drew the Orchestrator bridge (or was never asked), so it is not the parent'],
+      [(x) => x.screen?.capture === null || x.screen?.capture === undefined, "this file's own capture-pane of the shell was not read"],
+      [(x) => x.sessionsShare === null || x.sessionsShare === undefined, 'the Sessions share was never made'],
+      // THE PROBE REVIEW: a recorder whose log could not be read is not a recorder that read nothing.
+      [(x) => x.sessionsShare.recorderBytes === null, "the key recorder's log was not read, so its count of bytes says nothing"],
+      [(x) => x.manifest?.read !== true, (x) => `the manifest was not read after the quit (${String(x.manifest?.why ?? 'no reading')})`]
+    ]),
+  H0: (r) =>
+    whyOf(r, [
+      [(x) => x.parent === null || x.parent === undefined || x.parent.reads === undefined, "PA's answers were never recorded, so there is nothing to compare with"],
+      [(x) => x.parent.orchestratorBridge !== false, 'the launch recorded as the parent drew the Orchestrator bridge (or was never asked), so equal would say nothing'],
+      [(x) => !holdsExactly(x.parent.reads, READ_KEYS) || !holdsExactly(x.parent.unknown, UNKNOWN_ENTRIES.map(([k]) => k)), "the parent's answers were not all recorded"],
+      [(x) => !holdsExactly(x.parent.sessionsShare?.reads ?? null, SJ_READ_KEYS), "the parent's Sessions joiner's reads were not all recorded"],
+      // THE PROBE REVIEW: a parent whose reads were refusals graded equal says nothing; equal is asked of answers.
+      [(x) => !allAnswered(x.parent.reads) || !allAnswered(x.parent.sessionsShare.reads), "the parent's own reads were not all answered 200, so HEAD equal to them says nothing"],
+      [(x) => x.atLaunch === null || x.atLaunch === undefined, 'the status was never read at launch'],
+      [(x) => x.manifest?.read !== true, (x) => `HEAD's manifest was not read (${String(x.manifest?.why ?? 'no reading')})`]
+    ]),
+  OS: (r) =>
+    whyOf(r, [
+      [(x) => x.link === null || x.link === undefined, 'no link was read from the sheet'],
+      [(x) => x.door?.after === null || x.door?.after === undefined, 'the door was not read after the press'],
+      [(x) => x.repo?.before === null || x.repo?.before === undefined, "the project's repository was not read before the press"],
+      // THE PROBE REVIEW: this file's own git failing on the project is no change to the project.
+      [(x) => typeof x.repo.before.error === 'string' || typeof x.repo?.after?.error === 'string', "this file's own git could not read the project's repository"],
+      [(x) => !Array.isArray(x.inviteRoutes), "his store was not read, so the invite's routes are not known"]
+    ]),
+  OJ: (r) =>
+    whyOf(r, [
+      [(x) => x.net === null || x.net === undefined, "the joining Mac's preload recorded nothing, so what main sent is not known"],
+      [(x) => x.hooksLive !== true, "the joining Mac's preload did not record its own control lookup, connection and request, so its zeros say nothing"],
+      [(x) => !Number.isInteger(x.relayConns), "the relay's count was not read"],
+      [(x) => x.presses === null || x.presses === undefined, "the joining Mac's invoke recorder was not read, so its presses are not known"],
+      [(x) => x.ipcLive === false, "the joining Mac's invoke recorder counted not even this file's own asks, so its count of presses says nothing"],
+      // THE PROBE REVIEW: a setup that was read but never reached done is the app's failure, graded; only a
+      // setup that could not be read at all is unreadable.
+      [(x) => !Array.isArray(x.moments) || x.moments.length === 0, 'the setup was never read']
+    ]),
+  KS: (r) =>
+    whyOf(r, [
+      [(x) => x.notice === null || x.notice === undefined, 'his joined notice was never read'],
+      [(x) => x.keysRow === null || x.keysRow === undefined, "the joiner's setup was not read after Send keys"]
+    ]),
+  ST: (r) =>
+    whyOf(r, [
+      [(x) => x.standin === null || x.standin === undefined, 'no stand-in said hello for the session Start made'],
+      [(x) => x.standin.envRead !== true, "`ps -E` of the stand-in's own pid was not read"],
+      // THE PROBE REVIEW: the argv and the names are the launch line THAT stand-in's own wrapper wrote.
+      [(x) => !Number.isInteger(x.standin.runnerPid) || x.standin.launchPid !== x.standin.runnerPid, "the launch line read is not the one the stand-in's own wrapper wrote, so its argv and names are another launch's"],
+      [(x) => x.presses === null || x.presses === undefined, "the joining Mac's invoke recorder was not read"]
+    ]),
+  SEC: (r) =>
+    whyOf(r, [
+      [(x) => x.files?.roots !== SEARCH_ROOTS || x.files?.controls !== SEARCH_ROOTS, (x) => `the file search found its planted control in ${String(x.files?.controls ?? 0)} of ${String(SEARCH_ROOTS)} roots, so it did not look everywhere it claims`],
+      [(x) => x.files?.skipped !== 0, (x) => `the file search could not read ${String(x.files?.skipped ?? 'some')} file(s), so a canary in them would not be seen`],
+      // THE PROBE REVIEW: the logs and the manifests counted as searched only when read.
+      [(x) => x.logs?.read !== 2, (x) => `${String(x.logs?.read ?? 0)} of the two app.log files were read, so a canary in the other would not be seen`],
+      [(x) => x.manifests?.read !== 2, (x) => `${String(x.manifests?.read ?? 0)} of the two manifests were read, so a canary in the other would not be seen`],
+      [(x) => !(x.ps?.processes > 0) || !(x.ps?.controls > 0), "`ps -E` showed no process of the run carrying the run's own control variable, so a canary in an environment would not be seen"],
+      [(x) => x.ipc?.owner?.whole !== true || x.ipc?.joiner?.whole !== true, 'an invoke answer went unrecorded (over the cap or never installed)'],
+      [(x) => !(x.ipc.owner.answers > 0) || !(x.ipc.joiner.answers > 0), 'an invoke recorder recorded no answer at all, so its 0 hits say nothing'],
+      [(x) => x.tmux?.read !== true, "the joiner's tmux environment and message log were not read"],
+      [(x) => x.tmux.globalRead !== true || x.tmux.sessionRead !== true, "the joiner's tmux environments were not read with their own controls (the run's launch variable in the global one, the session's own id in its own), so a canary in them would not be seen"],
+      [(x) => x.tmux.atCreate?.read !== true || x.tmux.atCreate?.control !== true, "the joiner's tmux message log was not read while it still held the keyed create's own line, so a canary on that line would not be seen"],
+      [(x) => x.dump?.read !== true || x.dump?.control !== true, "the joiner's crash dump was not read, or did not hold the run's own launch variable, so a canary in it would not be seen"],
+      [(x) => x.sealed?.owner?.opened !== true || x.sealed?.joiner?.opened !== true, 'a sealed store was not opened in its own main'],
+      [(x) => x.sealed.owner.keysRead !== true, "the joining Mac's own device keys were not read, so his release could not be opened here"]
+    ]),
+  TT: (r) =>
+    whyOf(r, [
+      [(x) => x.owner === null || x.owner === undefined || x.joiner === null || x.joiner === undefined, 'a dock was never read'],
+      // THE PROBE REVIEW: a dock that is not mounted (or is folded away) holds no team to read; a mounted dock
+      // with no team section is the app's failure, graded.
+      [(x) => x.owner.dock === false || x.joiner.dock === false, 'a dock was not mounted, so its team could not be read']
+    ]),
+  TK: (r) =>
+    whyOf(r, [
+      [(x) => x.joiner === null || x.joiner === undefined || x.owner === null || x.owner === undefined, 'a command was never run'],
+      [(x) => x.owner?.out === notAnsweringOf(FROM) || x.joiner?.out === notAnsweringOf(FROM) || /Tortie is not running/.test(String(x.joiner?.out ?? '')), 'a command was answered as not answered, so the take was never decided'],
+      [(x) => !membersRead(x.hub), "the hub's claims or the two folders' member ids were not read, so who holds 555 at the hub is not known"]
+    ]),
+  RC: (r) =>
+    whyOf(r, [
+      [(x) => !Number.isInteger(x.rounds) || x.rounds === 0, 'no round ran'],
+      [(x) => !membersRead(x.hub), "the hub's claims or the two folders' member ids were not read, so the commands' answers cannot be held to the hub"]
+    ]),
+  CU: (r) =>
+    whyOf(r, [
+      [(x) => x.cut !== true, 'the joiner’s line was never cut (it was refused nothing while cut), so a catch-up says nothing'],
+      // THE PROBE REVIEW: a joiner that already held the 50 commits when the line came back caught nothing up.
+      [(x) => x.behindAtRestore !== true, 'the joiner was not read behind his hub when the line came back (it already held the commits, or was not read), so a catch-up says nothing'],
+      [(x) => !Number.isInteger(x.files), 'the trees were never compared']
+    ]),
+  RL: (r) =>
+    whyOf(r, [
+      // THE PROBE REVIEW: a notice that never came is the app's failure, graded; only the rule unread is unreadable.
+      [(x) => x.beforeAccept === null || x.beforeAccept === undefined, "the joiner's rules file was never read before Accept"]
+    ]),
+  WB: (r) =>
+    whyOf(r, [
+      // THE PROBE REVIEW: his list never showing the orchestrator is the way back failing, graded (it read
+      // UNREADABLE before, which no live run could tell from a probe that could not look).
+      [(x) => x.listed !== true, () => null],
+      [(x) => !screensCaptured(x.screens), "a screen's second-Mac rows were not this file's own capture-pane of the orchestrator on the joining Mac's socket"],
+      [(x) => screensEqual(x.screens) && x.focused !== true, 'the keys could not be sent to his way-back pane (its terminal never took the focus)'],
+      [(x) => x.focused === true && x.atRead?.live !== true, 'his invoke recorder counted nothing, so its 0 asks say nothing'],
+      [(x) => x.focused === true && x.atRead?.logRead !== true, "the stand-in's own log was not read, so its 0 reads at Read say nothing"],
+      [(x) => x.typed !== undefined && x.typed?.ready?.joinerIdle !== true, (x) => `the second Mac still read its orchestrator as ${String(x.typed?.ready?.statusBeforeTurn ?? 'not idle')} when his keys were typed (its own question unanswered), and Phase 378's pane holds a digit there as a press, so whether his keys land says nothing about the way back`]
+    ]),
+  IL: (r) => (r.live?.found !== undefined && Object.values(r.live.found).some((x) => x !== true) ? `a session IL needs was not found (${J(r.live.found)})` : ['none', 'wayback', 'one'].some((w) => r.windows?.[w] === undefined) ? 'a state was never counted' : null),
+  WL: (r) =>
+    whyOf(r, [
+      [(x) => x.parent?.read !== true || x.head?.read !== true, '`lsof` of a joiner was not read'],
+      [(x) => !Array.isArray(x.parent.instruments) || x.parent.instruments.length !== 2 || !Array.isArray(x.head.instruments) || x.head.instruments.length !== 2, "this file's own two instrument ports were not read, so its own listeners cannot be told from the app's"],
+      // THE PROBE REVIEW: a parent joiner seen listening on nothing compared equal to a HEAD seen listening on nothing.
+      [(x) => (ownListeners(x.parent) ?? []).length === 0, "the parent's joiner was seen listening on nothing of its own, not even the hook route, so equal to it says nothing"]
+    ]),
+  DL: (r) => (!Array.isArray(r.samples) ? 'no key was timed' : null),
+  WR: (r) => (r.before === undefined || r.after === undefined ? 'a half was never counted' : null),
+  RM: (r) =>
+    whyOf(r, [
+      [(x) => x.strip === undefined, "the joiner's strip was never read"],
+      [(x) => x.command === null || x.command === undefined, "the joiner's command was never run after the Remove"],
+      // THE PROBE REVIEW: his section read as gone in a dock that was not mounted says nothing.
+      [(x) => x.dock === false, 'his dock was not mounted and open, so the section read as gone says nothing']
+    ]),
+  PH: (r) => (r.h0 === null || r.h0 === undefined ? "H0's reads were never recorded" : !Array.isArray(r.points) || r.points.length < 4 ? 'fewer than four points were read' : null),
+  RUN: (r) => (r.manifest?.read !== true ? `the manifest could not be read after the app was gone (${String(r.manifest?.why ?? 'no reading')})` : typeof r.history?.before !== 'string' || typeof r.history?.after !== 'string' || r.history.before.split('|').includes('none') || r.history.after.split('|').includes('none') ? `his shell history could not be read (${J(r.history ?? null)})` : historyHeld(r.history) === 'unread' ? 'his shell history moved and was not read again after the quiet wait' : !Array.isArray(r.census) ? 'the launches that name a socket never ran, so the census was not read' : r.socketsRead !== true ? 'tmux was not reached to ask whether the scratch servers are gone' : r.protocolRead !== true ? "a main's recorder was never read, so its count of protocol calls says nothing" : null)
+};
+
+/** One arm's verdict, UNREADABLE asked first: `{ state: 'pass' | 'fail' | 'unreadable', failed, why }`. */
+export function verdictOf(id, reading) {
+  if (reading === null || reading === undefined || typeof reading !== 'object') return { state: 'unreadable', failed: [], why: 'there is no reading' };
+  let why = null;
+  try {
+    why = UNREADABLE_WHEN[id]?.(reading) ?? null;
+  } catch (err) {
+    why = `the reading could not be asked whether it is whole (${String(err?.message ?? err)})`;
+  }
+  if (why !== null) return { state: 'unreadable', failed: [], why };
+  const g = grade(id, reading);
+  return { state: g.ok ? 'pass' : 'fail', failed: g.failed, why: null };
+}
+/** One arm's verdict: `{ ok, failed }`. A clause that throws is a failed clause. */
+export function grade(id, reading) {
+  const failed = [];
+  for (const [name, predicate] of GRADERS[id].clauses) {
+    let ok = false;
+    try {
+      ok = predicate(reading) === true;
+    } catch {
+      ok = false;
+    }
+    if (!ok) failed.push(name);
+  }
+  return { ok: failed.length === 0, failed };
+}
+
+// ---------------------------------------------------------------------------
+// --grader-self-test and --list-graders: start nothing
+// ---------------------------------------------------------------------------
+
+export const GRADER_FIXTURES = join(ROOT, 'build', 'p379', 'fixtures', 'graders.json');
+/** The probe review's recorded readings: the integrator's run of this file, scrubbed (build/p379/fixtures/recorded.json). */
+export const RECORDED_FIXTURES = join(ROOT, 'build', 'p379', 'fixtures', 'recorded.json');
+export const PARENT_SHARE = join(ROOT, 'build', 'p379', 'fixtures', 'parent-share.json');
+export const PARENT_SHARE_SHA = '55bbe2a9a81852b36e219217fbda48af9ecbb8092dfef23b6c10d1124512b35c';
+export const PARENT_PHONE = join(ROOT, 'build', 'p378', 'fixtures', 'parent-phone.json');
+export const PARENT_PHONE_SHA = '8fbea9fd9b84ed5c84f3a23b77bdeb54367a5cb26d7cc03e8277f8bc327b5888';
+
+/** A dotted path into a reading: its parent and the last key (a number for an array index). */
+function at(obj, path) {
+  const keys = String(path).split('.');
+  let o = obj;
+  for (const k of keys.slice(0, -1)) o = o[/^\d+$/.test(k) ? Number(k) : k];
+  const last = keys[keys.length - 1];
+  return { o, k: /^\d+$/.test(last) ? Number(last) : last };
+}
+/** Apply a broken fixture's ops to a copy of the honest reading: `set`, `push`, `delete`, `copy`. */
+export function applyOps(reading, ops) {
+  for (const op of ops) {
+    if (op.set !== undefined) {
+      const { o, k } = at(reading, op.set);
+      o[k] = structuredClone(op.value);
+    } else if (op.push !== undefined) {
+      const { o, k } = at(reading, op.push);
+      o[k].push(structuredClone(op.value));
+    } else if (op.delete !== undefined) {
+      const { o, k } = at(reading, op.delete);
+      if (Array.isArray(o)) o.splice(k, 1);
+      else delete o[k];
+    } else if (op.copy !== undefined && op.to !== undefined) {
+      const from = at(reading, op.copy);
+      const { o, k } = at(reading, op.to);
+      o[k] = structuredClone(from.o[from.k]);
+    } else throw new Error(`an op this reader does not know: ${J(op)}`);
+  }
+  return reading;
+}
+/** `$PA.…` and `$H0.…` placeholders resolved against the honest readings. */
+function resolveRefs(reading, honest) {
+  const walk = (v) => {
+    if (typeof v === 'string' && /^\$(PA|H0)\.[A-Za-z.]+$/.test(v)) {
+      const [arm, ...path] = v.slice(1).split('.');
+      let x = honest[arm];
+      for (const p of path) x = x?.[p];
+      return structuredClone(x);
+    }
+    if (Array.isArray(v)) return v.map(walk);
+    if (v !== null && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+    return v;
+  };
+  return walk(reading);
+}
+
+function graderSelfTest() {
+  let failures = 0;
+  const say = (ok, text) => {
+    if (!ok) failures += 1;
+    process.stdout.write(`${ok ? 'ok  ' : 'FAIL'} ${text}\n`);
+  };
+  let fixtures = null;
+  try {
+    fixtures = JSON.parse(readFileSync(GRADER_FIXTURES, 'utf8'));
+  } catch (err) {
+    say(false, `${GRADER_FIXTURES.slice(ROOT.length + 1)} does not read: ${String(err?.message ?? err)}`);
+  }
+  let clauses = 0;
+  if (fixtures !== null) {
+    const honest = {};
+    for (const [id, v] of Object.entries(fixtures.honest ?? {})) honest[id] = v;
+    for (const id of ['PA', 'H0', ...Object.keys(honest).filter((x) => x !== 'PA' && x !== 'H0')]) if (honest[id] !== undefined) honest[id] = resolveRefs(honest[id], honest);
+    const broken = Array.isArray(fixtures.broken) ? fixtures.broken : [];
+    say(Object.keys(honest).length + broken.length === fixtures.readings, `the fixtures hold ${String(Object.keys(honest).length + broken.length)} readings, as their own count says (${String(fixtures.readings)})`);
+    say(J(Object.keys(honest).sort()) === J(Object.keys(GRADERS).sort()), `one honest reading per grader (${J(Object.keys(honest))})`);
+    for (const id of Object.keys(GRADERS)) {
+      const v = verdictOf(id, structuredClone(honest[id]));
+      say(v.state === 'pass', `${id}'s honest reading passes${v.state === 'pass' ? '' : ` (it read ${v.state}: ${J(v.failed)} ${v.why ?? ''})`}`);
+    }
+    const sole = new Map(Object.keys(GRADERS).map((id) => [id, new Set()]));
+    const unreadableSeen = new Set();
+    for (const c of broken) {
+      if (GRADERS[c.arm] === undefined) {
+        say(false, `the broken reading "${String(c.name)}" names ${J(c.arm)}, which is no arm`);
+        continue;
+      }
+      const unknown = (c.mustFail ?? []).filter((name) => !GRADERS[c.arm].clauses.some(([cl]) => cl === name));
+      if (unknown.length > 0) {
+        say(false, `${c.arm} "${c.name}" names ${J(unknown)}, which no clause of its grader is`);
+        continue;
+      }
+      let v;
+      try {
+        v = verdictOf(c.arm, applyOps(structuredClone(honest[c.arm]), resolveRefs(c.ops ?? [], honest)));
+      } catch (err) {
+        say(false, `${c.arm} "${c.name}" could not be applied: ${String(err?.message ?? err)}`);
+        continue;
+      }
+      const want = J([...(c.mustFail ?? [])].sort());
+      const got = J([...v.failed].sort());
+      const right = c.expect === 'fail' ? v.state === 'fail' && want === got : v.state === c.expect;
+      say(right, `${c.arm} answers ${String(c.expect).toUpperCase()}${c.expect === 'fail' ? ` on exactly ${want}` : ''} for: ${c.name}${right ? '' : ` (it read ${v.state}: ${got} ${v.why ?? ''})`}`);
+      if (right && c.expect === 'fail' && (c.mustFail ?? []).length === 1) sole.get(c.arm).add(c.mustFail[0]);
+      if (right && c.expect === 'unreadable') unreadableSeen.add(c.arm);
+    }
+    for (const [id, g] of Object.entries(GRADERS)) {
+      for (const [name] of g.clauses) {
+        clauses += 1;
+        say(sole.get(id).has(name), `${id}: "${name}" goes red on a broken reading of its own`);
+      }
+    }
+    for (const id of Object.keys(UNREADABLE_WHEN)) say(unreadableSeen.has(id), `${id}: a reading missing what its clauses need reads UNREADABLE, never a pass or a failure`);
+  }
+  // THE PROBE REVIEW'S RECORDED READINGS (2026-12-03): the integrator's own run of this file on 3e87955d, scrubbed,
+  // each arm graded as the review reasoned it must be, two completed from that run's kept world, and broken copies.
+  {
+    let rec = null;
+    try {
+      rec = JSON.parse(readFileSync(RECORDED_FIXTURES, 'utf8'));
+    } catch (err) {
+      say(false, `${RECORDED_FIXTURES.slice(ROOT.length + 1)} does not read: ${String(err?.message ?? err)}`);
+    }
+    if (rec !== null) {
+      const recorded = rec.recorded ?? {};
+      const completed = rec.completed ?? {};
+      const rb = Array.isArray(rec.broken) ? rec.broken : [];
+      say(Object.keys(recorded).length + Object.keys(completed).length + rb.length === rec.readings, `the recorded fixtures hold ${String(Object.keys(recorded).length + Object.keys(completed).length + rb.length)} readings, as their own count says (${String(rec.readings)})`);
+      say(J(Object.keys(recorded).sort()) === J(Object.keys(GRADERS).sort()), 'one recorded reading per grader, from the run');
+      const answers = (v, c) => (c.expect === 'fail' ? v.state === 'fail' && J([...v.failed].sort()) === J([...(c.mustFail ?? [])].sort()) : v.state === c.expect);
+      const brokenOf = new Set();
+      for (const [label, set] of [['recorded', recorded], ['completed', completed]]) {
+        for (const [id, c] of Object.entries(set)) {
+          const v = GRADERS[id] === undefined ? { state: 'no-arm', failed: [] } : verdictOf(id, structuredClone(c.reading));
+          say(answers(v, c), `${label} ${id} answers ${String(c.expect).toUpperCase()} (${String(c.why ?? c.filled ?? '')})${answers(v, c) ? '' : `; it read ${v.state}: ${J(v.failed)} ${v.why ?? ''}`}`);
+        }
+      }
+      for (const c of rb) {
+        const base = (c.from === 'completed' ? completed : recorded)[c.arm]?.reading;
+        let v;
+        try {
+          v = base === undefined || GRADERS[c.arm] === undefined ? { state: 'no-reading', failed: [] } : verdictOf(c.arm, applyOps(structuredClone(base), c.ops ?? []));
+        } catch (err) {
+          v = { state: `could not be applied: ${String(err?.message ?? err)}`, failed: [] };
+        }
+        say(answers(v, c), `${c.from} ${c.arm} answers ${String(c.expect).toUpperCase()}${c.expect === 'fail' ? ` on exactly ${J([...(c.mustFail ?? [])].sort())}` : ''} for: ${c.name}${answers(v, c) ? '' : ` (it read ${v.state}: ${J(v.failed)} ${v.why ?? ''})`}`);
+        if (answers(v, c)) brokenOf.add(c.arm);
+      }
+      for (const id of Object.keys(GRADERS)) say(brokenOf.has(id), `${id}: a broken copy of a recorded reading answers right`);
+    }
+  }
+  // The review's own readers: the hub's claims from a `cat-file --batch`, the listeners left once the instruments
+  // are out, and a moment of the setup held to the disk and git.
+  {
+    const one = Buffer.from('{"key":"555","member":"0a0a0a0a0a0a","since":1,"stage":"taken"}\n', 'utf8');
+    const two = Buffer.from('{"key":"rc-001","member":"0b0b0b0b0b0b","since":2,"stage":"taken"}\n', 'utf8');
+    const oids = ['1'.repeat(40), '2'.repeat(40)];
+    const batch = Buffer.concat([Buffer.from(`${oids[0]} blob ${String(one.length)}\n`), one, Buffer.from('\n'), Buffer.from(`${oids[1]} blob ${String(two.length)}\n`), two, Buffer.from('\n')]);
+    const read = claimsOfBatch([[oids[0], '555'], [oids[1], 'rc-001']], batch);
+    say(read?.['555']?.member === '0a0a0a0a0a0a' && read?.['rc-001']?.member === '0b0b0b0b0b0b' && claimsOfBatch([[oids[1], '555']], batch) === null && claimsOfBatch([[oids[0], '555'], [oids[1], 'rc-001']], batch.subarray(0, batch.length - 30)) === null, "claimsOfBatch reads each claim's member off its own blob, and refuses a blob that is not the one named or a batch cut short");
+    say(J(ownListeners({ listening: ['127.0.0.1:1', '127.0.0.1:2', '127.0.0.1:3'], instruments: [2, 3] })) === J(['127.0.0.1:1']) && J(ownListeners({ listening: ['127.0.0.1:2'], instruments: [] })) === J(['127.0.0.1:2']) && ownListeners({}) === null, "ownListeners takes out exactly this file's own instrument ports");
+    const m = { rows: { joined: 'done', folder: 'done', code: 'done' }, cacheFiles: 3, cloned: true, headIsServed: true };
+    // THE FIX ROUND (lens B): SEC's at-create reader over recorded message logs: the create's own line is its control,
+    // a canary on any line is a hit, and a log read before the create's line reads no control.
+    {
+      const id = '0f0f0f0f-0000-4000-8000-000000000379';
+      const forms = [secretForms('p379-canary-value-at-create')];
+      const before = '2026-12-03 12:00:01.000 client-1 command: show-options -gv update-environment\n2026-12-03 12:00:01.010 client-1 command: set-option -ga update-environment P379A_API_KEY';
+      const created = `${before}\n2026-12-03 12:00:01.020 client-2 command: new-session -d -P -F x -s orchestrator -e GMUX_MANAGED=1 -e GMUX_SESSION_ID=${id} -- claude`;
+      const a = atCreateOf(before, id, forms);
+      const b = atCreateOf(created, id, forms);
+      const c = atCreateOf(`${created}\n2026-12-03 12:00:01.030 client-3 command: set-environment -e X=p379-canary-value-at-create`, id, forms);
+      const d = atCreateOf(null, id, forms);
+      say(a.read && !a.control && b.read && b.control && b.hits === 0 && b.lines === 3 && c.hits === 1 && !d.read && !d.control, "atCreateOf reads the keyed create's own line as its control, a canary on any line as a hit, and a log read before the create's line as no control");
+    }
+    say(momentAgrees(m) && !momentAgrees({ ...m, headIsServed: false }) && !momentAgrees({ ...m, cloned: false }) && !momentAgrees({ ...m, cacheFiles: 0 }) && momentAgrees({ ...m, rows: { ...m.rows, code: 'running' }, cloned: false, headIsServed: false }) && !momentAgrees({ ...m, rows: { ...m.rows, code: 'running' } }) && !momentAgrees({ ...m, agrees: true, cloned: false }), "momentAgrees holds a row to the disk and git and never reads a verdict beside them");
+  }
+  // The recordings rows P1 and P3 are held to.
+  for (const [path, want] of [[PARENT_SHARE, PARENT_SHARE_SHA], [PARENT_PHONE, PARENT_PHONE_SHA]]) {
+    let text = null;
+    try {
+      text = readFileSync(path);
+    } catch {
+      text = null;
+    }
+    say(text !== null && sha(text) === want, `${path.slice(ROOT.length + 1)} is the spec step's stable recording, sha256 ${want.slice(0, 8)}… (${text === null ? 'missing' : sha(text).slice(0, 8)})`);
+  }
+  // This file's own readings.
+  {
+    const end = new Date(2026, 11, 3, 16, 2, 0, 0).getTime();
+    say(shareLineOf('p1', '/Users/someone/p1', end, true) === 'Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1) and use its shared folder.', "shareLineOf reads D13's Orchestrator line: the day from the English table, 24-hour, the name, the folder and the shared folder");
+    say(shareLineOf('p1', '/Users/someone/p1', end) === 'Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1).' && wordsOf(shareLineOf('p1', '/Users/someone/p1', end, true)) === 24, "a Sessions share's line is 378's, and an Orchestrator line with a one-word name is 24 words (§6)");
+    say(giveLineOf('mac', 'p1') === 'Lets mac type into your Claude Code sessions of p1. They start without permission prompts.' && wordsOf(giveLineOf('mac', 'p1')) === 15, "giveLineOf reads D29's line (15 words with a one-word Mac, §6's 17 with Allow and Cancel)");
+    say(takesWaitStrip('mac') === 'mac is not answering. Takes and notes wait.' && wordsOf(takesWaitStrip('mac')) === 8 && notAnsweringOf('mac') === 'not answered: mac is not answering. Takes and notes wait.', "§6's strip and the command's not-answered line, as the spec writes them (the strip is eight words)");
+    say(noticeOf('A Mac', 'p1') === 'A Mac joined p1.' && sentKeysOf(3, 'A Mac') === 'Sent 3 keys to A Mac. Remove cannot take them back.' && keepsKeysOf('A Mac') === 'A Mac keeps the keys it was sent.' && keysRowOf(3, 'mac') === '3 from mac, sealed' && ruleChangedOf('mac') === 'mac changed a rule.', "§6's notices and the Keys row, as the spec writes them");
+    say(takenOf('555') === '555 is yours' && heldOf('555', 'A Mac').test('refused. 555 is held by A Mac since 16:44Z') && !heldOf('555', 'A Mac').test('refused. 556 is held by A Mac since 16:44Z') && !heldOf('555', 'A Mac').test('refused. 555 is held by B Mac since 16:44Z'), "the command's lines: yours, and held by a label since HH:MMZ, a near miss refused");
+    say(wordsOf('  Share  p1 \n') === 2, 'wordsOf counts runs of non-space');
+    say(hubIdOf('/Users/someone/p1') === sha('tortie-share-hub-v1\n/Users/someone/p1').slice(0, 32) && /^[0-9a-f]{32}$/.test(hubIdOf('/x')), "hubIdOf is D1's: the first 32 hex of sha256 over the info and the folder");
+    const dk = createPublicKey({ key: Buffer.from('302a300506032b6570032100' + '11'.repeat(32), 'hex'), format: 'der', type: 'spki' }).export({ type: 'spki', format: 'der' }).toString('base64url');
+    let dx = null;
+    try {
+      dx = createPublicKey({ key: Buffer.from('302a300506032b656e032100' + '22'.repeat(32), 'hex'), format: 'der', type: 'spki' }).export({ type: 'spki', format: 'der' }).toString('base64url');
+    } catch {
+      dx = null;
+    }
+    const h = Buffer.from('mac.tail00000.ts.net').toString('base64url');
+    const sessionsLink = `tortie://join?v=3&h=${h}&p=10000&fp=${'A'.repeat(43)}&dk=${dk}&dx=${String(dx)}&ps=${'B'.repeat(22)}&n=${Buffer.from('p1').toString('base64url')}&e=1796212800000`;
+    const orchLink = sessionsLink.replace('&e=', '&m=o&e=');
+    const rs = joinLinkOf(sessionsLink);
+    const ro = joinLinkOf(orchLink);
+    say(rs.ok && rs.mode === null && ro.ok && ro.mode === 'o' && J(ro.keys) === J(['v', 'h', 'p', 'fp', 'dk', 'dx', 'ps', 'n', 'm', 'e']) && ro.from === 'mac' && ro.name === 'p1', `joinLinkOf reads D18's grammar and its one optional key, m=o after n and before e (${rs.why}${ro.why})`);
+    say(!joinLinkOf(orchLink.replace('m=o', 'm=s')).ok && !joinLinkOf(sessionsLink.replace('&e=', '&e=1796212800000&m=o&x=')).ok && !joinLinkOf(orchLink.replace('&n=', '&q=')).ok && !joinLinkOf(`${orchLink}&m=o`).ok && !joinLinkOf(sessionsLink.replace('&n=', '&m=o&n=')).ok, 'joinLinkOf refuses m other than o, m out of place, an unknown key and a repeated key');
+    const f = secretForms('P379cv0011223344');
+    say(holdsSecret(Buffer.from('x P379cv0011223344 y'), [f]) && holdsSecret(Buffer.from('P379cv0011223344').toString('base64'), [f]) && holdsSecret(Buffer.from('P379cv0011223344').toString('hex').toUpperCase(), [f]) && !holdsSecret('P379cv001122334', [f]), 'holdsSecret finds a canary raw, as base64 and as hex in either case, and not a near miss');
+    const lf = linkSecretForms('AAECAwQFBgcICQoLDA0ODw');
+    say(holdsSecret(Buffer.from('000102030405060708090a0b0c0d0e0f', 'hex'), [lf]) && holdsSecret('AAECAwQFBgcICQoLDA0ODw==', [lf]), "linkSecretForms finds a link's 16-byte secret raw and as base64");
+    say(rowsEqual(['a  ', 'b', '', ''], ['a', 'b']) && !rowsEqual(['a'], ['b']) && !rowsEqual([], []), 'rowsEqual compares trimmed rows, and an empty screen is never equal');
+    const repo = { status: '', refs: 'r', stash: '', index: 'i', exclude: 'e', config: 'c', worktrees: 'w' };
+    say(repoSame(repo, { ...repo }) && !repoSame(repo, { ...repo, refs: 'r2' }) && !repoSame(repo, { ...repo, status: undefined }) && !repoSame(null, repo), 'repoSame compares the seven parts of a repository and refuses a part unread');
+    say(middleOf([5, 1, 9]) === 5 && middleOf([1, 2, 3, 4]) === 2.5 && middleOf([]) === null, 'middleOf answers the middle, and nothing for no numbers');
+    say(treesEqual({ a: '1', b: '2' }, { b: '2', a: '1' }) && !treesEqual({ a: '1' }, { a: '2' }) && !treesEqual({}, {}) && !treesEqual({ a: '1' }, { a: '1', b: '2' }), 'treesEqual compares path for path and is never equal on nothing');
+    say(J(keyPathsOf('{"a":1,"b":[{"c":2}]}')) === J(['.a', '.b', '.b[].c']) && keyPathsOf('not json') === null, 'keyPathsOf lists every key path of an answer');
+    const ans = (o, extra) => J({ ...o, ...extra });
+    const r1 = { sessionId: 'b', name: 'x', ageText: 'now' };
+    const r2 = { sessionId: 'a', name: 'y', ageText: '1m' };
+    say(sameButClock(ans({ others: [r1, r2], at: 1 }), ans({ others: [r2, r1], at: 2 })) && !sameButClock(ans({ asked: { sort: 'name' }, rows: [r1, r2] }), ans({ asked: { sort: 'name' }, rows: [r2, r1] })) && !sameButClock(ans({ others: [r1, r2] }), ans({ others: [r2] })), "sameButClock compares the clock-ordered lists as sets, and keeps every other order and every row");
+    say(historyHeld({ before: 'a', after: 'a', quiet: null }) === 'unmoved' && historyHeld({ before: 'a', after: 'b', quiet: { again: 'c' } }) === 'his terminal' && historyHeld({ before: 'a', after: 'b', quiet: { again: 'b' } }) === 'held' && historyHeld({ before: 'a', after: 'b', quiet: null }) === 'unread', 'historyHeld: unmoved, his terminal, held and unread');
+    // D24 spelled here: a release sealed to one device opens with its key and with no other.
+    const dev = generateKeyPairSync('x25519');
+    const other = generateKeyPairSync('x25519');
+    const devPub = dev.publicKey.export({ format: 'der', type: 'spki' }).toString('base64url');
+    const devPriv = dev.privateKey.export({ format: 'der', type: 'pkcs8' }).toString('base64url');
+    const otherPriv = other.privateKey.export({ format: 'der', type: 'pkcs8' }).toString('base64url');
+    const plain = Buffer.from(J({ keys: { P379A_API_KEY: 'P379cv00' } }));
+    const sealed = sealReleaseHere(plain, devPub, String(dx), 'a'.repeat(32), 1);
+    say(openReleaseHere(sealed, devPriv, devPub, String(dx), 'a'.repeat(32), 1)?.equals(plain) === true && openReleaseHere(sealed, otherPriv, devPub, String(dx), 'a'.repeat(32), 1) === null && openReleaseHere(sealed, devPriv, devPub, String(dx), 'a'.repeat(32), 2) === null && openReleaseHere(sealed, devPriv, devPub, String(dx), 'b'.repeat(32), 1) === null, "openReleaseHere opens D24's seal with the device's own key, and not with another key, generation or device");
+    const sealedA = sealShare('AAECAwQFBgcICQoLDA0ODw', controlKeysFor('x'));
+    say(J(Object.keys(JSON.parse(sealedA.toString('utf8')))) === J(['ct', 'ek', 'iv', 'sig', 'tag']), "sealShare writes the presentation's five keys in order (this file's own spelling, under the share infos)");
+    say(pressedOnly({ join: 1, start: 0, acceptRules: 0, acceptKeys: 0, give: 0 }, ['join']) && !pressedOnly({ join: 2, start: 0, acceptRules: 0, acceptKeys: 0, give: 0 }, ['join']) && !pressedOnly({ join: 1, start: 1, acceptRules: 0, acceptKeys: 0, give: 0 }, ['join']) && !pressedOnly({ join: 1 }, ['join']), 'pressedOnly counts exactly the presses named, once each, and refuses a press unrecorded');
+  }
+  process.stdout.write(failures === 0 ? `[p379] grader self-test PASS: ${String(Object.keys(GRADERS).length)} graders, ${String(clauses)} clauses, each shown red on a broken reading of its own, each arm UNREADABLE on a reading missing what it needs.\n` : `[p379] grader self-test FAIL: ${String(failures)}.\n`);
+  return failures === 0;
+}
+
+// ---------------------------------------------------------------------------
+// THIS FILE'S OWN SESSIONS JOINER (PA, H0): a presentation sealed under the
+// share infos, written here from 378's D7 and the phone's wire format, never
+// through the app's own helpers; its keys, binding and signed reads are
+// build/p316/node-phone.mjs's, which reads the phone's half independently.
+// ---------------------------------------------------------------------------
+
+/** A client's three keys, made here so the self-test needs no import of node-phone. */
+export function controlKeysFor(label) {
+  return { label, signing: generateKeyPairSync('ed25519'), exchange: generateKeyPairSync('x25519'), client: generateKeyPairSync('ec', { namedCurve: 'prime256v1' }) };
+}
+/** node-phone's phone as the keys sealShare reads (its public keys parsed back, its signing key as it is). */
+export function keysOfPhone(phone) {
+  const pub = (b64u) => createPublicKey({ key: Buffer.from(b64u, 'base64url'), format: 'der', type: 'spki' });
+  return { label: phone.label, signing: { publicKey: pub(phone.signingKey), privateKey: phone.signPrivate }, exchange: { publicKey: pub(phone.exchangeKey) }, client: { publicKey: pub(phone.clientKey) } };
+}
+/** The presentation, sealed and signed: the inner JSON sorted, sealed under SHARE_PAIR_INFO, the proof over SHARE_CHALLENGE_INFO's challenge. */
+export function sealShare(psB64u, keys, { challengeInfo = SHARE_CHALLENGE_INFO, pairInfo = SHARE_PAIR_INFO, label } = {}) {
+  const secret = Buffer.from(String(psB64u), 'base64url');
+  const b64u = (b) => Buffer.from(b).toString('base64url');
+  const ek = b64u(keys.signing.publicKey.export({ type: 'spki', format: 'der' }));
+  const xk = b64u(keys.exchange.publicKey.export({ type: 'spki', format: 'der' }));
+  const ck = b64u(keys.client.publicKey.export({ type: 'spki', format: 'der' }));
+  const inner = { ck, ek, label: label ?? keys.label, xk };
+  const key = Buffer.from(hkdfSync('sha256', secret, Buffer.alloc(0), pairInfo, 32));
+  const iv = randomBytes(12);
+  const cipher = createCipheriv('aes-256-gcm', key, iv);
+  const ct = Buffer.concat([cipher.update(Buffer.from(J(inner), 'utf8')), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  const challenge = b64u(Buffer.from(hkdfSync('sha256', secret, Buffer.alloc(0), challengeInfo, 32)));
+  const proof = [PRESENT_ALGORITHM, challenge, b64u(iv), b64u(ct), b64u(tag)].join('\n');
+  const sig = b64u(signWith(null, Buffer.from(proof, 'utf8'), keys.signing.privateKey));
+  return Buffer.from(J({ ct: b64u(ct), ek, iv: b64u(iv), sig, tag: b64u(tag) }), 'utf8');
+}
+
+if (process.argv.includes('--grader-self-test')) process.exit(graderSelfTest() ? 0 : 1);
+if (process.argv.includes('--list-graders')) {
+  for (const [id, g] of Object.entries(GRADERS)) {
+    process.stdout.write(`${id}: ${g.title}\n`);
+    for (const [name] of g.clauses) process.stdout.write(`  - ${name}\n`);
+  }
+  process.exit(0);
+}
+
+// ---------------------------------------------------------------------------
+// --preflight: what the run needs. It starts only git (the fix round: the hub reader over a scratch hub).
+// ---------------------------------------------------------------------------
+
+/** The sources a HEAD reading is made of; out/ older than any of them is refused. */
+const SOURCES = [
+  'src/main/pocket/peer-server.ts',
+  'src/main/pocket/ipc.ts',
+  'src/main/pocket/invites.ts',
+  'src/main/pocket/device-scope.ts',
+  'src/main/sharing/orchestrator.ts',
+  'src/main/sharing/peer-door.ts',
+  'src/main/sharing/hub.ts',
+  'src/main/sharing/setup.ts',
+  'src/main/sharing/keys.ts',
+  'src/main/sharing/keys-env.ts',
+  'src/main/sharing/wayback-door.ts',
+  'src/main/sharing/wayback-client.ts',
+  'src/main/sharing/client.ts',
+  'src/main/sharing/sessions.ts',
+  'src/main/tmux/sessions.ts',
+  'src/renderer/sharing/ShareSheet.tsx',
+  'src/renderer/sharing/JoinSheet.tsx',
+  'src/renderer/sharing/SetupSheet.tsx',
+  'src/renderer/sharing/RuleSheet.tsx',
+  'src/renderer/app/TeamSection.tsx'
+];
+const PARENT = (process.env['P379_PARENT_CHECKOUT'] ?? '').trim();
+/** The git CGI this run serves the code with: git's own, found by its exec path. */
+function httpBackendPath() {
+  const r = spawnSync('git', ['--exec-path'], { encoding: 'utf8', timeout: 10_000 });
+  const dir = String(r.stdout ?? '').trim();
+  return dir !== '' && existsSync(join(dir, 'git-http-backend')) ? join(dir, 'git-http-backend') : null;
+}
+
+/**
+ * THE HUB'S CLAIMS AT ITS TIP, read through `sh` (spawnSync's shape) with `env`
+ * in `cwd`: what TK and RC are graded on (`hubClaims` below hands it the run's
+ * own runner). THE FIX ROUND (lens B): the batch's input is BYTES. A string
+ * `input` beside `encoding: 'buffer'` makes spawnSync throw "Unknown encoding:
+ * buffer", so the review's reader answered null and TK and RC read UNREADABLE
+ * on every run; `--preflight` now drives this very function over a scratch hub
+ * it makes, so a reader that cannot read refuses the run before it starts.
+ */
+function hubClaimsVia(hubPath, sh, env, cwd) {
+  try {
+    const g = (args) => {
+      const r = sh('git', ['-c', 'core.hooksPath=/dev/null', ...args], { cwd, env, encoding: 'utf8', timeout: 30_000 });
+      if (r.status !== 0) throw new Error(`git ${args.slice(1, 3).join(' ')} answered ${String(r.status)}`);
+      return String(r.stdout ?? '');
+    };
+    const tip = g([`--git-dir=${hubPath}`, 'rev-parse', '--verify', 'refs/heads/main^{commit}']).trim();
+    const entries = g([`--git-dir=${hubPath}`, 'ls-tree', '-r', '-z', tip, '--', 'state/claims/'])
+      .split('\0')
+      .map((e) => /^\d+ blob ([0-9a-f]{40})\tstate\/claims\/([^/]+)\.json$/.exec(e))
+      .filter((m) => m !== null)
+      .map((m) => [m[1], m[2]]);
+    if (entries.length === 0) return { tip, claims: {} };
+    const r = sh('git', ['-c', 'core.hooksPath=/dev/null', `--git-dir=${hubPath}`, 'cat-file', '--batch'], {
+      cwd,
+      env,
+      input: Buffer.from(`${entries.map(([oid]) => oid).join('\n')}\n`, 'utf8'),
+      encoding: 'buffer',
+      timeout: 30_000,
+      maxBuffer: 64 * 1024 * 1024
+    });
+    if (r.status !== 0 || !Buffer.isBuffer(r.stdout)) return null;
+    const claims = claimsOfBatch(entries, r.stdout);
+    return claims === null ? null : { tip, claims };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * THE FIX ROUND (lens B): the hub reader driven over a REAL scratch hub before
+ * any run: a bare repository under the system's temporary folder, two claims
+ * written by git's own plumbing (`hash-object`, `mktree`, `commit-tree`,
+ * `update-ref`), read back by {@link hubClaimsVia}, the folder removed in a
+ * `finally`. No global or system git config is read. Null when it reads both
+ * claims right, else the reason.
+ */
+function hubReaderProblem() {
+  const dir = mkdtempSync(join(tmpdir(), 'p379-hub-reader-'));
+  try {
+    const empty = join(dir, 'template');
+    mkdirSync(empty);
+    const env = {
+      PATH: '/usr/bin:/bin:/usr/sbin:/sbin',
+      HOME: dir,
+      GIT_CONFIG_GLOBAL: '/dev/null',
+      GIT_CONFIG_NOSYSTEM: '1',
+      GIT_TERMINAL_PROMPT: '0',
+      GIT_OPTIONAL_LOCKS: '0',
+      GIT_AUTHOR_NAME: 'p379',
+      GIT_AUTHOR_EMAIL: 'p379@invalid',
+      GIT_COMMITTER_NAME: 'p379',
+      GIT_COMMITTER_EMAIL: 'p379@invalid',
+      LANG: 'C'
+    };
+    const hub = join(dir, 'hub.git');
+    const g = (args, input) => {
+      const r = spawnSync('git', ['-c', 'core.hooksPath=/dev/null', ...args], { cwd: dir, env, input, encoding: 'utf8', timeout: 30_000 });
+      if (r.status !== 0) throw new Error(`git ${args[0]} answered ${String(r.status)}: ${String(r.stderr ?? '').trim().slice(0, 120)}`);
+      return String(r.stdout ?? '').trim();
+    };
+    g(['init', '--bare', '-q', `--template=${empty}`, hub]);
+    const at = (args, input) => g([`--git-dir=${hub}`, ...args], input);
+    const one = at(['hash-object', '-w', '--stdin'], '{"key":"555","member":"0a0a0a0a0a0a","since":1,"stage":"taken"}\n');
+    const two = at(['hash-object', '-w', '--stdin'], '{"key":"rc-001","member":"0b0b0b0b0b0b","since":2,"stage":"taken"}\n');
+    const claims = at(['mktree'], `100644 blob ${one}\t555.json\n100644 blob ${two}\trc-001.json\n`);
+    const state = at(['mktree'], `040000 tree ${claims}\tclaims\n`);
+    const root = at(['mktree'], `040000 tree ${state}\tstate\n`);
+    const commit = at(['commit-tree', root, '-m', 'p379 preflight']);
+    at(['update-ref', 'refs/heads/main', commit]);
+    const read = hubClaimsVia(hub, spawnSync, env, dir);
+    if (read === null) return 'the hub reader answered nothing over a scratch hub of two claims, so TK and RC could not be graded';
+    if (read.tip !== commit || read.claims['555']?.member !== '0a0a0a0a0a0a' || read.claims['rc-001']?.member !== '0b0b0b0b0b0b') return `the hub reader read ${JSON.stringify(read).slice(0, 200)} from a scratch hub of two claims`;
+    return null;
+  } catch (err) {
+    return `the hub reader could not be driven over a scratch hub: ${String(err?.message ?? err).slice(0, 200)}`;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function preflightProblems() {
+  const p = [];
+  // THE FIX ROUND (lens B): build/electron-run.mjs's census of his session names, read only, asks `tmux` on PATH;
+  // without one it fails closed and PA, WB, SEC and RUN read UNREADABLE while H0 reads FAIL.
+  const tmuxV = spawnSync('tmux', ['-V'], { encoding: 'utf8', timeout: 10_000 });
+  if (tmuxV.status !== 0) p.push('tmux is not on PATH: build/electron-run.mjs asks it for his session names, read only, around every launch that names a socket');
+  const hubReader = hubReaderProblem();
+  if (hubReader !== null) p.push(hubReader);
+  if (PARENT === '') p.push(`P379_PARENT_CHECKOUT is not set. PA needs the parent (${SNAPSHOT}, built): HEAD must open a profile the parent made`);
+  else if (!existsSync(join(resolve(PARENT), 'out', 'main', 'index.js'))) p.push(`${resolve(PARENT)}/out/main/index.js is missing: build the parent checkout first`);
+  else if (existsSync(join(resolve(PARENT), 'src', 'main', 'sharing', 'orchestrator.ts'))) p.push(`${resolve(PARENT)} holds src/main/sharing/orchestrator.ts, so it is not the parent ${SNAPSHOT}`);
+  const bundle = join(ROOT, 'out', 'main', 'index.js');
+  if (!existsSync(bundle)) p.push(`${bundle} is missing: npm run build first`);
+  else {
+    const newer = SOURCES.filter((s) => existsSync(join(ROOT, s)) && statSync(join(ROOT, s)).mtimeMs > statSync(bundle).mtimeMs);
+    if (newer.length > 0) p.push(`out/ is older than ${newer.join(', ')}: build first`);
+  }
+  for (const f of ['build/p318/stand-in.mjs', 'build/p337/key-recorder.mjs', 'build/p316/node-phone.mjs', 'build/p379/fixtures/parent-share.json']) if (!existsSync(join(ROOT, f))) p.push(`${f} is missing`);
+  if (!existsSync(join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app'))) p.push('node_modules/electron/dist/Electron.app is missing');
+  if (!existsSync('/usr/bin/sqlite3')) p.push("/usr/bin/sqlite3 is missing, which reads the manifest's own copy");
+  if (!existsSync('/usr/bin/openssl')) p.push('/usr/bin/openssl is missing, which makes the run’s own certificate');
+  if (httpBackendPath() === null) p.push('git http-backend was not found beside `git --exec-path`, which serves the code');
+  return p;
+}
+
+if (process.argv.includes('--preflight')) {
+  const p = preflightProblems();
+  for (const x of p) process.stderr.write(`[p379] REFUSED. ${x}\n`);
+  if (p.length === 0) process.stdout.write(`[p379] preflight PASS: the parent ${resolve(PARENT)} is built and is the parent, out/ is current, the stand-ins, the recording, openssl, sqlite3, git http-backend and tmux are here, and the hub reader read a scratch hub's two claims\n`);
+  process.exit(p.length === 0 ? 0 : 2);
+}
+
+// ---------------------------------------------------------------------------
+// THE RUN. Everything below starts things; nothing above does.
+// ---------------------------------------------------------------------------
+
+const { cdpEval, wsConnect } = await import('../cdp-client.mjs');
+const { pickRendererTarget } = await import('../cdp-target.mjs');
+const { AGENTS_LIST_EXPR, hiddenAgentBinaries, hiddenAgentsBesides, hiddenAgentsPrecheck, hiddenAgentsScanVerdict, standInsOnlyVerdict, writeHiddenAgents } = await import('../hidden-agents.mjs');
+const phoneLib = await import('../p316/node-phone.mjs');
+const { DEFAULT_SCENARIO, endStandinProcesses, makeStandin, preflightStandin, proxyV2Tcp4, watchForRealTailscale } = await import('../p330/tailscale-standin.mjs');
+const { NAME_SERVERS_VAR, loopbackOnlyServers, makeDnsStandin } = await import('../p332/dns-standin.mjs');
+const { STANDIN_PATH, hellos, readLog, readState, sendOps, writeWrappers } = await import('../p318/stand-in.mjs');
+const { manifestSessions, within } = await import('../scratch-login.mjs');
+
+const TAG = '[p379]';
+const t0 = Date.now();
+const load = () => loadavg().map((x) => x.toFixed(1)).join(' ');
+const say = (l) => console.log(`${TAG} ${((Date.now() - t0) / 1000).toFixed(1).padStart(6)}s ${l}`);
+const refuse = (why) => {
+  console.error(`${TAG} REFUSED. ${why}`);
+  process.exit(2);
+};
+/** Every command this run starts itself, so RUN can say none of them registers a scheme. */
+const spawnLog = [];
+const run = (cmd, args, options = {}) => {
+  spawnLog.push([cmd, ...args].join(' ').slice(0, 300));
+  return spawnSync(cmd, args, { encoding: 'utf8', timeout: 30_000, maxBuffer: 64 * 1024 * 1024, ...options });
+};
+/** Every asynchronous child this run starts (the git CGI, the folder commands), ended by pid in the `finally`. */
+const children = new Set();
+function startChild(cmd, args, options) {
+  spawnLog.push([cmd, ...args].join(' ').slice(0, 300));
+  const child = spawn(cmd, args, options);
+  children.add(child);
+  child.on('exit', () => children.delete(child));
+  child.on('error', () => children.delete(child));
+  return child;
+}
+const historyStat = () =>
+  ['.zsh_history', '.bash_history']
+    .map((n) => {
+      try {
+        const s = statSync(join(userInfo().homedir, n));
+        return `${String(s.size)} ${String(Math.floor(s.mtimeMs / 1000))}`;
+      } catch {
+        return 'none';
+      }
+    })
+    .join('|');
+const HISTORY_BEFORE = historyStat();
+const SOCKET = (process.env['GMUX_TMUX_SOCKET'] ?? '').trim();
+if (!/^gmux-p379-/.test(SOCKET)) refuse(`"${SOCKET}" is not a gmux-p379 harness socket. Run \`npm run probe:p379\`, which wraps this file in build/harness-socket.mjs.`);
+const HARNESS_DIR = (process.env['GMUX_HARNESS_DIR'] ?? '').trim();
+if (HARNESS_DIR === '') refuse('no GMUX_HARNESS_DIR, so there is nowhere scratch to put the HOMEs and the profiles.');
+{
+  const p = preflightProblems();
+  if (p.length > 0) refuse(p.join('; '));
+}
+const HTTP_BACKEND = httpBackendPath();
+const KEEP = (process.env['P379_KEEP'] ?? '') === '1';
+/**
+ * SEC's controls (probe:p378's review): a variable every launch of this run
+ * carries, which `ps -E` must show in at least one process of the run and the
+ * joiner's crash dump must hold (a launch variable is in a dump of main,
+ * research-keys B), and a control canary planted in a file in each of the four
+ * roots the file search walks.
+ */
+const PS_CONTROL = `p379-ps-control-${randomBytes(12).toString('hex')}`;
+const FILE_CONTROL = secretForms(`P379ctl${randomBytes(12).toString('hex')}`);
+/** The canaries: printable ASCII with no quote, backslash or leading `/`, `~` or `.` (D24). */
+const CANARY_VALUES = Object.fromEntries(KEY_NAMES.map((n) => [n, `P379cv${randomBytes(20).toString('hex')}`]));
+const CANARIES = KEY_NAMES.map((n) => secretForms(CANARY_VALUES[n]));
+const ARMS = new Set(((process.env['P379_ARMS'] ?? '').trim() || 'OS,OJ,KS,ST,SEC,TT,TK,RC,CU,RL,WB,IL,WL,DL,WR,RM,PH').split(',').map((x) => x.trim()));
+const on = (id) => ARMS.has(id);
+
+// ---------------------------------------------------------------------------
+// The scratch world
+// ---------------------------------------------------------------------------
+
+mkdirSync(join(HARNESS_DIR, 'p379'), { recursive: true });
+const RUN = realpathSync(join(HARNESS_DIR, 'p379'));
+const P1 = join(RUN, 'p1');
+const P2 = join(RUN, 'p2');
+const REC_DIR = join(P1, 'p379-rec');
+const BIN = join(RUN, 'bin');
+const NODE_BIN = join(RUN, 'nodebin');
+const STANDIN_DIR = join(RUN, 'standin');
+const PKI = join(RUN, 'pki');
+const SERVED = join(RUN, 'served');
+const SRC = join(RUN, 'src-p1');
+const GIT_HOME = join(RUN, 'git-home');
+const PRELOAD = join(RUN, 'joiner-preload.cjs');
+const LAUNCH_LOGGER = join(RUN, 'launch-logger.cjs');
+const COLD_LINK = join(RUN, 'cold-link.txt');
+const CONTROL_FILE = 'p379-search-control.txt';
+const OUT = (process.env['P379_OUT_DIR'] ?? '').trim() || join(ROOT, 'out', 'p379');
+const LOGIN_PATH = `${BIN}:/usr/bin:/bin:/usr/sbin:/sbin`;
+const APP_PATH = `${BIN}:${NODE_BIN}:/usr/bin:/bin:/usr/sbin:/sbin`;
+const SYSTEM_DIRS = APP_PATH.split(':').filter((d) => d.startsWith('/') && !within(RUN, d));
+const STAND_IN_IDS = Object.freeze(['claude', 'codex']);
+const HIDDEN_IDS = hiddenAgentsBesides(STAND_IN_IDS);
+const HIDDEN_BINS = hiddenAgentBinaries(HIDDEN_IDS);
+const HIDDEN_PREFIX = 'p379';
+/** The dotfiles a login shell reads, each holding the canaries on the owner: the one place they live. */
+const DOTFILES = Object.freeze(['.profile', '.zprofile', '.zshrc', '.bashrc', '.bash_profile']);
+/** Each copy: its profile, HOME, short TMPDIR and TMUX_TMPDIR, socket, stand-ins. */
+function copyOf(role) {
+  const short = mkdtempSync(`/private/var/tmp/p379${role[0]}-`);
+  mkdirSync(join(short, 't'), { recursive: true });
+  mkdirSync(join(short, 'x'), { recursive: true, mode: 0o700 });
+  return {
+    role,
+    profile: join(RUN, `${role}-profile`),
+    home: join(RUN, `${role}-home`),
+    short,
+    tmp: join(short, 't'),
+    tmuxTmp: join(short, 'x'),
+    socket: SOCKET.replace(/^gmux-p379-/, `gmux-p379${role[0]}-`),
+    ts: null,
+    dns: null
+  };
+}
+const OWNER = copyOf('owner');
+const JOINER = copyOf('joiner');
+if (OWNER.profile.startsWith(JOINER.profile) || JOINER.profile.startsWith(OWNER.profile)) refuse('one profile path is a prefix of the other');
+/** The clone the second Mac makes (D18: `~/<name>` when free). */
+const CLONE = join(JOINER.home, PROJECT_NAME);
+
+const report = { checkout: ROOT, parent: resolve(PARENT), load: { start: load() }, arms: [], readings: {}, printed: {}, timings: {} };
+let failures = 0;
+let unreadable = 0;
+function arm(id, reading) {
+  const v = verdictOf(id, reading);
+  report.readings[id] = reading;
+  if (v.state === 'unreadable') return cannotRead(id, v.why);
+  const ok = v.state === 'pass';
+  report.arms.push({ id, ok, failed: v.failed, title: GRADERS[id].title });
+  if (!ok) failures += 1;
+  say(`${ok ? 'PASS' : 'FAIL'} ${id}: ${GRADERS[id].title}${ok ? '' : `; FAILED ${J(v.failed)}`}`);
+}
+function cannotRead(id, why) {
+  unreadable += 1;
+  report.arms.push({ id, ok: null, said: why });
+  say(`UNREADABLE ${id}: ${why}`);
+}
+async function armSafely(id, body) {
+  if (!on(id)) {
+    report.arms.push({ id, ok: null, said: 'not run: P379_ARMS left it out' });
+    return;
+  }
+  const started = Date.now();
+  try {
+    await body();
+  } catch (err) {
+    cannotRead(id, `the arm stopped: ${String(err?.message ?? err)}`);
+  } finally {
+    report.timings[id] = { ms: Date.now() - started, load: load() };
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Processes, read and never matched by pattern
+// ---------------------------------------------------------------------------
+
+function processTable() {
+  const r = run('/bin/ps', ['-ww', '-ax', '-o', 'pid=,ppid=,command='], { timeout: 10_000 });
+  const rows = new Map();
+  for (const line of String(r.stdout ?? '').split('\n')) {
+    const m = /^\s*(\d+)\s+(\d+)\s+(.*)$/.exec(line);
+    if (m !== null) rows.set(Number(m[1]), { pid: Number(m[1]), ppid: Number(m[2]), command: m[3] });
+  }
+  return rows;
+}
+const alive = (pid) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+};
+/** Every descendant of `root` in a process table, the root included. */
+function treeOf(table, root) {
+  const out = new Set([root]);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const r of table.values()) if (!out.has(r.pid) && out.has(r.ppid)) { out.add(r.pid); grew = true; }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// The code, served: a CA and a leaf this run makes, a bare repository, git http-backend behind https
+// ---------------------------------------------------------------------------
+
+/** Git as this file runs it itself: HOME and GIT_CONFIG_GLOBAL in scratch, no system config, no prompt. */
+const gitEnv = () => ({
+  PATH: '/usr/bin:/bin:/usr/sbin:/sbin',
+  HOME: GIT_HOME,
+  GIT_CONFIG_GLOBAL: join(GIT_HOME, '.gitconfig'),
+  GIT_CONFIG_NOSYSTEM: '1',
+  GIT_TERMINAL_PROMPT: '0',
+  GIT_OPTIONAL_LOCKS: '0',
+  GIT_SSL_CAINFO: join(PKI, 'ca.pem'),
+  LANG: 'C'
+});
+function git(cwd, args, { input } = {}) {
+  const r = run('git', ['-c', 'core.hooksPath=/dev/null', ...args], { cwd, env: gitEnv(), input, timeout: 120_000 });
+  if (r.status !== 0) throw new Error(`git ${args.slice(0, 3).join(' ')} answered ${String(r.status)}: ${String(r.stderr ?? '').trim().slice(0, 200)}`);
+  return String(r.stdout ?? '');
+}
+/**
+ * Git against THIS process's own https server, which only answers while the
+ * event loop runs: a `spawnSync` here blocks the loop the server answers on,
+ * and the clone waits for itself until its timeout (the integrator's first run,
+ * 2026-12-03: 120 s, then status null). So it is a child this file ends by pid
+ * in its `finally`, and awaited.
+ */
+function gitServed(cwd, args, timeoutMs = 120_000) {
+  return new Promise((resolveGit, rejectGit) => {
+    const child = startChild('git', ['-c', 'core.hooksPath=/dev/null', ...args], { cwd, env: gitEnv(), stdio: ['ignore', 'ignore', 'pipe'] });
+    let err = '';
+    child.stderr.on('data', (d) => {
+      if (err.length < 400) err += String(d);
+    });
+    const cut = setTimeout(() => child.kill('SIGKILL'), timeoutMs);
+    child.on('error', (e) => {
+      clearTimeout(cut);
+      rejectGit(new Error(`git ${args.slice(0, 3).join(' ')} did not start: ${String(e.message).slice(0, 200)}`));
+    });
+    child.on('exit', (code, signal) => {
+      clearTimeout(cut);
+      if (code === 0) resolveGit();
+      else rejectGit(new Error(`git ${args.slice(0, 3).join(' ')} answered ${String(code ?? signal)}: ${err.trim().slice(0, 200)}`));
+    });
+  });
+}
+/** Make the CA and the 127.0.0.1 leaf with LibreSSL. */
+function makePki() {
+  mkdirSync(PKI, { recursive: true });
+  writeFileSync(join(PKI, 'leaf.cnf'), ['[req]', 'distinguished_name = dn', 'prompt = no', '[dn]', 'CN = 127.0.0.1', '[v3]', 'subjectAltName = IP:127.0.0.1', 'extendedKeyUsage = serverAuth', 'keyUsage = digitalSignature', 'basicConstraints = CA:FALSE', ''].join('\n'));
+  writeFileSync(join(PKI, 'ca.cnf'), ['[req]', 'distinguished_name = dn', 'prompt = no', '[dn]', 'CN = p379 probe CA', '[v3ca]', 'basicConstraints = critical,CA:TRUE', 'keyUsage = critical,keyCertSign,cRLSign', ''].join('\n'));
+  const ossl = (args) => {
+    const r = run('/usr/bin/openssl', args, { cwd: PKI, env: { PATH: '/usr/bin:/bin', HOME: GIT_HOME } });
+    if (r.status !== 0) throw new Error(`openssl ${args[0]} answered ${String(r.status)}: ${String(r.stderr ?? '').trim().slice(0, 200)}`);
+  };
+  ossl(['ecparam', '-name', 'prime256v1', '-genkey', '-noout', '-out', 'ca.key']);
+  ossl(['req', '-new', '-x509', '-sha256', '-key', 'ca.key', '-days', '2', '-config', 'ca.cnf', '-extensions', 'v3ca', '-out', 'ca.pem']);
+  ossl(['ecparam', '-name', 'prime256v1', '-genkey', '-noout', '-out', 'leaf.key']);
+  ossl(['req', '-new', '-key', 'leaf.key', '-config', 'leaf.cnf', '-out', 'leaf.csr']);
+  ossl(['x509', '-req', '-sha256', '-in', 'leaf.csr', '-CA', 'ca.pem', '-CAkey', 'ca.key', '-CAcreateserial', '-days', '2', '-extfile', 'leaf.cnf', '-extensions', 'v3', '-out', 'leaf.pem']);
+}
+/** The served repository: a README and six megabytes of random blobs, so the second Mac's Code row is seen running. */
+function makeServedRepository() {
+  mkdirSync(SRC, { recursive: true });
+  mkdirSync(SERVED, { recursive: true });
+  git(SRC, ['init', '-q', '-b', 'main']);
+  writeFileSync(join(SRC, 'README.md'), '# Phase 379, a made-up project\n');
+  mkdirSync(join(SRC, 'data'), { recursive: true });
+  for (let i = 0; i < 6; i += 1) writeFileSync(join(SRC, 'data', `blob-${String(i)}.bin`), randomBytes(1_000_000));
+  git(SRC, ['add', '-A']);
+  git(SRC, ['-c', 'user.name=p379', '-c', 'user.email=p379@invalid', '-c', 'commit.gpgSign=false', 'commit', '-qm', 'a made-up project']);
+  git(SERVED, ['clone', '-q', '--bare', SRC, 'p1.git']);
+  return git(SRC, ['rev-parse', 'HEAD']).trim();
+}
+/** Bytes a second the CGI's answers are paced at, so a clone's progress is seen. */
+const PACE_BYTES_PER_SEC = 2_000_000;
+const served = { requests: 0, bytesOut: 0 };
+let gitServer = null;
+let SERVED_URL = null;
+function serveCode() {
+  return new Promise((resolveListen, rejectListen) => {
+    gitServer = httpsServer({ key: readFileSync(join(PKI, 'leaf.key')), cert: readFileSync(join(PKI, 'leaf.pem')) }, (req, res) => {
+      served.requests += 1;
+      const url = new URL(req.url ?? '/', 'https://127.0.0.1');
+      const env = {
+        PATH: '/usr/bin:/bin',
+        HOME: GIT_HOME,
+        GIT_CONFIG_NOSYSTEM: '1',
+        GIT_CONFIG_GLOBAL: join(GIT_HOME, '.gitconfig'),
+        GIT_PROJECT_ROOT: SERVED,
+        GIT_HTTP_EXPORT_ALL: '1',
+        PATH_INFO: decodeURIComponent(url.pathname),
+        QUERY_STRING: url.search.slice(1),
+        REQUEST_METHOD: req.method ?? 'GET',
+        CONTENT_TYPE: String(req.headers['content-type'] ?? ''),
+        REMOTE_ADDR: '127.0.0.1',
+        GATEWAY_INTERFACE: 'CGI/1.1',
+        SERVER_PROTOCOL: 'HTTP/1.1',
+        HTTP_CONTENT_ENCODING: String(req.headers['content-encoding'] ?? ''),
+        GIT_PROTOCOL: String(req.headers['git-protocol'] ?? ''),
+        ...(req.headers['content-length'] !== undefined ? { CONTENT_LENGTH: String(req.headers['content-length']) } : {})
+      };
+      const cgi = startChild(HTTP_BACKEND, [], { env, stdio: ['pipe', 'pipe', 'ignore'] });
+      const cut = setTimeout(() => cgi.kill('SIGKILL'), 120_000);
+      cgi.on('exit', () => clearTimeout(cut));
+      req.pipe(cgi.stdin);
+      cgi.stdin.on('error', () => undefined);
+      let head = Buffer.alloc(0);
+      let headerDone = false;
+      let pacedUntil = Date.now();
+      cgi.stdout.on('data', (chunk) => {
+        if (!headerDone) {
+          head = Buffer.concat([head, chunk]);
+          const end = head.indexOf('\r\n\r\n');
+          if (end === -1) return;
+          headerDone = true;
+          let statusCode = 200;
+          for (const line of head.subarray(0, end).toString('latin1').split('\r\n')) {
+            const i = line.indexOf(':');
+            const k = line.slice(0, i).trim();
+            const v = line.slice(i + 1).trim();
+            if (k.toLowerCase() === 'status') statusCode = Number(v.split(' ')[0]);
+            else if (k !== '') res.setHeader(k, v);
+          }
+          res.writeHead(statusCode);
+          chunk = head.subarray(end + 4);
+        }
+        served.bytesOut += chunk.length;
+        const now = Date.now();
+        pacedUntil = Math.max(pacedUntil, now) + (chunk.length / PACE_BYTES_PER_SEC) * 1000;
+        cgi.stdout.pause();
+        setTimeout(() => {
+          res.write(chunk);
+          cgi.stdout.resume();
+        }, pacedUntil - now);
+      });
+      cgi.stdout.on('end', () => setTimeout(() => res.end(), Math.max(0, pacedUntil - Date.now()) + 5));
+      res.on('close', () => {
+        if (cgi.exitCode === null) cgi.kill('SIGTERM');
+      });
+    });
+    gitServer.on('error', rejectListen);
+    gitServer.listen(0, '127.0.0.1', () => {
+      SERVED_URL = `https://127.0.0.1:${String(gitServer.address().port)}/p1.git`;
+      resolveListen(SERVED_URL);
+    });
+  });
+}
+
+// ---------------------------------------------------------------------------
+// The relays: the joining Macs' Funnel ingress, each from a source of its own
+// ---------------------------------------------------------------------------
+
+/** The owner's door's loopback port, from the stand-in's newest live funnel entry. */
+const doorLocalPort = () => OWNER.ts?.readFunnel().at(-1)?.localPort ?? 0;
+/** The phone's way in: the stand-in's own forwarder. */
+const forwarderPort = () => OWNER.ts?.readFunnel().at(-1)?.forwarderPort ?? 0;
+function makeRelay(source) {
+  const conns = [];
+  const sockets = new Set();
+  let refusing = false;
+  // IL's door-side count (the third fix round): every change of the number of lines THE DOOR holds, as
+  // [ms, open]. A line counts from its connection until the door has closed its side.
+  const doorTimeline = [];
+  let doorOpen = 0;
+  const doorLets = (rec) => {
+    if (rec.doorClosedAt !== null) return;
+    rec.doorClosedAt = Date.now();
+    doorOpen -= 1;
+    doorTimeline.push([rec.doorClosedAt, doorOpen]);
+  };
+  const relay = {
+    conns,
+    port: 0,
+    listening: false,
+    /**
+     * IL (the third fix round): while set, a line opened is passed as Funnel's ingress passes it: the client's
+     * half-close reaches the door as a FIN, and the door's side stays open until THE DOOR closes it; a line opened
+     * while it is clear closes both sides at once, as this relay always did.
+     */
+    holdDoor: false,
+    doorTimeline,
+    doorOpenNow: () => doorOpen,
+    open: () => conns.filter((x) => x.closedAt === null && !x.refused),
+    /** CU: every connection cut now, and every new one refused, until `restore`. */
+    cut() {
+      refusing = true;
+      for (const s of sockets) s.destroy();
+    },
+    restore() {
+      refusing = false;
+    },
+    listen() {
+      return new Promise((r) =>
+        server.listen(0, '127.0.0.1', () => {
+          relay.listening = true;
+          r((relay.port = server.address().port));
+        })
+      );
+    },
+    close() {
+      for (const s of sockets) s.destroy();
+      return new Promise((r) =>
+        server.close(() => {
+          relay.listening = false;
+          r();
+        })
+      );
+    }
+  };
+  const server = netServer({ allowHalfOpen: true }, (c) => {
+    const holds = relay.holdDoor;
+    const rec = { at: Date.now(), up: 0, down: 0, closedAt: null, refused: false, holds, doorClosedAt: null, halfClosedAt: null };
+    conns.push(rec);
+    sockets.add(c);
+    const target = doorLocalPort();
+    if (!(target > 0) || refusing) {
+      rec.refused = true;
+      rec.doorClosedAt = rec.at;
+      c.destroy();
+      return;
+    }
+    doorOpen += 1;
+    doorTimeline.push([rec.at, doorOpen]);
+    // The client's first bytes must wait for the door's connection (probe:p378's integrator's fix).
+    c.pause();
+    const d = netConnect({ port: target, host: '127.0.0.1', allowHalfOpen: holds }, () => {
+      d.write(proxyV2Tcp4(source, c.remotePort ?? 40_000, '100.64.0.7', target));
+      c.on('data', (b) => {
+        rec.up += b.length;
+      });
+      d.on('data', (b) => {
+        rec.down += b.length;
+      });
+      c.pipe(d, { end: !holds });
+      d.pipe(c, { end: !holds });
+    });
+    sockets.add(d);
+    const end = () => {
+      rec.closedAt ??= Date.now();
+      doorLets(rec);
+      c.destroy();
+      d.destroy();
+      sockets.delete(c);
+      sockets.delete(d);
+    };
+    c.on('error', end);
+    d.on('error', end);
+    if (!holds) {
+      // As this relay always did: either side's end or close ends both at once.
+      c.on('end', end);
+      c.on('close', end);
+      d.on('close', end);
+      return;
+    }
+    // Funnel's way: the client's FIN goes on to the door, and the door's side is let go only when the door closes it
+    // (its FIN or its socket's close); the client's side is closed once the door has said its last.
+    c.on('end', () => {
+      rec.halfClosedAt ??= Date.now();
+      if (!d.destroyed && !d.writableEnded) d.end();
+    });
+    c.on('close', () => {
+      rec.closedAt ??= Date.now();
+      sockets.delete(c);
+      if (!d.destroyed && !d.writableEnded) d.end();
+    });
+    d.on('end', () => {
+      doorLets(rec);
+      if (!c.destroyed && !c.writableEnded) c.end();
+    });
+    d.on('close', () => {
+      doorLets(rec);
+      sockets.delete(d);
+      c.destroy();
+    });
+  });
+  return relay;
+}
+const joinerRelay = makeRelay(JOINER_SOURCE);
+const sessionsRelay = makeRelay(SESSIONS_SOURCE);
+
+// ---------------------------------------------------------------------------
+// The joining Mac's preload, and the wrapper's launch logger, written at run time
+// ---------------------------------------------------------------------------
+
+const PRELOAD_TEXT = String.raw`'use strict';
+// probe:p379's joiner preload (build/p379/probe-p379.mjs). Not Tortie: loaded into the JOINING copy's main by
+// NODE_OPTIONS before main's own code, it records what main does and emits this run's cold link. It changes
+// nothing Tortie decides; it replaces only the protocol-client calls (never run for real) and the clipboard, and
+// it starts Crashpad with ignoreSystemCrashHandler, so the one crash SEC makes leaves a dump in this copy's own
+// profile and nothing under the person's ~/Library/Logs/DiagnosticReports.
+if (process.type === 'browser') {
+  const rec = (globalThis.__p379j = { t0: Date.now(), focus: [], dns: [], net: [], http: [], protocol: [], clip: [], errors: [], cold: null, crash: null, ipc: { counts: {}, answers: [], bytes: 0, over: false } });
+  const now = () => Date.now();
+  let installed = false;
+  const Module = require('node:module');
+  const require0 = Module.prototype.require;
+  Module.prototype.require = function (id) {
+    const m = require0.apply(this, arguments);
+    if (!installed && id === 'electron') install(m);
+    return m;
+  };
+  setImmediate(() => {
+    if (installed) return;
+    try { install(require('electron')); } catch (e) { rec.errors.push('electron never reached the preload: ' + String(e && e.message || e)); }
+  });
+  function install(electron) {
+  if (installed) return;
+  installed = true;
+  try {
+    const fs = require('node:fs');
+    const { app, ipcMain, clipboard, crashReporter } = electron;
+    try {
+      if (crashReporter && typeof crashReporter.start === 'function') {
+        const start0 = crashReporter.start.bind(crashReporter);
+        crashReporter.start = (opts) => { rec.crash = { started: true, at: now() }; return start0(Object.assign({}, opts || {}, { ignoreSystemCrashHandler: true })); };
+      }
+    } catch (e) { rec.errors.push('crashReporter could not be wrapped: ' + String(e && e.message)); }
+    const focus0 = app.focus.bind(app);
+    app.focus = (opts) => { rec.focus.push({ at: now(), steal: !!(opts && opts.steal) }); return focus0(opts); };
+    for (const m of ['setAsDefaultProtocolClient', 'removeAsDefaultProtocolClient', 'isDefaultProtocolClient']) app[m] = (...a) => { rec.protocol.push({ at: now(), m, scheme: String(a[0]) }); return false; };
+    const PASTE = process.env.P379_PASTE_TEXT || 'p379 paste';
+    for (const m of ['readText', 'readHTML', 'readRTF', 'readFindText', 'readBookmark', 'readImage', 'readBuffer', 'availableFormats', 'has', 'read']) if (typeof clipboard[m] === 'function') clipboard[m] = () => { rec.clip.push({ at: now(), m }); return m === 'readText' ? PASTE : m === 'availableFormats' ? ['text/plain'] : m === 'has' ? false : m === 'readImage' ? electron.nativeImage.createEmpty() : m === 'readBuffer' ? Buffer.alloc(0) : m === 'readBookmark' ? { title: '', url: '' } : ''; };
+    for (const m of ['writeText', 'writeHTML', 'writeRTF', 'writeFindText', 'writeBookmark', 'writeImage', 'writeBuffer', 'write', 'clear']) if (typeof clipboard[m] === 'function') clipboard[m] = () => { rec.clip.push({ at: now(), m }); };
+    const dns = require('node:dns');
+    for (const m of ['lookup', 'resolve', 'resolve4', 'resolve6', 'resolveAny', 'lookupService']) { const f = dns[m]; if (typeof f === 'function') dns[m] = function (...a) { rec.dns.push({ at: now(), m, host: String(a[0]) }); return f.apply(this, a); }; }
+    for (const m of ['lookup', 'resolve', 'resolve4', 'resolve6']) { const f = dns.promises[m]; if (typeof f === 'function') dns.promises[m] = function (...a) { rec.dns.push({ at: now(), m: 'promises.' + m, host: String(a[0]) }); return f.apply(this, a); }; }
+    const net = require('node:net');
+    const connect0 = net.Socket.prototype.connect;
+    net.Socket.prototype.connect = function (...a) {
+      try { const o = Array.isArray(a[0]) ? a[0][0] : a[0] !== null && typeof a[0] === 'object' ? a[0] : { port: a[0], host: a[1] }; if (o && o.path === undefined) rec.net.push({ at: now(), host: String(o.host === undefined ? '' : o.host), port: Number(o.port || 0) }); } catch (e) { rec.errors.push('net ' + String(e && e.message)); }
+      return connect0.apply(this, a);
+    };
+    const http = require('node:http');
+    const add0 = http.Agent.prototype.addRequest;
+    http.Agent.prototype.addRequest = function (req, options) { try { rec.http.push({ at: now(), method: String(req.method), path: String(req.path).split('?')[0], port: Number((options && options.port) || 0) }); } catch (e) { rec.errors.push('http ' + String(e && e.message)); } return add0.call(this, req, options); };
+    const handle0 = ipcMain.handle.bind(ipcMain);
+    ipcMain.handle = (channel, fn) => handle0(channel, async (...a) => {
+      rec.ipc.counts[channel] = (rec.ipc.counts[channel] || 0) + 1;
+      const started = now();
+      const value = await fn(...a);
+      try {
+        const text = JSON.stringify(value === undefined ? null : value) || 'null';
+        if (rec.ipc.bytes + text.length <= 96 * 1048576) { rec.ipc.answers.push({ ch: channel, at: started, done: now(), text }); rec.ipc.bytes += text.length; } else rec.ipc.over = true;
+      } catch (e) { rec.ipc.over = true; }
+      return value;
+    });
+    const file = process.env.P379_COLD_LINK_FILE;
+    delete process.env.P379_COLD_LINK_FILE;
+    if (typeof file === 'string' && file !== '') {
+      let link = null;
+      try { link = fs.readFileSync(file, 'utf8').trim(); } catch (e) { rec.errors.push('the cold link could not be read'); }
+      try { fs.rmSync(file, { force: true }); } catch (e) { rec.errors.push('the cold link file could not be removed'); }
+      if (link) {
+        const emit = (how) => {
+          if (rec.cold !== null || link === null) return;
+          const ev = { defaultPrevented: false, preventDefault() { ev.defaultPrevented = true; } };
+          const listeners = app.listenerCount('open-url');
+          const ready = app.isReady();
+          try { app.emit('open-url', ev, link); } catch (e) { rec.errors.push('open-url threw ' + String(e && e.message)); }
+          rec.cold = { emitted: true, how, readyAtEmit: ready, listeners, prevented: ev.defaultPrevented, at: now() };
+          link = null;
+        };
+        if (app.listenerCount('open-url') > 0) emit('after will-finish-launching');
+        else app.on('will-finish-launching', () => process.nextTick(() => { if (app.listenerCount('open-url') > 0) emit('will-finish-launching'); else rec.cold = { emitted: false, how: 'no open-url listener after will-finish-launching', readyAtEmit: app.isReady(), listeners: 0, prevented: false, at: now() }; }));
+      }
+    }
+  } catch (err) { rec.errors.push('the preload stopped: ' + String(err && err.message || err)); }
+  }
+}
+`;
+
+/**
+ * THE WRAPPER'S LAUNCH LOGGER: run by this file's `claude` wrapper before it
+ * execs the stand-in, it writes one JSON line holding the wrapper's own pid,
+ * its parent's, its folder, its argv and the NAMES of its environment, never a
+ * value, so ST reads the skip flag and the canaries' names from the agent's own
+ * side of the launch.
+ */
+const LAUNCH_LOGGER_TEXT = String.raw`'use strict';
+// probe:p379 (build/p379/probe-p379.mjs). Not Claude Code: a line of what the claude wrapper was launched with.
+const fs = require('node:fs');
+const [, , dir, pid, ppid, ...argv] = process.argv;
+const line = JSON.stringify({ pid: Number(pid), ppid: Number(ppid), cwd: process.cwd(), argv, envNames: Object.keys(process.env).sort(), at: Date.now() });
+fs.appendFileSync(require('node:path').join(dir, 'launch-' + pid + '.jsonl'), line + '\n', { mode: 0o600 });
+`;
+
+// ---------------------------------------------------------------------------
+// The two copies, each over its renderer and its main inspector
+// ---------------------------------------------------------------------------
+
+const INHERITED = Object.fromEntries(
+  [...Object.keys(process.env).filter((n) => /^(?:CLAUDECODE|CLAUDE_|CODEX_|NODE_OPTIONS$|GIT_)/.test(n)), 'TERM_SESSION_ID', 'TERM_PROGRAM', 'NVM_BIN', 'BUN_INSTALL', 'SSH_AUTH_SOCK'].map((n) => [n, undefined])
+);
+const LOAD = "(typeof require === 'function' ? require : process.mainModule.require.bind(process.mainModule))";
+/**
+ * THE INTEGRATOR (2026-12-03): the team section is drawn in the session DOCK,
+ * the right-hand list (build/p379/SPEC.md D16, D17, §5.12), and a fresh
+ * profile draws its sessions ON TOP, where no dock is mounted: the first run
+ * read no dock on either copy (TT `{ owner: null, joiner: null }`). So a copy
+ * whose team is read first moves its sessions to the right through the View
+ * menu's own radio, clicked in main, as a person would.
+ */
+const DOCK_RIGHT = `(() => { const item = ${LOAD}('electron').Menu.getApplicationMenu()?.getMenuItemById('view-sessions-right'); if (!item) return false; item.click(); return true; })()`;
+/**
+ * His sealed releases, opened in his main (the safeStorage layer). Read for
+ * SEC BEFORE RM, because Remove drops the release by design (D25): the first
+ * run read it after RM and found none.
+ */
+const HIS_RELEASE_EXPR = `(() => { const r = ${LOAD}; const fs = r('fs'); const path = r('path'); const { app, safeStorage } = r('electron'); const dir = path.join(app.getPath('userData'), 'gmux', 'sharing', 'released'); let names = []; try { names = fs.readdirSync(dir).filter((n) => n.endsWith('.json')); } catch (e) { return JSON.stringify({ opened: false }); } const out = []; for (const n of names) { try { const o = JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')); const t = safeStorage.decryptString(Buffer.from(String(o.sealed), 'base64')); const P = 'gmux-share-released-v1:'; if (!t.startsWith(P)) continue; out.push(JSON.parse(t.slice(P.length))); } catch (e) { } } return JSON.stringify({ opened: out.length > 0, records: out }); })()`;
+
+async function targetsOf(copy) {
+  let port = 0;
+  try {
+    port = Number(readFileSync(join(copy.profile, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim());
+  } catch {
+    port = 0;
+  }
+  if (!(port > 0)) return [];
+  return (await fetch(`http://127.0.0.1:${String(port)}/json/list`)).json();
+}
+async function attachRenderer(copy, ready, timeoutMs = 150_000) {
+  const started = Date.now();
+  let why = 'no DevToolsActivePort yet';
+  for (;;) {
+    try {
+      const picked = pickRendererTarget(await targetsOf(copy));
+      if (picked.target !== null) {
+        const cdp = await wsConnect(picked.target.webSocketDebuggerUrl);
+        await cdp.call('Runtime.enable');
+        for (let i = 0; i < 200; i += 1) {
+          if ((await cdpEval(cdp, ready, 10_000)) === true) return cdp;
+          await sleep(300);
+        }
+        cdp.close();
+        throw new Error(`the window never armed ${ready}`);
+      }
+      why = picked.why;
+    } catch (err) {
+      why = String(err?.message ?? err);
+    }
+    if (Date.now() - started > timeoutMs) throw new Error(`no app window: ${why}`);
+    await sleep(300);
+  }
+}
+/** The Settings window of a copy, opened from its main window and attached (probe:p3331's way). */
+async function attachSettings(k, timeoutMs = 30_000) {
+  await value(k, 'window.gmux.openSettings().then(() => true)');
+  const started = Date.now();
+  for (;;) {
+    const t = (await targetsOf(k.copy)).find((x) => x.type === 'page' && /\/renderer\/settings\/index\.html/.test(String(x.url)) && typeof x.webSocketDebuggerUrl === 'string');
+    if (t !== undefined) {
+      const cdp = await wsConnect(t.webSocketDebuggerUrl);
+      await cdp.call('Runtime.enable');
+      return cdp;
+    }
+    if (Date.now() - started > timeoutMs) throw new Error('no Settings window');
+    await sleep(300);
+  }
+}
+async function attachInspector(handle) {
+  for (let i = 0; i < 150; i += 1) {
+    const m = /Debugger listening on (ws:\/\/127\.0\.0\.1:\d+\/[0-9a-f-]+)/i.exec(handle.text());
+    if (m !== null) return wsConnect(m[1]);
+    await sleep(200);
+  }
+  throw new Error("main's inspector never appeared");
+}
+/** One expression in a copy's main, through its inspector. */
+async function mev(k, expr, ms = 30_000) {
+  const r = await k.main.call('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true, includeCommandLineAPI: true }, ms);
+  if (r.error || r.result?.exceptionDetails) throw new Error(`main refused: ${J(r.error ?? r.result.exceptionDetails).slice(0, 300)}`);
+  return r.result?.result?.value;
+}
+/** One expression in a window, its answer JSON or an error. */
+async function revOn(cdp, expr, ms = 180_000) {
+  return JSON.parse(await cdpEval(cdp, `(async () => { try { const v = await (${expr}); return JSON.stringify({ ok: true, value: v === undefined ? null : v }); } catch (e) { return JSON.stringify({ ok: false, error: String((e && e.message) || e) }); } })()`, ms));
+}
+const rev = (k, expr, ms) => revOn(k.cdp, expr, ms);
+async function value(k, expr, ms) {
+  const got = await rev(k, expr, ms);
+  if (!got.ok) throw new Error(`the window refused ${expr.slice(0, 80)}: ${got.error}`);
+  return got.value;
+}
+const pocket = (k, method, arg) => rev(k, arg === undefined ? `window.gmux.pocket[${J(method)}]()` : `window.gmux.pocket[${J(method)}](${J(arg)})`);
+const sharing = (k, method, ...args) => rev(k, `window.gmux.sharing[${J(method)}](${args.map((a) => J(a)).join(', ')})`);
+async function status(k) {
+  const got = await pocket(k, 'status');
+  return got.ok ? got.value : null;
+}
+async function waitStatus(k, test, ms) {
+  const started = Date.now();
+  let last = null;
+  for (;;) {
+    last = await status(k);
+    if (last !== null && test(last)) return { ok: true, status: last };
+    if (Date.now() - started >= ms) return { ok: false, status: last };
+    await sleep(300);
+  }
+}
+async function waitFor(test, ms, every = 300) {
+  const started = Date.now();
+  for (;;) {
+    const v = await test();
+    if (v) return v;
+    if (Date.now() - started >= ms) return null;
+    await sleep(every);
+  }
+}
+async function sessions(k) {
+  const got = await rev(k, 'window.gmux.sessions.list().then((l) => l.map((s) => ({ id: s.id, name: s.name, status: s.status, agent: s.agent, projectPath: s.projectPath, cwd: s.cwd, machine: s.machine ? { id: s.machine.id, team: s.machine.shared ? s.machine.shared.team ?? null : null } : null })))');
+  return got.ok ? got.value : [];
+}
+
+/** THE PAGE KIT: a session's terminal found through React's own fibers, its rows, the modals, the toasts, the team and the sheets. */
+const KIT = String.raw`(() => {
+  if (window.__p379k) return true;
+  const isTerm = (c) => c && typeof c === 'object' && c.buffer && typeof c.write === 'function' && typeof c.rows === 'number' && typeof c.cols === 'number';
+  const fiberTerm = (el) => {
+    for (let node = el; node; node = node.parentElement) {
+      const key = Object.keys(node).find((k) => k.startsWith('__reactFiber$'));
+      if (!key) continue;
+      let f = node[key];
+      for (let depth = 0; f && depth < 80; depth += 1, f = f.return) {
+        let h = f.memoizedState, n = 0;
+        while (h && typeof h === 'object' && n < 400) {
+          const ms = h.memoizedState;
+          if (isTerm(ms)) return ms;
+          if (ms && typeof ms === 'object' && 'current' in ms && isTerm(ms.current)) return ms.current;
+          h = h.next; n += 1;
+        }
+        if (f.stateNode && isTerm(f.stateNode.term)) return f.stateNode.term;
+      }
+    }
+    return null;
+  };
+  const seen = (x) => x && x.getBoundingClientRect().width > 0;
+  const xtermFor = (sid) => {
+    const xs = [...document.querySelectorAll('.xterm')].filter(seen);
+    for (const x of xs) { let a = x; while (a && !(a.dataset && a.dataset.sessionId)) a = a.parentElement; if (a && a.dataset.sessionId === sid) return x; }
+    return xs.length === 1 ? xs[0] : null;
+  };
+  const termOf = (sid) => { const x = xtermFor(sid); return x ? fiberTerm(x) : null; };
+  const view = (t, y) => t.buffer.active.getLine(t.buffer.active.viewportY + y);
+  const modal = (title) => [...document.querySelectorAll('.modal, [role="dialog"], dialog')].find((m) => seen(m) && (m.innerText || '').includes(title)) || null;
+  const button = (m, label) => (m ? [...m.querySelectorAll('button')].find((b) => (b.innerText || '').trim() === label) : null) || null;
+  const flat = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+  window.__p379k = {
+    found: (sid) => termOf(sid) !== null,
+    rows: (sid) => { const t = termOf(sid); if (!t) return null; const rows = []; for (let y = 0; y < t.rows; y += 1) { const l = view(t, y); rows.push(l ? l.translateToString(true, 0, t.cols) : ''); } return { rows, cols: t.cols, nrows: t.rows, viewportY: t.buffer.active.viewportY, baseY: t.buffer.active.baseY }; },
+    focus: (sid) => { const t = termOf(sid); if (!t) return false; t.focus(); const a = document.activeElement; return !!a && a.classList.contains('xterm-helper-textarea') && xtermFor(sid) !== null && xtermFor(sid).contains(a); },
+    modal: (title) => { const m = modal(title); if (!m) return null; return { text: m.innerText || '', inputs: [...m.querySelectorAll('input, textarea')].map((i) => ({ value: i.value, readOnly: i.readOnly })), buttons: [...m.querySelectorAll('button')].map((b) => ({ text: (b.innerText || '').trim(), disabled: b.disabled, submit: b.type === 'submit', autofocus: b.autofocus === true })) }; },
+    press: (title, label) => { const b = button(modal(title), label); if (!b || b.disabled) return false; b.click(); return true; },
+    focusIn: (title) => { const m = modal(title); if (!m) return false; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (!m.hasAttribute('tabindex')) m.setAttribute('tabindex', '-1'); m.focus(); return document.activeElement === m; },
+    modes: () => [...document.querySelectorAll('[data-sharing-mode]')].filter(seen).map((b) => ({ mode: b.getAttribute('data-sharing-mode'), on: b.getAttribute('aria-checked') === 'true' || b.classList.contains('on') })),
+    mode: (one) => { const b = [...document.querySelectorAll('[data-sharing-mode]')].find((x) => seen(x) && x.getAttribute('data-sharing-mode') === one); if (!b) return false; b.click(); return true; },
+    folderStep: () => { const s = [...document.querySelectorAll('[data-sharing-step="folder"]')].find(seen); if (!s) return null; const st = s.querySelector('.phone-step-state'); return { done: s.getAttribute('data-done') === 'true', text: flat(st ? st.innerText : '') }; },
+    sheet: (kind) => { const m = [...document.querySelectorAll('[data-sharing-sheet="' + kind + '"]')].find(seen); if (!m) return null; return { face: m.getAttribute('data-setup-face'), title: flat((m.querySelector('.modal-title') || {}).innerText), text: m.innerText || '', rows: [...m.querySelectorAll('[data-setup-row]')].map((r) => ({ id: r.getAttribute('data-setup-row'), state: r.getAttribute('data-state'), text: flat(r.innerText) })), files: [...m.querySelectorAll('[data-rule-file]')].map((f) => f.getAttribute('data-rule-file')), names: [...m.querySelectorAll('[data-rule-name]')].map((n) => n.getAttribute('data-rule-name')), buttons: [...m.querySelectorAll('button')].map((b) => ({ text: (b.innerText || '').trim(), disabled: b.disabled, submit: b.type === 'submit', autofocus: b.autofocus === true, press: b.getAttribute('data-sharing-press') })) }; },
+    pressIn: (kind, press) => { const m = [...document.querySelectorAll('[data-sharing-sheet="' + kind + '"]')].find(seen); const b = m ? m.querySelector('[data-sharing-press="' + press + '"]') : null; if (!b || b.disabled) return false; b.click(); return true; },
+    dismissOthers: (text) => { let n = 0; for (const t of [...document.querySelectorAll('.toast')]) { if (((t.querySelector('.toast-text') || {}).innerText || '').trim() === text) continue; const d = t.querySelector('button.icon-btn[aria-label="Dismiss"]'); if (d) { d.click(); n += 1; } } return n; },
+    toasts: () => [...document.querySelectorAll('.toast')].map((t) => ({ text: ((t.querySelector('.toast-text') || {}).innerText || '').trim(), actions: [...t.querySelectorAll('button.btn-text')].map((b) => (b.innerText || '').trim()) })),
+    toastAction: (text, label) => { const t = [...document.querySelectorAll('.toast')].find((x) => ((x.querySelector('.toast-text') || {}).innerText || '').trim() === text); const b = t ? [...t.querySelectorAll('button.btn-text')].find((x) => (x.innerText || '').trim() === label) : null; if (!b) return false; b.click(); return true; },
+    bodyText: () => document.body.innerText || '',
+    activateTab: (projectId) => { const all = [...document.querySelectorAll('[data-project-id]')].filter((x) => x.getAttribute('data-project-id') === projectId); const tab = all.map((w) => w.querySelector('.ptab')).find(seen); if (tab) { tab.click(); return true; } const row = all.find(seen); if (!row) return false; (row.querySelector('button') || row).click(); return true; },
+    team: () => { const slot = [...document.querySelectorAll('[data-slot="team"]')].find(seen); if (!slot) return null; const mac = slot.querySelector('[data-team-section="mac"]'); const phases = slot.querySelector('[data-team-section="phases"]'); const count = (t) => (t || '').split(/\s+/).filter((w) => w !== '').length; const data = [...slot.querySelectorAll('[data-session-id], [data-team-claim]')].reduce((n, x) => n + count(x.innerText), 0); return { folder: slot.getAttribute('data-team-folder'), words: count(slot.innerText), chrome: count(slot.innerText) - data, mac: mac ? { label: mac.getAttribute('aria-label'), rows: [...mac.querySelectorAll('[data-session-id]')].map((r) => flat((r.querySelector('.srow-name') || r).innerText)), ids: [...mac.querySelectorAll('[data-session-id]')].map((r) => r.getAttribute('data-session-id')), setup: flat((mac.querySelector('[data-team-row="setup"]') || {}).innerText) } : null, phases: phases ? { claims: [...phases.querySelectorAll('[data-team-claim]')].map((c) => ({ key: c.getAttribute('data-team-claim'), text: flat(c.innerText) })), release: flat((phases.querySelector('[data-team-row="release"]') || {}).innerText) } : null }; },
+    strip: (cands) => { const txt = document.body.innerText || ''; for (const s of cands) if (txt.includes(s)) return s; return null; }
+  };
+  return true;
+})()`;
+const kitOn = async (cdp) => {
+  if ((await cdpEval(cdp, KIT, 20_000)) !== true) throw new Error('the page kit did not install');
+};
+const kv = async (k, call, ms) => {
+  await kitOn(k.cdp);
+  return value(k, `window.__p379k.${call}`, ms);
+};
+
+/** Real key events on a copy's window (CDP Input), the way a key reaches xterm's textarea. */
+async function press(k, { key, code, vk, text, modifiers = 0 }) {
+  const base = { key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, modifiers };
+  await k.cdp.call('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', ...base, ...(text ? { text, unmodifiedText: text } : {}) });
+  await k.cdp.call('Input.dispatchKeyEvent', { type: 'keyUp', ...base });
+}
+const keyOf = (ch) => {
+  if (/^[a-z]$/.test(ch)) return { key: ch, code: `Key${ch.toUpperCase()}`, vk: ch.toUpperCase().charCodeAt(0), text: ch };
+  if (/^[0-9]$/.test(ch)) return { key: ch, code: `Digit${ch}`, vk: ch.charCodeAt(0), text: ch };
+  if (ch === ' ') return { key: ' ', code: 'Space', vk: 32, text: ' ' };
+  if (ch === '\r') return { key: 'Enter', code: 'Enter', vk: 13, text: '\r' };
+  return { key: ch, code: '', vk: 0, text: ch };
+};
+async function typeText(k, text, gapMs = 15) {
+  for (const ch of text) {
+    await press(k, keyOf(ch));
+    if (gapMs > 0) await sleep(gapMs);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// tmux, read by this file's own clients with -u, each copy on its own socket
+// ---------------------------------------------------------------------------
+
+const tmuxBins = new Map();
+function tmuxBin(copy) {
+  if (tmuxBins.has(copy.role)) return tmuxBins.get(copy.role);
+  const env = { ...process.env, TMUX_TMPDIR: copy.tmuxTmp };
+  const pid = Number(String(run('tmux', ['-L', copy.socket, 'display-message', '-p', '#{pid}'], { env, timeout: 10_000 }).stdout ?? '').trim());
+  let bin = 'tmux';
+  if (pid > 1) {
+    const command = String(run('/bin/ps', ['-p', String(pid), '-o', 'command='], { timeout: 10_000 }).stdout ?? '').trim();
+    const b = command.split(/\s+/)[0] ?? '';
+    if (b.startsWith('/') && existsSync(b)) bin = b;
+  }
+  if (bin !== 'tmux') tmuxBins.set(copy.role, bin);
+  return bin;
+}
+const tmuxOut = (copy, ...args) => {
+  const r = run(tmuxBin(copy), ['-u', '-L', copy.socket, ...args], { env: { ...process.env, TMUX_TMPDIR: copy.tmuxTmp }, timeout: 10_000 });
+  return r.status === 0 ? String(r.stdout ?? '') : null;
+};
+function tmuxIdOf(copy, sessionId) {
+  for (const line of String(tmuxOut(copy, 'list-sessions', '-F', '#{session_id} #{@gmux-id}') ?? '').split('\n')) {
+    const m = /^(\$\d+) (\S*)$/.exec(line.trim());
+    if (m !== null && m[2] === sessionId) return m[1];
+  }
+  return null;
+}
+/** A pane's visible text as this file's own client reads it, or null. */
+function captureOn(copy, sessionId, extra = []) {
+  const tid = tmuxIdOf(copy, sessionId);
+  if (tid === null) return null;
+  const text = tmuxOut(copy, 'capture-pane', '-p', ...extra, '-t', tid);
+  return text === null ? null : text.replace(/\n$/, '').split('\n');
+}
+const captureOf = (sessionId, extra = []) => captureOn(OWNER, sessionId, extra);
+const paneFormat = (copy, sessionId, format) => {
+  const tid = tmuxIdOf(copy, sessionId);
+  return tid === null ? null : String(tmuxOut(copy, 'display-message', '-p', '-t', tid, format) ?? '').trim();
+};
+
+// ---------------------------------------------------------------------------
+// The stand-ins
+// ---------------------------------------------------------------------------
+
+const hr = () => process.hrtime.bigint();
+function standinOf(sessionId) {
+  const mine = hellos(STANDIN_DIR).filter((h) => h.session === sessionId);
+  mine.sort((a, b) => Number(a.at) - Number(b.at));
+  return mine[mine.length - 1] ?? null;
+}
+const seqs = new Map();
+async function tell(sessionId, ops) {
+  const s = standinOf(sessionId);
+  if (s === null) throw new Error(`no stand-in said hello for ${sessionId}`);
+  const seq = Math.max(seqs.get(s.pid) ?? 0, Number(readState(STANDIN_DIR, s.pid)?.seq ?? 0)) + 1;
+  seqs.set(s.pid, seq);
+  sendOps(STANDIN_DIR, s.pid, seq, ops);
+  if ((await waitFor(() => Number(readState(STANDIN_DIR, s.pid)?.seq ?? 0) >= seq, 5_000, 25)) === null) throw new Error(`the stand-in ${String(s.pid)} never applied seq ${String(seq)}`);
+  return s;
+}
+function logFrom(sessionId, from) {
+  const s = standinOf(sessionId);
+  return s === null ? null : readLog(STANDIN_DIR, s.pid).filter((l) => l.t >= BigInt(from));
+}
+/** The key recorder's reads, from its own log (one log, one recorder in this run). */
+function recorderReads(from = 0n) {
+  let names = [];
+  try {
+    names = readdirSync(STANDIN_DIR).filter((n) => /^rec-\d+\.jsonl$/.test(n));
+  } catch {
+    return null;
+  }
+  if (names.length !== 1) return null;
+  const out = [];
+  for (const line of readFileSync(join(STANDIN_DIR, names[0]), 'utf8').split('\n')) {
+    try {
+      const o = JSON.parse(line);
+      if (typeof o.hex === 'string' && typeof o.t === 'string' && BigInt(o.t) >= BigInt(from)) out.push(o);
+    } catch {
+      /* a line cut by a read racing the append */
+    }
+  }
+  return out;
+}
+const recorderReady = () => {
+  try {
+    const names = readdirSync(STANDIN_DIR).filter((n) => /^rec-\d+\.jsonl$/.test(n));
+    return names.length === 1 && readFileSync(join(STANDIN_DIR, names[0]), 'utf8').includes('"ready":true');
+  } catch {
+    return false;
+  }
+};
+/** Every line the claude wrapper's launch logger wrote. */
+function launches() {
+  const out = [];
+  let names = [];
+  try {
+    names = readdirSync(STANDIN_DIR).filter((n) => /^launch-\d+\.jsonl$/.test(n));
+  } catch {
+    return out;
+  }
+  for (const n of names) {
+    for (const line of readFileSync(join(STANDIN_DIR, n), 'utf8').split('\n')) {
+      try {
+        out.push(JSON.parse(line));
+      } catch {
+        /* empty or cut */
+      }
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// The folder command, run under /bin/sh in a session's folder, as an agent's own shell runs it
+// ---------------------------------------------------------------------------
+
+/**
+ * `<folder>/.tortie-shared/bin/shared <args>` under /bin/sh with a scratch
+ * environment: `{ out, code, ms }`. The stand-in draws screens and has no op
+ * that runs a program, so this file runs the command in the session's folder
+ * as an agent's own shell would (TK, RC, CU, RM); the command is POSIX sh,
+ * reads files and writes one request file, and is the same bytes whoever runs
+ * it (D8).
+ */
+function shared(folder, home, args) {
+  const started = Date.now();
+  return new Promise((resolveRun) => {
+    const child = startChild('/bin/sh', [join(folder, '.tortie-shared', 'bin', 'shared'), ...args], { cwd: folder, env: { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', HOME: home, LANG: 'C', HISTFILE: '/dev/null' }, stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '';
+    child.stdout.on('data', (b) => {
+      out += b.toString('utf8');
+    });
+    child.stderr.on('data', () => undefined);
+    const cut = setTimeout(() => child.kill('SIGKILL'), (COMMAND_WAIT_S * 2 + 10) * 1000);
+    child.on('exit', (code) => {
+      clearTimeout(cut);
+      resolveRun({ out: out.trim(), code: code ?? -1, ms: Date.now() - started });
+    });
+    child.on('error', () => {
+      clearTimeout(cut);
+      resolveRun({ out: '', code: -1, ms: Date.now() - started });
+    });
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Files: the project's repository parts, a tree as sha256s, the hub read by this file's own git
+// ---------------------------------------------------------------------------
+
+const readOr = (path, fallback = null) => {
+  try {
+    return readFileSync(path);
+  } catch {
+    return fallback;
+  }
+};
+/** D2's seven parts of P1's repository, each as text (status without ignored files, as a person sees it). */
+function repoSnapshot(folder) {
+  try {
+    return {
+      status: git(folder, ['status', '--porcelain=v1', '-uall']),
+      refs: git(folder, ['for-each-ref', '--format=%(refname) %(objectname)']),
+      stash: git(folder, ['stash', 'list']),
+      index: sha(git(folder, ['ls-files', '--stage', '-z'])),
+      exclude: sha(readOr(join(folder, '.git', 'info', 'exclude'), Buffer.from('absent'))),
+      config: sha(readOr(join(folder, '.git', 'config'), Buffer.from('absent'))),
+      worktrees: git(folder, ['worktree', 'list', '--porcelain'])
+    };
+  } catch (err) {
+    return { error: String(err?.message ?? err) };
+  }
+}
+/** A folder's files under `root`, path → sha256, links followed only at the top (a materialized link like `state`). */
+function treeShas(root) {
+  const out = {};
+  let top;
+  try {
+    top = realpathSync(root);
+  } catch {
+    return null;
+  }
+  const walk = (dir, rel) => {
+    let names = [];
+    try {
+      names = readdirSync(dir);
+    } catch {
+      return;
+    }
+    for (const n of names) {
+      const p = join(dir, n);
+      const st = lstatSync(p);
+      if (st.isDirectory()) walk(p, rel === '' ? n : `${rel}/${n}`);
+      else if (st.isFile()) out[rel === '' ? n : `${rel}/${n}`] = sha(readFileSync(p));
+    }
+  };
+  walk(top, '');
+  return out;
+}
+/** The hub's tree at its tip, path → sha256, read by this file's own git (plumbing, read only). */
+function hubTree(hubPath, prefix = '') {
+  const tip = git(RUN, [`--git-dir=${hubPath}`, 'rev-parse', '--verify', 'refs/heads/main^{commit}']).trim();
+  const listing = git(RUN, [`--git-dir=${hubPath}`, 'ls-tree', '-r', '-z', tip]);
+  const out = {};
+  for (const entry of listing.split('\0')) {
+    const m = /^(\d+) blob ([0-9a-f]{40})\t(.+)$/.exec(entry);
+    if (m === null || !m[3].startsWith(prefix)) continue;
+    const blob = run('git', [`--git-dir=${hubPath}`, 'cat-file', 'blob', m[2]], { cwd: RUN, env: gitEnv(), encoding: 'buffer' });
+    out[m[3].slice(prefix.length)] = sha(blob.stdout);
+  }
+  return { tip, files: out };
+}
+/** The hub's commit count and whether it is bare. */
+function hubFacts(hubPath) {
+  try {
+    const bare = git(RUN, [`--git-dir=${hubPath}`, 'rev-parse', '--is-bare-repository']).trim() === 'true';
+    const tip = git(RUN, [`--git-dir=${hubPath}`, 'rev-parse', '--verify', 'refs/heads/main^{commit}']).trim();
+    const count = Number(git(RUN, [`--git-dir=${hubPath}`, 'rev-list', '--count', tip]).trim());
+    return { bare, tip, count };
+  } catch (err) {
+    return { bare: false, tip: null, count: 0, why: String(err?.message ?? err).slice(0, 160) };
+  }
+}
+/**
+ * THE HUB'S CLAIMS AT ITS TIP (the probe review, 2026-12-03), read by this
+ * file's own git, plumbing and read only, the blobs in ONE `cat-file --batch`:
+ * `{ tip, claims: key → { member, stage, since } }`, or null when the hub
+ * could not be read. A take is decided by the hub (D4), so the command's own
+ * answer is the client's REPORT and these refs are the TRUTH: TK and RC are
+ * graded on them.
+ */
+export function claimsOfBatch(entries, out) {
+  const claims = {};
+  let at = 0;
+  for (const [oid, key] of entries) {
+    const nl = out.indexOf(10, at);
+    if (nl === -1) return null;
+    const head = out.subarray(at, nl).toString('latin1').split(' ');
+    if (head[0] !== oid || head[1] !== 'blob') return null;
+    const size = Number(head[2]);
+    let body;
+    try {
+      body = JSON.parse(out.subarray(nl + 1, nl + 1 + size).toString('utf8'));
+    } catch {
+      return null;
+    }
+    claims[key] = { member: String(body?.member ?? ''), stage: String(body?.stage ?? ''), since: Number(body?.since) };
+    at = nl + 1 + size + 1;
+  }
+  return claims;
+}
+function hubClaims(hubPath) {
+  return hubClaimsVia(hubPath, run, gitEnv(), RUN);
+}
+/** D2: a folder's own member id, `<folder>/.tortie-shared/me`, 12 lowercase hex, or null. */
+function memberOf(folder) {
+  const b = readOr(join(folder, '.tortie-shared', 'me'));
+  const t = b === null ? '' : b.toString('utf8').trim();
+  return /^[0-9a-f]{12}$/.test(t) ? t : null;
+}
+/** A manifest read from a copy beside its WAL: user_version, the minimum, the shared projects table, every session row's sha. */
+function manifestRead(path) {
+  if (!existsSync(path)) return { read: false, why: 'there is no manifest' };
+  const dir = mkdtempSync(join(tmpdir(), 'p379-manifest-'));
+  try {
+    const copy = join(dir, basename(path));
+    copyFileSync(path, copy);
+    for (const side of ['-wal', '-shm']) if (existsSync(`${path}${side}`)) copyFileSync(`${path}${side}`, `${copy}${side}`);
+    const ask = (sql) => {
+      const r = run('/usr/bin/sqlite3', ['-json', copy, sql], { timeout: 20_000 });
+      if (r.status !== 0) throw new Error(`sqlite3 answered ${String(r.status)}: ${String(r.stderr ?? '').trim().slice(0, 160)}`);
+      return JSON.parse(String(r.stdout ?? '').trim() || '[]');
+    };
+    const version = ask('PRAGMA user_version;')[0]?.user_version ?? null;
+    const minimum = Number(ask("SELECT value FROM meta WHERE key = 'min_compatible_version';")[0]?.value ?? NaN);
+    const table = ask("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'shared_projects';").length === 1;
+    // The columns a migration could lose or rewrite, never the ones a live app moves (a status, a time).
+    const rows = ask('SELECT id, name, agent, argv FROM sessions ORDER BY id;');
+    return { read: true, version, minimum: Number.isFinite(minimum) ? minimum : null, table, sessions: rows.map((row) => ({ id: row.id, sha: sha(J([row.id, row.name, row.agent, row.argv])) })) };
+  } catch (err) {
+    return { read: false, why: String(err?.message ?? err).slice(0, 200) };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+/**
+ * The listening TCP sockets of an app's process tree, as `addr:port` strings, by `lsof` of the run's own pids,
+ * beside the two this file's own instruments opened in it (`instruments`, the ports of `--remote-debugging-port=0`
+ * and `--inspect=0`). THE PROBE REVIEW (2026-12-03): the integrator's run read three listeners at both builds,
+ * 127.0.0.1 each, and two of them were these instruments, so WL compares what is LEFT once they are taken out.
+ */
+function listeningOf(appPid, instruments = []) {
+  if (!(appPid > 1)) return { read: false, listening: [], instruments };
+  const tree = [...treeOf(processTable(), appPid)];
+  const r = run('/usr/sbin/lsof', ['-nP', '-a', '-iTCP', '-sTCP:LISTEN', '-Fn', '-p', tree.join(',')], { timeout: 20_000 });
+  if (r.status !== 0 && String(r.stdout ?? '') === '') return { read: true, listening: [], instruments };
+  const listening = String(r.stdout ?? '')
+    .split('\n')
+    .filter((l) => l.startsWith('n'))
+    .map((l) => l.slice(1).replace(/^\[?::1\]?/, '::1').replace(/^\*/, '*'));
+  return { read: true, listening: [...new Set(listening)].sort(), instruments };
+}
+/** The ports this file's own two instruments opened in a launch: DevTools (DevToolsActivePort) and main's inspector. */
+function instrumentPortsOf(k) {
+  const out = [];
+  try {
+    const p = Number(readFileSync(join(k.copy.profile, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim());
+    if (Number.isInteger(p) && p > 0) out.push(p);
+  } catch {
+    /* no DevTools port read */
+  }
+  const m = /Debugger listening on ws:\/\/127\.0\.0\.1:(\d+)\//i.exec(String(k.handle?.text?.() ?? ''));
+  if (m !== null) out.push(Number(m[1]));
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Launches
+// ---------------------------------------------------------------------------
+
+const shims = new Set();
+const apps = new Set();
+const tailscalePreflights = [];
+const dnsPreflights = [];
+const agentsHeld = [];
+const censusRead = [];
+let resolvedOk = false;
+let hiddenUnresolved = false;
+let agentsRefused = false;
+let watch = null;
+
+export function absoluteScanDirsOf(resolveText) {
+  const src = String(resolveText ?? '');
+  const at0 = src.indexOf('export function extraBinDirsFor(');
+  if (at0 === -1) return null;
+  const end = src.indexOf('\n}\n', at0);
+  return [...new Set([...src.slice(at0, end === -1 ? src.length : end).matchAll(/'(\/[^']*)'/g)].map((m) => m[1]))];
+}
+function shadowCopiesOf(dirs, names) {
+  const copies = [];
+  const unreadableDirs = [];
+  for (const d of dirs) {
+    let list = [];
+    try {
+      list = readdirSync(d);
+    } catch (err) {
+      if (err?.code !== 'ENOENT') unreadableDirs.push(d);
+      continue;
+    }
+    for (const n of names) if (list.includes(n)) copies.push(join(d, n));
+  }
+  return { ok: copies.length === 0 && unreadableDirs.length === 0, copies, unreadable: unreadableDirs };
+}
+
+/** One launch of one copy through the helper, after the preflights, the shadow refusal and the hidden agents. */
+async function launch(copy, label, checkout, body, { namesSocket = false, cold = false, crashes = false } = {}) {
+  const pre = preflightStandin(copy.ts, copy.ts.binPath);
+  tailscalePreflights.push(pre.ok);
+  if (!pre.ok) throw new Error(`the Tailscale preflight refused the launch: ${pre.problems.join('; ')}`);
+  const dnsPre = await copy.dns.preflight(copy.dns.servers);
+  dnsPreflights.push(dnsPre.ok && loopbackOnlyServers(copy.dns.servers));
+  if (!dnsPre.ok) throw new Error(`the DNS preflight refused the launch: ${dnsPre.problems.join('; ')}`);
+  {
+    let text = '';
+    try {
+      text = readFileSync(join(checkout, 'src', 'main', 'tmux', 'resolve.ts'), 'utf8');
+    } catch {
+      text = '';
+    }
+    const scan = absoluteScanDirsOf(text);
+    const s = scan === null ? { ok: false, copies: [], unreadable: ['(extraBinDirsFor not found in the checkout)'] } : shadowCopiesOf([...scan, ...SYSTEM_DIRS], STAND_IN_IDS);
+    if (!s.ok) {
+      agentsRefused = true;
+      throw new Error(`a copy of a stand-in's name sits where the app's scan looks (${J(s)})`);
+    }
+  }
+  const hiddenPre = hiddenAgentsPrecheck({ checkout, prefix: HIDDEN_PREFIX, home: copy.home, userPath: `${LOGIN_PATH}:${APP_PATH}`, standIns: STAND_IN_IDS });
+  if (!hiddenPre.ok) {
+    agentsHeld.push(false);
+    agentsRefused = true;
+    throw new Error(`the hidden agents' precheck refused the launch: ${hiddenPre.said}`);
+  }
+  writeHiddenAgents(copy.profile, HIDDEN_PREFIX, HIDDEN_IDS);
+  const env = withoutDevRenderer({
+    ...INHERITED,
+    HOME: copy.home,
+    ZDOTDIR: copy.home,
+    HISTFILE: '/dev/null',
+    SHELL: '/bin/sh',
+    PATH: APP_PATH,
+    TMPDIR: `${copy.tmp}/`,
+    TMUX_TMPDIR: copy.tmuxTmp,
+    GMUX_TMUX_SOCKET: copy.socket,
+    GMUX_PROBES: '1',
+    GMUX_LOG_FILE: '1',
+    GMUX_SPECSTORY_NO_CLOUD: '1',
+    GMUX_SPECSTORY_HOME: copy.home,
+    GMUX_HARNESS_DIR: HARNESS_DIR,
+    GMUX_TAILSCALE_BIN: copy.ts.binPath,
+    [NAME_SERVERS_VAR]: copy.dns.servers,
+    P379_PASTE_TEXT: PASTE_TEXT,
+    P379_PS_CONTROL: PS_CONTROL,
+    ...(copy.role === 'joiner' ? { GMUX_HARNESS_SHARE_DIAL: `127.0.0.1:${String(joinerRelay.port)}`, GIT_SSL_CAINFO: join(PKI, 'ca.pem'), NODE_OPTIONS: `--require ${PRELOAD}` } : {}),
+    ...(cold ? { P379_COLD_LINK_FILE: COLD_LINK } : {})
+  });
+  const started = Date.now();
+  try {
+    const answer = await withElectron(
+      {
+        label,
+        userDataDir: copy.profile,
+        cwd: checkout,
+        program: 'app',
+        tmuxSocket: namesSocket ? copy.socket : null,
+        args: ['--remote-debugging-port=0', '--inspect=0', '--use-mock-keychain', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling'],
+        env,
+        graceMs: 8_000,
+        ceilingMs: 3_600_000
+      },
+      async (handle) => {
+        shims.add(handle.pid);
+        const k = { copy, label, handle, cdp: null, main: null, settings: null, appPid: 0, crashed: false };
+        try {
+          // The owner's world is made through the session manager's drive (`window.__p293`), as probe:p378's is.
+          const ready =
+            copy.role === 'owner'
+              ? "window.gmux !== undefined && window.gmux.sharing !== undefined && window.gmux.pocket !== undefined && typeof window.__p293 === 'object' && typeof window.__gmuxP95 === 'object'"
+              : "window.gmux !== undefined && window.gmux.sharing !== undefined && window.gmux.pocket !== undefined && typeof window.__gmuxP95 === 'object'";
+          k.cdp = await attachRenderer(copy, ready);
+          k.appPid = handle.appPid();
+          if (k.appPid > 0) apps.add(k.appPid);
+          k.main = await attachInspector(handle);
+          await k.cdp.call('Emulation.setFocusEmulationEnabled', { enabled: true }).catch(() => null);
+          const list = JSON.parse(await cdpEval(k.cdp, AGENTS_LIST_EXPR, 120_000));
+          const held = hiddenAgentsScanVerdict(list, HIDDEN_IDS);
+          const only = standInsOnlyVerdict(list, { standIns: STAND_IN_IDS, under: RUN });
+          (report.readings.agentScans ??= []).push({ label, held: held.said, only: only.said });
+          agentsHeld.push(held.ok && only.ok);
+          if (!held.ok || !only.ok) {
+            agentsRefused = true;
+            throw new Error(`agents:list says an agent other than the stand-ins resolved: ${held.said}; ${only.said}`);
+          }
+          tmuxBins.delete(copy.role);
+          return await body(k);
+        } finally {
+          if (!k.crashed) {
+            k.settings?.close();
+            k.main?.close();
+            k.cdp?.close();
+          }
+        }
+      }
+    );
+    if (namesSocket) {
+      censusRead.push('no change');
+      say(`${label}: the helper read his session names before and after this launch, read only, and saw no change`);
+    }
+    return answer;
+  } catch (err) {
+    const m = String(err?.message ?? err);
+    if (namesSocket && / APPEARED on | WENT from /.test(m)) censusRead.push(m);
+    // A launch whose app this run crashed on purpose (SEC) ends with the app gone; that is no failure of the launch.
+    if (crashes && /exited|crash|signal|SIGSEGV|SIGTRAP|SIGILL|SIGBUS/i.test(m)) return undefined;
+    throw err;
+  } finally {
+    report.timings[`launch ${label}`] = { ms: Date.now() - started, load: load() };
+  }
+}
+
+// ---------------------------------------------------------------------------
+// The owner's recorders, installed through its inspector once it is up
+// ---------------------------------------------------------------------------
+
+const ownerHooks = (p1) => `(() => {
+  const r = ${LOAD};
+  const electron = r('electron');
+  const { app, ipcMain, clipboard, webContents } = electron;
+  if (globalThis.__p379o) return 'already';
+  const rec = (globalThis.__p379o = { ipc: { counts: {}, answers: [], bytes: 0, over: false }, protocol: [], clip: [], git: [], realNow: Date.now });
+  for (const m of ['setAsDefaultProtocolClient', 'removeAsDefaultProtocolClient', 'isDefaultProtocolClient']) app[m] = (...a) => { rec.protocol.push({ at: Date.now(), m, scheme: String(a[0]) }); return false; };
+  for (const m of ['readText', 'readHTML', 'readRTF', 'readFindText', 'readBookmark', 'readImage', 'readBuffer', 'availableFormats', 'has', 'read']) if (typeof clipboard[m] === 'function') clipboard[m] = () => { rec.clip.push({ at: Date.now(), m }); return m === 'readText' ? ${J(PASTE_TEXT)} : m === 'availableFormats' ? ['text/plain'] : m === 'has' ? false : m === 'readImage' ? electron.nativeImage.createEmpty() : m === 'readBuffer' ? Buffer.alloc(0) : m === 'readBookmark' ? { title: '', url: '' } : ''; };
+  for (const m of ['writeText', 'writeHTML', 'writeRTF', 'writeFindText', 'writeBookmark', 'writeImage', 'writeBuffer', 'write', 'clear']) if (typeof clipboard[m] === 'function') clipboard[m] = () => { rec.clip.push({ at: Date.now(), m }); };
+  // WR: every git:changed this main sends for P1, by time.
+  for (const wc of webContents.getAllWebContents()) {
+    const send0 = wc.send.bind(wc);
+    wc.send = (ch, ...a) => { if (ch === 'git:changed' && a[0] === ${J(p1)}) rec.git.push(Date.now()); return send0(ch, ...a); };
+  }
+  const map = ipcMain._invokeHandlers;
+  if (!(map instanceof Map)) return 'no invoke map';
+  const record = (ch, at, v) => { try { const text = JSON.stringify(v === undefined ? null : v) || 'null'; if (rec.ipc.bytes + text.length <= 96 * 1048576) { rec.ipc.answers.push({ ch, at, done: Date.now(), text }); rec.ipc.bytes += text.length; } else rec.ipc.over = true; } catch (x) { rec.ipc.over = true; } };
+  for (const [ch, fn] of [...map.entries()]) {
+    map.set(ch, (e, ...a) => {
+      rec.ipc.counts[ch] = (rec.ipc.counts[ch] || 0) + 1;
+      const at = Date.now();
+      const out = fn(e, ...a);
+      Promise.resolve(out).then((v) => record(ch, at, v), () => undefined);
+      return out;
+    });
+  }
+  return 'ok ' + String(map.size);
+})()`;
+const ownerCounts = async (o) => JSON.parse(await mev(o, 'JSON.stringify(globalThis.__p379o ? globalThis.__p379o.ipc.counts : null)'));
+const joinerRec = async (j) => JSON.parse(await mev(j, 'JSON.stringify(globalThis.__p379j ? { cold: globalThis.__p379j.cold, crash: globalThis.__p379j.crash, focus: globalThis.__p379j.focus, dns: globalThis.__p379j.dns, net: globalThis.__p379j.net, http: globalThis.__p379j.http, protocol: globalThis.__p379j.protocol, errors: globalThis.__p379j.errors, counts: globalThis.__p379j.ipc.counts, over: globalThis.__p379j.ipc.over } : null)'));
+/** The second Mac's presses, from its own invoke recorder: Join, Start, the two Accepts and You give's Allow. */
+const pressesOf = (counts) => (counts === null ? null : { join: counts['sharing:join'] ?? 0, start: counts['sharing:start'] ?? 0, acceptRules: counts['sharing:acceptRules'] ?? 0, acceptKeys: counts['sharing:acceptKeys'] ?? 0, give: counts['sharing:confirmGive'] ?? 0 });
+
+// ---------------------------------------------------------------------------
+// The sealed files, read in their own mains and answered without a secret
+// ---------------------------------------------------------------------------
+
+/** The owner's pocket store: devices and invites with their scopes and routes, no secret. */
+const STORE_EXPR = `(() => {
+  const r = ${LOAD}; const fs = r('fs'); const path = r('path'); const crypto = r('crypto'); const { app, safeStorage } = r('electron');
+  const file = path.join(app.getPath('userData'), 'gmux', 'pocket.json');
+  const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const text = safeStorage.decryptString(Buffer.from(String(raw.sealed), 'base64'));
+  const PREFIX = 'gmux-pocket-store-v1:';
+  if (!text.startsWith(PREFIX)) return JSON.stringify({ read: false });
+  const store = JSON.parse(text.slice(PREFIX.length));
+  const row = (p) => ({ id: p.id, scope: p.scope === undefined ? undefined : { ...p.scope } });
+  return JSON.stringify({ read: true, phones: (store.phones || []).map(row), scopedPhones: (store.scopedPhones || []).map(row), invites: (store.invites || []).map((i) => ({ id: i.id, project: i.project, routes: i.routes, end: i.end })) });
+})()`;
+async function ownerStore(o) {
+  try {
+    return JSON.parse(await mev(o, STORE_EXPR));
+  } catch (err) {
+    return { read: false, why: String(err?.message ?? err) };
+  }
+}
+/** The record file's bytes, by sha256, read here (the probe's own read of a scratch profile). */
+const recordSha = () => {
+  const b = readOr(join(OWNER.profile, 'gmux', 'config-confirmations.json'));
+  return b === null ? null : sha(b);
+};
+
+// ---------------------------------------------------------------------------
+// The phone (node-phone), and this file's Sessions joiner
+// ---------------------------------------------------------------------------
+
+let A = null;
+let SJ = null;
+async function pairPhone(k, label) {
+  const offered = await pocket(k, 'beginPairing');
+  if (!offered.ok) return { ok: false, why: offered.error.slice(0, 200) };
+  const read = phoneLib.readOffer(offered.value.payload);
+  if (!read.ok) return { ok: false, why: `the code does not read the phone's way: ${read.why}` };
+  const phone = phoneLib.makePhone(label, read.offer.dx);
+  const door = { get port() { return forwarderPort(); }, name: read.offer.host, publicPort: read.offer.port, pin: read.offer.fp };
+  const paired = await phoneLib.pairThrough(door, read.offer, phone, {
+    tries: 20,
+    everyMs: 500,
+    between: async () => {
+      const sheet = await pocket(k, 'pairingState');
+      if (sheet.ok && sheet.value.state === 'presented') await pocket(k, 'allowPhone', { linesRead: sheet.value.lines, hashRead: sheet.value.hash });
+    }
+  });
+  await pocket(k, 'cancelPairing');
+  if (!paired.ok) return { ok: false, why: `pairing answered ${J(paired.words)} (${paired.why})` };
+  const first = await phoneLib.signedGet(phone, door, '/v1/blocked');
+  return { ok: first.status === 200, why: first.status === 200 ? '' : `the first read answered ${String(first.status)}`, phone, door, fp: read.offer.fp };
+}
+async function ask(P, method, target, body) {
+  const r = method === 'GET' ? await phoneLib.signedGet(P.phone, P.door, target) : await phoneLib.signedPost(P.phone, P.door, target, body);
+  const out = { status: r.status, body: typeof r.body === 'string' ? r.body : r.body === null || r.body === undefined ? '' : String(r.body) };
+  if (typeof r.error === 'string' && r.error !== '') out.error = r.error;
+  return out;
+}
+const readTargets = (ids) => [
+  ['blocked', '/v1/blocked'],
+  ['sessions', '/v1/sessions'],
+  ['sessions all', '/v1/sessions?show=all&group=project&sort=recent'],
+  ['sessions agent=claude', '/v1/sessions?show=all&group=project&sort=recent&agent=claude'],
+  ['session shell', `/v1/session?id=${encodeURIComponent(ids.shell)}`]
+];
+async function phoneReads(ids) {
+  const reads = {};
+  for (const [key, target] of readTargets(ids)) reads[key] = await ask(A, 'GET', target, null);
+  return reads;
+}
+async function phoneAnswers(ids) {
+  const reads = await phoneReads(ids);
+  const scr = await phoneLib.screenRead(A.phone, A.door, ids.shell);
+  const capture = captureOf(ids.shell);
+  const screen = { status: scr.status, rows: rowsOfScreen(scr.answer?.screen?.lines), capture };
+  const write = phoneLib.freshWriteId();
+  const kk = await phoneLib.sendKeys(A.phone, A.door, ids.shell, [{ t: KEYS_TEXT }], { turn: scr.answer?.screen?.turn ?? FIXTURE_Q, dialog: scr.answer?.screen?.dialog ?? null, write });
+  const outcome = parsedOrNull(kk.body)?.outcome ?? null;
+  await sleep(800);
+  const after = captureOf(ids.shell);
+  const keys = { status: kk.status, outcome, body: typeof kk.body === 'string' ? kk.body : '', write, captureHas: after === null ? null : after.join('\n').includes(KEYS_TEXT) };
+  const tid = tmuxIdOf(OWNER, ids.shell);
+  if (tid !== null) tmuxOut(OWNER, 'send-keys', '-t', tid, 'C-u');
+  const unknown = {};
+  for (const [key, method, target, body] of UNKNOWN_ENTRIES) unknown[key] = await ask(A, method, target, body);
+  return { reads, screen, keys, unknown };
+}
+/** The Sessions joiner joins a link through its own relay: `{ ok, why, phone, door }`. */
+async function sessionsJoin(link) {
+  const phone = phoneLib.makePhone(LABEL_SESSIONS, link.dx);
+  const door = { port: sessionsRelay.port, name: link.host, publicPort: link.port, pin: link.fp };
+  const answer = await phoneLib.present(door, sealShare(link.ps, keysOfPhone(phone)));
+  const word = phoneLib.pairAnswerOf(answer);
+  if (word.state !== 'allowed') return { ok: false, state: word.state, why: `the link answered ${String(word.state)}` };
+  const adopted = phoneLib.adoptCertificate(phone, word.cert);
+  return { ok: adopted.ok === true, state: word.state, certKey: adopted.ok === true, phone, door };
+}
+/** The Sessions joiner's reads and its keys write at Read, the recorder's bytes beside it. */
+async function sessionsAnswers(ids) {
+  const reads = {};
+  reads['sessions'] = await ask(SJ, 'GET', '/v1/sessions', null);
+  reads['session std'] = await ask(SJ, 'GET', `/v1/session?id=${encodeURIComponent(ids.std)}`, null);
+  const from = hr();
+  const keysAtRead = await ask(SJ, 'POST', '/v1/keys', { dialog: null, keys: [{ t: 'p379sj' }], session: ids.rec, turn: FIXTURE_Q, write: FIXTURE_W });
+  await sleep(800);
+  const rec = recorderReads(from);
+  const names = (parsedOrNull(reads['sessions'].body)?.rows ?? []).map((r) => r.name).sort();
+  return { reads, keysAtRead: { status: keysAtRead.status, body: keysAtRead.body }, recorderBytes: rec === null ? null : rec.reduce((n, o) => n + o.hex.length / 2, 0), names };
+}
+
+// ---------------------------------------------------------------------------
+// The world
+// ---------------------------------------------------------------------------
+
+const ids = {};
+let folder = null;
+async function agentSession(k, name, cwd) {
+  const got = await rev(k, `window.gmux.sessions.create(${J({ name, projectPath: P1 === cwd || cwd.startsWith(`${P1}/`) ? P1 : P2, cwd, agent: 'claude' })}).then((s) => s.id)`);
+  if (!got.ok || typeof got.value !== 'string') throw new Error(`${name} was not created: ${J(got)}`);
+  return got.value;
+}
+/** Every session of the world listed and IDLE over two reads 1.5 s apart (probe:p377's). */
+async function settled(k, list, ms = 90_000) {
+  let last = null;
+  const started = Date.now();
+  while (Date.now() - started < ms) {
+    const rows = (await sessions(k)).filter((s) => list.includes(s.id));
+    const now = list.map((id) => rows.find((s) => s.id === id)?.status ?? 'missing');
+    const idle = list.every((id, i) => (id === ids.rec ? ['idle', 'running'].includes(now[i]) : now[i] === 'idle'));
+    if (idle && last !== null && J(now) === J(last)) return true;
+    last = idle ? now : null;
+    await sleep(1_500);
+  }
+  return false;
+}
+async function phonePoint(k, atWhat) {
+  if (!(await settled(k, Object.values(ids)))) return null;
+  return { at: atWhat, reads: await phoneReads(ids) };
+}
+/** A project's id in a window's own state, by its folder. */
+async function projectIdOf(k, path) {
+  const st = await value(k, 'window.__gmuxP95.state()');
+  return st.projects.find((p) => p.path === path)?.id ?? null;
+}
+
+// ---------------------------------------------------------------------------
+// The run
+// ---------------------------------------------------------------------------
+
+const linkSecrets = [];
+let linkO = null;
+let paReading = null;
+let paPartial = null;
+let paBridge = null;
+let paManifest = null;
+let h0Reads = null;
+const points = [];
+let joinedDevice = null;
+let joinedLabel = null;
+let joinId = null;
+let orchId = null;
+let pjListening = null;
+let wrBefore;
+let wrAfter;
+const sec = { ipc: { owner: null, joiner: null }, ps: null, tmux: null, dump: null, sealed: { owner: null, joiner: null }, logs: null, manifests: null, ownerFirstProtocol: null, deviceKeys: null };
+let standinsEnded = { ended: [], left: [] };
+const HUB_ID = () => hubIdOf(P1);
+const hubPath = () => join(OWNER.profile, 'gmux', 'sharing', 'hubs', `${HUB_ID()}.git`);
+
+/** WR: N takes on his Mac's own folder, each a hub move, and the refreshes his main sent for P1 after each. */
+async function refreshesPerMove(o, prefix) {
+  let moves = 0;
+  let refreshes = 0;
+  for (let i = 0; i < WR_MOVES; i += 1) {
+    const before = hubFacts(hubPath()).tip;
+    const n0 = Number(await mev(o, 'globalThis.__p379o ? globalThis.__p379o.git.length : -1'));
+    await shared(P1, OWNER.home, ['take', `${prefix}-${String(i)}`]);
+    await sleep(2_500);
+    const n1 = Number(await mev(o, 'globalThis.__p379o ? globalThis.__p379o.git.length : -1'));
+    if (hubFacts(hubPath()).tip !== before) moves += 1;
+    if (n0 >= 0 && n1 >= n0) refreshes += n1 - n0;
+  }
+  return { moves, refreshes, perMove: moves === 0 ? null : refreshes / moves };
+}
+
+try {
+  rmSync(RUN, { recursive: true, force: true });
+  mkdirSync(RUN, { recursive: true });
+  for (const dir of [OWNER.home, JOINER.home, OWNER.profile, JOINER.profile, P2, BIN, NODE_BIN, STANDIN_DIR, GIT_HOME]) mkdirSync(dir, { recursive: true });
+  writeFileSync(join(GIT_HOME, '.gitconfig'), '', { mode: 0o600 });
+  symlinkSync(process.execPath, join(NODE_BIN, 'node'));
+  writeFileSync(join(P2, 'README.md'), '# Phase 379, folder two\n');
+  writeFileSync(PRELOAD, PRELOAD_TEXT, { mode: 0o600 });
+  writeFileSync(LAUNCH_LOGGER, LAUNCH_LOGGER_TEXT, { mode: 0o600 });
+  // THE CODE: the run's own certificate, repository and server; P1 a clone whose origin is the https URL.
+  makePki();
+  const servedHead = makeServedRepository();
+  await serveCode();
+  await gitServed(RUN, ['clone', '-q', SERVED_URL, P1]);
+  mkdirSync(REC_DIR, { recursive: true });
+  report.printed.served = { url: SERVED_URL, head: servedHead };
+  const p318 = writeWrappers({ dir: RUN, bin: BIN, standinDir: STANDIN_DIR });
+  // THE CLAUDE WRAPPER: p318's, with the launch logger, the settings link and the recorder for the rec folder.
+  writeFileSync(
+    join(BIN, 'claude'),
+    [
+      '#!/bin/bash',
+      '# probe:p379. Not Claude Code: build/p318/stand-in.mjs (or, in the rec folder, build/p337/key-recorder.mjs) under the bare name.',
+      'for a in "$@"; do case "$a" in --version|-v|-V|--help|-h) exec -a claude /bin/bash ' + J(p318.runner) + ' claude "$@" ;; esac; done',
+      `${J(process.execPath)} ${J(LAUNCH_LOGGER)} ${J(STANDIN_DIR)} "$$" "$PPID" "$@"`,
+      `if [ "$(/bin/pwd -P)" = ${J(realpathSync(REC_DIR))} ]; then`,
+      `  exec -a claude ${J(process.execPath)} ${J(join(ROOT, 'build', 'p337', 'key-recorder.mjs'))} ${J(STANDIN_DIR)}/rec-$$.jsonl paste --label=p379rec --life=3600`,
+      'fi',
+      'args=()',
+      'while [ $# -gt 0 ]; do',
+      '  case "$1" in',
+      `    --settings) if [ -n "$2" ]; then l=${J(STANDIN_DIR)}/settings-$$-\${#args[@]}.json; ln -sf "$2" "$l"; args+=("--settings" "$l"); shift 2; continue; fi ;;`,
+      `    --settings=*) l=${J(STANDIN_DIR)}/settings-$$-\${#args[@]}.json; ln -sf "\${1#--settings=}" "$l"; args+=("--settings=$l"); shift; continue ;;`,
+      '  esac',
+      '  args+=("$1"); shift',
+      'done',
+      `exec -a claude /bin/bash ${J(p318.runner)} claude "\${args[@]}"`,
+      ''
+    ].join('\n'),
+    'utf8'
+  );
+  chmodSync(join(BIN, 'claude'), 0o755);
+  for (const copy of [OWNER, JOINER]) {
+    const base = `export PATH="${LOGIN_PATH}"\nexport HISTFILE=/dev/null\nPS1='p379 $ '\n`;
+    // The canaries live on the OWNER alone, in every file a login shell reads (D24 reads them through the login shell).
+    const canaries = copy.role === 'owner' ? KEY_NAMES.map((n) => `export ${n}=${CANARY_VALUES[n]}\n`).join('') : '';
+    for (const f of DOTFILES) writeFileSync(join(copy.home, f), `${base}${canaries}`, { mode: 0o600 });
+    writeFileSync(join(copy.home, '.hushlogin'), '');
+  }
+  // THE PRECONDITION: claude and codex resolve to this run's wrappers and no hidden row's binary resolves.
+  {
+    const askShell = (copy, bare) => {
+      const env = { ...process.env, HOME: copy.home, ZDOTDIR: copy.home, HISTFILE: '/dev/null', SHELL: '/bin/sh', PATH: APP_PATH };
+      for (const name of Object.keys(INHERITED)) delete env[name];
+      return String(run('/bin/sh', ['-lc', `command -v ${bare} || true`], { env }).stdout ?? '').trim().split('\n').pop() ?? '';
+    };
+    const resolved = { owner: askShell(OWNER, 'claude'), joiner: askShell(JOINER, 'claude'), codex: askShell(OWNER, 'codex') };
+    const hidden = Object.fromEntries(HIDDEN_BINS.map((b) => [b, askShell(OWNER, b)]));
+    const runner = readFileSync(p318.runner, 'utf8');
+    resolvedOk = resolved.owner === join(BIN, 'claude') && resolved.joiner === join(BIN, 'claude') && resolved.codex === join(BIN, 'codex') && runner.includes(STANDIN_PATH);
+    hiddenUnresolved = Object.values(hidden).every((where) => where === '');
+    report.readings.resolves = { resolved, hidden };
+    if (!resolvedOk || !hiddenUnresolved) {
+      agentsRefused = true;
+      throw new Error(`the scratch login shells resolve ${J(resolved)} and the hidden ${J(hidden)}: nothing is launched`);
+    }
+  }
+  OWNER.ts = makeStandin({ dir: join(RUN, 'ts-owner'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${OWNER_NAME}.`, servedPorts: [8443] } });
+  JOINER.ts = makeStandin({ dir: join(RUN, 'ts-joiner'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINER_NAME}.` } });
+  OWNER.dns = await makeDnsStandin({ name: OWNER_NAME, mode: 'record' });
+  JOINER.dns = await makeDnsStandin({ name: JOINER_NAME, mode: 'record' });
+  await joinerRelay.listen();
+  await sessionsRelay.listen();
+  watch = watchForRealTailscale({ roots: () => [...shims, ...apps].filter((p) => p > 0), everyMs: 1_000 });
+  say(`measuring ${ROOT} beside the parent ${resolve(PARENT)}; sockets ${OWNER.socket} and ${JOINER.socket}; load ${load()}`);
+
+  // ======================================================================
+  // PA: the parent as owner.
+  // ======================================================================
+  await launch(OWNER, 'p379-parent-pa', resolve(PARENT), async (k) => {
+    await pocket(k, 'setDoor', { on: true });
+    const listening = await waitStatus(k, (s) => s.confirmable === true && s.state !== 'opening' && (s.confirmLines ?? []).some((l) => l.includes(`https://${OWNER_NAME}:${String(PUBLIC_PORT)}`)), 60_000);
+    if (!listening.ok) throw new Error(`the parent's door never offered its lines on ${String(PUBLIC_PORT)}: ${J({ state: listening.status?.state, refusal: listening.status?.refusal })}`);
+    await pocket(k, 'confirmDoor', { linesRead: listening.status.confirmLines, hashRead: listening.status.confirmHash });
+    const pairable = await waitStatus(k, (s) => s.confirmState === 'confirmed' && s.state === 'listening' && (s.pairable === true || s.pairable === undefined), 90_000);
+    if (!pairable.ok) throw new Error(`the parent's door never listened: ${J({ state: pairable.status?.state, pairable: pairable.status?.pairable })}`);
+    A = await pairPhone(k, LABEL_PHONE);
+    if (!A.ok) throw new Error(`the phone did not pair with the parent: ${A.why}`);
+    for (const p of [P1, P2]) await rev(k, `window.__p293.addProject(${J(p)})`);
+    ids.std = await agentSession(k, NAMES.std, P1);
+    ids.rec = await agentSession(k, NAMES.rec, REC_DIR);
+    ids.two = await agentSession(k, NAMES.two, P2);
+    const shellMade = await rev(k, `window.__p293.createSession(${J({ path: P1, name: NAMES.shell })})`);
+    if (!shellMade.ok || typeof shellMade.value !== 'string') throw new Error(`the shell was not created: ${J(shellMade)}`);
+    ids.shell = shellMade.value;
+    const hellosRead = {
+      std: (await waitFor(() => standinOf(ids.std), 60_000, 250)) !== null,
+      two: (await waitFor(() => standinOf(ids.two), 60_000, 250)) !== null,
+      rec: (await waitFor(() => (recorderReady() ? true : null), 60_000, 250)) === true
+    };
+    folder = (await sessions(k)).find((s) => s.id === ids.std)?.projectPath ?? null;
+    report.printed.world = { ...ids, folder };
+    if (!(await settled(k, Object.values(ids)))) throw new Error('the sessions never settled');
+    // THE PARENT IS THE PARENT: its window has the sharing bridge (Phase 378) and not Orchestrator's `team`.
+    const bridge = await rev(k, "window.gmux !== undefined && window.gmux.sharing !== undefined && typeof window.gmux.sharing.team === 'function'");
+    paBridge = bridge.ok && typeof bridge.value === 'boolean' ? bridge.value : null;
+    paReading = await phoneAnswers(ids);
+    // THE SESSIONS SHARE, through the parent's own channels, and this file's node joiner.
+    const made = await sharing(k, 'proposeShare', folder);
+    const draft = made.ok ? made.value : null;
+    const res = draft === null || draft.refusal ? { ok: false } : await sharing(k, 'confirmShare', { draft: draft.draft, linesRead: [...(draft.details ?? []), draft.line], hashRead: draft.hash });
+    const l = res.ok && typeof res.value?.link === 'string' ? joinLinkOf(res.value.link) : null;
+    let sessionsShare = null;
+    if (l?.ok) {
+      linkSecrets.push(linkSecretForms(l.ps));
+      const joined = await sessionsJoin(l);
+      if (joined.ok) {
+        SJ = { phone: joined.phone, door: joined.door };
+        const answers = await sessionsAnswers(ids);
+        sessionsShare = { joined: joined.state, certKey: joined.certKey, ...answers };
+      } else sessionsShare = { joined: joined.state ?? 'refused', certKey: false };
+    }
+    paPartial = { paired: A.ok, ids: { ...ids }, hellos: hellosRead, orchestratorBridge: paBridge, ...paReading, sessionsShare };
+  });
+  // The parent's manifest, read from a copy once the app is gone, and PA graded once, with it.
+  paManifest = manifestRead(join(OWNER.profile, 'gmux', 'manifest.db'));
+  arm('PA', paPartial === null ? null : { ...paPartial, manifest: paManifest });
+
+  // ======================================================================
+  // The JOINER at the PARENT, alone: its listening sockets (WL's parent half).
+  // ======================================================================
+  if (on('WL')) {
+    await launch(JOINER, 'p379-parent-joiner', resolve(PARENT), async (k) => {
+      await sleep(3_000);
+      pjListening = listeningOf(k.appPid, instrumentPortsOf(k));
+    }).catch((err) => {
+      pjListening = { read: false, listening: [], why: String(err?.message ?? err) };
+    });
+  }
+
+  // ======================================================================
+  // HEAD as owner (launch 3): H0, OS, his first rule and WR's first half.
+  // ======================================================================
+  await launch(OWNER, 'p379-head-owner', ROOT, async (o) => {
+    const atLaunch = await waitStatus(o, (s) => s.confirmState === 'confirmed' && s.state === 'listening', 90_000);
+    report.printed.ownerHooks = await mev(o, ownerHooks(P1));
+    if (!(await settled(o, Object.values(ids)))) throw new Error('the sessions never settled at HEAD');
+    const answers = await phoneAnswers(ids);
+    h0Reads = answers.reads;
+    const sjAnswers = SJ === null ? null : await sessionsAnswers(ids);
+    const h0Manifest = manifestRead(join(OWNER.profile, 'gmux', 'manifest.db'));
+    arm('H0', {
+      presses: 0,
+      atLaunch: atLaunch.status === null ? null : { confirmState: atLaunch.status.confirmState, state: atLaunch.status.state },
+      ...answers,
+      sessionsShare: sjAnswers,
+      manifest: h0Manifest,
+      parent: paReading === null ? null : { orchestratorBridge: paBridge, reads: paReading.reads, unknown: paReading.unknown, keys: { body: paReading.keys.body, write: paReading.keys.write }, sessionsShare: paPartial?.sessionsShare ?? null, manifest: paManifest }
+    });
+
+    // ------------------------------------------------------------------ OS
+    let pressedAt = 0;
+    await armSafely('OS', async () => {
+      const before = await status(o);
+      const recordBefore = recordSha();
+      const repoBefore = repoSnapshot(P1);
+      // The share sheet shares the project in front: P1's tab first.
+      const p1Tab = await projectIdOf(o, P1);
+      if (p1Tab !== null) await kv(o, `activateTab(${J(p1Tab)})`).catch(() => false);
+      await sleep(600);
+      const menu = await mev(o, `(() => { const { Menu } = ${LOAD}('electron'); const top = Menu.getApplicationMenu(); const find = (items) => { for (const i of items) { if (String(i.label).startsWith('Share Project')) return i; if (i.submenu) { const x = find(i.submenu.items); if (x) return x; } } return null; }; const item = top ? find(top.items) : null; if (!item || item.enabled === false) return false; item.click(); return true; })()`);
+      const sheetTitle = `Share ${PROJECT_NAME}`;
+      await waitFor(async () => kv(o, `modal(${J(sheetTitle)})`).catch(() => null), 15_000, 300);
+      const modes = await kv(o, 'modes()').catch(() => []);
+      await kv(o, "mode('orchestrator')").catch(() => false);
+      await sleep(800);
+      const modesAfter = await kv(o, 'modes()').catch(() => []);
+      const lineIn = (text) => String(text ?? '').split('\n').map((x) => x.trim()).find((x) => x.startsWith('Lets the first Mac that opens your link')) ?? null;
+      const confirmsBefore = (await ownerCounts(o))?.['sharing:confirmShare'] ?? 0;
+      await kv(o, `focusIn(${J(sheetTitle)})`).catch(() => null);
+      await press(o, keyOf('\r'));
+      await sleep(800);
+      const confirmsAfterReturn = (await ownerCounts(o))?.['sharing:confirmShare'] ?? 0;
+      await waitFor(async () => {
+        const m = await kv(o, `modal(${J(sheetTitle)})`).catch(() => null);
+        return m !== null && m.buttons.some((b) => b.text === 'Make link' && !b.disabled) ? true : null;
+      }, 15_000, 250);
+      const sheetBefore = await kv(o, `modal(${J(sheetTitle)})`).catch(() => null);
+      pressedAt = Date.now();
+      await kv(o, `press(${J(sheetTitle)}, 'Make link')`).catch(() => false);
+      const sheetAfter = await waitFor(async () => {
+        const m = await kv(o, `modal(${J(sheetTitle)})`).catch(() => null);
+        return m !== null && m.inputs.some((i) => String(i.value).startsWith('tortie://')) ? m : null;
+      }, 30_000, 300);
+      const linkText = sheetAfter?.inputs.find((i) => String(i.value).startsWith('tortie://'))?.value ?? null;
+      const confirmsAfterPress = (await ownerCounts(o))?.['sharing:confirmShare'] ?? 0;
+      const folderRow = await waitFor(async () => {
+        const f = await kv(o, 'folderStep()').catch(() => null);
+        return f !== null && f.done ? f : null;
+      }, 30_000, 300);
+      const parsed = linkText === null ? null : joinLinkOf(linkText);
+      if (parsed?.ok) {
+        linkO = { text: linkText, ...parsed };
+        linkSecrets.push(linkSecretForms(parsed.ps));
+      }
+      await sleep(1_500);
+      const after = await status(o);
+      const store = await ownerStore(o);
+      const invite = store.read ? (store.invites ?? []).find((i) => i.project === folder && J([...(i.routes ?? [])].sort()) === J(ORCH_ROUTES)) ?? (store.invites ?? [])[0] ?? null : null;
+      const expectLine = invite === null ? null : shareLineOf(PROJECT_NAME, folder, invite.end, true);
+      const hub = hubFacts(hubPath());
+      const marker = readOr(join(P1, '.tortie-shared', '.tortie'));
+      const repoAfter = repoSnapshot(P1);
+      arm('OS', {
+        menuItem: menu === true,
+        modes: modes.map((m) => m.mode).sort(),
+        modeOn: modesAfter.find((m) => m.on)?.mode ?? null,
+        expectLine,
+        line: lineIn(sheetBefore?.text ?? sheetAfter?.text),
+        after: sheetAfter === null ? null : { copy: sheetAfter.buttons.some((b) => b.text === 'Copy'), done: sheetAfter.buttons.some((b) => b.text === 'Done'), words: wordsOf(sheetAfter.text) },
+        returnMadeLink: confirmsAfterReturn !== confirmsBefore,
+        confirmCounterLive: confirmsAfterPress > confirmsBefore,
+        link: parsed === null ? null : { ok: parsed.ok, why: parsed.why, keys: parsed.keys, mode: parsed.mode, host: parsed.host, port: parsed.port, name: parsed.name, from: parsed.from, end: parsed.end, fpIsDoor: parsed.fp === A.fp, sha: sha(String(linkText)) },
+        folderRow: folderRow?.text ?? null,
+        inviteRoutes: invite === null ? null : [...(invite.routes ?? [])].sort(),
+        door: { before: before === null ? null : { confirmState: before.confirmState, state: before.state, hash: before.confirmHash }, after: after === null ? null : { confirmState: after.confirmState, state: after.state, hash: after.confirmHash }, recordMoved: recordBefore !== null && recordBefore !== recordSha() },
+        hub,
+        folder: { gitignore: readOr(join(P1, '.tortie-shared', '.gitignore'), Buffer.from(''))?.toString('utf8'), markerNamesShare: marker !== null && marker.toString('utf8').includes(HUB_ID()) },
+        repo: { before: repoBefore, after: repoAfter }
+      });
+      await kv(o, `press(${J(sheetTitle)}, 'Done')`).catch(() => false);
+    });
+    if (on('PH')) {
+      const p = await phonePoint(o, 'OS');
+      if (p !== null) points.push(p);
+    }
+    if (linkO === null) throw new Error('no Orchestrator link was made, so no Mac can join: every arm after OS is UNREADABLE');
+    // HIS RULES: one file in his rules folder, snapshotted into the hub once it holds still (D6).
+    mkdirSync(join(P1, '.tortie-shared', 'rules'), { recursive: true });
+    writeFileSync(join(P1, '.tortie-shared', 'rules', 'plan.md'), 'p379 rule, the first version\n');
+    await waitFor(() => {
+      try {
+        return Object.keys(hubTree(hubPath(), 'rules/').files).includes('plan.md') ? true : null;
+      } catch {
+        return null;
+      }
+    }, 30_000, 1_000);
+    // WR, its first half: in the launch that made the folder, whose project watch was planned before it existed (D16).
+    if (on('WR')) wrBefore = await refreshesPerMove(o, 'wr-b').catch(() => undefined);
+    // This launch's own count of protocol-client calls, which RUN adds to the others.
+    sec.ownerFirstProtocol = Number(await mev(o, 'globalThis.__p379o ? globalThis.__p379o.protocol.length : -1').catch(() => -1));
+  });
+
+  // ======================================================================
+  // The OWNER relaunched at HEAD (launch 4): WR's second half, then the joiner while it runs.
+  // ======================================================================
+  await launch(OWNER, 'p379-head-owner-again', ROOT, async (o) => {
+    await waitStatus(o, (s) => s.confirmState === 'confirmed' && s.state === 'listening', 90_000);
+    report.printed.ownerHooksAgain = await mev(o, ownerHooks(P1));
+    if (on('WR')) {
+      wrAfter = await refreshesPerMove(o, 'wr-a').catch(() => undefined);
+      const reading = { before: wrBefore, after: wrAfter };
+      report.printed.wr = reading;
+      arm('WR', reading);
+    }
+    if (on('PH')) {
+      const p = await phonePoint(o, 'relaunch');
+      if (p !== null) points.push(p);
+    }
+    writeFileSync(COLD_LINK, linkO.text, { mode: 0o600 });
+
+    // ==================================================================
+    // THE JOINER, at HEAD, while the owner runs.
+    // ==================================================================
+    await launch(
+      JOINER,
+      'p379-head-joiner',
+      ROOT,
+      async (j) => {
+        await kitOn(j.cdp).catch(() => null);
+        const joinTitle = 'Join a Shared Project';
+        const sheetOf = async () => {
+          const m = await kv(j, `modal(${J(joinTitle)})`).catch(() => null);
+          if (m === null) return null;
+          const flat = m.text.replace(/\s+/g, ' ');
+          return {
+            project: new RegExp(`Project ${PROJECT_NAME}\\b`, 'i').test(flat),
+            from: new RegExp(`From ${FROM}\\b`, 'i').test(flat),
+            youGet: /You get Sessions and its folder/i.test(flat),
+            youGive: /You give Your sessions, to read/i.test(flat),
+            into: new RegExp(`Into ~/${PROJECT_NAME}\\b`, 'i').test(flat),
+            claudeOnly: flat.includes('Claude Code sessions only'),
+            join: m.buttons.some((b) => b.text === 'Join' && !b.submit && !b.autofocus),
+            words: wordsOf(m.text)
+          };
+        };
+        const appState = async () => value(j, 'window.__gmuxP95.state()');
+        let sheetDrawnAt = 0;
+        const setupNow = async () => (joinId === null ? null : (await sharing(j, 'setup', joinId)).value ?? null);
+
+        // ------------------------------------------------------------ OJ
+        await armSafely('OJ', async () => {
+          const relayAt0 = joinerRelay.conns.length;
+          const dnsAt0 = JOINER.dns.log().length;
+          const r0 = await joinerRec(j);
+          const coldSheet = await waitFor(sheetOf, 30_000, 300);
+          const state0 = await appState();
+          const cold = r0?.cold === null || r0?.cold === undefined ? null : { emitted: r0.cold.emitted === true, readyAtEmit: r0.cold.readyAtEmit, prevented: r0.cold.prevented === true, sheet: coldSheet, projects: state0.projects.length, sessions: state0.sessions.length };
+          await kv(j, `press(${J(joinTitle)}, 'Cancel')`).catch(() => false);
+          await waitFor(async () => ((await sheetOf()) === null ? true : null), 10_000, 200);
+          const warmEv = await mev(j, `(() => { const { app } = ${LOAD}('electron'); const ev = { defaultPrevented: false, preventDefault() { ev.defaultPrevented = true; } }; app.emit('open-url', ev, ${J(linkO.text)}); return { emitted: true, prevented: ev.defaultPrevented }; })()`);
+          const warmSheet = await waitFor(sheetOf, 30_000, 300);
+          sheetDrawnAt = Date.now();
+          const joinCalls0 = (await joinerRec(j))?.counts?.['sharing:join'] ?? 0;
+          const relayBeforeReturn = joinerRelay.conns.length;
+          await kv(j, `focusIn(${J(joinTitle)})`).catch(() => null);
+          await press(j, keyOf('\r'));
+          await sleep(900);
+          const r1 = await joinerRec(j);
+          const returnPress = { joinCalls: (r1?.counts?.['sharing:join'] ?? 0) - joinCalls0, sheetOpen: (await sheetOf()) !== null, relayConns: joinerRelay.conns.length - relayBeforeReturn };
+          const net = r1 === null ? null : {
+            toDoor: (r1.net ?? []).filter((x) => x.port === joinerRelay.port || x.host === OWNER_NAME).length,
+            tsLookups: (r1.dns ?? []).filter((x) => String(x.host).endsWith('.ts.net')).length,
+            requests: (r1.http ?? []).filter((x) => x.port === joinerRelay.port || x.path === '/pair' || String(x.path).startsWith('/v1/')).length
+          };
+          const relayBeforeJoin = joinerRelay.conns.length - relayAt0;
+          const dnsBeforeJoin = JOINER.dns.log().length - dnsAt0;
+          // THE RECORDERS' OWN LIFE, asked after the zeros above were read (probe:p378's review).
+          const controls = await mev(j, `(() => { const r = ${LOAD}; const x = globalThis.__p379j; if (!x) return 'null'; const n0 = { dns: x.dns.length, net: x.net.length, http: x.http.length }; try { r('node:dns').lookup(379, () => {}); } catch (e) { } const s = new (r('node:net').Socket)(); try { s.connect({ host: '127.0.0.1', port: -1 }); } catch (e) { } try { s.destroy(); } catch (e) { } try { const h = r('node:http'); const agent = new h.Agent(); agent.createConnection = () => { throw new Error('p379 control: no socket'); }; const q = h.request({ host: '127.0.0.1', port: 9, path: '/p379-control', agent }); q.on('error', () => {}); q.destroy(); } catch (e) { } return JSON.stringify({ dns: x.dns.length - n0.dns, net: x.net.length - n0.net, http: x.http.length - n0.http }); })()`).then((t) => JSON.parse(t)).catch(() => null);
+          // JOIN, 600 ms after the sheet drew (the house's own pause, D23 of 378).
+          const wait = 600 - (Date.now() - sheetDrawnAt);
+          if (wait > 0) await sleep(wait);
+          if ((await kv(j, `press(${J(joinTitle)}, 'Join')`)) !== true) throw new Error('the Join button could not be pressed');
+          const joined = await waitFor(async () => {
+            const got = await sharing(j, 'joins');
+            const one = got.ok ? (got.value ?? []).find((x) => x.flavor === 'orchestrator') ?? null : null;
+            return one !== null ? one : null;
+          }, 120_000, 500);
+          joinId = joined === null ? null : String(joined.id).replace(/^share:/, '');
+          // THE THREE MOMENTS: the setup read with the disk and git at each (D19's proof).
+          const cache = () => (joinId === null ? null : join(JOINER.profile, 'gmux', 'sharing', 'folders', joinId));
+          const momentOf = (setup) => {
+            const rows = Object.fromEntries((setup?.rows ?? []).map((r) => [r.id, r.state]));
+            const cacheFiles = cache() === null ? 0 : Object.keys(treeShas(cache()) ?? {}).length;
+            const cloned = existsSync(join(CLONE, '.git'));
+            let head = null;
+            if (cloned) {
+              try {
+                head = git(CLONE, ['rev-parse', 'HEAD']).trim();
+              } catch {
+                head = null;
+              }
+            }
+            const agrees =
+              (rows.folder !== 'done' || cacheFiles > 0) &&
+              (rows.code === 'done' ? head === servedHead : !cloned) &&
+              rows.joined === 'done';
+            return { rows, cacheFiles, cloned, headIsServed: head === servedHead, agrees };
+          };
+          // The first answer after Join; a moment while the Code row runs (the clone is paced, so it is seen
+          // running whatever order the folder and the code finish in); and the moment every row Start needs is done.
+          const moments = [];
+          const first = await waitFor(setupNow, 30_000, 200);
+          if (first !== null) moments.push(momentOf(first));
+          const second = await waitFor(async () => {
+            const s = await setupNow();
+            // Running, or done already when the clone outran this file's reads: either is a moment to hold to the disk.
+            return s !== null && s.rows.some((r) => r.id === 'code' && (r.state === 'running' || r.state === 'done')) ? s : null;
+          }, 180_000, 100);
+          if (second !== null) moments.push(momentOf(second));
+          const third = await waitFor(async () => {
+            const s = await setupNow();
+            return s !== null && ['joined', 'folder', 'remote', 'code', 'claude'].every((id) => s.rows.some((r) => r.id === id && r.state === 'done')) ? s : null;
+          }, 300_000, 300);
+          if (third !== null) moments.push(momentOf(third));
+          const done = third === null ? null : Object.fromEntries(third.rows.map((r) => [r.id, r.state]));
+          let originIsShared = false;
+          try {
+            originIsShared = git(CLONE, ['config', 'remote.origin.url']).trim() === SERVED_URL;
+          } catch {
+            originIsShared = false;
+          }
+          const r2 = await joinerRec(j);
+          arm('OJ', {
+            cold,
+            warm: warmSheet === null ? { emitted: warmEv?.emitted === true, sheet: null } : { emitted: warmEv?.emitted === true, prevented: warmEv?.prevented === true, sheet: warmSheet },
+            relayConns: relayBeforeJoin,
+            dnsQuestions: dnsBeforeJoin,
+            net,
+            hooksLive: controls !== null && controls.dns >= 1 && controls.net >= 1 && controls.http >= 1,
+            returnPress,
+            moments,
+            done,
+            clone: { headIsServed: moments.at(-1)?.headIsServed === true, originIsShared },
+            presses: pressesOf(r2?.counts ?? null),
+            // THE PROBE REVIEW: the invoke recorder counted this file's own asks (it asked `sharing:joins` above),
+            // so its count of presses is a count and never a recorder that saw nothing.
+            ipcLive: (r2?.counts?.['sharing:joins'] ?? 0) > 0
+          });
+        });
+        if (joinId === null) throw new Error('the joining Mac never joined as an orchestrator: every arm after OJ is UNREADABLE');
+        {
+          const st = await sharing(o, 'status');
+          const mac = st.ok ? (st.value.macs ?? []).find((m) => m.flavor === 'orchestrator') ?? null : null;
+          joinedDevice = mac?.device ?? null;
+          joinedLabel = mac?.label ?? null;
+          report.printed.joined = { label: joinedLabel === null ? null : { sha: sha(joinedLabel), length: joinedLabel.length }, join: joinId };
+        }
+        if (on('PH')) {
+          const p = await phonePoint(o, 'OJ');
+          if (p !== null) points.push(p);
+        }
+
+        // ------------------------------------------------------------ KS
+        await armSafely('KS', async () => {
+          const offered = await sharing(o, 'keyNames', folder);
+          const offeredNames = offered.ok ? offered.value : null;
+          const chosen = await sharing(o, 'setKeyNames', { folder, names: [...KEY_NAMES] });
+          const want = joinedLabel === null ? null : noticeOf(joinedLabel, PROJECT_NAME);
+          const toast = want === null ? null : await waitFor(async () => (await kv(o, 'toasts()').catch(() => [])).find((t) => t.text === want) ?? null, 20_000, 500);
+          const clicked = want !== null && (await kv(o, `toastAction(${J(want)}, 'Send keys')`).catch(() => false)) === true;
+          const sentWant = joinedLabel === null ? null : sentKeysOf(KEY_NAMES.length, joinedLabel);
+          const sent = sentWant === null || !clicked ? null : await waitFor(async () => ((await kv(o, 'toasts()').catch(() => [])).some((t) => t.text === sentWant) ? true : null), 30_000, 500);
+          const keysRow = await waitFor(async () => {
+            const s = await setupNow();
+            const row = s?.rows.find((r) => r.id === 'keys') ?? null;
+            return row !== null && row.state === 'done' ? row : null;
+          }, 60_000, 500);
+          const lastRow = keysRow ?? (await setupNow())?.rows.find((r) => r.id === 'keys') ?? null;
+          const rowText = lastRow === null ? '' : `${lastRow.detail ?? ''} ${lastRow.label ?? ''}`;
+          arm('KS', {
+            offered: offeredNames !== null && typeof offeredNames.offered === 'number' && offeredNames.offered >= KEY_NAMES.length,
+            chosen: chosen.ok ? chosen.value?.chosen?.length ?? 0 : 0,
+            notice: toast === null ? { matches: false } : { matches: true, actions: toast.actions, words: wordsOf(toast.text) },
+            sent: { matches: sent === true },
+            keysRow: lastRow === null ? null : { state: lastRow.state, matches: rowText.includes(keysRowOf(KEY_NAMES.length, FROM)) }
+          });
+        });
+
+        // ------------------------------------------------------------ ST
+        await armSafely('ST', async () => {
+          // His danger default, planted by the settings store's own write (main's `settings:set` handler).
+          // Asked as the main window asks it (a trusted sender, its main frame), so the store's own write seals it.
+          const planted = await mev(j, `(async () => { const { ipcMain, BrowserWindow } = ${LOAD}('electron'); const fn = ipcMain._invokeHandlers.get('settings:set'); if (typeof fn !== 'function') return 'no handler'; const win = BrowserWindow.getAllWindows().find((w) => !w.isDestroyed() && /\\/renderer\\/index\\.html/.test(w.webContents.getURL())); if (!win) return 'no window'; const e = { sender: win.webContents, senderFrame: win.webContents.mainFrame, processId: win.webContents.getProcessId(), frameId: win.webContents.mainFrame.routingId }; const s = await fn(e, { launchDefaults: { claude: [${J(SKIP_FLAG)}] }, dangerAcknowledged: [${J(`claude ${SKIP_FLAG}`)}] }); return JSON.stringify((s && s.launchDefaults && s.launchDefaults.claude) || null); })()`);
+          report.printed.dangerPlanted = planted;
+          const sheet = await waitFor(async () => {
+            const s = await kv(j, "sheet('setup')").catch(() => null);
+            return s !== null && s.face === 'ready' ? s : null;
+          }, 60_000, 500);
+          const before = (await sessions(j)).filter((s) => s.machine === null);
+          const pressedStart = (await kv(j, "pressIn('setup', 'start')").catch(() => false)) === true;
+          const made = await waitFor(async () => {
+            const now = (await sessions(j)).filter((s) => s.machine === null && !before.some((b) => b.id === s.id));
+            return now.length > 0 ? now : null;
+          }, 60_000, 500);
+          // SEC's message log, read NOW (the probe review): tmux keeps the last `message-limit` lines and the joiner's
+          // control client logs one a command, so by SEC's end-of-run read the keyed create's own line has long left
+          // it (the integrator's run read 1,001 lines there). Read while it still holds the create, its control the
+          // create's own `GMUX_SESSION_ID=<id>` pair, so a canary on that line could not be missed.
+          // THE FIX ROUND (lens B): the window lists a session from its manifest row, which the create writes BEFORE
+          // tmux's keyed create runs (the update-environment listing goes first), so a read at the first sight of
+          // the row could come before the create's own line. The log is read until that line is in it, at most 15 s.
+          {
+            const first = (await sessions(j)).find((s) => s.machine === null && !before.some((b) => b.id === s.id)) ?? null;
+            let msgs = null;
+            if (first !== null) {
+              msgs = await waitFor(async () => {
+                const m = tmuxOut(JOINER, 'show-messages');
+                return m !== null && atCreateOf(m, first.id, CANARIES).control ? m : null;
+              }, 15_000, 100);
+              if (msgs === null) msgs = tmuxOut(JOINER, 'show-messages');
+            }
+            sec.tmuxAtCreate = first === null ? null : msgs === null ? { read: false, control: false, hits: 0, lines: 0 } : atCreateOf(msgs, first.id, CANARIES);
+          }
+          await sleep(2_000);
+          const madeAll = (await sessions(j)).filter((s) => s.machine === null && !before.some((b) => b.id === s.id));
+          orchId = madeAll[0]?.id ?? null;
+          // The stand-in: its own hello, THE launch line its own wrapper wrote (tied by pid: the wrapper execs the
+          // runner, so the line's pid is the hello's `runnerPid`; the probe review), and `ps -E` of its own pid.
+          const hello = orchId === null ? null : await waitFor(() => standinOf(orchId), 30_000, 250);
+          const launchLine = hello === null ? null : launches().find((x) => x.pid === Number(hello.runnerPid)) ?? null;
+          let envValues = 0;
+          let envRead = false;
+          if (hello !== null) {
+            const e = run('/bin/ps', ['-E', '-ww', '-o', 'command=', '-p', String(hello.pid)], { timeout: 10_000 });
+            envRead = e.status === 0 && String(e.stdout ?? '').length > 0;
+            envValues = KEY_NAMES.filter((n) => String(e.stdout ?? '').includes(`${n}=${CANARY_VALUES[n]}`)).length;
+          }
+          const r = await joinerRec(j);
+          const cloneReal = (() => {
+            try {
+              return realpathSync(CLONE);
+            } catch {
+              return CLONE;
+            }
+          })();
+          arm('ST', {
+            ready: sheet === null ? null : { face: sheet.face, line: sheet.text.includes(STARTS_LINE), startDefault: sheet.buttons.some((b) => b.press === 'start' && (b.submit || b.autofocus)), words: wordsOf(sheet.text) },
+            pressedStart,
+            made: { count: madeAll.length, name: madeAll[0]?.name ?? null, inClone: madeAll.length === 1 && (madeAll[0].cwd === CLONE || String(madeAll[0].cwd ?? '').startsWith(`${CLONE}/`) || madeAll[0].projectPath === CLONE) },
+            // The stand-in's OWN side of the launch, raw: its argv and the names of its environment as its wrapper
+            // logged them (never a value), and whether its folder is the clone. The grader decides from these.
+            standin:
+              hello === null
+                ? null
+                : { argv: launchLine?.argv ?? null, envNames: launchLine?.envNames ?? null, inClone: launchLine !== null && (launchLine.cwd === cloneReal || launchLine.cwd === CLONE), launchPid: launchLine?.pid ?? null, runnerPid: Number(hello.runnerPid), values: envValues, envRead },
+            presses: pressesOf(r?.counts ?? null)
+          });
+        });
+
+        // ------------------------------------------------------------ TT
+        await armSafely('TT', async () => {
+          await mev(o, DOCK_RIGHT).catch(() => false);
+          await mev(j, DOCK_RIGHT).catch(() => false);
+          const p1Owner = await projectIdOf(o, P1);
+          if (p1Owner !== null) await kv(o, `activateTab(${J(p1Owner)})`).catch(() => false);
+          const cloneId = await projectIdOf(j, CLONE);
+          if (cloneId !== null) await kv(j, `activateTab(${J(cloneId)})`).catch(() => false);
+          const ownerTeam = await waitFor(async () => {
+            const t = await kv(o, 'team()').catch(() => null);
+            return t !== null && t.mac !== null && (t.mac.rows ?? []).includes(ORCHESTRATOR_NAME) ? t : null;
+          }, 60_000, 500) ?? (await kv(o, 'team()').catch(() => null));
+          const joinerTeam = await waitFor(async () => {
+            const t = await kv(j, 'team()').catch(() => null);
+            return t !== null && t.mac !== null && (t.mac.rows ?? []).length >= 2 ? t : null;
+          }, 60_000, 500) ?? (await kv(j, 'team()').catch(() => null));
+          // THE INTEGRATOR (2026-12-03), printed beside the reading and never graded: what each window's
+          // dock holds and what main answers `sharing:team` for the folder, so a missing section says
+          // whether the window drew nothing or main had no team.
+          const diagOf = async (k, folder) => {
+            const dom = await revOn(k.cdp, "(() => ({ dock: document.querySelector('[data-slot=\"session-dock\"]') !== null, collapsed: document.querySelector('.session-dock.collapsed') !== null, team: document.querySelector('[data-slot=\"team\"]') !== null, title: (document.querySelector('[data-slot=\"session-dock\"] .dock-title') || {}).innerText || null }))()").catch((e) => ({ ok: false, value: String(e?.message ?? e) }));
+            const asked = await sharing(k, 'team', folder).catch((e) => ({ ok: false, value: String(e?.message ?? e) }));
+            const t = asked.ok ? asked.value : null;
+            // THE FIX ROUND (lens B): the other Mac's label is this Mac's host name on a real run, and the report may
+            // be kept, so it is printed as its hash alone.
+            const otherLabel = typeof t?.other?.label === 'string' ? `sha256:${sha(t.other.label).slice(0, 12)}` : null;
+            return { dom: dom.ok ? dom.value : dom, team: asked.ok ? (t === null ? null : { folder: t.folder === folder, other: otherLabel, answering: t.other?.answering ?? null, claims: (t.claims ?? []).length }) : { error: String(asked.value).slice(0, 160) } };
+          };
+          report.printed.ttDiag = { owner: await diagOf(o, P1), joiner: await diagOf(j, CLONE) };
+          // THE PROBE REVIEW: a dock that IS mounted with no team section in it is the app's failure, read as a
+          // failure (no section, no rows, no Phases); only a dock that is not mounted at all is unreadable.
+          const dockOf = (d) => d?.dom?.dock === true && d.dom.collapsed !== true;
+          const teamOf = (t, dock, joinerSide) =>
+            t === null
+              ? dock
+                ? { dock: true, section: false, ...(joinerSide ? { header: null } : {}), rows: [], phases: false, words: 0, chrome: 0 }
+                : { dock: false }
+              : { dock: true, section: t.mac !== null, ...(joinerSide ? { header: t.mac?.label ?? null } : {}), rows: t.mac?.rows ?? [], phases: t.phases !== null, words: t.words, chrome: t.chrome };
+          arm('TT', {
+            owner: teamOf(ownerTeam, dockOf(report.printed.ttDiag.owner), false),
+            joiner: teamOf(joinerTeam, dockOf(report.printed.ttDiag.joiner), true)
+          });
+        });
+
+        // ------------------------------------------------------------ TK
+        await armSafely('TK', async () => {
+          await mev(o, DOCK_RIGHT).catch(() => false);
+          await mev(j, DOCK_RIGHT).catch(() => false);
+          const jr = await shared(CLONE, JOINER.home, ['take', '555']);
+          const takenAt = Date.now();
+          const orr = await shared(P1, OWNER.home, ['take', '555']);
+          const rows = await waitFor(async () => {
+            const ot = await kv(o, 'team()').catch(() => null);
+            const jt = await kv(j, 'team()').catch(() => null);
+            const has = (t) => (t?.phases?.claims ?? []).some((c) => c.key === '555');
+            return has(ot) && has(jt) ? true : null;
+          }, ONE_HOLD_MS + 10_000, 250);
+          const ms = Date.now() - takenAt;
+          report.printed.tk = { ms };
+          // THE HUB'S OWN REFS (the probe review): who holds 555 at the hub's tip, by each folder's own member id.
+          const tkHub = hubClaims(hubPath());
+          arm('TK', {
+            joiner: { code: jr.code, out: jr.out },
+            owner: { code: orr.code, out: orr.out === notAnsweringOf(FROM) ? orr.out : '(held line, label hashed)', heldByJoiner: joinedLabel !== null && heldOf('555', joinedLabel).test(orr.out) },
+            rows: { owner: rows === true, joiner: rows === true, ms },
+            hub: tkHub === null ? null : { holder: tkHub.claims['555']?.member ?? null, joiner: memberOf(CLONE), owner: memberOf(P1) }
+          });
+        });
+
+        // ------------------------------------------------------------ RC
+        await armSafely('RC', async () => {
+          let oneDone = 0;
+          let bothDone = 0;
+          let noneDone = 0;
+          let rounds = 0;
+          /** Each round's key and the Mac whose command said done (null when not exactly one did). */
+          const winners = [];
+          const commitsBefore = hubFacts(hubPath()).count;
+          const started = Date.now();
+          for (let i = 1; i <= RACE_ROUNDS; i += 1) {
+            const key = `rc-${String(i).padStart(3, '0')}`;
+            const [a, b] = await Promise.all([shared(CLONE, JOINER.home, ['take', key]), shared(P1, OWNER.home, ['take', key])]);
+            rounds += 1;
+            const doneA = a.code === 0 && a.out === takenOf(key);
+            const doneB = b.code === 0 && b.out === takenOf(key);
+            const done = [doneA, doneB].filter(Boolean).length;
+            const refused = [a, b].filter((x) => x.code === 1).length;
+            if (done === 1 && refused === 1) oneDone += 1;
+            else if (done === 2) bothDone += 1;
+            else noneDone += 1;
+            winners.push([key, done === 1 ? (doneA ? 'joiner' : 'owner') : null]);
+          }
+          report.printed.rc = { ms: Date.now() - started, load: load() };
+          // THE HUB'S OWN REFS (the probe review): the commands' answers are the clients' report; every round's key
+          // must be held at the hub's tip by the member of the Mac whose command said done, and by nobody else.
+          const rcHub = hubClaims(hubPath());
+          const members = { joiner: memberOf(CLONE), owner: memberOf(P1) };
+          let held = 0;
+          let agrees = 0;
+          const byMac = { joiner: 0, owner: 0, other: 0 };
+          if (rcHub !== null) {
+            for (const [key, side] of winners) {
+              const c = rcHub.claims[key];
+              if (c === undefined) continue;
+              held += 1;
+              if (side !== null && members[side] !== null && c.member === members[side]) agrees += 1;
+              if (c.member === members.joiner) byMac.joiner += 1;
+              else if (c.member === members.owner) byMac.owner += 1;
+              else byMac.other += 1;
+            }
+          }
+          arm('RC', { rounds, oneDone, bothDone, noneDone, hub: rcHub === null ? null : { held, agrees, joiner: members.joiner, owner: members.owner, byMac, commits: hubFacts(hubPath()).count - commitsBefore } });
+        });
+
+        // ------------------------------------------------------------ CU
+        await armSafely('CU', async () => {
+          joinerRelay.cut();
+          const cutAt = Date.now();
+          const refusedBefore = joinerRelay.conns.filter((c) => c.refused).length;
+          const before = hubFacts(hubPath()).count;
+          for (let i = 1; i <= CATCH_UP_COMMITS; i += 1) await shared(P1, OWNER.home, ['take', `cu-${String(i).padStart(2, '0')}`]);
+          const commits = hubFacts(hubPath()).count - before;
+          const hubNow = () => {
+            try {
+              return hubTree(hubPath(), 'state/');
+            } catch {
+              return { tip: null, files: {} };
+            }
+          };
+          // THE CUT, MEASURED (the probe review): the joiner tried his door while it was cut and was refused, and
+          // it did NOT hold the 50 commits when the line came back; otherwise a catch-up says nothing.
+          const refusedDuringCut = joinerRelay.conns.filter((c) => c.refused).length - refusedBefore;
+          const behindAtRestore = !treesEqual(treeShas(join(CLONE, '.tortie-shared', 'state')), hubNow().files);
+          joinerRelay.restore();
+          const restoredAt = Date.now();
+          const equal = await waitFor(() => (treesEqual(treeShas(join(CLONE, '.tortie-shared', 'state')), hubNow().files) ? true : null), 90_000, 1_000);
+          const hub = hubNow();
+          report.printed.cu = { cutMs: restoredAt - cutAt, catchUpMs: Date.now() - restoredAt, refusedDuringCut };
+          arm('CU', { cut: refusedDuringCut > 0, refusedDuringCut, behindAtRestore, commits, equal: equal === true, files: Object.keys(hub.files).length });
+        });
+
+        // ------------------------------------------------------------ RL
+        await armSafely('RL', async () => {
+          const ruleFile = join(CLONE, '.tortie-shared', 'rules', 'plan.md');
+          const readRule = () => {
+            const b = readOr(ruleFile);
+            if (b === null) return null;
+            const t = b.toString('utf8');
+            return t === 'p379 rule, the first version\n' ? 'old' : t.startsWith('p379 rule, the second version') ? 'new' : 'other';
+          };
+          writeFileSync(join(P1, '.tortie-shared', 'rules', 'plan.md'), 'p379 rule, the second version\n');
+          const want = ruleChangedOf(FROM);
+          const notice = await waitFor(async () => (await kv(j, 'toasts()').catch(() => [])).find((t) => t.text === want) ?? null, 60_000, 500);
+          const beforeAccept = readRule();
+          if (notice !== null) await kv(j, `toastAction(${J(want)}, 'Review')`).catch(() => false);
+          const sheet = await waitFor(async () => kv(j, "sheet('rule')").catch(() => null), 20_000, 300);
+          const accepted = (await kv(j, "pressIn('rule', 'accept')").catch(() => false)) === true;
+          const afterAccept = await waitFor(() => (readRule() === 'new' ? 'new' : null), 30_000, 500) ?? readRule();
+          // One byte more: asked again. THE PROBE REVIEW: asked again means a NEW notice (more of them than were
+          // drawn before the write, so a second copy of the first one left on screen is not it) or main's own
+          // pending review naming a file; and a notice that never came is the app's failure, read as one.
+          const noticesBefore = (await kv(j, 'toasts()').catch(() => [])).filter((t) => t.text === want).length;
+          writeFileSync(join(P1, '.tortie-shared', 'rules', 'plan.md'), 'p379 rule, the second version\n!');
+          const again = await waitFor(async () => {
+            const toasts = await kv(j, 'toasts()').catch(() => []);
+            const pending = await sharing(j, 'review', joinId);
+            return toasts.filter((t) => t.text === want).length > noticesBefore || (pending.ok && pending.value !== null && (pending.value.files ?? []).length > 0) ? true : null;
+          }, 60_000, 1_000);
+          arm('RL', { beforeAccept, notice: notice === null ? { matches: false, actions: [] } : { matches: true, actions: notice.actions }, sheet: sheet === null ? { file: false } : { file: (sheet.files ?? []).some((f) => String(f).endsWith('plan.md')) }, accepted, afterAccept, again: again === true });
+        });
+
+        // ------------------------------------------------------------ WB
+        await armSafely('WB', async () => {
+          const out = {};
+          const wayback = await waitFor(async () => (await sessions(o)).find((s) => s.name === ORCHESTRATOR_NAME && s.machine !== null && s.machine.team === P1) ?? null, 60_000, 500);
+          out.listed = wayback !== null;
+          if (wayback === null) {
+            arm('WB', out);
+            return;
+          }
+          const sid = wayback.id;
+          const openWay = async () => {
+            await value(o, `window.__gmuxP95.select(${J(sid)})`);
+            return waitFor(async () => ((await kv(o, `found(${J(sid)})`).catch(() => false)) ? true : null), 20_000, 300);
+          };
+          const compare = async () => {
+            let last = null;
+            await waitFor(async () => {
+              const ow = await kv(o, `rows(${J(sid)})`).catch(() => null);
+              // THE SECOND MAC'S OWN capture-pane, and where it was read from (the probe review): the `$`-id of the
+              // orchestrator on the JOINER's socket, so a reading whose second side was composed rather than
+              // captured has no `from` and cannot be graded.
+              const from = tmuxIdOf(JOINER, orchId);
+              const jc = from === null ? null : captureOn(JOINER, orchId);
+              // A capture that failed this time never replaces a whole reading taken before it.
+              if (jc === null && last !== null && last.from !== null) return null;
+              last = { owner: ow === null ? null : trimRows(ow.rows), joiner: jc === null ? null : trimRows(jc), from: jc === null ? null : from };
+              return rowsEqual(last.owner, last.joiner) ? true : null;
+            }, 20_000, 400);
+            return last;
+          };
+          await openWay();
+          out.screens = {};
+          await tell(orchId, [{ op: 'idle' }]);
+          out.screens.idle = await compare();
+          await tell(orchId, [{ op: 'press', command: 'ls p379' }]);
+          await sleep(400);
+          out.screens.ask = await compare();
+          await tell(orchId, [{ op: 'alt', then: { op: 'idle' } }]);
+          await sleep(400);
+          out.screens.alt = await compare();
+          await tell(orchId, [{ op: 'alt', on: false, then: { op: 'work', ms: 300 } }]);
+          await sleep(1_200);
+          out.screens.again = await compare();
+          await tell(orchId, [{ op: 'idle' }]);
+          await sleep(400);
+          out.screens.rows = await compare();
+          // At Read: 100 keys, no ask, nothing read.
+          out.focused = (await kv(o, `focus(${J(sid)})`).catch(() => false)) === true;
+          const c0 = await ownerCounts(o);
+          const from = hr();
+          if (out.focused) await typeText(o, 'abcdefghijklmnopqrstuvwxyz0123456789'.repeat(3).slice(0, 100), 10);
+          await sleep(1_500);
+          const c1 = await ownerCounts(o);
+          const writes = ['sharing:keys', 'sharing:paste', 'sharing:say', 'sharing:choose'];
+          const strip = await kv(o, `strip(${J([stripRead(joinedLabel ?? '?')])})`).catch(() => null);
+          await rev(o, 'window.gmux.sharing.status()');
+          const c2 = await ownerCounts(o);
+          out.atRead = {
+            asks: writes.reduce((n, ch) => n + ((c1?.[ch] ?? 0) - (c0?.[ch] ?? 0)), 0),
+            bytes: (logFrom(orchId, from) ?? []).filter((l) => l.kind === 'read').length,
+            strip: strip !== null,
+            live: (c2?.['sharing:status'] ?? 0) > (c1?.['sharing:status'] ?? 0),
+            // The stand-in's own log was READ (the probe review): it holds the screens it drew above, so its 0 reads
+            // since `from` is a count of a log that exists, never of one that could not be found.
+            logRead: (logFrom(orchId, 0n) ?? []).some((l) => l.kind === 'drew')
+          };
+          // The second person's raise (D29): the line from main, one Allow.
+          const proposed = await sharing(j, 'proposeGive', joinId);
+          const line = proposed.ok && proposed.value !== null ? proposed.value.line : null;
+          const allowed = line === null ? { ok: false } : await sharing(j, 'confirmGive', { joinId, lineRead: line });
+          out.raise = { lineOk: line === giveLineOf(FROM, PROJECT_NAME), allowed: allowed.ok === true && (allowed.value ?? []).some((x) => String(x.id).endsWith(joinId) && x.give === 'read-write') };
+          // His keys land.
+          await waitFor(async () => ((await kv(o, `strip(${J([STRIP_RW])})`).catch(() => null)) !== null ? true : null), 60_000, 500);
+          // THE QUESTION ENDED, AND SEEN ENDED ON BOTH MACS, BEFORE HE TYPES (the probe review, 2026-12-03). The
+          // `ask` screen above posted a PermissionRequest (hooks.ts: `needs_input`) that nobody answered, and a
+          // session is never moved needs_input → idle without passing through working (state-machine.ts
+          // `commitVerdict`), so whether the 300 ms turn of `again` cleared it was a race the second Mac's
+          // activity reader had to win. While the second Mac reads its orchestrator as waiting, every picture
+          // says `asking`, and Phase 378's pane holds a digit typed then as a PRESS and drops it when the question
+          // moves (src/renderer/sharing/key-map.ts, D38): the integrator's run read `p`, `9` and `w` of `p379w`
+          // and never the `3` and the `7`. So a turn long enough for the second Mac to see it working ends the
+          // question the agent's own way (`work` posts `Stop`), and the keys wait until the second Mac's OWN list
+          // reads the session idle and the picture his Mac is served says it is not asking.
+          const statusBeforeTurn = (await sessions(j)).find((s) => s.id === orchId)?.status ?? null;
+          const turned = await tell(orchId, [{ op: 'work', ms: WB_TURN_MS }]);
+          // The turn over by the stand-in's own state (its `Stop` posted, its idle prompt drawn), so the second Mac's
+          // status read next is the turn's end and never the moment before the turn began.
+          await waitFor(() => (readState(STANDIN_DIR, turned.pid)?.mode === 'idle' ? true : null), WB_TURN_MS + 10_000, 200);
+          const joinerIdle = await waitFor(async () => ((await sessions(j)).find((s) => s.id === orchId)?.status === 'idle' ? true : null), 30_000, 500);
+          const servedOf = async () => {
+            const got = await sharing(o, 'screen', { sessionId: sid, since: null });
+            return got.ok && got.value?.screen !== null && got.value?.screen !== undefined ? got.value.screen : null;
+          };
+          const notAsking = joinerIdle === true ? await waitFor(async () => ((await servedOf())?.asking === false ? true : null), 20_000, 500) : null;
+          const servedNow = await servedOf();
+          const ready = { statusBeforeTurn, joinerIdle: joinerIdle === true, asking: servedNow === null ? null : servedNow.asking === true, notAsking: notAsking === true };
+          await kv(o, `focus(${J(sid)})`).catch(() => false);
+          // What main answered each keys write after the raise, read back for the fix round (never graded): the
+          // outcome, the reason and how long it took, never a sentence or a key.
+          const keysFrom = Number(await mev(o, 'globalThis.__p379o ? globalThis.__p379o.ipc.answers.length : -1').catch(() => -1));
+          const from2 = hr();
+          await typeText(o, 'p379w', 40);
+          // Every chunk the stand-in read since, joined: keys typed apart arrive as chunks of their own.
+          const landed = await waitFor(() => ((logFrom(orchId, from2) ?? []).filter((l) => l.kind === 'read').map((l) => String(l.hex ?? '')).join('').includes(Buffer.from('p379w').toString('hex')) ? true : null), 20_000, 250);
+          // Every write the window sent after the raise, keys AND presses (a digit typed while the picture asks is a
+          // press, `pressedMarker`), and the strip's two sentences a key the pane dropped leaves.
+          const keysAnswers =
+            keysFrom < 0
+              ? null
+              : await mev(
+                  o,
+                  `JSON.stringify(globalThis.__p379o.ipc.answers.slice(${String(keysFrom)}).filter((a) => a.ch === 'sharing:keys' || a.ch === 'sharing:choose' || a.ch === 'sharing:paste').map((a) => { try { const v = JSON.parse(a.text); return { ch: a.ch, outcome: v && v.outcome, reason: v && v.reason, ms: a.done - a.at }; } catch (e) { return { ch: a.ch, outcome: null, reason: 'unread', ms: a.done - a.at }; } }))`
+                )
+                  .then((t) => JSON.parse(String(t)))
+                  .catch(() => null);
+          const read = (logFrom(orchId, from2) ?? []).filter((l) => l.kind === 'read').map((l) => Buffer.from(String(l.hex ?? ''), 'hex').toString('latin1')).join('');
+          const lineAfter = await kv(o, `strip(${J([QUESTION_MOVED_LINE, NOT_TYPABLE_LINE])})`).catch(() => null);
+          const rowAfter = (await sessions(o).catch(() => [])).find((s) => s.id === sid) ?? null;
+          out.typed = {
+            ready,
+            landed: landed === true,
+            answers: keysAnswers,
+            readChars: read.length,
+            readP379: ['p', '3', '7', '9', 'w'].map((c) => read.includes(c)),
+            line: lineAfter === QUESTION_MOVED_LINE ? 'question-moved' : lineAfter === NOT_TYPABLE_LINE ? 'not-typable' : null,
+            status: rowAfter === null ? null : rowAfter.status ?? null
+          };
+          arm('WB', out);
+
+          // -------------------------------------------------------- DL (printed)
+          await armSafely('DL', async () => {
+            const samples = [];
+            const before = Number(await mev(o, 'globalThis.__p379o.ipc.answers.length'));
+            for (let i = 0; i < DL_KEYS; i += 1) {
+              const ch = String.fromCharCode(97 + (i % 26));
+              await kv(o, `focus(${J(sid)})`).catch(() => false);
+              await press(o, keyOf(ch));
+              await sleep(1_500);
+            }
+            const rec = JSON.parse(await mev(o, `JSON.stringify(globalThis.__p379o.ipc.answers.slice(${String(before)}).map((a) => ({ ch: a.ch, at: a.at, done: a.done, rev: (() => { try { const v = JSON.parse(a.text); return v && v.revision ? v.revision : null; } catch (e) { return null; } })() })))`));
+            const keysAt = rec.filter((a) => a.ch === 'sharing:keys').map((a) => a.at);
+            const screens = rec.filter((a) => a.ch === 'sharing:screen' && a.rev !== null);
+            for (const t of keysAt) {
+              const prior = [...screens].filter((s) => s.done <= t).at(-1)?.rev ?? null;
+              const next = screens.find((s) => s.done > t && s.rev !== prior);
+              if (next !== undefined) samples.push(next.done - t);
+            }
+            const reading = { samples, middle: middleOf(samples), slowest: samples.length === 0 ? null : Math.max(...samples), path: 'loopback: his main, his door, the relay, the second Mac’s held request, its way-back door, its pane, its next screen answer, back' };
+            report.printed.dl = reading;
+            arm('DL', reading);
+          });
+        });
+
+        // ------------------------------------------------------------ IL (the third fix round)
+        // The lines the idle join holds, as the door counts them: the relay passes each line opened from here as
+        // Funnel's ingress does (the client's half-close on to the door, the door's side held until the door closes
+        // it), every line the join had is cut first so each one counted is such a line, and each state is held
+        // IL_SETTLE_MS before IL_WINDOW_MS of it is read from the relay's door-side timeline.
+        await armSafely('IL', async () => {
+          const out = { windows: {}, live: {}, relay: {} };
+          const wayRow = (await sessions(o)).find((s) => s.name === ORCHESTRATOR_NAME && s.machine !== null && s.machine.team === P1) ?? null;
+          const ownLocal = (await sessions(o)).find((s) => s.name === NAMES.std && s.machine === null) ?? null;
+          const hisOnJoiner = (await sessions(j)).find((s) => s.name === NAMES.std && s.machine !== null) ?? null;
+          out.live.found = { wayback: wayRow !== null, ownLocal: ownLocal !== null, hisOnJoiner: hisOnJoiner !== null, orchestrator: orchId !== null };
+          if (wayRow === null || ownLocal === null || hisOnJoiner === null || orchId === null) {
+            arm('IL', out);
+            return;
+          }
+          // A session drawn by ITS OWN pane (never the kit's one-terminal fallback), read by its data-session-id.
+          const drawn = (k, sid) => value(k, `[...document.querySelectorAll('[data-session-id]')].filter((a) => a.dataset.sessionId === ${J(sid)} && a.querySelector('.xterm') !== null && a.getBoundingClientRect().width > 0).length`).catch(() => 0);
+          const select = async (k, sid) => {
+            await value(k, `window.__gmuxP95.select(${J(sid)})`).catch(() => null);
+            if ((await waitFor(async () => ((await drawn(k, sid)) > 0 ? true : null), 5_000, 300)) === true) return true;
+            // A session in another project's tab: that tab first, then the session.
+            const tab = await value(k, `(async () => { const l = await window.gmux.sessions.list(); const s = l.find((x) => x.id === ${J(sid)}); const st = await window.__gmuxP95.state(); const p = s ? st.projects.find((q) => q.path === s.projectPath) : null; return p ? p.id : null; })()`).catch(() => null);
+            if (tab !== null) await kv(k, `activateTab(${J(tab)})`).catch(() => false);
+            await value(k, `window.__gmuxP95.select(${J(sid)})`).catch(() => null);
+            return (await waitFor(async () => ((await drawn(k, sid)) > 0 ? true : null), 20_000, 300)) === true;
+          };
+          const windowOf = (from, to) => {
+            const tl = joinerRelay.doorTimeline;
+            let start = 0;
+            for (const [t, n] of tl) {
+              if (t <= from) start = n;
+              else break;
+            }
+            const inside = tl.filter(([t]) => t > from && t <= to).map(([, n]) => n);
+            const max = Math.max(start, ...inside);
+            return { start, max, min: Math.min(start, ...inside), changes: inside.length, ms: to - from, phoneLeft: IL_SOURCE_LINES - max };
+          };
+          const counted = async (label) => {
+            await sleep(IL_SETTLE_MS);
+            const from = Date.now();
+            await sleep(IL_WINDOW_MS);
+            out.windows[label] = windowOf(from, Date.now());
+          };
+          const conns0 = joinerRelay.conns.length;
+          joinerRelay.holdDoor = true;
+          try {
+            joinerRelay.cut();
+            await sleep(300);
+            joinerRelay.restore();
+            // No pane on either Mac: his window on a session of his own, the second Mac's on its own orchestrator.
+            out.live.noneOwner = await select(o, ownLocal.id);
+            out.live.noneJoiner = await select(j, orchId);
+            out.live.noneWaybackDrawn = await drawn(o, wayRow.id);
+            out.live.noneHisDrawn = await drawn(j, hisOnJoiner.id);
+            await counted('none');
+            // His way-back pane open and idle (the second reverify's state), none on the second Mac.
+            out.live.wayback = await select(o, wayRow.id);
+            await counted('wayback');
+            out.live.waybackRows = (await drawn(o, wayRow.id)) > 0 && (await kv(o, `rows(${J(wayRow.id)})`).catch(() => null)) !== null;
+            // One pane on the second Mac (his session), none on his.
+            out.live.oneOwner = await select(o, ownLocal.id);
+            out.live.oneJoiner = await select(j, hisOnJoiner.id);
+            out.live.oneWaybackDrawn = await drawn(o, wayRow.id);
+            await counted('one');
+            out.live.oneRows = (await drawn(j, hisOnJoiner.id)) > 0 && (await kv(j, `rows(${J(hisOnJoiner.id)})`).catch(() => null)) !== null;
+          } finally {
+            joinerRelay.holdDoor = false;
+          }
+          const mine = joinerRelay.conns.slice(conns0);
+          out.relay = {
+            lines: mine.filter((c) => !c.refused).length,
+            held: mine.filter((c) => c.holds && !c.refused).length,
+            // A line whose client half-closed before the door closed its side: the door held it on.
+            heldAfterHalfClose: mine.filter((c) => c.holds && c.halfClosedAt !== null && c.doorClosedAt !== null && c.doorClosedAt > c.halfClosedAt).length,
+            doorOpenAtEnd: joinerRelay.doorOpenNow()
+          };
+          report.printed.il = out;
+          arm('IL', out);
+        });
+
+        // ------------------------------------------------------------ WL
+        await armSafely('WL', async () => {
+          const head = listeningOf(j.appPid, instrumentPortsOf(j));
+          report.printed.wlJoinerTailscaleReads = JOINER.ts.readLog().length;
+          arm('WL', { parent: pjListening ?? { read: false }, head, tailscale: { joinerCalls: JOINER.ts.readFunnel().length, real: watch === null ? 0 : watch.findings().length } });
+        });
+        if (on('PH')) {
+          const p = await phonePoint(o, 'WB');
+          if (p !== null) points.push(p);
+        }
+
+        // ------------------------------------------------------------ RM
+        await armSafely('RM', async () => {
+          if (on('SEC')) sec.hisRelease = await mev(o, HIS_RELEASE_EXPR).then((t) => JSON.parse(t)).catch(() => null);
+          const out = {};
+          const holdsBefore = joinerRelay.conns.length;
+          // From his Settings, Shared Projects, the Mac's own row.
+          o.settings = await attachSettings(o).catch(() => null);
+          let pressed = false;
+          if (o.settings !== null) {
+            await revOn(o.settings, "(() => { location.hash = 'shared-projects'; return true; })()").catch(() => null);
+            await sleep(1_000);
+            const got = await revOn(o.settings, `(() => { const label = ${J(joinedLabel ?? '')}; const rows = [...document.querySelectorAll('section, li, div')].filter((x) => (x.innerText || '').includes(label) && [...x.querySelectorAll('button')].some((b) => (b.innerText || '').trim().startsWith('Remove'))); const row = rows.sort((a, b) => (a.innerText || '').length - (b.innerText || '').length)[0]; if (!row) return false; const b = [...row.querySelectorAll('button')].find((x) => (x.innerText || '').trim().startsWith('Remove')); b.click(); return true; })()`).catch(() => ({ ok: false }));
+            pressed = got.ok && got.value === true;
+            await sleep(800);
+            // A confirmation, when Settings asks one, is answered by its own Remove.
+            await revOn(o.settings, "(() => { const m = [...document.querySelectorAll('.modal, [role=\"dialog\"]')].find((x) => x.getBoundingClientRect().width > 0); if (!m) return false; const b = [...m.querySelectorAll('button')].find((x) => (x.innerText || '').trim().startsWith('Remove')); if (!b) return false; b.click(); return true; })()").catch(() => null);
+          }
+          if (!pressed && joinedDevice !== null) await sharing(o, 'removeMac', joinedDevice);
+          const st = await waitFor(async () => {
+            const s = await sharing(o, 'status');
+            return s.ok && !(s.value.macs ?? []).some((m) => m.device === joinedDevice) ? s.value : null;
+          }, 20_000, 500);
+          out.removed = st !== null;
+          // The Sessions Mac PA joined stays joined for PH, so the list is read for the ORCHESTRATOR Macs
+          // (the integrator, 2026-12-03: the first run read 1 here, which was that Sessions Mac).
+          out.macsAfter = st === null ? null : (st.macs ?? []).filter((m) => m.flavor === 'orchestrator').length;
+          // Printed, not graded: whether Settings' own Remove was pressed, or the same channel was asked from the window.
+          out.fromSettings = pressed;
+          const keepsText = keepsKeysOf(joinedLabel ?? '?');
+          out.keepsNotice =
+            (o.settings === null ? false : ((await revOn(o.settings, `(document.body.innerText || '').includes(${J(keepsText)})`).catch(() => ({ ok: false }))).value === true)) ||
+            (await kv(o, 'toasts()').catch(() => [])).some((t) => t.text === keepsText);
+          // The joiner's hold: refused at his door from now on, which the joining Mac's own list of joins says
+          // (its join no longer answering), while its line to his door still connects through the relay.
+          const refused = await waitFor(async () => {
+            const got = await sharing(j, 'joins');
+            const one = got.ok ? (got.value ?? []).find((x) => String(x.id).endsWith(joinId)) ?? null : null;
+            return one !== null && one.answering === false ? true : null;
+          }, 60_000, 1_000);
+          out.holdRefused = refused === true && joinerRelay.conns.length > holdsBefore;
+          const cloneId = await projectIdOf(j, CLONE);
+          if (cloneId !== null) await kv(j, `activateTab(${J(cloneId)})`).catch(() => false);
+          if (orchId !== null) await value(j, `window.__gmuxP95.select(${J(orchId)})`).catch(() => null);
+          out.strip = await waitFor(async () => kv(j, `strip(${J([takesWaitStrip(FROM)])})`).catch(() => null), 60_000, 1_000);
+          out.command = await shared(CLONE, JOINER.home, ['take', 'rm-after']);
+          const p1Owner = await projectIdOf(o, P1);
+          if (p1Owner !== null) await kv(o, `activateTab(${J(p1Owner)})`).catch(() => false);
+          await sleep(1_500);
+          const t = await kv(o, 'team()').catch(() => null);
+          out.sectionGone = t === null || t.mac === null;
+          // THE PROBE REVIEW: a team read as null is gone only in a dock that is mounted and open.
+          const dockNow = await revOn(o.cdp, "(() => document.querySelector('[data-slot=\"session-dock\"]') !== null && document.querySelector('.session-dock.collapsed') === null)()").catch(() => ({ ok: false }));
+          out.dock = dockNow.ok === true && dockNow.value === true;
+          arm('RM', out);
+        });
+        if (on('PH')) {
+          const p = await phonePoint(o, 'RM');
+          if (p !== null) points.push(p);
+        }
+
+        // ------------------------------------------------------------ SEC, the joiner's half (its crash last)
+        // The joining Mac's invoke recorder, read whether or not SEC runs: RUN reads its count of protocol calls.
+        try {
+          const forms = CANARIES.flatMap((s) => s.text);
+          sec.ipc.joiner = JSON.parse(await mev(j, `(() => { const r = globalThis.__p379j; const forms = ${J(forms)}; if (!r) return JSON.stringify({ whole: false }); let hits = 0; for (const a of r.ipc.answers) if (forms.some((f) => a.text.includes(f))) hits += 1; return JSON.stringify({ whole: !r.ipc.over, answers: r.ipc.answers.length, hits, protocol: r.protocol.length, crash: r.crash, errors: r.errors.length }); })()`));
+        } catch {
+          sec.ipc.joiner = { whole: false };
+        }
+        if (on('SEC')) {
+          // The joiner's sealed slot, opened in its own main: how many canaries its record holds.
+          try {
+            sec.sealed.joiner = JSON.parse(await mev(j, `(() => { const r = ${LOAD}; const fs = r('fs'); const path = r('path'); const { app, safeStorage } = r('electron'); const dir = path.join(app.getPath('userData'), 'gmux', 'sharing', 'builder-keys'); let names = []; try { names = fs.readdirSync(dir).filter((n) => n.endsWith('.cred')); } catch (e) { return JSON.stringify({ opened: false, why: 'no folder' }); } const values = ${J(Object.values(CANARY_VALUES))}; let canaries = 0; let opened = false; for (const n of names) { try { const t = safeStorage.decryptString(Buffer.from(fs.readFileSync(path.join(dir, n), 'utf8'), 'base64')); opened = true; canaries += values.filter((v) => t.includes(v)).length; } catch (e) { } } return JSON.stringify({ opened, files: names.length, canaries }); })()`));
+          } catch {
+            sec.sealed.joiner = { opened: false };
+          }
+          // The join record's device keys, read in the joiner's own main, for opening his sealed release here.
+          let deviceKeys = null;
+          try {
+            deviceKeys = JSON.parse(await mev(j, `(() => { const r = ${LOAD}; const fs = r('fs'); const path = r('path'); const { app, safeStorage } = r('electron'); const file = path.join(app.getPath('userData'), 'gmux', 'sharing', 'shared.json'); let raw; try { raw = fs.readFileSync(file); } catch (e) { return 'null'; } const tries = []; try { const o = JSON.parse(raw.toString('utf8')); for (const k of ['sealed', 'seal', 'data']) if (typeof o[k] === 'string') tries.push(Buffer.from(o[k], 'base64')); } catch (e) { } tries.push(Buffer.from(raw.toString('utf8').trim(), 'base64'), raw); for (const b of tries) { try { const t = safeStorage.decryptString(b); const at = t.indexOf(':'); if (!t.startsWith('gmux-shared-v1:')) continue; const store = JSON.parse(t.slice('gmux-shared-v1:'.length)); const one = (store.joins || []).find((x) => x.id === ${J(joinId)}); if (!one) return 'null'; return JSON.stringify({ exchangeKey: one.device.exchangeKey, exchangePrivate: one.device.exchangePrivate, signingKey: one.device.signingKey, dx: one.dx }); } catch (e) { } } return 'null'; })()`));
+          } catch {
+            deviceKeys = null;
+          }
+          // Every process of the run: arguments everywhere; environments of the joiner's processes, the stand-in's tree apart.
+          {
+            const table = processTable();
+            const ours = [...table.values()].filter((r) => r.pid !== process.pid && (r.command.includes(RUN) || r.command.includes(OWNER.short) || r.command.includes(JOINER.short) || apps.has(r.pid) || shims.has(r.pid)));
+            const standinPane = orchId === null ? null : Number(paneFormat(JOINER, orchId, '#{pane_pid}'));
+            const inside = standinPane !== null && standinPane > 1 ? treeOf(table, standinPane) : new Set();
+            const joinerTree = j.appPid > 1 ? treeOf(table, j.appPid) : new Set();
+            const joinerServer = Number(String(tmuxOut(JOINER, 'display-message', '-p', '#{pid}') ?? '').trim());
+            const joinerSide = new Set([...joinerTree, ...(joinerServer > 1 ? treeOf(table, joinerServer) : [])]);
+            let commandHits = 0;
+            let envOutside = 0;
+            let envInside = 0;
+            let controls = 0;
+            for (const r of ours) if (holdsSecret(r.command, CANARIES)) commandHits += 1;
+            const all = [...new Set([...ours.map((r) => r.pid), ...joinerSide])];
+            for (let i = 0; i < all.length; i += 40) {
+              const pids = all.slice(i, i + 40).map((p) => String(p));
+              const e = run('/bin/ps', ['-E', '-ww', '-o', 'pid=,command=', '-p', pids.join(',')], { timeout: 20_000 });
+              for (const line of String(e.stdout ?? '').split('\n')) {
+                const pid = Number(/^\s*(\d+)/.exec(line)?.[1] ?? 0);
+                if (line.includes(PS_CONTROL)) controls += 1;
+                if (!holdsSecret(line, CANARIES)) continue;
+                if (inside.has(pid)) envInside += 1;
+                else if (joinerSide.has(pid)) envOutside += 1;
+              }
+            }
+            sec.ps = { processes: ours.length, commandHits, envOutside, envInside, controls };
+          }
+          // The joiner's tmux: its session and global environments, and its message log. THE PROBE REVIEW: each read
+          // carries its own control, so an environment that was never read is never a clean one: the global one
+          // holds this run's launch variable (tmux copies the server's environment into it, and every launch of the
+          // run carries P379_PS_CONTROL), and the session's holds its own `GMUX_SESSION_ID` (a `-e` pair).
+          {
+            const globalEnv = tmuxOut(JOINER, 'show-environment', '-g');
+            const tid = orchId === null ? null : tmuxIdOf(JOINER, orchId);
+            const sessionEnv = tid === null ? null : tmuxOut(JOINER, 'show-environment', '-t', tid);
+            const msgs = tmuxOut(JOINER, 'show-messages');
+            sec.tmux = {
+              read: msgs !== null,
+              globalRead: globalEnv !== null && globalEnv.includes(`P379_PS_CONTROL=${PS_CONTROL}`),
+              sessionRead: sessionEnv !== null && orchId !== null && sessionEnv.includes(`GMUX_SESSION_ID=${orchId}`),
+              environment: holdsSecret(`${globalEnv ?? ''}\n${sessionEnv ?? ''}`, CANARIES) ? 1 : 0,
+              messages: msgs !== null && holdsSecret(msgs, CANARIES) ? 1 : 0,
+              lines: msgs === null ? 0 : msgs.split('\n').length,
+              atCreate: sec.tmuxAtCreate ?? null
+            };
+          }
+          sec.deviceKeys = deviceKeys;
+          // THE CRASH, last: a dump of the joiner's main after the keyed create, in its own scratch profile.
+          const dumpsBefore = new Set(dumpsIn(JOINER.profile));
+          j.crashed = true;
+          await mev(j, 'setTimeout(() => process.crash(), 200), true', 5_000).catch(() => null);
+          const dump = await waitFor(() => dumpsIn(JOINER.profile).find((d) => !dumpsBefore.has(d)) ?? null, 30_000, 500);
+          if (dump === null) sec.dump = { read: false, made: false };
+          else {
+            await waitFor(() => {
+              try {
+                const a = statSync(dump).size;
+                return a > 0 ? true : null;
+              } catch {
+                return null;
+              }
+            }, 10_000, 250);
+            await sleep(1_000);
+            const bytes = readOr(dump);
+            sec.dump = { read: bytes !== null, made: true, hits: bytes !== null && holdsSecret(bytes, CANARIES) ? 1 : 0, control: bytes !== null && bytes.includes(Buffer.from(PS_CONTROL)), bytes: bytes === null ? 0 : bytes.length };
+          }
+        }
+      },
+      { namesSocket: true, cold: true, crashes: on('SEC') }
+    );
+
+    // ------------------------------------------------------------ SEC, his half
+    // His invoke recorder, read whether or not SEC runs: RUN reads its count of protocol calls.
+    try {
+      const forms = CANARIES.flatMap((s) => s.text);
+      sec.ipc.owner = JSON.parse(await mev(o, `(() => { const r = globalThis.__p379o; const forms = ${J(forms)}; if (!r) return JSON.stringify({ whole: false }); let hits = 0; for (const a of r.ipc.answers) if (forms.some((f) => a.text.includes(f))) hits += 1; return JSON.stringify({ whole: !r.ipc.over, answers: r.ipc.answers.length, hits, protocol: r.protocol.length }); })()`));
+    } catch {
+      sec.ipc.owner = { whole: false };
+    }
+    if (on('SEC')) {
+      // His sealed release, opened in his main (the safeStorage layer), then opened HERE with the device's own key (D24).
+      try {
+        const raw = sec.hisRelease ?? JSON.parse(await mev(o, HIS_RELEASE_EXPR));
+        const values = Object.values(CANARY_VALUES);
+        const plainAtRest = (raw.records ?? []).some((rec) => values.some((v) => J(rec).includes(v)));
+        let canaries = 0;
+        const dk = sec.deviceKeys;
+        if (dk !== null && dk !== undefined) {
+          for (const rec of raw.records ?? []) {
+            const plain = openReleaseHere(rec.sealed, dk.exchangePrivate, dk.exchangeKey, dk.dx, deviceIdOf(dk.signingKey), rec.gen);
+            if (plain !== null) canaries = Math.max(canaries, values.filter((v) => plain.toString('utf8').includes(v)).length);
+          }
+        }
+        sec.sealed.owner = { opened: raw.opened === true, keysRead: dk !== null && dk !== undefined && typeof dk.exchangePrivate === 'string', plainAtRest, canaries };
+      } catch (err) {
+        sec.sealed.owner = { opened: false, why: String(err?.message ?? err).slice(0, 120) };
+      }
+    }
+
+  }, { namesSocket: true });
+} catch (err) {
+  unreadable += 1;
+  report.error = String(err?.message ?? err);
+  say(`the run stopped, so every arm after this point is UNREADABLE: ${report.error}`);
+} finally {
+  const safely = (label, fn, fallback = null) => {
+    try {
+      return fn();
+    } catch (err) {
+      (report.ending ??= []).push(`${label}: ${String(err?.message ?? err)}`);
+      return fallback;
+    }
+  };
+  rmSync(COLD_LINK, { force: true });
+  const leaked = watch === null ? [] : safely('the Tailscale watcher', () => watch.stop(), []);
+  for (const copy of [OWNER, JOINER]) {
+    if (copy.ts !== null) {
+      const ended = safely(`the ${copy.role}'s Tailscale stand-in`, () => endStandinProcesses(copy.ts.dir, 1_500), { ended: [], left: ['unknown'] });
+      standinsEnded = { ended: [...standinsEnded.ended, ...ended.ended], left: [...standinsEnded.left, ...ended.left] };
+    }
+    if (copy.dns !== null) await copy.dns.close().catch((err) => (report.ending ??= []).push(`the ${copy.role}'s DNS stand-in: ${String(err?.message ?? err)}`));
+  }
+  await joinerRelay.close().catch(() => undefined);
+  await sessionsRelay.close().catch(() => undefined);
+  await new Promise((r) => (gitServer === null ? r() : gitServer.close(() => r())));
+  // Every child this run started itself (the git CGI, the folder commands), by its own handle.
+  for (const child of [...children]) {
+    if (child.exitCode === null) {
+      try {
+        child.kill('SIGKILL');
+      } catch {
+        /* gone */
+      }
+    }
+  }
+  await sleep(200);
+  const childrenLeft = [...children].filter((c) => c.exitCode === null && c.signalCode === null).length;
+  // Every agent stand-in this run started, each read again before it is signalled; never by pattern.
+  const helloPids = new Set(safely("the stand-ins' hellos", () => hellos(STANDIN_DIR), []).flatMap((h) => [Number(h.pid), Number(h.runnerPid)]).filter((p) => Number.isInteger(p) && p > 1));
+  const ours = (rows, pid) => {
+    const command = rows.get(pid)?.command ?? '';
+    if (pid === process.pid || command === '') return false;
+    return command.includes(RUN) || command.includes(OWNER.short) || command.includes(JOINER.short) || (helloPids.has(pid) && command.includes(STANDIN_PATH));
+  };
+  const table = processTable();
+  const pids = [...new Set([...helloPids, ...table.keys()])].filter((p) => Number.isInteger(p) && p > 1 && ours(table, p));
+  for (const pid of pids) {
+    if (!ours(processTable(), pid)) continue;
+    try {
+      process.kill(pid, 'SIGTERM');
+    } catch {
+      /* gone with its pane */
+    }
+  }
+  for (let i = 0; i < 20 && pids.some(alive); i += 1) await sleep(100);
+  {
+    const now = processTable();
+    for (const pid of pids.filter((p) => alive(p) && ours(now, p))) {
+      try {
+        process.kill(pid, 'SIGKILL');
+      } catch {
+        /* gone */
+      }
+    }
+  }
+  await sleep(300);
+  const after = processTable();
+  const agentsLeft = pids.filter((p) => alive(p) && ours(after, p)).length;
+  const runLeft = [...after.values()].filter((r) => r.pid !== process.pid && (r.command.includes(RUN) || r.command.includes(OWNER.short) || r.command.includes(JOINER.short))).length;
+  const electronsLeft = [...after.values()].filter((r) => r.command.includes(OWNER.profile) || r.command.includes(JOINER.profile) || ((shims.has(r.pid) || apps.has(r.pid)) && /[Ee]lectron|Tortie/.test(r.command))).length;
+  const socketAsks = [OWNER, JOINER].map((copy) => run('tmux', ['-L', copy.socket, 'list-sessions'], { env: { ...process.env, TMUX_TMPDIR: copy.tmuxTmp }, timeout: 10_000 }));
+  const socketsRead = socketAsks.every((r) => r.error === undefined && Number.isInteger(r.status));
+  const socketsGone = socketsRead && socketAsks.every((r) => r.status !== 0);
+  // SEC, the files, the logs and the manifests, a planted control first.
+  if (on('SEC') && sec.ipc.joiner !== null) {
+    const ROOTS = [OWNER.profile, JOINER.profile, OWNER.home, JOINER.home];
+    for (const root of ROOTS) safely(`the search control under ${root.slice(RUN.length)}`, () => writeFileSync(join(root, CONTROL_FILE), `control ${FILE_CONTROL.text[0]}\n`));
+    const planted = new Set(DOTFILES.map((f) => join(OWNER.home, f)));
+    const hits = [];
+    let files = 0;
+    let skipped = 0;
+    const controlIn = new Set();
+    const walk = (root, dir) => {
+      let names = [];
+      try {
+        names = readdirSync(dir);
+      } catch {
+        skipped += 1;
+        return;
+      }
+      for (const n of names) {
+        const p = join(dir, n);
+        let st;
+        try {
+          st = lstatSync(p);
+        } catch {
+          skipped += 1;
+          continue;
+        }
+        if (st.isDirectory()) walk(root, p);
+        else if (st.isFile()) {
+          if (st.size > 256 * 1024 * 1024) {
+            skipped += 1;
+            continue;
+          }
+          let b;
+          try {
+            b = readFileSync(p);
+          } catch {
+            skipped += 1;
+            continue;
+          }
+          files += 1;
+          if (n === CONTROL_FILE && holdsSecret(b, [FILE_CONTROL])) controlIn.add(root);
+          if (!planted.has(p) && holdsSecret(b, CANARIES)) hits.push(p.slice(RUN.length));
+        }
+      }
+    };
+    for (const root of ROOTS) walk(root, root);
+    // THE PROBE REVIEW: each named file counts as searched only when it was READ and held bytes; a log or a
+    // manifest that is not where this file looks would otherwise read as one with no canary in it.
+    const scan = (paths) => {
+      let read = 0;
+      let found = 0;
+      for (const p of paths) {
+        const b = readOr(p);
+        if (b === null) continue;
+        if (b.length > 0) read += 1;
+        if (holdsSecret(b, CANARIES)) found += 1;
+      }
+      return { read, hits: found };
+    };
+    const logs = [join(OWNER.profile, 'logs', 'app.log'), join(JOINER.profile, 'logs', 'app.log')];
+    const manifestFiles = [OWNER, JOINER].map((c) => join(c.profile, 'gmux', 'manifest.db'));
+    const sidecars = [OWNER, JOINER].flatMap((c) => ['-wal', '-shm'].map((s) => join(c.profile, 'gmux', `manifest.db${s}`)));
+    const manifestScan = scan(manifestFiles);
+    const sidecarScan = scan(sidecars);
+    arm('SEC', {
+      canaries: CANARIES.length,
+      files: { searched: files, hits, roots: ROOTS.length, controls: controlIn.size, skipped, excluded: planted.size },
+      logs: scan(logs),
+      manifests: { read: manifestScan.read, sidecars: sidecarScan.read, hits: manifestScan.hits + sidecarScan.hits },
+      ps: sec.ps ?? { commandHits: null },
+      ipc: { owner: { whole: sec.ipc.owner?.whole === true, answers: sec.ipc.owner?.answers ?? 0, hits: sec.ipc.owner?.hits ?? null }, joiner: { whole: sec.ipc.joiner?.whole === true, answers: sec.ipc.joiner?.answers ?? 0, hits: sec.ipc.joiner?.hits ?? null } },
+      tmux: sec.tmux ?? { read: false },
+      dump: sec.dump ?? { read: false },
+      sealed: { owner: sec.sealed.owner ?? { opened: false }, joiner: sec.sealed.joiner ?? { opened: false } }
+    });
+  }
+  if (on('PH')) arm('PH', { h0: h0Reads, points });
+  const m = manifestSessions(join(OWNER.profile, 'gmux', 'manifest.db'));
+  const mj = manifestSessions(join(JOINER.profile, 'gmux', 'manifest.db'));
+  const SHELLS = safely('/etc/shells', () => readFileSync('/etc/shells', 'utf8').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('/')), ['/bin/zsh', '/bin/bash', '/bin/sh']);
+  const outsideOf = (mm) => (mm.read ? mm.rows.filter((row) => !(within(RUN, row.argv0) || row.argv0 === 'claude' || (row.agent === 'shell' && (row.argv0 === null || SHELLS.includes(row.argv0))))).map((row) => ({ id: row.id, agent: row.agent, argv0: row.argv0 })) : []);
+  const history = { before: HISTORY_BEFORE, after: historyStat(), quiet: null };
+  if (history.after !== history.before) {
+    say(`his shell history moved across the run; starting nothing for ${String(HISTORY_QUIET_MS / 1000)} s and reading it again`);
+    await sleep(HISTORY_QUIET_MS);
+    history.quiet = { again: historyStat(), waitedMs: HISTORY_QUIET_MS };
+  }
+  const spawnLeaks = spawnLog.filter((l) => /lsregister|^\/usr\/bin\/open\b|^open\b|osascript|tortie:/.test(l)).length;
+  arm('RUN', {
+    tailscalePreflights,
+    dnsPreflights,
+    agentsHeld,
+    resolved: resolvedOk,
+    hiddenUnresolved,
+    manifest: { read: m.read, rows: m.rows.length, outside: [...outsideOf(m), ...outsideOf(mj)], why: m.why },
+    realTailscale: leaked.length,
+    forbidden: [OWNER, JOINER].reduce((n, copy) => n + (copy.ts === null ? 0 : copy.ts.forbidden().length), 0),
+    standinLeft: standinsEnded.left.length,
+    agentsLeft,
+    runLeft,
+    electronsLeft,
+    serversOpen: (joinerRelay.listening ? 1 : 0) + (sessionsRelay.listening ? 1 : 0) + (gitServer !== null && gitServer.listening ? 1 : 0),
+    childrenLeft,
+    socketsRead,
+    socketsGone,
+    census: censusRead.length === 0 ? null : censusRead,
+    history,
+    protocolRead: Number.isInteger(sec.ipc.owner?.protocol) && Number.isInteger(sec.ipc.joiner?.protocol) && Number.isInteger(sec.ownerFirstProtocol) && sec.ownerFirstProtocol >= 0,
+    protocolCalls: (sec.ipc.owner?.protocol ?? 0) + (sec.ipc.joiner?.protocol ?? 0) + (sec.ownerFirstProtocol ?? 0),
+    spawnLeaks
+  });
+  for (const id of ['PA', 'H0', ...[...ARMS].filter((x) => GRADERS[x] !== undefined), 'RUN']) {
+    if (report.arms.some((a) => a.id === id)) continue;
+    if (report.error === undefined) cannotRead(id, 'the run never read it');
+    else report.arms.push({ id, ok: null, said: 'not read: the run stopped before it' });
+  }
+  report.load.end = load();
+  report.ms = Date.now() - t0;
+  safely('the report', () => {
+    mkdirSync(OUT, { recursive: true });
+    writeFileSync(join(OUT, 'probe-p379.json'), `${JSON.stringify(report, (_k, v) => (typeof v === 'bigint' ? String(v) : v), 2)}\n`, { mode: 0o600 });
+  });
+  for (const copy of [OWNER, JOINER]) safely(`the ${copy.role}'s TMPDIR`, () => rmSync(copy.short, { recursive: true, force: true }));
+  if (!KEEP) safely('the scratch world', () => rmSync(RUN, { recursive: true, force: true }));
+  else say(`kept ${RUN} (P379_KEEP=1): the stand-ins' logs under ${STANDIN_DIR}; the report in ${OUT}`);
+}
+
+/** Crashpad's dumps under a profile, as paths. */
+function dumpsIn(profile) {
+  const out = [];
+  for (const sub of ['pending', 'completed', 'new']) {
+    try {
+      for (const n of readdirSync(join(profile, 'Crashpad', sub))) if (n.endsWith('.dmp')) out.push(join(profile, 'Crashpad', sub, n));
+    } catch {
+      /* no such folder */
+    }
+  }
+  return out;
+}
+
+say(`${String(report.arms.filter((a) => a.ok === true).length)} arm(s) passed, ${String(failures)} failed, ${String(unreadable)} could not be read; ${String(Math.round((Date.now() - t0) / 1000))} s, load ${load()}`);
+if (agentsRefused) say('a launch was refused because an agent other than the stand-ins could have run: no run, exit 2');
+process.exit(agentsRefused ? 2 : failures > 0 ? 1 : unreadable > 0 ? 2 : 0);

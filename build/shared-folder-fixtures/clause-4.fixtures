@@ -1,0 +1,96 @@
+// gate:sharedfolder fixtures for clause 4 (build/assert-shared-folder.mjs, build/p379/SPEC.md D24, D26):
+// no process.env write and no log call naming value, values, secret, sealed or plain, under
+// src/main/sharing/, in src/main/credentials/builder-keys.ts and in src/main/machines/exec-plane.ts.
+// Each fixture adds a file under src/main/sharing/ (or replaces builder-keys.ts).
+// fixture: c4-red-a-key-assigned-into-the-environment
+// clause: 4
+// expect: red
+// file: src/main/sharing/p379-fixture-env.ts
+export function exportToken(token: string): void {
+  process.env.GITHUB_TOKEN = token;
+}
+// fixture: c4-red-an-element-assigned
+// clause: 4
+// expect: red
+// file: src/main/sharing/p379-fixture-element.ts
+export function exportKey(name: string, value: string): void {
+  process.env[name] = value;
+}
+// fixture: c4-red-object-assign
+// clause: 4
+// expect: red
+// file: src/main/sharing/p379-fixture-assign.ts
+export function exportKeys(keys: Record<string, string>): void {
+  Object.assign(process.env, keys);
+}
+// fixture: c4-red-through-an-alias
+// clause: 4
+// expect: red
+// file: src/main/sharing/p379-fixture-alias.ts
+export function pointIndex(path: string): void {
+  const env = process.env;
+  env.GIT_INDEX_FILE = path;
+}
+// fixture: c4-red-a-delete
+// clause: 4
+// expect: red
+// file: src/main/sharing/p379-fixture-delete.ts
+export function dropGitDir(): void {
+  delete process.env.GIT_DIR;
+}
+// fixture: c4-red-a-compound-assignment
+// clause: 4
+// expect: red
+// file: src/main/sharing/p379-fixture-compound.ts
+export function widenPath(dir: string): void {
+  process.env.PATH += `:${dir}`;
+}
+// fixture: c4-red-a-value-logged
+// clause: 4
+// expect: red
+// file: src/main/sharing/p379-fixture-log.ts
+import { getLog } from '../log';
+
+const sharingLog = getLog('sharing');
+export function kept(value: string): void {
+  sharingLog.info(`kept ${value}`);
+}
+// fixture: c4-red-a-sealed-release-logged-by-shorthand
+// clause: 4
+// expect: red
+// file: src/main/sharing/p379-fixture-shorthand.ts
+import { getLog } from '../log';
+
+export function sent(sealed: unknown): void {
+  getLog('sharing').warn('a release', { sealed });
+}
+// fixture: c4-red-a-log-line-in-the-second-family
+// clause: 4
+// expect: red
+// file: src/main/credentials/builder-keys.ts
+const log = { debug: (..._a: unknown[]): void => undefined };
+export function builderKeyStore(dir: string): void {
+  const values = { P379A_API_KEY: 'x' };
+  log.debug('kept the keys', { dir, values });
+}
+// fixture: c4-green-reading-the-environment-and-a-count
+// clause: 4
+// expect: green
+// file: src/main/sharing/p379-fixture-read.ts
+import { getLog } from '../log';
+
+const sharingLog = getLog('sharing');
+export function home(names: readonly string[]): string {
+  sharingLog.info('kept the keys', { count: names.length });
+  return process.env['HOME'] ?? '';
+}
+// fixture: c4-green-words-in-comments
+// clause: 4
+// expect: green
+// file: src/main/sharing/p379-fixture-comment.ts
+import { getLog } from '../log';
+
+// process.env.GITHUB_TOKEN = value would put a key in every child; log.info(value) would log it.
+export function said(): void {
+  getLog('sharing').info('a release was kept');
+}

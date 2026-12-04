@@ -59,16 +59,26 @@
  * megabytes, and written out whole it held main's thread for 83 ms (measured
  * by this phase's builder at a load average of 50).
  *
- * ## Stated, not fixed (D12)
+ * ## The three direction marks, refused here (Phase 379)
  *
  * The left-to-right, right-to-left and Arabic letter marks (U+200E, U+200F,
- * U+061C) and the zero-width characters pass the name rule, as they pass the
- * phone's rename since Phase 349: a right-to-left mark moves the neutral
- * characters and digits beside it (`prod<U+200F>-21` draws `prod21-`, and the
- * verifier measured `x-1<U+200F>2<U+200F>3` drawing `x-132`), so it can still
- * make one name read as another, though no override or isolate reaches the
- * window; widening the shared rule would move the phone's vectors, so the
- * joining Mac's own refusal of these three marks is the next phase's. Look-alike letters
+ * U+061C) pass the name rule, as they pass the phone's rename since Phase 349,
+ * and a right-to-left mark moves the neutral characters and digits beside it
+ * (`prod<U+200F>-21` draws `prod21-`, and 378.1's verifier measured
+ * `x-1<U+200F>2<U+200F>3` drawing `x-132`), so it could make one name read as
+ * another. Phase 378.1 stated it and carried the joining Mac's own refusal to
+ * the next phase; Phase 379 (build/p379/SPEC.md §As built) makes it HERE, in
+ * {@link sharedNameOf} alone, after the rule passed: a name from a door holding
+ * one of the three reads as refused, as an override does. The shared rule
+ * (src/shared/session-names.ts) and the phone's vectors do not move, and the
+ * Mac that shares is not asked anything new.
+ *
+ * ## Stated, not fixed (D12)
+ *
+ * The zero-width characters still pass the name rule here, as they pass the
+ * phone's rename since Phase 349 (Phase 379's own new strings are held to
+ * `visibleTextRefusal`, which refuses them; moving these names to it is its
+ * one-line follow-up, his Q1 default). Look-alike letters
  * and two rows of one name pass, as on the Mac. An honest name holding a
  * refused character (a pasted tab or bidi mark, a session renamed outside
  * Tortie) reads as its last good name or the fallback where Phase 378 drew it
@@ -112,14 +122,27 @@ function cutWhole(text: string, max: number): string {
 }
 
 /**
+ * The three direction marks a name from a door may not hold on this Mac
+ * (Phase 379; 378.1's D12 stated them): U+200E, U+200F and U+061C. Read one
+ * code unit at a time, as the name rule reads, and asked only here.
+ */
+const DIRECTION_MARKS: ReadonlySet<number> = new Set([0x200e, 0x200f, 0x061c]);
+
+function holdsDirectionMark(name: string): boolean {
+  for (let i = 0; i < name.length; i += 1) if (DIRECTION_MARKS.has(name.charCodeAt(i))) return true;
+  return false;
+}
+
+/**
  * A NAME FROM A DOOR, HELD (D2): trimmed, cut to 120 units at a whole
- * character, trimmed again, and that cut when the one name rule passes it;
- * null for anything else, a value that is not a string among them.
+ * character, trimmed again, and that cut when the one name rule passes it and
+ * it holds none of the three direction marks (Phase 379); null for anything
+ * else, a value that is not a string among them.
  */
 export function sharedNameOf(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;
   const name = trimmedSessionName(cutWhole(trimmedSessionName(raw), SESSION_NAME_MAX_UNITS));
-  return sessionNameRefusal(name) === null ? name : null;
+  return sessionNameRefusal(name) === null && !holdsDirectionMark(name) ? name : null;
 }
 
 /** Every half of a pair that stands alone made U+FFFD, read one unit at a time. A whole pair stays. */

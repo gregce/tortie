@@ -19,6 +19,13 @@
  * session lived, so a session that had once produced output read "working"
  * forever. Detection now runs in main for every session, attached or not
  * (src/main/activity), and this slice just renders what it is told.
+ *
+ * PHASE 379 (build/p379/SPEC.md D15). The three reads that LIST a project's
+ * sessions (`projectSessions`, the selection kept valid in `applySessions`,
+ * `attentionCountFor`) ask `sessionInProject` (src/shared/team.ts): the Phase
+ * 90.3 pair as before, or the other Mac's session of an Orchestrator project in
+ * this Mac's tab of it. No verb asks it: a create, a restore and a restart land
+ * by the pair, and every verb on a team session is refused by its own id.
  */
 
 import type { StateCreator } from 'zustand';
@@ -86,6 +93,28 @@ import {
   targetOfProject,
   targetOfSession
 } from '@shared/workspace-target';
+// PHASE 379 (build/p379/SPEC.md D15). Which project LISTS a session: the pair
+// above, or a team session in its local tab. The three reads below that list a
+// project's sessions ask it; every verb still goes by the session's own id and
+// machine, so `landWhenActive` and the create's tab landing keep the pair.
+import { sessionInProject, teamFolderOf } from '@shared/team';
+
+/**
+ * PHASE 379 (D15). The session a tab falls back to when nothing in it is
+ * remembered: its last session of THIS Mac's own, else its last. Main lists
+ * the other Mac's sessions after this Mac's own, so "the last" alone would
+ * open every Orchestrator tab, at every launch, on the other Mac's session and
+ * start reading it through the door. A tab with no team session falls back to
+ * its last session, exactly as before. Read by the store's selection here and
+ * by ../app/surfaces.ts and ../app/TerminalRegion.tsx, so the three agree.
+ */
+export function lastOwnSession<T extends Session>(sessions: readonly T[]): T | undefined {
+  for (let i = sessions.length - 1; i >= 0; i--) {
+    const one = sessions[i];
+    if (one !== undefined && teamFolderOf(one) === null) return one;
+  }
+  return sessions[sessions.length - 1];
+}
 // Direct module import (NOT ../settings barrel): the barrel re-exports
 // integration.ts which imports the app store — presets.ts itself does not.
 import { defaultLaunchArgsFor } from '../settings/presets';
@@ -1064,14 +1093,14 @@ export const createSessionsSlice: StateCreator<
         if (proj) {
           const target = targetOfProject(proj);
           const inProject = sessions.filter((x) =>
-            sameTarget(targetOfSession(x), target)
+            sessionInProject(x, target)
           );
           const selected = activeSessionByProject[activeProjectId];
           if (
             selected === undefined ||
             !inProject.some((x) => x.id === selected)
           ) {
-            const fallback = inProject[inProject.length - 1];
+            const fallback = lastOwnSession(inProject);
             if (fallback) {
               set((st) => ({
                 activeSessionByProject: {
@@ -1754,7 +1783,7 @@ export const createSessionsSlice: StateCreator<
       const project = s.projects.find((p) => p.id === id);
       if (!project) return [];
       const target = targetOfProject(project);
-      return s.sessions.filter((x) => sameTarget(targetOfSession(x), target));
+      return s.sessions.filter((x) => sessionInProject(x, target));
     },
 
     activeSession() {
@@ -1764,7 +1793,7 @@ export const createSessionsSlice: StateCreator<
       const sessions = s.projectSessions();
       return (
         sessions.find((x) => x.id === selected) ??
-        sessions[sessions.length - 1] ??
+        lastOwnSession(sessions) ??
         null
       );
     },
@@ -1789,7 +1818,7 @@ export const createSessionsSlice: StateCreator<
       const target = targetOfProject({ path: projectPath, machineId });
       return s.sessions.filter(
         (x) =>
-          sameTarget(targetOfSession(x), target) &&
+          sessionInProject(x, target) &&
           s.effectiveStatus(x) === 'needs_input'
       ).length;
     }

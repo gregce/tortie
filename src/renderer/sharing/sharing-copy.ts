@@ -24,9 +24,23 @@
  * The file names no platform and imports nothing that runs: it is strings and
  * small pure composers, read by the main window, the Settings window and the
  * tests alike.
+ *
+ * PHASE 379 APPENDS ORCHESTRATOR'S WORDS (build/p379/SPEC.md §6), at the end
+ * of this file, and moves none of Phase 378's: a Sessions share reads as it did
+ * but for the share sheet's Mode row. His brief counted 146 words on the four
+ * Orchestrator sheets, and §6 counts each surface against it;
+ * `__tests__/p379-surfaces.test.tsx` (rows U1 to U7) counts what each surface
+ * draws from these constants. MAIN OWNS what main composes, as it did in Phase
+ * 378, and none of it is spelled here: D13's share line and D29's You give
+ * line (hashed facts his and the second person's presses record), the setup
+ * sheet's six rows (`src/main/sharing/setup.ts`, carried on `SharedSetupRow`),
+ * Start's refusal (`SharedStartResult.sentence`), Send keys' sentence
+ * (`SharedSendKeysResult.sentence`, `src/main/sharing/keys.ts`), and the
+ * folder command's answers, which agents read (`src/main/sharing/command.ts`).
+ * The surfaces test reads main's spellings of those against §6 as text.
  */
 
-import type { SharedLevel } from '@shared/shared-projects';
+import type { SharedFlavor, SharedLevel } from '@shared/shared-projects';
 
 // ---------------------------------------------------------------------------
 // The clock (D3's rule, read by every surface below)
@@ -207,3 +221,182 @@ export const PASTE_TOO_LONG = 'That paste is too long to send.';
 export const NO_NEW_SESSION_HERE = 'New sessions start on the Mac that shared this project.';
 /** A file dragged over a shared session's pane: its paths name this Mac, so nothing is sent (D32, the integrator's). */
 export const DROP_ON_SHARED = 'Files stay on this Mac';
+
+// ===========================================================================
+// PHASE 379 — Orchestrator (build/p379/SPEC.md §6). Appended; nothing above
+// moves. Each block names the surface that draws it and the decision it
+// comes from.
+// ===========================================================================
+
+// ---------------------------------------------------------------------------
+// The share sheet's Mode and its second step row, on his Mac (D13, §6, Q10)
+// ---------------------------------------------------------------------------
+
+/**
+ * The share sheet's segmented control, and Settings' label for the same fact.
+ * The mode is chosen per invite on the sheet; Settings only names it (Q10).
+ */
+export const ROW_MODE = 'Mode';
+/** The two modes, as the segments and Settings' label name them. */
+export const FLAVOR_LABEL: Readonly<Record<SharedFlavor, string>> = {
+  sessions: 'Sessions',
+  orchestrator: 'Orchestrator'
+};
+/** The Orchestrator sheet's second step row: the project's shared folder (D2, D13). */
+export const STEP_SHARED_FOLDER = 'Shared folder';
+/** Its state once main made the hub and the folder at his press (D13). */
+export const FOLDER_MADE = 'made';
+/**
+ * Its state when the link his press made was taken back because the folder
+ * could not be made, and main named no reason yet (D13: main takes the link
+ * back the way Cancel does). Main's own sentence, when it names one, is drawn
+ * in its place.
+ */
+export const FOLDER_NOT_MADE = 'not made';
+
+// ---------------------------------------------------------------------------
+// The join sheet for an Orchestrator link, on the second Mac (D18, D29)
+// ---------------------------------------------------------------------------
+
+/** What an Orchestrator link gives: its sessions to read, and the shared folder. */
+export const YOU_GET_ORCHESTRATOR = 'Sessions and its folder';
+/**
+ * The way back, said before anything is sent (THE CAP; research 148 Q4, his
+ * yes): joining gives his Mac this Mac's sessions of the project, to read.
+ */
+export const ROW_YOU_GIVE = 'You give';
+export const YOU_GIVE_READ = 'Your sessions, to read';
+/** The folder the code is cloned into, named before Join (D18). */
+export const ROW_INTO = 'Into';
+/**
+ * The joining sheet's word when the door served no hold to an Orchestrator
+ * link: the join stands as a Sessions join, never wider (D18).
+ */
+export const JOINED_SESSIONS_ONLY = 'Joined for sessions only.';
+
+// ---------------------------------------------------------------------------
+// The setup, ready and rule sheets, on the second Mac (D19 to D21). Drawn by
+// src/renderer/sharing/{SetupSheet,RuleSheet}.tsx; their rows are main's.
+// ---------------------------------------------------------------------------
+
+/** The setup sheet's title while a row still runs. */
+export const setupTitle = (name: string): string => `Setting up ${name}`;
+/** The same sheet's title once every row Start needs is done. */
+export const readyTitle = (name: string): string => `${name} is ready`;
+/**
+ * The line kept on the ready sheet (D20): the one choice on the second Mac
+ * that can do damage is the person's own sealed setting. Tortie cannot know
+ * how his orchestrator starts, so the brief's "as his orchestrator starts" is
+ * not said.
+ */
+export const STARTS_WITHOUT_PROMPTS = 'Starts without permission prompts.';
+export const BTN_REVIEW = 'Review';
+export const BTN_LATER = 'Later';
+/** The press that starts the orchestrator: never the default (D20, V2). */
+export const BTN_START = 'Start';
+/** Start refused for want of the sealed danger default: the button to that card (D20, V5). Main says why. */
+export const BTN_OPEN_LAUNCH_DEFAULTS = 'Open Launch defaults';
+/** The rule sheet's title (D21). The difference under it is data. */
+export const ruleTitle = (mac: string): string => `${mac} changed a rule`;
+export const BTN_NOT_NOW = 'Not now';
+/** Records the version read by its hash, then the files (D21, refusal 8). */
+export const BTN_ACCEPT = 'Accept';
+
+// ---------------------------------------------------------------------------
+// The notices (D21, D28). The joined notice is Phase 378's `joinedNotice`
+// with a second action for an Orchestrator Mac; Send keys' own sentence is
+// main's (`SharedSendKeysResult.sentence`).
+// ---------------------------------------------------------------------------
+
+/** The joined notice's first action for an Orchestrator Mac, and Settings' Mac row button before the first send. */
+export const BTN_SEND_KEYS = 'Send keys';
+/** After the first send the Mac row's button reads this; a press reads the values again (D28, Q13). */
+export const BTN_SEND_AGAIN = 'Send again';
+/** The `Shared with` row's native menu row for an Orchestrator Mac (§10). Title case, as a menu row is. */
+export const MENU_SEND_KEYS = 'Send Keys';
+/** A Remove of a Mac that was sent keys says this: Remove cannot take a key back (D28). */
+export const keepsKeysNotice = (label: string): string => `${label} keeps the keys it was sent.`;
+/** A pulled rules version the second person has not accepted (D21), with Review. */
+export const ruleChangedNotice = (mac: string): string => `${mac} changed a rule.`;
+/** A release whose name set is new (D21), with Review. */
+export const newKeysNotice = (mac: string, n: number): string =>
+  `${mac} sent ${String(n)} new ${n === 1 ? 'key' : 'keys'}.`;
+/**
+ * THE FIX ROUND (lens C): main could not make a folder's hub after his press
+ * and took the link back; said whether or not the share sheet is open. Why is
+ * the sheet's Shared folder line when he shares the folder again. Nine words
+ * with a one-word name (§6's notices, ten at most).
+ */
+export const linkTakenBackNotice = (name: string): string => `Link to ${name} taken back: shared folder not made.`;
+
+// ---------------------------------------------------------------------------
+// The team section in the dock (D16, D17). Drawn by
+// src/renderer/app/TeamSection.tsx; the names in it are each Mac's own records.
+// ---------------------------------------------------------------------------
+
+/** The heading over the claims, with their count beside it. */
+export const TEAM_PHASES = 'Phases';
+/** The release row when no Mac holds the `release` claim. */
+export const NO_TRAIN = 'No train';
+/** The release row when one does, with its holder's badge beside it. */
+export const trainRow = (stage: string): string => `Train ${stage}`;
+/** Added to the release row while the other Mac does not answer: `No train, as of 16:44`. */
+export const asOfTail = (at: number): string => `, as of ${clockOf(at)}`;
+/** The quiet form of the badge for this Mac's own claims. */
+export const TEAM_YOU = 'you';
+/** What each of the other Mac's setup steps reads as, in the team's setup row (his Mac only). */
+export const SETUP_STEP_WORDS: Readonly<Record<'folder' | 'code' | 'keys' | 'ready', string>> = {
+  folder: 'bringing the folder',
+  code: 'cloning the code',
+  keys: 'waiting for keys',
+  ready: 'ready to start'
+};
+/** `Setting up · cloning the code 62%`: the other Mac's setup, on his Mac (D17). */
+export function teamSetupLine(step: 'folder' | 'code' | 'keys' | 'ready', percent: number | null): string {
+  const words = SETUP_STEP_WORDS[step];
+  return percent === null ? `Setting up · ${words}` : `Setting up · ${words} ${String(percent)}%`;
+}
+/** State files dropped whole (D5, D16); each path and reason is on its hover. */
+export const filesNotRead = (n: number): string => (n === 1 ? '1 file not read' : `${String(n)} files not read`);
+/**
+ * The strip over a local session's pane in an Orchestrator project on the
+ * second Mac, while the hold fails (D17): takes and notes wait, and nothing
+ * queues them for later (Q7).
+ */
+export const takesWaitStrip = (mac: string): string => `${mac} is not answering. Takes and notes wait.`;
+
+// ---------------------------------------------------------------------------
+// Settings, Shared Projects: Orchestrator's rows (D23, D28, D29, §6)
+// ---------------------------------------------------------------------------
+
+/** The builder keys row of one Orchestrator project, on his Mac. */
+export const ROW_BUILDER_KEYS = 'Builder keys';
+/**
+ * `6 of 36 · sent to 1 Mac`: the names he chose, of the names his login shell
+ * offers that both rules allow, and to how many Macs they were sealed. Before
+ * any send the second half is not drawn.
+ */
+export function builderKeysLine(chosen: number, offered: number, sentTo: number): string {
+  const head = `${String(chosen)} of ${String(offered)}`;
+  if (sentTo <= 0) return head;
+  return `${head} · sent to ${String(sentTo)} ${sentTo === 1 ? 'Mac' : 'Macs'}`;
+}
+/** Opens the shell-variable picker in its builder scope. */
+export const BTN_CHOOSE = 'Choose…';
+/** On the second Mac, an Orchestrator join's row before Start; `Open` after it (D19). */
+export const BTN_SET_UP = 'Set up';
+
+// ---------------------------------------------------------------------------
+// The shell-variable picker in its builder scope (D23). The picker's own
+// words for its field, its note and its count are env-copy.ts's.
+// ---------------------------------------------------------------------------
+
+/** The picker's title in the builder scope. */
+export const builderKeysTitle = (name: string): string => `Builder keys for ${name}`;
+/**
+ * The cap, said on the rows that cannot be ticked once sixteen are (D24): the
+ * picker's own count is said while he ticks, never first at the press.
+ */
+export const BUILDER_KEYS_CAP = 'Sixteen keys is the most Tortie sends.';
+/** The picker's commit in the builder scope: it keeps the names ticked, so unticking one removes it. */
+export const BTN_SAVE = 'Save';

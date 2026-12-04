@@ -491,7 +491,11 @@ describe('rebuilding from capsules and stamps', () => {
       // user table like the rest, so the digest covers it.
       'remote_projects',
       'restore_attempts',
-      'sessions'
+      'sessions',
+      // Phase 379. The additive table that records a project shared as an
+      // orchestrator, or joined as one, and the key NAMES chosen for it. It is
+      // a user table like the rest, so the digest covers it.
+      'shared_projects'
     ]);
   });
 

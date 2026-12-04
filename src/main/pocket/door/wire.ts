@@ -41,11 +41,23 @@
  * deadline and not the window is dropped whole, because a deadline is part of
  * the one admission main decided. Absent, the door has no deadline of its own
  * and the window is main's word alone, as before this phase.
+ *
+ * THE PEER SET RIDES APART FROM THE SERVED SET (Phase 379, build/p379/SPEC.md
+ * D11). A start and an update may carry `peer`, the routes of the door's peer
+ * table (`./table.ts`'s `POCKET_PEER_ROUTES`) main lets through now: each an id
+ * of that table, named once, no more of them than it has rows, or the message
+ * is dropped whole. A start without it forwards NO peer route; an update
+ * without it keeps the set the door holds. It is never a member of `routes`,
+ * which stays the routes a person allowed of the phone's table, so no phone's
+ * served set, ledger or frozen set moves. A peer request crosses back as its
+ * own arm, {@link DoorPeerRequest}, validated by {@link doorPeerRequestOf};
+ * {@link doorRequestOf} stays the phone's routes alone, so anything that bounds
+ * a phone's request with it can never be handed a peer one.
  */
 
 import type { PocketRouteId } from '@shared/ipc/pocket';
-import { POCKET_WRITE_BODY_CAPS } from './limits';
-import { POCKET_ROUTES } from './table';
+import { POCKET_PEER_BODY_CAPS, POCKET_WRITE_BODY_CAPS } from './limits';
+import { POCKET_PEER_ROUTES, POCKET_PEER_ROUTE_IDS, POCKET_ROUTES, type PocketPeerRouteId } from './table';
 
 // ---------------------------------------------------------------------------
 // The bounds, checked by BOTH validators
@@ -121,6 +133,11 @@ export type ToDoor =
        * person allowed. REQUIRED: a start without them is dropped whole.
        */
       readonly routes: readonly PocketRouteId[];
+      /**
+       * The peer routes this door forwards (Phase 379, D11), or absent: none.
+       * Never part of `routes`.
+       */
+      readonly peer?: readonly PocketPeerRouteId[];
     }
   | {
       readonly kind: 'update';
@@ -130,6 +147,8 @@ export type ToDoor =
       readonly windowUntil?: number;
       /** A new served set (Phase 333.12, D7), replacing the one the door holds. */
       readonly routes?: readonly PocketRouteId[];
+      /** Phase 379 (D11): a new peer set, replacing the one the door holds; absent, unchanged. */
+      readonly peer?: readonly PocketPeerRouteId[];
     }
   | { readonly kind: 'answer'; readonly id: number; readonly status: 200 | 404; readonly body: string | null }
   /** Admission closes, synchronously on arrival. */
@@ -178,6 +197,27 @@ export type DoorRequest =
       readonly channel: string;
     };
 
+/**
+ * One PEER request the door admitted (Phase 379, build/p379/SPEC.md D11), as
+ * main is handed it: a route of the peer table, signed exactly as a phone's
+ * request is, over the connection whose pin completed its handshake. A `GET`'s
+ * target is its path and its query; a `POST`'s is its path alone, and its body
+ * is at most its route's own cap and parsed in main alone.
+ */
+export interface DoorPeerRequest {
+  readonly route: PocketPeerRouteId;
+  readonly method: 'GET' | 'POST';
+  readonly target: string;
+  readonly headers: DoorSignatureHeaders;
+  /** The signed body, as bytes. Main parses it; nothing here does. */
+  readonly body: Uint8Array;
+  /** The phoneId whose pin completed THIS connection's handshake. */
+  readonly channel: string;
+}
+
+/** Everything the door forwards to main: a phone's request or a peer's (Phase 379). */
+export type DoorForwarded = DoorRequest | DoorPeerRequest;
+
 /** Why the door process destroyed a connection or refused a request. A WORD. */
 export type DoorRefusalWord =
   | 'proxy'
@@ -215,7 +255,7 @@ export const DOOR_REFUSAL_WORDS: readonly DoorRefusalWord[] = Object.freeze([
 export type FromDoor =
   | { readonly kind: 'listening'; readonly localPort: number }
   | { readonly kind: 'refused'; readonly reason: 'bind-failed' }
-  | { readonly kind: 'request'; readonly id: number; readonly generation: number; readonly request: DoorRequest }
+  | { readonly kind: 'request'; readonly id: number; readonly generation: number; readonly request: DoorForwarded }
   | { readonly kind: 'refusal'; readonly word: DoorRefusalWord }
   | { readonly kind: 'stopped'; readonly accepted: number; readonly joined: boolean; readonly waitedMs: number };
 
@@ -302,6 +342,31 @@ function routesOf(value: unknown): PocketRouteId[] | null {
     out.push(row.id);
   }
   return out;
+}
+
+/**
+ * A peer set (Phase 379, D11), or null: an array of at most as many ids as
+ * the peer table has rows, each the id of one of ITS rows, none named twice.
+ * A phone route's id is refused here, as a peer id is in {@link routesOf}, so
+ * the two sets can never be confused on the wire.
+ */
+function peerRoutesOf(value: unknown): PocketPeerRouteId[] | null {
+  if (!Array.isArray(value) || value.length > POCKET_PEER_ROUTES.length) return null;
+  const out: PocketPeerRouteId[] = [];
+  const seen = new Set<string>();
+  for (const id of value as unknown[]) {
+    if (typeof id !== 'string' || seen.has(id)) return null;
+    const row = POCKET_PEER_ROUTES.find((r) => r.id === id);
+    if (row === undefined) return null;
+    seen.add(id);
+    out.push(row.id);
+  }
+  return out;
+}
+
+/** Is this request one of the peer table's (Phase 379, D11)? The host's ONE dispatch asks it. */
+export function isDoorPeerRequest(request: DoorForwarded): request is DoorPeerRequest {
+  return (POCKET_PEER_ROUTE_IDS as readonly string[]).includes(request.route);
 }
 
 /** The four signature headers within their bounds, or null. */
@@ -399,6 +464,35 @@ export function doorRequestOf(value: unknown): DoorRequest | null {
   };
 }
 
+/**
+ * One admitted PEER request within every bound, or null (Phase 379, D11).
+ *
+ * The route a row of the peer table; the method that row's EXACTLY; the
+ * target that row's path, followed for a `GET` by nothing or by a query
+ * (`?…`) and for a `POST` by nothing at all; the four signature headers; the
+ * body at most the signed read cap for a `GET` and its row's own cap
+ * (`POCKET_PEER_BODY_CAPS`) for a `POST`; and the connection's channel.
+ * Nothing here parses the body.
+ */
+export function doorPeerRequestOf(value: unknown): DoorPeerRequest | null {
+  if (!isObject(value)) return null;
+  const row = POCKET_PEER_ROUTES.find((r) => r.id === value['route']);
+  if (row === undefined) return null;
+  if (value['method'] !== row.method) return null;
+  const target = value['target'];
+  if (!boundedString(target, 1, DOOR_TARGET_MAX_CHARS)) return null;
+  const query = target.slice(row.path.length);
+  if (!target.startsWith(row.path) || !(query === '' || (row.method === 'GET' && query.startsWith('?')))) return null;
+  const headers = signatureHeadersOf(value['headers']);
+  if (headers === null) return null;
+  const body = value['body'];
+  const cap = row.method === 'POST' ? POCKET_PEER_BODY_CAPS[row.id as keyof typeof POCKET_PEER_BODY_CAPS] : POCKET_READ_BODY_CAP_BYTES;
+  if (!(body instanceof Uint8Array) || cap === undefined || body.byteLength > cap) return null;
+  const channel = value['channel'];
+  if (!boundedString(channel, 1, DOOR_PHONE_HEADER_MAX)) return null;
+  return { route: row.id, method: row.method, target, headers, body: new Uint8Array(body), channel };
+}
+
 /** A message main sent the door, or null. Run by the door process. */
 export function toDoorOf(value: unknown): ToDoor | null {
   if (!isObject(value)) return null;
@@ -420,6 +514,10 @@ export function toDoorOf(value: unknown): ToDoor | null {
       // PHASE 333.12 (D7): no served set, no door. Never "every route".
       const routes = routesOf(value['routes']);
       if (routes === null) return null;
+      // PHASE 379 (D11): the peer set, when named, a set of the peer table's
+      // ids; absent, none is forwarded.
+      const peer = value['peer'] === undefined ? undefined : peerRoutesOf(value['peer']);
+      if (peer === null) return null;
       return {
         kind: 'start',
         generation,
@@ -428,11 +526,19 @@ export function toDoorOf(value: unknown): ToDoor | null {
         host: { name: host['name'], port: host['port'] },
         windowOpen,
         ...(windowUntil === undefined ? {} : { windowUntil }),
-        routes
+        routes,
+        ...(peer === undefined ? {} : { peer })
       };
     }
     case 'update': {
-      const out: { kind: 'update'; pins?: DoorPin[]; windowOpen?: boolean; windowUntil?: number; routes?: PocketRouteId[] } = {
+      const out: {
+        kind: 'update';
+        pins?: DoorPin[];
+        windowOpen?: boolean;
+        windowUntil?: number;
+        routes?: PocketRouteId[];
+        peer?: PocketPeerRouteId[];
+      } = {
         kind: 'update'
       };
       if (value['pins'] !== undefined) {
@@ -454,6 +560,12 @@ export function toDoorOf(value: unknown): ToDoor | null {
         const routes = routesOf(value['routes']);
         if (routes === null) return null;
         out.routes = routes;
+      }
+      // PHASE 379 (D11): a new peer set replaces the one the door holds.
+      if (value['peer'] !== undefined) {
+        const peer = peerRoutesOf(value['peer']);
+        if (peer === null) return null;
+        out.peer = peer;
       }
       return out;
     }
@@ -492,7 +604,9 @@ export function fromDoorOf(value: unknown): FromDoor | null {
       const id = value['id'];
       const generation = value['generation'];
       if (!isCount(id) || !isCount(generation)) return null;
-      const request = doorRequestOf(value['request']);
+      // A phone's request, or (Phase 379, D11) a peer's, each by its own
+      // validator; anything else drops the message whole.
+      const request: DoorForwarded | null = doorRequestOf(value['request']) ?? doorPeerRequestOf(value['request']);
       return request === null ? null : { kind: 'request', id, generation, request };
     }
     case 'refusal': {

@@ -23,8 +23,12 @@
  *     and on every change. Since Phase 378 (build/p378/SPEC.md D12) an open
  *     window carries its own deadline, `windowUntil`, which the process holds
  *     itself, so a message from main that is late never stretches the window.
+ *     Since Phase 379 (build/p379/SPEC.md D11) a start and an update may carry
+ *     the PEER set, the routes of the door's peer table main lets through now
+ *     (`./door/table.ts`'s `POCKET_PEER_ROUTES`), apart from the served set and
+ *     never inside it; absent on a start, none is forwarded.
  *     The process hands main a parsed, bounded request (`./door/wire.ts`) and
- *     never a raw byte stream.
+ *     never a raw byte stream: a phone's, or a peer's in its own arm.
  *  3. **Refusal 7 by instance.** Every process has a generation, and main
  *     keeps the admission of each. A request is answered only if its
  *     generation's door has not begun to stop, asked with nothing awaited
@@ -34,7 +38,12 @@
  *
  * It does not know what a route answers or what a pairing is. The request
  * handler is passed in (`./server.ts`), so nothing here can import the route
- * table and nothing in the route table can start a process.
+ * table and nothing in the route table can start a process. Since Phase 379
+ * the handler the host passes is ONE dispatch on the route id (D11): a peer
+ * request to `./peer-server.ts`'s handler, every other to `./server.ts`'s. A
+ * handler composed for the phone's routes alone may still be passed, as every
+ * test and harness does: it refuses a peer route `route`, because the phone's
+ * table has no row for it.
  *
  * ## Its life, and the order it dies in
  *
@@ -62,9 +71,10 @@ import type { PocketRouteId } from '@shared/ipc/pocket';
 import { DIAGNOSTIC_BUILD } from '../diagnostic-build/flag';
 import { diagnosticEvent } from '../diagnostic-build/events';
 import { getLog } from '../log';
-import type { DoorPin, DoorRequest, DoorSpawner, DoorChild, ToDoor } from './door/wire';
+import type { DoorForwarded, DoorPin, DoorRequest, DoorSpawner, DoorChild, ToDoor } from './door/wire';
 import { fromDoorOf, toDoorOf } from './door/wire';
 import { DOOR_STOP_CLOSE_MS, DOOR_STOP_JOIN_MS } from './door/limits';
+import type { PocketPeerRouteId } from './door/table';
 import {
   ensureDoorIdentity,
   holdDoorIdentity,
@@ -74,7 +84,7 @@ import {
   type IdentityOutcome
 } from './tls';
 
-export type { DoorPin, DoorRequest, DoorSpawner, DoorChild } from './door/wire';
+export type { DoorForwarded, DoorPeerRequest, DoorPin, DoorRequest, DoorSpawner, DoorChild } from './door/wire';
 export { DOOR_STOP_CLOSE_MS, DOOR_STOP_JOIN_MS } from './door/limits';
 
 const log = getLog('pocket');
@@ -128,11 +138,24 @@ export interface DoorAnswer {
   readonly acted?: true;
 }
 
-/** `./server.ts`'s handler, handed the door that accepted the request. */
-export type DoorRequestHandler = (request: DoorRequest, door: DoorAdmission) => Promise<DoorAnswer>;
+/**
+ * `./server.ts`'s handler, handed the door that accepted the request. Since
+ * Phase 379 (D11) it names the request it takes: a phone's by default, a
+ * peer's for `./peer-server.ts`'s handler (`DoorRequestHandler<DoorPeerRequest>`),
+ * and either for the host's one dispatch (`DoorRequestHandler<DoorForwarded>`).
+ */
+export type DoorRequestHandler<R extends DoorForwarded = DoorRequest> = (request: R, door: DoorAdmission) => Promise<DoorAnswer>;
 
 export interface DoorStartInput {
-  readonly handle: DoorRequestHandler;
+  /**
+   * Handed every request the door forwards: a phone's, or (Phase 379, D11) a
+   * peer's. Declared as a METHOD on purpose, so a handler composed for the
+   * phone's routes alone (`createPocketHandler`, which every test and harness
+   * passes) is accepted as it always was; such a handler refuses a peer route
+   * `route`, since the phone's table has no row for it, and the host passes
+   * its one dispatch, which hands a peer request to the peer handler.
+   */
+  handle(request: DoorForwarded, door: DoorAdmission): Promise<DoorAnswer>;
   /** The name and port a phone dials, which the door checks SNI and `Host` against. */
   readonly publicHost: { readonly name: string; readonly port: number };
   readonly pins: readonly DoorPin[];
@@ -149,6 +172,11 @@ export interface DoorStartInput {
    * process drops whole without it.
    */
   readonly routes: readonly PocketRouteId[];
+  /**
+   * The peer routes the door forwards (Phase 379, D11), posted in the start
+   * message beside `routes` and never inside it. Absent: none.
+   */
+  readonly peer?: readonly PocketPeerRouteId[];
   /** Tests. Defaults to the real sealed identity. */
   readonly identity?: (options: IdentityOptions) => IdentityOutcome;
   /** Tests. Defaults to the identity file's own path. */
@@ -354,7 +382,9 @@ export class PocketDoor {
       host: { name: input.publicHost.name, port: input.publicHost.port },
       windowOpen: input.windowOpen,
       ...(input.windowUntil === undefined ? {} : { windowUntil: input.windowUntil }),
-      routes: [...input.routes]
+      routes: [...input.routes],
+      // PHASE 379 (D11): the peer set, apart from the served set; absent, none.
+      ...(input.peer === undefined ? {} : { peer: [...input.peer] })
     });
     let deadline: ReturnType<typeof setTimeout> | undefined;
     const late = new Promise<FirstWord>((resolve) => {
@@ -410,22 +440,32 @@ export class PocketDoor {
    * The pins, the window or (Phase 333.12, D7) the served set moved. A socket
    * whose key is no longer pinned is cut; a new served set cuts nothing, and
    * every later request is asked against it. Phase 378 (D12): the window's own
-   * deadline rides beside the window, and only beside it.
+   * deadline rides beside the window, and only beside it. Phase 379 (D11): a
+   * new peer set replaces the door's whole, and cuts nothing either.
    */
   update(update: {
     pins?: readonly DoorPin[];
     windowOpen?: boolean;
     windowUntil?: number;
     routes?: readonly PocketRouteId[];
+    peer?: readonly PocketPeerRouteId[];
   }): void {
     if (this.shuttingDown) return;
-    const message: { kind: 'update'; pins?: DoorPin[]; windowOpen?: boolean; windowUntil?: number; routes?: PocketRouteId[] } = {
+    const message: {
+      kind: 'update';
+      pins?: DoorPin[];
+      windowOpen?: boolean;
+      windowUntil?: number;
+      routes?: PocketRouteId[];
+      peer?: PocketPeerRouteId[];
+    } = {
       kind: 'update'
     };
     if (update.pins !== undefined) message.pins = [...update.pins];
     if (update.windowOpen !== undefined) message.windowOpen = update.windowOpen;
     if (update.windowOpen !== undefined && update.windowUntil !== undefined) message.windowUntil = update.windowUntil;
     if (update.routes !== undefined) message.routes = [...update.routes];
+    if (update.peer !== undefined) message.peer = [...update.peer];
     this.post(message);
   }
 
@@ -449,7 +489,7 @@ export class PocketDoor {
     }
   }
 
-  private receive(raw: unknown, handle: DoorRequestHandler): void {
+  private receive(raw: unknown, handle: DoorStartInput['handle']): void {
     const message = fromDoorOf(raw);
     if (message === null) {
       droppedMessages += 1;
@@ -483,7 +523,7 @@ export class PocketDoor {
     }
   }
 
-  private dispatch(id: number, generation: number, request: DoorRequest, handle: DoorRequestHandler): void {
+  private dispatch(id: number, generation: number, request: DoorForwarded, handle: DoorStartInput['handle']): void {
     // REFUSAL 7 BY GENERATION: a request stamped for a door that is not this
     // one, or for a door that has begun to stop, is refused before a handler
     // sees it.
@@ -653,14 +693,16 @@ export async function startPocketDoor(input: DoorStartInput): Promise<DoorStartR
 }
 
 /**
- * The pins, the window (since Phase 378 with its own deadline, D12) or (Phase
- * 333.12, D7) the served set moved. Nothing happens when no door is open.
+ * The pins, the window (since Phase 378 with its own deadline, D12), (Phase
+ * 333.12, D7) the served set or (Phase 379, D11) the peer set moved. Nothing
+ * happens when no door is open.
  */
 export function updatePocketDoor(update: {
   pins?: readonly DoorPin[];
   windowOpen?: boolean;
   windowUntil?: number;
   routes?: readonly PocketRouteId[];
+  peer?: readonly PocketPeerRouteId[];
 }): void {
   current?.update(update);
 }

@@ -125,6 +125,10 @@ import {
 // `getSettings` and never `loadFile` or the raw file: a name an agent wrote
 // into settings.json has already been dropped by the time this module sees it.
 import { getSettings } from '../settings/store';
+// PHASE 379 (D27). The builder keys one new session gets: a leaf that reads
+// the joins file, the sealed confirm record and the second vault family, and
+// writes nothing.
+import { builderKeysEnvFor } from '../sharing/keys-env';
 import { LOCAL_MACHINE } from './reconcile-plan';
 
 /**
@@ -156,6 +160,14 @@ const broadcast = broadcastEvent;
  *
  * NO ROLLBACK. Nothing here ends the session a create started so that its
  * error becomes true. Tortie never ends a session on its own.
+ *
+ * PHASE 379 KEEPS "BEFORE IT, A FAILURE IS TRUE" FOR A KEYED CREATE. A Claude
+ * Code session in an Orchestrator clone folder is handed its builder keys as
+ * the tmux client's environment (`secretEnv`, build/p379/SPEC.md D27). When a
+ * key did not reach the new session, `tmux.createSession` itself ends the
+ * session it made a moment ago, by the immutable id tmux answered, and THEN
+ * throws, so its throw still means nothing runs and the catch below still
+ * removes a row nobody's session holds. Nothing after the return ends anything.
  *
  * The line names the step, the session id and the error's code, and never
  * the error's message, which can hold payload (V8's `JSON.parse` error quotes
@@ -876,15 +888,25 @@ export async function createLocalSession(
 
   let info: tmux.TmuxSessionInfo;
   try {
+    // PHASE 202. The login layer goes in as its own argument rather than
+    // through `spec.env`, because `spec.env` is written into the manifest
+    // row verbatim and replayed at restore. The row carries the NAME and
+    // this directory is composed again at every launch.
+    const paneEnv = paneEnvFor(spec.env, resolvedEnv, id, process.env, loginEnv);
+    // PHASE 379 (build/p379/SPEC.md D27). The builder keys a Claude Code
+    // session in an Orchestrator clone folder gets, minus every name its own
+    // `-e` set holds, or none. NEVER on the row, never in `paneEnv` and never
+    // an argument: `createSession` hands them to tmux as the client's
+    // environment. Asked here, inside the spawn's try and before the spawn, so
+    // the catch below still removes the row if anything before the spawn
+    // throws, and it never throws (no keys is its only failure).
+    const secretEnv = await builderKeysEnvFor({ cwd, agent: input.agent, paneEnvNames: Object.keys(paneEnv) });
     info = await tmux.createSession({
       displayName: input.name,
       cwd,
       argv: spawnArgv,
-      // PHASE 202. The login layer goes in as its own argument rather than
-      // through `spec.env`, because `spec.env` is written into the manifest
-      // row verbatim and replayed at restore. The row carries the NAME and
-      // this directory is composed again at every launch.
-      env: paneEnvFor(spec.env, resolvedEnv, id, process.env, loginEnv),
+      env: paneEnv,
+      secretEnv,
       // PHASE 368 (D3). Made at the size it will be shown, decided above.
       ...(size !== null ? { size } : {})
     });

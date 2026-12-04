@@ -49,16 +49,42 @@
  * reads has ever held a VALUE. The probe behind `settings:envCandidates` asks
  * `awk` for the KEYS of its environment, so "no value" is a property of the
  * script rather than a filter applied afterwards.
+ *
+ * PHASE 379, THE BUILDER SCOPE (build/p379/SPEC.md D23, D24). Settings, Shared
+ * Projects opens this sheet for one Orchestrator project's `Builder keys`, and
+ * the names ticked are the keys Send keys seals to a Mac that joined as an
+ * orchestrator. Three things differ from the agent and shared scopes, and
+ * nothing else does:
+ *
+ *   1. A name is OFFERED only when `receivedKeyNameRefusal` answers null (an
+ *      allow shape: a key's name ending `_API_KEY`, `_TOKEN`, `_SECRET` or
+ *      `_KEY`, none of the words that point a program at a place, not one of
+ *      Claude Code's own sign-in names, and nothing `envPassthroughRefusal`
+ *      refuses), the rule the second Mac holds every received name to. A
+ *      typed name that rule refuses draws its reason in the reserved line, as
+ *      every refusal here does, and is never a row.
+ *   2. The list IS the choice: the names already chosen arrive ticked and NOT
+ *      locked, so unticking one removes it, and the press keeps the ticked set
+ *      whole (`Save`), never only the names added.
+ *   3. The cap is sixteen keys, said on the rows that cannot be ticked once
+ *      sixteen are, in the words of the sharing copy.
+ *
+ * The candidates are the shared scope's own answer from the login shell (the
+ * same NAMES his shell exports, read on open and nowhere else), filtered by the
+ * rule above; main holds each name to both rules again when it keeps them.
  */
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { EnvVarCandidates } from '@shared/settings';
 import { envPassthroughRefusal, OVERLAY_LIMITS } from '@shared/agent-overlay';
+import { receivedKeyNameRefusal } from '@shared/received-keys';
+import { SHARED_KEYS_MAX } from '@shared/shared-projects';
 import type { LaunchableAgentId } from '@shared/types';
 import type { EnvCandidateScope } from '@shared/ipc';
 import { Codicon } from '../icons';
 import { FilterField } from '../controls/FilterField';
 import { trapTabKey } from '../app/focus-trap';
+import { BTN_SAVE, BUILDER_KEYS_CAP, builderKeysTitle } from '../sharing/sharing-copy';
 import {
   ENV_NAMES_ONLY,
   ENV_PICKER_CANCEL,
@@ -85,9 +111,43 @@ export type EnvPickerTarget =
   | { kind: 'shared' }
   | { kind: 'agent'; agentId: LaunchableAgentId; agentName: string };
 
+/**
+ * PHASE 379 (D23): one Orchestrator project's builder keys, named by its folder
+ * on this Mac and drawn with the project's name. A type of its own beside the
+ * two settings lists, so Launch defaults, which writes those two and confirms
+ * what it adds, never meets this arm.
+ */
+export interface BuilderKeysTarget {
+  kind: 'builder';
+  folder: string;
+  name: string;
+}
+
+/** Every list this sheet can be opened over. */
+export type EnvPickerSheetTarget = EnvPickerTarget | BuilderKeysTarget;
+
 /** The subject every sentence on this surface takes. */
-export function envSubject(target: EnvPickerTarget): string {
+export function envSubject(target: EnvPickerSheetTarget): string {
+  if (target.kind === 'builder') return target.name;
   return target.kind === 'shared' ? 'every agent' : target.agentName;
+}
+
+/** The sheet's title: the agent and shared scopes' own, or the builder scope's (D23). */
+export function envPickerTitleFor(target: EnvPickerSheetTarget): string {
+  return target.kind === 'builder' ? builderKeysTitle(target.name) : envPickerTitle(envSubject(target));
+}
+
+/**
+ * PHASE 379 (D23, D24). The builder scope's answer to a typed name: the allow
+ * shape every received name is held to, then the sixteen-key cap. The second
+ * Mac asks the same rule of every name a release carries, so a name this sheet
+ * keeps is one that Mac can take.
+ */
+export function builderAddDecision(draft: string, room: number): { refusal: string } | { name: string } {
+  const name = draft.trim();
+  const why = receivedKeyNameRefusal(name);
+  if (why !== null) return { refusal: why };
+  return room <= 0 ? { refusal: BUILDER_KEYS_CAP } : { name };
 }
 
 /**
@@ -167,10 +227,22 @@ export interface EnvPickerModel {
   chosen: string[];
   /** The row the cursor lands on when the query changes. See the comment. */
   cursorOnQuery: number;
+  /**
+   * Whether the commit may be pressed. The agent and shared scopes add names,
+   * so it waits for one; the builder scope (Phase 379) keeps the ticked set
+   * whole, so it waits for a set that differs from the one it opened with,
+   * none included.
+   */
+  canCommit: boolean;
 }
 
 export interface EnvPickerInput {
-  scope: 'agent' | 'shared';
+  scope: 'agent' | 'shared' | 'builder';
+  /**
+   * Phase 379, the builder scope: the names chosen when the sheet opened, so
+   * the commit waits for a change. Unread by the other two scopes.
+   */
+  initial?: readonly string[];
   /** The names already on the list this sheet writes, in list order. */
   existing: readonly string[];
   /** The SHARED names an agent sheet inherits. Empty on the shared sheet. */
@@ -202,6 +274,15 @@ export function envPickerModel(input: EnvPickerInput): EnvPickerModel {
   const existing = new Set(input.existing);
   const inherited = new Set(input.inherited);
   const tickedSet = new Set(input.ticked);
+  const builder = input.scope === 'builder';
+
+  // PHASE 379 (D23). The builder scope OFFERS only the names the allow shape
+  // takes: a shell exports fifty names and a key is a handful of them, and a
+  // name that could never be sent is not a choice. The other two scopes offer
+  // what main's handler left, as they always did.
+  const shellNames = (input.candidates?.names ?? []).filter(
+    (n) => !builder || receivedKeyNameRefusal(n) === null
+  );
 
   // The base list keeps the SHELL's order and never the settings' order, so
   // the list has the same shape every time it opens. Phase 269's handler
@@ -210,7 +291,7 @@ export function envPickerModel(input: EnvPickerInput): EnvPickerModel {
   // already owned; now they are drawn, ticked and locked. Anything on a list
   // the shell did not offer is appended, because a name can outlive the
   // profile line that exported it.
-  const offered = new Set(input.candidates?.names ?? []);
+  const offered = new Set(shellNames);
   const seen = new Set<string>();
   const base: string[] = [];
   const push = (n: string): void => {
@@ -218,7 +299,7 @@ export function envPickerModel(input: EnvPickerInput): EnvPickerModel {
     seen.add(n);
     base.push(n);
   };
-  for (const n of input.candidates?.names ?? []) push(n);
+  for (const n of shellNames) push(n);
   for (const n of input.existing) push(n);
   for (const n of input.inherited) push(n);
   // A name a person TYPED and ticked is on no list yet and the shell does not
@@ -240,12 +321,14 @@ export function envPickerModel(input: EnvPickerInput): EnvPickerModel {
   const left = Math.max(0, input.cap - filled.length);
   const capReason =
     left === 0
-      ? envPassthroughRefusal(CAP_PROBE_NAME, {
-          existing: filled,
-          agentEnvKeys: input.agentEnvKeys,
-          cap: input.cap,
-          scope: input.scope
-        })
+      ? builder
+        ? BUILDER_KEYS_CAP
+        : envPassthroughRefusal(CAP_PROBE_NAME, {
+            existing: filled,
+            agentEnvKeys: input.agentEnvKeys,
+            cap: input.cap,
+            scope: input.scope === 'shared' ? 'shared' : 'agent'
+          })
       : null;
 
   const trimmed = input.query.trim();
@@ -294,12 +377,14 @@ export function envPickerModel(input: EnvPickerInput): EnvPickerModel {
   const pending = chosen.filter((n) => n !== trimmed).length;
   const decision =
     trimmed !== '' && !already
-      ? envAddDecision(trimmed, {
-          existing: input.existing,
-          agentEnvKeys: input.agentEnvKeys,
-          scope: input.scope,
-          cap: Math.max(0, input.cap - pending)
-        })
+      ? builder
+        ? builderAddDecision(trimmed, input.cap - input.existing.length - pending)
+        : envAddDecision(trimmed, {
+            existing: input.existing,
+            agentEnvKeys: input.agentEnvKeys,
+            scope: input.scope === 'shared' ? 'shared' : 'agent',
+            cap: Math.max(0, input.cap - pending)
+          })
       : null;
   const refusal =
     decision !== null && 'refusal' in decision ? decision.refusal : null;
@@ -346,8 +431,18 @@ export function envPickerModel(input: EnvPickerInput): EnvPickerModel {
     // anything that matches, the cursor starts on the first of those; the
     // typed row is still one ArrowUp away, and it is the only row when nothing
     // matched.
-    cursorOnQuery: typedRow !== null && offeredRows.length > 0 ? 1 : 0
+    cursorOnQuery: typedRow !== null && offeredRows.length > 0 ? 1 : 0,
+    canCommit: builder ? !sameNames(input.ticked, input.initial ?? []) : chosen.length > 0
   };
+}
+
+/** Whether two name lists hold the same names, order aside. */
+function sameNames(a: readonly string[], b: readonly string[]): boolean {
+  const left = new Set(a);
+  const right = new Set(b);
+  if (left.size !== right.size) return false;
+  for (const n of left) if (!right.has(n)) return false;
+  return true;
 }
 
 /** The id of one row, and the value `aria-activedescendant` carries. */
@@ -373,7 +468,7 @@ export function EnvPickerSheetView({
   listRef,
   modalRef
 }: {
-  target: EnvPickerTarget;
+  target: EnvPickerSheetTarget;
   model: EnvPickerModel;
   query: string;
   /** Index into `model.rows`, or -1 when there is nothing to point at. */
@@ -387,7 +482,7 @@ export function EnvPickerSheetView({
   listRef?: React.Ref<HTMLDivElement>;
   modalRef?: React.Ref<HTMLDivElement>;
 }): React.JSX.Element {
-  const subject = envSubject(target);
+  const title = envPickerTitleFor(target);
   const listId = 'set-env-picker-list';
   const active = model.rows[cursor];
   const activeId = active !== undefined ? envPickerRowId(active.name) : null;
@@ -410,7 +505,7 @@ export function EnvPickerSheetView({
         className="modal set-env-picker"
         role="dialog"
         aria-modal="true"
-        aria-label={envPickerTitle(subject)}
+        aria-label={title}
         onKeyDown={(e) => {
           trapTabKey(e, e.currentTarget);
           if (e.key === 'ArrowDown') {
@@ -431,7 +526,7 @@ export function EnvPickerSheetView({
             // commits, so the typed-name path costs no special case: one key,
             // one meaning, whether the row came from the shell or the field.
             if (e.metaKey || e.ctrlKey) {
-              if (model.chosen.length > 0) onCommit();
+              if (model.canCommit) onCommit();
               return;
             }
             if (active !== undefined) onToggle(active);
@@ -447,7 +542,7 @@ export function EnvPickerSheetView({
         }}
       >
         <div className="set-env-picker-head">
-          <h2 className="modal-title">{envPickerTitle(subject)}</h2>
+          <h2 className="modal-title">{title}</h2>
           <span className="set-env-picker-count" aria-live="polite">
             {model.count}
           </span>
@@ -486,7 +581,7 @@ export function EnvPickerSheetView({
           <div
             id={listId}
             role="listbox"
-            aria-label={envPickerTitle(subject)}
+            aria-label={title}
             aria-multiselectable="true"
             {...(activeId !== null
               ? { 'aria-activedescendant': activeId }
@@ -544,10 +639,10 @@ export function EnvPickerSheetView({
           <button
             type="button"
             className="btn btn-primary"
-            disabled={model.chosen.length === 0}
+            disabled={!model.canCommit}
             onClick={onCommit}
           >
-            {envPickerAdd(model.chosen.length)}
+            {target.kind === 'builder' ? BTN_SAVE : envPickerAdd(model.chosen.length)}
           </button>
         </div>
       </div>
@@ -569,7 +664,7 @@ export function EnvPickerSheet({
   onCommit,
   onCancel
 }: {
-  target: EnvPickerTarget;
+  target: EnvPickerSheetTarget;
   /**
    * Ticks to start with. Empty on a fresh open; the names a person had chosen
    * when they cancelled the confirm, so the sheet comes back as they left it —
@@ -593,8 +688,11 @@ export function EnvPickerSheet({
   const listRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
 
-  const scope = target.kind === 'shared' ? 'shared' : 'agent';
+  const builder = target.kind === 'builder';
+  const scope = builder ? 'builder' : target.kind === 'shared' ? 'shared' : 'agent';
   const agentId = target.kind === 'agent' ? target.agentId : null;
+  // The builder scope reads the shared scope's answer: the same NAMES the login
+  // shell exports, which the model then holds to the allow shape (D23).
   const scopeArg = useMemo<EnvCandidateScope>(
     () => (agentId !== null ? { kind: 'agent', agentId } : { kind: 'shared' }),
     [agentId]
@@ -602,25 +700,34 @@ export function EnvPickerSheet({
   const candidates = envCandidates[envScopeKey(scopeArg)];
 
   const shared = settings.envPassthroughShared;
-  const existing =
-    agentId !== null ? (settings.envPassthrough[agentId] ?? []) : shared;
-  const inherited = agentId !== null ? shared : [];
+  // The builder scope writes no settings list: what it opened with is the
+  // ticked set, and nothing on it is locked.
+  const existing = useMemo<readonly string[]>(
+    () => (builder ? [] : agentId !== null ? (settings.envPassthrough[agentId] ?? []) : shared),
+    [builder, agentId, settings.envPassthrough, shared]
+  );
+  const inherited = useMemo<readonly string[]>(
+    () => (builder || agentId === null ? [] : shared),
+    [builder, agentId, shared]
+  );
+  const [initial] = useState<readonly string[]>(() => [...initialTicked]);
 
   /**
    * The compiled keys the refusal has to know about. On the shared sheet that
    * is the UNION over every agent whose catalog we hold, because the shared
    * list reaches all of them — the same union main computes from the registry
    * before it refuses the write. This side draws the sentence; main is still
-   * the one that refuses.
+   * the one that refuses. The builder scope asks the allow shape instead.
    */
   const agentEnvKeys = useMemo(() => {
+    if (builder) return [];
     if (agentId !== null) return catalogs[agentId]?.envKeys ?? [];
     const all = new Set<string>();
     for (const catalog of Object.values(catalogs)) {
       for (const key of catalog?.envKeys ?? []) all.add(key);
     }
     return [...all];
-  }, [agentId, catalogs]);
+  }, [builder, agentId, catalogs]);
 
   const model = useMemo(
     () =>
@@ -632,9 +739,10 @@ export function EnvPickerSheet({
         candidates,
         query,
         ticked,
-        cap: OVERLAY_LIMITS.maxEnvPassthroughNames
+        cap: builder ? SHARED_KEYS_MAX : OVERLAY_LIMITS.maxEnvPassthroughNames,
+        initial
       }),
-    [scope, existing, inherited, agentEnvKeys, candidates, query, ticked]
+    [scope, existing, inherited, agentEnvKeys, candidates, query, ticked, builder, initial]
   );
 
   // Asked on OPEN and nowhere else, so nothing is probed at boot and a person
@@ -687,7 +795,7 @@ export function EnvPickerSheet({
       }}
       onCancel={onCancel}
       onCommit={() => {
-        if (model.chosen.length === 0) return;
+        if (!model.canCommit) return;
         onCommit(model.chosen);
       }}
       inputRef={inputRef}

@@ -39,29 +39,71 @@
  * through `sharing:stopJoin`, which empties the slot and sends nothing. A join
  * sheet that is up with nothing in it yet (he chose Join a Shared Project… and
  * has not pasted) takes the link, because there is nothing for it to replace.
+ *
+ * PHASE 379 (build/p379/SPEC.md D16, D17, D19, D21, D28, D37). Orchestrator
+ * adds four things here and moves nothing above.
+ *
+ *   teams    per folder ON THIS MAC, the team main read from the tree it last
+ *            materialized (`sharing:team`, then the event of the same name):
+ *            the other Mac and whether it answers, who holds each phase, the
+ *            release, the other Mac's setup line (his Mac only), the files it
+ *            dropped. The dock's team section and the region's strip draw it;
+ *            nothing here writes to the folder. Main broadcasts a team that
+ *            MOVED and never one that went (his last Orchestrator Mac
+ *            removed, the second person's Leave), so every folder holding a
+ *            team, and the active tab's folder, is asked again whenever the
+ *            owner's status or the joins move, and a null answer takes the
+ *            team away.
+ *   sheets   two more kinds, `setup` and `rule`, each naming its join: the
+ *            setup sheet (six rows, then Start) and the changed rule's sheet.
+ *            ../sharing/SetupSheet.tsx and RuleSheet.tsx draw them, mounted by
+ *            ../app/lazy-modals.tsx on these kinds as Phase 378's four are.
+ *   marks    the write marks main holds are READ at hydration
+ *            (`sharing:writeMarks`, D37), so a reloaded window draws them; an
+ *            event that landed first is never replaced by an older mark.
+ *   keys     Send keys (D24, D28): one call, main's one sentence said as a
+ *            notice. No key's name or value passes through this store.
+ *
+ * THE STRIP'S ONE QUESTION, whose Mac this is (D17). `<his Mac> is not
+ * answering. Takes and notes wait.` is true on the SECOND Mac alone: on his
+ * Mac the hub is local and his takes never wait, whatever the other Mac does.
+ * A team carries no role, so it is read from the owner's status: on his Mac a
+ * team exists only while an Orchestrator Mac of that folder is joined (main's
+ * coordinator answers null otherwise), so a folder an Orchestrator Mac joined
+ * on THIS Mac's door is his; any other folder with a team is the second
+ * Mac's. Before the owner's status is read nothing is said.
  */
 
 import { create } from 'zustand';
+import { useEffect } from 'react';
 import type {
   SharedArrival,
   SharedJoin,
+  SharedJoinedMac,
   SharedJoinProgress,
   SharedOwnerStatus,
+  SharedTeam,
   SharedWroteMark
 } from '@shared/ipc';
 import { MACHINE_DEFAULT_COLOR } from '@shared/machines';
 import { isSharedMachineId } from '@shared/shared-projects';
 import type { Project, Session, SessionMachine } from '@shared/types';
+import { isLocalTarget, targetOfProject } from '@shared/workspace-target';
 import { gmuxBridge } from '../bridge';
-import { stripNotAnswering } from '../sharing/sharing-copy';
+import { JOINED_SESSIONS_ONLY, keepsKeysNotice, stripNotAnswering } from '../sharing/sharing-copy';
+import { errorText } from './errors';
 import { useApp } from './store';
 
-/** The four sharing sheets. At most one is up. */
+/** The sharing sheets. At most one is up. */
 export type SharingSheet =
   | { readonly kind: 'share'; readonly folder: string; readonly name: string }
   | { readonly kind: 'raise'; readonly device: string }
   | { readonly kind: 'join'; readonly arrival: SharedArrival | null }
-  | { readonly kind: 'joining' };
+  | { readonly kind: 'joining' }
+  // Phase 379 (D19, D21): the second Mac's setup of one Orchestrator join, and
+  // a changed rule (or new key names) waiting for its Accept.
+  | { readonly kind: 'setup'; readonly joinId: string }
+  | { readonly kind: 'rule'; readonly joinId: string };
 
 /** A Join under way: what the joining sheet names, and main's last answer. */
 export interface SharingAttempt {
@@ -84,6 +126,8 @@ export interface SharingState {
   sheet: SharingSheet | null;
   held: SharedArrival | null;
   attempt: SharingAttempt | null;
+  /** Phase 379 (D16): the team of each Orchestrator folder on this Mac, by that folder. */
+  teams: Readonly<Record<string, SharedTeam>>;
 }
 
 export const useSharing = create<SharingState>(() => ({
@@ -93,7 +137,8 @@ export const useSharing = create<SharingState>(() => ({
   wrote: {},
   sheet: null,
   held: null,
-  attempt: null
+  attempt: null,
+  teams: {}
 }));
 
 /** How often the joining sheet asks main where a Join stands. Main's memory, not a dial. */
@@ -111,10 +156,169 @@ function sharingApi(): NonNullable<ReturnType<typeof gmuxBridge>>['sharing'] | n
 
 export function applyOwnerStatus(status: SharedOwnerStatus): void {
   useSharing.setState({ owner: status });
+  // Phase 379: a Mac joined or removed can make or end a team on his Mac,
+  // and main says only a team that moved, so each folder asked about is asked
+  // again (see `teams` in this file's header).
+  refreshTeams();
 }
 
 export function applyWroteMark(mark: SharedWroteMark): void {
   useSharing.setState((s) => ({ wrote: { ...s.wrote, [mark.sessionId]: mark } }));
+}
+
+/**
+ * The marks main held when this window asked (D37), adopted under any mark an
+ * event already brought: per session the later of the two is kept, so a read
+ * that answers after a newer write never takes that write's mark back.
+ */
+export function adoptWriteMarks(marks: readonly SharedWroteMark[]): void {
+  useSharing.setState((s) => {
+    const wrote: Record<string, SharedWroteMark> = { ...s.wrote };
+    for (const mark of marks) {
+      const held = wrote[mark.sessionId];
+      if (held === undefined || held.at < mark.at) wrote[mark.sessionId] = mark;
+    }
+    return { wrote };
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Phase 379: the team of each Orchestrator folder (D16, D17)
+// ---------------------------------------------------------------------------
+
+/** The reads in flight, one per folder: a second ask while one runs is the same ask. */
+const teamReads = new Map<string, Promise<void>>();
+
+/**
+ * THE INTEGRATOR (Phase 379, D20): after Start on the second Mac, the session
+ * Start made is opened as a create here would open it: its project's tab
+ * (main added the project, and this window lists projects only when it asks)
+ * and the session in front. Nothing happens when the session is not listed.
+ */
+export async function openStartedSession(sessionId: string): Promise<void> {
+  const sessions = (await useApp.getState().refreshSessions()) ?? useApp.getState().sessions;
+  const session = sessions.find((s) => s.id === sessionId);
+  if (session === undefined) return;
+  const project = await useApp.getState().addProjectPath(session.projectPath);
+  if (project === null) return;
+  useApp.getState().setActiveSession(sessionId);
+}
+
+/** A team main pushed (`sharing:team`): it replaces what this folder had. */
+export function applyTeam(team: SharedTeam): void {
+  if (typeof team?.folder !== 'string' || team.folder.length === 0) return;
+  useSharing.setState((s) => ({ teams: { ...s.teams, [team.folder]: team } }));
+}
+
+/**
+ * Ask main for one folder's team. Main answers from memory and reaches no other
+ * Mac; null takes the folder's team away. A read that fails changes nothing.
+ */
+export function refreshTeam(folder: string): Promise<void> {
+  const api = sharingApi();
+  if (api === null || typeof api.team !== 'function' || folder.length === 0) return Promise.resolve();
+  const running = teamReads.get(folder);
+  if (running !== undefined) return running;
+  const read = api
+    .team(folder)
+    .then(
+      (team) => {
+        useSharing.setState((s) => {
+          if (team === null || team === undefined) {
+            if (s.teams[folder] === undefined) return {};
+            const teams = { ...s.teams };
+            delete teams[folder];
+            return { teams };
+          }
+          return { teams: { ...s.teams, [folder]: team } };
+        });
+      },
+      () => undefined
+    )
+    .finally(() => {
+      teamReads.delete(folder);
+    });
+  teamReads.set(folder, read);
+  return read;
+}
+
+/**
+ * The owner's status or the joins moved: ask again for every folder that has a
+ * team (one that went is taken away; main never says so itself) and for the
+ * active tab's folder on this Mac (one that came is drawn before main's first
+ * push of it). Every other folder costs nothing: a team that appears there is
+ * pushed when it moves, and asked for when its tab is next in front.
+ */
+export function refreshTeams(): void {
+  const folders = new Set(Object.keys(useSharing.getState().teams));
+  const app = useApp.getState();
+  const active = app.projects.find((p) => p.id === app.activeProjectId);
+  if (active !== undefined && isLocalTarget(targetOfProject(active))) folders.add(active.path);
+  for (const folder of folders) void refreshTeam(folder);
+}
+
+/** One folder's team as the store holds it, or null. */
+export function teamOf(teams: Readonly<Record<string, SharedTeam>>, folder: string | null): SharedTeam | null {
+  return folder === null ? null : (teams[folder] ?? null);
+}
+
+/**
+ * The team of the folder a tab on this Mac shows, read from the store, and
+ * asked of main once each time the folder changes. Null for no folder (a tab on
+ * another machine, or one another Mac shared, passes null) and while no team is
+ * known: a folder that is no Orchestrator project draws exactly what it drew.
+ */
+export function useTeam(folder: string | null): SharedTeam | null {
+  const team = useSharing((s) => teamOf(s.teams, folder));
+  useEffect(() => {
+    if (folder !== null) void refreshTeam(folder);
+  }, [folder]);
+  return team;
+}
+
+/** Whether a Mac that joined his folder joined as an orchestrator (D13, D28). */
+export function isOrchestratorMac(mac: Pick<SharedJoinedMac, 'flavor'>): boolean {
+  return mac.flavor === 'orchestrator';
+}
+
+/**
+ * Whether this Mac holds the hub of `folder`: an Orchestrator Mac joined it on
+ * THIS Mac's door. See the strip's one question in this file's header.
+ */
+export function holdsHub(owner: SharedOwnerStatus | null, folder: string): boolean {
+  return macsSharingFolder(owner, folder).some(isOrchestratorMac);
+}
+
+/**
+ * D17's strip: true while the team's other Mac is his and does not answer, so
+ * a take or a note made here waits. False on his Mac (the hub is local), with
+ * no team, and before the owner's status is known.
+ */
+export function teamWaitsHere(owner: SharedOwnerStatus | null, team: SharedTeam | null): boolean {
+  if (team === null || owner === null || team.other.answering) return false;
+  return !holdsHub(owner, team.folder);
+}
+
+/**
+ * His press on Send keys (D24, D28), from the joined notice, the dock's native
+ * menu or Settings: main reads the values from his login shell, seals them to
+ * that Mac and answers counts and its one sentence, which is said as a sticky
+ * notice because it says what cannot be taken back. The renderer never holds a
+ * key's name or value.
+ */
+export function sendKeysTo(device: string): void {
+  const api = sharingApi();
+  if (api === null || typeof api.sendKeys !== 'function') return;
+  void api.sendKeys(device).then(
+    (result) => {
+      if (typeof result?.sentence === 'string' && result.sentence.length > 0) {
+        useApp.getState().toast('info', result.sentence, { sticky: true });
+      }
+    },
+    (err: unknown) => {
+      useApp.getState().toast('error', errorText(err), { sticky: true });
+    }
+  );
 }
 
 /**
@@ -137,9 +341,15 @@ export function adoptJoins(joins: readonly SharedJoin[]): void {
 export async function applyJoins(next: readonly SharedJoin[], activate: string | null = null): Promise<void> {
   const { joins: prev, joinsKnown } = useSharing.getState();
   useSharing.setState({ joins: next, joinsKnown: true });
+  // Phase 379: a join made or left can make or end a team on this Mac.
+  refreshTeams();
   if (!joinsKnown && activate === null) return;
-  const wasOpen = new Set(prev.filter((j) => j.open).map((j) => j.id));
-  const nowOpen = new Set(next.filter((j) => j.open).map((j) => j.id));
+  // Phase 379 (D15): an Orchestrator join has no tab of its own (its sessions
+  // are listed in the clone's tab), so only a join with a tab opens or closes
+  // one here.
+  const tabbed = (j: SharedJoin): boolean => j.open && j.flavor !== 'orchestrator';
+  const wasOpen = new Set(prev.filter(tabbed).map((j) => j.id));
+  const nowOpen = new Set(next.filter(tabbed).map((j) => j.id));
   const opened = [...nowOpen].filter((id) => !wasOpen.has(id));
   const closed = [...wasOpen].filter((id) => !nowOpen.has(id));
   const target = activate ?? opened[opened.length - 1] ?? null;
@@ -162,11 +372,24 @@ export async function applyJoins(next: readonly SharedJoin[], activate: string |
   }
 }
 
-/** Main's answer to one join notice: the label and the project, and Remove. */
+/**
+ * Main's answer to one join notice: the label and the project, and Remove.
+ *
+ * PHASE 379 (D28). Remove cannot take a sent key back, so the Remove of a Mac
+ * that was sent keys says so once it is gone: `<label> keeps the keys it was
+ * sent.`, from the label the owner's status held before the press.
+ */
 export function removeJoinedMac(device: string): void {
   const api = sharingApi();
   if (api === null) return;
-  void api.removeMac(device).then(applyOwnerStatus, () => undefined);
+  const before = useSharing.getState().owner?.macs.find((m) => m.device === device);
+  void api.removeMac(device).then((status) => {
+    applyOwnerStatus(status);
+    const gone = !status.macs.some((m) => m.device === device);
+    if (gone && before !== undefined && (before.keysSent ?? 0) > 0) {
+      useApp.getState().toast('info', keepsKeysNotice(before.label), { sticky: true });
+    }
+  }, () => undefined);
 }
 
 /** Lower a joined Mac to Read: a narrowing, so no confirmation (D16). */
@@ -188,6 +411,33 @@ export function openShareSheet(folder: string, name: string): void {
 /** Read and write, from the Shared with row's menu: the raise asks first (D16). */
 export function openRaiseSheet(device: string): void {
   useSharing.setState({ sheet: { kind: 'raise', device } });
+}
+
+/**
+ * Phase 379 (D19). The setup sheet of one Orchestrator join: after its Join,
+ * and from Settings' `Set up` (Hide closed it and the setup went on). A sheet
+ * he has up is never replaced by it; a Join under way is shown instead, as
+ * Join a Shared Project… shows it.
+ */
+export function openSetupSheet(joinId: string): void {
+  const s = useSharing.getState();
+  if (s.attempt !== null) {
+    useSharing.setState({ sheet: { kind: 'joining' } });
+    return;
+  }
+  if (s.sheet !== null && s.sheet.kind !== 'setup' && s.sheet.kind !== 'rule') return;
+  useSharing.setState({ sheet: { kind: 'setup', joinId } });
+}
+
+/**
+ * Phase 379 (D21). Review on `<his Mac> changed a rule.` or `<his Mac> sent
+ * <n> new keys.`: the sheet that shows what changed, with Not now and Accept.
+ * Like the setup sheet, it never takes a sheet he has up from under him.
+ */
+export function openRuleSheet(joinId: string): void {
+  const s = useSharing.getState();
+  if (s.sheet !== null && s.sheet.kind !== 'setup' && s.sheet.kind !== 'rule') return;
+  useSharing.setState({ sheet: { kind: 'rule', joinId } });
 }
 
 /**
@@ -345,7 +595,20 @@ async function finishJoin(arrival: SharedArrival, end: SharedJoinProgress, befor
     }
     const fresh = joins.find((j) => !before.has(j.id));
     const same = joins.find((j) => j.name === arrival.project && j.from === arrival.from);
-    await applyJoins(joins, (fresh ?? same)?.id ?? null);
+    const joined = fresh ?? same;
+    // PHASE 379 (D18, D19). An Orchestrator join has no tab: its setup sheet
+    // comes up in the joining sheet's place, when he was looking at it. A
+    // link that said Orchestrator whose door served no hold is a Sessions
+    // join, which lands on its tab as Phase 378's does and says so once.
+    if (joined !== undefined && joined.flavor === 'orchestrator') {
+      await applyJoins(joins, null);
+      if (shown) openSetupSheet(joined.id);
+      return;
+    }
+    await applyJoins(joins, joined?.id ?? null);
+    if (arrival.flavor === 'orchestrator' && joined !== undefined) {
+      useApp.getState().toast('info', JOINED_SESSIONS_ONLY);
+    }
     return;
   }
   if (end.step === 'stopped') {

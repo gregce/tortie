@@ -748,13 +748,23 @@ const HELPER = 'electron-run.mjs';
  * through LaunchServices, every probed registry row but the stand-ins hidden
  * and `agents:list` read back, and every stand-in ended by pid in its
  * `finally`.
+ * PHASE 379 RAISED IT BY ONE (199 TO 200), for build/p379/probe-p379.mjs
+ * (`probe:p379`), one project's orchestrator run from two scratch Torties: the
+ * parent's Electron FIRST (`P379_PARENT_CHECKOUT`, required), then TWO copies
+ * of HEAD AT ONCE (research 148 §7), owner and joiner, each through the helper
+ * with a profile path that is not a prefix of the other's, its own HOME and
+ * ZDOTDIR with HISTFILE=/dev/null, TMPDIR, TMUX_TMPDIR and socket gmux-p379o…
+ * or gmux-p379j…, the code served by `git http-backend` behind a loopback https
+ * server the run made, made-up keys only, every probed registry row but the
+ * stand-ins hidden and `agents:list` read back, and every stand-in and server
+ * ended by pid in its `finally`.
  *
  * RAISE IT WHEN YOU ADD ONE, in the same commit, and that is not optional
  * bookkeeping. Adding a probe cannot turn this gate red, so a floor left where
  * it was is a floor that would let the probe you just added be deleted again in
  * silence, which is the drift this constant replaced a hand list to stop.
  */
-const HELPER_USER_FLOOR = 199;
+const HELPER_USER_FLOOR = 200;
 
 /**
  * This file is not a helper user, and it reads as one to its own scanner.

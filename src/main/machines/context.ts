@@ -267,13 +267,33 @@ export function remoteTmuxArgv(
 export function tmuxCommand(
   ctx: MachineContext,
   args: readonly string[],
-  envNames: readonly string[] = []
+  envNames: readonly string[] = [],
+  /**
+   * PHASE 379 (build/p379/SPEC.md D27). `-N`, so this one command can never
+   * start a server: the keyed create's client carries a builder key in its
+   * environment, and a server that client started would keep that whole
+   * environment as its global one for its life. LOCAL ONLY. `./exec-plane.ts`
+   * refuses it for a machine before composing, and the remote branch below
+   * refuses it again rather than drop it, so no caller is told a far command
+   * runs under `-N` when it would not. False composes byte for byte what this
+   * function always composed (the golden comparison above reads that arm).
+   */
+  noStart = false
 ): SpawnPlan {
   if (ctx.kind === 'local') {
     return {
       file: ctx.bin,
-      argv: ['-L', ctx.socket, '-f', ctx.confPath, ...args]
+      argv: noStart
+        ? ['-L', ctx.socket, '-f', ctx.confPath, '-N', ...args]
+        : ['-L', ctx.socket, '-f', ctx.confPath, ...args]
     };
+  }
+  if (noStart) {
+    throw gmuxError(
+      'INVALID_INPUT',
+      'Tortie hands a key only to a session on this Mac.',
+      `refused -N for machine ${ctx.machineId}`
+    );
   }
   // PHASE 270. WITH NO NAMES THIS IS BYTE FOR BYTE THE LINE ABOVE IT, and that
   // is the whole of the compatibility promise: every command Tortie has ever

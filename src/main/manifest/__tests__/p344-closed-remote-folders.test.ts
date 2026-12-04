@@ -294,15 +294,15 @@ function migrationRows(): unknown[] {
 // ---------------------------------------------------------------------------
 
 describe('migration 020, the closed_remote_folders table', () => {
-  it('M1 is the twentieth migration, the version is 20 and the minimum stays 13', () => {
-    expect(MIGRATIONS).toHaveLength(20);
+  // Phase 379 appended 021-shared-projects, so 020 is pinned by its own
+  // position and no longer as the last migration or the version.
+  it('M1 is the twentieth migration and the minimum stays 13', () => {
     expect(MIGRATIONS[19]?.name).toBe('020-closed-remote-folders');
-    expect(MANIFEST_MIGRATION_NAMES.at(-1)).toBe('020-closed-remote-folders');
-    expect(MANIFEST_SCHEMA_VERSION).toBe(20);
+    expect(MANIFEST_MIGRATION_NAMES[19]).toBe('020-closed-remote-folders');
     expect(MANIFEST_MIN_COMPATIBLE_VERSION).toBe(13);
   });
 
-  it('M2 runs over a schema 19 file, lands it on 20, keeps every row, and a schema 19 build may still open it', () => {
+  it("M2 runs over a schema 19 file, lands it on this build's version, keeps every row, and a schema 19 build may still open it", () => {
     buildSchema19();
     expect(hasTable()).toBe(false);
     expect(schemaNumbers()).toEqual({ version: 19, min: '13' });
@@ -313,7 +313,7 @@ describe('migration 020, the closed_remote_folders table', () => {
 
     open().close();
 
-    expect(schemaNumbers()).toEqual({ version: 20, min: '13' });
+    expect(schemaNumbers()).toEqual({ version: MANIFEST_SCHEMA_VERSION, min: '13' });
     expect(hasTable()).toBe(true);
     expect(recordCount()).toBe(0);
     expect(personRows()).toEqual(before);
@@ -343,7 +343,7 @@ describe('migration 020, the closed_remote_folders table', () => {
     expect(close(first, H, 'macpro')).toBe(0);
     expect(held(first, H, 'macpro')).toBe(true);
     first.close();
-    expect(schemaNumbers()).toEqual({ version: 20, min: '13' });
+    expect(schemaNumbers()).toEqual({ version: MANIFEST_SCHEMA_VERSION, min: '13' });
     const migrationsAtHead = migrationRows();
     const recordAtHead = withRaw((raw) => raw.prepare('SELECT * FROM closed_remote_folders').all());
     expect(recordAtHead).toEqual([
@@ -363,9 +363,10 @@ describe('migration 020, the closed_remote_folders table', () => {
     );
 
     // G3: this build again. Nothing pending, so nothing re-runs, the version
-    // reads 20 again, and the record and the older build's stamp both hold.
+    // reads this build's again, and the record and the older build's stamp
+    // both hold.
     const again = open();
-    expect(schemaNumbers()).toEqual({ version: 20, min: '13' });
+    expect(schemaNumbers()).toEqual({ version: MANIFEST_SCHEMA_VERSION, min: '13' });
     expect(migrationRows()).toEqual(migrationsAtHead);
     expect(again.closedRemoteFolder('macpro', H)).toEqual({
       machineId: 'macpro',

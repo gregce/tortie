@@ -101,6 +101,24 @@ import { getSettings } from '../settings/store';
 // from the name the row carries. One pure file read under
 // `<userData>/gmux/logins`; nothing here opens a keychain or spawns anything.
 import { loginsRoot, resolveLoginDir } from '../logins';
+// PHASE 379 (D27). The builder keys one restored session gets are asked of a
+// HOOK, never imported. The create's leaf (`../sharing/keys-env`'s
+// `builderKeysEnvFor`) reads the sealed confirm record under src/main/config/,
+// and the restore path reaches no module there by import (Phase 23,
+// src/main/config/__tests__/boundary.test.ts: removing a row of agents.json
+// changes what you can create, never what comes back). So src/main/capabilities.ts
+// hands that leaf in through {@link setRestoreBuilderKeys}. It reads no agent
+// configuration and writes nothing; until it is handed in, a restore hands no
+// keys, which is the parent's restore. The local is named as the leaf is, so
+// gate:sharedfolder's clause 3 follows its answer to the create's secretEnv.
+type BuilderKeysHook = (input: { cwd: string; agent: string; paneEnvNames: readonly string[] }) => Promise<Readonly<Record<string, string>>>;
+const NO_BUILDER_KEYS: BuilderKeysHook = () => Promise.resolve(Object.freeze({}));
+let builderKeysEnvFor: BuilderKeysHook = NO_BUILDER_KEYS;
+
+/** Hand restore the builder keys' leaf (src/main/capabilities.ts alone), or null to hand none. */
+export function setRestoreBuilderKeys(hook: BuilderKeysHook | null): void {
+  builderKeysEnvFor = hook ?? NO_BUILDER_KEYS;
+}
 
 import { getLog } from '../log';
 
@@ -1166,17 +1184,25 @@ export async function restoreSessionInTmux(
   faultPoint('restore.before-spawn');
   let info: tmux.TmuxSessionInfo;
   try {
+    // Same markers a fresh create stamps (Phase 12.7 F3): a restored session
+    // is just as managed, and identity must survive the round trip. The
+    // stamps stay last, over both the row's own env and the resolved
+    // passthrough. See paneEnvFor.
+    // Phase 202: the login layer, composed again rather than replayed. It
+    // is empty for the default and for every agent that has no login.
+    const paneEnv = paneEnvFor(rec.env, resolvedEnv, rec.id, process.env, loginEnv);
+    // PHASE 379 (build/p379/SPEC.md D27). Re-resolve, never replay, for the
+    // builder keys too: a Claude Code row restored in an Orchestrator clone
+    // folder gets the keys the second person accepted NOW, minus every name
+    // its own `-e` set holds, as the tmux client's environment and never an
+    // argument. The row never held one. It never throws.
+    const secretEnv = await builderKeysEnvFor({ cwd, agent: rec.agent, paneEnvNames: Object.keys(paneEnv) });
     info = await tmux.createSession({
       displayName: rec.name,
       cwd,
       argv: shellArgv,
-      // Same markers a fresh create stamps (Phase 12.7 F3): a restored session
-      // is just as managed, and identity must survive the round trip. The
-      // stamps stay last, over both the row's own env and the resolved
-      // passthrough. See paneEnvFor.
-      // Phase 202: the login layer, composed again rather than replayed. It
-      // is empty for the default and for every agent that has no login.
-      env: paneEnvFor(rec.env, resolvedEnv, rec.id, process.env, loginEnv),
+      env: paneEnv,
+      secretEnv,
       // PHASE 353 (D354-4). A row created before this phase in a folder tmux
       // reads comes back where its pane really ran, so the conversation its
       // agent filed there is found; every other row starts in its folder. The

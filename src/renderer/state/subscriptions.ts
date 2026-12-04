@@ -42,6 +42,18 @@
  * with `sharing:takeArrival`, at hydration for a cold launch and on each nudge,
  * and the slice's slot rule decides whether it is drawn). None of the five
  * sends anything anywhere.
+ *
+ * PHASE 379 (build/p379/SPEC.md D16, D21, D28, D37). Orchestrator lands here
+ * too, and moves none of the five above. The join notice of a Mac that joined
+ * AS AN ORCHESTRATOR carries two actions, `Send keys` and `Remove` (`actions`,
+ * beside the one `action` a Sessions Mac's notice still carries); which Mac it
+ * is, the owner's status says, read once when the notice beats it. Send keys
+ * is his press: main reads, seals and answers one sentence (../state/
+ * sharing-slice.ts `sendKeysTo`). The team of an Orchestrator folder
+ * (`sharing:team`) is adopted as it comes; a changed rule or new key names
+ * waiting for the second person (`sharing:review`) are each one notice with
+ * Review, which opens the rule sheet; and the write marks main holds are read
+ * once at hydration, so a reloaded window draws them (D37).
  */
 
 import type { StoreApi } from 'zustand';
@@ -68,15 +80,31 @@ import { gmuxBridge } from '../bridge';
 // beside `readHandback` below and checked for the same reason.
 import { readChoice, readQuestion } from '../choice';
 // PHASE 378. Shared Projects' events land here; the words are the copy file's.
-import type { SharedJoinedNotice } from '@shared/ipc';
-import { BTN_REMOVE, joinedNotice } from '../sharing/sharing-copy';
+import type { SharedJoinedNotice, SharedReviewPending, SharedTakenBack } from '@shared/ipc';
+import { SHARED_MACHINE_PREFIX } from '@shared/shared-projects';
+import {
+  BTN_REMOVE,
+  BTN_REVIEW,
+  BTN_SEND_KEYS,
+  joinedNotice,
+  linkTakenBackNotice,
+  newKeysNotice,
+  ruleChangedNotice
+} from '../sharing/sharing-copy';
 import {
   adoptJoins,
+  adoptWriteMarks,
   applyJoins,
   applyOwnerStatus,
+  applyTeam,
   applyWroteMark,
+  isOrchestratorMac,
   offerArrival,
-  removeJoinedMac
+  openRuleSheet,
+  openStartedSession,
+  removeJoinedMac,
+  sendKeysTo,
+  useSharing
 } from './sharing-slice';
 
 type AppStore = StoreApi<AppState>;
@@ -316,6 +344,12 @@ async function readSharing(): Promise<void> {
     // Adopted, never switched to: the boot's project list already holds every
     // open join's tab, and a launch keeps the tab he left in front.
     sharing.joins().then(adoptJoins, () => undefined),
+    // PHASE 379 (D37). The write marks main holds in memory, so a reloaded
+    // window draws `<label> wrote HH:MM` again. A preload without the member
+    // reads none, as before.
+    typeof sharing.writeMarks === 'function'
+      ? sharing.writeMarks().then(adoptWriteMarks, () => undefined)
+      : Promise.resolve(),
     pullArrival()
   ]);
 }
@@ -343,10 +377,75 @@ async function pullArrival(): Promise<void> {
  * main and cut to 64 characters there.
  */
 export function showJoinedNotice(store: AppStore, joined: SharedJoinedNotice): void {
-  store.getState().toast('info', joinedNotice(joined.label, joined.name), {
-    sticky: true,
-    action: { label: BTN_REMOVE, run: () => removeJoinedMac(joined.device) }
-  });
+  const remove = { label: BTN_REMOVE, run: () => removeJoinedMac(joined.device) };
+  // PHASE 379 (D28). A Mac that joined as an orchestrator gets two actions,
+  // Send keys first, and a Sessions Mac's notice is exactly Phase 378's.
+  const say = (orchestrator: boolean): void => {
+    const text = joinedNotice(joined.label, joined.name);
+    if (!orchestrator) {
+      store.getState().toast('info', text, { sticky: true, action: remove });
+      return;
+    }
+    store.getState().toast('info', text, {
+      sticky: true,
+      actions: [{ label: BTN_SEND_KEYS, run: () => sendKeysTo(joined.device) }, remove]
+    });
+  };
+  const held = useSharing.getState().owner?.macs.find((m) => m.device === joined.device);
+  if (held !== undefined) {
+    say(isOrchestratorMac(held));
+    return;
+  }
+  // The notice can arrive before the status that lists the Mac: the status is
+  // read once, adopted, and then the notice is said. A preload with no status
+  // read, or a read that fails, says the Sessions form, which offers no key.
+  const sharing = sharingExtras();
+  if (sharing === null || typeof sharing.status !== 'function') {
+    say(false);
+    return;
+  }
+  void sharing.status().then(
+    (status) => {
+      applyOwnerStatus(status);
+      const mac = status.macs.find((m) => m.device === joined.device);
+      say(mac !== undefined && isOrchestratorMac(mac));
+    },
+    () => say(false)
+  );
+}
+
+/**
+ * PHASE 379 (D21). What waits for the second person's Accept, said once per
+ * push: `<his Mac> changed a rule.` and `<his Mac> sent <n> new keys.`, each
+ * sticky with Review, which opens the rule sheet for that join. The Mac is
+ * named by the join's own From; a join this window does not hold says
+ * nothing, because the setup sheet and Settings draw what waits for it.
+ * Nothing is accepted here: Accept is the sheet's, over what it shows.
+ */
+export function showReviewNotice(store: AppStore, pending: SharedReviewPending): void {
+  // THE INTEGRATOR (Phase 379): main's review event names the join by its bare
+  // 16 hex (./setup.ts's run), the window's joins by their machine id,
+  // `share:<16 hex>`; both spellings name one join, so the two are compared bare.
+  const bare = (id: string): string => (id.startsWith(SHARED_MACHINE_PREFIX) ? id.slice(SHARED_MACHINE_PREFIX.length) : id);
+  const join = useSharing.getState().joins.find((j) => bare(j.id) === bare(pending.joinId));
+  if (join === undefined) return;
+  const review = { label: BTN_REVIEW, run: () => openRuleSheet(pending.joinId) };
+  if (pending.rules) {
+    store.getState().toast('info', ruleChangedNotice(join.from), { sticky: true, action: review });
+  }
+  if (Number.isSafeInteger(pending.keys) && pending.keys > 0) {
+    store.getState().toast('info', newKeysNotice(join.from, pending.keys), { sticky: true, action: review });
+  }
+}
+
+/**
+ * THE FIX ROUND (Phase 379, lens C): main took a link back because the
+ * folder's hub could not be made after his press. Said once, here, whether or
+ * not the share sheet is still open; the sheet draws the row failed itself.
+ */
+export function showTakenBackNotice(store: AppStore, takenBack: SharedTakenBack): void {
+  if (typeof takenBack?.name !== 'string' || takenBack.name.length === 0) return;
+  store.getState().toast('error', linkTakenBackNotice(takenBack.name), { sticky: true });
 }
 
 /**
@@ -934,6 +1033,15 @@ export function startAppSubscriptions(store: AppStore): () => void {
   keep(sharingApi?.onWrote?.((mark) => applyWroteMark(mark)));
   keep(sharingApi?.onJoins?.((joins) => void applyJoins(joins)));
   keep(sharingApi?.onArrival?.(() => void pullArrival()));
+  // PHASE 379. An Orchestrator folder's team as it moves (D16), and what waits
+  // for the second person's Accept (D21). Neither sends anything.
+  keep(sharingApi?.onTeam?.((team) => applyTeam(team)));
+  keep(sharingApi?.onReview?.((pending) => showReviewNotice(store, pending)));
+  // THE FIX ROUND (lens C). Start made a session, in this window's sheet or the
+  // Settings window's: THIS window opens it (its project's tab, the session in
+  // front). And a link main took back is said here, sheet open or not.
+  keep(sharingApi?.onStarted?.((started) => void openStartedSession(started.sessionId)));
+  keep(sharingApi?.onTakenBack?.((takenBack) => showTakenBackNotice(store, takenBack)));
 
   keep(
     activityExtras.onActivityChanged?.((updates) => {

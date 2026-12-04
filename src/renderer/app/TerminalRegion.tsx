@@ -25,15 +25,38 @@
  * shared session's card says it ended and offers no Restore, Restart or
  * Remove, each a verb aimed at the other Mac. Its identity strip offers no
  * rename; every identity strip draws who last wrote to its session (D40).
+ *
+ * PHASE 379 (build/p379/SPEC.md D15, D17). A tab on THIS Mac can list the
+ * other Mac's sessions now (an Orchestrator project, ./surfaces.ts), so the
+ * bar slot asks one more thing, and the machine bars ask one thing less:
+ *  - with the other Mac's session in front, the slot draws Phase 378's shared
+ *    strip for it, as a shared tab does, and that session's pane is Phase
+ *    378's (`PaneFor` chooses by the session, never the tab);
+ *  - the machine bars read this Mac's own rows alone: a shared session's word
+ *    is the other Mac's door, not a machine Tortie signs in to, so it never
+ *    raises the unreachable bar on a local tab;
+ *  - on the SECOND Mac, while his Mac does not answer, the slot says `<his
+ *    Mac> is not answering. Takes and notes wait.` over a local session (the
+ *    hold failed twice in a row or none answered for 30 s, main's reading);
+ *    never on his Mac, whose hub is local (../state/sharing-slice.ts
+ *    `teamWaitsHere`). It sits below the machine bars and above the restore
+ *    bar: a machine that cannot be seen is the graver fact, and a take that
+ *    waits is live where a saved session is not.
+ * A tab with no team, and every remote or shared tab, draws exactly the bars
+ * it drew.
  */
 
 import React, { useEffect, useRef } from 'react';
 import type { MachineStateView } from '@shared/ipc';
 import type { Session, SessionMachine } from '@shared/types';
 import { isSharedMachineId } from '@shared/shared-projects';
+import { isLocalTarget, workspaceTarget } from '@shared/workspace-target';
 import { TerminalHost } from '../terminal';
 import { isSharedSession } from '../sharing/pane-for';
 import { SharedStrip } from '../sharing/SharedStrip';
+import { takesWaitStrip } from '../sharing/sharing-copy';
+import { teamWaitsHere, useSharing, useTeam } from '../state/sharing-slice';
+import { lastOwnSession } from '../state/sessions-slice';
 import { WroteMark } from './SessionStrip';
 import {
   badgeMachineOf,
@@ -387,10 +410,63 @@ export function MachineStatement(): React.JSX.Element | null {
   return <MachineSilentBar silent={silentMachines(machineStates)} />;
 }
 
+/**
+ * Which bar the slot draws, decided from facts alone (Phase 379 lifted it out
+ * of {@link RegionBars} so a test reads the decision, which a server render of
+ * the store's initial state cannot show it).
+ */
+export type RegionBar =
+  | { readonly kind: 'shared' }
+  | { readonly kind: 'unreachable'; readonly machines: SessionMachine[] }
+  | { readonly kind: 'silent' }
+  | { readonly kind: 'team'; readonly label: string }
+  | { readonly kind: 'restore' };
+
+export function regionBarOf(input: {
+  /** The tab's listed sessions (./surfaces.ts). */
+  sessions: readonly Session[];
+  /** The tab's machine, absent for this Mac. */
+  machineId?: string | undefined;
+  /** The quiet machines this tab names (`silentMachinesForTab`). */
+  silent: readonly MachineStateView[];
+  /** The session in front: the tab's remembered one, else its last. */
+  front: Session | null;
+  /** Phase 379: whether a take made on this Mac waits, with his Mac's label, or null. */
+  waits: { readonly label: string } | null;
+}): RegionBar {
+  // PHASE 378 (D39). A tab another Mac shared draws its own strip in this
+  // slot and none of the bars below: they are about machines Tortie signs in
+  // to and sessions it could restore, and this is a door that lets it read.
+  if (isSharedMachineId(input.machineId)) return { kind: 'shared' };
+  // PHASE 379 (D15). The other Mac's session in front of a tab on this Mac
+  // draws the same strip, for that session.
+  if (input.front !== null && isSharedSession(input.front)) return { kind: 'shared' };
+  // The machine bars read this Mac's own rows: a shared session's word is the
+  // other Mac's door. Before this phase a local tab listed no shared session,
+  // so for every tab that existed then these are its rows, unchanged.
+  const own = input.sessions.filter((x) => !isSharedSession(x));
+  if (machineUnreachable(own)) return { kind: 'unreachable', machines: unreachableMachines(own) };
+  if (input.silent.length > 0) return { kind: 'silent' };
+  // PHASE 379 (D17). Over a local session on the second Mac, while his Mac
+  // does not answer: takes and notes wait.
+  if (input.waits !== null && input.front !== null) return { kind: 'team', label: input.waits.label };
+  return { kind: 'restore' };
+}
+
+/** `<his Mac> is not answering. Takes and notes wait.` (D17), in the shared strip's box. */
+export function TeamWaitStrip({ label }: { label: string }): React.JSX.Element {
+  return (
+    <div className="shared-strip" role="status" data-team-strip="">
+      <span className="shared-strip-text">{takesWaitStrip(label)}</span>
+    </div>
+  );
+}
+
 export function RegionBars({
   sessions,
   machineId,
-  silent: given
+  silent: given,
+  folder
 }: {
   sessions: Session[];
   /**
@@ -411,28 +487,53 @@ export function RegionBars({
    * screenshot reads.
    */
   silent?: readonly MachineStateView[];
+  /**
+   * PHASE 379. The tab's folder, so a tab on this Mac that is an Orchestrator
+   * project can find its team (D17). The region passes none: the bars are the
+   * active tab's, so its folder is the active project's, read below.
+   */
+  folder?: string;
 }): React.JSX.Element | null {
   const machineStates = useApp((s) => s.machineStates);
   const silent = silentMachinesForTab(
     given ?? silentMachines(machineStates),
     machineId
   );
-  // PHASE 378 (D39). A tab another Mac shared draws its own strip in this
-  // slot and none of the bars below: they are about machines Tortie signs in
-  // to and sessions it could restore, and this is a door that lets it read.
-  if (isSharedMachineId(machineId)) {
-    return <SharedStrip sessions={sessions} />;
+  // Phase 379. The team of a tab on this Mac, and the session in front, as
+  // the shared strip reads it.
+  const activePath = useApp((s) => s.projects.find((p) => p.id === s.activeProjectId)?.path ?? null);
+  const tabFolder = folder ?? activePath;
+  const teamFolder =
+    tabFolder !== null && isLocalTarget(workspaceTarget(tabFolder, machineId)) ? tabFolder : null;
+  const team = useTeam(teamFolder);
+  const owner = useSharing((s) => s.owner);
+  const remembered = useApp((s) =>
+    s.activeProjectId === null ? undefined : s.activeSessionByProject[s.activeProjectId]
+  );
+  // The session in front, as the region resolves it (./surfaces.ts): the one
+  // remembered, else this Mac's own last. A shared tab's strip still picks its
+  // own session (`stripSession`), and a team session is in front only once it
+  // is the one remembered, so the strip it draws always speaks for it.
+  const front = sessions.find((x) => x.id === remembered) ?? lastOwnSession(sessions) ?? null;
+  const bar = regionBarOf({
+    sessions,
+    machineId,
+    silent,
+    front,
+    waits: team !== null && teamWaitsHere(owner, team) ? { label: team.other.label } : null
+  });
+  switch (bar.kind) {
+    case 'shared':
+      return <SharedStrip sessions={sessions} />;
+    case 'unreachable':
+      return <UnreachableBar machines={bar.machines} silent={silent} />;
+    case 'silent':
+      return <MachineSilentBar silent={silent} />;
+    case 'team':
+      return <TeamWaitStrip label={bar.label} />;
+    case 'restore':
+      return <RestoreAllBar sessions={sessions} />;
   }
-  if (machineUnreachable(sessions)) {
-    return (
-      <UnreachableBar
-        machines={unreachableMachines(sessions)}
-        silent={silent}
-      />
-    );
-  }
-  if (silent.length > 0) return <MachineSilentBar silent={silent} />;
-  return <RestoreAllBar sessions={sessions} />;
 }
 
 // ---------------------------------------------------------------------------

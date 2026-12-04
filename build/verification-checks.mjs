@@ -1344,6 +1344,16 @@ export const CHECKS = [
   // process, spawns nothing, writes nothing, and runs its ablations on every
   // invocation. It runs inside npm run build.
   pure('gate:urlscheme'),
+  // PHASE 379 (build/p379/SPEC.md §9.6). The shared folder and its hub run
+  // nothing a peer supplied: no process is handed a path under the folder or
+  // the hub, every hub git call carries HUB_GIT_ARGS and a listed verb, a
+  // builder key never reaches an argv or process.env and no value is logged,
+  // the folder is written with O_NOFOLLOW after lstat, and the folder's one
+  // command holds no git, curl, eval or source. It reads source text with the
+  // TypeScript parser, spawns nothing, writes nothing, and runs its fixtures
+  // and one-clause ablations beside controls on every invocation. It runs
+  // inside npm run build.
+  pure('gate:sharedfolder'),
   pure('gate:menu-glyphs'),
   pure('gate:menu-accelerators'),
   // PHASE 351. Every Mach-O file in a packaged app holds arm64 code (issue
@@ -2067,6 +2077,29 @@ export const CHECKS = [
   electron(
     'probe:p378',
     `${NEEDS.electron}; a built parent checkout (P378_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
+  ),
+  // PHASE 379 (build/p379/SPEC.md §11): one project's orchestrator run from two
+  // scratch Torties. Electrons through build/electron-run.mjs, the parent first
+  // (P379_PARENT_CHECKOUT, a built 3e87955d, required), then TWO copies of HEAD
+  // AT ONCE as research 148 §7 allows (owner and joiner, profile paths neither
+  // a prefix of the other, each its own HOME and ZDOTDIR with HISTFILE=/dev/null
+  // and SHELL=/bin/sh, TMPDIR, TMUX_TMPDIR and socket gmux-p379o… or
+  // gmux-p379j…). The owner's door is published through the Tailscale
+  // stand-in, each copy's name check asks its own DNS stand-in in the probe's
+  // process, the joiner dials through a relay of the probe's own on 127.0.0.1
+  // (GMUX_HARNESS_SHARE_DIAL), the project's code is a bare repository the run
+  // made, served by `git http-backend` behind a loopback https server with a
+  // certificate the run made, `claude` is a stand-in under its bare name on a
+  // closed PATH, every other probed registry row is hidden through
+  // build/hidden-agents.mjs and `agents:list` read back, and the builder keys
+  // are made-up canaries, so no agent runs, no token is spent, no real key is
+  // read and nothing leaves the Mac. `--grader-self-test` grades
+  // build/p379/fixtures/graders.json; it and `--list-graders` start nothing,
+  // and since the fix round `--preflight` starts only git, over a scratch hub
+  // it makes and removes, and refuses with no tmux on PATH.
+  electron(
+    'probe:p379',
+    `${NEEDS.electron}; a built parent checkout (P379_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
   ),
   // PHASE 364 (build/p364/SPEC.md §8): the diagnostic Tortie he will run as his
   // everyday app, beside the normal app it must leave unchanged. Electrons

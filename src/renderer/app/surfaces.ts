@@ -14,17 +14,34 @@
  * Nothing here reconciles or persists — the layout store owns that, and
  * TerminalRegion is the single caller that prunes (a hook called by three
  * components must not have three chances to write).
+ *
+ * PHASE 379 (build/p379/SPEC.md D15). Which sessions a project LISTS is
+ * `sessionInProject` (src/shared/team.ts): the Phase 90.3 pair exactly as
+ * before, OR, for a tab on this Mac, a session whose team folder is that tab's
+ * folder. That second arm is the other Mac's sessions of an Orchestrator
+ * project, which belong to this Mac's tab of the project as the mocks draw
+ * them; a session with no team is listed exactly as it was. It decides where a
+ * session is LISTED and nothing else: every verb still asks the session's own
+ * id and machine, so a team session listed here is never aimed at this Mac.
+ * The team's single surfaces come after this Mac's own (`teamLast`, in
+ * ../state/layout.ts beside the actions that read the same order), so the
+ * dock's own list is the head of this order and a drag measured against it
+ * lands where it was dropped.
  */
 
 import { useMemo } from 'react';
 import type { Project, Session } from '@shared/types';
-import { sameTarget, targetOfProject, targetOfSession } from '@shared/workspace-target';
+import { sessionInProject } from '@shared/team';
+import { targetOfProject } from '@shared/workspace-target';
 import { useApp } from '../state/store';
+import { lastOwnSession } from '../state/sessions-slice';
 import {
   deriveSurfaces,
   focusedLeafOf,
   layoutKeyForProject,
   surfaceOf,
+  teamIdsOf,
+  teamLast,
   useLayout
 } from '../state/layout';
 import type { Surface } from '../state/layout';
@@ -48,6 +65,19 @@ export interface ProjectSurfaces {
   selectedId: string | null;
 }
 
+/**
+ * The sessions a project tab lists, in store order (D15). Pure, so the dock,
+ * the strip and the region read one answer and a test can ask it directly.
+ */
+export function sessionsOfProject(
+  project: Pick<Project, 'path' | 'machineId'> | null,
+  sessions: readonly Session[]
+): Session[] {
+  if (project === null) return [];
+  const target = targetOfProject(project);
+  return sessions.filter((x) => sessionInProject(x, target));
+}
+
 export function useProjectSurfaces(): ProjectSurfaces {
   const sessions = useApp((s) => s.sessions);
   const projects = useApp((s) => s.projects);
@@ -62,38 +92,46 @@ export function useProjectSurfaces(): ProjectSurfaces {
 
   // PHASE 90.3. The PAIR, being the machine and the folder. A bare path
   // comparison put a session on another machine into a tab on this Mac whenever
-  // the two folders had the same path.
-  const projectSessions = useMemo(() => {
-    if (project === null) return [];
-    const target = targetOfProject(project);
-    return sessions.filter((x) => sameTarget(targetOfSession(x), target));
-  }, [sessions, project]);
+  // the two folders had the same path. PHASE 379 (D15): the pair, or a team
+  // session in its local tab, by the one rule every listing site asks.
+  const projectSessions = useMemo(
+    () => sessionsOfProject(project, sessions),
+    [sessions, project]
+  );
 
   const remembered =
     activeProjectId !== null
       ? activeSessionByProject[activeProjectId]
       : undefined;
+  // Phase 379 (D15): with nothing remembered, this Mac's own last session, not
+  // the other Mac's (../state/sessions-slice.ts `lastOwnSession`).
   const selected =
     projectSessions.find((x) => x.id === remembered) ??
-    projectSessions[projectSessions.length - 1] ??
+    lastOwnSession(projectSessions) ??
     null;
 
   // Session ids as a stable string: the array identity changes on every store
   // update (status ticks, activity), the ID LIST is what the derivation
   // actually depends on.
   const sessionIdsKey = projectSessions.map((x) => x.id).join(',');
+  // PHASE 379. Which of them are the other Mac's (D15), as a string for the
+  // same reason: their singles are drawn last (../state/layout.ts `teamLast`).
+  const teamIdsKey = [...teamIdsOf(projectSessions)].join(',');
   const surfaces = useMemo(
     () =>
-      deriveSurfaces(
-        // Phase 38: layouts key by the project's path, which survives a
-        // close and reopen. The project row's UUID does not. Phase 90.3 made
-        // that key the target, so a folder on another machine keeps its own
-        // record instead of sharing one with a local folder of the same path.
-        project ? layouts[layoutKeyForProject(project)] : undefined,
-        sessionIdsKey === '' ? [] : sessionIdsKey.split(',')
+      teamLast(
+        deriveSurfaces(
+          // Phase 38: layouts key by the project's path, which survives a
+          // close and reopen. The project row's UUID does not. Phase 90.3 made
+          // that key the target, so a folder on another machine keeps its own
+          // record instead of sharing one with a local folder of the same path.
+          project ? layouts[layoutKeyForProject(project)] : undefined,
+          sessionIdsKey === '' ? [] : sessionIdsKey.split(',')
+        ),
+        new Set(teamIdsKey === '' ? [] : teamIdsKey.split(','))
       ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [layouts, project, sessionIdsKey]
+    [layouts, project, sessionIdsKey, teamIdsKey]
   );
 
   const sessionsById = useMemo(

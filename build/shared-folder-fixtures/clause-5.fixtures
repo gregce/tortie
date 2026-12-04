@@ -1,0 +1,2006 @@
+// gate:sharedfolder fixtures for clause 5 (build/assert-shared-folder.mjs; build/p379/SPEC.md D2 whole, his
+// ruling (a) of 2026-12-03, the third fix round): every file call of the sharing domain goes through
+// src/main/sharing/disk.ts, which opens with O_NOFOLLOW_ANY, calls by name only in its pinned window over names it
+// checked, and takes a folder away only by a rename into its trash, emptied off main's thread under the trash alone.
+// A fixture that replaces disk.ts replaces it with a small door of its own shape.
+
+// fixture: c5-green-a-folder-writer-through-the-door
+// clause: 5
+// expect: green
+// the folder writer names only the door
+// file: src/main/sharing/folder.ts
+import { inFolder, readAt } from './disk';
+
+export function markerOf(dir: string): unknown {
+  return inFolder(dir as never, [], () => readAt(dir as never, [], '.tortie', 64));
+}
+
+// fixture: c5-red-the-folder-writer-names-the-disk
+// clause: 5
+// expect: red
+// an import of 'node:fs' outside the door
+// file: src/main/sharing/folder.ts
+import { unlinkSync } from 'node:fs';
+
+export function drop(path: string): void {
+  unlinkSync(path);
+}
+
+// fixture: c5-red-a-require-of-fs
+// clause: 5
+// expect: red
+// a require of fs in a new file of the domain
+// file: src/main/sharing/extra-p379r3.ts
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const fs = require('fs') as typeof import('node:fs');
+export const drop = (p: string): void => fs.unlinkSync(p);
+
+// fixture: c5-red-a-dynamic-import-of-fs-promises
+// clause: 5
+// expect: red
+// an import() of node:fs/promises
+// file: src/main/sharing/extra-p379r3.ts
+export async function drop(p: string): Promise<void> {
+  const fs = await import('node:fs/promises');
+  await fs.unlink(p);
+}
+
+// fixture: c5-red-the-credentials-own-file-call
+// clause: 5
+// expect: red
+// another domain's file call where the door is the one way
+// file: src/main/sharing/keys.ts
+import { writeNoFollowSync } from '../credentials';
+
+export const keep = (p: string, t: string): void => writeNoFollowSync(p, t);
+
+// fixture: c5-green-a-file-that-names-no-disk
+// clause: 5
+// expect: green
+// words, never calls
+// file: src/main/sharing/extra-p379r3.ts
+// A comment naming node:fs, unlinkSync and require('fs') is no call.
+export const words = ['node:fs', 'unlinkSync'];
+
+// fixture: c5-green-the-door-shape
+// clause: 5
+// expect: green
+// the door's shape, every rule kept
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-a-read-without-o-nofollow-any
+// clause: 5
+// expect: red
+// an open whose flags name no O_NOFOLLOW_ANY
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-o-nofollow-any-is-not-macos-value
+// clause: 5
+// expect: red
+// O_NOFOLLOW_ANY declared as another value
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x100;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-the-window-proves-nothing
+// clause: 5
+// expect: red
+// a window with no identity check
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-the-window-checks-dev-alone
+// clause: 5
+// expect: red
+// a window that checks the volume alone
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-the-working-directory-left-moved
+// clause: 5
+// expect: red
+// the working directory put back in a catch, not a finally
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } catch {
+      restoreCwd(saved);
+      throw new Error('x');
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-the-chdir-before-the-open
+// clause: 5
+// expect: red
+// the working directory moved before the folder was opened through no link
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  process.chdir(abs);
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-a-chdir-outside-the-window
+// clause: 5
+// expect: red
+// process.chdir in a function of its own
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function hop(abs: string): void {
+  process.chdir(abs);
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-a-window-call-over-an-unchecked-name
+// clause: 5
+// expect: red
+// a Pinned method's unlink over a name it did not check
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-a-removal-by-a-path-outside-the-window
+// clause: 5
+// expect: red
+// unlinkSync by a path outside the window
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function dropPath(abs: string): void {
+  unlinkSync(abs);
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-a-profile-function-over-reaching
+// clause: 5
+// expect: red
+// a function of the profile calling one it may not
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  unlinkSync(join(dir, 'x'));
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-the-removal-with-no-trash-check
+// clause: 5
+// expect: red
+// the off-main removal names a path before refusing one outside the trash
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-a-helper-called-outside-the-removal
+// clause: 5
+// expect: red
+// an off-main helper called outside reapOne
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export async function sweepAny(p: string): Promise<void> {
+  await unlinkGone(p);
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-an-off-main-call-outside-the-removal
+// clause: 5
+// expect: red
+// node:fs/promises named outside the removal
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export async function sweepAny(p: string): Promise<void> {
+  await unlink(p);
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-red-a-folder-renamed-somewhere-not-the-trash
+// clause: 5
+// expect: red
+// takeAway renames a folder to a path not under trashFolder()'s answer
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join('/tmp', 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// fixture: c5-green-the-door-shape-with-a-comment
+// clause: 5
+// expect: green
+// words in a comment move no rule
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+// a control: process.chdir('/'); unlinkSync('/x'); renameSync('a', '/tmp/b');
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// The ways round a named import, which the third fix round's reverify planted past clause 5a (his ruling of
+// 2026-12-04, "Land with limits stated": the gate's gaps closed before 379 lands).
+
+// fixture: c5-red-a-require-made-by-node-module
+// clause: 5
+// expect: red
+// createRequire(import.meta.url)('node:fs'), the reverify's first spelling
+// file: src/main/sharing/extra-p379r3.ts
+import { createRequire } from 'node:module';
+
+export const fsOf = (): unknown => createRequire(import.meta.url)('node:fs');
+
+// fixture: c5-red-an-import-of-a-name-built-at-run-time
+// clause: 5
+// expect: red
+// a computed import() specifier, the reverify's second spelling
+// file: src/main/sharing/extra-p379r3.ts
+export async function load(): Promise<unknown> {
+  const name = ['node', 'fs'].join(':');
+  return import(name);
+}
+
+// fixture: c5-red-bindings-through-globalthis
+// clause: 5
+// expect: red
+// globalThis.process.binding('fs'), the reverify's third spelling
+// file: src/main/sharing/extra-p379r3.ts
+export const raw = (): unknown => (globalThis as unknown as { process: { binding(n: string): unknown } }).process.binding('fs');
+
+// fixture: c5-red-bindings-by-element-access
+// clause: 5
+// expect: red
+// process['binding']('fs')
+// file: src/main/sharing/extra-p379r3.ts
+export const raw = (): unknown => (process as unknown as Record<string, (n: string) => unknown>)['binding']('fs');
+
+// fixture: c5-red-a-require-through-a-receiver
+// clause: 5
+// expect: red
+// process.mainModule?.require('fs')
+// file: src/main/sharing/extra-p379r3.ts
+export const fsOf = (): unknown => (process as unknown as { mainModule?: { require(n: string): unknown } }).mainModule?.require('fs');
+
+// fixture: c5-red-require-handed-on-as-a-value
+// clause: 5
+// expect: red
+// const r = require; r('fs')
+// file: src/main/sharing/extra-p379r3.ts
+declare const require: (n: string) => unknown;
+const r = require;
+export const fsOf = (): unknown => r('fs');
+
+// fixture: c5-red-code-run-from-a-string
+// clause: 5
+// expect: red
+// eval of a require
+// file: src/main/sharing/extra-p379r3.ts
+export const fsOf = (): unknown => eval("require('fs')");
+
+// fixture: c5-red-a-new-function
+// clause: 5
+// expect: red
+// new Function returning require
+// file: src/main/sharing/extra-p379r3.ts
+export const fsOf = (): unknown => new Function('return require')();
+
+// fixture: c5-red-node-vm
+// clause: 5
+// expect: red
+// node:vm runs code no reader sees
+// file: src/main/sharing/extra-p379r3.ts
+import { runInThisContext } from 'node:vm';
+
+export const fsOf = (): unknown => runInThisContext("require('fs')");
+
+// fixture: c5-green-a-binding-field-and-a-literal-import-of-the-door
+// clause: 5
+// expect: green
+// a field named binding, a literal import() of the door, and a type naming node:fs's shape
+// file: src/main/sharing/extra-p379r3.ts
+export class Held {
+  private readonly binding: string;
+  constructor(b: string) {
+    this.binding = b;
+  }
+  get bound(): string {
+    return this.binding;
+  }
+}
+export type FsShape = typeof import('node:fs');
+export async function door(): Promise<unknown> {
+  return import('./disk');
+}
+
+// The ordinary routes the independent check of the gate fix found (his ruling of 2026-12-04): a re-export of fs,
+// process.getBuiltinModule, electron's own file calls, and another domain's vault.
+
+// fixture: c5-red-a-re-export-of-fs
+// clause: 5
+// expect: red
+// export { unlinkSync } from 'node:fs'
+// file: src/main/sharing/extra-p379r3.ts
+export { unlinkSync } from 'node:fs';
+
+// fixture: c5-red-a-namespace-re-export-of-fs
+// clause: 5
+// expect: red
+// export * as fs from 'node:fs'
+// file: src/main/sharing/extra-p379r3.ts
+export * as fs from 'node:fs';
+
+// fixture: c5-red-get-builtin-module
+// clause: 5
+// expect: red
+// process.getBuiltinModule('node:fs'), one typed call with no import
+// file: src/main/sharing/extra-p379r3.ts
+export const fsOf = (): unknown => (process as unknown as { getBuiltinModule(n: string): unknown }).getBuiltinModule('node:fs');
+
+// fixture: c5-red-electron-shell-trash
+// clause: 5
+// expect: red
+// import { shell } from 'electron'; shell.trashItem(p)
+// file: src/main/sharing/extra-p379r3.ts
+import { shell } from 'electron';
+
+export const toss = (p: string): Promise<void> => shell.trashItem(p);
+
+// fixture: c5-red-electron-required
+// clause: 5
+// expect: red
+// require('electron').shell
+// file: src/main/sharing/extra-p379r3.ts
+declare const require: (n: string) => { shell: { trashItem(p: string): Promise<void> } };
+export const toss = (p: string): Promise<void> => require('electron').shell.trashItem(p);
+
+// fixture: c5-red-electron-namespace
+// clause: 5
+// expect: red
+// import * as electron from 'electron'
+// file: src/main/sharing/extra-p379r3.ts
+import * as electron from 'electron';
+
+export const toss = (p: string): Promise<void> => electron.shell.trashItem(p);
+
+// fixture: c5-red-another-domains-vault
+// clause: 5
+// expect: red
+// sealedVault from the credentials domain, a file writer of its own
+// file: src/main/sharing/extra-p379r3.ts
+import { sealedVault } from '../credentials';
+
+export const vault = sealedVault;
+
+// fixture: c5-green-electron-app-and-the-ipc-type
+// clause: 5
+// expect: green
+// app and the IpcMain type by named imports
+// file: src/main/sharing/extra-p379r3.ts
+import { app } from 'electron';
+import type { IpcMain } from 'electron';
+
+export const dataDir = (): string => app.getPath('userData');
+export type Ipc = IpcMain;
+
+// fixture: c5-red-a-helper-through-a-namespace
+// clause: 5
+// expect: red
+// credentials.writeNoFollowSync(…) through a namespace import
+// file: src/main/sharing/extra-p379r3.ts
+import * as credentials from '../credentials';
+
+export const keep = (p: string, t: string): void => credentials.writeNoFollowSync(p, t);
+
+// fixture: c5-red-a-helper-destructured-from-an-import
+// clause: 5
+// expect: red
+// const { removeDatabaseFiles } = await import('../manifest/recovery')
+// file: src/main/sharing/extra-p379r3.ts
+export async function drop(p: string): Promise<void> {
+  const { removeDatabaseFiles } = await import('../manifest/recovery');
+  removeDatabaseFiles(p);
+}

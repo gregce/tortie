@@ -96,6 +96,59 @@
  * `./sessions.ts`, because a refused answer keeps the last list and hides
  * every session the door adds. Every other shape check stands.
  *
+ * ## An Orchestrator join's four more routes (Phase 379, build/p379/SPEC.md D9 to D14, D18, D30, D32)
+ *
+ * A join whose link said `m=o` asks the owner's door four routes of a table of
+ * its own, which his door serves only to a device whose stored scope names them
+ * and never to a phone (D11, D12):
+ *
+ *   - `hold` (`GET /v1/hold?hub=&keys=&list=`): ONE held request, at most one in
+ *     flight per client ({@link ShareClient.hold}). It carries the hub's tip,
+ *     his released keys, his sessions' list revision and his asks, and his door
+ *     answers it at once when one of them moved from the query, else at 12 s
+ *     (D32). The member's loop (`./orchestrator.ts`) re-issues it as its FIRST
+ *     act on every answer, before it serves that answer, and finds no hold out
+ *     when it does: the one in flight is cleared before its answer is handed
+ *     back. It is a read, so a broken line is asked once more, as every read is.
+ *   - `pull` (`GET /v1/pull?since=&after=`): one page of the hub's tree, a read.
+ *   - `propose` (`POST /v1/propose`, `{"op":…,"write":…}`): one take, stage,
+ *     free, note, done or setup step, the op the hub decides (D4). NEVER
+ *     RETRIED, as no write is: an answer that did not come is `null`, and the
+ *     hub's ledger answers the same write id once if the caller sends it again.
+ *   - `answer` (`POST /v1/answer`, `{"answers":[…],"list":…}`): the way back's
+ *     answers to his asks (D30), one POST in flight, never retried, a body over
+ *     the door's cap never sent.
+ *
+ * ## While held, one held screen poll (D14)
+ *
+ * The hold holds a line, so while a hold is out (or waits for its line, or
+ * ended less than {@link SHARE_HOLD_GAP_MS} ago, the gap a loop that re-issues
+ * at once leaves) the join's held screen polls are at most
+ * `SHARE_POLLS_MAX − 1`, ONE: a second open pane is read UNHELD (no `since`,
+ * so the door answers at once) at most once each {@link SHARE_UNHELD_EVERY_MS},
+ * and the held one is the pane whose screen changed LAST, so a pane that went
+ * quiet yields its slot to one that moved while it was read unheld (§17's
+ * stated cost). A hold goes out only while at most one held poll is out. So an
+ * Orchestrator join never holds more lines than the parent's Sessions join in
+ * the same state: idle with one pane 2, typing 3, two panes 3, no pane 1. A
+ * Sessions join never asks a hold, so none of this ever touches it (row P3).
+ *
+ * ## A held request reuses its connection (the third fix round)
+ *
+ * His ruling of 2026-12-03 (b): once an Orchestrator join asks its first hold,
+ * its next request goes on the line the last one answered on (Node's `lifo`),
+ * a line is opened only when none is idle, and a line no request takes is
+ * given back through {@link retireLine} as before. With the hold loop's order
+ * (`./orchestrator.ts`: an answer that carried no ask first carries the way
+ * back's quiet answers, then the next hold, on the line it freed), an idle join
+ * holds the hold's line alone: no answer POST opens a second line beside it.
+ *
+ * ## A hold that does not answer
+ *
+ * Twice in a row, or no answer for {@link SHARE_HOLD_QUIET_MS}, and the join
+ * reads as not answering ({@link ShareClient.holdAnswering}, D17); one answer
+ * and it reads as answering again.
+ *
  * ## The harness dial (D33)
  *
  * Only under `isHarnessLaunch(process.env)`, `GMUX_HARNESS_SHARE_DIAL=
@@ -140,10 +193,11 @@ import type {
 import { sessionNameRefusal } from '@shared/session-names';
 import { isHarnessLaunch } from '../harness/launch-gate';
 import { SHARE_PAIRING_INFOS, pairingBindingOf, sealPresentationWith, signRequest } from '../pocket/door-crypto';
-import { KEEP_ALIVE_TIMEOUT_MS, PER_SOURCE_MAX } from '../pocket/door/limits';
+import { KEEP_ALIVE_TIMEOUT_MS, PER_SOURCE_MAX, POCKET_PEER_BODY_CAPS } from '../pocket/door/limits';
 import { DOOR_ANSWER_MAX_BYTES, type DoorSignatureHeaders } from '../pocket/door/wire';
 import { phoneIdOf } from '../pocket/pairing';
 import { heldSentence } from './held-text';
+import { COMMIT_ID, type HubOp } from './state-files';
 import type { SharedDeviceKeys } from './store';
 
 // ---------------------------------------------------------------------------
@@ -189,6 +243,24 @@ export const SHARE_DIAL_ENV = 'GMUX_HARNESS_SHARE_DIAL';
 export const SHARE_LABEL_MAX_UNITS = 64;
 /** What this Mac calls itself when its own name will not do. */
 export const SHARE_LABEL_FALLBACK = 'A Mac';
+
+/** The four peer routes an Orchestrator join asks (Phase 379, D11): the door's own paths. */
+export const SHARE_HOLD_PATH = '/v1/hold';
+export const SHARE_PULL_PATH = '/v1/pull';
+export const SHARE_PROPOSE_PATH = '/v1/propose';
+export const SHARE_ANSWER_PATH = '/v1/answer';
+/**
+ * How long after a hold ends the join still counts as held (D14): the gap a
+ * loop that re-issues the hold at once leaves, so no second held screen poll
+ * slips in between two holds.
+ */
+export const SHARE_HOLD_GAP_MS = 1_000;
+/** While held, a second open pane is read unheld at most once in this long (D14). */
+export const SHARE_UNHELD_EVERY_MS = 1_000;
+/** A hold that failed this many times in a row reads as not answering (D17). */
+export const SHARE_HOLD_FAILS = 2;
+/** No hold answered for this long, and the join reads as not answering (D17). */
+export const SHARE_HOLD_QUIET_MS = 30_000;
 
 // ---------------------------------------------------------------------------
 // What a door is, and where it is dialled
@@ -526,6 +598,19 @@ class PinnedAgent extends HttpsAgent {
     return false;
   }
 
+  /**
+   * THE THIRD FIX ROUND (his ruling (b) of 2026-12-03, "a held request reuses
+   * its connection"): from now on the next request goes on the line the last
+   * one answered on (Node's `lifo`), never an older idle line, and a line is
+   * opened only when none is idle; an idle line no request takes closes at
+   * {@link SHARE_IDLE_LINE_MS} through {@link retireLine}, as before. Asked by
+   * an Orchestrator join's first hold; a Sessions join never asks one and keeps
+   * Phase 378's `fifo` (row P3).
+   */
+  preferLastLine(): void {
+    (this as unknown as { scheduling: 'fifo' | 'lifo' }).scheduling = 'lifo';
+  }
+
   /** Close every idle kept line, so the next request has a new one. */
   dropIdle(): void {
     for (const list of Object.values(this.freeSockets)) for (const socket of [...(list ?? [])]) retireLine(socket, this);
@@ -790,6 +875,82 @@ export function freshWriteId(): string {
   return randomBytes(16).toString('hex');
 }
 
+// ---------------------------------------------------------------------------
+// An Orchestrator join's four routes (Phase 379, D9 to D11, D30, D32)
+// ---------------------------------------------------------------------------
+
+/**
+ * What a hold tells the owner's door this Mac already holds (D32): the hub's
+ * tip its cache is at (null before its first pull), the keys generation it
+ * holds (0 before any), and his sessions' list revision it last read (null
+ * before one). His door answers at once when any of them moved.
+ */
+export interface ShareHoldQuery {
+  readonly hub: string | null;
+  readonly keys: number;
+  readonly list: string | null;
+}
+
+/** One page of the hub's tree (D9): the changed paths since a tip, or the whole tree from a path on. */
+export interface SharePullQuery {
+  readonly since: string | null;
+  readonly after: string | null;
+}
+
+/** The way back's answers to his asks, and the pushed sessions list when it moved (D30). */
+export interface ShareAnswerBody {
+  readonly answers: readonly unknown[];
+  readonly list?: unknown;
+}
+
+/** His sessions' list revision (§7.3 `listRevision`): 12 lowercase hex. */
+const LIST_REVISION = /^[0-9a-f]{12}$/;
+/** A write id (D8): 32 lowercase hex. */
+const WRITE_ID = /^[0-9a-f]{32}$/;
+/** The longest `after` path a pull names. */
+const PULL_AFTER_MAX = 1_024;
+
+/**
+ * The hold's target, `/v1/hold?hub=<tip>&keys=<n>&list=<revision>`, `hub` and
+ * `list` left out while null; null for a query no honest member makes (then
+ * nothing is sent).
+ */
+export function holdTargetOf(query: ShareHoldQuery): string | null {
+  if (query.hub !== null && (typeof query.hub !== 'string' || !COMMIT_ID.test(query.hub))) return null;
+  if (typeof query.keys !== 'number' || !Number.isSafeInteger(query.keys) || query.keys < 0) return null;
+  if (query.list !== null && (typeof query.list !== 'string' || !LIST_REVISION.test(query.list))) return null;
+  const parts: string[] = [];
+  if (query.hub !== null) parts.push(`hub=${queryValue(query.hub)}`);
+  parts.push(`keys=${queryValue(String(query.keys))}`);
+  if (query.list !== null) parts.push(`list=${queryValue(query.list)}`);
+  return `${SHARE_HOLD_PATH}?${parts.join('&')}`;
+}
+
+/** The pull's target, `/v1/pull?since=<tip>&after=<path>`, either left out while null; null for a query no member makes. */
+export function pullTargetOf(query: SharePullQuery): string | null {
+  if (query.since !== null && (typeof query.since !== 'string' || !COMMIT_ID.test(query.since))) return null;
+  if (query.after !== null) {
+    // eslint-disable-next-line no-control-regex
+    if (typeof query.after !== 'string' || query.after.length === 0 || query.after.length > PULL_AFTER_MAX || /[\u0000-\u001f\u007f]/.test(query.after)) return null;
+  }
+  const parts: string[] = [];
+  if (query.since !== null) parts.push(`since=${queryValue(query.since)}`);
+  if (query.after !== null) parts.push(`after=${queryValue(query.after)}`);
+  return parts.length === 0 ? SHARE_PULL_PATH : `${SHARE_PULL_PATH}?${parts.join('&')}`;
+}
+
+/**
+ * A propose body (D4, D11): `{"op":<the op, its keys sorted>,"write":<id>}`,
+ * keys sorted at both levels as the phone writes a body; null for an op that
+ * is not one object or a write id that is not 32 lowercase hex.
+ */
+export function proposeBodyOf(op: HubOp, write: string): Buffer | null {
+  if (op === null || typeof op !== 'object' || Array.isArray(op) || typeof write !== 'string' || !WRITE_ID.test(write)) return null;
+  const fields = op as unknown as Record<string, unknown>;
+  const sorted = Object.fromEntries(Object.keys(fields).sort().map((k) => [k, fields[k]]));
+  return sortedBodyOf({ op: sorted, write });
+}
+
 /** The scrollback page this Mac asks for, the phone's five fields. */
 export interface ShareScrollbackAsk {
   readonly from: number;
@@ -838,6 +999,22 @@ function jsonOf<T>(exchanged: DoorExchange, holds: (value: unknown) => value is 
   try {
     const parsed = JSON.parse(exchanged.reply.body.toString('utf8')) as unknown;
     return holds(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A 200's body when it is ONE JSON object, else null: what the four peer
+ * routes answer (Phase 379). Their grammar is read by the code that asked
+ * (`./orchestrator.ts`, `./setup.ts`, `./keys.ts`, `./wayback-door.ts`), each
+ * field to its own rule; nothing here is drawn.
+ */
+function objectAnswerOf(exchanged: DoorExchange): Record<string, unknown> | null {
+  if (!exchanged.ok || exchanged.reply.status !== 200) return null;
+  try {
+    const parsed = JSON.parse(exchanged.reply.body.toString('utf8')) as unknown;
+    return parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : null;
   } catch {
     return null;
   }
@@ -1018,6 +1195,35 @@ export class ShareClient {
   private readonly heldPolls = new Map<string, Promise<PocketScreenAnswer | null>>();
   private closed = false;
 
+  // Phase 379, an Orchestrator join's hold (D14, D17, D18, D32). A Sessions
+  // join never asks one, so every field below keeps its first value there.
+  /** The one hold in flight, shared by every caller while it is out. */
+  private holdFlight: Promise<HoldRun> | null = null;
+  /** True while a hold waits for the held polls to fall to one before it goes out. */
+  private holdWaiting = false;
+  /** When the last hold ended (Date.now()), for D14's gap. */
+  private holdEndedAt = Number.NEGATIVE_INFINITY;
+  private readonly holdQueue: Array<() => void> = [];
+  /** D18's flavor check's answer, handed to the loop's first `hold` so nothing in it is lost. */
+  private handed: Record<string, unknown> | undefined = undefined;
+  private holdAsked = false;
+  private holdFails = 0;
+  /** When a hold last answered, or when the first was asked if none has. */
+  private holdHeardAt = 0;
+  private holdsMade = 0;
+  private holdQuiet: ReturnType<typeof setTimeout> | null = null;
+  private holdState: boolean | null = null;
+  private readonly holdWatchers = new Set<() => void>();
+  /** When each session was last read unheld (D14), by the owner's id. */
+  private readonly unheldAt = new Map<string, number>();
+  private unheldReads = 0;
+  /** Which session's screen changed most lately: a tick per change, by the owner's id. */
+  private readonly changedAt = new Map<string, number>();
+  private changeTick = 0;
+  private readonly sleepers = new Set<() => void>();
+  /** The way back's answers, one POST in flight (D30). */
+  private answers: Promise<void> = Promise.resolve();
+
   constructor(join: ShareClientJoin, private readonly deps: { now?: () => number; env?: NodeJS.ProcessEnv } = {}) {
     this.deviceId = phoneIdOf(join.device.signingKey);
     this.from = join.from;
@@ -1088,8 +1294,12 @@ export class ShareClient {
 
   /** One signed POST. NEVER retried, whatever became of it (D29). */
   private async write(target: string, fields: Record<string, unknown>): Promise<DoorExchange> {
+    return this.post(target, sortedBodyOf(fields));
+  }
+
+  /** One signed POST of these exact bytes. NEVER retried, whatever became of it (D29; Phase 379's `propose` and `answer` too). */
+  private async post(target: string, body: Buffer): Promise<DoorExchange> {
     if (this.closed || this.agent === null || this.dial === null) return { ok: false, fault: this.closed ? 'closed' : 'nodial', sent: false };
-    const body = sortedBodyOf(fields);
     const headers = {
       ...this.signed('POST', target, body),
       'content-type': 'application/json',
@@ -1111,35 +1321,106 @@ export class ShareClient {
   /**
    * A HELD screen poll, at most {@link SHARE_POLLS_MAX} at once: a third waits
    * its turn. Two panes asking the same session the same revision share one
-   * poll.
+   * poll. While the join is held (Phase 379, D14), at most ONE held poll, and a
+   * second pane is read unheld once a second ({@link ShareClient.screenPoll}).
    */
   screen(ownerId: string, since: string | null): Promise<PocketScreenAnswer | null> {
     const target = `/v1/screen?id=${queryValue(ownerId)}${since === null ? '' : `&since=${queryValue(since)}`}`;
     const held = this.heldPolls.get(target);
     if (held !== undefined) return held;
-    // The sentence is written out inside the poll, so a shared poll is held once (D6).
-    const poll = this.withPollSlot(async () => {
-      const answer = jsonOf(await this.read(target), screenAnswerHolds);
-      return answer === null ? null : { ...answer, sentence: heldSentence(answer.sentence) };
-    }).finally(() => {
+    // The sentence is written out inside the poll, held or not, so a shared poll is held once (378.1 D6).
+    const poll = this.screenPoll(ownerId, since, target).finally(() => {
       this.heldPolls.delete(target);
     });
     this.heldPolls.set(target, poll);
     return poll;
   }
 
-  private async withPollSlot<T>(fn: () => Promise<T>): Promise<T> {
-    while (this.polls >= SHARE_POLLS_MAX) {
+  /**
+   * One screen read in a poll slot, as Phase 378 makes it. While the join is
+   * HELD (D14) it takes the one slot only when that slot is free and no other
+   * session, read unheld this past moment, changed more lately than this one;
+   * otherwise it is read unheld, at once from the door, at most once a second.
+   */
+  private async screenPoll(ownerId: string, since: string | null, target: string): Promise<PocketScreenAnswer | null> {
+    for (;;) {
+      if (this.isHeld() && (this.polls >= SHARE_POLLS_MAX - 1 || this.yieldsTo(ownerId))) return this.unheldScreen(ownerId, since);
+      if (this.polls < this.pollsMax()) break;
       await new Promise<void>((resolve) => this.pollQueue.push(resolve));
     }
     this.polls += 1;
     this.pollsPeak = Math.max(this.pollsPeak, this.polls);
     try {
-      return await fn();
+      const answer = jsonOf(await this.read(target), screenAnswerHolds);
+      this.noteScreen(ownerId, since, answer);
+      return answer === null ? null : { ...answer, sentence: heldSentence(answer.sentence) };
     } finally {
       this.polls -= 1;
       this.pollQueue.shift()?.();
+      this.holdQueue.shift()?.();
     }
+  }
+
+  /** D14: a pane read with no `since`, so the door answers at once; at most once a second per session. */
+  private async unheldScreen(ownerId: string, since: string | null): Promise<PocketScreenAnswer | null> {
+    const last = this.unheldAt.get(ownerId);
+    const wait = last === undefined ? 0 : last + SHARE_UNHELD_EVERY_MS - Date.now();
+    if (wait > 0) await this.pause(wait);
+    if (this.closed) return null;
+    this.unheldAt.set(ownerId, Date.now());
+    this.unheldReads += 1;
+    const answer = jsonOf(await this.read(`/v1/screen?id=${queryValue(ownerId)}`), screenAnswerHolds);
+    this.noteScreen(ownerId, since, answer);
+    return answer === null ? null : { ...answer, sentence: heldSentence(answer.sentence) };
+  }
+
+  /**
+   * A screen that moved from the revision its pane had: the session changed
+   * (D14's "changed last"). A pane's first picture is no change, so opening a
+   * pane takes no held poll from one that holds it.
+   */
+  private noteScreen(ownerId: string, since: string | null, answer: PocketScreenAnswer | null): void {
+    if (answer === null || answer.unchanged || since === null || answer.revision === since) return;
+    this.changeTick += 1;
+    this.changedAt.set(ownerId, this.changeTick);
+  }
+
+  /** Whether another session read unheld this past moment changed more lately than this one (§17: the pane that changed last is held). */
+  private yieldsTo(ownerId: string): boolean {
+    const mine = this.changedAt.get(ownerId) ?? 0;
+    const now = Date.now();
+    for (const [other, at] of this.unheldAt) {
+      if (now - at > 2 * SHARE_UNHELD_EVERY_MS) {
+        if (now - at > 10 * SHARE_UNHELD_EVERY_MS) this.unheldAt.delete(other);
+        continue;
+      }
+      if (other !== ownerId && (this.changedAt.get(other) ?? 0) > mine) return true;
+    }
+    return false;
+  }
+
+  /** Whether the join is held (D14): a hold out, a hold waiting for its line, or the gap just after one. */
+  private isHeld(): boolean {
+    return this.holdFlight !== null || this.holdWaiting || Date.now() - this.holdEndedAt < SHARE_HOLD_GAP_MS;
+  }
+
+  /** The held screen polls this join may have out now: one fewer while held (D14). */
+  private pollsMax(): number {
+    return this.isHeld() ? SHARE_POLLS_MAX - 1 : SHARE_POLLS_MAX;
+  }
+
+  /** Wait `ms`, or less when the client closes. */
+  private pause(ms: number): Promise<void> {
+    return new Promise<void>((resolve) => {
+      const done = (): void => {
+        clearTimeout(timer);
+        this.sleepers.delete(done);
+        resolve();
+      };
+      const timer = setTimeout(done, ms);
+      timer.unref?.();
+      this.sleepers.add(done);
+    });
   }
 
   /** One page of history, the phone's ask. Never held. */
@@ -1193,6 +1474,185 @@ export class ShareClient {
     return this.answered('choose', write, exchanged);
   }
 
+  // -------------------------------------------------------------------------
+  // Phase 379: an Orchestrator join's four routes (D9 to D11, D14, D18, D30, D32)
+  // -------------------------------------------------------------------------
+
+  /**
+   * The ONE hold (D32): a signed `GET /v1/hold` the owner's door answers at
+   * once when the hub's tip, the keys generation or the list revision moved
+   * from `query`, when an ask of his waits, or when it closes, else at 12 s.
+   * At most one is out: a call while one is out shares it. It goes out only
+   * while at most one held screen poll is out (D14). Its answer is one JSON
+   * object, the grammar the coordinator reads, or null (a refusal, a fault,
+   * anything but a 200 object). The flavor check's answer (D18) is handed to
+   * the first call after it, so nothing in it is lost.
+   */
+  async hold(query: ShareHoldQuery): Promise<unknown | null> {
+    const handed = this.handed;
+    if (handed !== undefined) {
+      this.handed = undefined;
+      return handed;
+    }
+    if (this.closed) return null;
+    return (await this.holdRun(query)).answer;
+  }
+
+  /**
+   * D18's flavor check: the join's FIRST hold, asked with nothing held.
+   * `served` when the door answered it (its answer kept for the next
+   * {@link ShareClient.hold}), `refused` when the door answered anything else
+   * (a door that serves no hold answers 404), `fault` when no answer came.
+   */
+  async firstHold(): Promise<'served' | 'refused' | 'fault'> {
+    if (this.closed) return 'fault';
+    const run = await this.holdRun({ hub: null, keys: 0, list: null });
+    if (run.answer !== null) {
+      this.handed = run.answer;
+      return 'served';
+    }
+    return run.exchanged.ok ? 'refused' : 'fault';
+  }
+
+  private holdRun(query: ShareHoldQuery): Promise<HoldRun> {
+    if (this.holdFlight !== null) return this.holdFlight;
+    const flight = (async (): Promise<HoldRun> => {
+      if (!this.holdAsked) {
+        this.holdAsked = true;
+        this.holdHeardAt = Date.now();
+        this.armHoldQuiet();
+        // THE THIRD FIX ROUND (his ruling (b)): the hold, and what rides the line its answer frees, go on the
+        // line the last request answered on.
+        this.agent?.preferLastLine();
+      }
+      // D14: the hold takes its line only while at most one held poll is out,
+      // and no new held poll past one starts while it waits (isHeld()).
+      this.holdWaiting = true;
+      try {
+        while (this.polls > SHARE_POLLS_MAX - 1 && !this.closed) {
+          await new Promise<void>((resolve) => this.holdQueue.push(resolve));
+        }
+      } finally {
+        this.holdWaiting = false;
+      }
+      const target = holdTargetOf(query);
+      const exchanged: DoorExchange = target === null ? { ok: false, fault: 'nodial', sent: false } : await this.read(target);
+      this.holdsMade += 1;
+      const answer = objectAnswerOf(exchanged);
+      this.noteHold(answer !== null);
+      return { exchanged, answer };
+    })().finally(() => {
+      // Cleared before the caller sees the answer, so a loop that re-issues
+      // as its first act finds no hold out.
+      this.holdFlight = null;
+      this.holdEndedAt = Date.now();
+    });
+    this.holdFlight = flight;
+    return flight;
+  }
+
+  /** One page of the hub's tree (D9), a read: asked once more on a broken line. One JSON object, or null. */
+  async pull(query: SharePullQuery): Promise<unknown | null> {
+    const target = pullTargetOf(query);
+    if (target === null) return null;
+    return objectAnswerOf(await this.read(target));
+  }
+
+  /**
+   * One op for the hub to decide (D4), signed and sent ONCE: NEVER RETRIED,
+   * whatever became of it. The hub's answer, one JSON object, or null when
+   * none came (the hub's ledger answers the same write id once if its caller
+   * sends it again, D4). A body over the door's cap is never sent.
+   */
+  async propose(op: HubOp, write: string): Promise<unknown | null> {
+    const body = proposeBodyOf(op, write);
+    if (body === null || body.length > POCKET_PEER_BODY_CAPS.propose) return null;
+    return objectAnswerOf(await this.post(SHARE_PROPOSE_PATH, body));
+  }
+
+  /**
+   * The way back's answers to his asks (D30): ONE POST in flight, a second
+   * waiting for the first; never retried. True when his door took it (200). A
+   * body over the door's cap is never sent and answers false.
+   */
+  answer(body: ShareAnswerBody): Promise<boolean> {
+    const send = async (): Promise<boolean> => {
+      if (this.closed) return false;
+      const fields: Record<string, unknown> = { answers: body.answers };
+      if (body.list !== undefined) fields['list'] = body.list;
+      const bytes = sortedBodyOf(fields);
+      if (bytes.length > POCKET_PEER_BODY_CAPS.answer) return false;
+      const exchanged = await this.post(SHARE_ANSWER_PATH, bytes);
+      return exchanged.ok && exchanged.reply.status === 200;
+    };
+    const sent = this.answers.then(send, send);
+    this.answers = sent.then(
+      () => undefined,
+      () => undefined
+    );
+    return sent;
+  }
+
+  /**
+   * Whether the owner's door answers this join's holds (D17): null before one
+   * was asked; false once {@link SHARE_HOLD_FAILS} failed in a row or none
+   * answered for {@link SHARE_HOLD_QUIET_MS}; true otherwise.
+   */
+  holdAnswering(now: number = Date.now()): boolean | null {
+    if (!this.holdAsked) return null;
+    return this.holdFails < SHARE_HOLD_FAILS && now - this.holdHeardAt <= SHARE_HOLD_QUIET_MS;
+  }
+
+  /** Told when {@link ShareClient.holdAnswering} moves. */
+  onHoldState(cb: () => void): () => void {
+    this.holdWatchers.add(cb);
+    return () => this.holdWatchers.delete(cb);
+  }
+
+  private noteHold(answered: boolean): void {
+    if (answered) {
+      this.holdFails = 0;
+      this.holdHeardAt = Date.now();
+    } else {
+      this.holdFails += 1;
+    }
+    this.armHoldQuiet();
+    this.emitHoldState();
+  }
+
+  /** One timer, so a hold that never ends reads as not answering at 30 s, not at its request's own end. */
+  private armHoldQuiet(): void {
+    if (this.holdQuiet !== null) clearTimeout(this.holdQuiet);
+    const due = this.holdHeardAt + SHARE_HOLD_QUIET_MS + 1 - Date.now();
+    this.holdQuiet = setTimeout(
+      () => {
+        this.holdQuiet = null;
+        this.emitHoldState();
+      },
+      Math.max(0, due)
+    );
+    this.holdQuiet.unref?.();
+  }
+
+  private emitHoldState(): void {
+    if (this.closed) return;
+    const now = this.holdAnswering();
+    if (now === this.holdState) return;
+    this.holdState = now;
+    for (const cb of [...this.holdWatchers]) {
+      try {
+        cb();
+      } catch {
+        // A watcher's fault is its own; the others are still told.
+      }
+    }
+  }
+
+  /** The hold now, and the screen reads made while held. For the tests (K2, K3). */
+  heldCounts(): { holding: boolean; holdsMade: number; unheldReads: number } {
+    return { holding: this.holdFlight !== null, holdsMade: this.holdsMade, unheldReads: this.unheldReads };
+  }
+
   /** Lines open to this door now and at most, and held polls now and at most. For the tests (C4). */
   counts(): { lines: number; linesPeak: number; polls: number; pollsPeak: number } {
     const lines = this.lines?.counts() ?? { open: 0, peak: 0 };
@@ -1204,5 +1664,25 @@ export class ShareClient {
     this.closed = true;
     this.agent?.close();
     for (const wake of this.pollQueue.splice(0)) wake();
+    for (const wake of this.holdQueue.splice(0)) wake();
+    for (const wake of [...this.sleepers]) wake();
+    if (this.holdQuiet !== null) clearTimeout(this.holdQuiet);
+    this.holdQuiet = null;
+    this.holdWatchers.clear();
+    this.handed = undefined;
   }
 }
+
+/** One hold's end: the exchange, and its answer when it was a 200 object. */
+interface HoldRun {
+  readonly exchanged: DoorExchange;
+  readonly answer: Record<string, unknown> | null;
+}
+
+/**
+ * The eight members a shared session's pane, strips and writes are drawn
+ * through (D31): a join's {@link ShareClient}, or, on his Mac, the way back's
+ * client for a device (`./wayback-client.ts`), so Phase 378's pane draws both
+ * unchanged.
+ */
+export type ShareClientLike = Pick<ShareClient, 'sessions' | 'session' | 'screen' | 'scrollback' | 'keys' | 'paste' | 'say' | 'choose'>;

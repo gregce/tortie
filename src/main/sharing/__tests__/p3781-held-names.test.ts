@@ -164,7 +164,11 @@ const REFUSED_KEYS = [
   'high',
   'low',
   'empty',
-  'blank'
+  'blank',
+  // MOVED ON PURPOSE BY PHASE 379 (build/p379/SPEC.md §As built): 378.1 stated
+  // that a right-to-left mark passes, and carried this Mac's own refusal of the
+  // three direction marks to Phase 379, which makes it in `sharedNameOf`.
+  'rlm'
 ];
 
 /** What every other planted name is held as (§5's HEAD column). */
@@ -177,8 +181,7 @@ const HELD_AS: Record<string, string> = {
   'pair-at-cut': 'a'.repeat(119),
   honest: 'claude-1',
   cjk: '漢字のセッション',
-  emoji: '🐈 cat',
-  rlm: 'prod\u200F-21'
+  emoji: '🐈 cat'
 };
 
 /** A waiting row's planted question, and a row's planted status title: neither is ever drawn (D7). */

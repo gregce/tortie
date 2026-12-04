@@ -24,6 +24,23 @@
  * It imports one TYPE from the contract and nothing else, because the door
  * process may import nothing but Node's `net`, `tls`, `http` and `crypto`,
  * `src/shared/` and `./` (`conformance:pocket` W2).
+ *
+ * ## The peer table is a table of its own (Phase 379, build/p379/SPEC.md D11)
+ *
+ * {@link POCKET_PEER_ROUTES} holds the four routes a Mac that joined as an
+ * orchestrator speaks to this door with: `hold`, `pull`, `propose` and
+ * `answer`. They are NOT rows of {@link POCKET_ROUTES} and their ids are NOT
+ * `PocketRouteId`s, on purpose: since Phase 333.12 every row of the phone's
+ * table is PROPOSED to every person's Phone page and served to every phone once
+ * allowed, and these four are never a phone's. So no peer id is in the
+ * contract's route ids, the route ledger, an allowed set, a proposal, a confirm
+ * line or a frozen set, and a phone's Allow, Phone page and wire do not move.
+ * The door process forwards a peer route only while main's posted `peer` set
+ * names it (`./listener.ts`), main posts that set non-empty only while a held
+ * device or an open invite carries them in its stored scope
+ * (`../device-scope.ts`), and main answers a peer request through
+ * `../peer-server.ts` alone. Closed the same way the phone's table is: frozen,
+ * matched by equality on the method and the path, and nothing else.
  */
 
 import type { PocketRouteId } from '@shared/ipc/pocket';
@@ -156,6 +173,61 @@ export const POCKET_ROUTES: readonly PocketRoute[] = Object.freeze([
  */
 export function matchPocketRoute(method: string, pathname: string): PocketRoute | null {
   for (const route of POCKET_ROUTES) {
+    if (route.method === method && route.path === pathname) return route;
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// The peer table (Phase 379, build/p379/SPEC.md D11, §7.2)
+// ---------------------------------------------------------------------------
+
+/**
+ * The four peer routes' ids, in the table's order. Never `PocketRouteId`s, and
+ * never `push`, which names Apple's push in this tree and is one of
+ * `conformance:pocket` N1's words.
+ */
+export const POCKET_PEER_ROUTE_IDS = ['hold', 'pull', 'propose', 'answer'] as const;
+export type PocketPeerRouteId = (typeof POCKET_PEER_ROUTE_IDS)[number];
+
+/**
+ * One peer route. Every one is SIGNED by the device it serves, exactly as a
+ * phone's read or write is, and alive outside any window: there is no pairing
+ * in this table. A `GET` carries its query; a `POST` takes none, its target is
+ * its path, and its body is bounded by its own cap (`./limits.ts`'s
+ * `POCKET_PEER_BODY_CAPS`) and parsed in main alone.
+ */
+export interface PocketPeerRoute { readonly id: PocketPeerRouteId; readonly method: 'GET' | 'POST'; readonly path: string }
+
+/**
+ * Every peer route this door has (D11), FROZEN for the reason
+ * {@link POCKET_ROUTES} is:
+ *
+ *   - `hold`, `GET /v1/hold`: the ONE request an orchestrator Mac keeps open
+ *     to this door. Main answers it at once when it has something for that
+ *     Mac (the hub moved, keys it was sent, his sessions' list moved, an ask of
+ *     his for it) and otherwise within `PEER_HOLD_MS` (D9, D32).
+ *   - `pull`, `GET /v1/pull`: one page of the shared folder's hub, since a
+ *     tip the Mac names or whole (D9, D10).
+ *   - `propose`, `POST /v1/propose`: one op on the hub (a take, a stage, a
+ *     free, a note, a done, a setup step), decided against its tip by the hub's
+ *     one queue (D4). An op, never git objects.
+ *   - `answer`, `POST /v1/answer`: the orchestrator Mac's answers to his asks of
+ *     its own sessions, the way back (D30, D31).
+ */
+export const POCKET_PEER_ROUTES: readonly PocketPeerRoute[] = Object.freeze([
+  { id: 'hold', method: 'GET', path: '/v1/hold' },
+  { id: 'pull', method: 'GET', path: '/v1/pull' },
+  { id: 'propose', method: 'POST', path: '/v1/propose' },
+  { id: 'answer', method: 'POST', path: '/v1/answer' }
+]);
+
+/**
+ * The peer route for this method and path, or null. Equality on both, and
+ * nothing else, as {@link matchPocketRoute}: no prefix, no case, no slash.
+ */
+export function matchPocketPeerRoute(method: string, pathname: string): PocketPeerRoute | null {
+  for (const route of POCKET_PEER_ROUTES) {
     if (route.method === method && route.path === pathname) return route;
   }
   return null;

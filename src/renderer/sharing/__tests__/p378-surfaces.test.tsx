@@ -437,12 +437,13 @@ describe('S2: the slot on this side (D20)', () => {
 // ---------------------------------------------------------------------------
 
 describe('S3: the words on each surface', () => {
-  it('S3: the share sheet reads 31 words before the press and 34 after, under the brief’s 37', () => {
-    // §5 counted 30 and 33 and left out D42's own `Details`; both are counted here.
+  it('S3: the share sheet reads 34 words before the press and 37 after, the brief’s 37', () => {
+    // §5 counted 30 and 33 and left out D42's own `Details`; both are counted here. Phase 379's Mode row
+    // (`Mode` `Sessions` `Orchestrator`, build/p379/SPEC.md §6) adds three to each: 37 is the brief's s1.
     const before = wordsOf(shareView());
     const after = wordsOf(shareView({ made: { link: LINK, invite: 'i-1' } }));
-    expect(before).toHaveLength(31);
-    expect(after).toHaveLength(34);
+    expect(before).toHaveLength(34);
+    expect(after).toHaveLength(37);
     expect(after.length).toBeLessThanOrEqual(BRIEF.share);
   });
 
@@ -468,7 +469,8 @@ describe('S3: the words on each surface', () => {
     expect(wordsOf(html).length).toBeLessThanOrEqual(BRIEF.joining);
   });
 
-  it('S3: the three sheets of Sessions read 76 words together, under the brief’s 86', () => {
+  it('S3: the three sheets of Sessions read 79 words together, under the brief’s 86', () => {
+    // Phase 379's Mode row adds three words to the share sheet (build/p379/SPEC.md §6).
     const total =
       wordsOf(shareView({ made: { link: LINK, invite: 'i-1' } })).length +
       wordsOf(renderToStaticMarkup(<join.JoinSheetView arrival={ARRIVAL} onJoin={noop} onCancel={noop} onPasteText={noop} />))
@@ -484,7 +486,7 @@ describe('S3: the words on each surface', () => {
           />
         )
       ).length;
-    expect(total).toBe(76);
+    expect(total).toBe(79);
     expect(total).toBeLessThanOrEqual(86);
   });
 

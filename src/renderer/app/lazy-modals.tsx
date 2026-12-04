@@ -37,6 +37,13 @@
  * the raise take what they draw as props, because the Settings window draws
  * them too and must not pull the app store in with them, so this wrapper is
  * where the main window hands them the slice's folder or device.
+ *
+ * PHASE 379 put two more kinds behind the same wrapper and the same bit
+ * (build/p379/SPEC.md D19, D21): `setup`, the second Mac's setup sheet of one
+ * Orchestrator join, and `rule`, a changed rule or new key names waiting for
+ * Accept. Each is handed the join the slice names and the slice's close, as
+ * the share sheet is handed its folder; the Settings window mounts the setup
+ * sheet over its own page through a door of its own (Set up).
  */
 
 import React from 'react';
@@ -143,5 +150,11 @@ export function SharingSheetsLazy(): React.JSX.Element | null {
       return <mod.JoinSheet />;
     case 'joining':
       return <mod.JoiningSheet />;
+    case 'setup':
+      // The session Start made is opened by this window from main's `sharing:started` event, whichever window's
+      // sheet pressed Start (the fix round, lens C; ../state/subscriptions.ts).
+      return <mod.SetupSheet key={sheet.joinId} joinId={sheet.joinId} onClose={closeSharingSheet} />;
+    case 'rule':
+      return <mod.RuleSheet key={sheet.joinId} joinId={sheet.joinId} onClose={closeSharingSheet} />;
   }
 }

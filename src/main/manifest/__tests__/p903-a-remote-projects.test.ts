@@ -94,10 +94,11 @@ describe('migration 015, the remote_projects table', () => {
       // is that opening a schema 14 file runs migration 015 and that the
       // minimum does not move, and both are still true. Phase 202 appended
       // 018, Phase 336 appended 019-remote-folder-pins and Phase 344 appended
-      // 020-closed-remote-folders, so it lands on 20.
-      expect(version?.user_version).toBe(20);
+      // 020-closed-remote-folders, and Phase 379 appended 021-shared-projects,
+      // so it lands on 21.
+      expect(version?.user_version).toBe(21);
       db.close();
-      expect(MANIFEST_SCHEMA_VERSION).toBe(20);
+      expect(MANIFEST_SCHEMA_VERSION).toBe(21);
       expect(MANIFEST_MIN_COMPATIBLE_VERSION).toBe(13);
     } finally {
       store.close();

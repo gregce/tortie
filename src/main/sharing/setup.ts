@@ -1,0 +1,1544 @@
+/**
+ * THE SECOND MAC SETS ITSELF UP (Phase 379, build/p379/SPEC.md D19 to D22;
+ * his brief G8): the six rows of one Orchestrator join's setup, Start, and the
+ * review of a changed rule or new key names.
+ *
+ * ## The six rows, kept in the join record (D19)
+ *
+ * Once an Orchestrator join is stored (`./sessions.ts` calls
+ * {@link beginSetup}), this module keeps six rows and writes them into the
+ * join record's `orchestrator.setup` block on every change of state, so a
+ * relaunch draws where the setup stood before anything is asked again:
+ *
+ *   1. `Joined <his Mac>`, done at the join, its time.
+ *   2. `Shared folder`, running until the first pull lands in the member's
+ *      cache (D9), then `rules <n> · <m> phases held`.
+ *   3. `<remote host>`: `state/project.json`'s remote, https only, asked once
+ *      with the clone engine's own preflight (`can read`, or its sentence).
+ *   4. `Code`: the clone engine (`../projects/clone.ts`) into the folder D18
+ *      names: an existing clone of the share's remote at `~/<name>` is adopted
+ *      and done at once; else the folder the join recorded when it is free;
+ *      else the first free `~/<name>-<n>`. Its progress is `cloning · <p>%`
+ *      with a bar and `<what git received>, into <folder>`: git's own byte
+ *      figure in git's own unit, and never `of <total>`, because git prints no
+ *      total and a number nothing produced is not drawn (research 35 §3.10,
+ *      the clone dialog's own rule). A name led by a dot is never a folder in
+ *      the home ({@link cloneNameOf}). An interrupted clone leaves at most the
+ *      engine's dotted temporary sibling and starts again at the next launch.
+ *   5. `Keys`: `waiting for <his Mac>`, then `<n> from <his Mac>, sealed`.
+ *   6. `Claude Code`: its installed version from the agent scan, `not
+ *      installed` otherwise. NEVER A SIGN-IN: reading sign-in presence runs
+ *      `security` against the login keychain (`../logins/ipc.ts`), so no
+ *      keychain is asked anywhere on this path (D19, his brief's Q8).
+ *
+ * ## Start (D20)
+ *
+ * Enabled once rows 1 to 4 and 6 are done; keys may still wait. Refused with
+ * one sentence, {@link SETUP_START_NEEDS_SKIP}, while Claude Code's
+ * `--dangerously-skip-permissions` is not one of the person's SEALED launch
+ * defaults: `getSettings()` drops every danger flag the seal does not cover
+ * (`../settings/store.ts`), so a hand-edited settings file with no seal is
+ * refused. Otherwise ONE press, in this order: the rules version the sheet
+ * READ is recorded by its hash (`shared-rules:<join id>`, its lines the
+ * version's file list) and the key names it read when keys came
+ * (`shared-keys:<join id>`, through `./keys-env.ts`'s one composer), the
+ * accepted files are kept, the rules are materialized into the clone's
+ * `.tortie-shared/`, and ONE Claude Code session named `orchestrator` is
+ * created in the clone's folder through the shipping create, with the
+ * person's own launch defaults, launched by bare name. A second press makes
+ * nothing more: the started setup answers the session it made.
+ *
+ * ## A changed rule, new key names (D21)
+ *
+ * After Start a pulled rules version that is not the accepted one leaves the
+ * accepted copy materialized and raises {@link onReview}; Accept records the
+ * new version (its lines the changed paths) and materializes it, and a rule
+ * changed by one byte asks again. A release holding a name not accepted
+ * raises it too; until Accept no session gets that name (`./keys-env.ts` gives
+ * the accepted names alone). The same names with new values ask nothing.
+ * Before Start nothing asks: Start accepts what the sheet read. At every pass
+ * after Start a `rules` that is not Tortie's link to the accepted version
+ * (deleted underneath, or, since the second fix round, replaced by a real
+ * folder) gets the accepted version again: this module names the materializer's
+ * `member` role, so such a folder is taken away here, on the second Mac, and
+ * never on his Mac, where `rules` is the real folder he edits.
+ *
+ * ## What it never does (D22, refusal 1, refusal 8)
+ *
+ * No file under `.tortie-shared/` or in the clone is executed, sourced,
+ * loaded or required by this module: it writes the folder through the hub's
+ * materializer (`./folder.ts`, which since the third fix round reaches the
+ * disk only through `./disk.ts`: `O_NOFOLLOW_ANY` and the pinned window, D2
+ * whole) and reads only its own copies, through the same door. The one git it runs is `config --get
+ * remote.origin.url` in a folder it is about to adopt, with the hook path and
+ * the file monitor turned off. Nothing starts on a change of the folder or of
+ * a rule alone: Start and Accept are presses, each over the version READ. It
+ * reads no keychain, installs no tool, and logs a reason word and never a
+ * name, a path, a key or a rule.
+ *
+ * ## The seams
+ *
+ * `./sessions.ts` is HANDED `beginSetup` by `../capabilities.ts` and never
+ * imports this module, so this module reads the join record through
+ * `./sessions.ts`'s own functions, its WRITER included (`updateOrchestratorJoin`
+ * reads the file again first and holds the block to the store's reader), and
+ * its copy of the store is never overwritten by a stale one. It also reads, by
+ * import, the coordinator (`./orchestrator.ts`: the member's pulled tree,
+ * `onMemberMoved` when a pull landed or a release was kept, `noteMemberSetup`
+ * for the hub's `setup` op that his Mac's team row draws, D5 and D17, and
+ * `memberCloneReady` once the clone is whole), the keys (`./keys.ts`'s held
+ * names, `./keys-env.ts`'s accepted names and its one record composer) and the
+ * hub's contract (`./state-files.ts`, `./folder.ts`). It may NOT import
+ * `../projects/clone.ts`, whose add reaches the session core and so back to
+ * `./sessions.ts`: the clone engine, its preflight and the session core arrive
+ * through {@link configureSetup}, called once by `../capabilities.ts`. Calls
+ * come IN: {@link beginSetup} (a join stored), {@link noteSetupMoved} (the
+ * cache moved, a release kept), {@link startSetups} at boot and {@link
+ * disposeSetup} in the quit's disposer; a Leave reaches {@link forgetSetup}
+ * through `onSharedJoinLeft`.
+ */
+
+import { randomBytes } from 'node:crypto';
+import { homedir } from 'node:os';
+import { basename, dirname, join, posix } from 'node:path';
+import { app } from 'electron';
+
+import type { CloneDone, CloneProgress, CloneStartInput } from '@shared/ipc/projects';
+import type {
+  SharedReviewPending,
+  SharedRulesReview,
+  SharedSetup,
+  SharedSetupRow,
+  SharedSetupState,
+  SharedStartResult,
+  SharedStarted
+} from '@shared/ipc/sharing';
+import { normalizeCloneUrl } from '@shared/clone-url';
+import { displayPath } from '@shared/display-path';
+import { validateProjectName } from '@shared/project-create';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+import { captureDefaultFor, defaultLaunchArgs, type AgentFlagCatalogs } from '@shared/settings';
+import type { CreateSessionInput, Project, Session } from '@shared/types';
+import { visibleTextRefusal } from '@shared/visible-text';
+import { listDetectedAgents } from '../agents/detection';
+import { AGENT_FLAG_PRESETS } from '../agents/flags';
+import { readConfirmRecords, writeConfirmRecords, type ConfirmRecord, type ConfirmRecordState } from '../config/confirm-record';
+import { gmuxErrorPayloadOf } from '../errors';
+import { runGit } from '../git/exec';
+import { getLog } from '../log';
+import { sharedProjectIdOf } from '../manifest/shared-projects-repository';
+import { getSettings, onSettingsUpdated } from '../settings/store';
+import { kindAt, ownList, ownRead, ownRemove, ownWrite } from './disk';
+import { ensureSharedFolder, linkedVersion, materialize } from './folder';
+import { heldKeyNames } from './keys';
+import { acceptedKeyNames, sharedKeysConfirmRecord } from './keys-env';
+import { memberCloneReady, memberTreeFor, noteMemberSetup, onMemberMoved } from './orchestrator';
+import { joinIdOfMachine, onSharedJoinLeft, orchestratorJoinOf, orchestratorJoins, updateOrchestratorJoin } from './sessions';
+import {
+  RELEASE_KEY,
+  RULES_PREFIX,
+  RULES_VERSION_ALGORITHM,
+  RULES_VERSION_ID,
+  readState,
+  rulesLinesOf,
+  rulesProblem,
+  rulesVersionOf,
+  type SetupStep,
+  type TreeFile
+} from './state-files';
+import { SHARED_SETUP_MAX_BYTES, cloneFolderFor, pathTaken } from './store';
+
+const sharingLog = getLog('sharing');
+
+// ---------------------------------------------------------------------------
+// Words. Main composes every row (`SharedSetupRow.label`, `.detail`, `.sub`)
+// and Start's refusal, so the sheet draws main's bytes; the renderer's own
+// words (the titles, the line, the buttons) are `../../renderer/sharing/sharing-copy.ts`'s.
+// ---------------------------------------------------------------------------
+
+/** Start, refused while Claude Code's Skip all permissions is not a sealed launch default (D20; build/p379/SPEC.md §6). */
+export const SETUP_START_NEEDS_SKIP = 'Turn on Skip all permissions for Claude Code in Launch defaults first.';
+/** Start, when the confirm record could not be sealed: nothing was recorded, nothing started. */
+export const SETUP_START_NOT_SAVED = 'Tortie could not record this. Nothing was started.';
+/** Start, when the accepted rules could not be written into the shared folder. */
+export const SETUP_START_RULES_NOT_WRITTEN = 'Tortie could not write the rules. Nothing was started.';
+/**
+ * The rules version or the key names moved since the sheet read them: the
+ * notices' own words (`ruleChangedNotice`, `newKeysNotice` in the renderer's
+ * `sharing-copy.ts`), spelled again here because main may not import the
+ * renderer; row S5 of `__tests__/p379-setup.test.ts` holds the two spellings
+ * equal.
+ */
+export const setupChangedRule = (from: string): string => `${from} changed a rule.`;
+export const setupNewKeys = (from: string, n: number): string => `${from} sent ${String(n)} new ${n === 1 ? 'key' : 'keys'}.`;
+
+const ROW_FOLDER = 'Shared folder';
+/** The third row's label before the first pull has said which host the code is on. */
+const ROW_REMOTE = 'Remote';
+const ROW_CODE = 'Code';
+const ROW_KEYS = 'Keys';
+const ROW_CLAUDE = 'Claude Code';
+const WORD_NEXT = 'next';
+const REMOTE_CAN_READ = 'can read';
+/** A remote that is not https, or none: the clone engine clones https only (D19, his brief G8 mechanism 1). */
+const REMOTE_NEEDS_HTTPS = 'needs https';
+const CLAUDE_NOT_INSTALLED = 'not installed';
+/** No folder is free for the code (`~/<name>` and `~/<name>-2` to `-99` all taken). */
+const CODE_NO_FOLDER = 'no free folder';
+const joinedLabel = (from: string): string => `Joined ${from}`;
+const folderDone = (rules: number, held: number): string =>
+  `rules ${String(rules)} · ${String(held)} ${held === 1 ? 'phase' : 'phases'} held`;
+const folderProblem = (path: string): string => `${path} did not read`;
+const codeRunning = (percent: number | null): string => (percent === null ? 'cloning' : `cloning · ${String(percent)}%`);
+const codeSub = (bytes: string | null, folder: string): string => (bytes === null ? `into ${folder}` : `${bytes}, into ${folder}`);
+const keysWaiting = (from: string): string => `waiting for ${from}`;
+const keysHeld = (n: number, from: string): string => `${String(n)} from ${from}, sealed`;
+
+// ---------------------------------------------------------------------------
+// Constants
+// ---------------------------------------------------------------------------
+
+/** The six rows, in the sheet's order. */
+export const SETUP_ROW_IDS = ['joined', 'folder', 'remote', 'code', 'keys', 'claude'] as const;
+type RowId = (typeof SETUP_ROW_IDS)[number];
+
+/** The one session Start makes (D20). */
+export const SETUP_ORCHESTRATOR_NAME = 'orchestrator';
+/** The danger flag Start needs, sealed (D20). */
+export const SETUP_SKIP_FLAG = '--dangerously-skip-permissions';
+/** The confirm record of one join's accepted rules version (D20, D21). */
+export const sharedRulesRecordId = (joinId: string): string => `shared-rules:${joinId}`;
+/** The longest a row's text may be, in the record and on the sheet. */
+export const SETUP_TEXT_MAX = 512;
+/** A failed preflight or clone is asked again when the sheet is read after this long (there is no Retry press). */
+export const SETUP_RETRY_MS = 30_000;
+/** A read of the sheet asks the vault for the key names again at most this often. */
+export const SETUP_KEYS_ASK_MS = 2_000;
+/** How long `disposeSetup` waits for the setup's clone to stop. */
+const SETUP_DISPOSE_MS = 3_000;
+const JOIN_ID = /^[0-9a-f]{16}$/;
+
+/**
+ * A join's own id (16 hex) from what a caller names it by: the bare id, or the
+ * project's machine id `share:<id>` the window knows a join as (`SharedJoin.id`).
+ * Every answer of this module names the bare id.
+ */
+function idOf(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  return JOIN_ID.test(raw) ? raw : joinIdOfMachine(raw);
+}
+
+// ---------------------------------------------------------------------------
+// The seams
+// ---------------------------------------------------------------------------
+
+/** One Orchestrator join, as this module reads it. */
+export interface SetupJoin {
+  readonly id: string;
+  /** His Mac's own name for itself, as the link named it. */
+  readonly from: string;
+  /** The project's name. */
+  readonly name: string;
+  readonly joinedAt: number;
+  /** The folder the join recorded for the code (D18), or null when the record names none. */
+  readonly clone: string | null;
+  /** The setup block the record keeps: this module's own, read by {@link setupRecordOf}. */
+  readonly setup: unknown;
+}
+
+/** The member's last pulled tree for a join (D9): every file of the hub's tree and its tip. */
+export interface SetupTree {
+  readonly tip: string;
+  readonly files: readonly TreeFile[];
+}
+
+/** Where a clone's frames go: the engine's own `CloneSink` shape. */
+export interface SetupCloneSink {
+  readonly key: string;
+  alive(): boolean;
+  send(cloneId: string, frame: CloneProgress | CloneDone): void;
+}
+
+/** The clone engine and its preflight (`../projects/clone.ts`), handed in by `../capabilities.ts`. */
+export interface SetupCloner {
+  start(input: CloneStartInput, sink: SetupCloneSink): Promise<string>;
+  cancel(cloneId: string): void;
+  dispose(timeoutMs?: number): Promise<void>;
+  /** `preflightClone`: resolves with the https URL it would clone, rejects with the engine's sentence. */
+  preflight(input: { raw: string }): Promise<{ url: string; host: string }>;
+}
+
+/** The session core, as Start uses it. */
+export interface SetupCore {
+  listProjects(): Project[];
+  listSessions(): Session[];
+  addProject(path: string): Promise<Project>;
+  createSession(input: CreateSessionInput): Promise<Session>;
+}
+
+/** What this module reads and writes. The app's are the defaults; `../capabilities.ts` hands the rest. */
+export interface SetupDeps {
+  now(): number;
+  home(): string;
+  /** One Orchestrator join, or null (left, or a Sessions join). */
+  join(joinId: string): SetupJoin | null;
+  /** Every Orchestrator join this Mac made. */
+  joinIds(): readonly string[];
+  /**
+   * Write the setup block and the clone folder into the join record, through
+   * `./sessions.ts`'s own writer, so its copy of the store is never overwritten
+   * by a stale one. False when it could not be written.
+   */
+  saveJoin(joinId: string, change: { setup: unknown; clone: string | null }): boolean;
+  /** The member's last pulled tree, or null before the first pull landed (D9). */
+  tree(joinId: string): SetupTree | null;
+  /** The key names the second family holds for a join, or null before a release (never a value). */
+  keyNames(joinId: string): Promise<readonly string[] | null>;
+  /** Claude Code's installed version from the agent scan, or null when it is not installed. */
+  claudeVersion(): Promise<{ installed: boolean; version: string | null }>;
+  /** Whether Claude Code's Skip all permissions is one of the person's SEALED launch defaults. */
+  dangerSealed(): boolean;
+  /** The person's own Claude Code launch defaults, as argv tokens, and their capture default. */
+  launchArgs(): readonly string[];
+  capture(): boolean;
+  cloner(): SetupCloner | null;
+  core(): SetupCore | null;
+  /** Whether `folder` is a git clone whose origin is `remote` (both normalized). */
+  isCloneOf(folder: string, remote: string): Promise<boolean>;
+  /** Whether anything, a dangling link included, is at a path. */
+  taken(path: string): boolean;
+  records: { read(): ConfirmRecordState; write(rows: Record<string, ConfirmRecord>): boolean };
+  /** Where a join's accepted rules files are kept. */
+  acceptedPath(joinId: string): string;
+  ensureFolder(project: string, shareId: string): { ok: true; dir: string } | { ok: false; sentence: string };
+  /**
+   * `./folder.ts`'s materializer. This module is the SECOND Mac's alone, so it
+   * names the `member` role, where `rules` is Tortie's link (the second fix
+   * round: a `rules` replaced by a real folder is taken away, never on his Mac).
+   */
+  materialize(dir: string, version: string, files: readonly TreeFile[], half: 'state' | 'rules', role: 'hub' | 'member'): boolean;
+  /** The version a half's link in the shared folder names, or null (the second fix round). */
+  linkedVersion(dir: string, half: 'state' | 'rules'): string | null;
+  /** Tell his Mac's hub where the setup stands (the `setup` op, D5, D17). Never retried; the coordinator spaces them. */
+  report(joinId: string, step: SetupStep, percent: number | null): void;
+  /** The clone is in place: the coordinator makes the shared folder and writes the state half now (D7). */
+  cloneReady(joinId: string): void;
+  /** Told each time a join's member cache took a new tip (D9) or a release was kept (D26): the rows are read again. */
+  onPulled(cb: (joinId: string) => void): () => void;
+  /** Told when a join is left: its setup is forgotten. */
+  onLeft(cb: (joinId: string) => void): () => void;
+  /** A settings change (Start's refusal is asked again). */
+  onSettings(cb: () => void): () => void;
+}
+
+/** The app's own reading of one join record's orchestrator block (`./sessions.ts`'s copy of the joins file). */
+function sessionsJoin(joinId: string): SetupJoin | null {
+  const found = orchestratorJoinOf(joinId);
+  if (found === null) return null;
+  return {
+    id: found.join.id,
+    from: found.join.from,
+    name: found.join.name,
+    joinedAt: found.join.joinedAt,
+    clone: found.orchestrator.clone,
+    setup: found.orchestrator.setup
+  };
+}
+
+/** Claude Code's flag catalog, exactly as the Settings window's catalog view maps it (`getFlagCatalogViews`). */
+function claudeCatalog(): AgentFlagCatalogs {
+  const catalog = AGENT_FLAG_PRESETS.claude;
+  return {
+    claude: {
+      agentId: 'claude',
+      binary: catalog.binary,
+      helpVerifiedVersion: catalog.helpVerifiedVersion,
+      presets: catalog.presets.map((p) => ({
+        flag: p.flag,
+        label: p.label,
+        description: p.description,
+        danger: p.danger,
+        verified: p.provenance === 'VERIFIED'
+      })),
+      envKeys: []
+    }
+  } as AgentFlagCatalogs;
+}
+
+/** Whether `folder` is a clone of `remote`: its own `.git` folder, its origin, both normalized. */
+async function isCloneOfDefault(folder: string, remote: string): Promise<boolean> {
+  if (kindAt(join(folder, '.git')) !== 'folder') return false;
+  try {
+    const answer = await runGit(
+      folder,
+      ['-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', 'config', '--get', 'remote.origin.url'],
+      { timeoutMs: 10_000, maxOutputBytes: 64 * 1024 }
+    );
+    if (answer.code !== 0) return false;
+    const have = normalizeCloneUrl(answer.stdout.toString('utf8').trim());
+    const want = normalizeCloneUrl(remote);
+    return have !== null && want !== null && have.url === want.url;
+  } catch {
+    return false;
+  }
+}
+
+const DEFAULT_DEPS: SetupDeps = {
+  now: () => Date.now(),
+  home: () => homedir(),
+  join: sessionsJoin,
+  joinIds: () => orchestratorJoins().map((o) => o.join.id),
+  // Through the joins' own writer, which reads the file again first and holds
+  // the block to the store's reader before it writes (`updateOrchestratorJoin`).
+  saveJoin: (joinId, change) =>
+    updateOrchestratorJoin(joinId, (o) => ({ ...o, setup: change.setup, clone: change.clone ?? o.clone })),
+  tree: (joinId) => memberTreeFor(joinId),
+  keyNames: async (joinId) => (await heldKeyNames(joinId))?.names ?? null,
+  claudeVersion: async () => {
+    const scan = await listDetectedAgents();
+    const row = scan.agents.find((a) => a.id === 'claude');
+    return { installed: row?.installed === true, version: row?.version ?? null };
+  },
+  dangerSealed: () => (getSettings().launchDefaults.claude ?? []).includes(SETUP_SKIP_FLAG),
+  launchArgs: () => defaultLaunchArgs('claude', getSettings(), claudeCatalog()),
+  capture: () => captureDefaultFor(getSettings(), 'claude'),
+  cloner: () => null,
+  core: () => null,
+  isCloneOf: isCloneOfDefault,
+  taken: pathTaken,
+  records: {
+    read: () => readConfirmRecords(RULES_VERSION_ALGORITHM),
+    write: (rows) => writeConfirmRecords(rows)
+  },
+  acceptedPath: (joinId) => join(app.getPath('userData'), 'gmux', 'sharing', 'accepted', `${joinId}.json`),
+  ensureFolder: (project, shareId) => ensureSharedFolder(project, shareId),
+  materialize: (dir, version, files, half, role) => materialize(dir, version, files, half, role),
+  linkedVersion: (dir, half) => linkedVersion(dir, half),
+  report: (joinId, step, percent) => noteMemberSetup(joinId, step, percent),
+  cloneReady: (joinId) => memberCloneReady(joinId),
+  onPulled: (cb) => onMemberMoved((joinId) => cb(joinId)),
+  onLeft: (cb) => onSharedJoinLeft((joinId) => cb(joinId)),
+  onSettings: (cb) => onSettingsUpdated(() => cb())
+};
+
+let deps: SetupDeps = DEFAULT_DEPS;
+/** The two subscriptions a run needs, made once, on the first run, and made again when the deps change. */
+let unsubscribers: Array<() => void> = [];
+let subscribed = false;
+
+/**
+ * Hand in what this module may not import (the header's seams). Called once by
+ * `../capabilities.ts`; a test hands its own world. Merges into the defaults.
+ */
+export function configureSetup(next: Partial<SetupDeps>): void {
+  unsubscribe();
+  deps = { ...DEFAULT_DEPS, ...next };
+}
+
+function unsubscribe(): void {
+  for (const off of unsubscribers) {
+    try {
+      off();
+    } catch {
+      // A listener that cannot be taken off leaves nothing this module reads.
+    }
+  }
+  unsubscribers = [];
+  subscribed = false;
+}
+
+/** A pull that landed, a release kept, a Leave and a settings change reach every run. */
+function ensureSubscriptions(): void {
+  if (subscribed) return;
+  subscribed = true;
+  try {
+    unsubscribers.push(deps.onPulled((joinId) => noteSetupMoved(joinId)));
+    unsubscribers.push(deps.onLeft((joinId) => forgetSetup(joinId)));
+  } catch {
+    sharingLog.warn('the setup could not listen for pulls');
+  }
+  try {
+    unsubscribers.push(
+      deps.onSettings(() => {
+        for (const run of runs.values()) publish(run);
+      })
+    );
+  } catch {
+    sharingLog.warn('the setup could not listen for settings');
+  }
+}
+
+// ---------------------------------------------------------------------------
+// The record kept in the join (D19), read strictly
+// ---------------------------------------------------------------------------
+
+/** What the join record's `orchestrator.setup` holds: the rows as last drawn, and the few facts a relaunch goes on from. */
+export interface SetupRecord {
+  readonly v: 1;
+  readonly rows: readonly SharedSetupRow[];
+  /** The https remote the third row read, or null before the first pull. */
+  readonly remote: string | null;
+  /** The folder the code is in, or will be, once chosen. */
+  readonly folder: string | null;
+  readonly started: boolean;
+  /** The session Start made, or null. */
+  readonly session: string | null;
+}
+
+const STATES: readonly SharedSetupState[] = ['next', 'running', 'done', 'failed'];
+
+function isRowText(value: unknown, emptyOk: boolean): value is string {
+  if (typeof value !== 'string' || value.length > SETUP_TEXT_MAX) return false;
+  if (value.length === 0) return emptyOk;
+  return visibleTextRefusal(value) === null;
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+  const proto: unknown = Object.getPrototypeOf(value);
+  return proto === Object.prototype || proto === null;
+}
+
+function keysAre(value: Record<string, unknown>, keys: readonly string[]): boolean {
+  const own = Object.keys(value).sort();
+  const want = [...keys].sort();
+  return own.length === want.length && own.every((key, i) => key === want[i]);
+}
+
+/** One row, every field to its rule, or null. */
+function rowOf(raw: unknown, id: RowId): SharedSetupRow | null {
+  if (!isPlainObject(raw) || !keysAre(raw, ['id', 'state', 'label', 'detail', 'percent', 'sub'])) return null;
+  if (raw['id'] !== id) return null;
+  const state = raw['state'];
+  if (typeof state !== 'string' || !(STATES as readonly string[]).includes(state)) return null;
+  if (!isRowText(raw['label'], false) || !isRowText(raw['detail'], true)) return null;
+  const percent = raw['percent'];
+  if (percent !== null && (typeof percent !== 'number' || !Number.isInteger(percent) || percent < 0 || percent > 100)) return null;
+  const sub = raw['sub'];
+  if (sub !== null && !isRowText(sub, false)) return null;
+  return {
+    id,
+    state: state as SharedSetupState,
+    label: raw['label'] as string,
+    detail: raw['detail'] as string,
+    percent: percent as number | null,
+    sub: sub as string | null
+  };
+}
+
+/** An absolute folder in its one spelling. */
+function isFolder(value: unknown): value is string {
+  if (typeof value !== 'string' || value.length < 2 || value.length > 1_024) return false;
+  // eslint-disable-next-line no-control-regex
+  if (!value.startsWith('/') || value.endsWith('/') || /[\u0000-\u001f\u007f]/.test(value)) return false;
+  return posix.normalize(value) === value;
+}
+
+/** An https remote in the one spelling `normalizeCloneUrl` answers for it, so it carries no credential. */
+export function isHttpsRemote(value: unknown): value is string {
+  if (typeof value !== 'string' || value.length === 0 || value.length > 2_048 || !value.startsWith('https://')) return false;
+  return normalizeCloneUrl(value)?.url === value;
+}
+
+/**
+ * The setup block of a join record, read WHOLE, or null: then the setup starts
+ * from the join alone, which asks the network again and loses nothing.
+ */
+export function setupRecordOf(raw: unknown): SetupRecord | null {
+  if (!isPlainObject(raw) || !keysAre(raw, ['v', 'rows', 'remote', 'folder', 'started', 'session'])) return null;
+  if (raw['v'] !== 1) return null;
+  const rowsRaw = raw['rows'];
+  if (!Array.isArray(rowsRaw) || rowsRaw.length !== SETUP_ROW_IDS.length) return null;
+  const rows: SharedSetupRow[] = [];
+  for (let i = 0; i < SETUP_ROW_IDS.length; i += 1) {
+    const row = rowOf(rowsRaw[i], SETUP_ROW_IDS[i] as RowId);
+    if (row === null) return null;
+    rows.push(row);
+  }
+  const remote = raw['remote'];
+  if (remote !== null && !isHttpsRemote(remote)) return null;
+  const folder = raw['folder'];
+  if (folder !== null && !isFolder(folder)) return null;
+  if (typeof raw['started'] !== 'boolean') return null;
+  const session = raw['session'];
+  if (session !== null && (typeof session !== 'string' || session.length === 0 || session.length > 256)) return null;
+  return { v: 1, rows, remote: remote as string | null, folder: folder as string | null, started: raw['started'], session: session as string | null };
+}
+
+// ---------------------------------------------------------------------------
+// Pure pieces
+// ---------------------------------------------------------------------------
+
+/** `16:02`: 24-hour local time, the rule `sharing-copy.ts`'s `clockOf` follows. */
+function clockOf(at: number): string {
+  const d = new Date(at);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+/** A folder as the rows draw it: `~/<name>` under this Mac's home. */
+export function shownFolder(folder: string, home: string): string {
+  if (folder === home) return '~';
+  if (home.length > 1 && folder.startsWith(`${home}/`)) return `~${folder.slice(home.length)}`;
+  return displayPath(folder);
+}
+
+/** A text cut to the rows' bound at a whole character, its first line only. */
+function rowText(text: string): string {
+  const first = text.split(/\r?\n/)[0]?.trim() ?? '';
+  const cut = Array.from(first).slice(0, 200).join('');
+  return visibleTextRefusal(cut) === null ? cut : '';
+}
+
+/** A version as the scan read it, its number alone (`2.1.226 (Claude Code)` reads `2.1.226`). */
+export function versionWordOf(version: string | null): string {
+  if (version === null) return '';
+  const number = /^v?(\d+(?:\.\d+)+)/.exec(version.trim());
+  if (number !== null) return number[1] ?? '';
+  return rowText(version).slice(0, 32);
+}
+
+/** The files of a tree's rules half, tree paths kept (`rules/…`). */
+export function rulesFilesOf(files: readonly TreeFile[]): TreeFile[] {
+  return files.filter((f) => f.path.startsWith(RULES_PREFIX));
+}
+
+/** The share id this Mac's folder marker names for one join: the `member` row's id (D1), by the manifest's one composer. */
+export function memberShareIdOf(joinId: string): string {
+  return sharedProjectIdOf({ role: 'member', joinId });
+}
+
+/**
+ * The folder name the code is cloned under (D18): the project's name held to
+ * the clone engine's rule. A name led by a dot is never a folder here: a dot
+ * folder in the home is read by the person's shell and tools, so a name another
+ * Mac chose may not place code there; the remote's own name stands in, then
+ * `shared-project`.
+ */
+export function cloneNameOf(name: string, remote: string | null): string {
+  const own = name.trim();
+  if (validateProjectName(own) === null && !own.startsWith('.') && visibleTextRefusal(own) === null) return own;
+  const suggested = remote === null ? null : (normalizeCloneUrl(remote)?.suggestedName ?? null);
+  if (suggested !== null && validateProjectName(suggested) === null && !suggested.startsWith('.') && visibleTextRefusal(suggested) === null) {
+    return suggested;
+  }
+  return 'shared-project';
+}
+
+/** Where the setup stands, as his Mac's hub is told it (the `setup` op's step, D5). */
+export function setupStepOf(setup: Pick<SharedSetup, 'rows' | 'ready' | 'started'>): { step: SetupStep; percent: number | null } {
+  const state = (id: RowId): SharedSetupState => setup.rows.find((r) => r.id === id)?.state ?? 'next';
+  if (setup.started || (setup.ready && state('keys') === 'done')) return { step: 'ready', percent: null };
+  if (state('folder') !== 'done') return { step: 'folder', percent: null };
+  if (state('remote') !== 'done' || state('code') !== 'done') {
+    const code = setup.rows.find((r) => r.id === 'code');
+    return { step: 'code', percent: code?.state === 'running' ? code.percent : null };
+  }
+  return { step: 'keys', percent: null };
+}
+
+/** The changed files between two rules versions, by tree path: before null for a new file, after null for a deleted one. */
+function changedFiles(before: readonly TreeFile[] | null, after: readonly TreeFile[]): SharedRulesReview['files'] {
+  const old = new Map((before ?? []).map((f) => [f.path, f.text] as const));
+  const now = new Map(after.map((f) => [f.path, f.text] as const));
+  const paths = [...new Set([...old.keys(), ...now.keys()])].sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)));
+  const out: SharedRulesReview['files'] = [];
+  for (const path of paths) {
+    const was = old.get(path) ?? null;
+    const is = now.get(path) ?? null;
+    if (was === is) continue;
+    out.push({ path, before: before === null ? null : was, after: is });
+  }
+  return out;
+}
+
+
+// ---------------------------------------------------------------------------
+// The accepted rules, kept beside the record that seals their version
+// ---------------------------------------------------------------------------
+
+/** The accepted version on record for a join, or null. The seal covers the id and the hash, so the hash is the person's. */
+export function acceptedRulesVersion(joinId: string): string | null {
+  try {
+    const state = deps.records.read();
+    if (!state.sealKnown) return null;
+    const row = state.rows[sharedRulesRecordId(joinId)];
+    if (row === undefined || row.id !== sharedRulesRecordId(joinId) || row.algorithm !== RULES_VERSION_ALGORITHM) return null;
+    return RULES_VERSION_ID.test(row.hash) ? row.hash : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The accepted rules files, or null. The file is Tortie's own plain JSON, so
+ * it is believed only when its files hash to the version the SEALED record
+ * names: a copy an agent rewrote reads as nothing, never as accepted.
+ */
+function readAccepted(joinId: string, version: string): TreeFile[] | null {
+  try {
+    const text = ownRead(deps.acceptedPath(joinId));
+    if (text === null) return null;
+    const raw: unknown = JSON.parse(text);
+    if (!isPlainObject(raw) || raw['version'] !== version || !Array.isArray(raw['files'])) return null;
+    const files: TreeFile[] = [];
+    for (const f of raw['files'] as unknown[]) {
+      if (!isPlainObject(f) || typeof f['path'] !== 'string' || typeof f['text'] !== 'string') return null;
+      files.push({ path: f['path'], text: f['text'] });
+    }
+    if (rulesProblem(files) !== null || rulesVersionOf(files) !== version) return null;
+    return files;
+  } catch {
+    return null;
+  }
+}
+
+/** Keep the accepted files, 0600 in a folder narrowed to 0700. False when it could not. */
+function writeAccepted(joinId: string, version: string, files: readonly TreeFile[]): boolean {
+  // 0600 in a folder made 0700 and narrowed every time, a temp then a rename, through `./disk.ts`.
+  if (ownWrite(deps.acceptedPath(joinId), `${JSON.stringify({ version, files: files.map((f) => ({ path: f.path, text: f.text })) })}\n`, 0o600)) return true;
+  sharingLog.warn('could not keep the accepted rules');
+  return false;
+}
+
+// ---------------------------------------------------------------------------
+// The state
+// ---------------------------------------------------------------------------
+
+interface Run {
+  readonly joinId: string;
+  join: SetupJoin;
+  rows: Map<RowId, SharedSetupRow>;
+  remote: string | null;
+  folder: string | null;
+  started: boolean;
+  session: string | null;
+  /** The clone in flight, or null. */
+  cloneId: string | null;
+  /** The last key names read, or null before a release (or before the first read). */
+  names: readonly string[] | null;
+  /** When the key names were last asked for. */
+  keysAskedAt: number;
+  tree: SetupTree | null;
+  advancing: boolean;
+  again: boolean;
+  lastAttempt: number;
+  starting: Promise<SharedStartResult> | null;
+  /** The last review this join announced, so one change asks once. */
+  reviewKey: string | null;
+  /** The rules version this run last materialized. */
+  materialized: string | null;
+  /** The record last written, as JSON, so a progress tick writes nothing. */
+  saved: string | null;
+  /** The setup last published, as JSON. */
+  published: string | null;
+  reported: { step: SetupStep; percent: number | null } | null;
+}
+
+const runs = new Map<string, Run>();
+const setupListeners = new Set<(setup: SharedSetup) => void>();
+const reviewListeners = new Set<(pending: SharedReviewPending) => void>();
+/** THE FIX ROUND (lens C): told once, when Start made a join's session, whichever window pressed it. */
+const startedListeners = new Set<(started: SharedStarted) => void>();
+let disposed = false;
+
+function freshRows(join: SetupJoin): Map<RowId, SharedSetupRow> {
+  const rows = new Map<RowId, SharedSetupRow>();
+  const put = (row: SharedSetupRow): void => {
+    rows.set(row.id as RowId, row);
+  };
+  put(joinedRow(join));
+  put(makeRow('folder', 'running', ROW_FOLDER, ''));
+  put(makeRow('remote', 'next', ROW_REMOTE, WORD_NEXT));
+  put(makeRow('code', 'next', ROW_CODE, WORD_NEXT));
+  put(makeRow('keys', 'next', ROW_KEYS, keysWaiting(join.from)));
+  put(makeRow('claude', 'running', ROW_CLAUDE, ''));
+  return rows;
+}
+
+/** The first row: the join's own, done, its time. */
+function joinedRow(join: SetupJoin): SharedSetupRow {
+  return makeRow('joined', 'done', joinedLabel(join.from), clockOf(join.joinedAt));
+}
+
+function runOf(join: SetupJoin): Run {
+  const record = setupRecordOf(join.setup);
+  const rows = freshRows(join);
+  if (record !== null) for (const row of record.rows) rows.set(row.id as RowId, row);
+  // The first row is the join's own: never a stale copy of it.
+  rows.set('joined', joinedRow(join));
+  return {
+    joinId: join.id,
+    join,
+    rows,
+    remote: record?.remote ?? null,
+    folder: record?.folder ?? null,
+    started: record?.started ?? false,
+    session: record?.session ?? null,
+    cloneId: null,
+    names: null,
+    keysAskedAt: 0,
+    tree: null,
+    advancing: false,
+    again: false,
+    lastAttempt: 0,
+    starting: null,
+    reviewKey: null,
+    materialized: null,
+    saved: record === null ? null : JSON.stringify(record),
+    published: null,
+    reported: null
+  };
+}
+
+/** Each row's own label, drawn when a composed one (a host, his Mac's name) is not text Tortie draws. */
+const ROW_FALLBACK: Readonly<Record<RowId, string>> = {
+  joined: 'Joined',
+  folder: ROW_FOLDER,
+  remote: ROW_REMOTE,
+  code: ROW_CODE,
+  keys: ROW_KEYS,
+  claude: ROW_CLAUDE
+};
+
+/** One row, every string held to the rows' own rule here, so the record a relaunch reads holds only text it accepts. */
+function makeRow(id: RowId, state: SharedSetupState, label: string, detail: string, percent: number | null = null, sub: string | null = null): SharedSetupRow {
+  const sure = sub === null ? null : rowText(sub);
+  return {
+    id,
+    state,
+    label: rowText(label) || ROW_FALLBACK[id],
+    detail: rowText(detail),
+    percent,
+    sub: sure === null || sure.length === 0 ? null : sure
+  };
+}
+
+function setRow(run: Run, id: RowId, state: SharedSetupState, label: string, detail: string, percent: number | null = null, sub: string | null = null): void {
+  run.rows.set(id, makeRow(id, state, label, detail, percent, sub));
+}
+
+function rowState(run: Run, id: RowId): SharedSetupState {
+  return run.rows.get(id)?.state ?? 'next';
+}
+
+function readyOf(run: Run): boolean {
+  return (['joined', 'folder', 'remote', 'code', 'claude'] as const).every((id) => rowState(run, id) === 'done');
+}
+
+/** The setup as the sheet draws it. */
+function setupOf(run: Run): SharedSetup {
+  const ready = readyOf(run);
+  return {
+    joinId: run.joinId,
+    name: run.join.name,
+    from: run.join.from,
+    folder: run.folder ?? run.join.clone ?? '',
+    rows: SETUP_ROW_IDS.map((id) => run.rows.get(id) ?? { id, state: 'next', label: id, detail: WORD_NEXT, percent: null, sub: null }),
+    ready,
+    started: run.started,
+    refusal: ready && !run.started && !safeDangerSealed() ? SETUP_START_NEEDS_SKIP : null
+  };
+}
+
+function safeDangerSealed(): boolean {
+  try {
+    return deps.dangerSealed();
+  } catch {
+    return false;
+  }
+}
+
+function recordOf(run: Run): SetupRecord {
+  return {
+    v: 1,
+    rows: SETUP_ROW_IDS.map((id) => {
+      const row = run.rows.get(id) ?? { id, state: 'next' as const, label: id, detail: WORD_NEXT, percent: null, sub: null };
+      // A running clone's tick is not a change of state: its last ticked text is not kept.
+      return row.state === 'running' ? { ...row, detail: '', percent: null, sub: null } : row;
+    }),
+    remote: run.remote,
+    folder: run.folder,
+    started: run.started,
+    session: run.session
+  };
+}
+
+/** Write the record when a state changed (never for a progress tick), within the join record's bound. */
+function persist(run: Run): void {
+  if (disposed) return;
+  const record = recordOf(run);
+  const text = JSON.stringify(record);
+  if (text === run.saved) return;
+  // The client's own bound: a block past it would make the joins file drop the whole orchestrator block.
+  if (Buffer.byteLength(text, 'utf8') > SHARED_SETUP_MAX_BYTES) {
+    sharingLog.warn('the setup rows were too long to keep');
+    return;
+  }
+  try {
+    if (deps.saveJoin(run.joinId, { setup: record, clone: run.folder ?? run.join.clone })) run.saved = text;
+  } catch {
+    sharingLog.warn('could not keep the setup rows');
+  }
+}
+
+/** Report the step to his Mac's hub when it moved; the coordinator spaces the ops (`noteMemberSetup`), each one hub commit. */
+function report(run: Run, setup: SharedSetup): void {
+  const { step, percent } = setupStepOf(setup);
+  const last = run.reported;
+  if (last !== null && last.step === step && last.percent === percent) return;
+  run.reported = { step, percent };
+  try {
+    deps.report(run.joinId, step, percent);
+  } catch {
+    sharingLog.warn('could not tell the hub where the setup stands');
+  }
+}
+
+/** Say what changed: the sheet, the record, the hub. */
+function publish(run: Run): void {
+  if (runs.get(run.joinId) !== run) return;
+  const setup = setupOf(run);
+  const text = JSON.stringify(setup);
+  persist(run);
+  report(run, setup);
+  if (text === run.published) return;
+  run.published = text;
+  for (const cb of [...setupListeners]) {
+    try {
+      cb(setup);
+    } catch {
+      sharingLog.warn('a listener of the setup failed');
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Advancing the rows
+// ---------------------------------------------------------------------------
+
+/** One pass at a time per join; a call during a pass asks for one more. */
+async function advance(run: Run): Promise<void> {
+  if (run.advancing) {
+    run.again = true;
+    return;
+  }
+  run.advancing = true;
+  try {
+    do {
+      run.again = false;
+      await advanceOnce(run);
+    } while (run.again && !disposed && runs.get(run.joinId) === run);
+  } catch {
+    sharingLog.warn('a setup pass failed');
+  } finally {
+    run.advancing = false;
+  }
+}
+
+async function advanceOnce(run: Run): Promise<void> {
+  if (disposed) return;
+  const join = deps.join(run.joinId);
+  if (join === null) {
+    dropRun(run);
+    return;
+  }
+  run.join = join;
+  run.lastAttempt = deps.now();
+  const tree = deps.tree(run.joinId);
+  run.tree = tree;
+  advanceFolder(run, tree);
+  publish(run);
+  const remoteDone = await advanceRemote(run, tree);
+  publish(run);
+  if (remoteDone) await advanceCode(run);
+  else if (run.cloneId === null && rowState(run, 'code') !== 'done') setRow(run, 'code', 'next', ROW_CODE, WORD_NEXT);
+  publish(run);
+  if (run.started) afterStart(run);
+  publish(run);
+}
+
+function advanceFolder(run: Run, tree: SetupTree | null): void {
+  if (tree === null) {
+    if (rowState(run, 'folder') !== 'done') setRow(run, 'folder', 'running', ROW_FOLDER, '');
+    return;
+  }
+  const rules = rulesFilesOf(tree.files);
+  const problem = rulesProblem(rules);
+  if (problem !== null) {
+    setRow(run, 'folder', 'failed', ROW_FOLDER, folderProblem(problem.path.slice(RULES_PREFIX.length) || problem.path));
+    return;
+  }
+  const held = readState(tree.files).claims.filter((c) => c.key !== RELEASE_KEY).length;
+  setRow(run, 'folder', 'done', ROW_FOLDER, folderDone(rules.length, held));
+}
+
+/** The third row; true once the remote can be read. */
+async function advanceRemote(run: Run, tree: SetupTree | null): Promise<boolean> {
+  if (tree === null) {
+    if (run.remote === null) setRow(run, 'remote', 'next', ROW_REMOTE, WORD_NEXT);
+    return rowState(run, 'remote') === 'done' && run.remote !== null;
+  }
+  const remote = readState(tree.files).project?.remote ?? null;
+  if (!isHttpsRemote(remote)) {
+    setRow(run, 'remote', 'failed', ROW_REMOTE, REMOTE_NEEDS_HTTPS);
+    return false;
+  }
+  const host = normalizeCloneUrl(remote)?.host ?? ROW_REMOTE;
+  if (run.remote === remote && rowState(run, 'remote') === 'done') return true;
+  const cloner = deps.cloner();
+  if (cloner === null) {
+    setRow(run, 'remote', 'next', host, WORD_NEXT);
+    return false;
+  }
+  setRow(run, 'remote', 'running', host, '');
+  publish(run);
+  try {
+    const read = await cloner.preflight({ raw: remote });
+    if (runs.get(run.joinId) !== run) return false;
+    run.remote = remote;
+    setRow(run, 'remote', 'done', read.host || host, REMOTE_CAN_READ);
+    return true;
+  } catch (err) {
+    if (runs.get(run.joinId) !== run) return false;
+    run.remote = remote;
+    setRow(run, 'remote', 'failed', host, rowText(sentenceOf(err)) || REMOTE_NEEDS_HTTPS);
+    return false;
+  }
+}
+
+/** The engine's own sentence out of a rejection: its payload's message, never its stack. */
+function sentenceOf(err: unknown): string {
+  const payload = gmuxErrorPayloadOf(err);
+  if (payload !== null) return payload.message;
+  if (err instanceof Error) {
+    try {
+      const parsed: unknown = JSON.parse(err.message);
+      if (isPlainObject(parsed) && typeof parsed['message'] === 'string') return parsed['message'];
+    } catch {
+      // Not the structured form: no sentence of ours to draw.
+    }
+  }
+  return '';
+}
+
+/** The folder the code goes in (D18): adopt `~/<name>` when it is a clone of the remote; else the recorded folder when free; else the first free. */
+async function chooseFolder(run: Run, remote: string): Promise<{ folder: string; adopt: boolean } | null> {
+  const home = deps.home();
+  const name = cloneNameOf(run.join.name, remote);
+  const bare = join(home, name);
+  if (deps.taken(bare) && (await deps.isCloneOf(bare, remote))) return { folder: bare, adopt: true };
+  const recorded = run.folder ?? run.join.clone;
+  if (recorded !== null && isFolder(recorded) && dirname(recorded) === home && !basename(recorded).startsWith('.')) {
+    if (!deps.taken(recorded)) return { folder: recorded, adopt: false };
+    if (await deps.isCloneOf(recorded, remote)) return { folder: recorded, adopt: true };
+  }
+  const free = cloneFolderFor(name, home, (p) => deps.taken(p));
+  return free === null ? null : { folder: free, adopt: false };
+}
+
+async function advanceCode(run: Run): Promise<void> {
+  const remote = run.remote;
+  if (remote === null) return;
+  if (rowState(run, 'code') === 'done' && run.folder !== null && deps.taken(run.folder)) {
+    setRow(run, 'code', 'done', ROW_CODE, shownFolder(run.folder, deps.home()));
+    return;
+  }
+  if (run.cloneId !== null) return; // a clone is in flight: its frames move the row
+  const cloner = deps.cloner();
+  if (cloner === null) {
+    setRow(run, 'code', 'next', ROW_CODE, WORD_NEXT);
+    return;
+  }
+  const chosen = await chooseFolder(run, remote);
+  if (runs.get(run.joinId) !== run) return;
+  if (chosen === null) {
+    setRow(run, 'code', 'failed', ROW_CODE, CODE_NO_FOLDER);
+    return;
+  }
+  run.folder = chosen.folder;
+  const shown = shownFolder(chosen.folder, deps.home());
+  if (chosen.adopt) {
+    const core = deps.core();
+    if (core !== null) {
+      try {
+        await core.addProject(chosen.folder);
+      } catch {
+        sharingLog.warn('could not open the adopted clone as a project');
+      }
+    }
+    setRow(run, 'code', 'done', ROW_CODE, shown);
+    codeDone(run);
+    return;
+  }
+  const cloneId = `setup-${run.joinId}-${randomBytes(4).toString('hex')}`;
+  run.cloneId = cloneId;
+  setRow(run, 'code', 'running', ROW_CODE, codeRunning(null), 0, codeSub(null, shown));
+  publish(run);
+  try {
+    await cloner.start(
+      { cloneId, url: remote, parentDir: dirname(chosen.folder), name: basename(chosen.folder) },
+      sinkFor(run, cloneId, chosen.folder)
+    );
+  } catch (err) {
+    if (run.cloneId === cloneId) run.cloneId = null;
+    setRow(run, 'code', 'failed', ROW_CODE, rowText(sentenceOf(err)) || WORD_NEXT);
+  }
+}
+
+/**
+ * The Code row is done: the record takes the folder first (so the coordinator
+ * reads it from the join), then the coordinator makes the shared folder in it.
+ * Nothing is written into a folder before the clone is whole.
+ */
+function codeDone(run: Run): void {
+  publish(run);
+  try {
+    deps.cloneReady(run.joinId);
+  } catch {
+    sharingLog.warn('could not hand the clone to the coordinator');
+  }
+}
+
+/** The setup's sink: every frame moves the Code row, and only the last one is kept. */
+function sinkFor(run: Run, cloneId: string, folder: string): SetupCloneSink {
+  return {
+    key: `setup:${run.joinId}`,
+    alive: () => !disposed && runs.get(run.joinId) === run && run.cloneId === cloneId,
+    send: (_id, frame) => {
+      if (runs.get(run.joinId) !== run || run.cloneId !== cloneId) return;
+      const shown = shownFolder(folder, deps.home());
+      if (frame.done === true) {
+        run.cloneId = null;
+        const done = frame as CloneDone;
+        if (done.cancelled === true) {
+          // A quit's cancel: the record still says running, so the next launch starts again.
+          if (!disposed) setRow(run, 'code', 'next', ROW_CODE, WORD_NEXT);
+        } else if (done.error !== undefined) {
+          setRow(run, 'code', 'failed', ROW_CODE, rowText(done.error.message) || WORD_NEXT);
+        } else {
+          const path = typeof done.path === 'string' && done.path.length > 0 ? done.path : folder;
+          run.folder = path;
+          setRow(run, 'code', 'done', ROW_CODE, shownFolder(path, deps.home()));
+          codeDone(run);
+        }
+        publish(run);
+        if (!disposed) void advance(run);
+        return;
+      }
+      const progress = frame as CloneProgress;
+      const percent = typeof progress.percent === 'number' ? Math.max(0, Math.min(100, Math.round(progress.percent))) : null;
+      const bytes = typeof progress.bytes === 'string' && progress.bytes.length <= 32 ? progress.bytes : null;
+      setRow(run, 'code', 'running', ROW_CODE, codeRunning(percent), percent ?? 0, codeSub(bytes, shown));
+      publish(run);
+    }
+  };
+}
+
+/** Refresh the two rows that are read on their own: the keys and Claude Code. */
+async function refreshKeys(run: Run): Promise<void> {
+  run.keysAskedAt = deps.now();
+  let names: readonly string[] | null = null;
+  try {
+    names = await deps.keyNames(run.joinId);
+  } catch {
+    names = null;
+  }
+  if (runs.get(run.joinId) !== run) return;
+  run.names = names === null ? null : [...names].sort();
+  if (names === null || names.length === 0) setRow(run, 'keys', 'next', ROW_KEYS, keysWaiting(run.join.from));
+  else setRow(run, 'keys', 'done', ROW_KEYS, keysHeld(names.length, run.join.from));
+  if (run.started) afterStart(run);
+  publish(run);
+}
+
+async function refreshClaude(run: Run): Promise<void> {
+  let read: { installed: boolean; version: string | null } | null = null;
+  try {
+    read = await deps.claudeVersion();
+  } catch {
+    read = null;
+  }
+  if (runs.get(run.joinId) !== run) return;
+  if (read === null || !read.installed) setRow(run, 'claude', 'failed', ROW_CLAUDE, CLAUDE_NOT_INSTALLED);
+  else setRow(run, 'claude', 'done', ROW_CLAUDE, versionWordOf(read.version));
+  publish(run);
+}
+
+/** After Start: a changed rule or new names ask (D21), and a folder deleted underneath gets its accepted rules again (D7). */
+function afterStart(run: Run): void {
+  const accepted = acceptedRulesVersion(run.joinId);
+  const tree = run.tree;
+  const pending = tree === null ? null : pendingVersionOf(tree);
+  const rulesChanged = accepted !== null && pending !== null && pending !== accepted;
+  const acceptedNames = acceptedKeyNames(run.joinId) ?? [];
+  const newNames = (run.names ?? []).filter((n) => !acceptedNames.includes(n));
+  if (rulesChanged || newNames.length > 0) {
+    const key = `${rulesChanged ? (pending ?? '') : ''}|${newNames.join(',')}`;
+    if (key !== run.reviewKey) {
+      run.reviewKey = key;
+      const pendingReview: SharedReviewPending = { joinId: run.joinId, rules: rulesChanged, keys: newNames.length };
+      for (const cb of [...reviewListeners]) {
+        try {
+          cb(pendingReview);
+        } catch {
+          sharingLog.warn('a listener of the review failed');
+        }
+      }
+    }
+  } else {
+    run.reviewKey = null;
+  }
+  if (accepted !== null && run.folder !== null && rowState(run, 'code') === 'done') {
+    // A `rules` that is not Tortie's link to the accepted version gets the accepted version again: one deleted
+    // underneath (D7) and, since the second fix round, one an agent or a hand replaced by a real folder, which
+    // the sessions would otherwise read though nobody accepted it (D21). The materializer takes such a folder
+    // away on this Mac alone (the `member` role).
+    if (run.materialized !== accepted || deps.linkedVersion(join(run.folder, SHARED_FOLDER_NAME), 'rules') !== accepted) {
+      const files = readAccepted(run.joinId, accepted);
+      if (files !== null && writeRules(run, accepted, files)) run.materialized = accepted;
+    }
+  }
+}
+
+/** The member's tree as the coordinator holds it NOW (a press reads the latest, never the last pass's). */
+function currentTree(run: Run): SetupTree | null {
+  try {
+    const tree = deps.tree(run.joinId);
+    if (tree !== null) run.tree = tree;
+  } catch {
+    // The last pass's tree stands.
+  }
+  return run.tree;
+}
+
+/** The pending rules version of a tree, or null when its rules half is not a version. */
+function pendingVersionOf(tree: SetupTree): string | null {
+  const rules = rulesFilesOf(tree.files);
+  return rulesProblem(rules) === null ? rulesVersionOf(rules) : null;
+}
+
+/** Materialize one accepted version into the clone's shared folder. */
+function writeRules(run: Run, version: string, files: readonly TreeFile[]): boolean {
+  if (run.folder === null) return false;
+  try {
+    const made = deps.ensureFolder(run.folder, memberShareIdOf(run.joinId));
+    if (!made.ok) return false;
+    return deps.materialize(made.dir, version, files, 'rules', 'member');
+  } catch {
+    sharingLog.warn('could not write the rules');
+    return false;
+  }
+}
+
+function dropRun(run: Run): void {
+  if (runs.get(run.joinId) !== run) return;
+  runs.delete(run.joinId);
+  const cloneId = run.cloneId;
+  run.cloneId = null;
+  if (cloneId !== null) deps.cloner()?.cancel(cloneId);
+}
+
+/** The run of one Orchestrator join, made from its record when the run has none yet. `fresh` when it was made now. */
+function ensureRun(named: string): { run: Run; fresh: boolean } | null {
+  const joinId = idOf(named);
+  if (disposed || joinId === null) return null;
+  ensureSubscriptions();
+  const known = runs.get(joinId);
+  if (known !== undefined) return { run: known, fresh: false };
+  const join = deps.join(joinId);
+  if (join === null || join.id !== joinId) return null;
+  const run = runOf(join);
+  runs.set(joinId, run);
+  return { run, fresh: true };
+}
+
+/** The run of a join, begun when it is new. */
+function runFor(joinId: string): Run | null {
+  const got = ensureRun(joinId);
+  if (got === null) return null;
+  if (got.fresh) kick(got.run, true);
+  return got.run;
+}
+
+/** Read the rows again: the keys and the folder always, Claude Code when the run is new or asked again. */
+function kick(run: Run, claude: boolean): void {
+  if (claude) void refreshClaude(run);
+  void refreshKeys(run);
+  void advance(run);
+}
+
+// ---------------------------------------------------------------------------
+// The surface
+// ---------------------------------------------------------------------------
+
+/** One join's setup, or null for a join that is not an Orchestrator. Reading it resumes a setup the run has not begun. */
+export function setupFor(joinId: string): SharedSetup | null {
+  const got = ensureRun(joinId);
+  if (got === null) return null;
+  const { run, fresh } = got;
+  if (fresh) {
+    kick(run, true);
+  } else {
+    const failed = SETUP_ROW_IDS.some((id) => rowState(run, id) === 'failed');
+    // There is no Retry press: reading the sheet again, a while after a row failed, is the retry.
+    if (failed && !run.advancing && deps.now() - run.lastAttempt >= SETUP_RETRY_MS) kick(run, true);
+    // A release kept since the last read shows on the next read of the sheet, whoever forgot to say so.
+    else if (deps.now() - run.keysAskedAt >= SETUP_KEYS_ASK_MS) void refreshKeys(run);
+  }
+  return setupOf(run);
+}
+
+/** An Orchestrator join was stored (`./sessions.ts`): begin, or go on with, its setup. */
+export function beginSetup(joinId: string): void {
+  const got = ensureRun(joinId);
+  if (got !== null) kick(got.run, got.fresh);
+}
+
+/** The member's cache moved, or a release was kept (the member's hold loop): the rows are read again. */
+export function noteSetupMoved(joinId: string): void {
+  beginSetup(joinId);
+}
+
+/** Resume every Orchestrator join's setup (the boot's), and drop accepted copies whose join is gone. */
+export function startSetups(): void {
+  disposed = false;
+  let ids: readonly string[] = [];
+  try {
+    ids = deps.joinIds();
+  } catch {
+    ids = [];
+  }
+  for (const id of ids) beginSetup(id);
+  // No accepted copies yet is nothing to drop.
+  const dir = dirname(deps.acceptedPath('0'.repeat(16)));
+  for (const name of ownList(dir)) {
+    const id = /^([0-9a-f]{16})\.json$/.exec(name)?.[1];
+    if (id !== undefined && !ids.includes(id)) ownRemove(join(dir, name));
+  }
+}
+
+/** A join was left, or stays a Sessions join: its setup stops and its accepted copy goes. Nothing in the clone is touched. */
+export function forgetSetup(named: string): void {
+  const joinId = idOf(named);
+  if (joinId === null) return;
+  const run = runs.get(joinId);
+  if (run !== undefined) dropRun(run);
+  ownRemove(deps.acceptedPath(joinId));
+}
+
+/** The quit's: no more passes, and the setup's clone is cancelled through the engine (its temporary folder removed). */
+export async function disposeSetup(timeoutMs = SETUP_DISPOSE_MS): Promise<void> {
+  disposed = true;
+  const cloner = deps.cloner();
+  for (const run of runs.values()) {
+    const cloneId = run.cloneId;
+    if (cloneId !== null) cloner?.cancel(cloneId);
+  }
+  if (cloner !== null) {
+    try {
+      await cloner.dispose(timeoutMs);
+    } catch {
+      sharingLog.warn('the setup clone did not stop in time');
+    }
+  }
+}
+
+export function onSetup(cb: (setup: SharedSetup) => void): () => void {
+  setupListeners.add(cb);
+  return () => setupListeners.delete(cb);
+}
+
+/** A changed rule or new key names wait for Review (D21): the `sharing:review` event's one fact. */
+export function onReview(cb: (pending: SharedReviewPending) => void): () => void {
+  reviewListeners.add(cb);
+  return () => reviewListeners.delete(cb);
+}
+
+/** The folder the code is in, once the Code row is done; null before (the shared folder is never made before the clone). */
+export function clonedFolderOf(named: string): string | null {
+  const joinId = idOf(named);
+  const run = joinId === null ? undefined : runs.get(joinId);
+  return run !== undefined && rowState(run, 'code') === 'done' ? run.folder : null;
+}
+
+/**
+ * What Review shows (D20, D21). Before Start: the pending version's files
+ * whole and the names held. After Start: the files that differ from the
+ * accepted version and the names when one is new; null when nothing waits.
+ */
+export function review(named: string): SharedRulesReview | null {
+  const run = runFor(named);
+  const tree = run === null ? null : currentTree(run);
+  if (run === null || tree === null) return null;
+  const joinId = run.joinId;
+  const rules = rulesFilesOf(tree.files);
+  if (rulesProblem(rules) !== null) return null;
+  const version = rulesVersionOf(rules);
+  if (!run.started) {
+    return { joinId, from: run.join.from, version, files: changedFiles(null, rules), keyNames: run.names === null ? null : [...run.names] };
+  }
+  const accepted = acceptedRulesVersion(joinId);
+  const before = accepted === null ? null : readAccepted(joinId, accepted);
+  const files = accepted === version ? [] : changedFiles(before, rules);
+  // After Start only the names not accepted yet wait: they are what the sheet lists and Accept takes.
+  const acceptedNames = acceptedKeyNames(joinId) ?? [];
+  const newNames = (run.names ?? []).filter((n) => !acceptedNames.includes(n));
+  const keyNames = newNames.length > 0 ? newNames : null;
+  if (files.length === 0 && keyNames === null) return null;
+  return { joinId, from: run.join.from, version, files, keyNames };
+}
+
+/** Record a rules version as accepted, over the lines the person read, and keep its files. */
+function recordRules(run: Run, version: string, rules: readonly TreeFile[], lines: readonly string[]): boolean {
+  const state = deps.records.read();
+  if (!state.sealKnown) return false;
+  const record: ConfirmRecord = {
+    id: sharedRulesRecordId(run.joinId),
+    hash: version,
+    algorithm: RULES_VERSION_ALGORITHM,
+    at: deps.now(),
+    lines: [...lines]
+  };
+  if (!deps.records.write({ ...state.rows, [record.id]: record })) return false;
+  writeAccepted(run.joinId, version, rules);
+  return true;
+}
+
+/** Record a name set as accepted, through the keys module's one composer. */
+function recordKeys(run: Run, names: readonly string[]): boolean {
+  const state = deps.records.read();
+  if (!state.sealKnown) return false;
+  const record = sharedKeysConfirmRecord(run.joinId, names, deps.now());
+  return deps.records.write({ ...state.rows, [record.id]: record });
+}
+
+/** Accept a changed rule (D21): the version READ, recorded, then its files. False when it moved or could not be recorded. */
+export function acceptRules(named: string, versionRead: string): boolean {
+  const run = runFor(named);
+  const tree = run === null ? null : currentTree(run);
+  if (run === null || tree === null || typeof versionRead !== 'string') return false;
+  const rules = rulesFilesOf(tree.files);
+  if (rulesProblem(rules) !== null) return false;
+  const version = rulesVersionOf(rules);
+  if (version !== versionRead) return false;
+  const accepted = acceptedRulesVersion(run.joinId);
+  const before = accepted === null ? null : readAccepted(run.joinId, accepted);
+  const changed = changedFiles(before, rules).map((f) => f.path.slice(RULES_PREFIX.length));
+  if (!recordRules(run, version, rules, changed.length > 0 ? changed : rulesLinesOf(rules))) return false;
+  run.reviewKey = null;
+  if (run.folder !== null && rowState(run, 'code') === 'done' && writeRules(run, version, rules)) run.materialized = version;
+  publish(run);
+  return true;
+}
+
+/**
+ * Accept a release's names (D21): every name held must be one accepted before
+ * or one the person read now, so a name that arrived after the sheet drew is
+ * never accepted unread. The record then names the whole set held.
+ */
+export function acceptKeys(named: string, namesRead: readonly string[]): boolean {
+  const run = runFor(named);
+  if (run === null || run.names === null || run.names.length === 0 || !Array.isArray(namesRead)) return false;
+  const before = acceptedKeyNames(run.joinId) ?? [];
+  if (!run.names.every((n) => before.includes(n) || namesRead.includes(n))) return false;
+  if (!recordKeys(run, run.names)) return false;
+  run.reviewKey = null;
+  publish(run);
+  return true;
+}
+
+/**
+ * Start (D20): ONE press. Records what the sheet READ, materializes the rules,
+ * and creates one `orchestrator` session through the shipping create. A press
+ * while one runs answers that one; a started setup answers the session it made.
+ */
+export function startOrchestrator(input: { joinId: string; versionRead: string; namesRead: string[] }): Promise<SharedStartResult> {
+  const run = runFor(input.joinId);
+  if (run === null) return Promise.resolve({ ok: false, sessionId: null, sentence: null, openLaunchDefaults: false });
+  if (run.starting !== null) return run.starting;
+  const starting = startOnce(run, input).finally(() => {
+    if (run.starting === starting) run.starting = null;
+  });
+  run.starting = starting;
+  return starting;
+}
+
+async function startOnce(run: Run, input: { versionRead: string; namesRead: string[] }): Promise<SharedStartResult> {
+  const refused = (sentence: string | null, openLaunchDefaults = false): SharedStartResult => ({
+    ok: false,
+    sessionId: null,
+    sentence,
+    openLaunchDefaults
+  });
+  if (run.started) return { ok: true, sessionId: run.session, sentence: null, openLaunchDefaults: false };
+  const tree = currentTree(run);
+  if (!readyOf(run) || tree === null || run.folder === null) return refused(null);
+  if (!safeDangerSealed()) return refused(SETUP_START_NEEDS_SKIP, true);
+  const rules = rulesFilesOf(tree.files);
+  if (rulesProblem(rules) !== null) return refused(null);
+  const version = rulesVersionOf(rules);
+  if (typeof input.versionRead !== 'string' || input.versionRead !== version) return refused(setupChangedRule(run.join.from));
+  const namesRead = Array.isArray(input.namesRead) ? input.namesRead.filter((n) => typeof n === 'string') : [];
+  const names = run.names ?? [];
+  const unread = names.filter((n) => !namesRead.includes(n));
+  if (unread.length > 0) return refused(setupNewKeys(run.join.from, unread.length));
+  const core = deps.core();
+  if (core === null) return refused(null);
+  // Refusal 8: the version and the names the sheet READ are recorded before anything runs.
+  if (!recordRules(run, version, rules, rulesLinesOf(rules))) return refused(SETUP_START_NOT_SAVED);
+  if (names.length > 0 && !recordKeys(run, names)) return refused(SETUP_START_NOT_SAVED);
+  if (!writeRules(run, version, rules)) return refused(SETUP_START_RULES_NOT_WRITTEN);
+  run.materialized = version;
+  let session: Session;
+  try {
+    const folder = run.folder;
+    const project =
+      core.listProjects().find((p) => p.path === folder && (p.machineId === undefined || p.machineId === 'local')) ??
+      (await core.addProject(folder));
+    const extraArgs = [...deps.launchArgs()];
+    const created: CreateSessionInput = {
+      name: SETUP_ORCHESTRATOR_NAME,
+      projectPath: project.path,
+      agent: 'claude',
+      ...(extraArgs.length > 0 ? { extraArgs } : {}),
+      ...(deps.capture() ? { capture: true } : {})
+    };
+    session = await core.createSession(created);
+  } catch (err) {
+    return refused(rowText(sentenceOf(err)) || null);
+  }
+  run.started = true;
+  run.session = session.id;
+  run.reviewKey = null;
+  publish(run);
+  // THE FIX ROUND (lens C): Start pressed in the Settings window made a session
+  // the main window listed nowhere; every window is told, once, and the main
+  // window opens it (its project's tab, the session in front).
+  const started: SharedStarted = { joinId: run.join.id, sessionId: session.id };
+  for (const listener of [...startedListeners]) {
+    try {
+      listener(started);
+    } catch {
+      sharingLog.warn('a listener of a started setup failed');
+    }
+  }
+  return { ok: true, sessionId: session.id, sentence: null, openLaunchDefaults: false };
+}
+
+/** THE FIX ROUND (lens C): told once when Start made a join's session (the `sharing:started` event). */
+export function onStarted(cb: (started: SharedStarted) => void): () => void {
+  startedListeners.add(cb);
+  return () => startedListeners.delete(cb);
+}
+
+/** Tests only: forget every run and listener, and put the defaults back. */
+export function resetSetupForTests(): void {
+  for (const run of runs.values()) dropRun(run);
+  runs.clear();
+  setupListeners.clear();
+  reviewListeners.clear();
+  startedListeners.clear();
+  unsubscribe();
+  deps = DEFAULT_DEPS;
+  disposed = false;
+}

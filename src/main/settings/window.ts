@@ -14,6 +14,7 @@
 
 import { join } from 'node:path';
 import { app, BrowserWindow } from 'electron';
+import type { SettingsOpenSection } from '@shared/ipc';
 import { applyTrustedWindowPolicy } from '../security/trusted-window';
 import { appLifecycleState } from '../lifecycle';
 import { followChromeHue, schemeArgsNow, windowBackgroundNow } from './chrome';
@@ -35,7 +36,17 @@ export function isSettingsWindow(win: BrowserWindow | null): boolean {
  * src/renderer/settings/SettingsApp.tsx, which takes only an id already on
  * its rail, and keeps the hash in step with the rail after that.
  */
-export type SettingsSectionLink = 'phone';
+export type SettingsSectionLink = SettingsOpenSection;
+
+/**
+ * A section a window's press named (Phase 379's fix round, lens C: the setup
+ * sheet's Open Launch defaults), or undefined: only the closed words of
+ * {@link SettingsOpenSection}, compared exactly, so nothing a window sends is
+ * ever loaded as a fragment it did not choose from that list.
+ */
+export function settingsSectionOf(raw: unknown): SettingsSectionLink | undefined {
+  return raw === 'phone' || raw === 'launch-defaults' ? raw : undefined;
+}
 
 /**
  * Open the Settings window, or focus the existing one (single instance).

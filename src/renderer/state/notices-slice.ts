@@ -5,6 +5,12 @@
  * in ./subscriptions with the event handlers that receive those notices,
  * because a sentence and the channel it arrives on belong to one owner.
  * This slice owns only the queue and its two verbs.
+ *
+ * PHASE 379 (build/p379/SPEC.md D28) gave a toast a second way to carry a
+ * press: `actions`, at most two, drawn in order after `action`. An
+ * Orchestrator Mac's join notice carries `Send keys` and `Remove` on it. The
+ * one `action` every toast before it used stays exactly as it was, read and
+ * drawn the same way, so no notice that does not ask for `actions` changes.
  */
 
 import type { StateCreator } from 'zustand';
@@ -12,12 +18,27 @@ import type { AppState } from './app-state';
 
 export type ToastKind = 'info' | 'success' | 'error';
 
+/** One press a toast offers. Running it dismisses the toast. */
+export interface ToastAction {
+  label: string;
+  run: () => void;
+}
+
+/** The most presses `actions` may carry: two buttons beside the text, no more (D28). */
+export const TOAST_ACTIONS_MAX = 2;
+
 export interface Toast {
   id: number;
   kind: ToastKind;
   text: string;
   sticky?: boolean;
-  action?: { label: string; run: () => void };
+  action?: ToastAction;
+  /**
+   * Phase 379 (D28): two presses, drawn after `action` in this order. Beyond
+   * {@link TOAST_ACTIONS_MAX} the rest are not drawn: a toast has room for
+   * two buttons beside its text.
+   */
+  actions?: readonly ToastAction[];
 }
 
 export interface NoticesSlice {

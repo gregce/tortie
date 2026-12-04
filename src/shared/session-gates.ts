@@ -32,9 +32,12 @@
  * `conformance:manager` holds it: G1 drives it, G2 drives the End partition
  * against main's `endRefusal` and requires the exact difference, T24 refuses a
  * re-export from resume.ts or a second `sessionActionGates`, T25 reads that
- * the phone asks both. It imports `./types` and nothing else.
+ * the phone asks both. It imports `./types` and, since Phase 379, the one
+ * shared-session predicate of `./shared-projects` (D36: a `share:` session is
+ * offered no verb), and nothing else.
  */
 
+import { isSharedSessionId } from './shared-projects';
 import type { Session, SessionStatus } from './types';
 
 /**
@@ -263,6 +266,11 @@ export interface SessionActionGates {
  * AN `unknown` ROW GAINS NOTHING THAT ACTS, EVER. It is a session the server
  * did not answer for, and acting on a session that may be alive is how a second
  * agent lands on one conversation (Phase 67).
+ *
+ * NOR DOES A SHARED ROW (Phase 379, build/p379/SPEC.md D36). A session whose id
+ * begins `share:` runs on another Mac and only that Mac's own verbs reach it,
+ * so every verb here answers false before the composition; its status facts
+ * stay true, so a surface still sorts and draws it.
  */
 export function sessionActionGates(
   session: Session,
@@ -276,6 +284,33 @@ export function sessionActionGates(
     status === 'running' || status === 'idle' || status === 'needs_input';
   const machine = session.machine;
   const remote = machine !== undefined;
+  // PHASE 379 (build/p379/SPEC.md D36). A session on a Mac this one JOINED, or
+  // on his Mac a second Mac's session read back through the way back: its id
+  // begins `share:`, it has no row in this Mac's manifest, and main refuses
+  // every lifecycle verb on it with SESSION_NOT_FOUND (build/p378/SPEC.md D32).
+  // So every verb is false and only the five facts about its status are told.
+  // This return comes BEFORE the composition below on purpose and touches none
+  // of it: `canEnd: live,` is the line ablation:p293 anchors on and
+  // conformance:manager drives, for every row that is this Mac's to act on.
+  if (isSharedSessionId(session.id)) {
+    return {
+      unknown,
+      removed,
+      ended,
+      live,
+      remote,
+      canRename: false,
+      offersRestore: false,
+      canRestoreNow: false,
+      canRestorePastNow: false,
+      offersRestart: false,
+      offersBare: false,
+      offersResumeInPlace: false,
+      canEnd: false,
+      showsRemove: false,
+      canRemove: false
+    };
+  }
   // A row that may be acted on at all. Every acting field below starts here.
   const acts = !unknown && !removed;
   // Phase 72. A row on another machine reads ONE fact, which main sets only

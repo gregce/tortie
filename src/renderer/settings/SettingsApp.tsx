@@ -281,7 +281,7 @@ export function SettingsApp(): React.JSX.Element {
         {section === 'arch' ? <ArchSection /> : null}
         {section === 'phone' ? <PhoneSection /> : null}
         {section === 'shared-projects' ? (
-          <SharedProjectsSection onOpenPhone={() => setSection('phone')} />
+          <SharedProjectsSection onOpenPhone={() => setSection('phone')} onOpenLaunchDefaults={() => setSection('launch-defaults')} />
         ) : null}
       </main>
     </div>

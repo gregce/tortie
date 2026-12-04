@@ -1,0 +1,3320 @@
+{
+ "note": "probe:p379 grader fixtures (build/p379/probe-p379.mjs --grader-self-test): made-up readings, one honest per arm, one broken per clause that reddens that clause alone, one UNREADABLE per arm. Every path and name is invented. The probe review of 2026-12-03 re-aimed two broken readings and added 44 of its own, each marked `review`.",
+ "readings": 187,
+ "honest": {
+  "PA": {
+   "paired": true,
+   "ids": {
+    "std": "s-std",
+    "rec": "s-rec",
+    "shell": "s-shell",
+    "two": "s-two"
+   },
+   "hellos": {
+    "std": true,
+    "two": true,
+    "rec": true
+   },
+   "orchestratorBridge": false,
+   "reads": {
+    "blocked": {
+     "status": 200,
+     "body": "{\"rows\":[],\"others\":[{\"sessionId\":\"s-std\",\"name\":\"p379-std\",\"statusDot\":\"idle\",\"ageText\":\"1m\"},{\"sessionId\":\"s-rec\",\"name\":\"p379-rec\",\"statusDot\":\"idle\",\"ageText\":\"1m\"}],\"emptyLine\":\"Nothing needs you.\"}"
+    },
+    "sessions": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\"},\"groups\":[{\"id\":\"g1\",\"label\":\"p1\"}],\"rows\":[{\"sessionId\":\"s-std\",\"name\":\"p379-std\",\"statusDot\":\"idle\",\"ageText\":\"1m\"},{\"sessionId\":\"s-shell\",\"name\":\"p379-shell\",\"statusDot\":\"idle\",\"ageText\":\"1m\"}]}"
+    },
+    "sessions all": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\"},\"groups\":[{\"id\":\"g1\",\"label\":\"p1\"},{\"id\":\"g2\",\"label\":\"p2\"}],\"rows\":[{\"sessionId\":\"s-std\",\"name\":\"p379-std\",\"statusDot\":\"idle\",\"ageText\":\"1m\"},{\"sessionId\":\"s-two\",\"name\":\"p379-two\",\"statusDot\":\"idle\",\"ageText\":\"1m\"}]}"
+    },
+    "sessions agent=claude": {
+     "status": 200,
+     "body": "{\"asked\":{\"show\":\"all\",\"group\":\"project\",\"sort\":\"recent\",\"agent\":[\"claude\"]},\"groups\":[{\"id\":\"g1\",\"label\":\"p1\"}],\"rows\":[{\"sessionId\":\"s-std\",\"name\":\"p379-std\",\"statusDot\":\"idle\",\"ageText\":\"1m\"}]}"
+    },
+    "session shell": {
+     "status": 200,
+     "body": "{\"session\":{\"sessionId\":\"s-shell\",\"name\":\"p379-shell\",\"at\":1800000000000},\"reply\":null}"
+    }
+   },
+   "screen": {
+    "status": 200,
+    "rows": [
+     "p379 $"
+    ],
+    "capture": [
+     "p379 $"
+    ]
+   },
+   "keys": {
+    "status": 200,
+    "outcome": "done",
+    "body": "{\"verb\":\"keys\",\"write\":\"1111111111111111aaaaaaaaaaaaaaaa\",\"outcome\":\"done\"}",
+    "write": "1111111111111111aaaaaaaaaaaaaaaa",
+    "captureHas": true
+   },
+   "unknown": {
+    "GET /v1/session unknown": {
+     "status": 404,
+     "body": ""
+    },
+    "GET /v1/screen unknown": {
+     "status": 404,
+     "body": ""
+    },
+    "POST /v1/choose unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"choose\",\"write\":\"1111111111111111aaaaaaaaaaaaaaaa\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/say unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"say\",\"write\":\"1111111111111111aaaaaaaaaaaaaaaa\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/keys unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"keys\",\"write\":\"1111111111111111aaaaaaaaaaaaaaaa\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    },
+    "POST /v1/paste unknown": {
+     "status": 200,
+     "body": "{\"verb\":\"paste\",\"write\":\"1111111111111111aaaaaaaaaaaaaaaa\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+    }
+   },
+   "sessionsShare": {
+    "joined": "allowed",
+    "certKey": true,
+    "reads": {
+     "sessions": {
+      "status": 200,
+      "body": "{\"level\":\"read\",\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\"},\"groups\":[{\"id\":\"g1\",\"label\":\"p1\"}],\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p379-rec\",\"statusDot\":\"idle\",\"ageText\":\"1m\"},{\"sessionId\":\"s-std\",\"name\":\"p379-std\",\"statusDot\":\"idle\",\"ageText\":\"1m\"}]}"
+     },
+     "session std": {
+      "status": 200,
+      "body": "{\"level\":\"read\",\"session\":{\"sessionId\":\"s-std\",\"name\":\"p379-std\",\"at\":1800000000000},\"reply\":null}"
+     }
+    },
+    "keysAtRead": {
+     "status": 404,
+     "body": ""
+    },
+    "recorderBytes": 0,
+    "names": [
+     "p379-rec",
+     "p379-std"
+    ]
+   },
+   "manifest": {
+    "read": true,
+    "version": 20,
+    "minimum": 13,
+    "table": false,
+    "sessions": [
+     {
+      "id": "s-rec",
+      "sha": "r1"
+     },
+     {
+      "id": "s-shell",
+      "sha": "r2"
+     },
+     {
+      "id": "s-std",
+      "sha": "r3"
+     },
+     {
+      "id": "s-two",
+      "sha": "r4"
+     }
+    ]
+   }
+  },
+  "H0": {
+   "presses": 0,
+   "atLaunch": {
+    "confirmState": "confirmed",
+    "state": "listening"
+   },
+   "reads": "$PA.reads",
+   "unknown": "$PA.unknown",
+   "screen": {
+    "status": 200,
+    "rows": [
+     "p379 $"
+    ],
+    "capture": [
+     "p379 $"
+    ]
+   },
+   "keys": {
+    "status": 200,
+    "outcome": "done",
+    "body": "{\"verb\":\"keys\",\"write\":\"2222222222222222bbbbbbbbbbbbbbbb\",\"outcome\":\"done\"}",
+    "write": "2222222222222222bbbbbbbbbbbbbbbb",
+    "captureHas": true
+   },
+   "sessionsShare": {
+    "reads": "$PA.sessionsShare.reads",
+    "keysAtRead": {
+     "status": 404,
+     "body": ""
+    },
+    "recorderBytes": 0,
+    "names": [
+     "p379-rec",
+     "p379-std"
+    ]
+   },
+   "manifest": {
+    "read": true,
+    "version": 21,
+    "minimum": 13,
+    "table": true,
+    "sessions": [
+     {
+      "id": "s-rec",
+      "sha": "r1"
+     },
+     {
+      "id": "s-shell",
+      "sha": "r2"
+     },
+     {
+      "id": "s-std",
+      "sha": "r3"
+     },
+     {
+      "id": "s-two",
+      "sha": "r4"
+     }
+    ]
+   },
+   "parent": {
+    "orchestratorBridge": false,
+    "reads": "$PA.reads",
+    "unknown": "$PA.unknown",
+    "keys": {
+     "body": "$PA.keys.body",
+     "write": "$PA.keys.write"
+    },
+    "sessionsShare": "$PA.sessionsShare",
+    "manifest": "$PA.manifest"
+   }
+  },
+  "OS": {
+   "menuItem": true,
+   "modes": [
+    "orchestrator",
+    "sessions"
+   ],
+   "modeOn": "orchestrator",
+   "expectLine": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1) and use its shared folder.",
+   "line": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1) and use its shared folder.",
+   "after": {
+    "copy": true,
+    "done": true,
+    "words": 41
+   },
+   "returnMadeLink": false,
+   "confirmCounterLive": true,
+   "link": {
+    "ok": true,
+    "why": "",
+    "keys": [
+     "v",
+     "h",
+     "p",
+     "fp",
+     "dk",
+     "dx",
+     "ps",
+     "n",
+     "m",
+     "e"
+    ],
+    "mode": "o",
+    "host": "p379-owner.tail00000.ts.net",
+    "port": 10000,
+    "name": "p1",
+    "from": "p379-owner",
+    "end": 1796212800000,
+    "fpIsDoor": true,
+    "sha": "made-up"
+   },
+   "folderRow": "made",
+   "inviteRoutes": [
+    "answer",
+    "blocked",
+    "hold",
+    "propose",
+    "pull",
+    "screen",
+    "scrollback",
+    "session",
+    "sessions",
+    "turns"
+   ],
+   "door": {
+    "before": {
+     "confirmState": "confirmed",
+     "state": "listening",
+     "hash": "h1"
+    },
+    "after": {
+     "confirmState": "confirmed",
+     "state": "listening",
+     "hash": "h2"
+    },
+    "recordMoved": true
+   },
+   "hub": {
+    "bare": true,
+    "tip": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "count": 2
+   },
+   "folder": {
+    "gitignore": "*\n",
+    "markerNamesShare": true
+   },
+   "repo": {
+    "before": {
+     "status": "",
+     "refs": "refs/heads/main 1234\n",
+     "stash": "",
+     "index": "i1",
+     "exclude": "e1",
+     "config": "c1",
+     "worktrees": "worktree /Users/someone/p1\n"
+    },
+    "after": {
+     "status": "",
+     "refs": "refs/heads/main 1234\n",
+     "stash": "",
+     "index": "i1",
+     "exclude": "e1",
+     "config": "c1",
+     "worktrees": "worktree /Users/someone/p1\n"
+    }
+   }
+  },
+  "OJ": {
+   "cold": {
+    "emitted": true,
+    "readyAtEmit": false,
+    "prevented": true,
+    "sheet": {
+     "project": true,
+     "from": true,
+     "youGet": true,
+     "youGive": true,
+     "into": true,
+     "claudeOnly": true,
+     "join": true,
+     "words": 28
+    },
+    "projects": 0,
+    "sessions": 0
+   },
+   "warm": {
+    "emitted": true,
+    "prevented": true,
+    "sheet": {
+     "project": true,
+     "from": true,
+     "youGet": true,
+     "youGive": true,
+     "into": true,
+     "claudeOnly": true,
+     "join": true,
+     "words": 28
+    }
+   },
+   "relayConns": 0,
+   "dnsQuestions": 0,
+   "net": {
+    "toDoor": 0,
+    "tsLookups": 0,
+    "requests": 0
+   },
+   "hooksLive": true,
+   "returnPress": {
+    "joinCalls": 0,
+    "sheetOpen": true,
+    "relayConns": 0
+   },
+   "moments": [
+    {
+     "rows": {
+      "joined": "done",
+      "folder": "running",
+      "remote": "next",
+      "code": "next",
+      "keys": "next",
+      "claude": "done"
+     },
+     "cacheFiles": 0,
+     "cloned": false,
+     "headIsServed": false,
+     "agrees": true
+    },
+    {
+     "rows": {
+      "joined": "done",
+      "folder": "done",
+      "remote": "done",
+      "code": "running",
+      "keys": "running",
+      "claude": "done"
+     },
+     "cacheFiles": 4,
+     "cloned": false,
+     "headIsServed": false,
+     "agrees": true
+    },
+    {
+     "rows": {
+      "joined": "done",
+      "folder": "done",
+      "remote": "done",
+      "code": "done",
+      "keys": "running",
+      "claude": "done"
+     },
+     "cacheFiles": 4,
+     "cloned": true,
+     "headIsServed": true,
+     "agrees": true
+    }
+   ],
+   "done": {
+    "joined": "done",
+    "folder": "done",
+    "remote": "done",
+    "code": "done",
+    "keys": "running",
+    "claude": "done"
+   },
+   "clone": {
+    "headIsServed": true,
+    "originIsShared": true
+   },
+   "presses": {
+    "join": 1,
+    "start": 0,
+    "acceptRules": 0,
+    "acceptKeys": 0,
+    "give": 0
+   },
+   "ipcLive": true
+  },
+  "KS": {
+   "offered": true,
+   "chosen": 3,
+   "notice": {
+    "matches": true,
+    "actions": [
+     "Send keys",
+     "Remove"
+    ],
+    "words": 4
+   },
+   "sent": {
+    "matches": true
+   },
+   "keysRow": {
+    "state": "done",
+    "matches": true
+   }
+  },
+  "ST": {
+   "ready": {
+    "face": "ready",
+    "line": true,
+    "startDefault": false,
+    "words": 33
+   },
+   "pressedStart": true,
+   "made": {
+    "count": 1,
+    "name": "orchestrator",
+    "inClone": true
+   },
+   "standin": {
+    "argv": [
+     "--settings",
+     "/Users/someone/p379/joiner-profile/gmux/hooks/claude/s-orch.json",
+     "--session-id",
+     "01234567-89ab-4cde-8f01-23456789abcd",
+     "--dangerously-skip-permissions"
+    ],
+    "envNames": [
+     "GMUX_MANAGED",
+     "GMUX_SESSION_ID",
+     "HOME",
+     "P379A_API_KEY",
+     "P379B_TOKEN",
+     "P379C_SECRET",
+     "PATH",
+     "SHELL"
+    ],
+    "inClone": true,
+    "launchPid": 4242,
+    "runnerPid": 4242,
+    "values": 3,
+    "envRead": true
+   },
+   "presses": {
+    "join": 1,
+    "start": 1,
+    "acceptRules": 0,
+    "acceptKeys": 0,
+    "give": 0
+   }
+  },
+  "SEC": {
+   "canaries": 3,
+   "files": {
+    "searched": 900,
+    "hits": [],
+    "roots": 4,
+    "controls": 4,
+    "skipped": 0,
+    "excluded": 5
+   },
+   "logs": {
+    "read": 2,
+    "hits": 0
+   },
+   "manifests": {
+    "read": 2,
+    "sidecars": 3,
+    "hits": 0
+   },
+   "ps": {
+    "processes": 40,
+    "commandHits": 0,
+    "envOutside": 0,
+    "envInside": 2,
+    "controls": 12
+   },
+   "ipc": {
+    "owner": {
+     "whole": true,
+     "hits": 0,
+     "answers": 120
+    },
+    "joiner": {
+     "whole": true,
+     "hits": 0,
+     "answers": 80
+    }
+   },
+   "tmux": {
+    "read": true,
+    "globalRead": true,
+    "sessionRead": true,
+    "environment": 0,
+    "messages": 0,
+    "lines": 1001,
+    "atCreate": {
+     "read": true,
+     "control": true,
+     "hits": 0,
+     "lines": 37
+    }
+   },
+   "dump": {
+    "read": true,
+    "made": true,
+    "hits": 0,
+    "control": true,
+    "bytes": 123456
+   },
+   "sealed": {
+    "owner": {
+     "opened": true,
+     "plainAtRest": false,
+     "canaries": 3,
+     "keysRead": true
+    },
+    "joiner": {
+     "opened": true,
+     "files": 1,
+     "canaries": 3
+    }
+   }
+  },
+  "TT": {
+   "owner": {
+    "section": true,
+    "rows": [
+     "orchestrator"
+    ],
+    "phases": true,
+    "words": 8,
+    "dock": true
+   },
+   "joiner": {
+    "section": true,
+    "header": "p379-owner",
+    "rows": [
+     "p379-std",
+     "p379-rec"
+    ],
+    "phases": true,
+    "words": 9,
+    "dock": true
+   }
+  },
+  "TK": {
+   "joiner": {
+    "code": 0,
+    "out": "555 is yours"
+   },
+   "owner": {
+    "code": 1,
+    "out": "(held line, label hashed)",
+    "heldByJoiner": true
+   },
+   "rows": {
+    "owner": true,
+    "joiner": true,
+    "ms": 3000
+   },
+   "hub": {
+    "holder": "0a0a0a0a0a0a",
+    "joiner": "0a0a0a0a0a0a",
+    "owner": "0b0b0b0b0b0b"
+   }
+  },
+  "RC": {
+   "rounds": 200,
+   "oneDone": 200,
+   "bothDone": 0,
+   "noneDone": 0,
+   "hub": {
+    "held": 200,
+    "agrees": 200,
+    "joiner": "0a0a0a0a0a0a",
+    "owner": "0b0b0b0b0b0b",
+    "byMac": {
+     "joiner": 22,
+     "owner": 178,
+     "other": 0
+    },
+    "commits": 200
+   }
+  },
+  "CU": {
+   "cut": true,
+   "commits": 50,
+   "equal": true,
+   "files": 260,
+   "refusedDuringCut": 3,
+   "behindAtRestore": true
+  },
+  "RL": {
+   "beforeAccept": "old",
+   "notice": {
+    "matches": true,
+    "actions": [
+     "Review"
+    ]
+   },
+   "sheet": {
+    "file": true
+   },
+   "accepted": true,
+   "afterAccept": "new",
+   "again": true
+  },
+  "WB": {
+   "listed": true,
+   "screens": {
+    "idle": {
+     "owner": [
+      "p379 idle",
+      "> "
+     ],
+     "joiner": [
+      "p379 idle",
+      "> "
+     ],
+     "from": "$3"
+    },
+    "ask": {
+     "owner": [
+      "p379 ask",
+      "> "
+     ],
+     "joiner": [
+      "p379 ask",
+      "> "
+     ],
+     "from": "$3"
+    },
+    "alt": {
+     "owner": [
+      "p379 alt",
+      "> "
+     ],
+     "joiner": [
+      "p379 alt",
+      "> "
+     ],
+     "from": "$3"
+    },
+    "again": {
+     "owner": [
+      "p379 again",
+      "> "
+     ],
+     "joiner": [
+      "p379 again",
+      "> "
+     ],
+     "from": "$3"
+    },
+    "rows": {
+     "owner": [
+      "p379 rows",
+      "> "
+     ],
+     "joiner": [
+      "p379 rows",
+      "> "
+     ],
+     "from": "$3"
+    }
+   },
+   "focused": true,
+   "atRead": {
+    "asks": 0,
+    "bytes": 0,
+    "strip": true,
+    "live": true,
+    "logRead": true
+   },
+   "raise": {
+    "lineOk": true,
+    "allowed": true
+   },
+   "typed": {
+    "ready": {
+     "statusBeforeTurn": "needs_input",
+     "joinerIdle": true,
+     "asking": false,
+     "notAsking": true
+    },
+    "landed": true
+   }
+  },
+  "WL": {
+   "parent": {
+    "read": true,
+    "listening": [
+     "127.0.0.1:50001",
+     "127.0.0.1:50101",
+     "127.0.0.1:50102"
+    ],
+    "instruments": [
+     50101,
+     50102
+    ]
+   },
+   "head": {
+    "read": true,
+    "listening": [
+     "127.0.0.1:50001",
+     "127.0.0.1:50201",
+     "127.0.0.1:50202"
+    ],
+    "instruments": [
+     50201,
+     50202
+    ]
+   },
+   "tailscale": {
+    "joinerCalls": 0,
+    "real": 0
+   }
+  },
+  "DL": {
+   "samples": [
+    110,
+    120,
+    90,
+    300,
+    140,
+    100,
+    95,
+    130,
+    125,
+    115,
+    105,
+    160,
+    150,
+    135,
+    145,
+    98,
+    102,
+    112,
+    118,
+    122
+   ],
+   "middle": 117,
+   "slowest": 300,
+   "path": "loopback"
+  },
+  "WR": {
+   "before": {
+    "moves": 5,
+    "refreshes": 5,
+    "perMove": 1
+   },
+   "after": {
+    "moves": 5,
+    "refreshes": 0,
+    "perMove": 0
+   }
+  },
+  "RM": {
+   "removed": true,
+   "macsAfter": 0,
+   "keepsNotice": true,
+   "holdRefused": true,
+   "strip": "p379-owner is not answering. Takes and notes wait.",
+   "command": {
+    "out": "not answered: p379-owner is not answering. Takes and notes wait.",
+    "code": 2,
+    "ms": 15000
+   },
+   "sectionGone": true,
+   "dock": true
+  },
+  "PH": {
+   "h0": "$H0.reads",
+   "points": [
+    {
+     "at": "OS",
+     "reads": "$H0.reads"
+    },
+    {
+     "at": "OJ",
+     "reads": "$H0.reads"
+    },
+    {
+     "at": "WB",
+     "reads": "$H0.reads"
+    },
+    {
+     "at": "RM",
+     "reads": "$H0.reads"
+    }
+   ]
+  },
+  "RUN": {
+   "tailscalePreflights": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "dnsPreflights": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "agentsHeld": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "resolved": true,
+   "hiddenUnresolved": true,
+   "manifest": {
+    "read": true,
+    "rows": 5,
+    "outside": [],
+    "why": null
+   },
+   "realTailscale": 0,
+   "forbidden": 0,
+   "standinLeft": 0,
+   "agentsLeft": 0,
+   "runLeft": 0,
+   "electronsLeft": 0,
+   "serversOpen": 0,
+   "childrenLeft": 0,
+   "socketsRead": true,
+   "socketsGone": true,
+   "census": [
+    "no change",
+    "no change"
+   ],
+   "history": {
+    "before": "1000 1700000000|200 1700000000",
+    "after": "1000 1700000000|200 1700000000",
+    "quiet": null
+   },
+   "protocolRead": true,
+   "protocolCalls": 0,
+   "spawnLeaks": 0
+  },
+  "IL": {
+   "windows": {
+    "none": {
+     "start": 1,
+     "max": 1,
+     "min": 1,
+     "changes": 0,
+     "ms": 26000,
+     "phoneLeft": 3
+    },
+    "wayback": {
+     "start": 1,
+     "max": 1,
+     "min": 1,
+     "changes": 0,
+     "ms": 26000,
+     "phoneLeft": 3
+    },
+    "one": {
+     "start": 2,
+     "max": 2,
+     "min": 1,
+     "changes": 4,
+     "ms": 26000,
+     "phoneLeft": 2
+    }
+   },
+   "live": {
+    "found": {
+     "wayback": true,
+     "ownLocal": true,
+     "hisOnJoiner": true,
+     "orchestrator": true
+    },
+    "noneOwner": true,
+    "noneJoiner": true,
+    "wayback": true,
+    "waybackRows": true,
+    "oneOwner": true,
+    "oneJoiner": true,
+    "oneRows": true,
+    "noneWaybackDrawn": 0,
+    "noneHisDrawn": 0,
+    "oneWaybackDrawn": 0
+   },
+   "relay": {
+    "lines": 5,
+    "held": 5,
+    "heldAfterHalfClose": 2,
+    "doorOpenAtEnd": 2
+   }
+  }
+ },
+ "broken": [
+  {
+   "arm": "PA",
+   "name": "the phone never paired",
+   "expect": "fail",
+   "mustFail": [
+    "the phone paired with the parent"
+   ],
+   "ops": [
+    {
+     "set": "paired",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "one read answered 500",
+   "expect": "fail",
+   "mustFail": [
+    "every read of the phone's answered 200"
+   ],
+   "ops": [
+    {
+     "set": "reads.blocked.status",
+     "value": 500
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the door's screen is not tmux's",
+   "expect": "fail",
+   "mustFail": [
+    "the shell's screen is what tmux holds"
+   ],
+   "ops": [
+    {
+     "set": "screen.capture",
+     "value": [
+      "something else"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the keys never reached the shell's pane",
+   "expect": "fail",
+   "mustFail": [
+    "the phone's keys landed in the shell"
+   ],
+   "ops": [
+    {
+     "set": "keys.captureHas",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the recorder never said ready",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-ins said hello and the recorder its ready line"
+   ],
+   "ops": [
+    {
+     "set": "hellos.rec",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the Sessions joiner listed one session",
+   "expect": "fail",
+   "mustFail": [
+    "the Sessions joiner joined by the parent's link and listed its folder's two Claude Code sessions"
+   ],
+   "ops": [
+    {
+     "set": "sessionsShare.names",
+     "value": [
+      "p379-rec"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the Sessions joiner typed three bytes at Read",
+   "expect": "fail",
+   "mustFail": [
+    "the Sessions joiner's keys at Read were not served and the recorder read nothing"
+   ],
+   "ops": [
+    {
+     "set": "sessionsShare.recorderBytes",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the parent wrote a manifest at 21",
+   "expect": "fail",
+   "mustFail": [
+    "the manifest read at version 20 with every session of the world"
+   ],
+   "ops": [
+    {
+     "set": "manifest.version",
+     "value": 21
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the launch drew the Orchestrator bridge, so it is not the parent",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "orchestratorBridge",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "a press was needed",
+   "expect": "fail",
+   "mustFail": [
+    "the door reads confirmed and listens with no press"
+   ],
+   "ops": [
+    {
+     "set": "presses",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "a session renamed in the phone’s list",
+   "expect": "fail",
+   "mustFail": [
+    "the phone's reads equal the parent's but the named clock fields"
+   ],
+   "ops": [
+    {
+     "set": "reads.sessions.body",
+     "value": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\"},\"groups\":[{\"id\":\"g1\",\"label\":\"p1\"}],\"rows\":[{\"sessionId\":\"s-std\",\"name\":\"renamed\",\"statusDot\":\"idle\",\"ageText\":\"1m\"},{\"sessionId\":\"s-shell\",\"name\":\"p379-shell\",\"statusDot\":\"idle\",\"ageText\":\"1m\"}]}"
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "an unknown id answered another body",
+   "expect": "fail",
+   "mustFail": [
+    "an id nobody has: every answer byte for byte the parent's"
+   ],
+   "ops": [
+    {
+     "set": "unknown.GET /v1/session unknown.body",
+     "value": "{}"
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "the keys never reached the shell's pane",
+   "expect": "fail",
+   "mustFail": [
+    "the phone's keys landed in the shell, answered as at the parent"
+   ],
+   "ops": [
+    {
+     "set": "keys.captureHas",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "the Sessions joiner's page grew a key",
+   "expect": "fail",
+   "mustFail": [
+    "the Sessions joiner's reads equal the parent's but the named clock fields, key for key"
+   ],
+   "ops": [
+    {
+     "set": "sessionsShare.reads.session std.body",
+     "value": "{\"level\":\"read\",\"session\":{\"sessionId\":\"s-std\",\"name\":\"p379-std\",\"at\":1800000000000,\"extra\":1},\"reply\":null}"
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "the Sessions joiner's keys at Read answered 200",
+   "expect": "fail",
+   "mustFail": [
+    "the Sessions joiner's keys at Read answered byte for byte as at the parent, and nothing typed"
+   ],
+   "ops": [
+    {
+     "set": "sessionsShare.keysAtRead.body",
+     "value": "{\"outcome\":\"done\"}"
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "the manifest stayed at 20",
+   "expect": "fail",
+   "mustFail": [
+    "the manifest is at 21 with its minimum 13 and the shared projects table, every parent session kept with its name, agent and argv"
+   ],
+   "ops": [
+    {
+     "set": "manifest.version",
+     "value": 20
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "a phone's answer carries a level at both builds",
+   "expect": "fail",
+   "mustFail": [
+    "no answer to the phone carries a level"
+   ],
+   "ops": [
+    {
+     "set": "reads.blocked.body",
+     "value": "{\"level\":\"read\",\"rows\":[],\"others\":[]}"
+    },
+    {
+     "set": "parent.reads.blocked.body",
+     "value": "{\"level\":\"read\",\"rows\":[],\"others\":[]}"
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "the parent's answers were never recorded",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "parent"
+    }
+   ]
+  },
+  {
+   "arm": "OS",
+   "name": "Mode stayed on Sessions",
+   "expect": "fail",
+   "mustFail": [
+    "Share Project… opens the sheet, and Mode offers Sessions and Orchestrator"
+   ],
+   "ops": [
+    {
+     "set": "modeOn",
+     "value": "sessions"
+    }
+   ]
+  },
+  {
+   "arm": "OS",
+   "name": "the sheet drew the Sessions line",
+   "expect": "fail",
+   "mustFail": [
+    "the sheet draws D13's Orchestrator line: the folder, the minute and the shared folder"
+   ],
+   "ops": [
+    {
+     "set": "line",
+     "value": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1)."
+    }
+   ]
+  },
+  {
+   "arm": "OS",
+   "name": "the sheet drew 46 words",
+   "expect": "fail",
+   "mustFail": [
+    "after the press the sheet holds its words, no more than the brief's"
+   ],
+   "ops": [
+    {
+     "set": "after.words",
+     "value": 46
+    }
+   ]
+  },
+  {
+   "arm": "OS",
+   "name": "Return made a link",
+   "expect": "fail",
+   "mustFail": [
+    "Make link is not the default: Return made no link"
+   ],
+   "ops": [
+    {
+     "set": "returnMadeLink",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "OS",
+   "name": "the link has no m",
+   "expect": "fail",
+   "mustFail": [
+    "the link is D18's with m=o after n and before e, for this door, this port and this project"
+   ],
+   "ops": [
+    {
+     "set": "link.mode",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "OS",
+   "name": "the Shared folder row says not made",
+   "expect": "fail",
+   "mustFail": [
+    "the Shared folder row says made"
+   ],
+   "ops": [
+    {
+     "set": "folderRow",
+     "value": "not made"
+    }
+   ]
+  },
+  {
+   "arm": "OS",
+   "name": "the record did not move",
+   "expect": "fail",
+   "mustFail": [
+    "the door still reads confirmed, its hash and the record moved by the invite"
+   ],
+   "ops": [
+    {
+     "set": "door.recordMoved",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "OS",
+   "name": "the invite's routes are the Read list alone",
+   "expect": "fail",
+   "mustFail": [
+    "the invite's stored routes are the Read list and the four peer routes"
+   ],
+   "ops": [
+    {
+     "set": "inviteRoutes",
+     "value": [
+      "blocked",
+      "screen",
+      "scrollback",
+      "session",
+      "sessions",
+      "turns"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "OS",
+   "name": "the hub is not bare",
+   "expect": "fail",
+   "mustFail": [
+    "the hub was made: a bare repository under his profile with a tip"
+   ],
+   "ops": [
+    {
+     "set": "hub.bare",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "OS",
+   "name": "the folder has no .gitignore",
+   "expect": "fail",
+   "mustFail": [
+    "the folder was made: a .gitignore of * and the marker naming this share"
+   ],
+   "ops": [
+    {
+     "set": "folder.gitignore",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "arm": "OS",
+   "name": "the project's refs moved",
+   "expect": "fail",
+   "mustFail": [
+    "the project's status, refs, stash, index, info/exclude, config and worktree list are what they were"
+   ],
+   "ops": [
+    {
+     "set": "repo.after.refs",
+     "value": "refs/heads/main 5678\n"
+    }
+   ]
+  },
+  {
+   "arm": "OS",
+   "name": "no link was read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "link",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "OJ",
+   "name": "the cold sheet drew no You give",
+   "expect": "fail",
+   "mustFail": [
+    "the cold link, emitted before ready, fills the Orchestrator join sheet"
+   ],
+   "ops": [
+    {
+     "set": "cold.sheet.youGive",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "OJ",
+   "name": "the warm sheet drew no Into",
+   "expect": "fail",
+   "mustFail": [
+    "the warm link fills it: Project, From, You get, You give and Into"
+   ],
+   "ops": [
+    {
+     "set": "warm.sheet.into",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "OJ",
+   "name": "a connection before Join",
+   "expect": "fail",
+   "mustFail": [
+    "nothing was sent before Join: no connection, no DNS question, no request"
+   ],
+   "ops": [
+    {
+     "set": "relayConns",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "OJ",
+   "name": "the join sheet drew 31 words",
+   "expect": "fail",
+   "mustFail": [
+    "the join sheet holds no more than the brief's words"
+   ],
+   "ops": [
+    {
+     "set": "warm.sheet.words",
+     "value": 31
+    }
+   ]
+  },
+  {
+   "arm": "OJ",
+   "name": "Return pressed Join",
+   "expect": "fail",
+   "mustFail": [
+    "Join is not the default: Return presses nothing"
+   ],
+   "ops": [
+    {
+     "set": "returnPress.joinCalls",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "OJ",
+   "name": "the Code row said done with no clone on disk",
+   "expect": "fail",
+   "mustFail": [
+    "the setup reached every row Start needs done, each row agreeing with the disk and git at three moments"
+   ],
+   "ops": [
+    {
+     "set": "moments.2.cloned",
+     "value": false
+    },
+    {
+     "set": "moments.2.headIsServed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "OJ",
+   "name": "the clone's origin is another remote",
+   "expect": "fail",
+   "mustFail": [
+    "the clone is the share's code: its HEAD the served repository's and its origin the share's remote"
+   ],
+   "ops": [
+    {
+     "set": "clone.originIsShared",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "OJ",
+   "name": "Start was pressed too",
+   "expect": "fail",
+   "mustFail": [
+    "only Join was pressed"
+   ],
+   "ops": [
+    {
+     "set": "presses.start",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "OJ",
+   "name": "the preload's own controls were not recorded",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "hooksLive",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "KS",
+   "name": "the names were not offered",
+   "expect": "fail",
+   "mustFail": [
+    "the three made-up names were offered and chosen"
+   ],
+   "ops": [
+    {
+     "set": "offered",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "KS",
+   "name": "the notice has Remove alone",
+   "expect": "fail",
+   "mustFail": [
+    "his joined notice names the Mac and the project, with Send keys then Remove"
+   ],
+   "ops": [
+    {
+     "set": "notice.actions",
+     "value": [
+      "Remove"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "KS",
+   "name": "Send keys said nothing",
+   "expect": "fail",
+   "mustFail": [
+    "Send keys said its sentence: the count, the Mac, and that Remove cannot take them back"
+   ],
+   "ops": [
+    {
+     "set": "sent.matches",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "KS",
+   "name": "the Keys row reads another count",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's Keys row reads the count, his Mac and sealed"
+   ],
+   "ops": [
+    {
+     "set": "keysRow.matches",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "KS",
+   "name": "the notice was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "notice",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "ST",
+   "name": "Start is the default",
+   "expect": "fail",
+   "mustFail": [
+    "the ready sheet says Starts without permission prompts., and Start is not the default"
+   ],
+   "ops": [
+    {
+     "set": "ready.startDefault",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "ST",
+   "name": "Start made two sessions",
+   "expect": "fail",
+   "mustFail": [
+    "Start made ONE session, named orchestrator, in the clone’s folder"
+   ],
+   "ops": [
+    {
+     "set": "made.count",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "ST",
+   "name": "the skip flag is not in its argv",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-in's own argv holds the skip flag, in the clone's folder"
+   ],
+   "ops": [
+    {
+     "set": "standin.argv",
+     "value": [
+      "--settings",
+      "/Users/someone/p379/joiner-profile/gmux/hooks/claude/s-orch.json",
+      "--session-id",
+      "01234567-89ab-4cde-8f01-23456789abcd"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "ST",
+   "name": "one canary is not in its environment",
+   "expect": "fail",
+   "mustFail": [
+    "its environment holds every canary, by name and by value"
+   ],
+   "ops": [
+    {
+     "set": "standin.values",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "ST",
+   "name": "Accept was pressed for the keys",
+   "expect": "fail",
+   "mustFail": [
+    "only Join and Start were pressed in all"
+   ],
+   "ops": [
+    {
+     "set": "presses.acceptKeys",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "ST",
+   "name": "the stand-in's environment was not read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "standin.envRead",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "a file under the joiner profile holds one",
+   "expect": "fail",
+   "mustFail": [
+    "no file under either profile or HOME holds one, but the dotfiles they were planted in"
+   ],
+   "ops": [
+    {
+     "push": "files.hits",
+     "value": "/joiner-profile/logs/x"
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "app.log holds one",
+   "expect": "fail",
+   "mustFail": [
+    "neither log, manifest nor WAL holds one"
+   ],
+   "ops": [
+    {
+     "set": "logs.hits",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "an argv holds one",
+   "expect": "fail",
+   "mustFail": [
+    "no process of the run carries one in its arguments"
+   ],
+   "ops": [
+    {
+     "set": "ps.commandHits",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "the joiner app’s environment holds one",
+   "expect": "fail",
+   "mustFail": [
+    "no joiner process but the stand-in session's carries one in its environment"
+   ],
+   "ops": [
+    {
+     "set": "ps.envOutside",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "an invoke answer holds one",
+   "expect": "fail",
+   "mustFail": [
+    "no invoke answer of either main carries one"
+   ],
+   "ops": [
+    {
+     "set": "ipc.joiner.hits",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "tmux's message log holds one",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's tmux holds none in its session or global environment, or its message log"
+   ],
+   "ops": [
+    {
+     "set": "tmux.messages",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "the crash dump holds one",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's crash dump holds none"
+   ],
+   "ops": [
+    {
+     "set": "dump.hits",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "his release holds a canary in the clear",
+   "expect": "fail",
+   "mustFail": [
+    "his sealed release and the joiner's sealed slot each hold every canary, opened in their own mains"
+   ],
+   "ops": [
+    {
+     "set": "sealed.owner.plainAtRest",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "SEC",
+   "name": "the file search found its control in three roots",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "files.controls",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "arm": "TT",
+   "name": "his dock lists nothing of the joiner's",
+   "expect": "fail",
+   "mustFail": [
+    "his dock: the joiner's section lists orchestrator"
+   ],
+   "ops": [
+    {
+     "set": "owner.rows",
+     "value": []
+    }
+   ]
+  },
+  {
+   "arm": "TT",
+   "name": "his dock has no Phases section",
+   "expect": "fail",
+   "mustFail": [
+    "his dock: a Phases section"
+   ],
+   "ops": [
+    {
+     "set": "owner.phases",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "TT",
+   "name": "the joiner's section is headed by another name",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's dock: his section, headed by his Mac, lists his two Claude Code sessions"
+   ],
+   "ops": [
+    {
+     "set": "joiner.header",
+     "value": "someone else"
+    }
+   ]
+  },
+  {
+   "arm": "TT",
+   "name": "the joiner's dock has no Phases section",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's dock: a Phases section"
+   ],
+   "ops": [
+    {
+     "set": "joiner.phases",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "TT",
+   "name": "his section draws 21 words",
+   "expect": "fail",
+   "mustFail": [
+    "each section holds no more words than the brief’s"
+   ],
+   "ops": [
+    {
+     "set": "owner.words",
+     "value": 21
+    }
+   ]
+  },
+  {
+   "arm": "TT",
+   "name": "his dock was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "owner",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "TK",
+   "name": "the joiner's take was refused",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's command took 555"
+   ],
+   "ops": [
+    {
+     "set": "joiner.code",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "TK",
+   "name": "his refusal named another holder",
+   "expect": "fail",
+   "mustFail": [
+    "his command was refused, held by the joiner's label since HH:MMZ"
+   ],
+   "ops": [
+    {
+     "set": "owner.heldByJoiner",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "TK",
+   "name": "the docks showed 555 after 20 s",
+   "expect": "fail",
+   "mustFail": [
+    "both Phases sections show 555 within one hold"
+   ],
+   "ops": [
+    {
+     "set": "rows.ms",
+     "value": 20000
+    }
+   ]
+  },
+  {
+   "arm": "TK",
+   "name": "the joiner’s Tortie answered as not running",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "joiner.out",
+     "value": "not answered: Tortie is not running on this Mac."
+    }
+   ]
+  },
+  {
+   "arm": "RC",
+   "name": "199 rounds ran",
+   "expect": "fail",
+   "mustFail": [
+    "200 rounds ran"
+   ],
+   "ops": [
+    {
+     "set": "rounds",
+     "value": 199
+    }
+   ]
+  },
+  {
+   "arm": "RC",
+   "name": "one round took the key twice",
+   "expect": "fail",
+   "mustFail": [
+    "exactly one done each round"
+   ],
+   "ops": [
+    {
+     "set": "bothDone",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RC",
+   "name": "no round ran",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "rounds",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "CU",
+   "name": "his Mac made 49 commits",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's line was cut while his Mac made 50 commits"
+   ],
+   "ops": [
+    {
+     "set": "commits",
+     "value": 49
+    }
+   ]
+  },
+  {
+   "arm": "CU",
+   "name": "the joiner's folder differs from the hub's tree",
+   "expect": "fail",
+   "mustFail": [
+    "once restored, the joiner's folder equals the hub's tree file for file"
+   ],
+   "ops": [
+    {
+     "set": "equal",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "CU",
+   "name": "the line was never cut",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "cut",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "the new rule before Accept",
+   "expect": "fail",
+   "mustFail": [
+    "before Accept the joiner's session reads the old rule"
+   ],
+   "ops": [
+    {
+     "set": "beforeAccept",
+     "value": "new"
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "the notice has no Review",
+   "expect": "fail",
+   "mustFail": [
+    "the notice says his Mac changed a rule, with Review"
+   ],
+   "ops": [
+    {
+     "set": "notice.actions",
+     "value": []
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "the rule sheet showed no file",
+   "expect": "fail",
+   "mustFail": [
+    "the rule sheet shows the changed file"
+   ],
+   "ops": [
+    {
+     "set": "sheet.file",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "the old rule after Accept",
+   "expect": "fail",
+   "mustFail": [
+    "after Accept the session reads the new rule"
+   ],
+   "ops": [
+    {
+     "set": "afterAccept",
+     "value": "old"
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "a one-byte change asked nothing",
+   "expect": "fail",
+   "mustFail": [
+    "a one-byte change asks again"
+   ],
+   "ops": [
+    {
+     "set": "again",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RL",
+   "name": "the rule was never read before Accept",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "beforeAccept",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "WB",
+   "name": "his dock did not list the joiner's orchestrator",
+   "expect": "fail",
+   "mustFail": [
+    "his dock lists the joiner's orchestrator"
+   ],
+   "ops": [
+    {
+     "set": "listed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "WB",
+   "name": "one screen differs from the joiner’s capture",
+   "expect": "fail",
+   "mustFail": [
+    "five screens, every row of his pane the joiner's own capture-pane"
+   ],
+   "ops": [
+    {
+     "set": "screens.ask.joiner",
+     "value": [
+      "something else"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "WB",
+   "name": "a key at Read became an ask",
+   "expect": "fail",
+   "mustFail": [
+    "at Read, 100 keys sent no ask and reached nothing, and the strip says Read only"
+   ],
+   "ops": [
+    {
+     "set": "atRead.asks",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "WB",
+   "name": "the raise drew another line",
+   "expect": "fail",
+   "mustFail": [
+    "the second person's raise: D29's line, one Allow"
+   ],
+   "ops": [
+    {
+     "set": "raise.lineOk",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "WB",
+   "name": "his keys never landed",
+   "expect": "fail",
+   "mustFail": [
+    "after the raise his keys land in the stand-in's own log"
+   ],
+   "ops": [
+    {
+     "set": "typed.landed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "WB",
+   "name": "his pane never took the focus",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "focused",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "WL",
+   "name": "the joiner listens on another socket",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's listening sockets are the parent joiner's: the hook route on 127.0.0.1 alone"
+   ],
+   "ops": [
+    {
+     "push": "head.listening",
+     "value": "*:6000"
+    }
+   ]
+  },
+  {
+   "arm": "WL",
+   "name": "a real Tailscale ran",
+   "expect": "fail",
+   "mustFail": [
+    "no Tailscale ran with the joiner’s environment"
+   ],
+   "ops": [
+    {
+     "set": "tailscale.real",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "WL",
+   "name": "the joiner's lsof was not read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head.read",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "DL",
+   "name": "one key was timed",
+   "expect": "fail",
+   "mustFail": [
+    "twenty keys were timed"
+   ],
+   "ops": [
+    {
+     "set": "samples",
+     "value": [
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "DL",
+   "name": "no key was timed",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "samples"
+    }
+   ]
+  },
+  {
+   "arm": "WR",
+   "name": "the relaunch counted four moves",
+   "expect": "fail",
+   "mustFail": [
+    "both halves were counted"
+   ],
+   "ops": [
+    {
+     "set": "after.moves",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "arm": "WR",
+   "name": "the relaunch was never counted",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "after"
+    }
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "the Mac stayed in his list",
+   "expect": "fail",
+   "mustFail": [
+    "Remove took the Mac out of his list"
+   ],
+   "ops": [
+    {
+     "set": "removed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "the joiner's hold was still answered",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's hold was refused"
+   ],
+   "ops": [
+    {
+     "set": "holdRefused",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "the joiner's strip says something else",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's strip says his Mac is not answering and takes wait"
+   ],
+   "ops": [
+    {
+     "set": "strip",
+     "value": "Read only."
+    }
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "the joiner's command was answered done",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's command answered that his Mac is not answering"
+   ],
+   "ops": [
+    {
+     "set": "command.code",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "his dock still draws the joiner's section",
+   "expect": "fail",
+   "mustFail": [
+    "his dock's section for the joiner is gone"
+   ],
+   "ops": [
+    {
+     "set": "sectionGone",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "he was not told the keys stay",
+   "expect": "fail",
+   "mustFail": [
+    "he was told the Mac keeps the keys it was sent"
+   ],
+   "ops": [
+    {
+     "set": "keepsNotice",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RM",
+   "name": "the joiner's strip was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "strip"
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "one point read another list",
+   "expect": "fail",
+   "mustFail": [
+    "every point's reads equal H0's but the named clock fields"
+   ],
+   "ops": [
+    {
+     "set": "points.0.reads.sessions.body",
+     "value": "{\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\"},\"groups\":[],\"rows\":[]}"
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "every answer carries a level",
+   "expect": "fail",
+   "mustFail": [
+    "no answer to the phone carries a level"
+   ],
+   "ops": [
+    {
+     "set": "h0.blocked.body",
+     "value": "{\"level\":\"read\",\"rows\":[],\"others\":[]}"
+    },
+    {
+     "set": "points.0.reads.blocked.body",
+     "value": "{\"level\":\"read\",\"rows\":[],\"others\":[]}"
+    },
+    {
+     "set": "points.1.reads.blocked.body",
+     "value": "{\"level\":\"read\",\"rows\":[],\"others\":[]}"
+    },
+    {
+     "set": "points.2.reads.blocked.body",
+     "value": "{\"level\":\"read\",\"rows\":[],\"others\":[]}"
+    },
+    {
+     "set": "points.3.reads.blocked.body",
+     "value": "{\"level\":\"read\",\"rows\":[],\"others\":[]}"
+    }
+   ]
+  },
+  {
+   "arm": "PH",
+   "name": "one point read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "points",
+     "value": [
+      {
+       "at": "OS",
+       "reads": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "claude resolved elsewhere",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-ins resolved and no hidden agent did"
+   ],
+   "ops": [
+    {
+     "set": "resolved",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "one launch let another agent resolve",
+   "expect": "fail",
+   "mustFail": [
+    "every launch held its agents to the stand-ins"
+   ],
+   "ops": [
+    {
+     "set": "agentsHeld.1",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a real Tailscale ran",
+   "expect": "fail",
+   "mustFail": [
+    "no real Tailscale, nothing forbidden, the stand-ins preflighted"
+   ],
+   "ops": [
+    {
+     "set": "realTailscale",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a manifest program outside the run",
+   "expect": "fail",
+   "mustFail": [
+    "every manifest program is the run's"
+   ],
+   "ops": [
+    {
+     "push": "manifest.outside",
+     "value": {
+      "id": "s-x",
+      "agent": "claude",
+      "argv0": "/opt/claude"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a folder command was left running",
+   "expect": "fail",
+   "mustFail": [
+    "everything this run started ended: stand-ins, servers, relays, children, apps"
+   ],
+   "ops": [
+    {
+     "set": "childrenLeft",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a scratch socket is still served",
+   "expect": "fail",
+   "mustFail": [
+    "both scratch sockets are gone"
+   ],
+   "ops": [
+    {
+     "set": "socketsGone",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "one census was read",
+   "expect": "fail",
+   "mustFail": [
+    "his census read no change across the launches that name a socket"
+   ],
+   "ops": [
+    {
+     "set": "census",
+     "value": [
+      "no change"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "his history moved and stayed moved",
+   "expect": "fail",
+   "mustFail": [
+    "his shell history did not move"
+   ],
+   "ops": [
+    {
+     "set": "history.after",
+     "value": "1001 1700000001|200 1700000000"
+    },
+    {
+     "set": "history.quiet",
+     "value": {
+      "again": "1001 1700000001|200 1700000000",
+      "waitedMs": 180000
+     }
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a main called a protocol client",
+   "expect": "fail",
+   "mustFail": [
+    "no tortie: registration: no protocol client call in either main and none in this run"
+   ],
+   "ops": [
+    {
+     "set": "protocolCalls",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "tmux was not reached",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "socketsRead",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "PA",
+   "name": "the Sessions joiner's keys at Read answered 404 with a body (the right status, the wrong body)",
+   "expect": "fail",
+   "mustFail": [
+    "the Sessions joiner's keys at Read were not served and the recorder read nothing"
+   ],
+   "ops": [
+    {
+     "set": "sessionsShare.keysAtRead.body",
+     "value": "{\"outcome\":\"refused\"}"
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "PA",
+   "name": "the key recorder's log could not be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "sessionsShare.recorderBytes",
+     "value": null
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "H0",
+   "name": "a parent run that read nothing, its refusals graded equal to HEAD's refusals",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "reads.blocked.status",
+     "value": 500
+    },
+    {
+     "set": "reads.blocked.body",
+     "value": ""
+    },
+    {
+     "set": "parent.reads.blocked.status",
+     "value": 500
+    },
+    {
+     "set": "parent.reads.blocked.body",
+     "value": ""
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "H0",
+   "name": "the parent's Sessions joiner's list was refused, and HEAD's refused alike",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "sessionsShare.reads.sessions.status",
+     "value": 404
+    },
+    {
+     "set": "sessionsShare.reads.sessions.body",
+     "value": ""
+    },
+    {
+     "set": "parent.sessionsShare.reads.sessions.status",
+     "value": 404
+    },
+    {
+     "set": "parent.sessionsShare.reads.sessions.body",
+     "value": ""
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "H0",
+   "name": "an unknown id answered 404 with a body where the parent answered none (the right status, the wrong body)",
+   "expect": "fail",
+   "mustFail": [
+    "an id nobody has: every answer byte for byte the parent's"
+   ],
+   "ops": [
+    {
+     "set": "unknown.GET /v1/screen unknown.body",
+     "value": "{\"why\":\"no such session\"}"
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "OS",
+   "name": "this file's own git could not read the project after the press",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "repo.after",
+     "value": {
+      "error": "git status answered 128"
+     }
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "OJ",
+   "name": "the sheet's rows say Code is done while no clone is on disk, and the drive's own verdict says they agree",
+   "expect": "fail",
+   "mustFail": [
+    "the setup reached every row Start needs done, each row agreeing with the disk and git at three moments"
+   ],
+   "ops": [
+    {
+     "set": "moments.1.rows.code",
+     "value": "done"
+    },
+    {
+     "set": "moments.1.agrees",
+     "value": true
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "OJ",
+   "name": "the Shared folder row says done while the cache on disk is empty",
+   "expect": "fail",
+   "mustFail": [
+    "the setup reached every row Start needs done, each row agreeing with the disk and git at three moments"
+   ],
+   "ops": [
+    {
+     "set": "moments.2.cacheFiles",
+     "value": 0
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "OJ",
+   "name": "the setup was read, and never reached done: a failure, not unreadable",
+   "expect": "fail",
+   "mustFail": [
+    "the setup reached every row Start needs done, each row agreeing with the disk and git at three moments"
+   ],
+   "ops": [
+    {
+     "delete": "moments.2"
+    },
+    {
+     "set": "done",
+     "value": null
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "OJ",
+   "name": "the setup was never read at all",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "moments",
+     "value": []
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "ST",
+   "name": "the ready sheet said Starts without permission prompts., and the stand-in's own argv held no skip flag",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-in's own argv holds the skip flag, in the clone's folder"
+   ],
+   "ops": [
+    {
+     "set": "standin.argv",
+     "value": [
+      "--settings",
+      "/Users/someone/p379/joiner-profile/gmux/hooks/claude/s-orch.json"
+     ]
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "ST",
+   "name": "the stand-in's own launch ran in another folder than the clone",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-in's own argv holds the skip flag, in the clone's folder"
+   ],
+   "ops": [
+    {
+     "set": "standin.inClone",
+     "value": false
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "ST",
+   "name": "one canary name is missing from the launch line",
+   "expect": "fail",
+   "mustFail": [
+    "its environment holds every canary, by name and by value"
+   ],
+   "ops": [
+    {
+     "set": "standin.envNames",
+     "value": [
+      "GMUX_SESSION_ID",
+      "P379A_API_KEY",
+      "P379B_TOKEN"
+     ]
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "ST",
+   "name": "the launch line read is another launch than the stand-in that said hello",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "standin.launchPid",
+     "value": 4243
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "SEC",
+   "name": "one app.log was not where the search looked, and its 0 hits were read as clean",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "logs.read",
+     "value": 1
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "SEC",
+   "name": "the joiner's manifest was not read, and its 0 hits were read as clean",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "manifests.read",
+     "value": 1
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "SEC",
+   "name": "the message log was searched only after the keyed create's own line had left it",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "tmux.atCreate.control",
+     "value": false
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "SEC",
+   "name": "the session environment was asked of no session (a `-t` that named none), and its 0 hits read as clean",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "tmux.sessionRead",
+     "value": false
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "SEC",
+   "name": "the joiner's invoke recorder recorded no answer at all",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "ipc.joiner.answers",
+     "value": 0
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "SEC",
+   "name": "the joining Mac's device keys were not read, so his release opened nothing here",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "sealed.owner.keysRead",
+     "value": false
+    },
+    {
+     "set": "sealed.owner.canaries",
+     "value": 0
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "SEC",
+   "name": "the keyed create's own line in the message log holds a canary",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's tmux holds none in its session or global environment, or its message log"
+   ],
+   "ops": [
+    {
+     "set": "tmux.atCreate.hits",
+     "value": 1
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "TT",
+   "name": "his dock is mounted and draws no team section: a failure, not unreadable",
+   "expect": "fail",
+   "mustFail": [
+    "his dock: the joiner's section lists orchestrator",
+    "his dock: a Phases section"
+   ],
+   "ops": [
+    {
+     "set": "owner",
+     "value": {
+      "dock": true,
+      "section": false,
+      "rows": [],
+      "phases": false,
+      "words": 0,
+      "chrome": 0
+     }
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "TT",
+   "name": "the joiner's dock was not mounted",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "joiner",
+     "value": {
+      "dock": false
+     }
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "TK",
+   "name": "the commands say the joiner took 555 and his Mac was refused, and the hub's tip holds 555 for his Mac",
+   "expect": "fail",
+   "mustFail": [
+    "the hub's tip holds 555 for the joiner's member, not his"
+   ],
+   "ops": [
+    {
+     "set": "hub.holder",
+     "value": "0b0b0b0b0b0b"
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "TK",
+   "name": "the hub's tip holds no claim of 555 at all",
+   "expect": "fail",
+   "mustFail": [
+    "the hub's tip holds 555 for the joiner's member, not his"
+   ],
+   "ops": [
+    {
+     "set": "hub.holder",
+     "value": null
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "TK",
+   "name": "the folders' member ids were not read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "hub.joiner",
+     "value": null
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "RC",
+   "name": "the commands say one done each round, and in one round the hub holds the key for the Mac that was refused",
+   "expect": "fail",
+   "mustFail": [
+    "the hub's tip holds every round's key, each by the Mac whose command said done"
+   ],
+   "ops": [
+    {
+     "set": "hub.agrees",
+     "value": 199
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "RC",
+   "name": "the commands say one done each round, and one round's key is held by nobody at the hub",
+   "expect": "fail",
+   "mustFail": [
+    "the hub's tip holds every round's key, each by the Mac whose command said done"
+   ],
+   "ops": [
+    {
+     "set": "hub.held",
+     "value": 199
+    },
+    {
+     "set": "hub.agrees",
+     "value": 199
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "RC",
+   "name": "the hub's claims were never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "hub",
+     "value": null
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "CU",
+   "name": "the joiner already held the 50 commits when the line came back",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "behindAtRestore",
+     "value": false
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "CU",
+   "name": "the joiner was refused nothing while its line was cut",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "cut",
+     "value": false
+    },
+    {
+     "set": "refusedDuringCut",
+     "value": 0
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "RL",
+   "name": "the changed-rule notice never came: a failure, not unreadable",
+   "expect": "fail",
+   "mustFail": [
+    "the notice says his Mac changed a rule, with Review"
+   ],
+   "ops": [
+    {
+     "set": "notice",
+     "value": {
+      "matches": false,
+      "actions": []
+     }
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "WB",
+   "name": "the second Mac's rows were composed by the probe, never captured from the joining Mac's socket",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "screens.ask.from",
+     "value": "composed"
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "WB",
+   "name": "neither side had moved when the question was compared: the ask screen is the idle one on both",
+   "expect": "fail",
+   "mustFail": [
+    "five screens, every row of his pane the joiner's own capture-pane"
+   ],
+   "ops": [
+    {
+     "copy": "screens.idle.owner",
+     "to": "screens.ask.owner"
+    },
+    {
+     "copy": "screens.idle.joiner",
+     "to": "screens.ask.joiner"
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "WB",
+   "name": "once the second Mac reads its session idle, his Mac is still served a picture that asks",
+   "expect": "fail",
+   "mustFail": [
+    "once the second Mac reads its session idle, the picture his Mac is served is not asking"
+   ],
+   "ops": [
+    {
+     "set": "typed.ready.asking",
+     "value": true
+    },
+    {
+     "set": "typed.ready.notAsking",
+     "value": false
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "WB",
+   "name": "the second Mac still read its orchestrator as waiting when his keys were typed",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "typed.ready.joinerIdle",
+     "value": false
+    },
+    {
+     "set": "typed.landed",
+     "value": false
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "WB",
+   "name": "the stand-in's own log was never read, and its 0 reads at Read were read as nothing reached",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "atRead.logRead",
+     "value": false
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "WB",
+   "name": "his pane drew nothing and took no focus: the screens' failure, never unreadable",
+   "expect": "fail",
+   "mustFail": [
+    "five screens, every row of his pane the joiner's own capture-pane"
+   ],
+   "ops": [
+    {
+     "set": "screens.idle.owner",
+     "value": null
+    },
+    {
+     "set": "focused",
+     "value": false
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "WL",
+   "name": "the parent's joiner was seen listening on nothing of its own (its instruments alone), and HEAD's alike",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.listening",
+     "value": [
+      "127.0.0.1:50101",
+      "127.0.0.1:50102"
+     ]
+    },
+    {
+     "set": "head.listening",
+     "value": [
+      "127.0.0.1:50201",
+      "127.0.0.1:50202"
+     ]
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "WL",
+   "name": "the instrument ports were not read, so two empty lists could not be told from two equal ones",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.instruments",
+     "value": []
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "WL",
+   "name": "HEAD listens on one more loopback port than the parent (a way-back listener)",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's listening sockets are the parent joiner's: the hook route on 127.0.0.1 alone"
+   ],
+   "ops": [
+    {
+     "push": "head.listening",
+     "value": "127.0.0.1:50999"
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "RM",
+   "name": "the joiner's command answered 2 with another line",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's command answered that his Mac is not answering"
+   ],
+   "ops": [
+    {
+     "set": "command.out",
+     "value": "not answered: Tortie is not running on this Mac."
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "RM",
+   "name": "his section read as gone in a dock that was not mounted",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "dock",
+     "value": false
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "OJ",
+   "name": "the joining Mac's invoke recorder counted not even the probe's own asks, and its zero presses read as only Join",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "ipcLive",
+     "value": false
+    }
+   ],
+   "review": true
+  },
+  {
+   "arm": "IL",
+   "name": "no pane: two lines at one moment",
+   "expect": "fail",
+   "mustFail": [
+    "no pane on either Mac: the join holds one line, never more, as the door counts it (the parent’s Sessions join: 1)"
+   ],
+   "ops": [
+    {
+     "set": "windows.none.max",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "IL",
+   "name": "his way-back pane open: two lines for part of every hold cycle (the second fix round's code)",
+   "expect": "fail",
+   "mustFail": [
+    "his way-back pane open and idle, none on the second Mac: one line, never more (the second reverify read two for about 4.5 s of every hold cycle)"
+   ],
+   "ops": [
+    {
+     "set": "windows.wayback.max",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "IL",
+   "name": "his way-back pane never drew",
+   "expect": "fail",
+   "mustFail": [
+    "his way-back pane open and idle, none on the second Mac: one line, never more (the second reverify read two for about 4.5 s of every hold cycle)"
+   ],
+   "ops": [
+    {
+     "set": "live.waybackRows",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "IL",
+   "name": "one pane: three lines at one moment",
+   "expect": "fail",
+   "mustFail": [
+    "one pane on the second Mac, none on his: at most two lines (the parent’s Sessions join: 2)"
+   ],
+   "ops": [
+    {
+     "set": "windows.one.max",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "arm": "IL",
+   "name": "the second Mac's pane never drew",
+   "expect": "fail",
+   "mustFail": [
+    "one pane on the second Mac, none on his: at most two lines (the parent’s Sessions join: 2)"
+   ],
+   "ops": [
+    {
+     "set": "live.oneRows",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "IL",
+   "name": "a line was passed the old way, both sides closed at once",
+   "expect": "fail",
+   "mustFail": [
+    "every line counted was passed as Funnel passes it (the door’s side held until the door closed it)"
+   ],
+   "ops": [
+    {
+     "set": "relay.held",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "arm": "IL",
+   "name": "a state was never counted",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "windows.one"
+    }
+   ]
+  },
+  {
+   "arm": "IL",
+   "name": "his session was not found on the second Mac",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "live.found.hisOnJoiner",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "IL",
+   "name": "the no-pane state had his way-back pane drawn",
+   "expect": "fail",
+   "mustFail": [
+    "no pane on either Mac: the join holds one line, never more, as the door counts it (the parent’s Sessions join: 1)"
+   ],
+   "ops": [
+    {
+     "set": "live.noneWaybackDrawn",
+     "value": 1
+    }
+   ]
+  }
+ ]
+}

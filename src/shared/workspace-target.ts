@@ -261,6 +261,15 @@ export function rootKeyOf(target: WorkspaceTarget): string {
 }
 
 /**
+ * A shared machine's id at the head of a root key's rest, and its closing
+ * colon: `share:` and sixteen lowercase hex digits, the shape
+ * src/main/sharing/sessions.ts composes. Spelled here rather than imported,
+ * because this file imports nothing (its header); `src/shared/shared-projects.ts`
+ * holds the prefix, and this pattern holds the same five letters and its colon.
+ */
+const SHARED_ROOT_KEY = /^(share:[0-9a-f]{16}):/;
+
+/**
  * The inverse of {@link rootKeyOf}. A key that does not begin with `machine:`
  * is a folder on this Mac.
  *
@@ -273,10 +282,25 @@ export function rootKeyOf(target: WorkspaceTarget): string {
  * it, so it is read as a folder on this Mac under its whole text. That is the
  * honest answer for a string nothing here composed, and it never hands a caller
  * a machine id with an empty path.
+ *
+ * ONE MACHINE ID HOLDS A COLON, and it is read first (Phase 379,
+ * build/p379/SPEC.md D38). A project another Mac shared has the machine id
+ * `share:<16 lowercase hex>` (src/main/sharing/sessions.ts composes it, Phase
+ * 378), so its key is `machine:share:<16 hex>:<path>`, and the first colon
+ * after the prefix is the one inside the id: the read before this phase
+ * answered the machine `share` and a path beginning with the hex. Exactly that
+ * shape, the word `share`, a colon, sixteen lowercase hex digits and a colon,
+ * is read as the shared machine; every other key is read as before, a key of a
+ * machine whose id is the word `share` among them (its path begins `/`, never a
+ * hex digit). So {@link rootKeyOf} round trips a shared target too.
  */
 export function targetOfRootKey(key: string): WorkspaceTarget {
   if (!key.startsWith(MACHINE_KEY_PREFIX)) return localTarget(key);
   const rest = key.slice(MACHINE_KEY_PREFIX.length);
+  const shared = SHARED_ROOT_KEY.exec(rest);
+  if (shared !== null) {
+    return { machineId: shared[1] ?? '', path: rest.slice((shared[0] ?? '').length) };
+  }
   const at = rest.indexOf(':');
   if (at <= 0) return localTarget(key);
   return { machineId: rest.slice(0, at), path: rest.slice(at + 1) };

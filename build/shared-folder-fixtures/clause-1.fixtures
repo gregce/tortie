@@ -1,0 +1,399 @@
+// gate:sharedfolder fixtures for clause 1 (build/assert-shared-folder.mjs, build/p379/SPEC.md §9.6):
+// nothing under src/ runs a path under the shared folder or the hub, and git never runs inside the
+// folder. Each fixture's files are laid over the tree; a red one must turn clause 1 red, a green one
+// must leave it green. Every path and name here is made up.
+// fixture: c1-red-execfile-command
+// clause: 1
+// expect: red
+// file: src/main/agents/p379-fixture-runner.ts
+import { execFile } from 'node:child_process';
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+export function runShared(root: string): void {
+  const dir = join(root, SHARED_FOLDER_NAME);
+  const command = join(dir, 'bin', 'shared');
+  execFile(command, ['status']);
+}
+// fixture: c1-red-sharing-starts-a-process
+// clause: 1
+// expect: red
+// file: src/main/sharing/p379-fixture-spawn.ts
+import { spawn } from 'node:child_process';
+
+export const askVersion = (): void => void spawn('git', ['--version']);
+// fixture: c1-red-path-function-across-files
+// clause: 1
+// expect: red
+// file: src/main/projects/p379-fixture-setup.ts
+import { spawn } from 'node:child_process';
+import { join } from 'node:path';
+import { ensureSharedFolder } from '../sharing/folder';
+
+export function runSetup(project: string, share: string): void {
+  const made = ensureSharedFolder(project, share);
+  if (made.ok) spawn(join(made.dir, 'rules', 'setup.sh'), [], { stdio: 'ignore' });
+}
+// fixture: c1-red-shell-dot
+// clause: 1
+// expect: red
+// file: src/main/sessions/p379-fixture-env.ts
+import { execSync } from 'node:child_process';
+
+export function loadRules(project: string): string {
+  const rules = `${project}/.tortie-shared/rules`;
+  return execSync(`. ${rules}/env.sh && env`, { encoding: 'utf8' });
+}
+// fixture: c1-red-sh-c-source
+// clause: 1
+// expect: red
+// file: src/main/sessions/p379-fixture-sh.ts
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+
+export function sourceRules(root: string): void {
+  const env = join(root, '.tortie-shared', 'rules', 'env.sh');
+  spawnSync('/bin/sh', ['-c', `source ${env}`]);
+}
+// fixture: c1-red-shell-true
+// clause: 1
+// expect: red
+// file: src/main/sessions/p379-fixture-shell-true.ts
+import { spawn } from 'node:child_process';
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+export function listBin(root: string): void {
+  spawn('ls', [join(root, SHARED_FOLDER_NAME, 'bin')], { shell: true });
+}
+// fixture: c1-red-require-rule
+// clause: 1
+// expect: red
+// file: src/main/sessions/p379-fixture-require.ts
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+export function plugin(root: string): unknown {
+  return require(join(root, SHARED_FOLDER_NAME, 'rules', 'plugin.js'));
+}
+// fixture: c1-red-import-rule
+// clause: 1
+// expect: red
+// file: src/main/sessions/p379-fixture-import.ts
+import { pathToFileURL } from 'node:url';
+
+export async function rule(project: string): Promise<unknown> {
+  const file = `${project}/.tortie-shared/rules/check.mjs`;
+  return import(pathToFileURL(file).href);
+}
+// fixture: c1-red-hub-hook
+// clause: 1
+// expect: red
+// file: src/main/projects/p379-fixture-hook.ts
+import { execFile } from 'node:child_process';
+import { join } from 'node:path';
+import { app } from 'electron';
+
+export function hook(id: string): void {
+  const hub = join(app.getPath('userData'), 'gmux', 'sharing', 'hubs', `${id}.git`);
+  execFile(join(hub, 'hooks', 'post-update'));
+}
+// fixture: c1-red-tmux-argv
+// clause: 1
+// expect: red
+// file: src/main/sessions/p379-fixture-tmux.ts
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+import { createSession } from '../tmux/sessions';
+
+export async function startCommand(root: string): Promise<void> {
+  await createSession({ name: 'x', cwd: root, argv: [join(root, SHARED_FOLDER_NAME, 'bin', 'shared'), 'status'] });
+}
+// fixture: c1-red-open-path
+// clause: 1
+// expect: red
+// file: src/main/menu-p379-fixture.ts
+import { shell } from 'electron';
+import { join } from 'node:path';
+
+export function openRule(root: string): void {
+  void shell.openPath(join(root, '.tortie-shared', 'rules', 'start.command'));
+}
+// fixture: c1-red-rungit-in-folder
+// clause: 1
+// expect: red
+// file: src/main/projects/p379-fixture-status.ts
+import { join } from 'node:path';
+import { runGit } from '../git/exec';
+
+export async function folderStatus(root: string): Promise<void> {
+  await runGit(join(root, '.tortie-shared'), ['status']);
+}
+// fixture: c1-red-class-field
+// clause: 1
+// expect: red
+// file: src/main/projects/p379-fixture-field.ts
+import { execFile } from 'node:child_process';
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+export class Runner {
+  private readonly dir: string;
+  constructor(root: string) {
+    this.dir = join(root, SHARED_FOLDER_NAME);
+  }
+  run(): void {
+    execFile(join(this.dir, 'bin', 'shared'), ['status']);
+  }
+}
+// fixture: c1-red-local-parameter
+// clause: 1
+// expect: red
+// file: src/main/projects/p379-fixture-param.ts
+import { spawn } from 'node:child_process';
+import { join } from 'node:path';
+
+function runIn(folder: string): void {
+  spawn(join(folder, 'bin', 'shared'));
+}
+export function go(root: string): void {
+  runIn(join(root, '.tortie-shared'));
+}
+// fixture: c1-red-promisified
+// clause: 1
+// expect: red
+// file: src/main/projects/p379-fixture-promisified.ts
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { join } from 'node:path';
+
+const execFileP = promisify(execFile);
+export async function cachedRule(userData: string, id: string): Promise<void> {
+  const cache = join(userData, 'gmux', 'sharing', 'folders', id);
+  await execFileP(join(cache, 'rules', 'build.sh'));
+}
+// fixture: c1-green-git-program-hub-argument
+// clause: 1
+// expect: green
+// file: src/main/projects/p379-fixture-git.ts
+import { execFile } from 'node:child_process';
+import { join } from 'node:path';
+import { app } from 'electron';
+
+export function hubHead(id: string): void {
+  const hub = join(app.getPath('userData'), 'gmux', 'sharing', 'hubs', `${id}.git`);
+  execFile('git', ['--git-dir', hub, 'rev-parse', 'HEAD']);
+}
+// fixture: c1-green-reading-a-file
+// clause: 1
+// expect: green
+// file: src/main/projects/p379-fixture-read.ts
+// execFile(join(root, SHARED_FOLDER_NAME, 'bin', 'shared')) would run what a peer wrote; Tortie never does.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+export function readMarker(root: string): string {
+  return readFileSync(join(root, SHARED_FOLDER_NAME, '.tortie'), 'utf8');
+}
+// fixture: c1-green-session-in-the-clone
+// clause: 1
+// expect: green
+// file: src/main/sessions/p379-fixture-clone.ts
+import { createSession } from '../tmux/sessions';
+
+export async function startOrchestrator(clone: string): Promise<void> {
+  await createSession({ name: 'orchestrator', cwd: clone, argv: ['claude'] });
+}
+// fixture: c1-green-hub-plumbing-in-the-domain
+// clause: 1
+// expect: green
+// file: src/main/sharing/p379-fixture-tip.ts
+import { join } from 'node:path';
+import { runGit } from '../git/exec';
+
+export async function hubTip(userData: string, id: string): Promise<void> {
+  const hubs = join(userData, 'gmux', 'sharing', 'hubs');
+  await runGit(hubs, ['--no-pager', `--git-dir=${join(hubs, `${id}.git`)}`, 'rev-parse', 'refs/heads/main']);
+}
+// fixture: c1-red-a-shell-handed-the-command
+// clause: 1
+// expect: red
+// file: src/main/projects/p379-fixture-sh-file.ts
+import { spawn } from 'node:child_process';
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+export function runWithShell(root: string): void {
+  spawn('/bin/sh', [join(root, SHARED_FOLDER_NAME, 'bin', 'shared'), 'status']);
+}
+// fixture: c1-red-this-node-handed-a-rule
+// clause: 1
+// expect: red
+// file: src/main/projects/p379-fixture-node-file.ts
+import { spawn } from 'node:child_process';
+import { join } from 'node:path';
+
+export function runRule(root: string): void {
+  spawn(process.execPath, [join(root, '.tortie-shared', 'rules', 'check.js')], { stdio: 'ignore' });
+}
+// fixture: c1-red-git-pointed-into-the-folder
+// clause: 1
+// expect: red
+// file: src/main/projects/p379-fixture-git-c.ts
+import { execFile } from 'node:child_process';
+import { join } from 'node:path';
+
+export function folderLog(root: string): void {
+  execFile('git', ['-C', join(root, '.tortie-shared'), 'log', '-1']);
+}
+
+// child_process reached by `import(` or `require(`, which the independent check of the third reverify's gate fix
+// found past clause 1 (his ruling of 2026-12-04): counted as imported, and its starters read by name.
+
+// fixture: c1-red-a-dynamic-import-of-child-process-in-the-domain
+// clause: 1
+// expect: red
+// await import('node:child_process') inside src/main/sharing/
+// file: src/main/sharing/extra-p379r3.ts
+export async function run(): Promise<void> {
+  const { execFile } = await import('node:child_process');
+  execFile('/usr/bin/true');
+}
+
+// fixture: c1-red-a-require-of-child-process-in-the-domain
+// clause: 1
+// expect: red
+// require('node:child_process') inside src/main/sharing/
+// file: src/main/sharing/extra-p379r3.ts
+declare const require: (n: string) => { execFile(p: string): void };
+const cp = require('node:child_process');
+export const run = (): void => cp.execFile('/usr/bin/true');
+
+// fixture: c1-red-a-dynamic-import-outside-the-domain-runs-the-folder
+// clause: 1
+// expect: red
+// refusal 1 through a destructured import(): the shared folder's script as the program
+// file: src/main/extra-p379r3.ts
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+export async function run(project: string): Promise<void> {
+  const { execFileSync } = await import('node:child_process');
+  execFileSync(join(project, SHARED_FOLDER_NAME, 'run.sh'));
+}
+
+// fixture: c1-red-a-renamed-starter-from-import
+// clause: 1
+// expect: red
+// const { execFile: go } = await import(…); go(<a path under the folder>)
+// file: src/main/extra-p379r3.ts
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+export async function run(project: string): Promise<void> {
+  const { execFile: go } = await import('node:child_process');
+  go(join(project, SHARED_FOLDER_NAME, 'bin', 'shared'));
+}
+
+// fixture: c1-red-a-member-of-an-awaited-import
+// clause: 1
+// expect: red
+// (await import('node:child_process')).execFileSync(<a path under the folder>)
+// file: src/main/extra-p379r3.ts
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+export async function run(project: string): Promise<void> {
+  (await import('node:child_process')).execFileSync(join(project, SHARED_FOLDER_NAME, 'x'));
+}
+
+// fixture: c1-green-a-dynamic-import-outside-the-domain-runs-a-fixed-program
+// clause: 1
+// expect: green
+// outside the domain, a dynamic import that starts a fixed program and names no folder
+// file: src/main/extra-p379r3.ts
+export async function version(): Promise<void> {
+  const { execFile } = await import('node:child_process');
+  execFile('/usr/bin/true', ['--version']);
+}
+
+// The second independent check of the gate (his ruling of 2026-12-04): a Worker, electron's shell reached through a
+// namespace or require, and a starter renamed by a declaration.
+
+// fixture: c1-red-a-worker-from-the-folder
+// clause: 1
+// expect: red
+// new Worker(<a file under the shared folder>), outside the domain
+// file: src/main/extra-p379r3.ts
+import { Worker } from 'node:worker_threads';
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+export const start = (project: string): Worker => new Worker(join(project, SHARED_FOLDER_NAME, 'w.js'));
+
+// fixture: c1-red-worker-threads-in-the-domain
+// clause: 1
+// expect: red
+// the domain starts a worker
+// file: src/main/sharing/extra-p379r3.ts
+import { Worker } from 'node:worker_threads';
+
+export const work = (file: string): Worker => new Worker(file);
+
+// fixture: c1-red-shell-openpath-through-a-namespace
+// clause: 1
+// expect: red
+// electron.shell.openPath(<a path under the folder>)
+// file: src/main/extra-p379r3.ts
+import * as electron from 'electron';
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+export const show = (project: string): Promise<string> => electron.shell.openPath(join(project, SHARED_FOLDER_NAME, 'x.command'));
+
+// fixture: c1-red-shell-openpath-through-require
+// clause: 1
+// expect: red
+// (require('electron') as …).shell.openPath(<a path under the folder>)
+// file: src/main/extra-p379r3.ts
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+declare const require: (n: string) => unknown;
+export const show = (project: string): Promise<string> =>
+  (require('electron') as { shell: { openPath(p: string): Promise<string> } }).shell.openPath(join(project, SHARED_FOLDER_NAME, 'x.command'));
+
+// fixture: c1-red-an-alias-of-a-starter
+// clause: 1
+// expect: red
+// const run = execFileSync; run(<a path under the folder>)
+// file: src/main/extra-p379r3.ts
+import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+const run = execFileSync;
+export const go = (project: string): void => void run(join(project, SHARED_FOLDER_NAME, 'run.sh'));
+
+// fixture: c1-red-an-alias-from-require
+// clause: 1
+// expect: red
+// const run = require('node:child_process').execFileSync; run(<a path under the folder>)
+// file: src/main/extra-p379r3.ts
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+
+declare const require: (n: string) => { execFileSync(p: string): void };
+const run = require('node:child_process').execFileSync;
+export const go = (project: string): void => run(join(project, SHARED_FOLDER_NAME, 'run.sh'));
+
+// fixture: c1-green-a-worker-of-the-app-own-file
+// clause: 1
+// expect: green
+// a worker of the app's own bundle, naming no folder
+// file: src/main/extra-p379r3.ts
+import { Worker } from 'node:worker_threads';
+import { join } from 'node:path';
+
+export const pool = (): Worker => new Worker(join(__dirname, 'pool-worker.js'));

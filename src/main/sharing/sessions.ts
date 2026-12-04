@@ -63,6 +63,37 @@
  * refused is the same one sentence, "This link no longer works." Nothing is
  * written before the door answered `allowed`, and Stop writes nothing.
  *
+ * ## An Orchestrator join (Phase 379, build/p379/SPEC.md D14, D15, D18, D31)
+ *
+ * A link that said `m=o` becomes an ORCHESTRATOR join only when its first hold
+ * is served (D18): the join is stored at once, its tab closed, and the attempt
+ * asks the owner's door one hold with nothing held; a 200 writes the record's
+ * `orchestrator` block (the clone's folder, `give: read`, no setup yet, keys
+ * generation 0) and hands the setup its start, while a 404 (a door that serves
+ * no hold, a 0.119.0 Mac among them) opens it as a Sessions join, which the
+ * joining sheet says as `Joined for sessions only.` once it reads the joins
+ * (the arrival said Orchestrator, the join says Sessions). A link with no `m`
+ * never asks a hold at all, and only a join with the block has a client
+ * {@link clientForJoin} answers, so nothing can hold, pull, propose or answer
+ * for it, nor start a way back, whatever scope the owner's door stored.
+ *
+ * An Orchestrator join has NO TAB: its sessions belong to this Mac's own
+ * project, the clone, because each carries `machine.shared.team` = the clone's
+ * folder (D15), which the window's one rule (`sessionInProject`) lists under
+ * the local tab of that folder. Its list is read only when the hold says its
+ * revision moved ({@link refreshJoinList}, which the coordinator's hold loop in
+ * `./orchestrator.ts` asks), never every 3 s (D14); a read that did not answer
+ * asks again later and later until one does, then waits for the hold again. It
+ * reads as answering while its last list answered AND its holds answer (D17).
+ *
+ * On HIS Mac the way back's sessions (`./wayback-client.ts`, D31) join the same
+ * merge: {@link setWaybackSessions} is handed their source once, and
+ * {@link sharedSessions} and {@link sharedTargetOf} answer them beside this
+ * Mac's joins, so Phase 378's pane draws both directions with one client shape
+ * (`ShareClientLike`). The setup's start, and what a Leave must forget (the
+ * keys sent to the join), are handed in rather than imported, so this module
+ * and theirs make no import cycle.
+ *
  * ## What it does not do
  *
  * It starts no process and sets no status: a shared session's status is the
@@ -73,11 +104,18 @@
  */
 
 import { createHash } from 'node:crypto';
+import { homedir } from 'node:os';
 
 import type { PocketSessionAnswer, PocketSessionsRow } from '@shared/ipc/pocket';
 import type { SharedJoin, SharedJoinProgress, SharedJoinStep, SharedReplyOffer, SharedSessionPage } from '@shared/ipc/sharing';
 import { MACHINE_COLORS, type MachineColor } from '@shared/machines';
-import { SHARED_MACHINE_PREFIX, isSharedMachineId, isSharedSessionId, type SharedLevel } from '@shared/shared-projects';
+import {
+  SHARED_MACHINE_PREFIX,
+  isSharedMachineId,
+  isSharedSessionId,
+  type SharedFlavor,
+  type SharedLevel
+} from '@shared/shared-projects';
 import type { CreateSessionInput, Project, Session, SessionStatus } from '@shared/types';
 import { getLog } from '../log';
 import { claimJoinLink, releaseJoinArrival } from './arrival';
@@ -89,15 +127,20 @@ import {
   presentToDoor,
   shareDialFor,
   type ShareClientJoin,
+  type ShareClientLike,
   type ShareDoor
 } from './client';
 import { SHARE_SESSION_NAME_FALLBACK, sharedNameOf } from './held-text';
 import { JOIN_LINK_EXPIRED, JOIN_LINK_LATE_MS, JOIN_LINK_OWN, JOIN_LINK_SPENT, JOIN_LINK_WRONG_KEY, type JoinLink } from './link';
 import {
   EMPTY_SHARED_STORE,
+  cloneFolderFor,
+  pathTaken,
   readSharedStore,
+  sharedOrchestratorOf,
   writeSharedStore,
   type SharedJoinRecord,
+  type SharedOrchestratorRecord,
   type SharedStore
 } from './store';
 
@@ -118,6 +161,12 @@ export const SHARE_LOST_TRIES = 3;
 export const SHARE_NOT_SAVED = 'Tortie could not save this join. Nothing was kept.';
 /** A write to a session this Mac no longer holds a join for. */
 export const SHARE_SESSION_GONE = 'This session is no longer shared with this Mac.';
+/**
+ * How many times D18's flavor check asks the first hold of a door that gave
+ * no answer at all (a 404 is an answer: the door serves no hold). Past it the
+ * join is opened as a Sessions join, the narrower of the two (stated).
+ */
+export const SHARE_HOLD_CHECK_TRIES = 3;
 
 // ---------------------------------------------------------------------------
 // Ids
@@ -266,6 +315,17 @@ export interface SharedProjectsDeps {
   clientOf(join: ShareClientJoin): ShareClient;
   /** Join's one presentation. */
   present: typeof presentToDoor;
+  /**
+   * Phase 379: the setup's start for an Orchestrator join just stored
+   * (`./setup.ts` `beginSetup`, handed in by `installMainCapabilities`, never
+   * imported here, so the two modules make no cycle). Called once, after the
+   * record holds the block.
+   */
+  beginSetup(joinId: string): void;
+  /** Phase 379: this Mac's home, under which an Orchestrator join's clone is named (D18). */
+  home(): string;
+  /** Phase 379: whether anything, a link included, is at a path (D18's free folder). */
+  taken(path: string): boolean;
 }
 
 const DEFAULT_DEPS: SharedProjectsDeps = {
@@ -278,7 +338,10 @@ const DEFAULT_DEPS: SharedProjectsDeps = {
   // The client dials as the service's own environment says (D33) and signs
   // with its clock, so a harness that hands either in hands it to both.
   clientOf: (join) => new ShareClient(join, { env: deps.env(), now: () => deps.now() }),
-  present: presentToDoor
+  present: presentToDoor,
+  beginSetup: () => undefined,
+  home: () => homedir(),
+  taken: (path) => pathTaken(path)
 };
 
 let deps: SharedProjectsDeps = DEFAULT_DEPS;
@@ -301,6 +364,25 @@ const lastGoodNames = new Map<string, string>();
 const attempts = new Map<string, Attempt>();
 const changeListeners = new Set<() => void>();
 const joinsListeners = new Set<(joins: SharedJoin[]) => void>();
+// Phase 379.
+/** Each client's hold watch, so a join's dots go hollow when its holds stop answering (D17). */
+const holdOffs = new Map<string, () => void>();
+/** The list read in flight per join, so a refresh asked while one runs reads once more after it. */
+const readsInFlight = new Map<string, Promise<void>>();
+const leftListeners = new Set<(joinId: string) => void>();
+
+/** The way back's sessions on his Mac (D31), handed in once by `installMainCapabilities`. */
+export interface WaybackSessionsSource {
+  /** Every way-back session, `share:<16 hex of the device>:<id>`, as the way back's client lists them. */
+  sessions(): Session[];
+  /** The client and the second Mac's own id a way-back session is read and written through, or null. */
+  targetOf(id: string): { client: ShareClientLike; ownerId: string } | null;
+  /** Optional: told when its list moves, so the core broadcasts it. */
+  onChanged?(cb: () => void): () => void;
+}
+
+let wayback: WaybackSessionsSource | null = null;
+let waybackOff: (() => void) | null = null;
 
 function notifySessions(): void {
   for (const cb of [...changeListeners]) {
@@ -335,8 +417,38 @@ export function onSharedJoinsChanged(cb: (joins: SharedJoin[]) => void): () => v
   return () => joinsListeners.delete(cb);
 }
 
+/**
+ * Phase 379: a join was LEFT (its keys deleted). What else a Leave must forget
+ * is told here, by its join id (16 hex): the builder keys his Mac sent to it
+ * (D26, `./keys.ts` `forgetJoinKeys`), its setup, its coordinator.
+ */
+export function onSharedJoinLeft(cb: (joinId: string) => void): () => void {
+  leftListeners.add(cb);
+  return () => leftListeners.delete(cb);
+}
+
+/** Phase 379: tell the core a shared session moved that no join's read saw (the way back's list, D31). */
+export function notifySharedSessionsChanged(): void {
+  notifySessions();
+}
+
 function joinOf(joinId: string): SharedJoinRecord | null {
   return store.joins.find((j) => j.id === joinId) ?? null;
+}
+
+/** Phase 379: an Orchestrator join is one whose record holds the block (D18). */
+function isOrchestrator(j: SharedJoinRecord): j is SharedJoinRecord & { orchestrator: SharedOrchestratorRecord } {
+  return j.orchestrator !== undefined;
+}
+
+/** Whether a join's list is read and its sessions listed: an open tab, or an Orchestrator join, which has none (D15). */
+function listsNow(j: SharedJoinRecord): boolean {
+  return j.open || isOrchestrator(j);
+}
+
+/** A join's own id from either spelling a caller holds: 16 hex, or the project's `share:<16 hex>`. */
+function joinIdOfAny(id: string): string | null {
+  return typeof id === 'string' && HEX16.test(id) ? id : joinIdOfMachine(id);
 }
 
 /** Replace the store; false when it could not be written, and then nothing moved. */
@@ -347,6 +459,10 @@ function commit(next: SharedStore): boolean {
 }
 
 function withJoin(joinId: string, change: (j: SharedJoinRecord) => SharedJoinRecord | null): boolean {
+  // Phase 379: the file is read again first, so a row another module wrote
+  // since through the store's own writer is never undone by this copy.
+  const latest = deps.readStore();
+  if (latest.sealKnown) store = latest.store;
   const joins: SharedJoinRecord[] = [];
   let found = false;
   for (const j of store.joins) {
@@ -374,8 +490,29 @@ function clientFor(join: SharedJoinRecord): ShareClient {
       from: join.from
     });
     clients.set(join.id, client);
+    // Phase 379 (D17): an Orchestrator join's dots follow its holds. A
+    // Sessions join's client never asks one, so it never says anything here.
+    const id = join.id;
+    if (typeof client.onHoldState === 'function') {
+      holdOffs.set(
+        id,
+        client.onHoldState(() => {
+          const now = joinOf(id);
+          if (now === null || !isOrchestrator(now)) return;
+          notifySessions();
+          notifyJoins();
+        })
+      );
+    }
   }
   return client;
+}
+
+/** Phase 379 (D17): whether an Orchestrator join's holds answer; null for a Sessions join or before any hold. */
+function holdAnswersFor(join: SharedJoinRecord): boolean | null {
+  if (!isOrchestrator(join)) return null;
+  const client = clients.get(join.id);
+  return typeof client?.holdAnswering === 'function' ? client.holdAnswering() : null;
 }
 
 /** A fingerprint of what a list draws, so an unchanged read broadcasts nothing. */
@@ -410,16 +547,16 @@ function heldRowsOf(joinId: string, rows: readonly PocketSessionsRow[]): SharedR
   });
 }
 
-/** Read one open join's list once, keep what it says, and say so if anything moved. */
+/** Read one open join's list once (or an Orchestrator join's, which has no tab), keep what it says, and say so if anything moved. */
 async function readList(joinId: string): Promise<void> {
   const join = joinOf(joinId);
-  if (join === null || !join.open || reading.has(joinId)) return;
+  if (join === null || !listsNow(join) || reading.has(joinId)) return;
   reading.add(joinId);
   try {
     const answer = await clientFor(join).sessions();
     // The tab may have closed, or the join been left, while the read waited.
     const still = joinOf(joinId);
-    if (still === null || !still.open) return;
+    if (still === null || !listsNow(still)) return;
     const before = listed.get(joinId);
     const next: Listed =
       answer === null
@@ -453,14 +590,39 @@ async function readList(joinId: string): Promise<void> {
   }
 }
 
+/** One read of a join's list, shared by every caller while it runs (Phase 379: a refresh joins the read in flight). */
+function readListOnce(joinId: string): Promise<void> {
+  const prior = readsInFlight.get(joinId);
+  if (prior !== undefined) return prior;
+  const run = readList(joinId).finally(() => {
+    readsInFlight.delete(joinId);
+  });
+  readsInFlight.set(joinId, run);
+  return run;
+}
+
+/**
+ * When a join's list is read next, or null for never by a timer. An open
+ * Sessions join's every {@link SHARE_LIST_EVERY_MS} (later while it does not
+ * answer), as Phase 378 reads it; an Orchestrator join's only after a read
+ * that did not answer, later and later, because otherwise its hold says when
+ * (D14); a closed tab's never.
+ */
+function nextReadOf(join: SharedJoinRecord): number | null {
+  const l = listed.get(join.id);
+  if (isOrchestrator(join)) return l !== undefined && !l.answering ? l.wait : null;
+  return join.open ? (l?.wait ?? SHARE_LIST_EVERY_MS) : null;
+}
+
 function schedule(joinId: string, ms: number): void {
   const prior = timers.get(joinId);
   if (prior !== undefined) clearTimeout(prior);
   const timer = setTimeout(() => {
     timers.delete(joinId);
-    void readList(joinId).finally(() => {
+    void readListOnce(joinId).finally(() => {
       const join = joinOf(joinId);
-      if (started && join !== null && join.open) schedule(joinId, listed.get(joinId)?.wait ?? SHARE_LIST_EVERY_MS);
+      const next = join === null ? null : nextReadOf(join);
+      if (started && next !== null) schedule(joinId, next);
     });
   }, ms);
   timer.unref?.();
@@ -472,9 +634,38 @@ function quiet(joinId: string): void {
   const timer = timers.get(joinId);
   if (timer !== undefined) clearTimeout(timer);
   timers.delete(joinId);
+  holdOffs.get(joinId)?.();
+  holdOffs.delete(joinId);
   clients.get(joinId)?.close();
   clients.delete(joinId);
   listed.delete(joinId);
+}
+
+/**
+ * Read one join's list NOW (Phase 379, §7.5): what an Orchestrator join's
+ * hold asks for when it says the list revision moved (D14). A read already
+ * in flight began before that move, so it is read once more after it; two
+ * refreshes asked meanwhile share that one read. An Orchestrator join whose
+ * read did not answer asks again later and later until one does; one that
+ * answered waits for its hold again. Resolves once the read ended.
+ */
+export async function refreshJoinList(joinId: string): Promise<void> {
+  ensureStore();
+  const id = joinIdOfAny(joinId);
+  if (id === null || joinOf(id) === null) return;
+  const prior = readsInFlight.get(id);
+  if (prior !== undefined) await prior;
+  await readListOnce(id);
+  const join = joinOf(id);
+  if (join === null || !isOrchestrator(join)) return;
+  const next = nextReadOf(join);
+  if (next === null) {
+    const timer = timers.get(id);
+    if (timer !== undefined) clearTimeout(timer);
+    timers.delete(id);
+  } else if (started && !timers.has(id)) {
+    schedule(id, next);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -504,7 +695,8 @@ function ensureStore(): void {
   if (!read.sealKnown) return;
   store = read.store;
   storeKnown = true;
-  for (const join of store.joins) if (join.open) schedule(join.id, 0);
+  // An Orchestrator join's list waits for its hold to say it moved (D14).
+  for (const join of store.joins) if (join.open && !isOrchestrator(join)) schedule(join.id, 0);
   if (store.joins.length > 0) {
     notifySessions();
     notifyJoins();
@@ -527,6 +719,9 @@ export function resetSharedProjectsForTests(): void {
   lastGoodNames.clear();
   changeListeners.clear();
   joinsListeners.clear();
+  leftListeners.clear();
+  readsInFlight.clear();
+  setWaybackSessions(null);
   store = EMPTY_SHARED_STORE;
   storeKnown = false;
   deps = DEFAULT_DEPS;
@@ -536,23 +731,31 @@ export function resetSharedProjectsForTests(): void {
 // What main's lists merge
 // ---------------------------------------------------------------------------
 
-/** Every open join as a project tab with no folder (D30). */
+/** Every open join as a project tab with no folder (D30). An Orchestrator join has no tab (Phase 379, D15). */
 export function sharedProjects(): Project[] {
   ensureStore();
   return store.joins
-    .filter((j) => j.open)
+    .filter((j) => j.open && !isOrchestrator(j))
     .map((j) => ({ id: sharedMachineIdOf(j.id), path: j.folder, name: j.name, machineId: sharedMachineIdOf(j.id) }));
 }
 
-/** Every session of every open join, as its owner's door last listed it (D30). */
+/**
+ * Every session of every open join, as its owner's door last listed it (D30);
+ * an Orchestrator join's always, each carrying `machine.shared.team`, this
+ * Mac's folder of the project (Phase 379, D15); and on his Mac the way back's
+ * (D31), as its client lists them.
+ */
 export function sharedSessions(): Session[] {
   const out: Session[] = [];
   const kept = new Set<string>();
   for (const join of store.joins) {
-    if (!join.open) continue;
+    if (!listsNow(join)) continue;
     const l = listed.get(join.id);
     if (l === undefined) continue;
     const machineId = sharedMachineIdOf(join.id);
+    // D17: an Orchestrator join answers while its list AND its holds answer.
+    const answering = l.answering && holdAnswersFor(join) !== false;
+    const shared = isOrchestrator(join) ? { level: l.level, team: join.orchestrator.clone } : { level: l.level };
     for (const row of l.rows) {
       const id = sharedSessionIdOf(join.id, row.sessionId);
       kept.add(id);
@@ -575,10 +778,10 @@ export function sharedSessions(): Session[] {
           id: machineId,
           label: join.from,
           color: sharedColorOf(join.id),
-          answering: l.answering,
+          answering,
           canRestore: false,
           restoreReason: null,
-          shared: { level: l.level }
+          shared
         },
         // Its record is on the owner's Mac, never looked for here.
         recordAbsence: 'remote'
@@ -587,7 +790,32 @@ export function sharedSessions(): Session[] {
   }
   for (const id of [...firstSeen.keys()]) if (!kept.has(id)) firstSeen.delete(id);
   for (const id of [...lastGoodNames.keys()]) if (!kept.has(id)) lastGoodNames.delete(id);
-  return out;
+  return [...out, ...waybackSessions()];
+}
+
+/** The way back's sessions (D31), or none: a source that throws lists nothing rather than stopping main's list. */
+function waybackSessions(): Session[] {
+  if (wayback === null) return [];
+  try {
+    return wayback.sessions();
+  } catch {
+    sharingLog.warn('the way back could not list its sessions');
+    return [];
+  }
+}
+
+/**
+ * Phase 379 (D31, §7.5): hand the way back's sessions to the merge, once, from
+ * `installMainCapabilities` (null takes them out). Its sessions join
+ * {@link sharedSessions} and its targets {@link sharedTargetOf}, after this
+ * Mac's joins; its `onChanged`, when it has one, makes the core broadcast.
+ */
+export function setWaybackSessions(source: WaybackSessionsSource | null): void {
+  waybackOff?.();
+  waybackOff = null;
+  wayback = source;
+  if (source !== null && typeof source.onChanged === 'function') waybackOff = source.onChanged(() => notifySessions());
+  notifySessions();
 }
 
 /**
@@ -630,30 +858,100 @@ export function withoutSharedCore<C extends { listSessions(): Session[]; listPro
   };
 }
 
-/** This Mac's joins, as Settings and the tab draw them. */
+/** This Mac's joins, as Settings and the tab draw them. Phase 379: each says its flavor, and an Orchestrator join what it gives (D29). */
 export function sharedJoins(): SharedJoin[] {
   ensureStore();
   return store.joins.map((j) => {
     const l = listed.get(j.id);
+    const flavor: SharedFlavor = isOrchestrator(j) ? 'orchestrator' : 'sessions';
     return {
       id: sharedMachineIdOf(j.id),
       name: j.name,
       folder: j.folder,
       from: j.from,
       open: j.open,
-      answering: l?.answering ?? false,
-      level: l?.level ?? null
+      answering: (l?.answering ?? false) && holdAnswersFor(j) !== false,
+      level: l?.level ?? null,
+      flavor,
+      give: isOrchestrator(j) ? j.orchestrator.give : null
     };
   });
 }
 
-/** The client and the owner's own id a shared session is read and written through, or null. */
-export function sharedTargetOf(sessionId: string): { client: ShareClient; ownerId: string } | null {
+/**
+ * The client and the owner's own id a shared session is read and written
+ * through, or null: a session of this Mac's joins (an open tab's, or an
+ * Orchestrator join's, which has none), else, on his Mac, the way back's
+ * (Phase 379, D31), so one pane draws both directions.
+ */
+export function sharedTargetOf(sessionId: string): { client: ShareClientLike; ownerId: string } | null {
   const parts = sharedSessionPartsOf(sessionId);
   if (parts === null) return null;
   const join = joinOf(parts.joinId);
-  if (join === null || !join.open) return null;
-  return { client: clientFor(join), ownerId: parts.ownerId };
+  if (join !== null) return listsNow(join) ? { client: clientFor(join), ownerId: parts.ownerId } : null;
+  if (wayback === null) return null;
+  try {
+    return wayback.targetOf(sessionId);
+  } catch {
+    return null;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Phase 379: an Orchestrator join's record and client (§7.5)
+// ---------------------------------------------------------------------------
+
+/**
+ * The client of an ORCHESTRATOR join (16 hex, or its `share:` project id), the
+ * one the coordinator holds, pulls, proposes and answers through; null for
+ * any other join. A Sessions join, and a join whose link had no `m`, has none
+ * here, so nothing can ever ask a hold for it (D18, row K10).
+ */
+export function clientForJoin(joinId: string): ShareClient | null {
+  ensureStore();
+  const id = joinIdOfAny(joinId);
+  const join = id === null ? null : joinOf(id);
+  return join !== null && isOrchestrator(join) ? clientFor(join) : null;
+}
+
+/** One Orchestrator join and its block, or null. */
+export function orchestratorJoinOf(joinId: string): { join: SharedJoinRecord; orchestrator: SharedOrchestratorRecord } | null {
+  ensureStore();
+  const id = joinIdOfAny(joinId);
+  const join = id === null ? null : joinOf(id);
+  return join !== null && isOrchestrator(join) ? { join, orchestrator: join.orchestrator } : null;
+}
+
+/** Every Orchestrator join and its block: what the coordinator, the setup and the way back start from. */
+export function orchestratorJoins(): { join: SharedJoinRecord; orchestrator: SharedOrchestratorRecord }[] {
+  ensureStore();
+  return store.joins.filter(isOrchestrator).map((join) => ({ join, orchestrator: join.orchestrator }));
+}
+
+/**
+ * Change one Orchestrator join's block (its setup rows, its clone once the
+ * setup adopted one, what it gives, the keys generation it holds) through the
+ * sealed store, the file read again first. The block the change answers is
+ * held to the store's own reader before anything is written: one that would
+ * not read back whole is never written, and false is answered. A join without
+ * the block is never given one here: only the join's first hold does that.
+ */
+export function updateOrchestratorJoin(joinId: string, change: (o: SharedOrchestratorRecord) => SharedOrchestratorRecord): boolean {
+  ensureStore();
+  const id = joinIdOfAny(joinId);
+  if (id === null) return false;
+  const latest = deps.readStore();
+  if (latest.sealKnown) store = latest.store;
+  const join = joinOf(id);
+  if (join === null || !isOrchestrator(join)) return false;
+  const next = sharedOrchestratorOf(change(join.orchestrator));
+  if (next === null) return false;
+  const drawn = JSON.stringify(sharedJoins());
+  if (!withJoin(id, (j) => (isOrchestrator(j) ? { ...j, orchestrator: next } : j))) return false;
+  if (JSON.stringify(sharedJoins()) !== drawn) notifyJoins();
+  // Its sessions' `team` moves only with the clone (D15).
+  if (next.clone !== join.orchestrator.clone) notifySessions();
+  return true;
 }
 
 /** The name the list holds for a shared session (D4), or null when the list lists none. */
@@ -689,10 +987,14 @@ export function sharedPageOf(sessionId: string, answer: PocketSessionAnswer): Sh
 // Open, close, leave
 // ---------------------------------------------------------------------------
 
-/** Close a joined project's tab (the core's `removeProject`): the join is kept and nothing is asked of it. */
+/**
+ * Close a joined project's tab (the core's `removeProject`): the join is kept and nothing is asked of it.
+ * An Orchestrator join has no tab to close, so nothing moves for it (Phase 379, D15).
+ */
 export function closeSharedProject(id: string): boolean {
   const joinId = joinIdOfMachine(id);
-  if (joinId === null || joinOf(joinId) === null) return false;
+  const join = joinId === null ? null : joinOf(joinId);
+  if (joinId === null || join === null || isOrchestrator(join)) return false;
   quiet(joinId);
   withJoin(joinId, (j) => ({ ...j, open: false }));
   notifySessions();
@@ -700,25 +1002,37 @@ export function closeSharedProject(id: string): boolean {
   return true;
 }
 
-/** Open a joined project's tab again. It asks the owner's door for the list at once. */
+/** Open a joined project's tab again. It asks the owner's door for the list at once. An Orchestrator join has no tab (Phase 379). */
 export function openSharedProject(id: string): void {
   ensureStore();
   const joinId = joinIdOfMachine(id);
   if (joinId === null) return;
   const join = joinOf(joinId);
-  if (join === null) return;
+  if (join === null || isOrchestrator(join)) return;
   if (!join.open && !withJoin(joinId, (j) => ({ ...j, open: true }))) return;
   if (started) schedule(joinId, 0);
   notifySessions();
   notifyJoins();
 }
 
-/** Leave: this Mac's keys for the join are deleted. His Mac lists it until he removes it (stated, D30). */
+/**
+ * Leave: this Mac's keys for the join are deleted. His Mac lists it until he removes it (stated, D30).
+ * Phase 379: what else a Leave forgets (the keys his Mac sent to it, D26) is told through {@link onSharedJoinLeft}.
+ */
 export function leaveSharedProject(id: string): SharedJoin[] {
   const joinId = joinIdOfMachine(id);
   if (joinId !== null && joinOf(joinId) !== null) {
     quiet(joinId);
-    if (withJoin(joinId, () => null)) sharingLog.info('left a shared project');
+    if (withJoin(joinId, () => null)) {
+      sharingLog.info('left a shared project');
+      for (const cb of [...leftListeners]) {
+        try {
+          cb(joinId);
+        } catch {
+          sharingLog.warn('a listener of a left join failed');
+        }
+      }
+    }
     notifySessions();
     notifyJoins();
   }
@@ -864,6 +1178,11 @@ async function runAttempt(a: Attempt, link: JoinLink): Promise<void> {
   if (a.step === 'finding') stepTo(a, 'join');
   const name = link.name ?? link.from;
   const joinId = joinIdOf(door.dk, keys.signingKey);
+  // Phase 379 (D18): a link that said `m=o`, whose clone's folder can be
+  // named, is a CANDIDATE Orchestrator join: stored at once with its tab
+  // closed (a quit before its first hold answers leaves a narrower Sessions
+  // join), then asked one hold. Every other link is stored as Phase 378 does.
+  const clone = linkFlavorOf(link) === 'orchestrator' ? cloneFolderFor(name, deps.home(), (path) => deps.taken(path)) : null;
   const record: SharedJoinRecord = {
     id: joinId,
     host: door.host,
@@ -875,7 +1194,7 @@ async function runAttempt(a: Attempt, link: JoinLink): Promise<void> {
     name,
     folder: folderTokenOf(name, link.from),
     label,
-    open: true,
+    open: clone === null,
     joinedAt: deps.now(),
     device: { ...keys, cert }
   };
@@ -885,8 +1204,66 @@ async function runAttempt(a: Attempt, link: JoinLink): Promise<void> {
   if (!commit({ joins: [...base.joins.filter((j) => j.id !== joinId), record] })) return endAttempt(a, 'refused', SHARE_NOT_SAVED);
   stepTo(a, 'sessions');
   notifyJoins();
-  await readList(joinId);
+  if (clone !== null) {
+    const served = await firstHoldServed(record, a);
+    if (a.stopped) {
+      // Stop while the first hold was asked: the join stays as it was
+      // stored, a Sessions join with its tab closed that Settings lists, and
+      // nothing more is asked of it.
+      quiet(joinId);
+      notifyJoins();
+      return endAttempt(a, 'stopped');
+    }
+    const block: SharedOrchestratorRecord = { clone, give: 'read', setup: null, keysGen: 0 };
+    if (served && withJoin(joinId, (j) => ({ ...j, open: true, orchestrator: block }))) {
+      notifyJoins();
+      try {
+        deps.beginSetup(joinId);
+      } catch {
+        sharingLog.warn('the setup of a join did not start');
+      }
+      // The first hold always says a list revision this join has not read.
+      await refreshJoinList(joinId);
+      endAttempt(a, 'done');
+      notifyJoins();
+      return;
+    }
+    // A door that serves no hold (or never answered one): a Sessions join,
+    // which the joining sheet says as such (D18).
+    if (!withJoin(joinId, (j) => ({ ...j, open: true }))) sharingLog.warn('could not open a joined project');
+  }
+  await readListOnce(joinId);
   if (started) schedule(joinId, listed.get(joinId)?.wait ?? SHARE_LIST_EVERY_MS);
   endAttempt(a, 'done');
   notifyJoins();
+}
+
+/**
+ * What a link said of its flavor (D18): `orchestrator` only when it carried
+ * `m=o`, which `./link.ts` hands as the link's optional `flavor`, present on
+ * such a link alone; any other link, one of 0.119.0's grammar among them, is a
+ * Sessions link.
+ */
+function linkFlavorOf(link: JoinLink): SharedFlavor {
+  return (link as JoinLink & { readonly flavor?: unknown }).flavor === 'orchestrator' ? 'orchestrator' : 'sessions';
+}
+
+/**
+ * D18's flavor check: the join's first hold, asked until the owner's door
+ * answers it either way (`served`, or anything else a door answers, its 404
+ * for a route it does not serve), Stop, or {@link SHARE_HOLD_CHECK_TRIES} asks
+ * that got no answer at all.
+ */
+async function firstHoldServed(join: SharedJoinRecord, a: Attempt): Promise<boolean> {
+  const client = clientFor(join);
+  if (typeof client.firstHold !== 'function') return false;
+  let wait = SHARE_FIND_FIRST_MS;
+  for (let tried = 1; !a.stopped; tried += 1) {
+    const outcome = await client.firstHold();
+    if (outcome === 'served') return true;
+    if (outcome === 'refused' || tried >= SHARE_HOLD_CHECK_TRIES || a.stopped) return false;
+    await pause(wait, a);
+    wait = Math.min(SHARE_FIND_MOST_MS, wait * 2);
+  }
+  return false;
 }

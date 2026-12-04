@@ -61,6 +61,23 @@
  * link reaches the renderer only in the press's own answer, and Copy link later
  * is the host's own write to the clipboard ({@link PocketInvites.copyLink}).
  *
+ * ## An Orchestrator invite (Phase 379, build/p379/SPEC.md D13)
+ *
+ * His press on Share with Mode set to Orchestrator is the consent for ONE more
+ * thing: the joined Mac also keeps a copy of the folder's shared folder and may
+ * take in it. {@link PocketInvites.draft} takes the flavor; an Orchestrator
+ * invite's stored `routes` are the Read list and the four peer routes
+ * (`./device-scope.ts`'s `scopeRoutesFor('read', 'orchestrator')`), so the
+ * flavor IS a hashed fact, carried by the routes and by no new key: the
+ * invite's tuple and its record read as before, and 0.119.0 reads the invite
+ * whole. Its share line says so (`./pairing.ts`'s `shareLineOf`), and so does
+ * the joined device's line; {@link joinLinkOf} adds the link's one optional key,
+ * `m=o`, after `n`. The join (`fulfil()`) is unchanged: it compares the routes
+ * whole, so the device it writes carries exactly the invite's. A Sessions
+ * invite, its line, its link and its device read and hash byte for byte as
+ * before. Making the hub and the folder is the host's, after the record and the
+ * store write; nothing here makes either.
+ *
  * ## What this module does not do
  *
  * It spawns nothing, opens no socket and starts no process: a join starts
@@ -73,10 +90,11 @@ import { randomBytes } from 'node:crypto';
 
 import type { PocketRouteId } from '@shared/ipc/pocket';
 import { sessionNameRefusal, trimmedSessionName } from '@shared/session-names';
+import type { SharedFlavor } from '@shared/shared-projects';
 import type { ConfirmRecord } from '../config/confirm-record';
 import { gmuxError } from '../errors';
 import { getLog } from '../log';
-import { POCKET_DEVICE_AGENT, isPocketScopeProject, scopeRoutesFor } from './device-scope';
+import { POCKET_DEVICE_AGENT, holdsOrchestratorRoutes, isPocketScopeProject, scopeRoutesFor } from './device-scope';
 import {
   SHARE_PAIRING_INFOS,
   inviteIdOf,
@@ -123,7 +141,9 @@ const pocketLog = getLog('pocket');
  * An open invite (D1): its id, derived from its secret; the secret, 16 bytes,
  * base64url; the folder as `Session.projectPath` records it; the project's name
  * at the press; Read; a sorted copy of the Read routes; Claude Code; and the
- * end, a whole epoch minute.
+ * end, a whole epoch minute. Since Phase 379 (D13) an Orchestrator invite's
+ * routes are the Read routes and the four peer routes, sorted
+ * ({@link isOrchestratorInvite}); no other key moved.
  */
 export interface PocketInvite {
   readonly id: string;
@@ -256,6 +276,16 @@ function inviteNameOf(name: string, folder: string): string | null {
 }
 
 /**
+ * PHASE 379 (build/p379/SPEC.md D13): is this an Orchestrator invite, every
+ * one of the four peer routes in its stored routes? The flavor is read from
+ * the hashed routes and nowhere else, so it can never disagree with what his
+ * press agreed to.
+ */
+export function isOrchestratorInvite(invite: Pick<PocketInviteFields, 'routes'>): boolean {
+  return holdsOrchestratorRoutes(invite.routes);
+}
+
+/**
  * THE LINK (D18; research 148 §4.3): `tortie://join?` and exactly these keys,
  * in this order: `v` (the code's version), `h` (the public name, base64url, so
  * no link preview reads a host in clear), `p` (the public port), `fp` (the
@@ -264,6 +294,11 @@ function inviteNameOf(name: string, folder: string): string | null {
  * `e` (the end minute, 13 digits). Every value is base64url or digits, so
  * nothing is percent-encoded. The one composer: Make link's answer and Copy
  * link both compose here.
+ *
+ * PHASE 379 (build/p379/SPEC.md D18): an Orchestrator invite's link carries
+ * ONE more key, `m=o`, after `n` and before `e`; a Sessions link's keys and
+ * their order do not move. A Mac on 0.119.0 refuses an `m` link as not a
+ * Tortie link, its parser refusing any key it does not know (stated, Q3).
  */
 export function joinLinkOf(
   invite: PocketInvite,
@@ -281,6 +316,7 @@ export function joinLinkOf(
     `&dx=${identity.exchangePublic}` +
     `&ps=${invite.secret}` +
     `&n=${b64u(invite.name)}` +
+    (isOrchestratorInvite(invite) ? '&m=o' : '') +
     `&e=${String(invite.end)}`
   );
 }
@@ -371,13 +407,25 @@ export class PocketInvites {
    * D5, D6: mint a draft for a Share of `folder`, named `name`, and answer its
    * hashed facts, or a refusal sentence with nothing minted. A newer draft
    * replaces and zeroes the one before.
+   *
+   * PHASE 379 (D13): `flavor` is the share sheet's Mode. An `orchestrator`
+   * draft's routes are the Read list and the four peer routes; a `sessions`
+   * draft, the default, is the draft this always made.
    */
-  draft(folder: string, name: string): { draft: string; invite: PocketInviteFields } | { refusal: string } {
+  draft(
+    folder: string,
+    name: string,
+    flavor: SharedFlavor = 'sessions'
+  ): { draft: string; invite: PocketInviteFields } | { refusal: string } {
     this.sweep();
-    return this.quiet(() => this.draftNow(folder, name));
+    return this.quiet(() => this.draftNow(folder, name, flavor));
   }
 
-  private draftNow(folder: string, name: string): { draft: string; invite: PocketInviteFields } | { refusal: string } {
+  private draftNow(
+    folder: string,
+    name: string,
+    flavor: SharedFlavor
+  ): { draft: string; invite: PocketInviteFields } | { refusal: string } {
     const refusal = this.mayShare();
     if (refusal !== null) return { refusal };
     if (!isPocketScopeProject(folder)) return { refusal: SHARE_CANNOT };
@@ -391,7 +439,7 @@ export class PocketInvites {
       project: folder,
       name: shown,
       level: 'read',
-      routes: scopeRoutesFor('read'),
+      routes: scopeRoutesFor('read', flavor),
       agent: POCKET_DEVICE_AGENT,
       end: endMinuteOf(now)
     });

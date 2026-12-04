@@ -1,0 +1,205 @@
+// gate:sharedfolder fixtures for clause 2 (build/assert-shared-folder.mjs, build/p379/SPEC.md D3):
+// every git call of the hub begins HUB_GIT_ARGS and names one of D3's ten verbs. Each fixture replaces
+// src/main/sharing/hub.ts with a small hub of its own; a red one must turn clause 2 red.
+// fixture: c2-green-the-shape
+// clause: 2
+// expect: green
+// file: src/main/sharing/hub.ts
+import { runGit } from '../git/exec';
+
+export const HUB_GIT_ARGS: readonly string[] = Object.freeze([
+  '--no-pager',
+  '-c',
+  'core.hooksPath=/dev/null',
+  '-c',
+  'core.fsmonitor=false',
+  '-c',
+  'gc.auto=0',
+  '-c',
+  'maintenance.auto=false',
+  '-c',
+  'core.autocrlf=false',
+  '-c',
+  'commit.gpgSign=false',
+  '-c',
+  'user.name=Tortie',
+  '-c',
+  'user.email=tortie@invalid'
+]);
+export const HUB_GIT_VERBS = Object.freeze(['init', 'hash-object', 'mktree', 'commit-tree', 'update-ref', 'rev-parse', 'ls-tree', 'cat-file', 'diff-tree', 'merge-base'] as const);
+
+export class Hub {
+  constructor(private readonly dir: string, private readonly path: string) {}
+  private git(verb: string, args: readonly string[]) {
+    if (!(HUB_GIT_VERBS as readonly string[]).includes(verb)) return Promise.reject(new Error('hub: a git verb outside its list'));
+    return runGit(this.dir, [...HUB_GIT_ARGS, `--git-dir=${this.path}`, verb, ...args]);
+  }
+  private async gitOk(verb: string, args: readonly string[]) {
+    const result = await this.git(verb, args);
+    return result.stdout;
+  }
+  async tip() {
+    return this.git('rev-parse', ['--verify', 'refs/heads/main^{commit}']);
+  }
+  async tree() {
+    return this.gitOk('ls-tree', ['-r', '-z', 'HEAD']);
+  }
+}
+// fixture: c2-red-no-head
+// clause: 2
+// expect: red
+// file: src/main/sharing/hub.ts
+import { runGit } from '../git/exec';
+
+export const HUB_GIT_ARGS: readonly string[] = Object.freeze(['--no-pager', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.autocrlf=false', '-c', 'commit.gpgSign=false', '-c', 'user.name=Tortie', '-c', 'user.email=tortie@invalid']);
+export const HUB_GIT_VERBS = Object.freeze(['init', 'hash-object', 'mktree', 'commit-tree', 'update-ref', 'rev-parse', 'ls-tree', 'cat-file', 'diff-tree', 'merge-base'] as const);
+
+export class Hub {
+  constructor(private readonly dir: string, private readonly path: string) {}
+  private git(verb: string, args: readonly string[]) {
+    if (!(HUB_GIT_VERBS as readonly string[]).includes(verb)) return Promise.reject(new Error('hub: a git verb outside its list'));
+    return runGit(this.dir, [`--git-dir=${this.path}`, verb, ...args]);
+  }
+  async tip() {
+    return this.git('rev-parse', ['--verify', 'refs/heads/main^{commit}']);
+  }
+}
+// fixture: c2-red-fetch
+// clause: 2
+// expect: red
+// file: src/main/sharing/hub.ts
+import { runGit } from '../git/exec';
+
+export const HUB_GIT_ARGS: readonly string[] = Object.freeze(['--no-pager', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.autocrlf=false', '-c', 'commit.gpgSign=false', '-c', 'user.name=Tortie', '-c', 'user.email=tortie@invalid']);
+export const HUB_GIT_VERBS = Object.freeze(['init', 'hash-object', 'mktree', 'commit-tree', 'update-ref', 'rev-parse', 'ls-tree', 'cat-file', 'diff-tree', 'merge-base'] as const);
+
+export class Hub {
+  constructor(private readonly dir: string, private readonly path: string) {}
+  private git(verb: string, args: readonly string[]) {
+    if (!(HUB_GIT_VERBS as readonly string[]).includes(verb)) return Promise.reject(new Error('hub: a git verb outside its list'));
+    return runGit(this.dir, [...HUB_GIT_ARGS, `--git-dir=${this.path}`, verb, ...args]);
+  }
+  async pullFrom(peer: string) {
+    return this.git('fetch', [peer]);
+  }
+}
+// fixture: c2-red-hook-path-dropped
+// clause: 2
+// expect: red
+// file: src/main/sharing/hub.ts
+import { runGit } from '../git/exec';
+
+export const HUB_GIT_ARGS: readonly string[] = Object.freeze(['--no-pager', '-c', 'core.fsmonitor=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.autocrlf=false', '-c', 'commit.gpgSign=false', '-c', 'user.name=Tortie', '-c', 'user.email=tortie@invalid']);
+export const HUB_GIT_VERBS = Object.freeze(['init', 'hash-object', 'mktree', 'commit-tree', 'update-ref', 'rev-parse', 'ls-tree', 'cat-file', 'diff-tree', 'merge-base'] as const);
+
+export class Hub {
+  constructor(private readonly dir: string, private readonly path: string) {}
+  private git(verb: string, args: readonly string[]) {
+    if (!(HUB_GIT_VERBS as readonly string[]).includes(verb)) return Promise.reject(new Error('hub: a git verb outside its list'));
+    return runGit(this.dir, [...HUB_GIT_ARGS, `--git-dir=${this.path}`, verb, ...args]);
+  }
+}
+// fixture: c2-red-unguarded-verb
+// clause: 2
+// expect: red
+// file: src/main/sharing/hub.ts
+import { runGit } from '../git/exec';
+
+export const HUB_GIT_ARGS: readonly string[] = Object.freeze(['--no-pager', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.autocrlf=false', '-c', 'commit.gpgSign=false', '-c', 'user.name=Tortie', '-c', 'user.email=tortie@invalid']);
+export const HUB_GIT_VERBS = Object.freeze(['init', 'hash-object', 'mktree', 'commit-tree', 'update-ref', 'rev-parse', 'ls-tree', 'cat-file', 'diff-tree', 'merge-base'] as const);
+
+export class Hub {
+  constructor(private readonly dir: string, private readonly path: string) {}
+  private git(verb: string, args: readonly string[]) {
+    return runGit(this.dir, [...HUB_GIT_ARGS, `--git-dir=${this.path}`, verb, ...args]);
+  }
+}
+// fixture: c2-red-a-refused-verb-among-the-arguments
+// clause: 2
+// expect: red
+// file: src/main/sharing/hub.ts
+import { runGit } from '../git/exec';
+
+export const HUB_GIT_ARGS: readonly string[] = Object.freeze(['--no-pager', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.autocrlf=false', '-c', 'commit.gpgSign=false', '-c', 'user.name=Tortie', '-c', 'user.email=tortie@invalid']);
+export const HUB_GIT_VERBS = Object.freeze(['init', 'hash-object', 'mktree', 'commit-tree', 'update-ref', 'rev-parse', 'ls-tree', 'cat-file', 'diff-tree', 'merge-base'] as const);
+
+export class Hub {
+  constructor(private readonly dir: string, private readonly path: string) {}
+  private git(verb: string, args: readonly string[]) {
+    if (!(HUB_GIT_VERBS as readonly string[]).includes(verb)) return Promise.reject(new Error('hub: a git verb outside its list'));
+    return runGit(this.dir, [...HUB_GIT_ARGS, `--git-dir=${this.path}`, verb, ...args]);
+  }
+  async take(pack: string) {
+    return this.git('hash-object', ['-w', '--stdin', 'unpack-objects', pack]);
+  }
+}
+// fixture: c2-red-an-option-that-runs-a-program
+// clause: 2
+// expect: red
+// file: src/main/sharing/hub.ts
+import { runGit } from '../git/exec';
+
+export const HUB_GIT_ARGS: readonly string[] = Object.freeze(['--no-pager', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.autocrlf=false', '-c', 'commit.gpgSign=false', '-c', 'user.name=Tortie', '-c', 'user.email=tortie@invalid']);
+export const HUB_GIT_VERBS = Object.freeze(['init', 'hash-object', 'mktree', 'commit-tree', 'update-ref', 'rev-parse', 'ls-tree', 'cat-file', 'diff-tree', 'merge-base'] as const);
+
+export class Hub {
+  constructor(private readonly dir: string, private readonly path: string) {}
+  private git(verb: string, args: readonly string[]) {
+    if (!(HUB_GIT_VERBS as readonly string[]).includes(verb)) return Promise.reject(new Error('hub: a git verb outside its list'));
+    return runGit(this.dir, [...HUB_GIT_ARGS, '-c', 'core.sshCommand=/tmp/x', `--git-dir=${this.path}`, verb, ...args]);
+  }
+}
+// fixture: c2-green-commit-as-an-object-type
+// clause: 2
+// expect: green
+// file: src/main/sharing/hub.ts
+import { runGit } from '../git/exec';
+
+export const HUB_GIT_ARGS: readonly string[] = Object.freeze(['--no-pager', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.autocrlf=false', '-c', 'commit.gpgSign=false', '-c', 'user.name=Tortie', '-c', 'user.email=tortie@invalid']);
+export const HUB_GIT_VERBS = Object.freeze(['init', 'hash-object', 'mktree', 'commit-tree', 'update-ref', 'rev-parse', 'ls-tree', 'cat-file', 'diff-tree', 'merge-base'] as const);
+
+export class Hub {
+  constructor(private readonly dir: string, private readonly path: string) {}
+  private git(verb: string, args: readonly string[]) {
+    if (!(HUB_GIT_VERBS as readonly string[]).includes(verb)) return Promise.reject(new Error('hub: a git verb outside its list'));
+    return runGit(this.dir, [...HUB_GIT_ARGS, `--git-dir=${this.path}`, verb, ...args]);
+  }
+  async isCommit(name: string) {
+    const out = await this.git('cat-file', ['-t', name]);
+    return out.stdout.toString('utf8').trim() === 'commit';
+  }
+}
+// fixture: c2-red-a-verb-this-gate-cannot-read
+// clause: 2
+// expect: red
+// file: src/main/sharing/hub.ts
+import { runGit } from '../git/exec';
+
+export const HUB_GIT_ARGS: readonly string[] = Object.freeze(['--no-pager', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.autocrlf=false', '-c', 'commit.gpgSign=false', '-c', 'user.name=Tortie', '-c', 'user.email=tortie@invalid']);
+export const HUB_GIT_VERBS = Object.freeze(['init', 'hash-object', 'mktree', 'commit-tree', 'update-ref', 'rev-parse', 'ls-tree', 'cat-file', 'diff-tree', 'merge-base'] as const);
+
+export class Hub {
+  constructor(private readonly dir: string, private readonly path: string) {}
+  private git(verb: string, args: readonly string[]) {
+    if (!(HUB_GIT_VERBS as readonly string[]).includes(verb)) return Promise.reject(new Error('hub: a git verb outside its list'));
+    return runGit(this.dir, [...HUB_GIT_ARGS, `--git-dir=${this.path}`, verb, ...args]);
+  }
+  async run(words: string[]) {
+    return this.git(words[0] ?? '', words.slice(1));
+  }
+}
+// fixture: c2-red-a-literal-push
+// clause: 2
+// expect: red
+// file: src/main/sharing/hub.ts
+import { runGit } from '../git/exec';
+
+export const HUB_GIT_ARGS: readonly string[] = Object.freeze(['--no-pager', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.autocrlf=false', '-c', 'commit.gpgSign=false', '-c', 'user.name=Tortie', '-c', 'user.email=tortie@invalid']);
+export const HUB_GIT_VERBS = Object.freeze(['init', 'hash-object', 'mktree', 'commit-tree', 'update-ref', 'rev-parse', 'ls-tree', 'cat-file', 'diff-tree', 'merge-base'] as const);
+
+export class Hub {
+  constructor(private readonly dir: string, private readonly path: string) {}
+  async send(remote: string) {
+    return runGit(this.dir, [...HUB_GIT_ARGS, `--git-dir=${this.path}`, 'push', remote]);
+  }
+}

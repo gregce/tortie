@@ -1,0 +1,221 @@
+// gate:sharedfolder fixtures for clause 3 (build/assert-shared-folder.mjs, build/p379/SPEC.md D27):
+// a builder key never reaches an argv, and the exec plane refuses one for another machine before it
+// composes. The session fixtures replace src/main/tmux/sessions.ts with a small create of their own;
+// the exec plane and context fixtures replace those files. Every key here is a made-up name.
+// fixture: c3-green-the-shape
+// clause: 3
+// expect: green
+// file: src/main/tmux/sessions.ts
+import { execTmux } from './supervisor';
+
+export interface CreateTmuxSessionInput {
+  name: string;
+  cwd: string;
+  env?: Record<string, string>;
+  secretEnv?: Readonly<Record<string, string>>;
+}
+
+function secretEnvOf(input: CreateTmuxSessionInput): Record<string, string> | null {
+  const out: Record<string, string> = {};
+  for (const [name, value] of Object.entries(input.secretEnv ?? {})) out[name] = value;
+  return Object.keys(out).length === 0 ? null : out;
+}
+
+async function listInUpdateEnvironment(names: readonly string[]): Promise<void> {
+  for (const name of names) await execTmux(['set-option', '-ga', 'update-environment', name]);
+}
+
+export async function createSession(input: CreateTmuxSessionInput): Promise<string> {
+  const secret = secretEnvOf(input);
+  const args = ['new-session', '-d', '-P', '-s', input.name, '-c', input.cwd];
+  for (const [k, v] of Object.entries(input.env ?? {})) args.push('-e', `${k}=${v}`);
+  if (secret !== null) await listInUpdateEnvironment(Object.keys(secret));
+  return secret === null ? await execTmux(args) : await execTmux(args, { env: secret, noStart: true });
+}
+// fixture: c3-red-keys-pushed-as-pairs
+// clause: 3
+// expect: red
+// file: src/main/tmux/sessions.ts
+import { execTmux } from './supervisor';
+
+function secretEnvOf(input: { secretEnv?: Readonly<Record<string, string>> }): Record<string, string> | null {
+  return input.secretEnv === undefined ? null : { ...input.secretEnv };
+}
+
+export async function createSession(input: { name: string; secretEnv?: Readonly<Record<string, string>> }): Promise<string> {
+  const secret = secretEnvOf(input);
+  const args = ['new-session', '-d', '-s', input.name];
+  if (secret !== null) for (const [k, v] of Object.entries(secret)) args.push('-e', `${k}=${v}`);
+  return execTmux(args);
+}
+// fixture: c3-red-values-spread-into-the-argv
+// clause: 3
+// expect: red
+// file: src/main/tmux/sessions.ts
+import { execTmux } from './supervisor';
+
+export async function createSession(input: { name: string; secretEnv?: Readonly<Record<string, string>> }): Promise<string> {
+  const args = ['new-session', '-d', '-s', input.name];
+  return execTmux([...args, ...Object.values(input.secretEnv ?? {})]);
+}
+// fixture: c3-red-args-built-from-the-keys
+// clause: 3
+// expect: red
+// file: src/main/tmux/sessions.ts
+import { execTmux } from './supervisor';
+
+function secretEnvOf(input: { secretEnv?: Readonly<Record<string, string>> }): Record<string, string> | null {
+  return input.secretEnv === undefined ? null : { ...input.secretEnv };
+}
+
+export async function createSession(input: { name: string; secretEnv?: Readonly<Record<string, string>> }): Promise<string> {
+  const secret = secretEnvOf(input);
+  const args = ['new-session', '-d', '-s', input.name, ...(secret === null ? [] : Object.entries(secret).flat())];
+  return execTmux(args);
+}
+// fixture: c3-red-a-key-in-another-option
+// clause: 3
+// expect: red
+// file: src/main/tmux/sessions.ts
+import { execTmux } from './supervisor';
+
+function secretEnvOf(input: { secretEnv?: Readonly<Record<string, string>> }): Record<string, string> | null {
+  return input.secretEnv === undefined ? null : { ...input.secretEnv };
+}
+
+export async function createSession(input: { name: string; secretEnv?: Readonly<Record<string, string>> }): Promise<string> {
+  const secret = secretEnvOf(input);
+  const args = ['new-session', '-d', '-s', input.name];
+  return execTmux(args, { env: secret ?? undefined, noStart: true, stdin: Buffer.from(JSON.stringify(secret)) });
+}
+// fixture: c3-red-a-key-logged
+// clause: 3
+// expect: red
+// file: src/main/tmux/sessions.ts
+import { execTmux } from './supervisor';
+import { getLog } from '../log';
+
+const log = getLog('tmux');
+
+function secretEnvOf(input: { secretEnv?: Readonly<Record<string, string>> }): Record<string, string> | null {
+  return input.secretEnv === undefined ? null : { ...input.secretEnv };
+}
+
+export async function createSession(input: { name: string; secretEnv?: Readonly<Record<string, string>> }): Promise<string> {
+  const secret = secretEnvOf(input);
+  log.info('a keyed create', secret);
+  return execTmux(['new-session', '-d', '-s', input.name], { env: secret ?? undefined, noStart: true });
+}
+// fixture: c3-red-the-reader-runs-tmux
+// clause: 3
+// expect: red
+// file: src/main/tmux/sessions.ts
+import { execTmux } from './supervisor';
+
+async function secretEnvOf(input: { secretEnv?: Readonly<Record<string, string>> }): Promise<Record<string, string> | null> {
+  if (input.secretEnv === undefined) return null;
+  await execTmux(['set-environment', '-g', ...Object.entries(input.secretEnv).flat()]);
+  return { ...input.secretEnv };
+}
+
+export async function createSession(input: { name: string; secretEnv?: Readonly<Record<string, string>> }): Promise<string> {
+  const secret = await secretEnvOf(input);
+  return execTmux(['new-session', '-d', '-s', input.name], { env: secret ?? undefined, noStart: true });
+}
+// fixture: c3-red-the-exec-plane-refuses-after-composing
+// clause: 3
+// expect: red
+// file: src/main/machines/exec-plane.ts
+import { tmuxCommand } from './context';
+
+export async function spawnTmux(
+  ctx: { kind: 'local' | 'remote' },
+  args: readonly string[],
+  options: { env?: Readonly<Record<string, string>>; noStart?: boolean } = {}
+): Promise<string> {
+  const plan = tmuxCommand(ctx as never, args, [], options.noStart === true);
+  if ((options.env !== undefined || options.noStart === true) && ctx.kind === 'remote') throw new Error('refused');
+  return plan.file;
+}
+// fixture: c3-green-the-exec-plane-refuses-first
+// clause: 3
+// expect: green
+// file: src/main/machines/exec-plane.ts
+import { tmuxCommand } from './context';
+
+export async function spawnTmux(
+  ctx: { kind: 'local' | 'remote' },
+  args: readonly string[],
+  options: { env?: Readonly<Record<string, string>>; noStart?: boolean } = {}
+): Promise<string> {
+  if ((options.env !== undefined || options.noStart === true) && ctx.kind === 'remote') throw new Error('refused');
+  const run = async (): Promise<string> => {
+    const plan = tmuxCommand(ctx as never, args, [], options.noStart === true);
+    return plan.file;
+  };
+  return run();
+}
+// fixture: c3-red-the-exec-plane-refuses-only-env
+// clause: 3
+// expect: red
+// file: src/main/machines/exec-plane.ts
+import { tmuxCommand } from './context';
+
+export async function spawnTmux(
+  ctx: { kind: 'local' | 'remote' },
+  args: readonly string[],
+  options: { env?: Readonly<Record<string, string>>; noStart?: boolean } = {}
+): Promise<string> {
+  if (options.env !== undefined && ctx.kind === 'remote') throw new Error('refused');
+  return tmuxCommand(ctx as never, args, [], options.noStart === true).file;
+}
+// fixture: c3-red-context-drops-no-start-for-a-machine
+// clause: 3
+// expect: red
+// file: src/main/machines/context.ts
+export function tmuxCommand(
+  ctx: { kind: 'local' | 'remote'; bin: string; socket: string; confPath: string },
+  args: readonly string[],
+  envNames: readonly string[] = [],
+  noStart = false
+): { file: string; argv: string[] } {
+  if (ctx.kind === 'local') {
+    return { file: ctx.bin, argv: noStart ? ['-L', ctx.socket, '-N', ...args] : ['-L', ctx.socket, ...args] };
+  }
+  return { file: 'ssh', argv: [...envNames, ...args] };
+}
+// fixture: c3-green-the-keys-handed-as-a-create's-secret-env
+// clause: 3
+// expect: green
+// file: src/main/sessions/p379-fixture-keyed-create.ts
+import { builderKeysEnvFor } from '../sharing/keys-env';
+import { createSession } from '../tmux/sessions';
+
+export async function keyedCreate(name: string, cwd: string): Promise<void> {
+  const secretEnv = await builderKeysEnvFor({ cwd, agent: 'claude', paneEnvNames: [] });
+  await createSession({ name, cwd, secretEnv });
+}
+// fixture: c3-red-the-keys-put-on-an-argv-before-the-create
+// clause: 3
+// expect: red
+// file: src/main/sessions/p379-fixture-keyed-argv.ts
+import { builderKeysEnvFor } from '../sharing/keys-env';
+import { createSession } from '../tmux/sessions';
+
+export async function keyedCreate(name: string, cwd: string): Promise<void> {
+  const keys = await builderKeysEnvFor({ cwd, agent: 'claude', paneEnvNames: [] });
+  await createSession({ name, cwd, argv: ['env', ...Object.entries(keys).map(([k, v]) => `${k}=${v}`), 'claude'] });
+}
+// fixture: c3-red-the-keys-also-logged
+// clause: 3
+// expect: red
+// file: src/main/sessions/p379-fixture-keyed-log.ts
+import { builderKeysEnvFor } from '../sharing/keys-env';
+import { createSession } from '../tmux/sessions';
+import { getLog } from '../log';
+
+export async function keyedCreate(name: string, cwd: string): Promise<void> {
+  const secretEnv = await builderKeysEnvFor({ cwd, agent: 'claude', paneEnvNames: [] });
+  getLog('sessions').info('a keyed create', { names: Object.keys(secretEnv) });
+  await createSession({ name, cwd, secretEnv });
+}

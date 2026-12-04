@@ -115,6 +115,17 @@
  * classified has moved. `build/conformance-machines.mjs` counts these call
  * sites, so a third spawn in this directory fails the build rather than
  * quietly escaping the ledger.
+ *
+ * ## PHASE 379: A KEY RIDES THE CLIENT'S ENVIRONMENT, AND ONLY ON THIS MAC
+ *
+ * `ExecTmuxOptions.env` adds variables to the local tmux client's own
+ * environment and `noStart` puts `-N` on its argv (build/p379/SPEC.md D27).
+ * Both are refused for a remote context before anything is composed, the same
+ * place Phase 318's `stdin` is refused, so a builder key never crosses to
+ * another machine and never sits in an argv. No third spawn site was added:
+ * the local spawn above is handed the environment, and nothing else about it
+ * moved. Without either option a command composes and spawns byte for byte as
+ * it did.
  */
 
 import { execFile } from 'node:child_process';
@@ -196,7 +207,35 @@ export interface ExecTmuxOptions {
    * never travel to another machine. Absent, nothing about any spawn changes.
    */
   stdin?: Buffer;
+  /**
+   * PHASE 379 (build/p379/SPEC.md D27). Variables added to the tmux CLIENT's
+   * own environment for this one command, over `process.env`, and nowhere
+   * else: never an element of the argv, so no `ps` line, no message line of
+   * the server's and no failed command's text can hold a value. tmux copies a
+   * client variable into a new session only when the server's
+   * `update-environment` names it (measured on 3.7b and 3.6a, §0.1 item 10),
+   * which `../tmux/sessions.ts`'s keyed create sees to before it sends this.
+   *
+   * REFUSED FOR A REMOTE CONTEXT, before anything is composed, so a key never
+   * travels to another machine. A name that is not a variable name or a value
+   * holding NUL is refused too, before the spawn, because Node's own refusal of
+   * such an environment QUOTES THE VALUE in its message. Absent, the spawn's
+   * environment is `process.env` exactly as before.
+   */
+  env?: Readonly<Record<string, string>>;
+  /**
+   * PHASE 379 (D27). `-N` on this one command, composed by `./context.ts`'s
+   * `tmuxCommand`: tmux will not start a server for it, so a create whose
+   * client carries a key can never become the server that keeps that client's
+   * whole environment as its global one. With no server it answers `no server
+   * running` and starts nothing (measured). REFUSED FOR A REMOTE CONTEXT like
+   * `env`. Absent or false, the argv is byte for byte what it always was.
+   */
+  noStart?: boolean;
 }
+
+/** A name the client environment may carry: no `=`, no glob, no NUL. */
+const CLIENT_ENV_NAME = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
 // ---------------------------------------------------------------------------
 // The verb ledger
@@ -629,16 +668,27 @@ async function spawnTmux(
       'refused stdin for a remote context'
     );
   }
+  // PHASE 379 (D27). A key goes to this Mac's tmux and nowhere else: a client
+  // environment, or `-N`, for a machine is refused here, before anything is
+  // composed. Then every pair is checked before the spawn, naming no value.
+  if ((options.env !== undefined || options.noStart === true) && ctx.kind === 'remote') {
+    throw gmuxError(
+      'INVALID_INPUT',
+      'Tortie hands a key only to a session on this Mac.',
+      'refused a client environment for a remote context'
+    );
+  }
+  const clientEnv = clientEnvironmentOf(options.env);
   // PHASE 118. The composition is INSIDE the run, so a call refused because
   // Tortie is quitting never composes an argv at all.
   const run = async (hold: RemoteExecutionHold | null): Promise<string> => {
-    const plan = tmuxCommand(ctx, args, options.envNames ?? []);
+    const plan = tmuxCommand(ctx, args, options.envNames ?? [], options.noStart === true);
     try {
       const running = execFileP(plan.file, [...plan.argv], {
         timeout: options.timeoutMs ?? 10_000,
         killSignal: 'SIGKILL',
         maxBuffer: MAX_BUFFER_BYTES,
-        env: process.env
+        env: clientEnv
       });
       hold?.own(running.child);
       // PHASE 318. Written whole and closed right after the spawn. A tmux that
@@ -666,6 +716,33 @@ async function spawnTmux(
     },
     run
   );
+}
+
+/**
+ * The environment one local spawn runs with (Phase 379, D27): `process.env`
+ * itself when nothing is added, which is what every spawn had before, and
+ * otherwise a fresh object of `process.env` with the pairs over it, so
+ * `process.env` is never written.
+ *
+ * Every pair is checked FIRST and a bad one refuses the command whole, with a
+ * sentence that names no name and no value: Node refuses an environment value
+ * holding NUL with a message that QUOTES the value, and that message would
+ * reach a log.
+ */
+function clientEnvironmentOf(
+  env: Readonly<Record<string, string>> | undefined
+): NodeJS.ProcessEnv {
+  if (env === undefined) return process.env;
+  for (const [name, value] of Object.entries(env)) {
+    if (!CLIENT_ENV_NAME.test(name) || typeof value !== 'string' || value.includes('\u0000')) {
+      throw gmuxError(
+        'INVALID_INPUT',
+        'Tortie will not hand that key to a session.',
+        'refused a client environment pair that is not a name and a value'
+      );
+    }
+  }
+  return { ...process.env, ...env };
 }
 
 /**

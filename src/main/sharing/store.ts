@@ -26,6 +26,8 @@
  * verifier measured `<userData>/gmux` itself at 0755 (the Funnel record's
  * rule, `../pocket/funnel.ts`). So the file lives at
  * `<userData>/gmux/sharing/shared.json` rather than beside `pocket.json`.
+ * Since Phase 379's third fix round it is read, written and narrowed through
+ * `./disk.ts`, the domain's one door to the disk (a temp, then a rename).
  *
  * ## A bad row is dropped whole
  *
@@ -40,13 +42,32 @@
  * (`./held-text.ts`); a name that does not pass reads as the link's own name,
  * recovered from the folder token, else the From, and the row is kept, because
  * its keys are the join. Nothing is written back.
+ *
+ * ## An Orchestrator join keeps one block more (Phase 379)
+ *
+ * A join whose link said `m=o` AND whose first hold the owner's door served
+ * (build/p379/SPEC.md D18) keeps an `orchestrator` block beside Phase 378's
+ * fields: the clone's folder on this Mac (D18), what the second person GIVES
+ * his Mac (`read` at the join, `read-write` only by their own confirmation,
+ * D29), the setup's rows as `./setup.ts` writes them (D19), and the keys
+ * generation this Mac holds (D25, D26). A Sessions join has no block at all,
+ * so its row is written byte for byte as Phase 378 wrote it (row P3).
+ *
+ * The block is read field by field too, and a block with one field that is
+ * not what this file writes is dropped WHOLE, never partly merged: the row it
+ * rode on is kept as a Sessions join, one warning word and a count, no value.
+ * That is the same reading 0.119.0 gives the row, which knows no `orchestrator`
+ * key and builds its record from the fields it names (row K8), so neither a
+ * downgrade nor a damaged block can make a join wider than the second person
+ * agreed to: no block, no way back to his Mac, no hold.
  */
 
-import { chmodSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { join, posix } from 'node:path';
 import { app } from 'electron';
+import { projectPathFor, validateProjectName } from '@shared/project-create';
 import { openSealedText, sealText } from '../config/seal';
 import { getLog } from '../log';
+import { kindAt, ownRead, ownWrite } from './disk';
 import { sharedNameOf } from './held-text';
 
 const sharingLog = getLog('sharing');
@@ -72,6 +93,33 @@ export interface SharedDeviceKeys {
   /** The client certificate the door issued over `clientKey`, DER, base64url. Public. */
   readonly cert: string;
 }
+
+/**
+ * What an Orchestrator join keeps beside Phase 378's fields (Phase 379,
+ * build/p379/SPEC.md §7.5): present exactly on a join whose link said `m=o`
+ * and whose door served its first hold (D18).
+ */
+export interface SharedOrchestratorRecord {
+  /** This Mac's folder of the project, an absolute path: where the code is (or will be) cloned (D18). */
+  readonly clone: string;
+  /** What the second person gives his Mac (D29): `read` from the join, `read-write` only by their own press. */
+  readonly give: 'read' | 'read-write';
+  /**
+   * The setup's rows as `./setup.ts` writes them (D19), so they survive a
+   * relaunch: null before it wrote any, else one JSON object of at most
+   * {@link SHARED_SETUP_MAX_BYTES} bytes, read whole by setup's own reader.
+   */
+  readonly setup: unknown;
+  /** The keys generation this Mac holds (D25, D26): 0 before his first Send keys. */
+  readonly keysGen: number;
+}
+
+/** The most bytes the setup's rows may hold in a join record (six short rows, with room). */
+export const SHARED_SETUP_MAX_BYTES = 16_384;
+/** The longest clone folder a record keeps. */
+export const SHARED_CLONE_MAX_CHARS = 1_024;
+/** `~/<name>-2` to `~/<name>-<this>`: past it no folder is free and the join stays a Sessions join (D18). */
+export const SHARED_CLONE_SUFFIX_MAX = 99;
 
 /** One project this Mac joined. */
 export interface SharedJoinRecord {
@@ -104,6 +152,8 @@ export interface SharedJoinRecord {
   /** Epoch ms of the join. */
   readonly joinedAt: number;
   readonly device: SharedDeviceKeys;
+  /** Present exactly on an Orchestrator join (Phase 379, D18); absent on a Sessions join. */
+  readonly orchestrator?: SharedOrchestratorRecord;
 }
 
 export interface SharedStore {
@@ -169,6 +219,73 @@ function heldJoinNameOf(name: unknown, folder: string, from: string): string {
   return linkName ?? from;
 }
 
+/** An absolute folder in its one spelling: no `.`, `..`, doubled or trailing `/`, no control character. */
+function isCloneFolder(value: unknown): value is string {
+  if (typeof value !== 'string' || value.length < 2 || value.length > SHARED_CLONE_MAX_CHARS) return false;
+  // eslint-disable-next-line no-control-regex
+  if (!value.startsWith('/') || value.endsWith('/') || /[\u0000-\u001f\u007f]/.test(value)) return false;
+  return posix.normalize(value) === value;
+}
+
+/** The setup's rows: null, or one plain JSON object within its bound. Its own grammar is `./setup.ts`'s. */
+function isSetupRows(value: unknown): boolean {
+  if (value === null) return true;
+  if (typeof value !== 'object' || Array.isArray(value)) return false;
+  try {
+    return Buffer.byteLength(JSON.stringify(value), 'utf8') <= SHARED_SETUP_MAX_BYTES;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * An Orchestrator join's block, read field by field (Phase 379, row K7), or
+ * null when it does not read WHOLE: then the row it rode on is kept as a
+ * Sessions join, never partly merged and never wider.
+ */
+export function sharedOrchestratorOf(raw: unknown): SharedOrchestratorRecord | null {
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const r = raw as Record<string, unknown>;
+  if (!isCloneFolder(r['clone'])) return null;
+  if (r['give'] !== 'read' && r['give'] !== 'read-write') return null;
+  const keysGen = r['keysGen'];
+  if (typeof keysGen !== 'number' || !Number.isSafeInteger(keysGen) || keysGen < 0) return null;
+  if (!('setup' in r) || !isSetupRows(r['setup'])) return null;
+  return { clone: r['clone'], give: r['give'], setup: r['setup'], keysGen };
+}
+
+/**
+ * The folder an Orchestrator join's code is cloned into (D18): `<home>/<name>`
+ * when nothing is there, else the first free `<home>/<name>-<n>` from 2 to
+ * {@link SHARED_CLONE_SUFFIX_MAX}; null when the name is no folder name (the
+ * clone engine's own rule, `validateProjectName`) or none is free. `taken`
+ * answers whether anything, a link included, is at a path. Pure but for it:
+ * the join sheet's `Into` row and the join itself ask the same question
+ * (an existing clone of the share's remote is adopted later, by the setup,
+ * once the first pull has said which remote that is).
+ */
+export function cloneFolderFor(name: string, home: string, taken: (path: string) => boolean = pathTaken): string | null {
+  if (validateProjectName(name) !== null || !isCloneFolder(home)) return null;
+  const bare = projectPathFor(home, name);
+  if (!isCloneFolder(bare)) return null;
+  if (!taken(bare)) return bare;
+  for (let n = 2; n <= SHARED_CLONE_SUFFIX_MAX; n += 1) {
+    const next = `${bare}-${String(n)}`;
+    if (!isCloneFolder(next)) return null;
+    if (!taken(next)) return next;
+  }
+  return null;
+}
+
+/**
+ * Whether anything is at a path, a dangling link included. Only "nothing
+ * there" is free: a folder that cannot be read is taken. Read by `lstat` in a
+ * window on its folder (`./disk.ts`, the third fix round's one door).
+ */
+export function pathTaken(path: string): boolean {
+  return kindAt(path) !== 'none';
+}
+
 /** One row, read field by field, or null to drop it whole. Its name is held, never a reason to drop it (D8). */
 export function sharedJoinOf(raw: unknown): SharedJoinRecord | null {
   if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return null;
@@ -184,7 +301,7 @@ export function sharedJoinOf(raw: unknown): SharedJoinRecord | null {
   if (typeof joinedAt !== 'number' || !Number.isSafeInteger(joinedAt) || joinedAt <= 0) return null;
   const device = deviceOf(r['device']);
   if (device === null) return null;
-  return {
+  const record: SharedJoinRecord = {
     id: r['id'],
     host: r['host'],
     port: r['port'],
@@ -199,6 +316,9 @@ export function sharedJoinOf(raw: unknown): SharedJoinRecord | null {
     joinedAt,
     device
   };
+  // Phase 379: the block rides along only when it reads whole (row K7).
+  const orchestrator = r['orchestrator'] === undefined ? null : sharedOrchestratorOf(r['orchestrator']);
+  return orchestrator === null ? record : { ...record, orchestrator };
 }
 
 /**
@@ -209,7 +329,8 @@ export function sharedJoinOf(raw: unknown): SharedJoinRecord | null {
 export function readSharedStore(): { store: SharedStore; sealKnown: boolean } {
   let raw: unknown = null;
   try {
-    raw = JSON.parse(readFileSync(sharedStorePath(), 'utf8'));
+    const text = ownRead(sharedStorePath());
+    raw = text === null ? null : JSON.parse(text);
   } catch {
     // Missing or corrupt: no joins. Never repaired in place.
   }
@@ -228,6 +349,7 @@ export function readSharedStore(): { store: SharedStore; sealKnown: boolean } {
   const joins: SharedJoinRecord[] = [];
   const seen = new Set<string>();
   let dropped = 0;
+  let blocks = 0;
   for (const row of rows) {
     const join = sharedJoinOf(row);
     if (join === null || seen.has(join.id) || joins.length >= SHARED_JOINS_MAX) {
@@ -236,9 +358,11 @@ export function readSharedStore(): { store: SharedStore; sealKnown: boolean } {
     }
     seen.add(join.id);
     joins.push(join);
+    if (join.orchestrator === undefined && (row as Record<string, unknown>)['orchestrator'] !== undefined) blocks += 1;
   }
   // One word, and the count: never a value of a row.
   if (dropped > 0) sharingLog.warn('dropped joins that did not read whole', { count: dropped });
+  if (blocks > 0) sharingLog.warn('kept joins as sessions joins: their orchestrator block did not read whole', { count: blocks });
   return { store: { joins }, sealKnown: true };
 }
 
@@ -250,17 +374,9 @@ export function readSharedStore(): { store: SharedStore; sealKnown: boolean } {
 export function writeSharedStore(store: SharedStore): boolean {
   const sealed = sealText(SHARED_STORE_SEAL_PREFIX, JSON.stringify({ joins: store.joins }));
   if (sealed === undefined) return false;
-  const path = sharedStorePath();
-  try {
-    mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
-    // Narrowed every time: mkdirSync's mode touches nothing that exists.
-    chmodSync(dirname(path), 0o700);
-    const tmp = `${path}.tmp`;
-    writeFileSync(tmp, `${JSON.stringify({ version: 1, sealed }, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 });
-    renameSync(tmp, path); // atomic on the same volume
-    return true;
-  } catch {
-    sharingLog.warn('could not write the joins file');
-    return false;
-  }
+  // 0600 in a folder made 0700 and narrowed every time, a temp then a rename
+  // (atomic on the same volume), through the one door (`./disk.ts`).
+  if (ownWrite(sharedStorePath(), `${JSON.stringify({ version: 1, sealed }, null, 2)}\n`, 0o600)) return true;
+  sharingLog.warn('could not write the joins file');
+  return false;
 }

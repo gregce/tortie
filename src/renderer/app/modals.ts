@@ -14,6 +14,9 @@
  * Phase 320.2 took the last lines panel out, with its menu row and its channel.
  * Phase 378 put the four sharing sheets in, as four more re-exports, so the
  * file is still re-exports and nothing else.
+ * Phase 379 put two more in, Orchestrator's setup sheet and its changed-rule
+ * sheet (build/p379/SPEC.md D19, D21), opened from the second Mac's Join,
+ * Settings' Set up and a notice's Review, long after the window is up.
  *
  * What is NOT here, on purpose: the attention overlay, the confirm dialog,
  * the toasts, the empty states and the home screen. Those are refusal and
@@ -37,3 +40,8 @@ export { AddLoginModal } from './AddLoginModal';
 export { RaiseConfirm, ShareSheet } from '../sharing/ShareSheet';
 export { JoinSheet } from '../sharing/JoinSheet';
 export { JoiningSheet } from '../sharing/JoiningSheet';
+// Phase 379. Orchestrator's setup sheet and changed-rule sheet, opened from a
+// Join, Settings' Set up or a notice's Review. The Settings window loads the
+// setup sheet through a door of its own, which does not pull this chunk.
+export { SetupSheet } from '../sharing/SetupSheet';
+export { RuleSheet } from '../sharing/RuleSheet';
