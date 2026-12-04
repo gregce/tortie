@@ -13,7 +13,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ### Changed
 
-- When the connection is off, Share Project… and Settings, Shared Projects now let you turn it on where you are, with the same Allow as Phone, and Settings groups Machines and Shared Projects under Remote Access. It is the connection your iPhone uses, so turning it off in Phone stops sharing too
+- When the connection is off, Share Project… and Settings, Shared Projects now let you turn it on where you are, with the same Allow as Phone, and Settings groups Machines and Shared Projects under Remote Access. It is the connection your iPhone uses, so turning it off in Phone stops sharing too ([`1d918559`](https://github.com/gregce/tortie/commit/1d918559))
 
 ## 0.119.0 (2026-12-03)
 
