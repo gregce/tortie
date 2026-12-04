@@ -33,7 +33,7 @@
  */
 
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { connect, createServer, type Server, type Socket } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -58,13 +58,6 @@ vi.mock('electron', () => ({
     }
   },
   BrowserWindow: { getAllWindows: () => [] }
-}));
-
-// K8 imports the parent's own store by absolute path. Its `electron` meets
-// vitest.config.ts's alias, so the mock above serves it too; its log module
-// is the parent's own file, so it is quieted here.
-vi.mock('/private/var/tmp/tortie-wt/wt-p379-parent/src/main/log/index.ts', () => ({
-  getLog: () => ({ error: () => undefined, warn: () => undefined, info: () => undefined, debug: () => undefined })
 }));
 
 vi.mock('../../log', async (importOriginal) => {
@@ -1154,6 +1147,37 @@ const ROW = {
 };
 const BLOCK = { clone: '/Users/someone/p1', give: 'read', setup: null, keysGen: 0 };
 
+/**
+ * K8's parent: 0.119.0's own tree (`3e87955d`), named by `P379_PARENT_CHECKOUT`, else the
+ * phase's parent worktree when it is here. Neither is on the gates lane, so K8r holds its answer.
+ */
+const K8_PARENT = process.env['P379_PARENT_CHECKOUT'] ?? '/private/var/tmp/tortie-wt/wt-p379-parent';
+const K8_PARENT_STORE = join(K8_PARENT, 'src/main/sharing/store.ts');
+const k8ParentHere = existsSync(K8_PARENT_STORE);
+
+/** JSON with every object's keys sorted and an undefined value left out, as `toEqual` reads a record. */
+function canonical(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  if (value !== null && typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    const keys = Object.keys(record).filter((k) => record[k] !== undefined).sort();
+    return `{${keys.map((k) => `${JSON.stringify(k)}:${canonical(record[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+const k8Hash = (value: unknown): string => createHash('sha256').update(canonical(value)).digest('hex');
+
+/**
+ * Recorded from 0.119.0's own `sharedJoinOf` (`3e87955d`, its `src` exported from git into
+ * scratch and named by `P379_PARENT_CHECKOUT`) by K8's live half, 2026-12-04: the keys and
+ * the sha256 of its answer for `{ ...ROW, orchestrator: BLOCK }`. Held here so K8 still says
+ * what 0.119.0 reads once no parent tree is on the machine.
+ */
+const PARENT_K8_ANSWER = {
+  keys: ['device', 'dk', 'dx', 'folder', 'fp', 'from', 'host', 'id', 'joinedAt', 'label', 'name', 'open', 'port'] as readonly string[],
+  sha256: '35aa0bfeb093a128107c51225c87f6cc1a56ae6528990996db7c6a7085b6be52'
+} as const;
+
 describe('p379 — the join record', () => {
   it('K7 the orchestrator block is read field by field; a bad one is dropped whole and the row kept as a Sessions join', () => {
     expect(store.sharedJoinOf({ ...ROW, orchestrator: BLOCK })?.orchestrator).toEqual(BLOCK);
@@ -1209,9 +1233,13 @@ describe('p379 — the join record', () => {
     expect(JSON.stringify(added)).not.toContain(DEVICE.signPrivate);
   });
 
-  it('K8 0.119.0\'s own `sharedJoinOf` (the parent\'s file) reads an Orchestrator record as a Sessions join', async () => {
-    const parentFile = '/private/var/tmp/tortie-wt/wt-p379-parent/src/main/sharing/store.ts';
-    const parent = (await import(/* @vite-ignore */ parentFile)) as typeof import('../store');
+  it.skipIf(!k8ParentHere)('K8 0.119.0\'s own `sharedJoinOf` (the parent\'s file) reads an Orchestrator record as a Sessions join', async () => {
+    // Its `electron` meets vitest.config.ts's alias, so the mock above serves it too;
+    // its log module is the parent's own file, so it is quieted here.
+    vi.doMock(join(K8_PARENT, 'src/main/log/index.ts'), () => ({
+      getLog: () => ({ error: () => undefined, warn: () => undefined, info: () => undefined, debug: () => undefined })
+    }));
+    const parent = (await import(/* @vite-ignore */ K8_PARENT_STORE)) as typeof import('../store');
     const head = store.sharedJoinOf({ ...ROW, orchestrator: BLOCK })!;
     expect(head.orchestrator).toEqual(BLOCK);
     // The parent builds its record from the fields it names: the block is not one of them.
@@ -1220,6 +1248,17 @@ describe('p379 — the join record', () => {
     expect('orchestrator' in read!).toBe(false);
     const { orchestrator: _block, ...sessionsShape } = head;
     expect(read).toEqual(sessionsShape);
+    // What K8r holds is what this parent answered.
+    expect(Object.keys(read!).sort()).toEqual([...PARENT_K8_ANSWER.keys]);
+    expect(k8Hash(read)).toBe(PARENT_K8_ANSWER.sha256);
+  });
+
+  it('K8r 0.119.0\'s answer as recorded is this build\'s join with the block taken out (re-record with `P379_PARENT_CHECKOUT` naming 0.119.0\'s tree)', () => {
+    const head = store.sharedJoinOf({ ...ROW, orchestrator: BLOCK })!;
+    const { orchestrator, ...sessionsShape } = head;
+    expect(orchestrator).toEqual(BLOCK);
+    expect(Object.keys(sessionsShape).sort()).toEqual([...PARENT_K8_ANSWER.keys]);
+    expect(k8Hash(sessionsShape)).toBe(PARENT_K8_ANSWER.sha256);
   });
 
   it('K8b the clone folder is D18\'s: `<home>/<name>`, else the first free `-<n>`, a link taken, a name the clone engine refuses never one', () => {
