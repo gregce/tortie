@@ -89,7 +89,14 @@ const noop = (): void => undefined;
 // the pairing faces, which are this file's alone
 // ---------------------------------------------------------------------------
 
-const OFFER: PocketPairingOffer = { payload: JSON.stringify({ v: 3, h: NAME, p: 8443, fp: 'A'.repeat(43), e: NOW + 170_000 }), expiresAt: NOW + 170_000 };
+/**
+ * The code's own expiry, the number its QR encodes, written as the instant it was when the fixture was made:
+ * NOW + 170 s on a Mac in America/New_York. NOW is a LOCAL time (it keeps every drawn clock the same in any
+ * timezone), so `NOW + 170_000` here encoded another number on the gates lane, which runs in UTC, and the QR
+ * drew other modules (gates run 47312772180). `expiresAt` stays relative to NOW, as the countdown reads it.
+ */
+const OFFER_ENCODED_EXPIRY = 1_796_338_970_000;
+const OFFER: PocketPairingOffer = { payload: JSON.stringify({ v: 3, h: NAME, p: 8443, fp: 'A'.repeat(43), e: OFFER_ENCODED_EXPIRY }), expiresAt: NOW + 170_000 };
 const WAITING_VIEW: PocketPairingView = { state: 'waiting', expiresAt: OFFER.expiresAt, label: null, fingerprint: null, lines: [], hash: null, warning: '' };
 const PRESENTED_VIEW: PocketPairingView = {
   state: 'presented',
