@@ -46030,6 +46030,47 @@ Written on 2026-12-01 as the unqueued Orchestrator entry (G6 to G10) and edited 
 
 **What is NOT in this phase.** Any change to the door, its per-source limit or a phone's bytes; the three direction marks (Phase 379); 378.2's Settings work; the release itself, which follows once this lands, the tag moved by the main session.
 
+## Phase 379.1 — "yeah lets make it so and then cut 0.120" — Shared Projects, Orchestrator: Start without Skip all permissions (operator, 2026-12-04) QUEUED 2026-12-04, before 0.120.0
+
+**Subject.** `feat(sharing): start an orchestrator with or without Skip all permissions`
+
+**First body line.** `Phase 379.1: Start no longer requires Skip all permissions`
+
+**Semver.** No new item: the commit joins Phase 379's first Added item under `## Unreleased` (its words kept true, its link added by the follow-up), shipping in 0.120.0.
+
+**Tier 3.** Start creates an agent process, and this phase lets it create one where it refused before; it also rewrites the line the second person confirms before his Mac may type into their sessions. The budget stays lean: the gates, ONE app run of probe:p379's start arms at each Skip state beside the parent, a per-row matrix of those states, and two independent methods, one an attack.
+
+**Charter.** D20 of `build/p379/SPEC.md` refused Start unless Claude Code's `--dangerously-skip-permissions` was one of the second person's SEALED launch defaults. Asked what making it optional meant, he was told that a launch default applies to every Claude Code session Tortie starts on that Mac, so trying Orchestrator meant turning permission prompts off everywhere. His answer on 2026-12-04: "yeah lets make it so and then cut 0.120". So Start works either way, and 0.120.0 follows on that word once this lands.
+
+**What the tree says (read 2026-12-04 at `979dc798`).**
+
+- `startOnce` refuses with `SETUP_START_NEEDS_SKIP` (`Turn on Skip all permissions for Claude Code in Launch defaults first.`) while `dangerSealed()` is false (`src/main/sharing/setup.ts:160` and `:1476`), and `setupOf` puts the same sentence on the ready sheet (`:839`). `dangerSealed` reads `getSettings().launchDefaults.claude` (`:402`), which drops any danger flag the seal does not cover (`src/main/settings/store.ts`).
+- The session is created with `defaultLaunchArgs('claude', getSettings(), …)` (`launchArgs`, `:403`), so the flag reaches the argv exactly when it is sealed.
+- The ready sheet draws `Starts without permission prompts.`, or main's sentence with `Open Launch defaults` (`src/renderer/sharing/SetupSheet.tsx:190-210`, `sharing-copy.ts:298` and `:304`); `SharedStartResult.openLaunchDefaults` (`src/shared/ipc/sharing.ts:377`) tells the sheet to draw that button.
+- D29's line, which the second person confirms before his Mac may type into their sessions, ends `They start without permission prompts.` (`giveLineOf`, `src/main/sharing/wayback-door.ts:379`), compared whole by `confirmGive` (`:1094`). Once Skip is optional that sentence is not always true.
+- These are held by `src/main/sharing/__tests__/p379-setup.test.ts` (the refusal rows near 697), `src/renderer/sharing/__tests__/p379-setup-sheets.test.tsx` (246 to 451), `p379-surfaces.test.tsx` (the words, 815 to 819), and probe:p379's ST arm, which plants the flag through `settings:set` and grades the stand-in's own argv, and its `giveLineOf` (`build/p379/probe-p379.mjs:347`).
+
+**The mechanism.**
+
+1. Start is never refused for the Skip default. The session is still created with the person's own launch defaults, so it starts without prompts exactly when they sealed Skip, and asks by Claude Code's own rules otherwise. The refusal sentence and its Open Launch defaults button go.
+2. The ready sheet says `Starts without permission prompts.` only when that is true of the session Start will make, read by main from the sealed default, and says nothing about prompts otherwise. The line follows the setting while the sheet is open, and a press never starts a session the sheet did not describe.
+3. D29's line says something true whether prompts are on or off. Typing includes answering a session's questions, so a Mac that may type can make the session do anything it can. It stays one line in the fewest words, compared whole as now.
+4. Phase 379's spec rows D20 and D29 are marked as moved by this phase, and its CHANGELOG item stays true.
+
+**The proof, run rather than read.**
+
+- A matrix over the Skip states (sealed on, a hand-edited flag with no seal, off) against what the ready sheet draws, the press's answer, the session's argv read from the stand-in's own log, and D29's line. HEAD starts in all three, with the flag in the argv and the line on the sheet only when sealed; the parent refuses the second and third.
+- probe:p379's start arms at each state beside the parent, once; every other arm it runs reads as the parent's, a phone's and a Sessions share's answers byte for byte.
+- The attack: try to get a start without prompts that the second person did not seal, through the shared folder, the hub's state, the rules, a hand-edited settings file or a toggle between drawing and pressing; and try to confirm D29's line over a stale read.
+- Gates: `typecheck`, `build`, `npm test`, `conformance:pocket`, `conformance:pocket:hostile`, `gate:sharedfolder`, and `conformance:agents` if the create path moves, which it should not.
+
+**What is NOT in this phase.**
+
+- Any change to how a session is created, to Launch defaults, to the danger confirm or its seal, or to the section words `settingsSectionOf` takes.
+- Any change to the door, its routes, hash or lines, a phone's bytes, the hub or the shared folder.
+- A two-Mac run through real Funnel: the wire does not move.
+- Phase 378's C4 line race, which is found and not queued.
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47460,3 +47501,4 @@ cycle rather than only the evening it was written.
 - 2026-12-04, **PHASE 378.2 STARTED — Shared Projects: a Remote Access group in Settings holds Machines and Shared Projects, and Share turns the connection on in place** (`wf_e86fef2f-4df`; Tier 2 with an attack on the confirm path; on `9ed740f7`, after 379 landed, because both change the Settings and sharing surfaces). Spec, two builders (the surfaces, and probe:p3782 beside the parent), an integrator, one verifier, a fix once and a reverify. Phone keeps its own page; no door, hash, route or phone byte moves.
 - 2026-12-04, **PHASE 378.2 LANDED, `1d918559` — Shared Projects: a Remote Access group in Settings holds Machines and Shared Projects, and Share turns the connection on in place** (one CHANGELOG item under Changed, linked; Tier 2 with an attack on the confirm path; `wf_e86fef2f-4df`). **The verify approved on its first pass**, its own CDP instrument over eight launches reading the same record, hash and seven lines whether the door was turned on from the Share sheet, from Phone or from both at once, one door fork and one Funnel start a launch, and thirteen hostile plants beside a control. Its one minor was Phase 379's: K8 imported 0.119.0's store from the deleted `wt-p379-parent`, so `npm test` and the gates lane had been red since `3efdc7a0`; fixed in its own commit before the phase's, **`f7ab1cc3`** (`test(sharing)`: K8's live half runs when `P379_PARENT_CHECKOUT` names 0.119.0's tree, and K8r always holds that tree's recorded answer, red on a planted change to the join record). Stated, not fixed: RA1 and RA2 read calls by their spelling (an alias is caught only by C3, a computed bridge name by no commit gate; the gate's header and CLAUDE.md say so), C3 presses the prop and not the drawn switch, a door-on sheet does not follow the door turning off in Phone (as at the parent), and the eager set moved +10 bytes raw. Battery green but one row: the login-shell probe's forking-shell test missed its 300 ms deadline under the full run's load and passed 40 of 40 alone three times. Nothing was left on his Mac Pro (this phase never reached it); the cleanup freed 1.9 GB by df (du had read 3.3 GB, the worktrees' clones sharing blocks). Next: no phase is queued behind it; his moments still wait (try Orchestrator with a second person, builder key names before G9's first real use, and no release without his word).
 - 2026-12-04, **THE GATES LANE IS GREEN AGAIN, at `36c2da6a`** (gates run 47315315841, its second attempt). After 378.2 landed, the gates run on `1d918559` failed on 378.2's own U1 "showing" row: its NOW is a local time, but the pairing code's payload put `NOW + 170_000` into the QR, so on the lane's UTC the code encoded another instant and drew other modules than the fixture made in America/New_York. Fixed in **`36c2da6a`** (`test(settings)`, the encoded expiry a literal, the fixture unchanged; U1 to U3 and C1 to C7 pass in five timezones). The run on it then failed once on Phase 378's C4 (`p378-client.test.ts`: the test's door counted four lines from the client for a moment while the client's own count stayed at three) and passed on the re-run. Measured: the file alone, 12 of 12 quiet and 24 of 24 six at once; on the efficiency cores, eight at once, 1 failure in 64 at HEAD and 0 in 40 at 0.119.0 (`3e87955d`), too few to say 379 caused it. The likely window: the client gives a line's place back 250 ms after its close began (`SHARE_LINE_GRACE_MS`, 378.3), and a door process slower than that still counts the old line, so a phone behind the same public address could be refused once in that instant (the door holds four lines a source). **Found, not queued; it waits on him.**
+- 2026-12-04, **PHASE 379.1 QUEUED AND STARTED — Shared Projects, Orchestrator: Start no longer requires Skip all permissions** (Tier 3), on his word "yeah lets make it so and then cut 0.120", after he was told Start refused unless the second person sealed Skip all permissions, a launch default that turns prompts off for every Claude Code session on their Mac. Start works either way and says it starts without prompts only when that is true, and the line the second person confirms before his Mac may type into their sessions stops promising there are no prompts. **0.120.0 follows on the same word once it lands**: Orchestrator (379), the Remote Access group (378.2) and this.
