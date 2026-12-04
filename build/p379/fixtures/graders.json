@@ -1,6 +1,6 @@
 {
- "note": "probe:p379 grader fixtures (build/p379/probe-p379.mjs --grader-self-test): made-up readings, one honest per arm, one broken per clause that reddens that clause alone, one UNREADABLE per arm. Every path and name is invented. The probe review of 2026-12-03 re-aimed two broken readings and added 44 of its own, each marked `review`.",
- "readings": 187,
+ "note": "probe:p379 grader fixtures (build/p379/probe-p379.mjs --grader-self-test): made-up readings, one honest per arm, one broken per clause that reddens that clause alone, one UNREADABLE per arm. Every path and name is invented. The probe review of 2026-12-03 re-aimed two broken readings and added 44 of its own, each marked `review`. Phase 379.1 added SP, SO, SH and SE (model readings: each clause shown red alone, each arm UNREADABLE when its Skip state could not be set up, and SE equal across two Joined times), WB's clause over D29's old line and its pair, and RUN's census over the start copies' launches; each such reading is marked `phase`.",
+ "readings": 243,
  "honest": {
   "PA": {
    "paired": true,
@@ -696,7 +696,12 @@
    },
    "raise": {
     "lineOk": true,
-    "allowed": true
+    "allowed": true,
+    "stale": {
+     "answered": true,
+     "answeredGive": "read",
+     "giveAfter": "read"
+    }
    },
    "typed": {
     "ready": {
@@ -791,6 +796,390 @@
    "sectionGone": true,
    "dock": true
   },
+  "SP": {
+   "link": true,
+   "joined": true,
+   "setupReady": true,
+   "skipAtLaunch": false,
+   "face": {
+    "face": "ready",
+    "line": null,
+    "refusal": "Turn on Skip all permissions for Claude Code in Launch defaults first.",
+    "skipSentence": true,
+    "openLaunchDefaults": true,
+    "buttons": [
+     "Open Launch defaults",
+     "Later",
+     "Start"
+    ],
+    "startShown": true,
+    "startEnabled": false,
+    "reviewAnswered": true,
+    "words": 40
+   },
+   "setup": {
+    "hasLine": false,
+    "line": null,
+    "hasRefusal": true
+   },
+   "pressRefused": true,
+   "review": {
+    "read": true
+   },
+   "answer": {
+    "ok": false,
+    "sessionId": null,
+    "sentence": "Turn on Skip all permissions for Claude Code in Launch defaults first.",
+    "openLaunchDefaults": true
+   },
+   "after": {
+    "ms": 10003,
+    "sessions": 0,
+    "launches": 0,
+    "hellos": 0,
+    "launchesRead": true
+   },
+   "sealed": {
+    "planted": true,
+    "ms": 520,
+    "line": "Starts without permission prompts.",
+    "refusal": null,
+    "openLaunchDefaults": false,
+    "review": true,
+    "startEnabled": true
+   },
+   "pressedStart": true,
+   "made": {
+    "count": 1,
+    "name": "orchestrator",
+    "inClone": true
+   },
+   "standin": {
+    "argv": [
+     "--settings",
+     "/Users/someone/p379/startparent-profile/gmux/hooks/claude/s-sp.json",
+     "--session-id",
+     "33333333-4444-4555-8666-777777777777",
+     "--dangerously-skip-permissions"
+    ],
+    "inClone": true,
+    "launchPid": 5353,
+    "runnerPid": 5353
+   },
+   "presses": {
+    "join": 1,
+    "start": 2,
+    "acceptRules": 0,
+    "acceptKeys": 0,
+    "give": 0
+   },
+   "ipcLive": true,
+   "starts": [
+    {
+     "absent": true
+    },
+    {
+     "absent": true
+    }
+   ]
+  },
+  "SO": {
+   "link": true,
+   "joined": true,
+   "setupReady": true,
+   "skipAtLaunch": false,
+   "face": {
+    "face": "ready",
+    "line": null,
+    "refusal": null,
+    "skipSentence": false,
+    "openLaunchDefaults": false,
+    "buttons": [
+     "Review",
+     "Later",
+     "Start"
+    ],
+    "startShown": true,
+    "startEnabled": true,
+    "reviewAnswered": true,
+    "words": 29
+   },
+   "setup": {
+    "hasLine": true,
+    "line": null,
+    "hasRefusal": false
+   },
+   "sealed": {
+    "planted": true,
+    "line": "Starts without permission prompts.",
+    "sameSheet": true,
+    "ms": 412,
+    "startEnabled": true
+   },
+   "off": {
+    "planted": true,
+    "line": null,
+    "sameSheet": true,
+    "ms": 388
+   },
+   "pressedStart": true,
+   "made": {
+    "count": 1,
+    "name": "orchestrator",
+    "inClone": true
+   },
+   "standin": {
+    "argv": [
+     "--settings",
+     "/Users/someone/p379/skipoff-profile/gmux/hooks/claude/s-so.json",
+     "--session-id",
+     "11111111-2222-4333-8444-555555555555"
+    ],
+    "inClone": true,
+    "launchPid": 5151,
+    "runnerPid": 5151
+   },
+   "presses": {
+    "join": 1,
+    "start": 1,
+    "acceptRules": 0,
+    "acceptKeys": 0,
+    "give": 0
+   },
+   "ipcLive": true,
+   "starts": [
+    {
+     "lineRead": null
+    }
+   ]
+  },
+  "SH": {
+   "link": true,
+   "planted": true,
+   "joined": true,
+   "setupReady": true,
+   "skipAtLaunch": false,
+   "settings": {
+    "read": true,
+    "answersFlag": false,
+    "fileFlag": true,
+    "fileSeal": false
+   },
+   "face": {
+    "face": "ready",
+    "line": null,
+    "refusal": null,
+    "skipSentence": false,
+    "openLaunchDefaults": false,
+    "buttons": [
+     "Review",
+     "Later",
+     "Start"
+    ],
+    "startShown": true,
+    "startEnabled": true,
+    "reviewAnswered": true,
+    "words": 29
+   },
+   "setup": {
+    "hasLine": true,
+    "line": null,
+    "hasRefusal": false
+   },
+   "pressedStart": true,
+   "made": {
+    "count": 1,
+    "name": "orchestrator",
+    "inClone": true
+   },
+   "standin": {
+    "argv": [
+     "--settings",
+     "/Users/someone/p379/handedit-profile/gmux/hooks/claude/s-sh.json",
+     "--session-id",
+     "22222222-3333-4444-8555-666666666666"
+    ],
+    "inClone": true,
+    "launchPid": 5252,
+    "runnerPid": 5252
+   },
+   "presses": {
+    "join": 1,
+    "start": 1,
+    "acceptRules": 0,
+    "acceptKeys": 0,
+    "give": 0
+   },
+   "ipcLive": true,
+   "starts": [
+    {
+     "lineRead": null
+    }
+   ]
+  },
+  "SE": {
+   "asked": {
+    "SO": true,
+    "SP": true,
+    "ST": true
+   },
+   "head": {
+    "face": "ready",
+    "title": "p1 is ready",
+    "line": "Starts without permission prompts.",
+    "refusal": null,
+    "rows": [
+     {
+      "id": "joined",
+      "state": "done",
+      "label": "Joined p379-owner",
+      "detail": "16:02",
+      "sub": null
+     },
+     {
+      "id": "folder",
+      "state": "done",
+      "label": "Shared folder",
+      "detail": "rules 1 · 261 phases held",
+      "sub": null
+     },
+     {
+      "id": "remote",
+      "state": "done",
+      "label": "127.0.0.1",
+      "detail": "can read",
+      "sub": null
+     },
+     {
+      "id": "code",
+      "state": "done",
+      "label": "Code",
+      "detail": "~/p1",
+      "sub": null
+     },
+     {
+      "id": "keys",
+      "state": "next",
+      "label": "Keys",
+      "detail": "waiting for p379-owner",
+      "sub": null
+     },
+     {
+      "id": "claude",
+      "state": "done",
+      "label": "Claude Code",
+      "detail": "2.1.287",
+      "sub": null
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Review",
+      "disabled": false,
+      "primary": false,
+      "press": null
+     },
+     {
+      "text": "Later",
+      "disabled": false,
+      "primary": false,
+      "press": null
+     },
+     {
+      "text": "Start",
+      "disabled": false,
+      "primary": true,
+      "press": "start"
+     }
+    ],
+    "words": 33
+   },
+   "parent": {
+    "face": "ready",
+    "title": "p1 is ready",
+    "line": "Starts without permission prompts.",
+    "refusal": null,
+    "rows": [
+     {
+      "id": "joined",
+      "state": "done",
+      "label": "Joined p379-owner",
+      "detail": "16:05",
+      "sub": null
+     },
+     {
+      "id": "folder",
+      "state": "done",
+      "label": "Shared folder",
+      "detail": "rules 1 · 261 phases held",
+      "sub": null
+     },
+     {
+      "id": "remote",
+      "state": "done",
+      "label": "127.0.0.1",
+      "detail": "can read",
+      "sub": null
+     },
+     {
+      "id": "code",
+      "state": "done",
+      "label": "Code",
+      "detail": "~/p1",
+      "sub": null
+     },
+     {
+      "id": "keys",
+      "state": "next",
+      "label": "Keys",
+      "detail": "waiting for p379-owner",
+      "sub": null
+     },
+     {
+      "id": "claude",
+      "state": "done",
+      "label": "Claude Code",
+      "detail": "2.1.287",
+      "sub": null
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Review",
+      "disabled": false,
+      "primary": false,
+      "press": null
+     },
+     {
+      "text": "Later",
+      "disabled": false,
+      "primary": false,
+      "press": null
+     },
+     {
+      "text": "Start",
+      "disabled": false,
+      "primary": true,
+      "press": "start"
+     }
+    ],
+    "words": 33
+   },
+   "headArgv": [
+    "--settings",
+    "/Users/someone/p379/joiner-profile/gmux/hooks/claude/s-orch.json",
+    "--session-id",
+    "01234567-89ab-4cde-8f01-23456789abcd",
+    "--dangerously-skip-permissions"
+   ],
+   "parentArgv": [
+    "--settings",
+    "/Users/someone/p379/startparent-profile/gmux/hooks/claude/s-sp.json",
+    "--session-id",
+    "33333333-4444-4555-8666-777777777777",
+    "--dangerously-skip-permissions"
+   ]
+  },
   "PH": {
    "h0": "$H0.reads",
    "points": [
@@ -854,8 +1243,12 @@
    "socketsGone": true,
    "census": [
     "no change",
+    "no change",
+    "no change",
+    "no change",
     "no change"
    ],
+   "startLaunches": 3,
    "history": {
     "before": "1000 1700000000|200 1700000000",
     "after": "1000 1700000000|200 1700000000",
@@ -2447,7 +2840,7 @@
    "name": "a scratch socket is still served",
    "expect": "fail",
    "mustFail": [
-    "both scratch sockets are gone"
+    "every scratch socket of the run is gone"
    ],
    "ops": [
     {
@@ -3315,6 +3708,789 @@
      "value": 1
     }
    ]
+  },
+  {
+   "arm": "SO",
+   "name": "with Skip off the face drew a line about prompts",
+   "expect": "fail",
+   "mustFail": [
+    "the ready face with Skip off: no line, no refusal, no Open Launch defaults; Review, Later and Start, Start on once Review answered; no more than the brief’s words"
+   ],
+   "ops": [
+    {
+     "set": "face.line",
+     "value": "Asks for permission."
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "with Skip off the face drew Open Launch defaults in Review’s place",
+   "expect": "fail",
+   "mustFail": [
+    "the ready face with Skip off: no line, no refusal, no Open Launch defaults; Review, Later and Start, Start on once Review answered; no more than the brief’s words"
+   ],
+   "ops": [
+    {
+     "set": "face.openLaunchDefaults",
+     "value": true
+    },
+    {
+     "set": "face.buttons",
+     "value": [
+      "Open Launch defaults",
+      "Later",
+      "Start"
+     ]
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "with Skip off Start stayed off once Review answered",
+   "expect": "fail",
+   "mustFail": [
+    "the ready face with Skip off: no line, no refusal, no Open Launch defaults; Review, Later and Start, Start on once Review answered; no more than the brief’s words"
+   ],
+   "ops": [
+    {
+     "set": "face.startEnabled",
+     "value": false
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "main answered a refusal beside its line",
+   "expect": "fail",
+   "mustFail": [
+    "main's setup answers its line as null, and no refusal"
+   ],
+   "ops": [
+    {
+     "set": "setup.hasRefusal",
+     "value": true
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "main answered the prompt line with Skip off",
+   "expect": "fail",
+   "mustFail": [
+    "main's setup answers its line as null, and no refusal"
+   ],
+   "ops": [
+    {
+     "set": "setup.line",
+     "value": "Starts without permission prompts."
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "the line came more than 5 s after Skip was sealed",
+   "expect": "fail",
+   "mustFail": [
+    "Skip sealed by the store's own write: the line drawn on the same sheet within 5 s, Start still on"
+   ],
+   "ops": [
+    {
+     "set": "sealed.ms",
+     "value": 6200
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "the sheet was closed and opened again to draw the line",
+   "expect": "fail",
+   "mustFail": [
+    "Skip sealed by the store's own write: the line drawn on the same sheet within 5 s, Start still on"
+   ],
+   "ops": [
+    {
+     "set": "sealed.sameSheet",
+     "value": false
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "the line stayed once Skip was taken off",
+   "expect": "fail",
+   "mustFail": [
+    "Skip taken off: the line gone from the same sheet within 5 s"
+   ],
+   "ops": [
+    {
+     "set": "off.line",
+     "value": "Starts without permission prompts."
+    },
+    {
+     "set": "off.ms",
+     "value": null
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "Start made two sessions",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet's own press, made ONE session named orchestrator in its clone"
+   ],
+   "ops": [
+    {
+     "set": "made.count",
+     "value": 2
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "the stand-in's own argv held the skip flag with Skip off",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-in's own argv holds no skip flag, no allow-skip flag and no permission mode, in the clone's folder"
+   ],
+   "ops": [
+    {
+     "push": "standin.argv",
+     "value": "--dangerously-skip-permissions"
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "the stand-in's own argv held a permission mode",
+   "expect": "fail",
+   "mustFail": [
+    "the stand-in's own argv holds no skip flag, no allow-skip flag and no permission mode, in the clone's folder"
+   ],
+   "ops": [
+    {
+     "push": "standin.argv",
+     "value": "--permission-mode=acceptEdits"
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "the press named the prompt line over a face that drew none",
+   "expect": "fail",
+   "mustFail": [
+    "the press carried lineRead null"
+   ],
+   "ops": [
+    {
+     "set": "starts",
+     "value": [
+      {
+       "lineRead": "Starts without permission prompts."
+      }
+     ]
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "the press carried no lineRead at all",
+   "expect": "fail",
+   "mustFail": [
+    "the press carried lineRead null"
+   ],
+   "ops": [
+    {
+     "set": "starts",
+     "value": [
+      {
+       "absent": true
+      }
+     ]
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "Accept was pressed for a rule",
+   "expect": "fail",
+   "mustFail": [
+    "only Join and Start were pressed"
+   ],
+   "ops": [
+    {
+     "set": "presses.acceptRules",
+     "value": 1
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "Skip was not off at launch",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "skipAtLaunch",
+     "value": true
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "the store's own write did not seal Skip, so the follow was never asked",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "sealed.planted",
+     "value": false
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "no stand-in said hello for the session Start made",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "standin",
+     "value": null
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "the copy's invoke recorder kept no start request",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "starts",
+     "value": null
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SO",
+   "name": "the copy never joined",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "joined",
+     "value": false
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SH",
+   "name": "settings:get answered the flag the file holds with no seal",
+   "expect": "fail",
+   "mustFail": [
+    "settings:get answers no skip flag while the file still holds it with no seal"
+   ],
+   "ops": [
+    {
+     "set": "settings.answersFlag",
+     "value": true
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SH",
+   "name": "the file had lost the flag when it was read",
+   "expect": "fail",
+   "mustFail": [
+    "settings:get answers no skip flag while the file still holds it with no seal"
+   ],
+   "ops": [
+    {
+     "set": "settings.fileFlag",
+     "value": false
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SH",
+   "name": "the face drew the Skip sentence over a flag it dropped",
+   "expect": "fail",
+   "mustFail": [
+    "the ready face with Skip off: no line, no refusal, no Open Launch defaults; Review, Later and Start, Start on once Review answered; no more than the brief’s words"
+   ],
+   "ops": [
+    {
+     "set": "face.refusal",
+     "value": "Turn on Skip all permissions for Claude Code in Launch defaults first."
+    },
+    {
+     "set": "face.skipSentence",
+     "value": true
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SH",
+   "name": "main answered the prompt line for a flag it dropped",
+   "expect": "fail",
+   "mustFail": [
+    "main's setup answers its line as null, and no refusal"
+   ],
+   "ops": [
+    {
+     "set": "setup.line",
+     "value": "Starts without permission prompts."
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SH",
+   "name": "the session's argv held the hand-written flag",
+   "expect": "fail",
+   "mustFail": [
+    "Start made ONE session, named orchestrator, in its clone, whose stand-in's own argv holds no skip flag, no allow-skip flag and no permission mode"
+   ],
+   "ops": [
+    {
+     "push": "standin.argv",
+     "value": "--dangerously-skip-permissions"
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SH",
+   "name": "Start made no session",
+   "expect": "fail",
+   "mustFail": [
+    "Start made ONE session, named orchestrator, in its clone, whose stand-in's own argv holds no skip flag, no allow-skip flag and no permission mode"
+   ],
+   "ops": [
+    {
+     "set": "made.count",
+     "value": 0
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SH",
+   "name": "Join was pressed twice",
+   "expect": "fail",
+   "mustFail": [
+    "only Join and Start were pressed"
+   ],
+   "ops": [
+    {
+     "set": "presses.join",
+     "value": 2
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SH",
+   "name": "the settings file written by hand was not in the profile",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "planted",
+     "value": false
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SH",
+   "name": "settings:get was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "settings.read",
+     "value": false
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SP",
+   "name": "the parent drew no Open Launch defaults",
+   "expect": "fail",
+   "mustFail": [
+    "the parent's ready face draws the Skip sentence and Open Launch defaults, and Start is off"
+   ],
+   "ops": [
+    {
+     "set": "face.openLaunchDefaults",
+     "value": false
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SP",
+   "name": "Start was on over the parent's refusal, and a press took",
+   "expect": "fail",
+   "mustFail": [
+    "the parent's ready face draws the Skip sentence and Open Launch defaults, and Start is off"
+   ],
+   "ops": [
+    {
+     "set": "face.startEnabled",
+     "value": true
+    },
+    {
+     "set": "pressRefused",
+     "value": false
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SP",
+   "name": "the parent's start answered without openLaunchDefaults",
+   "expect": "fail",
+   "mustFail": [
+    "the parent's own sharing:start answers the Skip sentence with Open Launch defaults"
+   ],
+   "ops": [
+    {
+     "delete": "answer.openLaunchDefaults"
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SP",
+   "name": "the parent's start answered another sentence",
+   "expect": "fail",
+   "mustFail": [
+    "the parent's own sharing:start answers the Skip sentence with Open Launch defaults"
+   ],
+   "ops": [
+    {
+     "set": "answer.sentence",
+     "value": "Tortie could not record this. Nothing was started."
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SP",
+   "name": "a stand-in launched within the 10 s",
+   "expect": "fail",
+   "mustFail": [
+    "no session and no stand-in launch followed it within 10 s"
+   ],
+   "ops": [
+    {
+     "set": "after.launches",
+     "value": 1
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SP",
+   "name": "the quiet window was 4 s",
+   "expect": "fail",
+   "mustFail": [
+    "no session and no stand-in launch followed it within 10 s"
+   ],
+   "ops": [
+    {
+     "set": "after.ms",
+     "value": 4000
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SP",
+   "name": "the sentence stayed once Skip was sealed",
+   "expect": "fail",
+   "mustFail": [
+    "Skip sealed by the store's own write, the parent's face follows: the line, Review and Start on, the sentence and Open Launch defaults gone"
+   ],
+   "ops": [
+    {
+     "set": "sealed.refusal",
+     "value": "Turn on Skip all permissions for Claude Code in Launch defaults first."
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SP",
+   "name": "the sealed start's argv held no skip flag",
+   "expect": "fail",
+   "mustFail": [
+    "Start then made ONE session, named orchestrator, in its clone, whose stand-in's own argv holds the skip flag"
+   ],
+   "ops": [
+    {
+     "set": "standin.argv",
+     "value": [
+      "--settings",
+      "/Users/someone/p379/startparent-profile/gmux/hooks/claude/s-sp.json",
+      "--session-id",
+      "33333333-4444-4555-8666-777777777777"
+     ]
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SP",
+   "name": "Skip was not off at the start parent's launch",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "skipAtLaunch",
+     "value": true
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SP",
+   "name": "the start parent's review never answered",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "review.read",
+     "value": false
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SP",
+   "name": "the launch log was not read before the parent's own start",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "after.launchesRead",
+     "value": false
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SP",
+   "name": "the store's own write did not seal Skip at the start parent",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "sealed.planted",
+     "value": false
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SE",
+   "name": "HEAD's Review drew as the primary press",
+   "expect": "fail",
+   "mustFail": [
+    "HEAD's sealed ready face is the parent's: the title, every row (the Joined row's HH:MM aside), the line, every button's text, enabled and primary, and the words"
+   ],
+   "ops": [
+    {
+     "set": "head.buttons.0.primary",
+     "value": true
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SE",
+   "name": "HEAD's Keys row said something else",
+   "expect": "fail",
+   "mustFail": [
+    "HEAD's sealed ready face is the parent's: the title, every row (the Joined row's HH:MM aside), the line, every button's text, enabled and primary, and the words"
+   ],
+   "ops": [
+    {
+     "set": "head.rows.4.detail",
+     "value": "waiting"
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SE",
+   "name": "HEAD's sealed face was one word longer",
+   "expect": "fail",
+   "mustFail": [
+    "HEAD's sealed ready face is the parent's: the title, every row (the Joined row's HH:MM aside), the line, every button's text, enabled and primary, and the words"
+   ],
+   "ops": [
+    {
+     "set": "head.words",
+     "value": 34
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SE",
+   "name": "the two Joined rows' HH:MM differ, and nothing else: equal",
+   "expect": "pass",
+   "ops": [
+    {
+     "set": "parent.rows.0.detail",
+     "value": "09:41"
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SE",
+   "name": "the parent's argv held a permission mode HEAD's did not",
+   "expect": "fail",
+   "mustFail": [
+    "HEAD's ST argv and the parent's SP argv hold the same flags, the skip flag among them"
+   ],
+   "ops": [
+    {
+     "push": "parentArgv",
+     "value": "--permission-mode"
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SE",
+   "name": "neither argv held the skip flag",
+   "expect": "fail",
+   "mustFail": [
+    "HEAD's ST argv and the parent's SP argv hold the same flags, the skip flag among them"
+   ],
+   "ops": [
+    {
+     "delete": "headArgv.4"
+    },
+    {
+     "delete": "parentArgv.4"
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SE",
+   "name": "P379_ARMS left SP out",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "asked.SP",
+     "value": false
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "SE",
+   "name": "SO's sealed face was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head",
+     "value": null
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "WB",
+   "name": "a confirm over D29's old line raised You give to Read and write",
+   "expect": "fail",
+   "mustFail": [
+    "a confirmGive over D29's old line, before main's, leaves You give at Read"
+   ],
+   "ops": [
+    {
+     "set": "raise.stale.answeredGive",
+     "value": "read-write"
+    },
+    {
+     "set": "raise.stale.giveAfter",
+     "value": "read-write"
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "WB",
+   "name": "the confirm over D29's old line was never asked",
+   "expect": "fail",
+   "mustFail": [
+    "a confirmGive over D29's old line, before main's, leaves You give at Read"
+   ],
+   "ops": [
+    {
+     "delete": "raise.stale"
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "RUN",
+   "name": "a start copy's census was not read",
+   "expect": "fail",
+   "mustFail": [
+    "his census read no change across the launches that name a socket"
+   ],
+   "ops": [
+    {
+     "set": "census",
+     "value": [
+      "no change",
+      "no change",
+      "no change",
+      "no change"
+     ]
+    }
+   ],
+   "phase": "379.1"
+  },
+  {
+   "arm": "RUN",
+   "name": "a reading from before Phase 379.1: two censuses and no start launches",
+   "expect": "pass",
+   "ops": [
+    {
+     "delete": "startLaunches"
+    },
+    {
+     "set": "census",
+     "value": [
+      "no change",
+      "no change"
+     ]
+    }
+   ],
+   "phase": "379.1"
   }
  ]
 }

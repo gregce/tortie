@@ -369,9 +369,7 @@ export function SettingsApp(): React.JSX.Element {
         {section === 'project-line' ? <FoldSection /> : null}
         {section === 'arch' ? <ArchSection /> : null}
         {section === 'phone' ? <PhoneSection /> : null}
-        {section === 'shared-projects' ? (
-          <SharedProjectsSection onOpenLaunchDefaults={() => setSection('launch-defaults')} />
-        ) : null}
+        {section === 'shared-projects' ? <SharedProjectsSection /> : null}
       </main>
     </div>
   );

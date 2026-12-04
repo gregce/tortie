@@ -68,8 +68,8 @@
  * ON THE SECOND MAC, an Orchestrator join's row draws `Set up` until Start and
  * `Open` after it (D19), and under it `You give` with `Read` / `Read and
  * write` (D29): RAISING ASKS, as his raise does, over main's line ("Lets <his
- * Mac> type into your Claude Code sessions of <name>. They start without
- * permission prompts."), with Allow and Cancel; lowering is a narrowing and
+ * Mac> type into your Claude Code sessions of <name>, and do anything they
+ * can.", Phase 379.1's D8), with Allow and Cancel; lowering is a narrowing and
  * needs no press beyond its own.
  *
  * SET UP OPENS THE SETUP SHEET OVER THIS PAGE, as Invite a Mac opens the share
@@ -544,16 +544,10 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
 /**
  * The section as Settings mounts it: main's sharing status and this Mac's
  * joins, read when the page opens and followed through main's pushes; every
- * change a press. `onOpenLaunchDefaults` (Phase 379, D20) moves the rail to
- * Launch defaults, where Start's refusal sends the second person. Since Phase
- * 378.2 nothing here sends a person to Phone: the connection is turned on on
- * this page.
+ * change a press. Since Phase 378.2 nothing here sends a person to Phone: the
+ * connection is turned on on this page.
  */
-export function SharedProjectsSection({
-  onOpenLaunchDefaults
-}: {
-  onOpenLaunchDefaults?: () => void;
-}): React.JSX.Element {
+export function SharedProjectsSection(): React.JSX.Element {
   const api = gmuxBridge()?.sharing ?? null;
   const [status, setStatus] = useState<SharedOwnerStatus | null>(null);
   const [joins, setJoins] = useState<readonly SharedJoin[]>([]);
@@ -817,15 +811,7 @@ export function SharedProjectsSection({
         <GiveConfirm joinId={giving} onClose={() => setGiving(null)} onDone={setJoins} />
       ) : null}
       {settingUp !== null && setupMod !== null ? (
-        <setupMod.SetupSheet
-          key={settingUp}
-          joinId={settingUp}
-          onClose={() => setSettingUp(null)}
-          onOpenLaunchDefaults={() => {
-            setSettingUp(null);
-            onOpenLaunchDefaults?.();
-          }}
-        />
+        <setupMod.SetupSheet key={settingUp} joinId={settingUp} onClose={() => setSettingUp(null)} />
       ) : null}
     </>
   );

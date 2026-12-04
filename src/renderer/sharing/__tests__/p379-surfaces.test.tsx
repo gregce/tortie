@@ -551,7 +551,7 @@ describe('U4: Settings on the second Mac', () => {
     expect(html).toMatch(/aria-checked="false" class="set-segment"[^>]*data-shared-give="read-write">Read and write</);
     const started = page({
       joins: [ORCH_JOIN],
-      setups: { [ORCH_JOIN.id]: { joinId: ORCH_JOIN.id, name: 'p1', from: 'mac', folder: '~/p1', rows: [], ready: true, started: true, refusal: null } }
+      setups: { [ORCH_JOIN.id]: { joinId: ORCH_JOIN.id, name: 'p1', from: 'mac', folder: '~/p1', rows: [], ready: true, started: true, line: null } }
     });
     expect(started).toMatch(/data-shared-join-open="open">Open</);
     expect(started).not.toContain('>Set up<');
@@ -567,7 +567,9 @@ describe('U4: Settings on the second Mac', () => {
   });
 
   it('U4: Read and write asks over main’s line with Allow and Cancel; Read lowers with no press', () => {
-    const line = 'Lets mac type into your Claude Code sessions of p1. They start without permission prompts.';
+    // Phase 379.1 (build/p3791/SPEC.md D8): what the grant reaches, true with prompts on or off, in the parent's 15 words.
+    const line = 'Lets mac type into your Claude Code sessions of p1, and do anything they can.';
+    expect(line.split(' ')).toHaveLength(15);
     const html = renderToStaticMarkup(<share.RaiseConfirmView lines={[line]} busy={false} onClose={noop} onAllow={noop} />);
     expect(wordsOf(html)).toEqual([...line.split(' '), copy.BTN_CANCEL, copy.BTN_ALLOW]);
     expect(wordsOf(html)).toHaveLength(17);
@@ -812,11 +814,10 @@ describe('U7: the words', () => {
     YOU_GIVE_READ: 'Your sessions, to read',
     ROW_INTO: 'Into',
     JOINED_SESSIONS_ONLY: 'Joined for sessions only.',
-    STARTS_WITHOUT_PROMPTS: 'Starts without permission prompts.',
+    // Phase 379.1: the ready line is main's (`SharedSetup.line`), and Open Launch defaults is gone with its refusal.
     BTN_REVIEW: 'Review',
     BTN_LATER: 'Later',
     BTN_START: 'Start',
-    BTN_OPEN_LAUNCH_DEFAULTS: 'Open Launch defaults',
     BTN_NOT_NOW: 'Not now',
     BTN_ACCEPT: 'Accept',
     BTN_SEND_KEYS: 'Send keys',
@@ -833,6 +834,9 @@ describe('U7: the words', () => {
   it('U7: sharing-copy.ts says each word as §6 spells it', () => {
     const table = copy as unknown as Record<string, unknown>;
     for (const [name, word] of Object.entries(WORDS)) expect(table[name], name).toBe(word);
+    // Phase 379.1: neither the line nor the button that sent a person to Launch defaults is the renderer's any more.
+    expect(table['STARTS_WITHOUT_PROMPTS']).toBeUndefined();
+    expect(table['BTN_OPEN_LAUNCH_DEFAULTS']).toBeUndefined();
     expect(copy.FLAVOR_LABEL).toEqual({ sessions: 'Sessions', orchestrator: 'Orchestrator' });
     expect(copy.setupTitle('p1')).toBe('Setting up p1');
     expect(copy.readyTitle('p1')).toBe('p1 is ready');
@@ -875,8 +879,13 @@ describe('U7: the words', () => {
   });
 
   it('U7: main’s sentences read as §6 says them', () => {
-    expect(read('src/main/sharing/setup.ts')).toContain(
-      "'Turn on Skip all permissions for Claude Code in Launch defaults first.'"
+    // Phase 379.1 (build/p3791/SPEC.md D3, D8): the ready line is main's, said once; no Skip sentence is left; and
+    // D29's line says what the grant reaches.
+    const setupText = read('src/main/sharing/setup.ts');
+    expect(setupText.split("'Starts without permission prompts.'").length - 1).toBe(1);
+    expect(setupText).not.toContain('Turn on Skip all permissions');
+    expect(read('src/main/sharing/wayback-door.ts')).toContain(
+      'return `Lets ${join.from} type into your Claude Code sessions of ${join.name}, and do anything they can.`;'
     );
     expect(read('src/main/sharing/keys.ts')).toContain('Remove cannot take them back.');
     expect(read('src/main/sharing/keys.ts')).toContain('could not be sent.');

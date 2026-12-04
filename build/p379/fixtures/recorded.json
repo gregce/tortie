@@ -1,5 +1,5 @@
 {
- "note": "probe:p379 recorded readings (build/p379/probe-p379.mjs --grader-self-test): the integrator’s run of the probe on 3e87955d, 2026-12-03, 18 passed and WB failed, every scratch path replaced by /Users/someone/p379, graded by the reviewed graders. `recorded` is each arm’s reading as the run wrote it, with what the reviewed graders must answer and why; `completed` adds to two of them what the reviewed probe reads, from the run’s kept world; `broken` breaks either. Written by the probe review. IL (added by the third fix round) is that round's own run of the probe, recorded as it wrote it (counts and booleans only).",
+ "note": "probe:p379 recorded readings (build/p379/probe-p379.mjs --grader-self-test): the integrator’s run of the probe on 3e87955d, 2026-12-03, 18 passed and WB failed, every scratch path replaced by /Users/someone/p379, graded by the reviewed graders. `recorded` is each arm’s reading as the run wrote it, with what the reviewed graders must answer and why; `completed` adds to two of them what the reviewed probe reads, from the run’s kept world; `broken` breaks either. Written by the probe review. IL (added by the third fix round) is that round's own run of the probe, recorded as it wrote it (counts and booleans only). Phase 379.1 added WB's clause over D29's old line, which the broken reading that deletes the raise fails too, and four arms no run has recorded yet (SP, SO, SH, SE).",
  "readings": 46,
  "recorded": {
   "PA": {
@@ -1815,6 +1815,7 @@
     "five screens, every row of his pane the joiner's own capture-pane",
     "at Read, 100 keys sent no ask and reached nothing, and the strip says Read only",
     "the second person's raise: D29's line, one Allow",
+    "a confirmGive over D29's old line, before main's, leaves You give at Read",
     "once the second Mac reads its session idle, the picture his Mac is served is not asking",
     "after the raise his keys land in the stand-in's own log"
    ],

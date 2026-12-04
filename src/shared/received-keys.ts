@@ -3,7 +3,7 @@
  * which VALUES (Phase 379, build/p379/SPEC.md D23, D24).
  *
  * AN ALLOW SHAPE, NEVER A DENY LIST. A received name is a variable another
- * Mac sets in a session that runs with its permission prompts off. The attack
+ * Mac sets in a session that may run with its permission prompts off. The attack
  * on this phase's keys design ran 36 names past the deny list it proposed, and
  * 30 of them moved what a program loads, runs or talks to (`PERL5LIB`,
  * `RUBYLIB`, `NODE_PATH`, `MAKEFILES`, `RUSTC_WRAPPER`, `GOFLAGS`, a mixed-case

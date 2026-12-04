@@ -89,7 +89,10 @@ const P1 = '/Users/someone/p1';
 const J = '0123456789abcdef';
 const JS = `share:${J}`;
 const V64 = '9f'.repeat(32);
-const LINE = 'Lets Studio type into your Claude Code sessions of p1. They start without permission prompts.';
+// Phase 379.1 (build/p3791/SPEC.md D8): D29's line says what the grant reaches, prompts on or off.
+const LINE = 'Lets Studio type into your Claude Code sessions of p1, and do anything they can.';
+/** The ready line a sealed person's Start sheet draws and names back (Phase 379.1, D6). */
+const READY_LINE = 'Starts without permission prompts.';
 // Phase 378.2 (build/p3782/SPEC.md D9): the door's sentence names no page.
 const NO_DOOR = 'Turn on the connection first.';
 
@@ -121,9 +124,9 @@ const TEAM: SharedTeam = {
 };
 const KEYS: SharedKeysState = { chosen: ['GITHUB_TOKEN'], offered: 3, sentTo: 1 };
 const SENT: SharedSendKeysResult = { sent: 1, failed: 0, sentence: 'Sent 1 keys to Laptop. Remove cannot take them back.' };
-const SETUP: SharedSetup = { joinId: J, name: 'p1', from: 'Studio', folder: '/Users/someone/p1-2', rows: [], ready: false, started: false, refusal: null };
-const STARTED: SharedStartResult = { ok: true, sessionId: 's-orchestrator', sentence: null, openLaunchDefaults: false };
-const NOT_STARTED: SharedStartResult = { ok: false, sessionId: null, sentence: null, openLaunchDefaults: false };
+const SETUP: SharedSetup = { joinId: J, name: 'p1', from: 'Studio', folder: '/Users/someone/p1-2', rows: [], ready: false, started: false, line: null };
+const STARTED: SharedStartResult = { ok: true, sessionId: 's-orchestrator', sentence: null };
+const NOT_STARTED: SharedStartResult = { ok: false, sessionId: null, sentence: null };
 const REVIEW: SharedRulesReview = { joinId: J, from: 'Studio', version: V64, files: [], keyNames: null };
 const NO_KEYS: SharedKeysState = { chosen: [], offered: 0, sentTo: 0 };
 const JOINS: SharedJoin[] = [
@@ -322,16 +325,23 @@ const HONEST: Case[] = [
   { channel: 'sharing:sendKeys', args: ['0123456789abcdef0123456789abcdef'], calls: ['sendKeys "0123456789abcdef0123456789abcdef"'], answer: SENT },
   { channel: 'sharing:setup', args: [J], calls: [`setup ${J}`], answer: SETUP },
   { channel: 'sharing:setup', args: [JS], calls: [`setup ${J}`], answer: SETUP },
+  // Phase 379.1 (D6): the press names the ready line its sheet drew, or null, and the port gets exactly the four.
   {
     channel: 'sharing:start',
-    args: [{ joinId: JS, versionRead: V64, namesRead: ['GITHUB_TOKEN'] }],
-    calls: [`start ${JSON.stringify({ joinId: J, versionRead: V64, namesRead: ['GITHUB_TOKEN'] })}`],
+    args: [{ joinId: JS, versionRead: V64, namesRead: ['GITHUB_TOKEN'], lineRead: READY_LINE }],
+    calls: [`start ${JSON.stringify({ joinId: J, versionRead: V64, namesRead: ['GITHUB_TOKEN'], lineRead: READY_LINE })}`],
     answer: STARTED
   },
   {
     channel: 'sharing:start',
-    args: [{ joinId: J, versionRead: V64, namesRead: [] }],
-    calls: [`start ${JSON.stringify({ joinId: J, versionRead: V64, namesRead: [] })}`],
+    args: [{ joinId: J, versionRead: V64, namesRead: [], lineRead: null }],
+    calls: [`start ${JSON.stringify({ joinId: J, versionRead: V64, namesRead: [], lineRead: null })}`],
+    answer: STARTED
+  },
+  {
+    channel: 'sharing:start',
+    args: [{ joinId: J, versionRead: V64, namesRead: [], lineRead: 'L'.repeat(256), extra: 'dropped' }],
+    calls: [`start ${JSON.stringify({ joinId: J, versionRead: V64, namesRead: [], lineRead: 'L'.repeat(256) })}`],
     answer: STARTED
   },
   { channel: 'sharing:review', args: [JS], calls: [`review ${J}`], answer: REVIEW },
@@ -390,16 +400,24 @@ const HOSTILE: Case[] = [
   ...NOT_A_JOIN.map((joinId): Case => ({ channel: 'sharing:setup', args: [joinId], calls: [], answer: null })),
   ...NOT_A_JOIN.map((joinId): Case => ({ channel: 'sharing:review', args: [joinId], calls: [], answer: null })),
   ...NOT_A_JOIN.map((joinId): Case => ({ channel: 'sharing:proposeGive', args: [joinId], calls: [], answer: null })),
+  // Each with an honest `lineRead`, so it is refused for its own field; then the line's own refusals (Phase 379.1, D6).
   ...[
     null,
     42,
     JS,
-    ...NOT_A_JOIN.map((joinId) => ({ joinId, versionRead: V64, namesRead: [] })),
-    { joinId: JS, versionRead: 42, namesRead: [] },
-    { joinId: JS, versionRead: null, namesRead: [] },
-    { joinId: JS, versionRead: `${V64}0`, namesRead: [] },
-    { joinId: JS, namesRead: [] },
-    ...[...NOT_NAMES, undefined].map((namesRead) => ({ joinId: JS, versionRead: V64, namesRead }))
+    ...NOT_A_JOIN.map((joinId) => ({ joinId, versionRead: V64, namesRead: [], lineRead: null })),
+    { joinId: JS, versionRead: 42, namesRead: [], lineRead: null },
+    { joinId: JS, versionRead: null, namesRead: [], lineRead: null },
+    { joinId: JS, versionRead: `${V64}0`, namesRead: [], lineRead: null },
+    { joinId: JS, namesRead: [], lineRead: null },
+    ...[...NOT_NAMES, undefined].map((namesRead) => ({ joinId: JS, versionRead: V64, namesRead, lineRead: null })),
+    { joinId: JS, versionRead: V64, namesRead: [] },
+    { joinId: JS, versionRead: V64, namesRead: [], lineRead: undefined },
+    { joinId: JS, versionRead: V64, namesRead: [], lineRead: 42 },
+    { joinId: JS, versionRead: V64, namesRead: [], lineRead: {} },
+    { joinId: JS, versionRead: V64, namesRead: [], lineRead: [READY_LINE] },
+    { joinId: JS, versionRead: V64, namesRead: [], lineRead: true },
+    { joinId: JS, versionRead: V64, namesRead: [], lineRead: 'L'.repeat(257) }
   ].map((input): Case => ({ channel: 'sharing:start', args: [input], calls: [], answer: NOT_STARTED })),
   ...[null, 42, JS, ...NOT_A_JOIN.map((joinId) => ({ joinId, versionRead: V64 }))].map(
     (input): Case => ({ channel: 'sharing:acceptRules', args: [input], calls: [], answer: null })

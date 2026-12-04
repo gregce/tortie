@@ -565,11 +565,34 @@ describe('the second Mac answers his asks with the shipping door composers (D30)
 
   it('W4b D29: Read from the join, Read and write only over the line read now, lowered with no press from the next ask', async () => {
     const proposed = door.proposeGive(joinId);
-    expect(proposed).toEqual({ line: 'Lets mac type into your Claude Code sessions of proj. They start without permission prompts.' });
+    // Phase 379.1 (build/p3791/SPEC.md D8): the line says what the grant reaches, true with prompts on or off.
+    expect(proposed).toEqual({ line: 'Lets mac type into your Claude Code sessions of proj, and do anything they can.' });
     expect(door.proposeGive(`share:${joinId}`)).toEqual(proposed);
     // A line read over another Mac or another project gives nothing.
     expect(door.confirmGive({ joinId, lineRead: proposed!.line.replace('mac', 'other') })).toBe(false);
     expect(give).toBe('read');
+    // Nor does the parent's line, which said the sessions start without permission prompts: it is not the line now.
+    expect(door.confirmGive({ joinId, lineRead: 'Lets mac type into your Claude Code sessions of proj. They start without permission prompts.' })).toBe(false);
+    expect(give).toBe('read');
+    // Nor does a line that is the line now but for a character a person cannot see, its case or its order (the fix
+    // round, lens A): it is compared whole, never trimmed, folded or normalized.
+    const lineNow = proposed!.line;
+    const [lead, tail] = lineNow.split(', ');
+    for (const near of [
+      `${lineNow} `,
+      ` ${lineNow}`,
+      `${lineNow}\n`,
+      lineNow.replace(', and', ', and'),
+      lineNow.replace('anything', 'any​thing'),
+      lineNow.toUpperCase(),
+      lineNow.slice(0, -1),
+      `${String(tail)} ${String(lead)}`,
+      ''
+    ]) {
+      expect(near).not.toBe(lineNow);
+      expect(door.confirmGive({ joinId, lineRead: near })).toBe(false);
+      expect(give).toBe('read');
+    }
     // A record that could not be written gives nothing.
     setGiveAnswers = false;
     expect(door.confirmGive({ joinId, lineRead: proposed!.line })).toBe(false);

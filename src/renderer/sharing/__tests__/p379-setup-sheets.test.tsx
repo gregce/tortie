@@ -1,6 +1,9 @@
 /**
  * The setup sheet and the rule sheet, drawn (Phase 379, build/p379/SPEC.md
- * D19 to D21, §6, §9.1 rows V1 to V5). Every title begins with its row id.
+ * D19 to D21, §6, §9.1 rows V1 to V4; Phase 379.1, build/p3791/SPEC.md D2 to
+ * D6, rows V1, V2, SQ1 and SQ2, which replace V5: Start is never refused for
+ * the Skip all permissions default, so nothing sends a person to Launch
+ * defaults, and the ready line is main's). Every title begins with its row id.
  *
  * The vitest environment is node and there is no DOM, so each sheet is read as
  * static markup from react-dom/server through the VIEW it exports (it takes
@@ -25,20 +28,13 @@ import type { SharedRulesReview, SharedSetup, SharedSetupRow } from '@shared/ipc
 
 // The app store reads window, localStorage and document while zustand builds
 // its first state, so they exist before any module under test is imported.
-const opened: { settings: number; sections: unknown[] } = { settings: 0, sections: [] };
 vi.stubGlobal('window', {
   innerWidth: 1440,
   addEventListener() {},
   removeEventListener() {},
   setTimeout,
   clearTimeout,
-  gmux: {
-    sharing: {},
-    openSettings: async (...args: unknown[]) => {
-      opened.settings += 1;
-      opened.sections.push(...args);
-    }
-  }
+  gmux: { sharing: {} }
 });
 vi.stubGlobal('localStorage', { getItem: () => null, setItem() {}, removeItem() {} });
 vi.stubGlobal('document', {
@@ -159,10 +155,13 @@ const SETTING_UP: SharedSetup = {
   ],
   ready: false,
   started: false,
-  refusal: null
+  line: null
 };
 
-/** The ready sheet at o4's moment: every row done. */
+/** Main's ready line when the argv Start would hand holds Skip all permissions (Phase 379.1, D3), spelled here. */
+const SEALED_LINE = 'Starts without permission prompts.';
+
+/** The ready sheet at o4's moment: every row done, for a person who sealed Skip all permissions. */
 const READY: SharedSetup = {
   ...SETTING_UP,
   rows: [
@@ -173,8 +172,12 @@ const READY: SharedSetup = {
     row('keys', 'done', 'Keys', `6 from ${MAC}, sealed`),
     row('claude', 'done', 'Claude Code', '2.4.11')
   ],
-  ready: true
+  ready: true,
+  line: SEALED_LINE
 };
+
+/** The same moment for a person with Skip all permissions off, or written by hand with no seal: main draws no line. */
+const READY_OFF: SharedSetup = { ...READY, line: null };
 
 const REVIEW: SharedRulesReview = {
   joinId: '0123456789abcdef',
@@ -183,8 +186,6 @@ const REVIEW: SharedRulesReview = {
   files: [{ path: 'rules/a.md', before: null, after: 'one\n' }],
   keyNames: ['P379A_API_KEY', 'P379B_TOKEN']
 };
-
-const SKIP = 'Turn on Skip all permissions for Claude Code in Launch defaults first.';
 
 const noop = (): void => undefined;
 
@@ -195,12 +196,10 @@ function setupProps(over: Partial<Parameters<typeof setupSheet.SetupSheetView>[0
     reviewing: false,
     busy: false,
     refused: null,
-    openLaunchDefaults: false,
     onHide: noop,
     onLater: noop,
     onReview: noop,
     onStart: noop,
-    onOpenLaunchDefaults: noop,
     ...over
   };
 }
@@ -243,21 +242,37 @@ describe('V1: the words', () => {
     expect(html).toMatch(/role="progressbar"[^>]*aria-valuenow="62"/);
     expect(html).toContain('width:62%');
     expect(html).toContain(`>${copy.BTN_HIDE}<`);
-    for (const word of [copy.BTN_REVIEW, copy.BTN_LATER, copy.BTN_START, copy.STARTS_WITHOUT_PROMPTS]) expect(html).not.toContain(`>${word}<`);
+    for (const word of [copy.BTN_REVIEW, copy.BTN_LATER, copy.BTN_START, SEALED_LINE]) expect(html).not.toContain(`>${word}<`);
+    // A setup that still runs draws no line even if one were handed: the line belongs to the ready face.
+    expect(setupHtml({ setup: { ...SETTING_UP, line: SEALED_LINE } })).not.toContain(SEALED_LINE);
     const words = wordsOf(html);
     expect(words.length).toBeLessThanOrEqual(33);
     expect(words.length).toBeLessThanOrEqual(38);
   });
 
-  it('V1: the ready sheet draws its title, the six rows done, the line and Review, Later, Start, at or under 33 words (his brief: 42)', () => {
+  it('V1: the ready sheet draws its title, the six rows done, main\'s line and Review, Later, Start, at or under 33 words (his brief: 42)', () => {
     const html = setupHtml({ setup: READY, review: REVIEW });
     expect(html).toContain(`>${copy.readyTitle('p1')}<`);
-    expect(html).toContain(`>${copy.STARTS_WITHOUT_PROMPTS}<`);
+    expect(html).toContain(`<p class="phone-line" data-setup-line="">${SEALED_LINE}</p>`);
     for (const word of [copy.BTN_REVIEW, copy.BTN_LATER, copy.BTN_START]) expect(html).toContain(`>${word}<`);
     expect(html).not.toContain(`>${copy.BTN_HIDE}<`);
     expect(html).not.toContain('role="progressbar"');
     const words = wordsOf(html);
     expect(words.length).toBeLessThanOrEqual(33);
+  });
+
+  it('V1 (Phase 379.1, D3, D4): the line is main\'s, drawn as main gives it; with none the ready face says nothing about prompts: Review, Later, Start, exactly 4 words fewer', () => {
+    const sealed = setupHtml({ setup: READY, review: REVIEW });
+    const off = setupHtml({ setup: READY_OFF, review: REVIEW });
+    expect(off).not.toContain('data-setup-line');
+    expect(off).not.toContain('data-setup-refusal');
+    expect(off).not.toContain('prompts');
+    expect(off).toContain(`>${copy.readyTitle('p1')}<`);
+    for (const word of [copy.BTN_REVIEW, copy.BTN_LATER, copy.BTN_START]) expect(off).toContain(`>${word}<`);
+    expect(wordsOf(sealed).length - wordsOf(off).length).toBe(4);
+    expect(off).toBe(sealed.replace(`<p class="phone-line" data-setup-line="">${SEALED_LINE}</p>`, ''));
+    // Whatever main says is what is drawn: the sheet composes no line of its own.
+    expect(setupHtml({ setup: { ...READY, line: 'Main says this.' }, review: REVIEW })).toContain('data-setup-line="">Main says this.</p>');
   });
 
   it('V1: the rule sheet draws its title, Not now and Accept: 7 words and the data (his brief: 33 with the data)', () => {
@@ -302,10 +317,19 @@ describe('V2: Start is never the default', () => {
     const after = setupHtml({ setup: READY, review: REVIEW });
     expect(after).toMatch(/<button type="button" class="btn btn-primary"[^>]*data-sharing-press="start"[^>]*>Start</);
     expect(after).not.toMatch(/disabled=""[^>]*data-sharing-press="start"/);
-    expect(setupSheet.startMayPress({ setup: READY, review: REVIEW, busy: false, refused: null, openLaunchDefaults: false })).toBe(true);
-    expect(setupSheet.startMayPress({ setup: READY, review: REVIEW, busy: true, refused: null, openLaunchDefaults: false })).toBe(false);
-    expect(setupSheet.startMayPress({ setup: { ...READY, started: true }, review: REVIEW, busy: false, refused: null, openLaunchDefaults: false })).toBe(false);
-    expect(setupSheet.startMayPress({ setup: SETTING_UP, review: REVIEW, busy: false, refused: null, openLaunchDefaults: false })).toBe(false);
+    expect(setupSheet.startMayPress({ setup: READY, review: REVIEW, busy: false })).toBe(true);
+    expect(setupSheet.startMayPress({ setup: READY, review: REVIEW, busy: true })).toBe(false);
+    expect(setupSheet.startMayPress({ setup: { ...READY, started: true }, review: REVIEW, busy: false })).toBe(false);
+    expect(setupSheet.startMayPress({ setup: SETTING_UP, review: REVIEW, busy: false })).toBe(false);
+  });
+
+  it('V2 (Phase 379.1, D1): with Skip all permissions off, Start is off until main\'s review answered and on once it did, as with it sealed', () => {
+    expect(setupHtml({ setup: READY_OFF, review: null })).toMatch(/disabled=""[^>]*data-sharing-press="start"/);
+    const on = setupHtml({ setup: READY_OFF, review: REVIEW });
+    expect(on).toMatch(/<button type="button" class="btn btn-primary" data-sharing-press="start">Start</);
+    expect(setupSheet.startMayPress({ setup: READY_OFF, review: null, busy: false })).toBe(false);
+    expect(setupSheet.startMayPress({ setup: READY_OFF, review: REVIEW, busy: false })).toBe(true);
+    expect(setupSheet.startMayPress({ setup: READY_OFF, review: REVIEW, busy: true })).toBe(false);
   });
 
   it('V2: Return on the sheet presses nothing; Escape is Later once ready and Hide while it sets up', () => {
@@ -413,42 +437,74 @@ describe('V4: the key names', () => {
 });
 
 // ---------------------------------------------------------------------------
-// V5: the Start refusal's button opens Launch defaults
+// SQ1, SQ2 (Phase 379.1, D2, D6): nothing sends a person to Launch defaults,
+// and the press names what the sheet held. V5's button is gone with its refusal.
 // ---------------------------------------------------------------------------
 
-describe('V5: Open Launch defaults', () => {
-  it('V5: main\'s sentence takes the line\'s place, Open Launch defaults opens Settings, and Start stays off', () => {
-    let opens = 0;
-    const props = setupProps({ setup: { ...READY, refusal: SKIP }, review: REVIEW, onOpenLaunchDefaults: () => (opens += 1) });
-    const html = renderToStaticMarkup(<setupSheet.SetupSheetView {...props} />);
-    expect(html).toContain(`>${SKIP}<`);
-    expect(html).not.toContain(copy.STARTS_WITHOUT_PROMPTS);
-    expect(html).toContain(`>${copy.BTN_OPEN_LAUNCH_DEFAULTS}<`);
-    expect(html).toMatch(/disabled=""[^>]*data-sharing-press="start"/);
-    const tree = setupSheet.SetupSheetView(props);
-    (button(tree, copy.BTN_OPEN_LAUNCH_DEFAULTS).props['onClick'] as () => void)();
-    expect(opens).toBe(1);
-    // The refusal a press answered draws the same, and 15 words is the refusal's whole cost.
-    const pressed = setupHtml({ setup: READY, review: REVIEW, refused: SKIP, openLaunchDefaults: true });
-    expect(pressed).toContain(`>${copy.BTN_OPEN_LAUNCH_DEFAULTS}<`);
-    expect(wordsOf(`<p>${SKIP}</p><button>${copy.BTN_OPEN_LAUNCH_DEFAULTS}</button>`)).toHaveLength(15);
+/** What a file's CODE names, comments never read: every identifier, property name and string. */
+function namesIn(path: string): Set<string> {
+  const source = ts.createSourceFile(path, readFileSync(resolve(ROOT, path), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const out = new Set<string>();
+  const visit = (node: ts.Node): void => {
+    if (ts.isIdentifier(node) || ts.isPrivateIdentifier(node)) out.add(node.text);
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isJsxText(node)) out.add(node.text.trim());
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return out;
+}
+
+describe('SQ1: no Open Launch defaults', () => {
+  it('SQ1: no face draws Open Launch defaults, and none of the code that drew it is left', () => {
+    const faces = [
+      setupHtml(),
+      setupHtml({ setup: READY }),
+      setupHtml({ setup: READY, review: REVIEW }),
+      setupHtml({ setup: READY_OFF, review: REVIEW }),
+      setupHtml({ setup: READY_OFF, review: REVIEW, reviewing: true }),
+      setupHtml({ setup: READY_OFF, review: REVIEW, busy: true }),
+      setupHtml({ setup: READY_OFF, review: REVIEW, refused: `${MAC} changed a rule.` }),
+      setupHtml({ setup: { ...READY, started: true }, review: REVIEW })
+    ];
+    for (const html of faces) {
+      expect(html).not.toContain('Open Launch defaults');
+      expect(html).not.toContain('Launch defaults');
+      expect(html).not.toContain('Skip all permissions');
+    }
+    const code = namesIn('src/renderer/sharing/SetupSheet.tsx');
+    for (const name of ['onOpenLaunchDefaults', 'openLaunchDefaults', 'BTN_OPEN_LAUNCH_DEFAULTS', 'openSettings', 'launch-defaults']) {
+      expect(code.has(name), `SetupSheet.tsx names ${name}`).toBe(false);
+    }
+    // Neither window's mount hands the sheet an opener any more.
+    for (const path of ['src/renderer/settings/SharedProjectsSection.tsx', 'src/renderer/settings/SettingsApp.tsx', 'src/renderer/app/lazy-modals.tsx']) {
+      expect(namesIn(path).has('onOpenLaunchDefaults'), `${path} names onOpenLaunchDefaults`).toBe(false);
+    }
+    expect(Object.keys(setupSheet)).not.toContain('openLaunchDefaults');
+    const table = copy as unknown as Record<string, unknown>;
+    expect(table['BTN_OPEN_LAUNCH_DEFAULTS']).toBeUndefined();
+    expect(table['STARTS_WITHOUT_PROMPTS']).toBeUndefined();
   });
 
-  it('V5: from the main window the button closes the sheet and opens the Settings window AT Launch defaults (the fix round, lens C)', () => {
-    let closed = 0;
-    const before = opened.settings;
-    opened.sections.length = 0;
-    setupSheet.openLaunchDefaults(() => (closed += 1));
-    expect(closed).toBe(1);
-    expect(opened.settings).toBe(before + 1);
-    expect(opened.sections).toEqual(['launch-defaults']);
+  it('SQ1 (V5\'s third case, kept): a press main refused with a sentence draws it in the line\'s place and keeps Review, and Start may be pressed again', () => {
+    for (const setup of [READY, READY_OFF]) {
+      const html = setupHtml({ setup, review: REVIEW, refused: `${MAC} changed a rule.` });
+      expect(html).toContain(`<p class="sharing-sentence" data-setup-refusal="">${MAC} changed a rule.</p>`);
+      expect(html).not.toContain('data-setup-line');
+      expect(html).toContain(`>${copy.BTN_REVIEW}<`);
+      expect(setupSheet.startMayPress({ setup, review: REVIEW, busy: false })).toBe(true);
+      expect(html).not.toMatch(/disabled=""[^>]*data-sharing-press="start"/);
+    }
+    // The Review button is the one the parent drew: the left press of the row, off until main's review answered.
+    const tree = setupSheet.SetupSheetView(setupProps({ setup: READY_OFF, review: null, refused: `${MAC} changed a rule.` }));
+    expect(button(tree, copy.BTN_REVIEW).props['disabled']).toBe(true);
   });
+});
 
-  it('V5: a refusal that is not about the danger default keeps Review, and Start may be pressed again', () => {
-    const html = setupHtml({ setup: READY, review: REVIEW, refused: `${MAC} changed a rule.`, openLaunchDefaults: false });
-    expect(html).toContain(`>${MAC} changed a rule.<`);
-    expect(html).toContain(`>${copy.BTN_REVIEW}<`);
-    expect(html).not.toContain(copy.BTN_OPEN_LAUNCH_DEFAULTS);
-    expect(setupSheet.startMayPress({ setup: READY, review: REVIEW, busy: false, refused: 'x', openLaunchDefaults: false })).toBe(true);
+describe('SQ2: the press names what the sheet held', () => {
+  it('SQ2: SetupSheet.tsx asks main to start over the review\'s version and names and the setup\'s own line, never a constant', () => {
+    const text = readFileSync(resolve(ROOT, 'src/renderer/sharing/SetupSheet.tsx'), 'utf8');
+    const call = 'api.start({ joinId, versionRead: review.version, namesRead: review.keyNames ?? [], lineRead: setup.line })';
+    expect(text.split(call).length - 1).toBe(1);
+    expect([...text.matchAll(/\.start\(/g)]).toHaveLength(1);
   });
 });

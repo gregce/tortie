@@ -15,20 +15,25 @@
  * TWO FACES. While a row Start needs still runs: title `Setting up <name>`
  * and `Hide`, which closes the sheet while the setup goes on (Settings, Shared
  * Projects, `Set up` brings it back). Once every row Start needs is done:
- * title `<name> is ready`, the line `Starts without permission prompts.`, and
- * `Review`, `Later`, `Start`. Review draws the version's rules files whole and
- * the key names under the rows (`RulesReviewBody`); Later closes. Main's one
- * sentence, when Start is refused for want of the sealed Skip all permissions
- * default, takes the line's place with `Open Launch defaults`, which opens
- * Settings (where it last was: the bridge names no section, as Phase 378's
- * Open Phone). 33 words a face, at most.
+ * title `<name> is ready`, main's one line about the session Start makes, and
+ * `Review`, `Later`, `Start`. THE LINE IS MAIN'S (Phase 379.1,
+ * build/p3791/SPEC.md D3, D4): `SharedSetup.line`, `Starts without permission
+ * prompts.` exactly when the person's own launch defaults turn Claude Code's
+ * prompts off, and null otherwise, when the sheet says nothing about prompts;
+ * it follows Launch defaults while the sheet is open, on main's `sharing:setup`.
+ * Start is never refused for the Skip all permissions default, so no press here
+ * sends a person to Launch defaults. Review draws the version's rules files
+ * whole and the key names under the rows (`RulesReviewBody`); Later closes. A
+ * press main refused with a sentence draws it in the line's place. 33 words a
+ * face, at most.
  *
  * START IS NEVER THE DEFAULT. No form, no focus on it, and Return on the sheet
  * presses nothing (`sheetKeyDown`); it is off until main's review answered, so
- * the press names the rules version and the key names the sheet READ, and
- * main records exactly those (refusal 8). A press while one runs is that one.
- * Once it answers, the sheet closes: the orchestrator runs in the clone's
- * project, whose tab the clone opened.
+ * the press names the rules version and the key names the sheet READ, and the
+ * line it drew, and main records exactly those (refusal 8) and starts nothing
+ * the line did not describe (D6). A press while one runs is that one. Once it
+ * answers, the sheet closes: the orchestrator runs in the clone's project,
+ * whose tab the clone opened.
  *
  * IT NAMES NO WINDOW'S STORE. The main window's sharing sheets
  * (`../app/lazy-modals.tsx`) and the Settings window's `Set up` each hand it
@@ -44,16 +49,7 @@ import { gmuxBridge } from '../bridge';
 import { AgentIcon, Codicon } from '../icons';
 import { RulesReviewBody, bareJoinId } from './RuleSheet';
 import { sheetKeyDown } from './ShareSheet';
-import {
-  BTN_HIDE,
-  BTN_LATER,
-  BTN_OPEN_LAUNCH_DEFAULTS,
-  BTN_REVIEW,
-  BTN_START,
-  STARTS_WITHOUT_PROMPTS,
-  readyTitle,
-  setupTitle
-} from './sharing-copy';
+import { BTN_HIDE, BTN_LATER, BTN_REVIEW, BTN_START, readyTitle, setupTitle } from './sharing-copy';
 import '../settings/phone-section.css';
 import '../app/clone-repo.css';
 import './sharing.css';
@@ -144,21 +140,17 @@ export interface SetupSheetViewProps {
   reviewing: boolean;
   /** A Start is in flight. */
   busy: boolean;
-  /** The last press's refusal, main's one sentence, or null. */
+  /** The last press's refusal, main's one sentence, or null (a refusal with nothing to say draws none). */
   refused: string | null;
-  /** Whether that refusal is the missing sealed danger default. */
-  openLaunchDefaults: boolean;
   onHide(): void;
   onLater(): void;
   onReview(): void;
   onStart(): void;
-  onOpenLaunchDefaults(): void;
 }
 
-/** PURE. Whether Start may be pressed now. */
-export function startMayPress(props: Pick<SetupSheetViewProps, 'setup' | 'review' | 'busy' | 'refused' | 'openLaunchDefaults'>): boolean {
-  const blocked = props.setup.refusal !== null || (props.refused !== null && props.openLaunchDefaults);
-  return props.setup.ready && !props.setup.started && props.review !== null && !props.busy && !blocked;
+/** PURE. Whether Start may be pressed now: ready, not started, main's review answered, no press in flight. */
+export function startMayPress(props: Pick<SetupSheetViewProps, 'setup' | 'review' | 'busy'>): boolean {
+  return props.setup.ready && !props.setup.started && props.review !== null && !props.busy;
 }
 
 /** The sheet as drawn, from props alone (the tests render this). */
@@ -166,9 +158,6 @@ export function SetupSheetView(props: SetupSheetViewProps): React.JSX.Element {
   const { setup, review, reviewing } = props;
   const ready = setup.ready && !setup.started;
   const title = ready ? readyTitle(setup.name) : setupTitle(setup.name);
-  // Main's live refusal (the danger default is not sealed) or the last press's.
-  const sentence = setup.refusal ?? props.refused;
-  const toLaunchDefaults = setup.refusal !== null || props.openLaunchDefaults;
   return (
     <div className="modal-scrim">
       <div
@@ -188,35 +177,30 @@ export function SetupSheetView(props: SetupSheetViewProps): React.JSX.Element {
           ))}
         </div>
         {ready ? (
-          sentence !== null ? (
+          props.refused !== null ? (
             <p className="sharing-sentence" data-setup-refusal="">
-              {sentence}
+              {props.refused}
             </p>
-          ) : (
+          ) : setup.line !== null ? (
+            // Main's line, drawn only when it is true of the session Start makes (Phase 379.1, D3, D4).
             <p className="phone-line" data-setup-line="">
-              {STARTS_WITHOUT_PROMPTS}
+              {setup.line}
             </p>
-          )
+          ) : null
         ) : null}
         {ready && reviewing && review !== null ? <RulesReviewBody review={review} /> : null}
         <div className="modal-actions">
           {ready ? (
             <>
-              {sentence !== null && toLaunchDefaults ? (
-                <button type="button" className="btn btn-secondary modal-action-alt" onClick={props.onOpenLaunchDefaults}>
-                  {BTN_OPEN_LAUNCH_DEFAULTS}
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="btn btn-secondary modal-action-alt"
-                  disabled={review === null}
-                  aria-pressed={reviewing}
-                  onClick={props.onReview}
-                >
-                  {BTN_REVIEW}
-                </button>
-              )}
+              <button
+                type="button"
+                className="btn btn-secondary modal-action-alt"
+                disabled={review === null}
+                aria-pressed={reviewing}
+                onClick={props.onReview}
+              >
+                {BTN_REVIEW}
+              </button>
               <button type="button" className="btn btn-secondary" onClick={props.onLater}>
                 {BTN_LATER}
               </button>
@@ -242,30 +226,15 @@ export function SetupSheetView(props: SetupSheetViewProps): React.JSX.Element {
 }
 
 /**
- * Open Launch defaults from the main window: the sheet closes and the Settings
- * window opens AT Launch defaults (the fix round, lens C: the bridge named no
- * section, so Settings landed on the page it last showed, General on a fresh
- * profile). The Settings window's own mount moves its rail instead.
- */
-export function openLaunchDefaults(close: () => void): void {
-  close();
-  void gmuxBridge()?.openSettings?.('launch-defaults');
-}
-
-/**
  * The setup sheet as a window mounts it: the main window's sharing sheets
  * (`../app/lazy-modals.tsx`) and the Settings window's `Set up`
  * (`../settings/SharedProjectsSection.tsx`) each hand it the join and their
  * own close. It names neither window's store, so the Settings window loads no
  * store of the main window's with it (the rule the share sheet keeps). Main's
- * setup is read on open and followed through `sharing:setup`, and once it is
- * ready main's review is read for Start's two reads.
+ * setup is read on open and followed through `sharing:setup`, its line among
+ * it, and once it is ready main's review is read for Start's two reads.
  */
-export function SetupSheet(props: {
-  joinId: string;
-  onClose: () => void;
-  onOpenLaunchDefaults?: () => void;
-}): React.JSX.Element | null {
+export function SetupSheet(props: { joinId: string; onClose: () => void }): React.JSX.Element | null {
   const joinId = bareJoinId(props.joinId);
   const closeRef = useRef(props.onClose);
   closeRef.current = props.onClose;
@@ -273,7 +242,7 @@ export function SetupSheet(props: {
   const [review, setReview] = useState<SharedRulesReview | null>(null);
   const [reviewing, setReviewing] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [refused, setRefused] = useState<{ sentence: string | null; launch: boolean } | null>(null);
+  const [refused, setRefused] = useState<string | null>(null);
 
   // The setup, read on open and followed.
   useEffect(() => {
@@ -292,8 +261,8 @@ export function SetupSheet(props: {
     const off = api.onSetup((next) => {
       if (!live || bareJoinId(next.joinId) !== joinId) return;
       setSetup(next);
-      // Main's live refusal is in the setup itself; a press's answer is about the
-      // moment it was pressed, so a setup that moved since asks the sheet again.
+      // Main's line is in the setup itself; a press's answer is about the moment
+      // it was pressed, so a setup that moved since asks the sheet again.
       setRefused(null);
     });
     return () => {
@@ -327,29 +296,30 @@ export function SetupSheet(props: {
     if (api === null || review === null || busy) return;
     setBusy(true);
     setRefused(null);
-    void api
-      .start({ joinId, versionRead: review.version, namesRead: review.keyNames ?? [] })
-      .then(
-        (answer) => {
-          setBusy(false);
-          if (answer.ok) {
-            // The orchestrator runs in the clone's project. Main added that
-            // project, and a window lists projects only when it asks, so main
-            // tells every window the session Start made (`sharing:started`)
-            // and the MAIN window opens it, whichever window this sheet is in
-            // (the fix round, lens C: pressed in Settings, it was opened
-            // nowhere).
-            closeRef.current();
-            return;
-          }
-          setRefused({ sentence: answer.sentence, launch: answer.openLaunchDefaults });
-          // A rule or a name moved since the sheet read it: read them again.
-          if (!answer.openLaunchDefaults) void api.review(joinId).then(setReview, () => undefined);
-        },
-        () => {
-          setBusy(false);
+    // The press names what the sheet drew: the version and the names Review read, and main's line (D6).
+    void api.start({ joinId, versionRead: review.version, namesRead: review.keyNames ?? [], lineRead: setup.line }).then(
+      (answer) => {
+        setBusy(false);
+        if (answer.ok) {
+          // The orchestrator runs in the clone's project. Main added that
+          // project, and a window lists projects only when it asks, so main
+          // tells every window the session Start made (`sharing:started`)
+          // and the MAIN window opens it, whichever window this sheet is in
+          // (the fix round, lens C: pressed in Settings, it was opened
+          // nowhere).
+          closeRef.current();
+          return;
         }
-      );
+        // Main's sentence, or none: a press over a line main no longer draws
+        // is refused with nothing to say, and main sends the setup again.
+        setRefused(answer.sentence);
+        // A rule or a name moved since the sheet read it: read them again.
+        void api.review(joinId).then(setReview, () => undefined);
+      },
+      () => {
+        setBusy(false);
+      }
+    );
   };
 
   return (
@@ -358,13 +328,11 @@ export function SetupSheet(props: {
       review={review}
       reviewing={reviewing}
       busy={busy}
-      refused={refused?.sentence ?? null}
-      openLaunchDefaults={refused?.launch ?? false}
+      refused={refused}
       onHide={() => closeRef.current()}
       onLater={() => closeRef.current()}
       onReview={() => setReviewing((r) => !r)}
       onStart={start}
-      onOpenLaunchDefaults={props.onOpenLaunchDefaults ?? (() => openLaunchDefaults(() => closeRef.current()))}
     />
   );
 }

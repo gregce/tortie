@@ -116,8 +116,8 @@
  * The join sheet's `You give` row is the consent to Read, from the join. Read
  * and write is given only by the second person's confirmation over
  * {@link giveLineOf}'s line, drawn from main ({@link proposeGive}) and compared
- * whole when confirmed ({@link confirmGive}), because a write into an agent
- * whose permission prompts are off can run any command. A lowering takes no
+ * whole when confirmed ({@link confirmGive}), because a Mac that may type into
+ * a session can make it do anything it can, prompts on or off. A lowering takes no
  * press ({@link lowerGive}) and holds from the next ask, because every ask
  * reads his row fresh. The level lives in the sealed join record, whose one
  * writer is `./sessions.ts` (`updateOrchestratorJoin`).
@@ -373,11 +373,15 @@ function joinIdIn(raw: unknown): string | null {
 /**
  * THE LINE the second person confirms to give his Mac Read and write (D29),
  * composed in main and compared whole: it names his Mac and the project, and
- * says the sessions run without permission prompts, which is why a write can
- * do anything the agent can.
+ * says what the grant reaches. Typing into a session answers its questions,
+ * changes its mode and runs a command through it, so a Mac that may type can
+ * make it do anything it can, whether its permission prompts are on or off
+ * (Phase 379.1, build/p3791/SPEC.md D8: an orchestrator starts with prompts
+ * unless the person sealed Skip all permissions, so the line no longer says it
+ * starts without them).
  */
 export function giveLineOf(join: Pick<WaybackJoin, 'from' | 'name'>): string {
-  return `Lets ${join.from} type into your Claude Code sessions of ${join.name}. They start without permission prompts.`;
+  return `Lets ${join.from} type into your Claude Code sessions of ${join.name}, and do anything they can.`;
 }
 
 // ---------------------------------------------------------------------------

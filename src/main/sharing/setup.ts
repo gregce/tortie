@@ -31,22 +31,38 @@
  *      `security` against the login keychain (`../logins/ipc.ts`), so no
  *      keychain is asked anywhere on this path (D19, his brief's Q8).
  *
- * ## Start (D20)
+ * ## Start (D20; Phase 379.1, build/p3791/SPEC.md D1 to D7 and its fix round)
  *
- * Enabled once rows 1 to 4 and 6 are done; keys may still wait. Refused with
- * one sentence, {@link SETUP_START_NEEDS_SKIP}, while Claude Code's
- * `--dangerously-skip-permissions` is not one of the person's SEALED launch
- * defaults: `getSettings()` drops every danger flag the seal does not cover
- * (`../settings/store.ts`), so a hand-edited settings file with no seal is
- * refused. Otherwise ONE press, in this order: the rules version the sheet
- * READ is recorded by its hash (`shared-rules:<join id>`, its lines the
- * version's file list) and the key names it read when keys came
+ * Enabled once rows 1 to 4 and 6 are done; keys may still wait. Never refused
+ * for the Skip all permissions default (Phase 379.1): the session is created
+ * with the person's own launch defaults, so it starts without permission
+ * prompts exactly when they sealed Claude Code's
+ * `--dangerously-skip-permissions`, and asks by Claude Code's own rules
+ * otherwise. `getSettings()` drops every danger flag the seal does not cover
+ * (`../settings/store.ts`), so a hand-edited settings file with no seal reads
+ * as off. The ready sheet's one line is main's ({@link startLineOf}, carried
+ * as `SharedSetup.line`), composed from what the create would run: Claude
+ * Code's own launch tokens (the compiled row's, or the person's agents.json
+ * row once they confirmed it, which the create adds itself) and the launch
+ * defaults the create is handed. {@link SETUP_STARTS_WITHOUT_PROMPTS} when
+ * they hold the flag, null otherwise, read again at every publish, so it
+ * follows Launch defaults on the settings change the setup already listens
+ * for. The press names the line its sheet drew, and main asks for that line
+ * twice: at the press, before anything is recorded, and again after the
+ * project add's wait, right before the create, which is handed that later
+ * read. A line that is not the one main would draw then refuses with no
+ * sentence and sends the setup to every window again, so nothing starts that
+ * the sheet did not describe. Otherwise ONE press, in this order: the rules
+ * version the sheet READ is recorded by its hash (`shared-rules:<join id>`,
+ * its lines the version's file list) and the key names it read when keys came
  * (`shared-keys:<join id>`, through `./keys-env.ts`'s one composer), the
  * accepted files are kept, the rules are materialized into the clone's
  * `.tortie-shared/`, and ONE Claude Code session named `orchestrator` is
- * created in the clone's folder through the shipping create, with the
- * person's own launch defaults, launched by bare name. A second press makes
- * nothing more: the started setup answers the session it made.
+ * created in the clone's folder through the shipping create, with that argv,
+ * launched by bare name. A second press makes nothing more: while one runs,
+ * and once one in this process started the session, a press naming that
+ * press's line is answered with its session, and a press naming another line
+ * is refused with no sentence and sends the setup again.
  *
  * ## A changed rule, new key names (D21)
  *
@@ -122,7 +138,11 @@ import type { CreateSessionInput, Project, Session } from '@shared/types';
 import { visibleTextRefusal } from '@shared/visible-text';
 import { listDetectedAgents } from '../agents/detection';
 import { AGENT_FLAG_PRESETS } from '../agents/flags';
+import { getLaunchableEntry } from '../agents/registry';
+import { isConfigRowConfirmed } from '../config/confirm';
 import { readConfirmRecords, writeConfirmRecords, type ConfirmRecord, type ConfirmRecordState } from '../config/confirm-record';
+import { executionFieldsOf } from '../config/overlay';
+import { launchableAgentEntry } from '../config/store';
 import { gmuxErrorPayloadOf } from '../errors';
 import { runGit } from '../git/exec';
 import { getLog } from '../log';
@@ -151,13 +171,20 @@ import { SHARED_SETUP_MAX_BYTES, cloneFolderFor, pathTaken } from './store';
 const sharingLog = getLog('sharing');
 
 // ---------------------------------------------------------------------------
-// Words. Main composes every row (`SharedSetupRow.label`, `.detail`, `.sub`)
-// and Start's refusal, so the sheet draws main's bytes; the renderer's own
-// words (the titles, the line, the buttons) are `../../renderer/sharing/sharing-copy.ts`'s.
+// Words. Main composes every row (`SharedSetupRow.label`, `.detail`, `.sub`),
+// the ready line and Start's refusals, so the sheet draws main's bytes; the
+// renderer's own words (the titles, the buttons) are `../../renderer/sharing/sharing-copy.ts`'s.
 // ---------------------------------------------------------------------------
 
-/** Start, refused while Claude Code's Skip all permissions is not a sealed launch default (D20; build/p379/SPEC.md §6). */
-export const SETUP_START_NEEDS_SKIP = 'Turn on Skip all permissions for Claude Code in Launch defaults first.';
+/**
+ * The ready sheet's one line (D20, moved here by Phase 379.1, build/p3791/SPEC.md
+ * D3): drawn only when what Start's session would run with holds Claude Code's
+ * Skip all permissions ({@link startLineOf}; the launch defaults and, since the
+ * fix round, a confirmed agents.json row's own tokens), because only then is
+ * it true of the session Start makes. Otherwise the sheet says nothing about
+ * prompts (D4).
+ */
+export const SETUP_STARTS_WITHOUT_PROMPTS = 'Starts without permission prompts.';
 /** Start, when the confirm record could not be sealed: nothing was recorded, nothing started. */
 export const SETUP_START_NOT_SAVED = 'Tortie could not record this. Nothing was started.';
 /** Start, when the accepted rules could not be written into the shared folder. */
@@ -204,8 +231,23 @@ type RowId = (typeof SETUP_ROW_IDS)[number];
 
 /** The one session Start makes (D20). */
 export const SETUP_ORCHESTRATOR_NAME = 'orchestrator';
-/** The danger flag Start needs, sealed (D20). */
+/**
+ * Claude Code's Skip all permissions flag. Start never asks for it (Phase
+ * 379.1); the ready line is drawn exactly when what Start's session would run
+ * holds it: the person sealed it as a launch default, or (the fix round) their
+ * own confirmed agents.json row for Claude Code carries it.
+ */
 export const SETUP_SKIP_FLAG = '--dangerously-skip-permissions';
+
+/**
+ * PURE. The ready sheet's line for the tokens Start's session would run with
+ * (Phase 379.1, D3, D4): {@link SETUP_STARTS_WITHOUT_PROMPTS} exactly when they
+ * hold {@link SETUP_SKIP_FLAG}, null otherwise. `--allow-dangerously-skip-permissions`
+ * and a permission mode start a session that asks, so they draw no line.
+ */
+export function startLineOf(args: readonly string[]): string | null {
+  return args.includes(SETUP_SKIP_FLAG) ? SETUP_STARTS_WITHOUT_PROMPTS : null;
+}
 /** The confirm record of one join's accepted rules version (D20, D21). */
 export const sharedRulesRecordId = (joinId: string): string => `shared-rules:${joinId}`;
 /** The longest a row's text may be, in the record and on the sheet. */
@@ -296,10 +338,21 @@ export interface SetupDeps {
   keyNames(joinId: string): Promise<readonly string[] | null>;
   /** Claude Code's installed version from the agent scan, or null when it is not installed. */
   claudeVersion(): Promise<{ installed: boolean; version: string | null }>;
-  /** Whether Claude Code's Skip all permissions is one of the person's SEALED launch defaults. */
-  dangerSealed(): boolean;
-  /** The person's own Claude Code launch defaults, as argv tokens, and their capture default. */
+  /**
+   * The person's own Claude Code launch defaults, as argv tokens (the sealed
+   * ones alone: `getSettings()` drops a danger flag the seal does not cover),
+   * and their capture default. The ready line is composed from the argv, and a
+   * press reads it at the press and again after the project add, handing the
+   * create that later read (Phase 379.1, D3, D6 and its fix round).
+   */
   launchArgs(): readonly string[];
+  /**
+   * Claude Code's own launch tokens after the program, which the create adds
+   * itself (Phase 379.1's fix round): the compiled row's (none), or the
+   * person's agents.json row once they confirmed it, because an unconfirmed
+   * row starts nothing. Read for the ready line alone, never handed on.
+   */
+  claudeRowArgs(): readonly string[];
   capture(): boolean;
   cloner(): SetupCloner | null;
   core(): SetupCore | null;
@@ -327,7 +380,7 @@ export interface SetupDeps {
   onPulled(cb: (joinId: string) => void): () => void;
   /** Told when a join is left: its setup is forgotten. */
   onLeft(cb: (joinId: string) => void): () => void;
-  /** A settings change (Start's refusal is asked again). */
+  /** A settings change: every setup is published again, so the ready line follows Launch defaults (Phase 379.1, D5). */
   onSettings(cb: () => void): () => void;
 }
 
@@ -399,8 +452,15 @@ const DEFAULT_DEPS: SetupDeps = {
     const row = scan.agents.find((a) => a.id === 'claude');
     return { installed: row?.installed === true, version: row?.version ?? null };
   },
-  dangerSealed: () => (getSettings().launchDefaults.claude ?? []).includes(SETUP_SKIP_FLAG),
   launchArgs: () => defaultLaunchArgs('claude', getSettings(), claudeCatalog()),
+  claudeRowArgs: () => {
+    // The create's own reading of the row (`../manifest/agents.ts`'s launchEntryFor): the merged table's entry,
+    // the compiled one before boot, and a row that supplies something executable only once a person agreed to it.
+    const configured = launchableAgentEntry('claude');
+    if (configured === null) return getLaunchableEntry('claude').launch.argv.slice(1);
+    if (configured.executionHash !== null && !isConfigRowConfirmed(configured.id, executionFieldsOf(configured))) return [];
+    return configured.launch.argv.slice(1);
+  },
   capture: () => captureDefaultFor(getSettings(), 'claude'),
   cloner: () => null,
   core: () => null,
@@ -723,6 +783,14 @@ interface Run {
   again: boolean;
   lastAttempt: number;
   starting: Promise<SharedStartResult> | null;
+  /**
+   * The line the press in flight named, kept once it started the session
+   * (Phase 379.1's fix round): another press is answered with that press's
+   * session only when it names the same line. Undefined until a press of this
+   * process began; never written into the record, so a session a relaunch read
+   * back is answered as it always was.
+   */
+  startLine: string | null | undefined;
   /** The last review this join announced, so one change asks once. */
   reviewKey: string | null;
   /** The rules version this run last materialized. */
@@ -782,6 +850,7 @@ function runOf(join: SetupJoin): Run {
     again: false,
     lastAttempt: 0,
     starting: null,
+    startLine: undefined,
     reviewKey: null,
     materialized: null,
     saved: record === null ? null : JSON.stringify(record),
@@ -836,16 +905,42 @@ function setupOf(run: Run): SharedSetup {
     rows: SETUP_ROW_IDS.map((id) => run.rows.get(id) ?? { id, state: 'next', label: id, detail: WORD_NEXT, percent: null, sub: null }),
     ready,
     started: run.started,
-    refusal: ready && !run.started && !safeDangerSealed() ? SETUP_START_NEEDS_SKIP : null
+    // Phase 379.1 (D3): the line is the argv's, read at every publish, never `launchDefaults`'.
+    line: ready && !run.started ? lineFor(argsNow()) : null
   };
 }
 
-function safeDangerSealed(): boolean {
+/**
+ * The person's own Claude Code launch defaults as argv tokens, the read the
+ * ready line, a press's two compares and the create each take (Phase 379.1,
+ * D3, D6): a copy, or null when the read throws, which draws no line and
+ * starts nothing.
+ */
+function argsNow(): string[] | null {
   try {
-    return deps.dangerSealed();
+    return [...deps.launchArgs()];
   } catch {
-    return false;
+    return null;
   }
+}
+
+/**
+ * The ready line for a read of the launch defaults (Phase 379.1, D3, and its
+ * fix round): composed from Claude Code's own launch tokens, which the create
+ * adds itself, and the launch defaults it is handed, so it says what the
+ * session would run with. Null when the launch defaults could not be read, or
+ * when nothing the session would run with turns its prompts off. A row read
+ * that throws counts no row token, which is what an unconfirmed row would run.
+ */
+function lineFor(args: readonly string[] | null): string | null {
+  if (args === null) return null;
+  let row: readonly string[] = [];
+  try {
+    row = [...deps.claudeRowArgs()];
+  } catch {
+    row = [];
+  }
+  return startLineOf([...row, ...args]);
 }
 
 function recordOf(run: Run): SetupRecord {
@@ -910,6 +1005,17 @@ function publish(run: Run): void {
       sharingLog.warn('a listener of the setup failed');
     }
   }
+}
+
+/**
+ * Send the setup to every window again, whatever was last sent (Phase 379.1,
+ * D6): a press that named another line than main would draw now came from a
+ * sheet showing an old one, and main cannot know what a window holds, so the
+ * face is moved to the line its next press will carry.
+ */
+function resend(run: Run): void {
+  run.published = null;
+  publish(run);
 }
 
 // ---------------------------------------------------------------------------
@@ -1448,14 +1554,41 @@ export function acceptKeys(named: string, namesRead: readonly string[]): boolean
 }
 
 /**
- * Start (D20): ONE press. Records what the sheet READ, materializes the rules,
- * and creates one `orchestrator` session through the shipping create. A press
- * while one runs answers that one; a started setup answers the session it made.
+ * A press over a line main no longer draws, or not the line of the press whose
+ * session it would be handed (Phase 379.1, D6, and its fix round): no
+ * sentence, because the line moving on the face is the whole message, and the
+ * setup sent to every window again, so the next press names what main holds.
  */
-export function startOrchestrator(input: { joinId: string; versionRead: string; namesRead: string[] }): Promise<SharedStartResult> {
+function lineMoved(run: Run): SharedStartResult {
+  sharingLog.info('the launch defaults moved since the sheet read them');
+  resend(run);
+  return { ok: false, sessionId: null, sentence: null };
+}
+
+/**
+ * Start (D20; Phase 379.1, D6): ONE press, over what the sheet READ, the line
+ * it drew among it. Records the rules version and the names, materializes the
+ * rules, and creates one `orchestrator` session through the shipping create
+ * with the argv that line was drawn from. A press while one runs, or once one
+ * of this process started the session, is answered with that press's session
+ * only when it names that press's line (the fix round: a second window's face
+ * may show another line by then), and refused with no sentence otherwise; a
+ * session a relaunch read back from the record is answered as before.
+ */
+export function startOrchestrator(input: {
+  joinId: string;
+  versionRead: string;
+  namesRead: string[];
+  lineRead: string | null;
+}): Promise<SharedStartResult> {
   const run = runFor(input.joinId);
-  if (run === null) return Promise.resolve({ ok: false, sessionId: null, sentence: null, openLaunchDefaults: false });
-  if (run.starting !== null) return run.starting;
+  if (run === null) return Promise.resolve({ ok: false, sessionId: null, sentence: null });
+  if (run.started) {
+    if (run.startLine !== undefined && input.lineRead !== run.startLine) return Promise.resolve(lineMoved(run));
+    return Promise.resolve({ ok: true, sessionId: run.session, sentence: null });
+  }
+  if (run.starting !== null) return input.lineRead === run.startLine ? run.starting : Promise.resolve(lineMoved(run));
+  run.startLine = input.lineRead;
   const starting = startOnce(run, input).finally(() => {
     if (run.starting === starting) run.starting = null;
   });
@@ -1463,17 +1596,17 @@ export function startOrchestrator(input: { joinId: string; versionRead: string; 
   return starting;
 }
 
-async function startOnce(run: Run, input: { versionRead: string; namesRead: string[] }): Promise<SharedStartResult> {
-  const refused = (sentence: string | null, openLaunchDefaults = false): SharedStartResult => ({
-    ok: false,
-    sessionId: null,
-    sentence,
-    openLaunchDefaults
-  });
-  if (run.started) return { ok: true, sessionId: run.session, sentence: null, openLaunchDefaults: false };
+async function startOnce(run: Run, input: { versionRead: string; namesRead: string[]; lineRead: string | null }): Promise<SharedStartResult> {
+  const refused = (sentence: string | null): SharedStartResult => ({ ok: false, sessionId: null, sentence });
+  // A started setup was answered by startOrchestrator, the one caller, before this ran.
   const tree = currentTree(run);
   if (!readyOf(run) || tree === null || run.folder === null) return refused(null);
-  if (!safeDangerSealed()) return refused(SETUP_START_NEEDS_SKIP, true);
+  // Phase 379.1 (D6): the argv is read here, before anything is recorded. A line that is not the one it draws
+  // came from a sheet that did not describe this session: nothing is recorded or started, no sentence takes the
+  // line's place, and the setup goes to every window again.
+  const args = argsNow();
+  if (args === null) return refused(null);
+  if (input.lineRead !== lineFor(args)) return lineMoved(run);
   const rules = rulesFilesOf(tree.files);
   if (rulesProblem(rules) !== null) return refused(null);
   const version = rulesVersionOf(rules);
@@ -1495,7 +1628,13 @@ async function startOnce(run: Run, input: { versionRead: string; namesRead: stri
     const project =
       core.listProjects().find((p) => p.path === folder && (p.machineId === undefined || p.machineId === 'local')) ??
       (await core.addProject(folder));
-    const extraArgs = [...deps.launchArgs()];
+    // Phase 379.1's fix round: read again after the add's wait, right before the create, which is handed this
+    // later read, as the parent's create was. A line it does not draw is not the line the sheet drew, whichever
+    // way it moved: nothing is created and the setup goes to every window again. What was recorded above stays,
+    // as after a create that failed, and the next press records it again.
+    const extraArgs = argsNow();
+    if (extraArgs === null) return refused(null);
+    if (input.lineRead !== lineFor(extraArgs)) return lineMoved(run);
     const created: CreateSessionInput = {
       name: SETUP_ORCHESTRATOR_NAME,
       projectPath: project.path,
@@ -1522,7 +1661,7 @@ async function startOnce(run: Run, input: { versionRead: string; namesRead: stri
       sharingLog.warn('a listener of a started setup failed');
     }
   }
-  return { ok: true, sessionId: session.id, sentence: null, openLaunchDefaults: false };
+  return { ok: true, sessionId: session.id, sentence: null };
 }
 
 /** THE FIX ROUND (lens C): told once when Start made a join's session (the `sharing:started` event). */

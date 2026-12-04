@@ -325,8 +325,7 @@ export interface SharedSetupRow {
 
 /**
  * The second Mac's setup of one Orchestrator join (D19, D20). `ready` is
- * Start's enablement; `started` is true once Start made the orchestrator;
- * `refusal` is Start's one sentence when it was refused, null otherwise.
+ * Start's enablement; `started` is true once Start made the orchestrator.
  */
 export interface SharedSetup {
   joinId: string;
@@ -336,7 +335,16 @@ export interface SharedSetup {
   rows: SharedSetupRow[];
   ready: boolean;
   started: boolean;
-  refusal: string | null;
+  /**
+   * The ready sheet's one line about the session Start would make (Phase
+   * 379.1, build/p3791/SPEC.md D3): `Starts without permission prompts.` when
+   * what that session would run with turns Claude Code's prompts off (the
+   * person's own launch defaults, or their confirmed agents.json row for
+   * Claude Code), null otherwise, and null while the setup runs and once it
+   * started. Main composes it; the sheet draws it as given and names it back
+   * when Start is pressed.
+   */
+  line: string | null;
 }
 
 /**
@@ -373,14 +381,14 @@ export interface SharedSendKeysResult {
 
 /**
  * The second person's press on Start (D20). `sentence` is the refusal when
- * `ok` is false; `openLaunchDefaults` is true when the refusal is the missing
- * sealed Skip all permissions default, so the sheet draws Open Launch defaults.
+ * there is one to say, null when there is nothing to say (Phase 379.1: a press
+ * over a line main no longer draws is refused with none, and the setup is sent
+ * again, whose line is the message).
  */
 export interface SharedStartResult {
   ok: boolean;
   sessionId: string | null;
   sentence: string | null;
-  openLaunchDefaults: boolean;
 }
 
 /** What waits for Review on the second Mac (D21): a changed rule, and how many new key names. */
@@ -500,9 +508,10 @@ export interface SharingInvokeChannelMap {
   /**
    * The second person's press on Start (D20): the rules version and the key names they READ are named, so
    * the record is over what was on the sheet (refusal 8). Creates at most one session.
+   * Phase 379.1 (D6): `lineRead` is the setup's `line` the sheet drew; a press over another starts nothing.
    */
   'sharing:start': {
-    req: [input: { joinId: string; versionRead: string; namesRead: string[] }];
+    req: [input: { joinId: string; versionRead: string; namesRead: string[]; lineRead: string | null }];
     res: SharedStartResult;
   };
   /** What Review shows (D20, D21): the pending rules files whole and any new key names; null when nothing waits. */
@@ -641,7 +650,8 @@ export interface GmuxSharingExtras {
     sendKeys(device: string): Promise<SharedSendKeysResult>;
     writeMarks(): Promise<SharedWroteMark[]>;
     setup(joinId: string): Promise<SharedSetup | null>;
-    start(input: { joinId: string; versionRead: string; namesRead: string[] }): Promise<SharedStartResult>;
+    /** Phase 379.1 (D6): `lineRead` is the setup's `line` the sheet drew. */
+    start(input: { joinId: string; versionRead: string; namesRead: string[]; lineRead: string | null }): Promise<SharedStartResult>;
     review(joinId: string): Promise<SharedRulesReview | null>;
     acceptRules(input: { joinId: string; versionRead: string }): Promise<SharedSetup | null>;
     acceptKeys(input: { joinId: string; namesRead: string[] }): Promise<SharedSetup | null>;

@@ -38,8 +38,9 @@
  * marks a window reads when it loads (D37). On the second Mac: the setup's six
  * rows, Start, Review and its two Accepts (D19 to D21), and You give (D29).
  * A press that records names what the person READ (the rules version, the key
- * names, the give line), and that value is handed on as read, never filled in
- * here, so the record is over what the sheet showed (refusal 8). No answer
+ * names, the give line, and since Phase 379.1 the ready line Start's sheet
+ * drew), and that value is handed on as read, never filled in here, so the
+ * record is over what the sheet showed (refusal 8). No answer
  * carries a key's value, a link or a sealed blob: a key travels from his login
  * shell to the seal inside `./keys.ts`, and the window only ever sends names.
  * Every join a second-Mac channel names is ONE spelling, its 16 hex, read from
@@ -138,8 +139,8 @@ export interface SharingOrchestratorPort {
   sendKeys(device: string): Promise<SharedSendKeysResult>;
   /** The second Mac: one join's six rows, or null (D19). */
   setup(joinId: string): SharedSetup | null;
-  /** The second person's press on Start, over what the sheet read (D20). */
-  start(input: { joinId: string; versionRead: string; namesRead: string[] }): Promise<SharedStartResult>;
+  /** The second person's press on Start, over what the sheet read, the ready line it drew among it (D20; Phase 379.1, D6). */
+  start(input: { joinId: string; versionRead: string; namesRead: string[]; lineRead: string | null }): Promise<SharedStartResult>;
   /** What Review shows, or null when nothing waits (D20, D21). */
   review(joinId: string): SharedRulesReview | null;
   /** Accept a changed rule over the version read (D21). */
@@ -226,6 +227,8 @@ export const SHARE_KEY_NAME_MAX_CHARS = 64;
 export const SHARE_VERSION_MAX_CHARS = 64;
 /** The longest give line a press may name (D29's line, which main drew). */
 export const SHARE_GIVE_LINE_MAX_CHARS = 4_096;
+/** The longest ready line a Start press may name (Phase 379.1, D6: the line main drew on the ready sheet, or null). */
+export const SHARE_START_LINE_MAX_CHARS = 256;
 
 const JOIN_HEX = /^[0-9a-f]{16}$/;
 
@@ -259,7 +262,7 @@ function keyNamesIn(raw: unknown): string[] | null {
 const noKeys = (): SharedKeysState => ({ chosen: [], offered: 0, sentTo: 0 });
 
 /** Start, refused before anything: what the setup itself answers for a join it does not know. */
-const notStarted = (): SharedStartResult => ({ ok: false, sessionId: null, sentence: null, openLaunchDefaults: false });
+const notStarted = (): SharedStartResult => ({ ok: false, sessionId: null, sentence: null });
 
 /**
  * The write marks a window that loads draws (D37): the ones his Mac's door
@@ -454,8 +457,11 @@ export function registerSharingIpc(ipcMain: IpcMain, deps: SharingIpcDeps): void
     const id = joinIdIn(fields?.['joinId']);
     const versionRead = fields?.['versionRead'];
     const namesRead = keyNamesIn(fields?.['namesRead']);
+    // Phase 379.1 (D6): the ready line the sheet drew, or null when it drew none. Missing, it is no press.
+    const lineRead = fields?.['lineRead'];
     if (orchestrator === undefined || id === null || !isText(versionRead, SHARE_VERSION_MAX_CHARS) || namesRead === null) return notStarted();
-    return orchestrator.start({ joinId: id, versionRead, namesRead });
+    if (lineRead !== null && !isText(lineRead, SHARE_START_LINE_MAX_CHARS)) return notStarted();
+    return orchestrator.start({ joinId: id, versionRead, namesRead, lineRead });
   });
   handle(ipcMain, 'sharing:review', (_e, joinId): SharedRulesReview | null => {
     const id = joinIdIn(joinId);

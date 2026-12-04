@@ -184,7 +184,7 @@ function drawnU2(): Record<string, string> {
     }),
     joined: drawPage({
       joins: [JOIN, ORCH_JOIN],
-      setups: { 'j-2': { joinId: 'j-2', name: 'p4', from: 'Studio', folder: ORCH_JOIN.folder, rows: [], ready: false, started: false, refusal: null } },
+      setups: { 'j-2': { joinId: 'j-2', name: 'p4', from: 'Studio', folder: ORCH_JOIN.folder, rows: [], ready: false, started: false, line: null } },
       notes: { 'j-2': 'Studio has not answered yet.' }
     }),
     busy: drawPage({ status: { ...ON, macs: [MAC], invites: [INVITE] }, busy: true })

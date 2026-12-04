@@ -2096,10 +2096,15 @@ export const CHECKS = [
   // read and nothing leaves the Mac. `--grader-self-test` grades
   // build/p379/fixtures/graders.json; it and `--list-graders` start nothing,
   // and since the fix round `--preflight` starts only git, over a scratch hub
-  // it makes and removes, and refuses with no tmux on PATH.
+  // it makes and removes, and refuses with no tmux on PATH. Since Phase 379.1
+  // (build/p3791/SPEC.md §8) three more joiners, one launch each, one at a time
+  // after RM while the owner runs: SP at a second parent
+  // (P379_START_PARENT_CHECKOUT, a built 3a493fcf, required when SP or SE is
+  // asked), SO and SH at HEAD, and SE holding HEAD's sealed face and argv flags
+  // to SP's.
   electron(
     'probe:p379',
-    `${NEEDS.electron}; a built parent checkout (P379_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
+    `${NEEDS.electron}; a built parent checkout (P379_PARENT_CHECKOUT) and, when SP or SE is asked, a built start parent (P379_START_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
   ),
   // PHASE 378.2 (build/p3782/SPEC.md §8): Settings groups Machines and Shared
   // Projects under Remote Access, and Share Project… and Settings, Shared

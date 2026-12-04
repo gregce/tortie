@@ -34,7 +34,9 @@
  * 378, and none of it is spelled here: D13's share line and D29's You give
  * line (hashed facts his and the second person's presses record), the setup
  * sheet's six rows (`src/main/sharing/setup.ts`, carried on `SharedSetupRow`),
- * Start's refusal (`SharedStartResult.sentence`), Send keys' sentence
+ * the ready line (`SharedSetup.line`, main's since Phase 379.1, drawn only when
+ * it is true of the session Start makes), Start's refusals
+ * (`SharedStartResult.sentence`), Send keys' sentence
  * (`SharedSendKeysResult.sentence`, `src/main/sharing/keys.ts`), and the
  * folder command's answers, which agents read (`src/main/sharing/command.ts`).
  * The surfaces test reads main's spellings of those against §6 as text.
@@ -289,19 +291,15 @@ export const JOINED_SESSIONS_ONLY = 'Joined for sessions only.';
 export const setupTitle = (name: string): string => `Setting up ${name}`;
 /** The same sheet's title once every row Start needs is done. */
 export const readyTitle = (name: string): string => `${name} is ready`;
-/**
- * The line kept on the ready sheet (D20): the one choice on the second Mac
- * that can do damage is the person's own sealed setting. Tortie cannot know
- * how his orchestrator starts, so the brief's "as his orchestrator starts" is
- * not said.
- */
-export const STARTS_WITHOUT_PROMPTS = 'Starts without permission prompts.';
+// The ready sheet's one line about the session Start makes is MAIN'S since
+// Phase 379.1 (`SharedSetup.line`, src/main/sharing/setup.ts): it is drawn only
+// when the person's own launch defaults make it true, so the renderer never
+// spells it. Start is never refused for the Skip all permissions default, so
+// the button that sent a person to Launch defaults is gone with its refusal.
 export const BTN_REVIEW = 'Review';
 export const BTN_LATER = 'Later';
 /** The press that starts the orchestrator: never the default (D20, V2). */
 export const BTN_START = 'Start';
-/** Start refused for want of the sealed danger default: the button to that card (D20, V5). Main says why. */
-export const BTN_OPEN_LAUNCH_DEFAULTS = 'Open Launch defaults';
 /** The rule sheet's title (D21). The difference under it is data. */
 export const ruleTitle = (mac: string): string => `${mac} changed a rule`;
 export const BTN_NOT_NOW = 'Not now';
