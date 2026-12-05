@@ -1,6 +1,6 @@
 {
- "note": "probe:p379 grader fixtures (build/p379/probe-p379.mjs --grader-self-test): made-up readings, one honest per arm, one broken per clause that reddens that clause alone, one UNREADABLE per arm. Every path and name is invented. The probe review of 2026-12-03 re-aimed two broken readings and added 44 of its own, each marked `review`. Phase 379.1 added SP, SO, SH and SE (model readings: each clause shown red alone, each arm UNREADABLE when its Skip state could not be set up, and SE equal across two Joined times), WB's clause over D29's old line and its pair, and RUN's census over the start copies' launches; each such reading is marked `phase`.",
- "readings": 243,
+ "note": "probe:p379 grader fixtures (build/p379/probe-p379.mjs --grader-self-test): made-up readings, one honest per arm, one broken per clause that reddens that clause alone, one UNREADABLE per arm. Every path and name is invented. The probe review of 2026-12-03 re-aimed two broken readings and added 44 of its own, each marked `review`. Phase 379.1 added SP, SO, SH and SE (model readings: each clause shown red alone, each arm UNREADABLE when its Skip state could not be set up, and SE equal across two Joined times), WB's clause over D29's old line and its pair, and RUN's census over the start copies' launches; each such reading is marked `phase`. Phase 379.2 added IN, IP, OP, OQ and RJ (model readings over two adopt copies: each clause shown red alone, each arm UNREADABLE when its state could not be set up), RUN's census and plants over those copies, and a delete of their two fields on Phase 379.1's reading from before it; each such reading is marked `phase` 379.2.",
+ "readings": 328,
  "honest": {
   "PA": {
    "paired": true,
@@ -1180,6 +1180,508 @@
     "--dangerously-skip-permissions"
    ]
   },
+  "IN": {
+   "free": {
+    "read": true,
+    "arrival": {
+     "flavor": "orchestrator",
+     "into": "~/p1",
+     "hasExisting": false,
+     "existing": null,
+     "refusal": null
+    },
+    "sheet": {
+     "into": "~/p1",
+     "title": "~/p1"
+    },
+    "code": {
+     "drawn": true,
+     "state": "done",
+     "detail": "~/p1"
+    }
+   },
+   "adopt": {
+    "link": true,
+    "plant": {
+     "planted": true,
+     "origin": true,
+     "headBefore": "3790379037903790379037903790379037903790",
+     "statusBefore": [],
+     "headAfter": "3790379037903790379037903790379037903790",
+     "statusAfter": [
+      "!! .tortie-shared/.gitignore",
+      "!! .tortie-shared/.tortie",
+      "!! .tortie-shared/me"
+     ]
+    },
+    "sheetDrawn": true,
+    "joined": true,
+    "setupRead": true,
+    "setupReady": true,
+    "arrival": {
+     "flavor": "orchestrator",
+     "into": "~/p1-2",
+     "hasExisting": true,
+     "existing": "~/p1",
+     "refusal": null
+    },
+    "sheet": {
+     "into": "~/p1 or ~/p1-2",
+     "title": "~/p1 if it is already a clone of this project",
+     "words": 32
+    },
+    "code": {
+     "drawn": true,
+     "state": "done",
+     "detail": "~/p1"
+    },
+    "home": {
+     "reads": 37,
+     "secondSeen": false,
+     "tempSeen": false
+    },
+    "presses": {
+     "join": 1,
+     "start": 0,
+     "acceptRules": 0,
+     "acceptKeys": 0,
+     "give": 0
+    },
+    "ipcLive": true
+   }
+  },
+  "IP": {
+   "link": true,
+   "plant": {
+    "planted": true,
+    "origin": true,
+    "headBefore": "3790379037903790379037903790379037903790",
+    "statusBefore": []
+   },
+   "sheetDrawn": true,
+   "joined": true,
+   "setupRead": true,
+   "setupReady": true,
+   "arrival": {
+    "flavor": "orchestrator",
+    "into": "~/p1-2",
+    "hasExisting": false,
+    "existing": null,
+    "refusal": null
+   },
+   "sheet": {
+    "into": "~/p1-2",
+    "title": "~/p1-2",
+    "words": 30
+   },
+   "code": {
+    "drawn": true,
+    "state": "done",
+    "detail": "~/p1"
+   },
+   "home": {
+    "reads": 29,
+    "secondSeen": false,
+    "tempSeen": false
+   },
+   "presses": {
+    "join": 1,
+    "start": 0,
+    "acceptRules": 0,
+    "acceptKeys": 0,
+    "give": 0
+   },
+   "ipcLive": true
+  },
+  "OP": {
+   "link": true,
+   "plant": {
+    "planted": true,
+    "origin": true,
+    "headBefore": "3790379037903790379037903790379037903790",
+    "statusBefore": [],
+    "headAfter": "3790379037903790379037903790379037903790",
+    "statusAfter": [
+     "!! .tortie-shared/.gitignore",
+     "!! .tortie-shared/.tortie",
+     "!! .tortie-shared/me"
+    ]
+   },
+   "sheetDrawn": true,
+   "joined": true,
+   "setupRead": true,
+   "setupReady": true,
+   "clone": "/Users/someone/p379/adopthead-home/p1",
+   "elsewhere": "/Users/someone/p379/adopthead-home/elsewhere",
+   "started": {
+    "pressedStart": true,
+    "count": 1,
+    "name": "orchestrator",
+    "inClone": true,
+    "id": "s-orch-1"
+   },
+   "listener": {
+    "installed": true,
+    "startEvents": [
+     {
+      "keys": [
+       "joinId",
+       "sessionId"
+      ],
+      "sessionId": "s-orch-1",
+      "folder": null
+     },
+     {
+      "keys": [
+       "joinId",
+       "sessionId"
+      ],
+      "sessionId": "s-orch-2",
+      "folder": null
+     }
+    ]
+   },
+   "settings": {
+    "attached": true
+   },
+   "one": {
+    "pressed": true,
+    "label": "Open",
+    "attr": "open",
+    "moved": {
+     "project": "/Users/someone/p379/adopthead-home/elsewhere"
+    },
+    "toastsBefore": 0,
+    "raise": {
+     "installed": true,
+     "calls": [
+      {
+       "m": "show",
+       "main": true,
+       "settings": false,
+       "control": false
+      },
+      {
+       "m": "focus",
+       "main": true,
+       "settings": false,
+       "control": false
+      },
+      {
+       "m": "focus",
+       "main": true,
+       "settings": false,
+       "control": true
+      }
+     ]
+    },
+    "heard": [
+     {
+      "keys": [
+       "folder",
+       "joinId",
+       "sessionId"
+      ],
+      "sessionId": "s-orch-1",
+      "folder": "/Users/someone/p379/adopthead-home/p1"
+     }
+    ],
+    "asked": 1,
+    "made": {
+     "sessions": 0,
+     "launches": 0,
+     "launchesRead": true
+    },
+    "landed": {
+     "project": "/Users/someone/p379/adopthead-home/p1",
+     "session": "s-orch-1",
+     "listed": true,
+     "ms": 612
+    }
+   },
+   "two": {
+    "removed": true,
+    "pressed": true,
+    "label": "Open",
+    "attr": "open",
+    "moved": {
+     "project": "/Users/someone/p379/adopthead-home/elsewhere"
+    },
+    "toastsBefore": 0,
+    "raise": {
+     "installed": true,
+     "calls": [
+      {
+       "m": "show",
+       "main": true,
+       "settings": false,
+       "control": false
+      },
+      {
+       "m": "focus",
+       "main": true,
+       "settings": false,
+       "control": false
+      },
+      {
+       "m": "focus",
+       "main": true,
+       "settings": false,
+       "control": true
+      }
+     ]
+    },
+    "heard": [
+     {
+      "keys": [
+       "folder",
+       "joinId",
+       "sessionId"
+      ],
+      "sessionId": "s-orch-1",
+      "folder": "/Users/someone/p379/adopthead-home/p1"
+     }
+    ],
+    "asked": 1,
+    "made": {
+     "sessions": 0,
+     "launches": 0,
+     "launchesRead": true
+    },
+    "landed": {
+     "project": "/Users/someone/p379/adopthead-home/p1",
+     "session": "s-orch-1",
+     "listed": false,
+     "ms": 540
+    }
+   },
+   "three": {
+    "removed": true,
+    "takenAway": true,
+    "ready": true,
+    "pressed": true,
+    "label": "Open",
+    "attr": "open",
+    "moved": {
+     "project": "/Users/someone/p379/adopthead-home/elsewhere"
+    },
+    "toastsBefore": 0,
+    "raise": {
+     "installed": true,
+     "calls": [
+      {
+       "m": "show",
+       "main": true,
+       "settings": false,
+       "control": false
+      },
+      {
+       "m": "focus",
+       "main": true,
+       "settings": false,
+       "control": false
+      },
+      {
+       "m": "focus",
+       "main": true,
+       "settings": false,
+       "control": true
+      }
+     ]
+    },
+    "heard": [
+     {
+      "keys": [
+       "folder",
+       "joinId",
+       "sessionId"
+      ],
+      "sessionId": "s-orch-2",
+      "folder": "/Users/someone/p379/adopthead-home/p1"
+     }
+    ],
+    "asked": 1,
+    "made": {
+     "sessions": 0,
+     "launches": 0,
+     "launchesRead": true
+    },
+    "toast": {
+     "ms": 433
+    },
+    "stayed": true,
+    "samples": 24,
+    "answers": true
+   }
+  },
+  "OQ": {
+   "link": true,
+   "plant": {
+    "planted": true,
+    "origin": true,
+    "headBefore": "3790379037903790379037903790379037903790",
+    "statusBefore": []
+   },
+   "sheetDrawn": true,
+   "joined": true,
+   "setupRead": true,
+   "setupReady": true,
+   "clone": "/Users/someone/p379/adoptparent-home/p1",
+   "elsewhere": "/Users/someone/p379/adoptparent-home/elsewhere",
+   "started": {
+    "pressedStart": true,
+    "count": 1,
+    "name": "orchestrator",
+    "inClone": true,
+    "id": "s-porch"
+   },
+   "listener": {
+    "installed": true,
+    "startEvents": [
+     {
+      "keys": [
+       "joinId",
+       "sessionId"
+      ],
+      "sessionId": "s-porch",
+      "folder": null
+     }
+    ]
+   },
+   "settings": {
+    "attached": true
+   },
+   "pressed": true,
+   "label": "Open",
+   "attr": "open",
+   "moved": {
+    "project": "/Users/someone/p379/adoptparent-home/elsewhere"
+   },
+   "toastsBefore": 0,
+   "raise": {
+    "installed": true,
+    "calls": [
+     {
+      "m": "focus",
+      "main": true,
+      "settings": false,
+      "control": true
+     }
+    ]
+   },
+   "heard": [],
+   "asked": 1,
+   "made": {
+    "sessions": 0,
+    "launches": 0,
+    "launchesRead": true
+   },
+   "stayed": {
+    "always": true,
+    "ms": 5031,
+    "samples": 24
+   }
+  },
+  "RJ": {
+   "link": true,
+   "plant": {
+    "planted": true,
+    "origin": true,
+    "headBefore": "3790379037903790379037903790379037903790",
+    "statusBefore": [],
+    "headAfter": "3790379037903790379037903790379037903790",
+    "statusAfter": [
+     "!! .tortie-shared/.gitignore",
+     "!! .tortie-shared/.tortie",
+     "!! .tortie-shared/me"
+    ]
+   },
+   "sheetDrawn": true,
+   "joined": true,
+   "setupRead": true,
+   "setupReady": true,
+   "firstMarkerSha": "202c01e42034628c850ddf864bb81470c3a1bf2fab58df41781022d5f567f9ee",
+   "left": {
+    "pressed": true,
+    "gone": true,
+    "rowGone": true
+   },
+   "relink": true,
+   "rejoin": {
+    "home": {
+     "reads": 31,
+     "secondSeen": false,
+     "tempSeen": false
+    },
+    "sheetDrawn": true,
+    "arrival": {
+     "flavor": "orchestrator",
+     "into": "~/p1-2",
+     "hasExisting": true,
+     "existing": "~/p1",
+     "refusal": null
+    },
+    "sheet": {
+     "into": "~/p1 or ~/p1-2",
+     "title": "~/p1 if it is already a clone of this project",
+     "words": 32
+    },
+    "joined": true,
+    "setupRead": true,
+    "setupReady": true,
+    "code": {
+     "drawn": true,
+     "state": "done",
+     "detail": "~/p1"
+    }
+   },
+   "marker": {
+    "first": "202c01e42034628c850ddf864bb81470c3a1bf2fab58df41781022d5f567f9ee",
+    "second": "9a2db540c64a286fbfdfdcb9419ef56f04e34ed8f1baf5dde5fc890f9ee3cf84",
+    "after": "202c01e42034628c850ddf864bb81470c3a1bf2fab58df41781022d5f567f9ee"
+   },
+   "refused": {
+    "pressed": true,
+    "refusals": [
+     "Tortie could not write the rules. Nothing was started."
+    ],
+    "answers": [
+     {
+      "ok": false,
+      "sentence": "Tortie could not write the rules. Nothing was started."
+     }
+    ],
+    "made": {
+     "sessions": 0,
+     "launches": 0,
+     "launchesRead": true
+    }
+   },
+   "deleted": true,
+   "afterDelete": {
+    "pressedStart": true,
+    "made": {
+     "count": 1,
+     "name": "orchestrator",
+     "inClone": true
+    },
+    "standin": {
+     "argv": [
+      "--settings",
+      "/Users/someone/p379/standin/settings-6262-0.json",
+      "--session-id",
+      "33333333-4444-4555-8666-777777777777"
+     ],
+     "inClone": true,
+     "launchPid": 6262,
+     "runnerPid": 6262
+    }
+   },
+   "markerAfterStart": {
+    "sha": "9a2db540c64a286fbfdfdcb9419ef56f04e34ed8f1baf5dde5fc890f9ee3cf84",
+    "second": true
+   }
+  },
   "PH": {
    "h0": "$H0.reads",
    "points": [
@@ -1246,6 +1748,8 @@
     "no change",
     "no change",
     "no change",
+    "no change",
+    "no change",
     "no change"
    ],
    "startLaunches": 3,
@@ -1256,7 +1760,12 @@
    },
    "protocolRead": true,
    "protocolCalls": 0,
-   "spawnLeaks": 0
+   "spawnLeaks": 0,
+   "adoptLaunches": 2,
+   "plants": {
+    "made": 5,
+    "outside": 0
+   }
   },
   "IL": {
    "windows": {
@@ -4488,9 +4997,1248 @@
       "no change",
       "no change"
      ]
+    },
+    {
+     "delete": "adoptLaunches"
+    },
+    {
+     "delete": "plants"
     }
    ],
    "phase": "379.1"
+  },
+  {
+   "arm": "IN",
+   "name": "the free case's Into row named a clone that is not there",
+   "expect": "fail",
+   "mustFail": [
+    "FREE (the joiner's own OJ): the join sheet's Into row reads ~/p1, with no or"
+   ],
+   "ops": [
+    {
+     "set": "free.sheet.into",
+     "value": "~/p1 or ~/p1-2"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the free case's Into row named the second folder",
+   "expect": "fail",
+   "mustFail": [
+    "FREE (the joiner's own OJ): the join sheet's Into row reads ~/p1, with no or"
+   ],
+   "ops": [
+    {
+     "set": "free.sheet.into",
+     "value": "~/p1-2"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the free case's arrival wrote intoExisting as null",
+   "expect": "fail",
+   "mustFail": [
+    "FREE: main's arrival names into ~/p1 and carries no intoExisting key"
+   ],
+   "ops": [
+    {
+     "set": "free.arrival.hasExisting",
+     "value": true
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the free case's arrival named another folder",
+   "expect": "fail",
+   "mustFail": [
+    "FREE: main's arrival names into ~/p1 and carries no intoExisting key"
+   ],
+   "ops": [
+    {
+     "set": "free.arrival.into",
+     "value": "~/p1-2"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the free case's Code row was never drawn done",
+   "expect": "fail",
+   "mustFail": [
+    "FREE: the Code row the setup sheet drew, once done, names ~/p1"
+   ],
+   "ops": [
+    {
+     "set": "free.code",
+     "value": {
+      "drawn": false,
+      "state": null,
+      "detail": null
+     }
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the free case's Code row named another folder than Into",
+   "expect": "fail",
+   "mustFail": [
+    "FREE: the Code row the setup sheet drew, once done, names ~/p1"
+   ],
+   "ops": [
+    {
+     "set": "free.code.detail",
+     "value": "~/p1-2"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the adopt case's arrival named the clone as into, not as intoExisting",
+   "expect": "fail",
+   "mustFail": [
+    "ADOPT (~/p1 this file's own clone of the project before the link): main's arrival names into ~/p1-2 and intoExisting ~/p1"
+   ],
+   "ops": [
+    {
+     "set": "adopt.arrival.into",
+     "value": "~/p1"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the adopt case's arrival carried no intoExisting key (the parent's reader)",
+   "expect": "fail",
+   "mustFail": [
+    "ADOPT (~/p1 this file's own clone of the project before the link): main's arrival names into ~/p1-2 and intoExisting ~/p1"
+   ],
+   "ops": [
+    {
+     "set": "adopt.arrival.hasExisting",
+     "value": false
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the adopt case's Into row read the parent's ~/p1-2 alone",
+   "expect": "fail",
+   "mustFail": [
+    "ADOPT: the Into row reads ~/p1 or ~/p1-2, its hover ~/p1 if it is already a clone of this project"
+   ],
+   "ops": [
+    {
+     "set": "adopt.sheet.into",
+     "value": "~/p1-2"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the adopt case's Into row had no hover of its own",
+   "expect": "fail",
+   "mustFail": [
+    "ADOPT: the Into row reads ~/p1 or ~/p1-2, its hover ~/p1 if it is already a clone of this project"
+   ],
+   "ops": [
+    {
+     "set": "adopt.sheet.title",
+     "value": "~/p1 or ~/p1-2"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the adopt join sheet drew 34 words",
+   "expect": "fail",
+   "mustFail": [
+    "ADOPT: the join sheet holds no more than 32 words"
+   ],
+   "ops": [
+    {
+     "set": "adopt.sheet.words",
+     "value": 34
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the setup cloned a second copy and its Code row named ~/p1-2",
+   "expect": "fail",
+   "mustFail": [
+    "ADOPT: after Join, the only press, the Code row the setup sheet drew is done with ~/p1, the folder Into named first"
+   ],
+   "ops": [
+    {
+     "set": "adopt.code.detail",
+     "value": "~/p1-2"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "Start was pressed before the Code row was read",
+   "expect": "fail",
+   "mustFail": [
+    "ADOPT: after Join, the only press, the Code row the setup sheet drew is done with ~/p1, the folder Into named first"
+   ],
+   "ops": [
+    {
+     "set": "adopt.presses.start",
+     "value": 1
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "a second folder appeared in the home while the setup ran",
+   "expect": "fail",
+   "mustFail": [
+    "ADOPT: nothing was cloned: no ~/p1-2 and no .tortie-clone- folder in the home at any read"
+   ],
+   "ops": [
+    {
+     "set": "adopt.home.secondSeen",
+     "value": true
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the clone engine's temporary folder appeared in the home",
+   "expect": "fail",
+   "mustFail": [
+    "ADOPT: nothing was cloned: no ~/p1-2 and no .tortie-clone- folder in the home at any read"
+   ],
+   "ops": [
+    {
+     "set": "adopt.home.tempSeen",
+     "value": true
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the plant's HEAD moved",
+   "expect": "fail",
+   "mustFail": [
+    "ADOPT: the plant's HEAD and status are what they were, but the ignored .tortie-shared/"
+   ],
+   "ops": [
+    {
+     "set": "adopt.plant.headAfter",
+     "value": "0379037903790379037903790379037903790379"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "a tracked file of the plant changed",
+   "expect": "fail",
+   "mustFail": [
+    "ADOPT: the plant's HEAD and status are what they were, but the ignored .tortie-shared/"
+   ],
+   "ops": [
+    {
+     "push": "adopt.plant.statusAfter",
+     "value": " M README.md"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the shared folder showed as untracked, not ignored",
+   "expect": "fail",
+   "mustFail": [
+    "ADOPT: the plant's HEAD and status are what they were, but the ignored .tortie-shared/"
+   ],
+   "ops": [
+    {
+     "push": "adopt.plant.statusAfter",
+     "value": "?? .tortie-shared/"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "P379_ARMS left out OJ, so the free half was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "free",
+     "value": null
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the clone of the project could not be planted",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "adopt.plant",
+     "value": {
+      "planted": false,
+      "why": "git clone answered 128"
+     }
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "main's arrival was not read on adopthead",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "adopt.arrival",
+     "value": null
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "the plant was not read again after the setup",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "adopt.plant.headAfter",
+     "value": null
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IN",
+   "name": "adopthead's drive stopped",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "adopt.stopped",
+     "value": "the Join button could not be pressed"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IP",
+   "name": "the parent named the clone first already",
+   "expect": "fail",
+   "mustFail": [
+    "the parent's arrival names into ~/p1-2 and carries no intoExisting"
+   ],
+   "ops": [
+    {
+     "set": "arrival.hasExisting",
+     "value": true
+    },
+    {
+     "set": "arrival.existing",
+     "value": "~/p1"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IP",
+   "name": "the parent's Into row named the clone first",
+   "expect": "fail",
+   "mustFail": [
+    "the parent's Into row reads ~/p1-2"
+   ],
+   "ops": [
+    {
+     "set": "sheet.into",
+     "value": "~/p1 or ~/p1-2"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IP",
+   "name": "the parent cloned where its Into row said",
+   "expect": "fail",
+   "mustFail": [
+    "after Join the parent's Code row adopts ~/p1, a folder its Into row did not name"
+   ],
+   "ops": [
+    {
+     "set": "code.detail",
+     "value": "~/p1-2"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IP",
+   "name": "his Mac made no link for the parent copy",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "link",
+     "value": false
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "IP",
+   "name": "main's arrival was not read on the parent",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "arrival",
+     "value": null
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "Settings' joined row still read Set up after Start",
+   "expect": "fail",
+   "mustFail": [
+    "after Start, Settings' joined row reads Open"
+   ],
+   "ops": [
+    {
+     "set": "one.label",
+     "value": "Set up"
+    },
+    {
+     "set": "one.attr",
+     "value": "setup"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "Open moved nothing: the window stayed on elsewhere (the parent)",
+   "expect": "fail",
+   "mustFail": [
+    "Open: within 5 s the main window is on the clone's project, the orchestrator in front"
+   ],
+   "ops": [
+    {
+     "set": "one.landed",
+     "value": {
+      "project": "/Users/someone/p379/adopthead-home/elsewhere",
+      "session": null,
+      "listed": false,
+      "ms": null
+     }
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "the clone's project came forward with another session in front",
+   "expect": "fail",
+   "mustFail": [
+    "Open: within 5 s the main window is on the clone's project, the orchestrator in front"
+   ],
+   "ops": [
+    {
+     "set": "one.landed.session",
+     "value": "s-other"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "the clone's project came forward after 5 s",
+   "expect": "fail",
+   "mustFail": [
+    "Open: within 5 s the main window is on the clone's project, the orchestrator in front"
+   ],
+   "ops": [
+    {
+     "set": "one.landed.ms",
+     "value": 6200
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "main focused the Settings window",
+   "expect": "fail",
+   "mustFail": [
+    "main showed and focused the main window, and no Settings window"
+   ],
+   "ops": [
+    {
+     "push": "one.raise.calls",
+     "value": {
+      "m": "focus",
+      "main": false,
+      "settings": true,
+      "control": false
+     }
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "main never showed the main window",
+   "expect": "fail",
+   "mustFail": [
+    "main showed and focused the main window, and no Settings window"
+   ],
+   "ops": [
+    {
+     "delete": "one.raise.calls.0"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "the main window heard two sharing:started",
+   "expect": "fail",
+   "mustFail": [
+    "the main window heard exactly one sharing:started after the press, naming the orchestrator and the clone's folder"
+   ],
+   "ops": [
+    {
+     "push": "one.heard",
+     "value": {
+      "keys": [
+       "folder",
+       "joinId",
+       "sessionId"
+      ],
+      "sessionId": "s-orch-1",
+      "folder": "/Users/someone/p379/adopthead-home/p1"
+     }
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "Open's event carried no folder",
+   "expect": "fail",
+   "mustFail": [
+    "the main window heard exactly one sharing:started after the press, naming the orchestrator and the clone's folder"
+   ],
+   "ops": [
+    {
+     "set": "one.heard.0.folder",
+     "value": null
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "Open made a session",
+   "expect": "fail",
+   "mustFail": [
+    "Open made no session and started no stand-in"
+   ],
+   "ops": [
+    {
+     "set": "one.made.sessions",
+     "value": 1
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "Open started a stand-in",
+   "expect": "fail",
+   "mustFail": [
+    "Open made no session and started no stand-in"
+   ],
+   "ops": [
+    {
+     "set": "one.made.launches",
+     "value": 1
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "the removed orchestrator came back in front",
+   "expect": "fail",
+   "mustFail": [
+    "the orchestrator ended and removed, Open: within 5 s the clone's project alone, the orchestrator not in front, nothing made"
+   ],
+   "ops": [
+    {
+     "set": "two.landed.listed",
+     "value": true
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "the removed orchestrator's Open moved nothing (the parent's Start handling)",
+   "expect": "fail",
+   "mustFail": [
+    "the orchestrator ended and removed, Open: within 5 s the clone's project alone, the orchestrator not in front, nothing made"
+   ],
+   "ops": [
+    {
+     "set": "two.landed",
+     "value": {
+      "project": "/Users/someone/p379/adopthead-home/elsewhere",
+      "session": null,
+      "listed": false,
+      "ms": null
+     }
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "the removed orchestrator's Open made a session",
+   "expect": "fail",
+   "mustFail": [
+    "the orchestrator ended and removed, Open: within 5 s the clone's project alone, the orchestrator not in front, nothing made"
+   ],
+   "ops": [
+    {
+     "set": "two.made.sessions",
+     "value": 1
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "with the folder gone no toast was drawn",
+   "expect": "fail",
+   "mustFail": [
+    "the clone's folder taken away, Open: within 5 s main's own That folder does not exist., the window kept on elsewhere, nothing made, main still answering"
+   ],
+   "ops": [
+    {
+     "set": "three.toast.ms",
+     "value": null
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "with the folder gone the window left elsewhere",
+   "expect": "fail",
+   "mustFail": [
+    "the clone's folder taken away, Open: within 5 s main's own That folder does not exist., the window kept on elsewhere, nothing made, main still answering"
+   ],
+   "ops": [
+    {
+     "set": "three.stayed",
+     "value": false
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "with the folder gone main stopped answering",
+   "expect": "fail",
+   "mustFail": [
+    "the clone's folder taken away, Open: within 5 s main's own That folder does not exist., the window kept on elsewhere, nothing made, main still answering"
+   ],
+   "ops": [
+    {
+     "set": "three.answers",
+     "value": false
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "with the folder gone a stand-in started",
+   "expect": "fail",
+   "mustFail": [
+    "the clone's folder taken away, Open: within 5 s main's own That folder does not exist., the window kept on elsewhere, nothing made, main still answering"
+   ],
+   "ops": [
+    {
+     "set": "three.made.launches",
+     "value": 1
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "Start's own event carried a folder",
+   "expect": "fail",
+   "mustFail": [
+    "Start's own sharing:started, as the main window heard it, carries exactly joinId and sessionId"
+   ],
+   "ops": [
+    {
+     "set": "listener.startEvents.0.keys",
+     "value": [
+      "folder",
+      "joinId",
+      "sessionId"
+     ]
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "Start made no session, so there is nothing to bring back",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "started.count",
+     "value": 0
+    },
+    {
+     "set": "started.id",
+     "value": null
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "the listener heard not even Start's own event",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "listener.startEvents",
+     "value": []
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "the main window was never moved to elsewhere",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "one.moved.project",
+     "value": "/Users/someone/p379/adopthead-home/p1"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "the press never reached main as one sharing:openJoin",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "one.asked",
+     "value": 0
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "main's window recorder recorded not even the control",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "one.raise.calls",
+     "value": [
+      {
+       "m": "show",
+       "main": true,
+       "settings": false,
+       "control": false
+      },
+      {
+       "m": "focus",
+       "main": true,
+       "settings": false,
+       "control": false
+      }
+     ]
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "OP (3) could not be set up: RJ made no session",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "three",
+     "value": {
+      "ready": false,
+      "why": "RJ made no session over the first join's copy, so no started join has an Open to press"
+     }
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OP",
+   "name": "the Settings window could not be attached",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "settings",
+     "value": {
+      "attached": false,
+      "why": "no Settings window"
+     }
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OQ",
+   "name": "the parent's joined row read Set up after Start",
+   "expect": "fail",
+   "mustFail": [
+    "after Start, the parent's joined row reads Open"
+   ],
+   "ops": [
+    {
+     "set": "label",
+     "value": "Set up"
+    },
+    {
+     "set": "attr",
+     "value": "setup"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OQ",
+   "name": "the parent's window left elsewhere after Open",
+   "expect": "fail",
+   "mustFail": [
+    "for 5 s after Open the parent's main window stays on elsewhere"
+   ],
+   "ops": [
+    {
+     "set": "stayed.always",
+     "value": false
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OQ",
+   "name": "the parent focused the main window",
+   "expect": "fail",
+   "mustFail": [
+    "main showed or focused no main window"
+   ],
+   "ops": [
+    {
+     "push": "raise.calls",
+     "value": {
+      "m": "focus",
+      "main": true,
+      "settings": false,
+      "control": false
+     }
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OQ",
+   "name": "the parent's main window heard a sharing:started",
+   "expect": "fail",
+   "mustFail": [
+    "the parent's main window heard no sharing:started"
+   ],
+   "ops": [
+    {
+     "push": "heard",
+     "value": {
+      "keys": [
+       "folder",
+       "joinId",
+       "sessionId"
+      ],
+      "sessionId": "s-porch",
+      "folder": "/Users/someone/p379/adoptparent-home/p1"
+     }
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OQ",
+   "name": "the parent's Open made a session",
+   "expect": "fail",
+   "mustFail": [
+    "Open made no session and started no stand-in"
+   ],
+   "ops": [
+    {
+     "set": "made.sessions",
+     "value": 1
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OQ",
+   "name": "the parent's press never reached main",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "asked",
+     "value": 0
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OQ",
+   "name": "the parent's recorder recorded not even the control",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "raise.calls",
+     "value": []
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "OQ",
+   "name": "the parent's window was never moved to elsewhere",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "moved.project",
+     "value": "/Users/someone/p379/adoptparent-home/p1"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "Leave left the first join listed",
+   "expect": "fail",
+   "mustFail": [
+    "Leave, Settings' own press, took the first join away"
+   ],
+   "ops": [
+    {
+     "set": "left.gone",
+     "value": false
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "the second join's sheet named the parent's ~/p1-2 alone",
+   "expect": "fail",
+   "mustFail": [
+    "the second join's sheet names the first join's copy first: Into ~/p1 or ~/p1-2"
+   ],
+   "ops": [
+    {
+     "set": "rejoin.sheet.into",
+     "value": "~/p1-2"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "the second join cloned a second copy",
+   "expect": "fail",
+   "mustFail": [
+    "after Join the setup adopts the first join's copy: the Code row it drew done with ~/p1, nothing cloned"
+   ],
+   "ops": [
+    {
+     "set": "rejoin.code.detail",
+     "value": "~/p1-2"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "a second folder appeared while the second join set up",
+   "expect": "fail",
+   "mustFail": [
+    "after Join the setup adopts the first join's copy: the Code row it drew done with ~/p1, nothing cloned"
+   ],
+   "ops": [
+    {
+     "set": "rejoin.home.secondSeen",
+     "value": true
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "Start refused in other words",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet’s own press, draws Tortie could not write the rules. Nothing was started. and makes nothing"
+   ],
+   "ops": [
+    {
+     "set": "refused.refusals",
+     "value": [
+      "This project’s .tortie-shared folder is not this share’s."
+     ]
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "Start made a session over the old folder",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet’s own press, draws Tortie could not write the rules. Nothing was started. and makes nothing"
+   ],
+   "ops": [
+    {
+     "set": "refused.made.sessions",
+     "value": 1
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "Start drew no refusal",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet’s own press, draws Tortie could not write the rules. Nothing was started. and makes nothing"
+   ],
+   "ops": [
+    {
+     "set": "refused.refusals",
+     "value": []
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "the copy's marker names the second join's share",
+   "expect": "fail",
+   "mustFail": [
+    "the copy's .tortie-shared marker still names the first join's share, not the second's"
+   ],
+   "ops": [
+    {
+     "set": "marker.after",
+     "value": "9a2db540c64a286fbfdfdcb9419ef56f04e34ed8f1baf5dde5fc890f9ee3cf84"
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "the copy's marker was gone",
+   "expect": "fail",
+   "mustFail": [
+    "the copy's .tortie-shared marker still names the first join's share, not the second's"
+   ],
+   "ops": [
+    {
+     "set": "marker.after",
+     "value": null
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "no session after the delete",
+   "expect": "fail",
+   "mustFail": [
+    "with the copy's .tortie-shared deleted, the sheet's Start makes ONE session named orchestrator in ~/p1"
+   ],
+   "ops": [
+    {
+     "set": "afterDelete.made.count",
+     "value": 0
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "the folder was not deleted",
+   "expect": "fail",
+   "mustFail": [
+    "with the copy's .tortie-shared deleted, the sheet's Start makes ONE session named orchestrator in ~/p1"
+   ],
+   "ops": [
+    {
+     "set": "deleted",
+     "value": false
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "the first join's marker was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "firstMarkerSha",
+     "value": null
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "Leave could not be pressed",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "left.pressed",
+     "value": false
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "his Mac made no second link",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "relink",
+     "value": false
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "the stand-ins' launch log was not read before Start",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "refused.made.launchesRead",
+     "value": false
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RJ",
+   "name": "the sheet's refusals were not watched",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "refused.refusals",
+     "value": null
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RUN",
+   "name": "an adopt copy's census was not read",
+   "expect": "fail",
+   "mustFail": [
+    "his census read no change across the launches that name a socket"
+   ],
+   "ops": [
+    {
+     "set": "census",
+     "value": [
+      "no change",
+      "no change",
+      "no change",
+      "no change",
+      "no change",
+      "no change"
+     ]
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RUN",
+   "name": "a plant was made outside the run",
+   "expect": "fail",
+   "mustFail": [
+    "every plant was made inside the run's own folder, so it goes with the run"
+   ],
+   "ops": [
+    {
+     "set": "plants.outside",
+     "value": 1
+    }
+   ],
+   "phase": "379.2"
+  },
+  {
+   "arm": "RUN",
+   "name": "a reading from before Phase 379.2: five censuses, no adopt launches and no plants",
+   "expect": "pass",
+   "ops": [
+    {
+     "delete": "adoptLaunches"
+    },
+    {
+     "delete": "plants"
+    },
+    {
+     "set": "census",
+     "value": [
+      "no change",
+      "no change",
+      "no change",
+      "no change",
+      "no change"
+     ]
+    }
+   ],
+   "phase": "379.2"
   }
  ]
 }

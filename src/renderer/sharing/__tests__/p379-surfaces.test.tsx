@@ -17,11 +17,18 @@
  *   main took back withdrawn; 37 words for Sessions and 45 for Orchestrator.
  * - U2, THE JOIN SHEET: an Orchestrator link's You get, You give and Into rows
  *   in order, 30 words; a Sessions link's three rows and 21 words untouched.
+ *   Since Phase 379.2 (build/p3792/SPEC.md rows IN4, IN5, OP6): Into names
+ *   main's existing folder first, `~/p1 or ~/p1-2` with its hover, 32 words,
+ *   the parent's markup byte for byte when main names none; its two composers
+ *   in U7; and in U4 the main window's subscription hands on the whole event.
  * - U3, SETTINGS ON HIS MAC: Mode as a label for an Orchestrator group alone,
  *   Send keys then Send again on an Orchestrator Mac's row, the Builder keys
  *   row, a Remove that says what a keyed Mac keeps; Phase 378's page unmoved.
  * - U4, SETTINGS ON THE SECOND MAC: You give's level and its confirmation over
  *   main's line, and Set up reopening the setup sheet through its own door.
+ *   Since Phase 379.2's fix round (OP7): a setup main pushes under the join's
+ *   own id reaches the joined row, so Set up turns to Open while the page is
+ *   open, and the fixtures name the join by main's id, as main does.
  * - U5, THE PICKER'S BUILDER SCOPE: only names the allow shape takes are
  *   offered, a typed name it refuses draws its reason, the chosen names are
  *   ticked and not locked, the press waits for a change, and the cap.
@@ -42,6 +49,7 @@ import type {
   SharedJoin,
   SharedJoinedMac,
   SharedOwnerStatus,
+  SharedSetup,
   SharedShareDraft
 } from '@shared/ipc';
 import type { SharedFlavor } from '@shared/shared-projects';
@@ -386,6 +394,34 @@ describe('U2: the join sheet', () => {
     expect(html).not.toContain(copy.ROW_INTO);
     expect(join.joinRowsOf({ ...ORCHESTRATOR_ARRIVAL, into: '' }).map((r) => r.label)).not.toContain(copy.ROW_INTO);
   });
+
+  it('IN4 (U2 extended, Phase 379.2 D7, D10): with ~/p1 already holding a git repository, Into reads ~/p1 or ~/p1-2, its hover saying when the first is used, 32 words', () => {
+    const html = joinView({ ...ORCHESTRATOR_ARRIVAL, into: '~/p1-2', intoExisting: '~/p1' });
+    expect(html).toContain(`<dt>${copy.ROW_INTO}</dt><dd title="~/p1 if it is already a clone of this project">~/p1 or ~/p1-2</dd>`);
+    const rows = [...html.matchAll(/<dt>([^<]*)<\/dt><dd[^>]*>([^<]*)<\/dd>/g)].map((m) => m[1]);
+    expect(rows).toEqual([copy.ROW_PROJECT, copy.ROW_FROM, copy.ROW_YOU_GET, copy.ROW_YOU_GIVE, copy.ROW_INTO]);
+    expect(wordsOf(html)).toHaveLength(32);
+    expect(join.joinRowsOf({ ...ORCHESTRATOR_ARRIVAL, into: '~/p1-2', intoExisting: '~/p1' }).at(-1)).toEqual({
+      label: copy.ROW_INTO,
+      value: '~/p1 or ~/p1-2',
+      title: '~/p1 if it is already a clone of this project'
+    });
+  });
+
+  it('IN4 with no existing folder the Into row is the parent’s markup byte for byte, its hover the folder, 30 words', () => {
+    for (const intoExisting of [undefined, null, '']) {
+      const html = joinView({ ...ORCHESTRATOR_ARRIVAL, ...(intoExisting === undefined ? {} : { intoExisting }) });
+      expect(html).toContain(`<dt>${copy.ROW_INTO}</dt><dd title="~/p1">~/p1</dd>`);
+      expect(html).not.toContain(' or ');
+      expect(wordsOf(html)).toHaveLength(30);
+    }
+    // The parent's rows, every one with no hover of its own.
+    expect(join.joinRowsOf(ORCHESTRATOR_ARRIVAL).every((r) => !('title' in r))).toBe(true);
+    // An existing folder with no Into to stand beside is drawn nowhere: main names a folder used or none.
+    expect(joinView({ ...ORCHESTRATOR_ARRIVAL, into: null, intoExisting: '~/p1' })).not.toContain(copy.ROW_INTO);
+    // A Sessions link never draws Into, whatever it carries.
+    expect(joinView({ ...ARRIVAL, into: '~/p1-2', intoExisting: '~/p1' })).not.toContain(copy.ROW_INTO);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -541,6 +577,8 @@ const ORCH_JOIN: SharedJoin = {
   give: 'read'
 };
 const SESSIONS_JOIN: SharedJoin = { id: 'share:fedcba9876543210', name: 'p1', folder: FOLDER, from: 'mac', open: false, answering: true, level: 'read' };
+/** The id main names ORCH_JOIN by in every setup it answers or pushes (`setupOf`): the join's own, with no `share:`. */
+const MAIN_JOIN_ID = '0123456789abcdef';
 
 describe('U4: Settings on the second Mac', () => {
   it('U4: an Orchestrator join draws Set up until Start, then Open, and You give with Read pressed', () => {
@@ -551,12 +589,41 @@ describe('U4: Settings on the second Mac', () => {
     expect(html).toMatch(/aria-checked="false" class="set-segment"[^>]*data-shared-give="read-write">Read and write</);
     const started = page({
       joins: [ORCH_JOIN],
-      setups: { [ORCH_JOIN.id]: { joinId: ORCH_JOIN.id, name: 'p1', from: 'mac', folder: '~/p1', rows: [], ready: true, started: true, line: null } }
+      setups: { [ORCH_JOIN.id]: { joinId: MAIN_JOIN_ID, name: 'p1', from: 'mac', folder: '~/p1', rows: [], ready: true, started: true, line: null } }
     });
     expect(started).toMatch(/data-shared-join-open="open">Open</);
     expect(started).not.toContain('>Set up<');
     const raised = page({ joins: [{ ...ORCH_JOIN, give: 'read-write' }] });
     expect(raised).toMatch(/aria-checked="true" class="set-segment on"[^>]*data-shared-give="read-write">Read and write</);
+  });
+
+  it('OP7 (Phase 379.2’s fix round): a setup main pushes under the join’s own id reaches the joined row, so Set up turns to Open while the page is open', () => {
+    const notStarted: SharedSetup = { joinId: MAIN_JOIN_ID, name: 'p1', from: 'mac', folder: '~/p1', rows: [], ready: false, started: false, line: null };
+    const pushed: SharedSetup = { ...notStarted, ready: true, started: true };
+    const before = { [ORCH_JOIN.id]: notStarted };
+    expect(page({ joins: [ORCH_JOIN], setups: before })).toMatch(/data-shared-join-open="setup">Set up</);
+    // Kept under the row's own id, the one the page's read keys by and the row reads.
+    const after = settings.withPushedSetup(before, pushed);
+    expect(Object.keys(after)).toEqual([ORCH_JOIN.id]);
+    expect(after[ORCH_JOIN.id]).toBe(pushed);
+    const html = page({ joins: [ORCH_JOIN], setups: after });
+    expect(html).toMatch(/data-shared-join-open="open">Open</);
+    expect(html).not.toContain('>Set up<');
+    // The parent kept it under main's id, where no row reads it, so the row went on saying Set up.
+    expect(page({ joins: [ORCH_JOIN], setups: { ...before, [MAIN_JOIN_ID]: pushed } })).toMatch(/data-shared-join-open="setup">Set up</);
+    // A push naming the row's own id lands on the same row; another join's push leaves this row as it was.
+    expect(Object.keys(settings.withPushedSetup(before, { ...pushed, joinId: ORCH_JOIN.id }))).toEqual([ORCH_JOIN.id]);
+    const other = settings.withPushedSetup(before, { ...pushed, joinId: 'fedcba9876543210' });
+    expect(other[ORCH_JOIN.id]).toBe(notStarted);
+    expect(page({ joins: [ORCH_JOIN], setups: other })).toMatch(/data-shared-join-open="setup">Set up</);
+    // The page's one push arm keeps every push through it, never under main's own id.
+    const text = read('src/renderer/settings/SharedProjectsSection.tsx');
+    const at = text.indexOf('api.onSetup((setup) => {');
+    expect(at).toBeGreaterThan(0);
+    expect(text.indexOf('api.onSetup(', at + 1)).toBe(-1);
+    const arm = text.slice(at, text.indexOf('})', at));
+    expect(arm).toContain('setSetups((s) => withPushedSetup(s, setup));');
+    expect(arm).not.toContain('setup.joinId');
   });
 
   it('U4: a Sessions join draws Phase 378’s row, and the Orchestrator row adds §6’s seven words', () => {
@@ -605,7 +672,9 @@ describe('U4: Settings on the second Mac', () => {
     // event, whichever window's sheet pressed Start, so the mount hands the sheet no opener of its own.
     expect(lazy).toContain('<mod.SetupSheet key={sheet.joinId} joinId={sheet.joinId} onClose={closeSharingSheet} />');
     const subs = read('src/renderer/state/subscriptions.ts');
-    expect(subs).toContain('keep(sharingApi?.onStarted?.((started) => void openStartedSession(started.sessionId)));');
+    // OP6 (Phase 379.2, D3): the whole event is handed on, so Open's folder reaches the opener; Start's has none.
+    expect(subs).toContain('keep(sharingApi?.onStarted?.((started) => void openStartedSession(started)));');
+    expect(subs).not.toContain('openStartedSession(started.sessionId)');
     expect(subs).toContain('keep(sharingApi?.onTakenBack?.((takenBack) => showTakenBackNotice(store, takenBack)));');
     expect(lazy).toContain("case 'rule':");
     expect(lazy).toContain('<mod.RuleSheet key={sheet.joinId} joinId={sheet.joinId} onClose={closeSharingSheet} />');
@@ -847,6 +916,10 @@ describe('U7: the words', () => {
     expect(copy.trainRow('release')).toBe('Train release');
     expect(copy.NO_TRAIN + copy.asOfTail(new Date(2026, 11, 2, 16, 44).getTime())).toBe('No train, as of 16:44');
     expect(copy.teamSetupLine('code', 62)).toBe('Setting up · cloning the code 62%');
+    // IN5 (Phase 379.2, D10): Into's two composers, spelled exactly, and no phone word.
+    expect(copy.intoEither('~/p1', '~/p1-2')).toBe('~/p1 or ~/p1-2');
+    expect(copy.intoExistingNote('~/p1')).toBe('~/p1 if it is already a clone of this project');
+    expect(`${copy.intoEither('a', 'b')} ${copy.intoExistingNote('a')}`).not.toMatch(/phone/i);
     expect(copy.filesNotRead(1)).toBe('1 file not read');
     expect(copy.takesWaitStrip('mac')).toBe('mac is not answering. Takes and notes wait.');
     // Each surface's notice is at or under §6's ten words.

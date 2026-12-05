@@ -224,15 +224,31 @@ export function sendMenuAction(action: MenuActionWithFind): boolean {
  * behind it. Returns whether the action was delivered.
  */
 export function openFolderOnMachine(id: string): boolean {
-  const win = menuActionTarget();
-  if (win === null) {
+  if (!raiseAppWindow()) {
     menuLog.warn('Open a folder on a machine had no window to open in, so it was dropped');
     return false;
   }
+  return sendMenuAction(`${OPEN_FOLDER_ON_PREFIX}${id}`);
+}
+
+/**
+ * Bring the APP window forward: the one a menu action goes to
+ * (`menuActionTarget()`, never the Settings window), restored when it is
+ * minimized, shown and focused. No `app.focus({ steal: true })`: its two
+ * callers act on a press made in Tortie's own window, so the app is already in
+ * front. False, and nothing touched, with no app window.
+ *
+ * Taken out of {@link openFolderOnMachine} by Phase 379.2 (build/p3792/SPEC.md
+ * D2), whose second caller is an Orchestrator join's Open in Settings, Shared
+ * Projects (src/main/capabilities.ts), once the setup has told the main window.
+ */
+export function raiseAppWindow(): boolean {
+  const win = menuActionTarget();
+  if (win === null) return false;
   if (win.isMinimized()) win.restore();
   win.show();
   win.focus();
-  return sendMenuAction(`${OPEN_FOLDER_ON_PREFIX}${id}`);
+  return true;
 }
 
 /**

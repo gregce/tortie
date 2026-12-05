@@ -30,6 +30,11 @@
  * folder the code is cloned into, named before Join (main composes it). 30
  * words. A Sessions link draws Phase 378's three rows and its 21 words byte
  * for byte. Join's rules above hold for both, unchanged.
+ *
+ * PHASE 379.2 (build/p3792/SPEC.md D7, D10): when `~/<name>` already holds its
+ * own `.git` folder (main's `intoExisting`), Into names both folders, that one
+ * first (`~/p1 or ~/p1-2`), its hover saying when the first is used, because
+ * before Join the share's remote is not known; 32 words then.
  */
 
 import React, { useEffect, useRef } from 'react';
@@ -56,7 +61,9 @@ import {
   ROW_YOU_GIVE,
   YOU_GET_ORCHESTRATOR,
   YOU_GET_READ,
-  YOU_GIVE_READ
+  YOU_GIVE_READ,
+  intoEither,
+  intoExistingNote
 } from './sharing-copy';
 import './sharing.css';
 
@@ -65,13 +72,21 @@ export function arrivalIsOrchestrator(arrival: Pick<SharedArrival, 'flavor'> | n
   return arrival?.flavor === 'orchestrator';
 }
 
+/** One row of the join sheet: its label, its value, and a hover of its own when it has one. */
+export interface JoinRow {
+  label: string;
+  value: string;
+  title?: string;
+}
+
 /**
  * The rows a readable link fills, in order (D18, D43): what Phase 378 drew for
  * a Sessions link, and for an Orchestrator link what it gets, what it gives
  * and where the code goes. One composer, so the sheet and its test cannot
- * disagree on an order.
+ * disagree on an order. Since Phase 379.2 (D7, D10) Into names main's
+ * `intoExisting` first when main sends one, with its own hover.
  */
-export function joinRowsOf(arrival: SharedArrival): { label: string; value: string }[] {
+export function joinRowsOf(arrival: SharedArrival): JoinRow[] {
   if (!arrivalIsOrchestrator(arrival)) {
     return [
       { label: ROW_PROJECT, value: arrival.project },
@@ -79,14 +94,21 @@ export function joinRowsOf(arrival: SharedArrival): { label: string; value: stri
       { label: ROW_YOU_GET, value: YOU_GET_READ }
     ];
   }
-  const rows = [
+  const rows: JoinRow[] = [
     { label: ROW_PROJECT, value: arrival.project },
     { label: ROW_FROM, value: arrival.from },
     { label: ROW_YOU_GET, value: YOU_GET_ORCHESTRATOR },
     { label: ROW_YOU_GIVE, value: YOU_GIVE_READ }
   ];
   const into = arrival.into ?? null;
-  if (into !== null && into !== '') rows.push({ label: ROW_INTO, value: into });
+  if (into !== null && into !== '') {
+    const existing = arrival.intoExisting ?? null;
+    if (existing !== null && existing !== '' && existing !== into) {
+      rows.push({ label: ROW_INTO, value: intoEither(existing, into), title: intoExistingNote(existing) });
+    } else {
+      rows.push({ label: ROW_INTO, value: into });
+    }
+  }
   return rows;
 }
 
@@ -164,7 +186,7 @@ export function JoinSheetView({ arrival, onJoin, onCancel, onPasteText, fieldRef
             {joinRowsOf(arrival).map((row) => (
               <div key={row.label} className="sharing-row">
                 <dt>{row.label}</dt>
-                <dd title={row.label === ROW_INTO ? row.value : undefined}>{row.value}</dd>
+                <dd title={row.title ?? (row.label === ROW_INTO ? row.value : undefined)}>{row.value}</dd>
               </div>
             ))}
           </dl>

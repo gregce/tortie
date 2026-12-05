@@ -259,10 +259,11 @@ export function sharedOrchestratorOf(raw: unknown): SharedOrchestratorRecord | n
  * when nothing is there, else the first free `<home>/<name>-<n>` from 2 to
  * {@link SHARED_CLONE_SUFFIX_MAX}; null when the name is no folder name (the
  * clone engine's own rule, `validateProjectName`) or none is free. `taken`
- * answers whether anything, a link included, is at a path. Pure but for it:
- * the join sheet's `Into` row and the join itself ask the same question
- * (an existing clone of the share's remote is adopted later, by the setup,
- * once the first pull has said which remote that is).
+ * answers whether anything, a link included, is at a path. Pure but for it.
+ * The join records it; since Phase 379.2 (build/p3792/SPEC.md D6) it is the
+ * first-free step of the setup's one folder rule (`cloneFolderPlan` in
+ * ./setup.ts), which the join sheet's `Into` row reads too, so an existing
+ * clone of the share's remote the setup adopts is named there before Join.
  */
 export function cloneFolderFor(name: string, home: string, taken: (path: string) => boolean = pathTaken): string | null {
   if (validateProjectName(name) !== null || !isCloneFolder(home)) return null;

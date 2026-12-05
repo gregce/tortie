@@ -183,11 +183,18 @@ export interface SharedArrival {
   flavor?: SharedFlavor;
   /**
    * APPENDED (Phase 379, D18). The folder the code will be cloned into
-   * (`~/<name>`, the first free `~/<name>-<n>`, or an existing clone of the
-   * share's remote), as the Into row draws it; null or absent for a Sessions
-   * link.
+   * (`~/<name>`, or the first free `~/<name>-<n>`), as the Into row draws it,
+   * unless `intoExisting` is the one used (Phase 379.2); null or absent for a
+   * Sessions link, and null when no folder can be named before Join.
    */
   into?: string | null;
+  /**
+   * APPENDED (Phase 379.2, build/p3792/SPEC.md D7). Present only when, before
+   * Join, `~/<name>` already holds its own `.git` folder: that folder, which
+   * the code goes in instead when it is a clone of the share's remote (whose
+   * address is not known before Join), so the Into row names it first.
+   */
+  intoExisting?: string | null;
 }
 
 /** A project this Mac joined (D30). */
@@ -550,16 +557,26 @@ export const EVT_SHARING_TEAM = 'sharing:team' as const; // [team: SharedTeam]
 export const EVT_SHARING_SETUP = 'sharing:setup' as const; // [setup: SharedSetup]
 export const EVT_SHARING_REVIEW = 'sharing:review' as const; // [pending: SharedReviewPending]
 // Phase 379's fix round (lens C), appended. `started`: Start made a session,
-// in whichever window it was pressed, so the main window opens it.
+// in whichever window it was pressed, so the main window opens it; since
+// Phase 379.2, Open on that join says it again, with the clone's folder.
 // `takenBack`: a shared folder could not be made, so its link was taken back,
 // which the main window says as a notice whether or not the sheet is open.
 export const EVT_SHARING_STARTED = 'sharing:started' as const; // [started: SharedStarted]
 export const EVT_SHARING_TAKEN_BACK = 'sharing:takenBack' as const; // [takenBack: SharedTakenBack]
 
-/** Start made the orchestrator session of a join (the fix round): the main window opens it. */
+/**
+ * Start made the orchestrator session of a join (the fix round): the main
+ * window opens it. Since Phase 379.2 Open on that join tells it too.
+ */
 export interface SharedStarted {
   joinId: string;
   sessionId: string;
+  /**
+   * APPENDED (Phase 379.2, build/p3792/SPEC.md D1, D5). The clone's folder,
+   * present only on Open's event, so the main window opens the project alone
+   * once the session is no longer listed. Start's event carries none.
+   */
+  folder?: string;
 }
 
 /**

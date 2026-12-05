@@ -162,8 +162,9 @@ export interface SharingOrchestratorPort {
   onWrote(cb: (mark: SharedWroteMark) => void): () => void;
   /**
    * THE FIX ROUND (lens C): Start made a join's session, in whichever window
-   * it was pressed, so the main window opens it. Optional: a port with none
-   * sends no such event, as before.
+   * it was pressed, so the main window opens it. Since Phase 379.2
+   * (build/p3792/SPEC.md D1) Open on a started join tells it too, the clone's
+   * folder appended. Optional: a port with none sends no such event, as before.
    */
   onStarted?(cb: (started: SharedStarted) => void): () => void;
 }

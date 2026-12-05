@@ -82,6 +82,7 @@ import type {
   SharedJoinedMac,
   SharedJoinProgress,
   SharedOwnerStatus,
+  SharedStarted,
   SharedTeam,
   SharedWroteMark
 } from '@shared/ipc';
@@ -193,15 +194,27 @@ const teamReads = new Map<string, Promise<void>>();
  * THE INTEGRATOR (Phase 379, D20): after Start on the second Mac, the session
  * Start made is opened as a create here would open it: its project's tab
  * (main added the project, and this window lists projects only when it asks)
- * and the session in front. Nothing happens when the session is not listed.
+ * and the session in front, whatever its status: putting a session in front
+ * starts nothing, because a restore is a press.
+ *
+ * PHASE 379.2 (build/p3792/SPEC.md D3): Open on that join after Start sends
+ * the same event with the clone's folder. When the session is not listed (it
+ * ended and was removed), that folder's project is opened alone, and a folder
+ * that is gone is main's own add refusal, which the add says as a toast.
+ * Start's event carries no folder, so a session it names that is not listed
+ * opens nothing, as before.
  */
-export async function openStartedSession(sessionId: string): Promise<void> {
+export async function openStartedSession(started: Pick<SharedStarted, 'sessionId' | 'folder'>): Promise<void> {
   const sessions = (await useApp.getState().refreshSessions()) ?? useApp.getState().sessions;
-  const session = sessions.find((s) => s.id === sessionId);
-  if (session === undefined) return;
+  const session = sessions.find((s) => s.id === started.sessionId);
+  if (session === undefined) {
+    const folder = started.folder;
+    if (typeof folder === 'string' && folder.length > 0) await useApp.getState().addProjectPath(folder);
+    return;
+  }
   const project = await useApp.getState().addProjectPath(session.projectPath);
   if (project === null) return;
-  useApp.getState().setActiveSession(sessionId);
+  useApp.getState().setActiveSession(session.id);
 }
 
 /** A team main pushed (`sharing:team`): it replaces what this folder had. */

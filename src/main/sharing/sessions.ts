@@ -92,7 +92,9 @@
  * Mac's joins, so Phase 378's pane draws both directions with one client shape
  * (`ShareClientLike`). The setup's start, and what a Leave must forget (the
  * keys sent to the join), are handed in rather than imported, so this module
- * and theirs make no import cycle.
+ * and theirs make no import cycle. So is an Orchestrator join's Open (Phase
+ * 379.2, build/p3792/SPEC.md D1): handed on to the setup, which tells the main
+ * window by Start's own event once Start made the session.
  *
  * ## What it does not do
  *
@@ -322,6 +324,14 @@ export interface SharedProjectsDeps {
    * record holds the block.
    */
   beginSetup(joinId: string): void;
+  /**
+   * Phase 379.2 (build/p3792/SPEC.md D1): Open on an Orchestrator join, with
+   * its own id, handed on as its setup's start is (`./setup.ts`
+   * `openOrchestratorProject`, then the main window raised, composed by
+   * `installMainCapabilities`, never imported here). This module writes
+   * nothing and tells no listener for it: an Orchestrator join has no tab.
+   */
+  openOrchestrator(joinId: string): void;
   /** Phase 379: this Mac's home, under which an Orchestrator join's clone is named (D18). */
   home(): string;
   /** Phase 379: whether anything, a link included, is at a path (D18's free folder). */
@@ -340,6 +350,7 @@ const DEFAULT_DEPS: SharedProjectsDeps = {
   clientOf: (join) => new ShareClient(join, { env: deps.env(), now: () => deps.now() }),
   present: presentToDoor,
   beginSetup: () => undefined,
+  openOrchestrator: () => undefined,
   home: () => homedir(),
   taken: (path) => pathTaken(path)
 };
@@ -1002,13 +1013,25 @@ export function closeSharedProject(id: string): boolean {
   return true;
 }
 
-/** Open a joined project's tab again. It asks the owner's door for the list at once. An Orchestrator join has no tab (Phase 379). */
+/**
+ * Open a joined project's tab again. It asks the owner's door for the list at once. An Orchestrator join has no tab
+ * (Phase 379): since Phase 379.2 (build/p3792/SPEC.md D1) its Open is handed to the seam it was given, once, and
+ * nothing is written, scheduled or told here for it.
+ */
 export function openSharedProject(id: string): void {
   ensureStore();
   const joinId = joinIdOfMachine(id);
   if (joinId === null) return;
   const join = joinOf(joinId);
-  if (join === null || isOrchestrator(join)) return;
+  if (join === null) return;
+  if (isOrchestrator(join)) {
+    try {
+      deps.openOrchestrator(joinId);
+    } catch {
+      sharingLog.warn('an orchestrator project did not open');
+    }
+    return;
+  }
   if (!join.open && !withJoin(joinId, (j) => ({ ...j, open: true }))) return;
   if (started) schedule(joinId, 0);
   notifySessions();

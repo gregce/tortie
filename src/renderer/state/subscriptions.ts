@@ -1039,8 +1039,10 @@ export function startAppSubscriptions(store: AppStore): () => void {
   keep(sharingApi?.onReview?.((pending) => showReviewNotice(store, pending)));
   // THE FIX ROUND (lens C). Start made a session, in this window's sheet or the
   // Settings window's: THIS window opens it (its project's tab, the session in
-  // front). And a link main took back is said here, sheet open or not.
-  keep(sharingApi?.onStarted?.((started) => void openStartedSession(started.sessionId)));
+  // front). Since Phase 379.2 Settings' Open on that join sends the same event
+  // with the clone's folder, and this window brings the project back. And a
+  // link main took back is said here, sheet open or not.
+  keep(sharingApi?.onStarted?.((started) => void openStartedSession(started)));
   keep(sharingApi?.onTakenBack?.((takenBack) => showTakenBackNotice(store, takenBack)));
 
   keep(

@@ -2101,10 +2101,15 @@ export const CHECKS = [
   // after RM while the owner runs: SP at a second parent
   // (P379_START_PARENT_CHECKOUT, a built 3a493fcf, required when SP or SE is
   // asked), SO and SH at HEAD, and SE holding HEAD's sealed face and argv flags
-  // to SP's.
+  // to SP's. Since Phase 379.2 (build/p3792/SPEC.md §8) two more joiners after
+  // SH, one at a time, each HOME holding the probe's own clone of the project
+  // at ~/p1 before its link: adoptparent at a third parent
+  // (P379_OPEN_PARENT_CHECKOUT, a built cec8c95e, required when IP or OQ is
+  // asked) and adopthead at HEAD, for Into against the Code row (IN, IP),
+  // Settings' Open after Start (OP, OQ) and the second join after Leave (RJ).
   electron(
     'probe:p379',
-    `${NEEDS.electron}; a built parent checkout (P379_PARENT_CHECKOUT) and, when SP or SE is asked, a built start parent (P379_START_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
+    `${NEEDS.electron}; a built parent checkout (P379_PARENT_CHECKOUT), when SP or SE is asked a built start parent (P379_START_PARENT_CHECKOUT), and when IP or OQ is asked a built open parent (P379_OPEN_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
   ),
   // PHASE 378.2 (build/p3782/SPEC.md §8): Settings groups Machines and Shared
   // Projects under Remote Access, and Share Project… and Settings, Shared

@@ -123,7 +123,7 @@ import {
 import { stopMachinesWatch } from './machines/store';
 // PHASE 232. The launch sign-in's retry timers, stopped first at quit.
 import { stopSignInRetries } from './machines/sign-in-retry';
-import { installAppMenu, installDiagnosticsDoor } from './menu';
+import { installAppMenu, installDiagnosticsDoor, raiseAppWindow } from './menu';
 import { registerNoticeIpc } from './notice/ipc';
 import {
   registerPreviewIpc,
@@ -158,7 +158,6 @@ import { PocketHost, registerPocketIpc, type PocketSharingPort } from './pocket/
 // that keep a joined project's sessions out of everything this Mac's own door,
 // alerts, start and logins read (build/p378/SPEC.md D30).
 import { setJoinLinkReaders } from './sharing/arrival';
-import { cloneFolderFor } from './sharing/store';
 import { broadcastSharing, registerSharingIpc, type SharingOrchestratorPort } from './sharing/ipc';
 import {
   clientForJoin,
@@ -208,9 +207,11 @@ import {
   beginSetup,
   configureSetup,
   disposeSetup,
+  intoOf,
   onReview as onSharedReview,
   onSetup as onSharedSetup,
   onStarted as onSharedStarted,
+  openOrchestratorProject,
   review as reviewSharedRules,
   setupFor,
   startOrchestrator,
@@ -753,16 +754,14 @@ export function installMainCapabilities(
   };
   registerSharingIpc(ipcMain, { owner: sharingOwner, orchestrator: sharingOrchestrator });
   stopSharingBroadcasts = broadcastSharing({ owner: sharingOwner, orchestrator: sharingOrchestrator });
-  // Phase 379 (D18): the Into row names the folder the join will record, by its
-  // own rule, as the row draws it: `~/<name>` under this Mac's home.
+  // Phase 379 (D18), moved by Phase 379.2 (build/p3792/SPEC.md D6): the Into
+  // row reads the setup's own folder rule before Join, as the Code row draws
+  // it (`~/<name>` under this Mac's home), and names `~/<name>` first when it
+  // already holds its own `.git` folder, which the setup adopts when it is a
+  // clone of the share's remote.
   setJoinLinkReaders({
     ownPublicName,
-    intoFor: (name) => {
-      const home = homedir();
-      const folder = cloneFolderFor(name, home);
-      if (folder === null) return null;
-      return folder.startsWith(`${home}/`) ? `~/${folder.slice(home.length + 1)}` : folder;
-    }
+    intoFor: (name) => intoOf(name, homedir())
   });
   // Phase 379 (D27): a restored session asks the create's own builder keys leaf,
   // handed in so the restore path imports nothing under src/main/config/ (Phase 23).
@@ -793,7 +792,16 @@ export function installMainCapabilities(
       };
     }
   });
-  startSharedProjects({ ownPublicName, beginSetup: (joinId) => beginSetup(joinId) });
+  // Phase 379.2 (build/p3792/SPEC.md D1, D2): Open on an Orchestrator join
+  // tells the main window by Start's own event, and only once the setup has
+  // told it is that window brought forward; before Start nothing moves.
+  startSharedProjects({
+    ownPublicName,
+    beginSetup: (joinId) => beginSetup(joinId),
+    openOrchestrator: (joinId) => {
+      if (openOrchestratorProject(joinId)) raiseAppWindow();
+    }
+  });
   // PHASE 379 (D30, D31; build/p379/SPEC.md WB6): THE WAY BACK. On the second
   // Mac its doors answer his asks over THE VERY `facts` AND `pocketWrites`
   // THIS MAC'S DOOR IS HANDED above, so Phase 377's limits hold there by the

@@ -9,7 +9,9 @@
  *       link without it reads exactly as at the parent, with no `flavor` key;
  *   I6  the arrival (./arrival.ts) carries the flavor and the Into folder for
  *       an `m=o` link only, the folder asked of a reader handed in (so a
- *       Sessions link reaches no file, as row K5 of p378-link.test.ts holds).
+ *       Sessions link reaches no file, as row K5 of p378-link.test.ts holds);
+ *       since Phase 379.2 (build/p3792/SPEC.md row IN3) it carries
+ *       `intoExisting` too, only when that reader names an existing folder.
  *
  *   I7  the three direction marks Phase 378.1 stated (U+200E, U+200F,
  *       U+061C) are refused in a name from a door on THIS Mac, in 378.1's one
@@ -107,13 +109,14 @@ describe('I6: the arrival says the flavor and the Into folder of an m=o link alo
   it('I6 an m=o arrival carries flavor and the reader\'s folder; a Sessions arrival carries the parent\'s five keys and asks no folder', () => {
     arrival.resetJoinLinkSlotForTests();
     const asked: string[] = [];
-    arrival.setJoinLinkReaders({ now: () => NOW, ownPublicName: () => null, intoFor: (name) => (asked.push(name), `/Users/someone/${name}`) });
+    // Phase 379.2 (D6): the reader answers the one folder rule's reading, the folder and any existing one.
+    arrival.setJoinLinkReaders({ now: () => NOW, ownPublicName: () => null, intoFor: (name) => (asked.push(name), { folder: `~/${name}`, existing: null }) });
     const sessions = arrival.pasteJoinLink(linkOf());
     expect(Object.keys(sessions).sort()).toEqual(['ends', 'from', 'handle', 'project', 'refusal']);
     expect(asked).toEqual([]);
     const orchestrator = arrival.pasteJoinLink(linkOf({ m: 'o' }));
     expect(orchestrator.flavor).toBe('orchestrator');
-    expect(orchestrator.into).toBe('/Users/someone/p1');
+    expect(orchestrator.into).toBe('~/p1');
     expect(asked).toEqual(['p1']);
     arrival.resetJoinLinkSlotForTests();
   });
@@ -121,11 +124,35 @@ describe('I6: the arrival says the flavor and the Into folder of an m=o link alo
   it('I6 a refused m=o link (expired here) asks no folder', () => {
     arrival.resetJoinLinkSlotForTests();
     const asked: string[] = [];
-    arrival.setJoinLinkReaders({ now: () => ENDS + 10 * 60_000, ownPublicName: () => null, intoFor: (name) => (asked.push(name), '/x') });
+    arrival.setJoinLinkReaders({ now: () => ENDS + 10 * 60_000, ownPublicName: () => null, intoFor: (name) => (asked.push(name), { folder: '~/x', existing: '~/y' }) });
     const late = arrival.pasteJoinLink(linkOf({ m: 'o' }));
     expect(late.refusal).not.toBeNull();
     expect(late.into ?? null).toBeNull();
+    expect(Object.keys(late)).not.toContain('intoExisting');
     expect(asked).toEqual([]);
+    arrival.resetJoinLinkSlotForTests();
+  });
+
+  it('IN3 (I6 moved, Phase 379.2 D7): intoExisting rides beside into only when the reader names an existing folder; otherwise the parent\'s arrival, key for key', () => {
+    arrival.resetJoinLinkSlotForTests();
+    const ORCHESTRATOR_KEYS = ['ends', 'flavor', 'from', 'handle', 'into', 'project', 'refusal'];
+    arrival.setJoinLinkReaders({ now: () => NOW, ownPublicName: () => null, intoFor: () => ({ folder: '~/p1-2', existing: '~/p1' }) });
+    const either = arrival.pasteJoinLink(linkOf({ m: 'o' }));
+    expect(either.into).toBe('~/p1-2');
+    expect(either.intoExisting).toBe('~/p1');
+    expect(Object.keys(either).sort()).toEqual([...ORCHESTRATOR_KEYS, 'intoExisting'].sort());
+    // A Sessions link never asks, so it never carries the key either.
+    expect(Object.keys(arrival.pasteJoinLink(linkOf())).sort()).toEqual(['ends', 'from', 'handle', 'project', 'refusal']);
+    // No existing folder named: no key at all, never an `intoExisting: null`.
+    arrival.setJoinLinkReaders({ intoFor: () => ({ folder: '~/p1', existing: null }) });
+    const free = arrival.pasteJoinLink(linkOf({ m: 'o' }));
+    expect(free.into).toBe('~/p1');
+    expect(Object.keys(free).sort()).toEqual(ORCHESTRATOR_KEYS);
+    // No folder named at all (a name the home refuses, none free): into null, and no key.
+    arrival.setJoinLinkReaders({ intoFor: () => null });
+    const none = arrival.pasteJoinLink(linkOf({ m: 'o' }));
+    expect(none.into).toBeNull();
+    expect(Object.keys(none).sort()).toEqual(ORCHESTRATOR_KEYS);
     arrival.resetJoinLinkSlotForTests();
   });
 });

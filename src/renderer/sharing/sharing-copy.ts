@@ -40,6 +40,8 @@
  * (`SharedSendKeysResult.sentence`, `src/main/sharing/keys.ts`), and the
  * folder command's answers, which agents read (`src/main/sharing/command.ts`).
  * The surfaces test reads main's spellings of those against §6 as text.
+ * PHASE 379.2 adds Into's two composers beside `ROW_INTO` (build/p3792/SPEC.md
+ * D10), for a home that already holds a git repository at `~/<name>`.
  *
  * PHASE 378.2 APPENDS THE CONNECTION'S THREE WORDS (build/p3782/SPEC.md D9),
  * at the end, and takes away Phase 378's two for a door that was off, which
@@ -276,6 +278,15 @@ export const ROW_YOU_GIVE = 'You give';
 export const YOU_GIVE_READ = 'Your sessions, to read';
 /** The folder the code is cloned into, named before Join (D18). */
 export const ROW_INTO = 'Into';
+/**
+ * Phase 379.2 (build/p3792/SPEC.md D7, D10): Into when `~/<name>` already
+ * holds a git repository of its own before Join, when the share's remote is
+ * not known yet: that folder first, then the folder used otherwise. Two words
+ * more on the resting face, in this case alone.
+ */
+export const intoEither = (existing: string, otherwise: string): string => `${existing} or ${otherwise}`;
+/** Its hover: when the first of the two is the one used. */
+export const intoExistingNote = (existing: string): string => `${existing} if it is already a clone of this project`;
 /**
  * The joining sheet's word when the door served no hold to an Orchestrator
  * link: the join stands as a Sessions join, never wider (D18).

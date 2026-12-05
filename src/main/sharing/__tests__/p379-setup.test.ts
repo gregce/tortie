@@ -49,6 +49,9 @@ import type { CloneStartInput } from '@shared/ipc/projects';
 import type { SharedReviewPending, SharedSetup, SharedStartResult } from '@shared/ipc/sharing';
 import type { CreateSessionInput, Project, Session } from '@shared/types';
 
+// The bare repository the fake engine clones, made with this file's own git (shared with p3792-into's IN1).
+import { makeBare } from './bare-repo';
+
 const hoisted = vi.hoisted(() => ({
   userData: '',
   spawned: [] as string[][],
@@ -167,19 +170,6 @@ const SKIP = '--dangerously-skip-permissions';
 const SEALED_LINE = 'Starts without permission prompts.';
 /** The parent's refusal, which no longer exists anywhere (SK7). */
 const PARENT_REFUSAL = 'Turn on Skip all permissions for Claude Code in Launch defaults first.';
-
-/** A bare repository with one commit: what the fake engine clones "from the remote". */
-function makeBare(root: string): string {
-  const work = join(root, 'seed');
-  mkdirSync(work, { recursive: true });
-  git(work, ['init', '--quiet', '-b', 'main']);
-  writeFileSync(join(work, 'README.md'), 'p1\n');
-  git(work, ['-c', 'user.name=t', '-c', 'user.email=t@invalid', 'add', 'README.md']);
-  git(work, ['-c', 'user.name=t', '-c', 'user.email=t@invalid', 'commit', '--quiet', '-m', 'one']);
-  const bare = join(root, 'p1.git');
-  git(root, ['clone', '--quiet', '--bare', work, bare]);
-  return bare;
-}
 
 /** A member tree: `state/project.json`, claims and the rules half, each in the hub's own canonical bytes. */
 function treeOf(rules: Record<string, string>, claims: string[], remote: string | null = REMOTE, tip = 'a'.repeat(40)): { tip: string; files: TreeFile[] } {
@@ -321,7 +311,7 @@ function makeWorld(over: { name?: string } = {}): World {
   const root = join(SCRATCH, `w${String(worlds)}`);
   const home = join(root, 'home');
   mkdirSync(home, { recursive: true });
-  const bare = makeBare(root);
+  const bare = makeBare(root, git);
   const name = over.name ?? NAME;
   return {
     root,

@@ -20,54 +20,12 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { IpcMain, IpcMainInvokeEvent } from 'electron';
 
+// A window the fake electron hands out, recording what was done to it: the one
+// fake this test and Phase 379.2's raise test (OP4) share.
+import { fakeWindow, type FakeWindow } from '../../__tests__/fake-app-window';
+
 let userData = '';
 const MARKER = ' tortie-open-folder ';
-
-/** A window the fake electron hands out, recording what was done to it. */
-interface FakeWindow {
-  name: string;
-  minimized: boolean;
-  visible: boolean;
-  calls: string[];
-  sent: { channel: string; payload: unknown[] }[];
-  isDestroyed(): boolean;
-  isMinimized(): boolean;
-  isVisible(): boolean;
-  restore(): void;
-  show(): void;
-  focus(): void;
-  webContents: { isDestroyed(): boolean; send(channel: string, ...payload: unknown[]): void };
-}
-
-function fakeWindow(name: string, opts: { minimized?: boolean } = {}): FakeWindow {
-  const win: FakeWindow = {
-    name,
-    minimized: opts.minimized ?? false,
-    visible: true,
-    calls: [],
-    sent: [],
-    isDestroyed: () => false,
-    isMinimized: () => win.minimized,
-    isVisible: () => win.visible,
-    restore: () => {
-      win.calls.push('restore');
-      win.minimized = false;
-    },
-    show: () => {
-      win.calls.push('show');
-    },
-    focus: () => {
-      win.calls.push('focus');
-    },
-    webContents: {
-      isDestroyed: () => false,
-      send: (channel: string, ...payload: unknown[]) => {
-        win.sent.push({ channel, payload });
-      }
-    }
-  };
-  return win;
-}
 
 const screen = vi.hoisted(() => ({
   focused: null as unknown,

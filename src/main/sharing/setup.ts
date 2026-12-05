@@ -18,7 +18,9 @@
  *   4. `Code`: the clone engine (`../projects/clone.ts`) into the folder D18
  *      names: an existing clone of the share's remote at `~/<name>` is adopted
  *      and done at once; else the folder the join recorded when it is free;
- *      else the first free `~/<name>-<n>`. Its progress is `cloning · <p>%`
+ *      else the first free `~/<name>-<n>`. That walk is ONE rule,
+ *      {@link cloneFolderPlan}, which the join sheet's Into row reads before
+ *      Join too ({@link intoOf}, Phase 379.2). Its progress is `cloning · <p>%`
  *      with a bar and `<what git received>, into <folder>`: git's own byte
  *      figure in git's own unit, and never `of <total>`, because git prints no
  *      total and a number nothing produced is not drawn (research 35 §3.10,
@@ -111,7 +113,12 @@
  * come IN: {@link beginSetup} (a join stored), {@link noteSetupMoved} (the
  * cache moved, a release kept), {@link startSetups} at boot and {@link
  * disposeSetup} in the quit's disposer; a Leave reaches {@link forgetSetup}
- * through `onSharedJoinLeft`.
+ * through `onSharedJoinLeft`. Since Phase 379.2 (build/p3792/SPEC.md D1, D6)
+ * two more: Settings' Open on a started join reaches
+ * {@link openOrchestratorProject} through the seam `./sessions.ts` is handed
+ * (`openOrchestrator`, composed by `../capabilities.ts`, which raises the main
+ * window once it answers true), and the join sheet's Into row reads
+ * {@link intoOf}, handed to `./arrival.ts` by `../capabilities.ts`.
  */
 
 import { randomBytes } from 'node:crypto';
@@ -418,9 +425,14 @@ function claudeCatalog(): AgentFlagCatalogs {
   } as AgentFlagCatalogs;
 }
 
-/** Whether `folder` is a clone of `remote`: its own `.git` folder, its origin, both normalized. */
+/**
+ * Whether `folder` is a clone of `remote`: its own `.git` folder ({@link
+ * holdsClone}, the half the Into row reads before Join, Phase 379.2 D6), then
+ * its origin, both normalized. Git is never asked in a folder that is not its
+ * own repository, so it never reads a parent folder's.
+ */
 async function isCloneOfDefault(folder: string, remote: string): Promise<boolean> {
-  if (kindAt(join(folder, '.git')) !== 'folder') return false;
+  if (!holdsClone(folder)) return false;
   try {
     const answer = await runGit(
       folder,
@@ -668,20 +680,95 @@ export function memberShareIdOf(joinId: string): string {
 }
 
 /**
- * The folder name the code is cloned under (D18): the project's name held to
- * the clone engine's rule. A name led by a dot is never a folder here: a dot
- * folder in the home is read by the person's shell and tools, so a name another
- * Mac chose may not place code there; the remote's own name stands in, then
- * `shared-project`.
+ * The project's own name as a folder in the home (D18; Phase 379.2,
+ * build/p3792/SPEC.md D6), or null: the name trimmed, when the clone engine
+ * takes it as a folder name (`validateProjectName`), it is not led by a dot and
+ * it is visible text. A dot folder in the home is read by the person's shell
+ * and tools, so a name another Mac chose may not place code there.
+ */
+export function ownFolderNameOf(name: string): string | null {
+  const own = name.trim();
+  return validateProjectName(own) === null && !own.startsWith('.') && visibleTextRefusal(own) === null ? own : null;
+}
+
+/**
+ * The folder name the code is cloned under (D18): the project's own name
+ * ({@link ownFolderNameOf}); else the remote's own name, then `shared-project`.
  */
 export function cloneNameOf(name: string, remote: string | null): string {
-  const own = name.trim();
-  if (validateProjectName(own) === null && !own.startsWith('.') && visibleTextRefusal(own) === null) return own;
+  const own = ownFolderNameOf(name);
+  if (own !== null) return own;
   const suggested = remote === null ? null : (normalizeCloneUrl(remote)?.suggestedName ?? null);
   if (suggested !== null && validateProjectName(suggested) === null && !suggested.startsWith('.') && visibleTextRefusal(suggested) === null) {
     return suggested;
   }
   return 'shared-project';
+}
+
+// ---------------------------------------------------------------------------
+// THE ONE FOLDER RULE (D18; Phase 379.2, build/p3792/SPEC.md D6 to D9). The
+// setup's walk ({@link chooseFolder}) and the join sheet's Into row
+// ({@link intoOf}) both read {@link cloneFolderPlan}, so the sheet cannot name
+// a folder by another rule than the one the code goes in by.
+// ---------------------------------------------------------------------------
+
+/**
+ * Whether a folder holds its own `.git` FOLDER, read through `./disk.ts`
+ * (`kindAt`): the adoption test's first half. A worktree's `.git` file is not
+ * one, nor a `.git` that is itself a link; the folder itself is read where it
+ * really is, as `./disk.ts` reads every folder.
+ */
+export function holdsClone(folder: string): boolean {
+  return kindAt(join(folder, '.git')) === 'folder';
+}
+
+/** The folders the code may go in, in the order the setup tries them. */
+export interface CloneFolderPlan {
+  /** `<home>/<name>` when it holds its own `.git` folder (adopted when it is a clone of the share's remote), else null. */
+  readonly adopt: string | null;
+  /** The folder the join recorded, when it is a folder in its one spelling directly in the home and not led by a dot, else null. */
+  readonly recorded: string | null;
+  /** The first free `<home>/<name>`, then `<home>/<name>-<n>` (`cloneFolderFor`), or null when none is free. */
+  readonly free: string | null;
+}
+
+/**
+ * THE PLAN. Its folder name is the project's own ({@link ownFolderNameOf}),
+ * and once the share's remote is known {@link cloneNameOf}'s, which falls back
+ * to the remote's own name. Null when no folder name is known yet (a name the
+ * home refuses, before the remote is known) or it names no folder at all. Pure
+ * but for the two questions it is handed.
+ */
+export function cloneFolderPlan(
+  input: { readonly name: string; readonly home: string; readonly remote: string | null; readonly recorded: string | null },
+  ask: { taken(path: string): boolean; holdsClone(folder: string): boolean }
+): CloneFolderPlan | null {
+  const { home, recorded } = input;
+  const folderName = input.remote === null ? ownFolderNameOf(input.name) : cloneNameOf(input.name, input.remote);
+  if (folderName === null) return null;
+  const bare = join(home, folderName);
+  const plan: CloneFolderPlan = {
+    adopt: ask.holdsClone(bare) ? bare : null,
+    recorded: recorded !== null && isFolder(recorded) && dirname(recorded) === home && !basename(recorded).startsWith('.') ? recorded : null,
+    free: cloneFolderFor(folderName, home, (path) => ask.taken(path))
+  };
+  return plan.adopt === null && plan.recorded === null && plan.free === null ? null : plan;
+}
+
+/**
+ * THE INTO ROW (Phase 379.2, D6 to D9): the plan read before Join, when the
+ * share's remote is not known and the join has recorded nothing. Null when it
+ * names no free folder (a name the home refuses, D8; none free, D9); else
+ * `folder`, the first free, which the code goes in unless it adopts, and
+ * `existing`, `~/<name>` when that holds its own `.git` folder, which the setup
+ * adopts exactly when it is a clone of the share's remote (D7). Both in the
+ * Code row's own spelling.
+ */
+export function intoOf(name: string, home: string): { folder: string; existing: string | null } | null {
+  const plan = cloneFolderPlan({ name, home, remote: null, recorded: null }, { taken: (path) => deps.taken(path), holdsClone });
+  if (plan === null || plan.free === null) return null;
+  const existing = plan.adopt === null || plan.adopt === plan.free ? null : shownFolder(plan.adopt, home);
+  return { folder: shownFolder(plan.free, home), existing };
 }
 
 /** Where the setup stands, as his Mac's hub is told it (the `setup` op's step, D5). */
@@ -805,7 +892,10 @@ interface Run {
 const runs = new Map<string, Run>();
 const setupListeners = new Set<(setup: SharedSetup) => void>();
 const reviewListeners = new Set<(pending: SharedReviewPending) => void>();
-/** THE FIX ROUND (lens C): told once, when Start made a join's session, whichever window pressed it. */
+/**
+ * THE FIX ROUND (lens C): told once, when Start made a join's session, whichever
+ * window pressed it; and since Phase 379.2 on each Open of a started join.
+ */
 const startedListeners = new Set<(started: SharedStarted) => void>();
 let disposed = false;
 
@@ -1127,19 +1217,24 @@ function sentenceOf(err: unknown): string {
   return '';
 }
 
-/** The folder the code goes in (D18): adopt `~/<name>` when it is a clone of the remote; else the recorded folder when free; else the first free. */
+/**
+ * The folder the code goes in (D18), walking the one plan ({@link
+ * cloneFolderPlan}; Phase 379.2, D6): adopt `~/<name>` when it is a clone of
+ * the remote; else the recorded folder when it is free, or adopted when it is
+ * a clone of the remote; else the first free.
+ */
 async function chooseFolder(run: Run, remote: string): Promise<{ folder: string; adopt: boolean } | null> {
-  const home = deps.home();
-  const name = cloneNameOf(run.join.name, remote);
-  const bare = join(home, name);
-  if (deps.taken(bare) && (await deps.isCloneOf(bare, remote))) return { folder: bare, adopt: true };
-  const recorded = run.folder ?? run.join.clone;
-  if (recorded !== null && isFolder(recorded) && dirname(recorded) === home && !basename(recorded).startsWith('.')) {
-    if (!deps.taken(recorded)) return { folder: recorded, adopt: false };
-    if (await deps.isCloneOf(recorded, remote)) return { folder: recorded, adopt: true };
+  const plan = cloneFolderPlan(
+    { name: run.join.name, home: deps.home(), remote, recorded: run.folder ?? run.join.clone },
+    { taken: (path) => deps.taken(path), holdsClone }
+  );
+  if (plan === null) return null;
+  if (plan.adopt !== null && (await deps.isCloneOf(plan.adopt, remote))) return { folder: plan.adopt, adopt: true };
+  if (plan.recorded !== null) {
+    if (!deps.taken(plan.recorded)) return { folder: plan.recorded, adopt: false };
+    if (await deps.isCloneOf(plan.recorded, remote)) return { folder: plan.recorded, adopt: true };
   }
-  const free = cloneFolderFor(name, home, (p) => deps.taken(p));
-  return free === null ? null : { folder: free, adopt: false };
+  return plan.free === null ? null : { folder: plan.free, adopt: false };
 }
 
 async function advanceCode(run: Run): Promise<void> {
@@ -1653,7 +1748,12 @@ async function startOnce(run: Run, input: { versionRead: string; namesRead: stri
   // THE FIX ROUND (lens C): Start pressed in the Settings window made a session
   // the main window listed nowhere; every window is told, once, and the main
   // window opens it (its project's tab, the session in front).
-  const started: SharedStarted = { joinId: run.join.id, sessionId: session.id };
+  tellStarted({ joinId: run.join.id, sessionId: session.id });
+  return { ok: true, sessionId: session.id, sentence: null };
+}
+
+/** Tell every {@link onStarted} listener, each on its own: the one loop Start's tell and Open's both run. */
+function tellStarted(started: SharedStarted): void {
   for (const listener of [...startedListeners]) {
     try {
       listener(started);
@@ -1661,10 +1761,43 @@ async function startOnce(run: Run, input: { versionRead: string; namesRead: stri
       sharingLog.warn('a listener of a started setup failed');
     }
   }
-  return { ok: true, sessionId: session.id, sentence: null };
 }
 
-/** THE FIX ROUND (lens C): told once when Start made a join's session (the `sharing:started` event). */
+/**
+ * OPEN ON A STARTED ORCHESTRATOR JOIN (Phase 379.2, build/p3792/SPEC.md D1,
+ * D4): Settings' Open after Start, handed here by `./sessions.ts`'s seam. It
+ * only READS: the join, then its run when this process has one, else its own
+ * record. So it makes no run and starts no pass (a run made here would read
+ * as not fresh to the boot's `beginSetup`, which would then skip its Claude
+ * Code read), moves no row, clones nothing and records nothing. Exactly when
+ * that says Start made the session, naming it and the clone's folder, every
+ * {@link onStarted} listener is told `{ joinId, sessionId, folder }` (Start's
+ * own event, the folder appended) and true is answered; otherwise nothing is
+ * told and false is answered: before Start, a left join, a Sessions join, a
+ * quit under way.
+ */
+export function openOrchestratorProject(named: string): boolean {
+  const joinId = idOf(named);
+  if (disposed || joinId === null) return false;
+  let join: SetupJoin | null = null;
+  try {
+    join = deps.join(joinId);
+  } catch {
+    join = null;
+  }
+  if (join === null || join.id !== joinId) return false;
+  const run = runs.get(joinId);
+  const facts = run !== undefined ? { started: run.started, session: run.session, folder: run.folder } : setupRecordOf(join.setup);
+  if (facts === null || !facts.started || facts.session === null || facts.folder === null) return false;
+  tellStarted({ joinId, sessionId: facts.session, folder: facts.folder });
+  return true;
+}
+
+/**
+ * THE FIX ROUND (lens C): told once when Start made a join's session (the
+ * `sharing:started` event). Since Phase 379.2 (D1) Open on a started join tells
+ * it again, the clone's folder appended, so the main window brings it back.
+ */
 export function onStarted(cb: (started: SharedStarted) => void): () => void {
   startedListeners.add(cb);
   return () => startedListeners.delete(cb);

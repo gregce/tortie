@@ -95,13 +95,17 @@ export interface JoinLinkReaders {
   /** This Mac's own door's public name, or null when it has none (D28's self-join check). */
   ownPublicName(): string | null;
   /**
-   * PHASE 379 (D18): the folder an Orchestrator join would clone into, for the
-   * Into row, by the very rule the join records it with (`cloneFolderFor` in
-   * ./store.ts, handed in by src/main/capabilities.ts so this module's imports
-   * stay the four row K5 pins). Asked only for an `m=o` link the judge passed,
-   * so a Sessions link reaches no file, as at the parent. Null: none can be named.
+   * PHASE 379 (D18), MOVED BY PHASE 379.2 (build/p3792/SPEC.md D6, D7): the
+   * Into row, by the setup's own folder rule read before Join, when the
+   * share's remote is not known yet (`intoOf` in ./setup.ts, handed in by
+   * src/main/capabilities.ts so this module's imports stay the four row K5
+   * pins): `folder`, the folder the code goes in unless it adopts, and
+   * `existing`, `~/<name>` when that already holds its own `.git` folder, which
+   * the setup adopts when it is a clone of the share's remote. Asked only for
+   * an `m=o` link the judge passed, so a Sessions link reaches no file, as at
+   * the parent. Null: none can be named.
    */
-  intoFor(name: string): string | null;
+  intoFor(name: string): { folder: string; existing: string | null } | null;
 }
 
 let readers: JoinLinkReaders = { now: () => Date.now(), ownPublicName: () => null, intoFor: () => null };
@@ -126,14 +130,23 @@ function arrivalOf(h: Held): SharedArrival {
   const judged = judgeJoinLink(r.link, readers.now(), readers.ownPublicName());
   // Phase 379 (D18): an Orchestrator link says so, and names the clone's folder
   // before Join. A Sessions link's arrival carries exactly Phase 378's fields.
+  // Phase 379.2 (D7): `intoExisting` only when the reader names an existing
+  // folder, so an arrival with none is the parent's byte for byte.
   const orchestrator = r.link.flavor === 'orchestrator';
+  const into = orchestrator && judged === null ? readers.intoFor(r.link.name ?? r.link.from) : null;
   return {
     handle: h.handle,
     project: r.link.name ?? '',
     from: r.link.from,
     ends: r.link.ends,
     refusal: judged === null ? null : judged.sentence,
-    ...(orchestrator ? { flavor: 'orchestrator' as const, into: judged === null ? readers.intoFor(r.link.name ?? r.link.from) : null } : {})
+    ...(orchestrator
+      ? {
+          flavor: 'orchestrator' as const,
+          into: into?.folder ?? null,
+          ...(into !== null && into.existing !== null ? { intoExisting: into.existing } : {})
+        }
+      : {})
   };
 }
 

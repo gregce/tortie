@@ -50,18 +50,28 @@
  *      without the sealed Skip all permissions default; exit 2 without it when
  *      SP or SE is asked), then SKIPOFF at HEAD with no settings file, then
  *      HANDEDIT at HEAD over a settings file this file writes by hand with the
- *      skip flag and no seal.
+ *      skip flag and no seal;
+ *   9. and 10. (PHASE 379.2, build/p3792/SPEC.md §8) TWO MORE JOINERS, one
+ *      launch each, ONE AT A TIME after SH, still inside the owner's last
+ *      launch, each HOME holding this file's own clone of the project at `~/p1`
+ *      (planted before its link, so its origin is P1's own https URL) and a
+ *      plain `~/elsewhere`: ADOPTPARENT at the OPEN PARENT
+ *      (`P379_OPEN_PARENT_CHECKOUT`, a BUILT cec8c95e, where Settings' Open
+ *      does nothing for an Orchestrator join and Into names the first free
+ *      folder; exit 2 without it when IP or OQ is asked), then ADOPTHEAD at
+ *      HEAD.
  *
- * Only each copy's LAST launch names its socket (4, 5 and each of 6 to 8), so
+ * Only each copy's LAST launch names its socket (4, 5 and each of 6 to 10), so
  * the sessions PA made live through every arm and the helper's census reads his
  * session names, read only, around each of those launches; its teardown ends
- * each scratch server. The three start copies are each of role joiner (the dial
- * relay, GIT_SSL_CAINFO and the preload, the joiner's own Tailscale and DNS
- * stand-ins, its door never on) with a profile, HOME, short TMPDIR and
- * TMUX_TMPDIR and socket of their own: `<run>/startparent-profile`
- * (`gmux-p379q…`), `<run>/skipoff-profile` (`gmux-p379f…`) and
- * `<run>/handedit-profile` (`gmux-p379h…`); no profile path of the five is a
- * prefix of another.
+ * each scratch server. The three start copies and the two adopt copies are each
+ * of role joiner (the dial relay, GIT_SSL_CAINFO and the preload, the joiner's
+ * own Tailscale and DNS stand-ins, its door never on) with a profile, HOME,
+ * short TMPDIR and TMUX_TMPDIR and socket of their own:
+ * `<run>/startparent-profile` (`gmux-p379q…`), `<run>/skipoff-profile`
+ * (`gmux-p379f…`), `<run>/handedit-profile` (`gmux-p379h…`),
+ * `<run>/adoptparent-profile` (`gmux-p379b…`) and `<run>/adopthead-profile`
+ * (`gmux-p379a…`); no profile path of the seven is a prefix of another.
  *
  * WHAT IS REAL. The owner's door, published through the STAND-IN Tailscale
  * (build/p330/tailscale-standin.mjs behind GMUX_TAILSCALE_BIN, preflighted by
@@ -179,9 +189,30 @@
  *        skip flag
  *   SE   (Phase 379.1) with Skip sealed, HEAD's ready face (SO's) and argv
  *        flags (ST's) equal the start parent's (SP's)
+ *   IN   (Phase 379.2) Into against the Code row: the joiner's own OJ, nothing
+ *        at ~/p1, reads `~/p1` (main's arrival, the row drawn, the Code row
+ *        drawn); adopthead, its clone at ~/p1, reads `~/p1 or ~/p1-2` with its
+ *        hover, at most 32 words, and after Join, the only press, the Code row
+ *        adopts `~/p1` with nothing cloned and the plant's HEAD and status kept
+ *   IP   (Phase 379.2) adoptparent: the open parent's Into names `~/p1-2`
+ *        while its Code row adopts `~/p1`, measured (FAIL when it does not)
+ *   OP   (Phase 379.2) adopthead after Start: Settings' Open brings the main
+ *        window (shown and focused by main, recorded and never really called)
+ *        onto the clone's project with the orchestrator in front, by one
+ *        `sharing:started` carrying the folder; the orchestrator ended and
+ *        removed, the project alone; the clone taken away, main's own
+ *        `That folder does not exist.`; nothing made at each
+ *   OQ   (Phase 379.2) adoptparent after Start: Open moves nothing for 5 s
+ *   RJ   (Phase 379.2) adopthead: Leave, a second join over the first join's
+ *        copy (Into `~/p1 or ~/p1-2`, the Code row `~/p1`), Start drawing
+ *        `Tortie could not write the rules. Nothing was started.` over the
+ *        first join's marker, and ONE session once that copy's
+ *        `.tortie-shared` is deleted: the sentence stated, measured
  *   PH   the phone throughout: its answers H0's but the clock (since Phase
- *        379.1, one point more after the start copies)
- *   RUN  hygiene (since Phase 379.1, over the start copies too)
+ *        379.1, one point more after the start copies, and since Phase 379.2
+ *        one more after adopthead)
+ *   RUN  hygiene (since Phase 379.1, over the start copies too, and since Phase
+ *        379.2 over the adopt copies and their plants)
  *
  * WHAT IT NEVER PRINTS. A link, its secret or keys, a canary value, and the
  * joining Mac's label (which the joining copy chooses, and may be a computer's
@@ -201,22 +232,27 @@
  * HOW LONG. 225 to 384 s for every arm at both builds before Phase 379.1
  * (CLAUDE.md's row), and 430 s with its three start copies (the Phase 379.1
  * integrator's one run, 2026-12-04, at load averages of 6 to 72; SP 19 s, SO
- * 9 s and SH 9 s of it).
+ * 9 s and SH 9 s of it). 469 s with Phase 379.2's two adopt copies (the Phase
+ * 379.2 integrator's one run, 2026-12-04, at load averages of 31.9 falling to
+ * 13.3; adoptparent 12 s and adopthead 43 s of it), and 453 s in its fix
+ * round's run, every arm passing (load averages of 7.3 rising to 42.6 and
+ * falling to 14.4; adoptparent 17 s and adopthead 27 s by the log's stamps).
  *
  * VERIFIERS ONLY: it starts Electrons. Take the orchestrator's lock.
  *
- *   npm run build && P379_PARENT_CHECKOUT=<a BUILT 3e87955d> P379_START_PARENT_CHECKOUT=<a BUILT 3a493fcf> npm run -s probe:p379
- *   P379_ARMS=OS,OJ,…   the arms to run (default all; PA, H0 and RUN are always read; SE needs SO, SP and ST)
+ *   npm run build && P379_PARENT_CHECKOUT=<a BUILT 3e87955d> P379_START_PARENT_CHECKOUT=<a BUILT 3a493fcf> P379_OPEN_PARENT_CHECKOUT=<a BUILT cec8c95e> npm run -s probe:p379
+ *   P379_ARMS=OS,OJ,…   the arms to run (default all; PA, H0 and RUN are always read; SE needs SO, SP and ST; IN
+ *                       needs OJ; OP's (3) follows RJ when RJ is asked)
  *   P379_KEEP=1         keep the scratch world for a re-derivation
  *   P379_OUT_DIR=<dir>  where the report goes (default out/p379)
  *   node build/p379/probe-p379.mjs --grader-self-test   every grader on build/p379/fixtures/graders.json and on the
  *                                                       probe review's recorded.json (the integrator's own run on
  *                                                       3e87955d, scrubbed); starts nothing
  *   node build/p379/probe-p379.mjs --list-graders       every arm and its clauses; starts nothing
- *   node build/p379/probe-p379.mjs --preflight          the parent, the start parent (when SP or SE is asked), out/,
- *                                                       the stand-ins, openssl, git, tmux on PATH, and (the fix round)
- *                                                       the hub reader over a scratch hub it makes and removes; starts
- *                                                       only git
+ *   node build/p379/probe-p379.mjs --preflight          the parent, the start parent (when SP or SE is asked), the open
+ *                                                       parent (when IP or OQ is asked), out/, the stand-ins, openssl,
+ *                                                       git, tmux on PATH, and (the fix round) the hub reader over a
+ *                                                       scratch hub it makes and removes; starts only git
  *
  * Exit 0 when every arm passed, 1 when one failed, 2 when it could not run or
  * an arm could not be READ. A launch refused because an agent other than the
@@ -248,6 +284,7 @@ import {
   readdirSync,
   readlinkSync,
   realpathSync,
+  renameSync,
   rmSync,
   statSync,
   symlinkSync,
@@ -258,6 +295,7 @@ import { createServer as netServer, connect as netConnect } from 'node:net';
 import { loadavg, tmpdir, userInfo } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Script, createContext, runInContext } from 'node:vm';
 
 // A STATIC import, as every probe's: gate:electron counts the scripts that reach the helper by this line
 // (its usesHelper), and a dynamic import read as not reaching it. Importing the helper starts nothing.
@@ -283,6 +321,12 @@ export const SNAPSHOT = '3e87955d';
  * parent of every arm written against a build with no Orchestrator (PA, WL's parent joiner).
  */
 export const START_SNAPSHOT = '3a493fcf';
+/**
+ * PHASE 379.2 (build/p3792/SPEC.md §8): the OPEN PARENT IP and OQ are measured against, origin/main cec8c95e (Phase
+ * 379.1 landed), where Settings' Open does nothing for an Orchestrator join after Start and Into names the first free
+ * folder, and the only one of the three parents that starts a session without Skip all permissions.
+ */
+export const OPEN_SNAPSHOT = 'cec8c95e';
 /** The owner's public name, made up; its first label is the join sheet's From and his Mac's name on the second Mac. */
 export const OWNER_NAME = 'p379-owner.tail00000.ts.net';
 export const JOINER_NAME = 'p379-joiner.tail00000.ts.net';
@@ -311,8 +355,11 @@ export const CLOCK_FIELDS = Object.freeze(['at', 'ageText', 'blockedSince', 'las
 export const HISTORY_QUIET_MS = 180_000;
 /** The made-up builder key names (D23's allow shape: an upper-case name ending _API_KEY, _TOKEN or _SECRET). */
 export const KEY_NAMES = Object.freeze(['P379A_API_KEY', 'P379B_TOKEN', 'P379C_SECRET']);
-/** The brief's ceilings (SPEC §6: "the brief's word counts are the ceiling"). */
-export const WORDS = Object.freeze({ shareOrch: 45, joinOrch: 30, setup: 38, ready: 42, rule: 33, notice: 10, team: 20, strip: 9 });
+/**
+ * The brief's ceilings (SPEC §6: "the brief's word counts are the ceiling"); since Phase 379.2 (build/p3792/SPEC.md
+ * §5) the Orchestrator join sheet reads 32 where Into names two folders.
+ */
+export const WORDS = Object.freeze({ shareOrch: 45, joinOrch: 30, joinOrchEither: 32, setup: 38, ready: 42, rule: 33, notice: 10, team: 20, strip: 9 });
 /** The id nobody has, and a question id of the right shape. */
 export const UNKNOWN = 'no-such-session-0';
 export const FIXTURE_W = '0123456789abcdef0123456789abcdef';
@@ -640,6 +687,145 @@ export function sealReleaseHere(plain, deviceExchangeKey, doorExchangeKey, devic
 }
 
 // ---------------------------------------------------------------------------
+// PHASE 379.2 (build/p3792/SPEC.md §5, §8): Open and Into, read on two more
+// joiners whose HOME holds this file's own clone of the project at ~/p1 before
+// its link. Every word graded is spelled HERE, never read from the tree, and
+// the expressions the arms run in a copy's main and window are written here,
+// above the self-test, so it can drive them before the run's half of this file.
+// ---------------------------------------------------------------------------
+
+/** The plain folder planted beside the clone; the main window is moved to it before each Open. */
+export const ELSEWHERE = 'elsewhere';
+/** A folder in the home as the rows draw it (`~/<name>`). */
+export const shownOf = (name) => `~/${name}`;
+export const CLONE_SHOWN = shownOf(PROJECT_NAME);
+export const SECOND_SHOWN = shownOf(`${PROJECT_NAME}-2`);
+/** D10: Into where `~/<name>` already holds its own `.git` folder, both folders, that one first; and its hover. */
+export const intoEitherOf = (existing, otherwise) => `${existing} or ${otherwise}`;
+export const intoExistingNoteOf = (existing) => `${existing} if it is already a clone of this project`;
+/** D3: main's own add refusal, the toast Open's event draws in the main window when the clone's folder is gone. */
+export const FOLDER_GONE = 'That folder does not exist.';
+/** D12, stated: Start's answer over the first join's copy after Leave, the sentence the backlog and tortie.sh state. */
+export const RULES_NOT_WRITTEN = 'Tortie could not write the rules. Nothing was started.';
+/** The words a person reads on what the arms press and read. */
+export const OPEN_WORD = 'Open';
+export const LEAVE_WORD = 'Leave';
+export const ROW_INTO_WORD = 'Into';
+/** OP's "within 5 s", and OQ's "for 5 s". */
+export const OPEN_MS = 5_000;
+/** D1: a member folder's `.tortie` marker names the member's share id, the first 32 hex of sha256 over this info and the join's id. */
+export const MEMBER_ID_INFO = 'tortie-share-member-v1';
+export const memberIdOf = (joinId) => sha(`${MEMBER_ID_INFO}\n${joinId}`).slice(0, 32);
+/** IN: a plant's status lines with the ignored `.tortie-shared/` taken out, the one thing an adopted clone may gain. */
+export const statusWithoutShared = (lines) => (Array.isArray(lines) ? lines.filter((l) => !/^!! \.tortie-shared(?:\/|$)/.test(String(l))) : null);
+/** OP: the session a window has in front: its active id, only while the window lists that session. */
+export const frontOf = (landed) => (landed !== null && typeof landed === 'object' && landed.listed === true && typeof landed.session === 'string' ? landed.session : null);
+/** OP, OQ: main's window recorder's calls on the main window and on a Settings window, this file's own control call set aside. */
+export function raiseCountsOf(raise) {
+  const calls = Array.isArray(raise?.calls) ? raise.calls.filter((c) => c !== null && typeof c === 'object' && c.control !== true) : null;
+  if (calls === null) return null;
+  return {
+    mainShow: calls.filter((c) => c.m === 'show' && c.main === true).length,
+    mainFocus: calls.filter((c) => c.m === 'focus' && c.main === true).length,
+    settings: calls.filter((c) => c.settings === true).length
+  };
+}
+/** OP, OQ: the recorder sat on the path main's calls take: it recorded this file's own control call on the main window. */
+export const raiseLive = (raise) => raise?.installed === true && Array.isArray(raise.calls) && raise.calls.some((c) => c?.control === true && c.m === 'focus' && c.main === true);
+
+/** How a copy's main is asked for a module through its inspector: the console's `require` when it has one, else the main module's. */
+const LOAD ="(typeof require === 'function' ? require : process.mainModule.require.bind(process.mainModule))";
+/**
+ * OP, OQ: MAIN'S WINDOW RECORDER, through the copy's inspector. `BrowserWindow.prototype`'s `show`, `focus` and
+ * `restore` are replaced, each call recorded with whether its window is the main window or a Settings window, and
+ * the real one is NEVER called (as the clipboard's recorder never writes his pasteboard), so no window of the run
+ * takes his screen's focus. Installed just before the press; taken off after the read, each method put back as it
+ * was (an own one restored, an inherited one by deleting the stand-in). The control is this file's own `focus` on
+ * the main window, made while the recorder is on and marked, so a recorder off the path main's calls take reads
+ * UNREADABLE and never as a main that called nothing.
+ */
+export const RAISE_ON = `(() => {
+  const { BrowserWindow } = ${LOAD}('electron');
+  if (globalThis.__p379raise) return 'already';
+  const P = BrowserWindow.prototype;
+  const rec = { calls: [], saved: {}, control: false };
+  for (const m of ['show', 'focus', 'restore']) {
+    rec.saved[m] = Object.getOwnPropertyDescriptor(P, m) || null;
+    Object.defineProperty(P, m, { configurable: true, writable: true, enumerable: false, value: function () {
+      let url = '';
+      try { url = String(this.webContents.getURL()); } catch (e) { url = ''; }
+      rec.calls.push({ m, main: /\\/renderer\\/index\\.html/.test(url), settings: /\\/renderer\\/settings\\/index\\.html/.test(url), control: rec.control });
+      return undefined;
+    } });
+  }
+  globalThis.__p379raise = rec;
+  return 'ok';
+})()`;
+export const RAISE_CONTROL = `(() => {
+  const r = globalThis.__p379raise;
+  if (!r) return false;
+  const { BrowserWindow } = ${LOAD}('electron');
+  const win = BrowserWindow.getAllWindows().find((w) => !w.isDestroyed() && /\\/renderer\\/index\\.html/.test(String(w.webContents.getURL())));
+  if (!win) return false;
+  r.control = true;
+  try { win.focus(); } finally { r.control = false; }
+  return true;
+})()`;
+export const RAISE_OFF = `(() => {
+  const r = globalThis.__p379raise;
+  if (!r) return 'null';
+  const { BrowserWindow } = ${LOAD}('electron');
+  const P = BrowserWindow.prototype;
+  for (const m of ['show', 'focus', 'restore']) {
+    if (r.saved[m] === null) delete P[m];
+    else Object.defineProperty(P, m, r.saved[m]);
+  }
+  delete globalThis.__p379raise;
+  return JSON.stringify(r.calls);
+})()`;
+/**
+ * OP, OQ: this file's own listener for `sharing:started` in a copy's MAIN window, through its bridge: each event's
+ * keys, its session and its folder, never its join id. Installed before Start, so Start's own event is its liveness.
+ */
+export const LISTEN_STARTED = `(() => {
+  if (window.__p379started) return true;
+  const api = window.gmux && window.gmux.sharing;
+  if (!api || typeof api.onStarted !== 'function') return false;
+  const events = [];
+  const off = api.onStarted((s) => {
+    const o = s !== null && typeof s === 'object' ? s : {};
+    events.push({ keys: Object.keys(o).sort(), sessionId: typeof o.sessionId === 'string' ? o.sessionId : null, folder: typeof o.folder === 'string' ? o.folder : null });
+  });
+  window.__p379started = { events, off };
+  return true;
+})()`;
+export const STARTED_HEARD = '(window.__p379started ? window.__p379started.events.slice() : null)';
+/**
+ * RJ: every refusal the setup sheet DRAWS, watched as it is drawn: a setup main sends again clears a press's refusal
+ * from the face (SetupSheet's `onSetup`), so a read after the press could miss what was drawn.
+ */
+export const WATCH_REFUSALS = `(() => {
+  const read = () => {
+    const w = window.__p379refusals;
+    const m = [...document.querySelectorAll('[data-sharing-sheet="setup"]')].find((x) => x.getBoundingClientRect().width > 0);
+    const e = m ? m.querySelector('[data-setup-refusal]') : null;
+    const t = e ? String(e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+    if (w && t !== '' && w.seen[w.seen.length - 1] !== t) w.seen.push(t);
+  };
+  if (window.__p379refusals) {
+    window.__p379refusals.seen.length = 0;
+    read();
+    return true;
+  }
+  const obs = new MutationObserver(read);
+  window.__p379refusals = { seen: [], obs };
+  obs.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true });
+  read();
+  return true;
+})()`;
+export const REFUSALS_SEEN = '(window.__p379refusals ? window.__p379refusals.seen.slice() : null)';
+
+// ---------------------------------------------------------------------------
 // THE GRADERS. Each arm: a title and clauses `[name, predicate]`. A clause
 // that throws is a failed clause. UNREADABLE_WHEN is asked first.
 // ---------------------------------------------------------------------------
@@ -731,6 +917,12 @@ export function faceKeyOf(face) {
 }
 /** PHASE 379.1 (RUN): the start copies' launches that named a socket, each its own census; a reading from before it holds none. */
 const startLaunchesOf = (r) => (r.startLaunches === undefined ? 0 : Number.isInteger(r.startLaunches) && r.startLaunches >= 0 ? r.startLaunches : NaN);
+/** PHASE 379.2 (RUN): the adopt copies' launches that named a socket, each its own census; a reading from before it holds none. */
+const adoptLaunchesOf = (r) => (r.adoptLaunches === undefined ? 0 : Number.isInteger(r.adoptLaunches) && r.adoptLaunches >= 0 ? r.adoptLaunches : NaN);
+/** PHASE 379.2 (OP, OQ): a press that made nothing: no session and no stand-in launch, the launch log read before it. */
+const madeNothing = (m) => m !== null && typeof m === 'object' && m.sessions === 0 && m.launches === 0;
+/** PHASE 379.2 (OP): a window that came to the clone's project within 5 s. */
+const landedOnClone = (landed, clone) => landed !== null && typeof landed === 'object' && typeof clone === 'string' && landed.project === clone && Number.isFinite(landed.ms) && landed.ms <= OPEN_MS;
 
 export const GRADERS = {
   PA: {
@@ -969,6 +1161,69 @@ export const GRADERS = {
       ["HEAD's ST argv and the parent's SP argv hold the same flags, the skip flag among them", (r) => flagsOf(r.headArgv) !== null && flagsOf(r.headArgv).includes(SKIP_FLAG) && J(flagsOf(r.headArgv)) === J(flagsOf(r.parentArgv))]
     ]
   },
+  // PHASE 379.2 (build/p3792/SPEC.md §8): Into against the Code row, and Open after Start, beside the open parent.
+  IN: {
+    title: 'Into names the folder the code goes in: ~/p1 where nothing is there; ~/p1 or ~/p1-2 over a clone of the project there, the Code row adopting ~/p1 with nothing cloned',
+    clauses: [
+      ["FREE (the joiner's own OJ): the join sheet's Into row reads ~/p1, with no or", (r) => r.free?.sheet?.into === CLONE_SHOWN && !String(r.free.sheet.into).includes(' or ')],
+      ["FREE: main's arrival names into ~/p1 and carries no intoExisting key", (r) => r.free?.arrival?.into === CLONE_SHOWN && r.free.arrival.hasExisting === false],
+      ['FREE: the Code row the setup sheet drew, once done, names ~/p1', (r) => r.free?.code?.drawn === true && r.free.code.state === 'done' && r.free.code.detail === CLONE_SHOWN],
+      ["ADOPT (~/p1 this file's own clone of the project before the link): main's arrival names into ~/p1-2 and intoExisting ~/p1", (r) => r.adopt?.arrival?.into === SECOND_SHOWN && r.adopt.arrival.hasExisting === true && r.adopt.arrival.existing === CLONE_SHOWN],
+      ['ADOPT: the Into row reads ~/p1 or ~/p1-2, its hover ~/p1 if it is already a clone of this project', (r) => r.adopt?.sheet?.into === intoEitherOf(CLONE_SHOWN, SECOND_SHOWN) && r.adopt.sheet.title === intoExistingNoteOf(CLONE_SHOWN)],
+      ['ADOPT: the join sheet holds no more than 32 words', (r) => Number.isInteger(r.adopt?.sheet?.words) && r.adopt.sheet.words > 0 && r.adopt.sheet.words <= WORDS.joinOrchEither],
+      ['ADOPT: after Join, the only press, the Code row the setup sheet drew is done with ~/p1, the folder Into named first', (r) => r.adopt?.code?.drawn === true && r.adopt.code.state === 'done' && r.adopt.code.detail === CLONE_SHOWN && r.adopt.code.detail === r.adopt.arrival?.existing && pressedOnly(r.adopt.presses, ['join'])],
+      ['ADOPT: nothing was cloned: no ~/p1-2 and no .tortie-clone- folder in the home at any read', (r) => Number.isInteger(r.adopt?.home?.reads) && r.adopt.home.reads > 0 && r.adopt.home.secondSeen === false && r.adopt.home.tempSeen === false],
+      ["ADOPT: the plant's HEAD and status are what they were, but the ignored .tortie-shared/", (r) => typeof r.adopt?.plant?.headBefore === 'string' && r.adopt.plant.headBefore === r.adopt.plant.headAfter && Array.isArray(r.adopt.plant.statusBefore) && Array.isArray(r.adopt.plant.statusAfter) && J(statusWithoutShared(r.adopt.plant.statusAfter)) === J(statusWithoutShared(r.adopt.plant.statusBefore))]
+    ]
+  },
+  IP: {
+    title: "the open parent's untruth, measured: over a clone of the project at ~/p1, Into names ~/p1-2 while the Code row adopts ~/p1",
+    clauses: [
+      ["the parent's arrival names into ~/p1-2 and carries no intoExisting", (r) => r.arrival?.into === SECOND_SHOWN && r.arrival.hasExisting === false],
+      ["the parent's Into row reads ~/p1-2", (r) => r.sheet?.into === SECOND_SHOWN],
+      ["after Join the parent's Code row adopts ~/p1, a folder its Into row did not name", (r) => r.code?.drawn === true && r.code.state === 'done' && r.code.detail === CLONE_SHOWN && r.sheet?.into !== r.code.detail]
+    ]
+  },
+  OP: {
+    title: "Open from Settings after Start brings the main window forward on the clone's project, the orchestrator in front; the project alone once it is removed; main's own sentence once the folder is gone",
+    clauses: [
+      ["after Start, Settings' joined row reads Open", (r) => r.one?.label === OPEN_WORD && r.one.attr === 'open'],
+      ["Open: within 5 s the main window is on the clone's project, the orchestrator in front", (r) => landedOnClone(r.one?.landed, r.clone) && frontOf(r.one.landed) === r.started?.id],
+      ['main showed and focused the main window, and no Settings window', (r) => {
+        const c = raiseCountsOf(r.one?.raise);
+        return c !== null && c.mainShow >= 1 && c.mainFocus >= 1 && c.settings === 0;
+      }],
+      ["the main window heard exactly one sharing:started after the press, naming the orchestrator and the clone's folder", (r) => Array.isArray(r.one?.heard) && r.one.heard.length === 1 && r.one.heard[0]?.sessionId === r.started?.id && r.one.heard[0]?.folder === r.clone],
+      ['Open made no session and started no stand-in', (r) => madeNothing(r.one?.made)],
+      ["the orchestrator ended and removed, Open: within 5 s the clone's project alone, the orchestrator not in front, nothing made", (r) => landedOnClone(r.two?.landed, r.clone) && frontOf(r.two.landed) !== r.started?.id && madeNothing(r.two.made)],
+      ["the clone's folder taken away, Open: within 5 s main's own That folder does not exist., the window kept on elsewhere, nothing made, main still answering", (r) => Number.isFinite(r.three?.toast?.ms) && r.three.toast.ms <= OPEN_MS && r.three.stayed === true && madeNothing(r.three.made) && r.three.answers === true],
+      ["Start's own sharing:started, as the main window heard it, carries exactly joinId and sessionId", (r) => Array.isArray(r.listener?.startEvents) && r.listener.startEvents.length >= 1 && r.listener.startEvents.every((e) => J(e?.keys) === J(['joinId', 'sessionId']))]
+    ]
+  },
+  OQ: {
+    title: "the open parent after Start: Settings' Open moves nothing for 5 s",
+    clauses: [
+      ["after Start, the parent's joined row reads Open", (r) => r.label === OPEN_WORD && r.attr === 'open'],
+      ["for 5 s after Open the parent's main window stays on elsewhere", (r) => r.stayed?.always === true && Number.isInteger(r.stayed.samples) && r.stayed.samples > 0 && Number.isFinite(r.stayed.ms) && r.stayed.ms >= OPEN_MS],
+      ['main showed or focused no main window', (r) => {
+        const c = raiseCountsOf(r.raise);
+        return c !== null && c.mainShow === 0 && c.mainFocus === 0;
+      }],
+      ["the parent's main window heard no sharing:started", (r) => Array.isArray(r.heard) && r.heard.length === 0],
+      ['Open made no session and started no stand-in', (r) => madeNothing(r.made)]
+    ]
+  },
+  RJ: {
+    title: "after Leave, a second join adopts the first join's copy and Start refuses as stated; with that copy's .tortie-shared deleted, Start makes ONE session",
+    clauses: [
+      ["Leave, Settings' own press, took the first join away", (r) => r.left?.gone === true && r.left.rowGone === true],
+      ["the second join's sheet names the first join's copy first: Into ~/p1 or ~/p1-2", (r) => r.rejoin?.sheet?.into === intoEitherOf(CLONE_SHOWN, SECOND_SHOWN)],
+      ["after Join the setup adopts the first join's copy: the Code row it drew done with ~/p1, nothing cloned", (r) => r.rejoin?.code?.drawn === true && r.rejoin.code.state === 'done' && r.rejoin.code.detail === CLONE_SHOWN && Number.isInteger(r.rejoin.home?.reads) && r.rejoin.home.reads > 0 && r.rejoin.home.secondSeen === false && r.rejoin.home.tempSeen === false],
+      ['Start, the sheet’s own press, draws Tortie could not write the rules. Nothing was started. and makes nothing', (r) => r.refused?.pressed === true && Array.isArray(r.refused.refusals) && r.refused.refusals.length >= 1 && r.refused.refusals.every((t) => t === RULES_NOT_WRITTEN) && madeNothing(r.refused.made)],
+      ["the copy's .tortie-shared marker still names the first join's share, not the second's", (r) => typeof r.marker?.after === 'string' && r.marker.after === r.marker.first && r.marker.after === r.firstMarkerSha && r.marker.after !== r.marker.second],
+      ["with the copy's .tortie-shared deleted, the sheet's Start makes ONE session named orchestrator in ~/p1", (r) => r.deleted === true && r.afterDelete?.pressedStart === true && r.afterDelete.made?.count === 1 && r.afterDelete.made.name === ORCHESTRATOR_NAME && r.afterDelete.made.inClone === true]
+    ]
+  },
   PH: {
     title: "the phone throughout: at every point its answers H0's but the clock",
     clauses: [
@@ -985,8 +1240,12 @@ export const GRADERS = {
       ["every manifest program is the run's", (r) => r.manifest?.outside?.length === 0],
       ['everything this run started ended: stand-ins, servers, relays, children, apps', (r) => r.standinLeft === 0 && r.agentsLeft === 0 && r.runLeft === 0 && r.electronsLeft === 0 && r.serversOpen === 0 && r.childrenLeft === 0],
       ['every scratch socket of the run is gone', (r) => r.socketsGone === true],
-      // The owner's last launch and the joiner's, and since Phase 379.1 each start copy's launch that named its socket.
-      ['his census read no change across the launches that name a socket', (r) => Array.isArray(r.census) && r.census.length === 2 + startLaunchesOf(r) && r.census.every((c) => c === 'no change')],
+      // The owner's last launch and the joiner's, since Phase 379.1 each start copy's launch that named its socket,
+      // and since Phase 379.2 each adopt copy's.
+      ['his census read no change across the launches that name a socket', (r) => Array.isArray(r.census) && r.census.length === 2 + startLaunchesOf(r) + adoptLaunchesOf(r) && r.census.every((c) => c === 'no change')],
+      // PHASE 379.2: the clones planted at ~/p1, and the one OP (3) took away, are under the run's own folder, which
+      // goes with the run; a reading from before Phase 379.2 holds none.
+      ["every plant was made inside the run's own folder, so it goes with the run", (r) => r.plants === undefined || (Number.isInteger(r.plants?.made) && r.plants.made >= 0 && r.plants.outside === 0)],
       ['his shell history did not move', (r) => ['unmoved', 'his terminal'].includes(historyHeld(r.history))],
       ['no tortie: registration: no protocol client call in either main and none in this run', (r) => r.protocolCalls === 0 && r.spawnLeaks === 0]
     ]
@@ -1023,6 +1282,32 @@ const START_STANDIN_RULES = [
 /** PHASE 379.1: the copy's invoke recorder, read and alive (it counted this file's own asks). */
 const START_PRESS_RULES = [
   [(x) => x.presses === null || x.presses === undefined || x.ipcLive !== true, "the copy's invoke recorder was not read, or counted not even this file's own asks, so its presses are not known"]
+];
+/**
+ * PHASE 379.2: what every adopt copy's reading (IN's adopt half, IP, OP, OQ, RJ) needs before its clauses mean
+ * anything: his fresh Orchestrator link, this file's own clone of the project planted at ~/p1 before it (its origin
+ * the share's remote, its HEAD and status read), a drive that did not stop, the join sheet drawn, and a join whose
+ * setup was read. A setup read that never reached its rows is the app's, graded.
+ */
+const ADOPT_COPY_RULES = [
+  [(x) => x.link !== true, (x) => `his Mac made no Orchestrator link for this copy (${String(x.linkWhy ?? 'no reading')}), so it could not join`],
+  [(x) => x.plant?.planted !== true || x.plant.origin !== true || typeof x.plant.headBefore !== 'string' || !Array.isArray(x.plant.statusBefore), (x) => `this file's own clone of the project was not planted at ~/p1 before the link, or not read (${String(x.plant?.why ?? 'its origin, HEAD or status')})`],
+  [(x) => typeof x.stopped === 'string', (x) => `the drive stopped: ${x.stopped}`],
+  [(x) => x.sheetDrawn !== true, 'the Orchestrator join sheet never drew, so nothing before Join could be read'],
+  [(x) => x.joined !== true || x.setupRead !== true, 'the copy never joined, or its setup was never read']
+];
+/** PHASE 379.2 (OP, OQ): a press of Settings' Open whose silence or answer can be read: Start made the session, the listener is alive, the window was moved, the press reached main once, and main's recorder was on its path. */
+const OPEN_PRESS_RULES = [
+  [(x) => x.setupReady !== true, "the setup never reached every row Start needs, so Start, which Open follows, could not be pressed (IN and IP read the join)"],
+  [(x) => x.started?.count !== 1 || typeof x.started?.id !== 'string', 'Start did not make ONE session in the clone, so there is no orchestrator for Open to bring back'],
+  [(x) => x.listener?.installed !== true || !(x.listener.startEvents?.length > 0), "this file's listener in the main window heard no sharing:started, not even Start's own, so what it heard after Open says nothing"],
+  [(x) => x.settings?.attached !== true, "the copy's Settings window was not attached, so Open could not be pressed there"]
+];
+const pressRules = (at) => [
+  [(x) => at(x) === null || at(x) === undefined || at(x).moved?.project !== x.elsewhere, 'the main window was not moved to elsewhere before Open, so where it is after says nothing'],
+  [(x) => at(x).label === OPEN_WORD && at(x).asked !== 1, (x) => `Open reached main as ${String(at(x).asked)} sharing:openJoin, not as one press of Settings' own button`],
+  [(x) => !raiseLive(at(x).raise), "main's window recorder did not record this file's own control call, so its count of main's calls says nothing"],
+  [(x) => at(x).made?.launchesRead !== true, "the stand-ins' launch log was not read before Open, so its 0 launches say nothing"]
 ];
 /**
  * When an arm's reading cannot be graded: what is missing, or null. Each zero
@@ -1198,6 +1483,44 @@ export const UNREADABLE_WHEN = {
       [(x) => !Array.isArray(x.headArgv), "ST's stand-in argv was never read (or its plant did not seal Skip)"],
       [(x) => !Array.isArray(x.parentArgv), "SP's stand-in argv was never read"]
     ]),
+  // PHASE 379.2: a state the arm could not set up reads UNREADABLE, never a pass; a state the app reached wrong is graded.
+  IN: (r) =>
+    whyOf(r, [
+      [(x) => x.free === null || x.free === undefined || x.free.read !== true, "the joiner's own OJ did not read its Into row before Join (P379_ARMS left out OJ, or its sheet never drew)"],
+      [(x) => x.free.arrival === null || x.free.arrival === undefined, "main's arrival was not read on the joiner before Join"],
+      [(x) => x.adopt === null || x.adopt === undefined, 'adopthead was never launched'],
+      ...ADOPT_COPY_RULES.map(([test, why]) => [(x) => test(x.adopt), (x) => `adopthead: ${typeof why === 'function' ? why(x.adopt) : why}`]),
+      [(x) => x.adopt.arrival === null || x.adopt.arrival === undefined, "main's arrival was not read on adopthead before Join"],
+      [(x) => x.adopt.presses === null || x.adopt.presses === undefined || x.adopt.ipcLive !== true, "adopthead's invoke recorder was not read, or counted not even this file's own asks, so its presses are not known"],
+      [(x) => typeof x.adopt.plant.headAfter !== 'string' || !Array.isArray(x.adopt.plant.statusAfter), "this file's own git did not read the plant again after the setup"]
+    ]),
+  IP: (r) =>
+    whyOf(r, [
+      ...ADOPT_COPY_RULES,
+      [(x) => x.arrival === null || x.arrival === undefined, "main's arrival was not read on the parent before Join"]
+    ]),
+  OP: (r) =>
+    whyOf(r, [
+      ...ADOPT_COPY_RULES,
+      ...OPEN_PRESS_RULES,
+      ...pressRules((x) => x.one),
+      [(x) => x.two === null || x.two === undefined || x.two.removed !== true || x.two.moved?.project !== x.elsewhere, 'OP (2) was not set up: the orchestrator was not ended and removed, or the window not moved to elsewhere'],
+      [(x) => x.three === null || x.three === undefined || x.three.ready !== true || x.three.moved?.project !== x.elsewhere, (x) => `OP (3) was not set up (${String(x.three?.why ?? 'the window not moved to elsewhere')})`],
+      [(x) => x.two.made?.launchesRead !== true || x.three.made?.launchesRead !== true, "the stand-ins' launch log was not read before OP (2) or (3), so its 0 launches say nothing"]
+    ]),
+  OQ: (r) => whyOf(r, [...ADOPT_COPY_RULES, ...OPEN_PRESS_RULES, ...pressRules((x) => x)]),
+  RJ: (r) =>
+    whyOf(r, [
+      ...ADOPT_COPY_RULES,
+      [(x) => typeof x.firstMarkerSha !== 'string', "the first join's .tortie-shared marker was never read in its copy, so 'still the first join's' compares with nothing"],
+      [(x) => x.left?.pressed !== true, "Leave could not be pressed on the first join's row in Settings, so there was no second join to measure"],
+      [(x) => x.relink !== true, (x) => `his Mac made no second Orchestrator link (${String(x.relinkWhy ?? 'no reading')})`],
+      [(x) => x.rejoin === null || x.rejoin === undefined || x.rejoin.sheetDrawn !== true, "the second join's sheet never drew"],
+      [(x) => x.rejoin.joined !== true || x.rejoin.setupRead !== true, 'the second join never joined, or its setup was never read'],
+      [(x) => x.marker === null || x.marker === undefined || typeof x.marker.first !== 'string' || typeof x.marker.second !== 'string', "the two joins' ids were not read, so the marker cannot be held to either"],
+      [(x) => x.rejoin.setupReady === true && (x.refused === null || x.refused === undefined || x.refused.made?.launchesRead !== true), "the stand-ins' launch log was not read before Start, so its 0 launches say nothing"],
+      [(x) => x.refused?.pressed === true && !Array.isArray(x.refused.refusals), "the setup sheet's refusals were not watched, so what Start drew is not known"]
+    ]),
   PH: (r) => (r.h0 === null || r.h0 === undefined ? "H0's reads were never recorded" : !Array.isArray(r.points) || r.points.length < 4 ? 'fewer than four points were read' : null),
   RUN: (r) => (r.manifest?.read !== true ? `the manifest could not be read after the app was gone (${String(r.manifest?.why ?? 'no reading')})` : typeof r.history?.before !== 'string' || typeof r.history?.after !== 'string' || r.history.before.split('|').includes('none') || r.history.after.split('|').includes('none') ? `his shell history could not be read (${J(r.history ?? null)})` : historyHeld(r.history) === 'unread' ? 'his shell history moved and was not read again after the quiet wait' : !Array.isArray(r.census) ? 'the launches that name a socket never ran, so the census was not read' : r.socketsRead !== true ? 'tmux was not reached to ask whether the scratch servers are gone' : r.protocolRead !== true ? "a main's recorder was never read, so its count of protocol calls says nothing" : null)
 };
@@ -1237,8 +1560,8 @@ export function grade(id, reading) {
 export const GRADER_FIXTURES = join(ROOT, 'build', 'p379', 'fixtures', 'graders.json');
 /** The probe review's recorded readings: the integrator's run of this file, scrubbed (build/p379/fixtures/recorded.json). */
 export const RECORDED_FIXTURES = join(ROOT, 'build', 'p379', 'fixtures', 'recorded.json');
-/** PHASE 379.1: the arms it added, which postdate that run, so no run has recorded them yet. */
-export const NOT_RECORDED = Object.freeze(['SP', 'SO', 'SH', 'SE']);
+/** PHASE 379.1 and 379.2: the arms they added, which postdate that run, so no run has recorded them yet. */
+export const NOT_RECORDED = Object.freeze(['SP', 'SO', 'SH', 'SE', 'IN', 'IP', 'OP', 'OQ', 'RJ']);
 export const PARENT_SHARE = join(ROOT, 'build', 'p379', 'fixtures', 'parent-share.json');
 export const PARENT_SHARE_SHA = '55bbe2a9a81852b36e219217fbda48af9ecbb8092dfef23b6c10d1124512b35c';
 export const PARENT_PHONE = join(ROOT, 'build', 'p378', 'fixtures', 'parent-phone.json');
@@ -1439,6 +1762,96 @@ function graderSelfTest() {
       say(J(promptFlagsIn(['--settings', '/a', '--permission-mode=plan', '--allow-dangerously-skip-permissions', SKIP_FLAG])) === J(['--permission-mode=plan', '--allow-dangerously-skip-permissions', SKIP_FLAG]) && promptFlagsIn(['--settings', '/a', '--session-id', 'x']).length === 0 && promptFlagsIn(null) === null, 'promptFlagsIn finds the skip flag, the allow-skip flag and a permission mode, and nothing else');
       say(HAND_SETTINGS === '{"version":1,"settings":{"launchDefaults":{"claude":["--dangerously-skip-permissions"]}}}\n', "SH's settings file is the spec's, the skip flag with no seal");
     }
+    // PHASE 379.2's readers, its words, and the expressions its arms run in a copy's main and window.
+    {
+      say(intoEitherOf(CLONE_SHOWN, SECOND_SHOWN) === '~/p1 or ~/p1-2' && intoExistingNoteOf(CLONE_SHOWN) === '~/p1 if it is already a clone of this project' && wordsOf(intoEitherOf(CLONE_SHOWN, SECOND_SHOWN)) === 3 && WORDS.joinOrchEither === WORDS.joinOrch + 2, "Into's either face and its hover as D10 spells them, two words more than one folder (§5's 32)");
+      say(FOLDER_GONE === 'That folder does not exist.' && RULES_NOT_WRITTEN === 'Tortie could not write the rules. Nothing was started.', "main's add refusal and Start's refusal over the first join's copy, spelled here");
+      say(memberIdOf('j1') === sha('tortie-share-member-v1\nj1').slice(0, 32) && memberIdOf('j1') !== memberIdOf('j2') && /^[0-9a-f]{32}$/.test(memberIdOf('x')), "memberIdOf is D1's member id: the first 32 hex of sha256 over the info and the join's id");
+      say(J(statusWithoutShared(['!! .tortie-shared/.tortie', '!! .tortie-shared/', '?? .tortie-shared/x', ' M README.md', '!! .tortie-sharedx'])) === J(['?? .tortie-shared/x', ' M README.md', '!! .tortie-sharedx']) && statusWithoutShared(null) === null, 'statusWithoutShared takes out the ignored .tortie-shared/ alone: an untracked one stays, and so does every other line');
+      say(frontOf({ session: 's', listed: true }) === 's' && frontOf({ session: 's', listed: false }) === null && frontOf({ session: null, listed: true }) === null && frontOf(null) === null, 'frontOf reads a session in front only while the window lists it');
+      const calls = [{ m: 'show', main: true, settings: false, control: false }, { m: 'focus', main: true, settings: false, control: false }, { m: 'focus', main: true, settings: false, control: true }];
+      say(J(raiseCountsOf({ installed: true, calls })) === J({ mainShow: 1, mainFocus: 1, settings: 0 }) && raiseLive({ installed: true, calls }) && !raiseLive({ installed: true, calls: calls.slice(0, 2) }) && !raiseLive({ installed: false, calls }) && raiseCountsOf({ calls: null }) === null, "raiseCountsOf sets this file's own control call aside, and raiseLive needs it recorded");
+      // MAIN'S WINDOW RECORDER, run in a vm over a fake electron made inside it: the real show, focus and restore
+      // never called while it is on, each call recorded with its window, the control marked, and the prototype put
+      // back as it was, an inherited method and an own one alike.
+      {
+        let why = null;
+        let g = null;
+        try {
+          const ctx = createContext({});
+          runInContext(
+            [
+              'class BaseWindow { constructor(url) { this.url = url; this.real = []; this.webContents = { getURL: () => this.url }; } show() { this.real.push("show"); } focus() { this.real.push("focus"); } restore() { this.real.push("restore"); } isDestroyed() { return false; } }',
+              'class BrowserWindow extends BaseWindow {}',
+              'BrowserWindow.prototype.restore = function () { this.real.push("own restore"); };',
+              'var ownRestore = BrowserWindow.prototype.restore;',
+              "var mainWin = new BrowserWindow('file:///x/out/renderer/index.html?harness=1');",
+              "var settingsWin = new BrowserWindow('file:///x/out/renderer/settings/index.html#shared-projects');",
+              'BrowserWindow.getAllWindows = () => [settingsWin, mainWin];',
+              "var require = (id) => (id === 'electron' ? { BrowserWindow } : null);"
+            ].join('\n'),
+            ctx
+          );
+          const on1 = runInContext(RAISE_ON, ctx);
+          const again = runInContext(RAISE_ON, ctx);
+          runInContext('mainWin.restore(); mainWin.show(); mainWin.focus(); settingsWin.focus();', ctx);
+          const control = runInContext(RAISE_CONTROL, ctx);
+          const off = JSON.parse(runInContext(RAISE_OFF, ctx));
+          const offAgain = runInContext(RAISE_OFF, ctx);
+          runInContext('mainWin.focus(); mainWin.restore();', ctx);
+          g = { on1, again, control, off, offAgain, after: JSON.parse(runInContext('JSON.stringify({ main: mainWin.real, settings: settingsWin.real, own: Object.getOwnPropertyNames(BrowserWindow.prototype).sort(), restoreBack: BrowserWindow.prototype.restore === ownRestore })', ctx)) };
+        } catch (err) {
+          why = String(err?.message ?? err);
+        }
+        say(
+          why === null &&
+            g.on1 === 'ok' &&
+            g.again === 'already' &&
+            g.control === true &&
+            J(g.off) === J([{ m: 'restore', main: true, settings: false, control: false }, { m: 'show', main: true, settings: false, control: false }, { m: 'focus', main: true, settings: false, control: false }, { m: 'focus', main: false, settings: true, control: false }, { m: 'focus', main: true, settings: false, control: true }]) &&
+            g.offAgain === 'null' &&
+            J(g.after.main) === J(['focus', 'own restore']) &&
+            J(g.after.settings) === '[]' &&
+            J(g.after.own) === J(['constructor', 'restore']) &&
+            g.after.restoreBack === true,
+          `main's window recorder calls no real show, focus or restore while it is on, records each with its window and the control marked, and puts the prototype back as it was (${why ?? J(g)})`
+        );
+      }
+      // THE LISTENER, run in a vm over a fake bridge: each event's keys, session and folder, a second install no second listener.
+      {
+        let why = null;
+        let g = null;
+        try {
+          const ctx = createContext({});
+          runInContext("var listeners = []; var window = globalThis; window.gmux = { sharing: { onStarted(cb) { listeners.push(cb); return () => undefined; } } };", ctx);
+          const first = runInContext(LISTEN_STARTED, ctx);
+          const again = runInContext(LISTEN_STARTED, ctx);
+          runInContext("listeners.forEach((cb) => { cb({ joinId: 'j', sessionId: 's' }); cb({ joinId: 'j', sessionId: 's', folder: '/h/p1' }); cb(null); });", ctx);
+          g = { first, again, count: runInContext('listeners.length', ctx), heard: JSON.parse(runInContext(`JSON.stringify(${STARTED_HEARD})`, ctx)) };
+        } catch (err) {
+          why = String(err?.message ?? err);
+        }
+        say(
+          why === null && g.first === true && g.again === true && g.count === 1 && J(g.heard) === J([{ keys: ['joinId', 'sessionId'], sessionId: 's', folder: null }, { keys: ['folder', 'joinId', 'sessionId'], sessionId: 's', folder: '/h/p1' }, { keys: [], sessionId: null, folder: null }]),
+          `the listener records each sharing:started's keys, session and folder, never its join id, and a second install adds none (${why ?? J(g)})`
+        );
+      }
+      {
+        let why = null;
+        try {
+          for (const [label, text] of [['WATCH_REFUSALS', WATCH_REFUSALS], ['REFUSALS_SEEN', REFUSALS_SEEN], ['STARTED_HEARD', STARTED_HEARD]]) {
+            try {
+              new Script(text, { filename: `p379-${label}.js` });
+            } catch (err) {
+              throw new Error(`${label}: ${String(err?.message ?? err)}`);
+            }
+          }
+        } catch (err) {
+          why = String(err?.message ?? err);
+        }
+        say(why === null, `the refusal watcher and the window reads compile${why === null ? '' : ` (${why})`}`);
+      }
+    }
     say(takesWaitStrip('mac') === 'mac is not answering. Takes and notes wait.' && wordsOf(takesWaitStrip('mac')) === 8 && notAnsweringOf('mac') === 'not answered: mac is not answering. Takes and notes wait.', "§6's strip and the command's not-answered line, as the spec writes them (the strip is eight words)");
     say(noticeOf('A Mac', 'p1') === 'A Mac joined p1.' && sentKeysOf(3, 'A Mac') === 'Sent 3 keys to A Mac. Remove cannot take them back.' && keepsKeysOf('A Mac') === 'A Mac keeps the keys it was sent.' && keysRowOf(3, 'mac') === '3 from mac, sealed' && ruleChangedOf('mac') === 'mac changed a rule.', "§6's notices and the Keys row, as the spec writes them");
     say(takenOf('555') === '555 is yours' && heldOf('555', 'A Mac').test('refused. 555 is held by A Mac since 16:44Z') && !heldOf('555', 'A Mac').test('refused. 556 is held by A Mac since 16:44Z') && !heldOf('555', 'A Mac').test('refused. 555 is held by B Mac since 16:44Z'), "the command's lines: yours, and held by a label since HH:MMZ, a near miss refused");
@@ -1559,13 +1972,27 @@ const SOURCES = [
   'src/renderer/sharing/JoinSheet.tsx',
   'src/renderer/sharing/SetupSheet.tsx',
   'src/renderer/sharing/RuleSheet.tsx',
-  'src/renderer/app/TeamSection.tsx'
+  'src/renderer/app/TeamSection.tsx',
+  // PHASE 379.2: what Open and Into are made of beside the files above.
+  'src/main/sharing/arrival.ts',
+  'src/main/capabilities.ts',
+  'src/main/menu.ts',
+  'src/shared/ipc/sharing.ts',
+  'src/renderer/state/sharing-slice.ts',
+  'src/renderer/state/subscriptions.ts',
+  'src/renderer/sharing/sharing-copy.ts',
+  // PHASE 379.2's fix round: the joined row's Set up and Open, which OP presses.
+  'src/renderer/settings/SharedProjectsSection.tsx'
 ];
 const PARENT = (process.env['P379_PARENT_CHECKOUT'] ?? '').trim();
 /** PHASE 379.1: the start parent SP runs at (START_SNAPSHOT, built), asked for only when SP or SE is. */
 const START_PARENT = (process.env['P379_START_PARENT_CHECKOUT'] ?? '').trim();
-/** The arms asked for, read here because the preflight asks whether SP or SE is among them. */
-const ARMS = new Set(((process.env['P379_ARMS'] ?? '').trim() || 'OS,OJ,KS,ST,SEC,TT,TK,RC,CU,RL,WB,IL,WL,DL,WR,RM,SP,SO,SH,SE,PH').split(',').map((x) => x.trim()));
+/** PHASE 379.2: the open parent `adoptparent` runs at (OPEN_SNAPSHOT, built), asked for only when IP or OQ is. */
+const OPEN_PARENT = (process.env['P379_OPEN_PARENT_CHECKOUT'] ?? '').trim();
+/** The open parent's early return, the line that makes its Open do nothing for an Orchestrator join (build/p3792/SPEC.md §0.1). */
+export const OPEN_PARENT_RETURN = 'if (join === null || isOrchestrator(join)) return;';
+/** The arms asked for, read here because the preflight asks whether SP, SE, IP or OQ is among them. */
+const ARMS = new Set(((process.env['P379_ARMS'] ?? '').trim() || 'OS,OJ,KS,ST,SEC,TT,TK,RC,CU,RL,WB,IL,WL,DL,WR,RM,SP,SO,SH,SE,IN,IP,OP,OQ,RJ,PH').split(',').map((x) => x.trim()));
 /** The git CGI this run serves the code with: git's own, found by its exec path. */
 function httpBackendPath() {
   const r = spawnSync('git', ['--exec-path'], { encoding: 'utf8', timeout: 10_000 });
@@ -1701,6 +2128,28 @@ function preflightProblems() {
       if (!setupText.includes(SKIP_SENTENCE)) p.push(`${sp}/src/main/sharing/setup.ts does not hold "${SKIP_SENTENCE}", so it is not the start parent ${START_SNAPSHOT}, where Start refuses without the sealed default`);
     }
   }
+  // PHASE 379.2 (build/p3792/SPEC.md §8): IP and OQ run at the open parent, a build where Open does nothing for an
+  // Orchestrator join after Start, and where Start runs without the sealed Skip default (so not the start parent).
+  if (ARMS.has('IP') || ARMS.has('OQ')) {
+    const op = OPEN_PARENT === '' ? null : resolve(OPEN_PARENT);
+    const opBundle = op === null ? null : join(op, 'out', 'main', 'index.js');
+    const text = (rel) => {
+      try {
+        return op === null ? '' : readFileSync(join(op, rel), 'utf8');
+      } catch {
+        return '';
+      }
+    };
+    if (op === null) p.push(`P379_OPEN_PARENT_CHECKOUT is not set. IP and OQ need the open parent (${OPEN_SNAPSHOT}, built), where Open does nothing for an Orchestrator join and Into names the first free folder`);
+    else if (!existsSync(opBundle)) p.push(`${op}/out/main/index.js is missing: build the open parent checkout first`);
+    else if (!existsSync(join(op, 'node_modules', 'electron', 'dist'))) p.push(`${op}/node_modules/electron/dist is missing: the open parent has no install`);
+    else {
+      const newer = SOURCES.filter((s) => existsSync(join(op, s)) && statSync(join(op, s)).mtimeMs > statSync(opBundle).mtimeMs);
+      if (newer.length > 0) p.push(`the open parent's out/ is older than ${newer.join(', ')}: build it first`);
+      if (!text('src/main/sharing/sessions.ts').includes(OPEN_PARENT_RETURN)) p.push(`${op}/src/main/sharing/sessions.ts does not hold "${OPEN_PARENT_RETURN}", so it is not a build where Open does nothing for an Orchestrator join (${OPEN_SNAPSHOT})`);
+      if (text('src/main/sharing/setup.ts').includes(SKIP_SENTENCE)) p.push(`${op}/src/main/sharing/setup.ts holds "${SKIP_SENTENCE}", so it is the start parent, not the open parent ${OPEN_SNAPSHOT}, where Start runs without the sealed default`);
+    }
+  }
   for (const f of ['build/p318/stand-in.mjs', 'build/p337/key-recorder.mjs', 'build/p316/node-phone.mjs', 'build/p379/fixtures/parent-share.json']) if (!existsSync(join(ROOT, f))) p.push(`${f} is missing`);
   if (!existsSync(join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app'))) p.push('node_modules/electron/dist/Electron.app is missing');
   if (!existsSync('/usr/bin/sqlite3')) p.push("/usr/bin/sqlite3 is missing, which reads the manifest's own copy");
@@ -1712,7 +2161,7 @@ function preflightProblems() {
 if (process.argv.includes('--preflight')) {
   const p = preflightProblems();
   for (const x of p) process.stderr.write(`[p379] REFUSED. ${x}\n`);
-  if (p.length === 0) process.stdout.write(`[p379] preflight PASS: the parent ${resolve(PARENT)} is built and is the parent, ${ARMS.has('SP') || ARMS.has('SE') ? `the start parent ${resolve(START_PARENT)} is built and refuses Start without the sealed default, ` : ''}out/ is current, the stand-ins, the recording, openssl, sqlite3, git http-backend and tmux are here, and the hub reader read a scratch hub's two claims\n`);
+  if (p.length === 0) process.stdout.write(`[p379] preflight PASS: the parent ${resolve(PARENT)} is built and is the parent, ${ARMS.has('SP') || ARMS.has('SE') ? `the start parent ${resolve(START_PARENT)} is built and refuses Start without the sealed default, ` : ''}${ARMS.has('IP') || ARMS.has('OQ') ? `the open parent ${resolve(OPEN_PARENT)} is built and its Open does nothing for an Orchestrator join, ` : ''}out/ is current, the stand-ins, the recording, openssl, sqlite3, git http-backend and tmux are here, and the hub reader read a scratch hub's two claims\n`);
   process.exit(p.length === 0 ? 0 : 2);
 }
 
@@ -1821,9 +2270,10 @@ const HIDDEN_PREFIX = 'p379';
 const DOTFILES = Object.freeze(['.profile', '.zprofile', '.zshrc', '.bashrc', '.bash_profile']);
 /**
  * Each copy: its profile, HOME, short TMPDIR and TMUX_TMPDIR, socket, stand-ins. `role` decides what a launch hands
- * it (an owner or a joiner); `name` names its folders, `letter` its socket and short folder (Phase 379.1).
+ * it (an owner or a joiner); `name` names its folders, `letter` its socket and short folder (Phase 379.1); `adopt`
+ * marks an adopt copy, whose launch's census RUN counts apart (Phase 379.2).
  */
-function copyOf(role, { name = role, letter = role[0], start = false } = {}) {
+function copyOf(role, { name = role, letter = role[0], start = false, adopt = false } = {}) {
   const short = mkdtempSync(`/private/var/tmp/p379${letter}-`);
   mkdirSync(join(short, 't'), { recursive: true });
   mkdirSync(join(short, 'x'), { recursive: true, mode: 0o700 });
@@ -1831,6 +2281,7 @@ function copyOf(role, { name = role, letter = role[0], start = false } = {}) {
     role,
     name,
     start,
+    adopt,
     profile: join(RUN, `${name}-profile`),
     home: join(RUN, `${name}-home`),
     short,
@@ -1852,7 +2303,16 @@ const START_COPIES = Object.freeze({
   SO: copyOf('joiner', { name: 'skipoff', letter: 'f', start: true }),
   SH: copyOf('joiner', { name: 'handedit', letter: 'h', start: true })
 });
-const ALL_COPIES = Object.freeze([OWNER, JOINER, ...Object.values(START_COPIES)]);
+/**
+ * PHASE 379.2 (build/p3792/SPEC.md §8): two more joiners, one launch each, one at a time after SH, each HOME holding
+ * this file's own clone of the project at ~/p1 before its link: `adoptparent` at the open parent (IP, OQ) and
+ * `adopthead` at HEAD (IN's adopt half, OP, RJ). Each carries the joiner's own Tailscale and DNS stand-ins.
+ */
+const ADOPT_COPIES = Object.freeze({
+  adoptparent: copyOf('joiner', { name: 'adoptparent', letter: 'b', adopt: true }),
+  adopthead: copyOf('joiner', { name: 'adopthead', letter: 'a', adopt: true })
+});
+const ALL_COPIES = Object.freeze([OWNER, JOINER, ...Object.values(START_COPIES), ...Object.values(ADOPT_COPIES)]);
 {
   const profiles = ALL_COPIES.map((c) => c.profile);
   if (profiles.some((a) => profiles.some((b) => a !== b && b.startsWith(a)))) refuse('one profile path is a prefix of another');
@@ -1860,7 +2320,7 @@ const ALL_COPIES = Object.freeze([OWNER, JOINER, ...Object.values(START_COPIES)]
 /** The clone the second Mac makes (D18: `~/<name>` when free). */
 const CLONE = join(JOINER.home, PROJECT_NAME);
 
-const report = { checkout: ROOT, parent: resolve(PARENT), load: { start: load() }, arms: [], readings: {}, printed: {}, timings: {} };
+const report = { checkout: ROOT, parent: resolve(PARENT), openParent: OPEN_PARENT === '' ? null : resolve(OPEN_PARENT), load: { start: load() }, arms: [], readings: {}, printed: {}, timings: {} };
 let failures = 0;
 let unreadable = 0;
 function arm(id, reading) {
@@ -2327,7 +2787,8 @@ fs.appendFileSync(require('node:path').join(dir, 'launch-' + pid + '.jsonl'), li
 const INHERITED = Object.fromEntries(
   [...Object.keys(process.env).filter((n) => /^(?:CLAUDECODE|CLAUDE_|CODEX_|NODE_OPTIONS$|GIT_)/.test(n)), 'TERM_SESSION_ID', 'TERM_PROGRAM', 'NVM_BIN', 'BUN_INSTALL', 'SSH_AUTH_SOCK'].map((n) => [n, undefined])
 );
-const LOAD = "(typeof require === 'function' ? require : process.mainModule.require.bind(process.mainModule))";
+// `LOAD`, how a copy's main is asked for a module, is declared above the self-test (Phase 379.2), which drives
+// main's window recorder over a fake electron with it.
 /**
  * THE INTEGRATOR (2026-12-03): the team section is drawn in the session DOCK,
  * the right-hand list (build/p379/SPEC.md D16, D17, §5.12), and a fresh
@@ -2500,7 +2961,9 @@ const KIT = String.raw`(() => {
     bodyText: () => document.body.innerText || '',
     activateTab: (projectId) => { const all = [...document.querySelectorAll('[data-project-id]')].filter((x) => x.getAttribute('data-project-id') === projectId); const tab = all.map((w) => w.querySelector('.ptab')).find(seen); if (tab) { tab.click(); return true; } const row = all.find(seen); if (!row) return false; (row.querySelector('button') || row).click(); return true; },
     team: () => { const slot = [...document.querySelectorAll('[data-slot="team"]')].find(seen); if (!slot) return null; const mac = slot.querySelector('[data-team-section="mac"]'); const phases = slot.querySelector('[data-team-section="phases"]'); const count = (t) => (t || '').split(/\s+/).filter((w) => w !== '').length; const data = [...slot.querySelectorAll('[data-session-id], [data-team-claim]')].reduce((n, x) => n + count(x.innerText), 0); return { folder: slot.getAttribute('data-team-folder'), words: count(slot.innerText), chrome: count(slot.innerText) - data, mac: mac ? { label: mac.getAttribute('aria-label'), rows: [...mac.querySelectorAll('[data-session-id]')].map((r) => flat((r.querySelector('.srow-name') || r).innerText)), ids: [...mac.querySelectorAll('[data-session-id]')].map((r) => r.getAttribute('data-session-id')), setup: flat((mac.querySelector('[data-team-row="setup"]') || {}).innerText) } : null, phases: phases ? { claims: [...phases.querySelectorAll('[data-team-claim]')].map((c) => ({ key: c.getAttribute('data-team-claim'), text: flat(c.innerText) })), release: flat((phases.querySelector('[data-team-row="release"]') || {}).innerText) } : null }; },
-    strip: (cands) => { const txt = document.body.innerText || ''; for (const s of cands) if (txt.includes(s)) return s; return null; }
+    strip: (cands) => { const txt = document.body.innerText || ''; for (const s of cands) if (txt.includes(s)) return s; return null; },
+    // PHASE 379.2 (IN, IP, RJ): the join sheet's Into row, found by its <dt>: its <dd>'s drawn text and its hover.
+    intoRow: () => { const m = [...document.querySelectorAll('[data-sharing-sheet="join"]')].find(seen); if (!m) return null; const row = [...m.querySelectorAll('dl.sharing-rows > .sharing-row')].find((r) => flat((r.querySelector('dt') || {}).innerText) === ${J(ROW_INTO_WORD)}); const dd = row ? row.querySelector('dd') : null; return { found: dd !== null, value: dd ? flat(dd.innerText) : null, title: dd ? dd.getAttribute('title') : null }; }
   };
   return true;
 })()`;
@@ -2862,6 +3325,8 @@ const agentsHeld = [];
 const censusRead = [];
 /** PHASE 379.1 (RUN): the start copies' launches that reached the helper naming their socket, each with a census of its own. */
 let startLaunches = 0;
+/** PHASE 379.2 (RUN): the adopt copies' launches that reached the helper naming their socket, each with a census of its own. */
+let adoptLaunches = 0;
 let resolvedOk = false;
 let hiddenUnresolved = false;
 let agentsRefused = false;
@@ -2942,8 +3407,10 @@ async function launch(copy, label, checkout, body, { namesSocket = false, cold =
     ...(cold ? { P379_COLD_LINK_FILE: COLD_LINK } : {})
   });
   const started = Date.now();
-  // A start copy's launch that names its socket is one census more, which RUN expects whatever its body does.
+  // A start copy's launch that names its socket is one census more, which RUN expects whatever its body does; and
+  // since Phase 379.2 an adopt copy's.
   if (namesSocket && copy.start === true) startLaunches += 1;
+  if (namesSocket && copy.adopt === true) adoptLaunches += 1;
   try {
     const answer = await withElectron(
       {
@@ -3460,6 +3927,22 @@ async function startDrive(k, id, link, reading) {
 }
 
 /**
+ * His fresh Orchestrator link of P1, made through his own channels (Share's propose and confirm): `{ link, why }`,
+ * the link null with the reason when none was made; never printed, its secret kept with the run's. The start copies
+ * (Phase 379.1) and the adopt copies (Phase 379.2) each have theirs from here.
+ */
+async function freshOrchestratorLink(o) {
+  const made = await sharing(o, 'proposeShare', folder, 'orchestrator');
+  const draft = made.ok ? made.value : null;
+  const res = draft === null || draft.refusal ? null : await sharing(o, 'confirmShare', { draft: draft.draft, linesRead: [...(draft.details ?? []), draft.line], hashRead: draft.hash });
+  const link = res !== null && res.ok && typeof res.value?.link === 'string' ? res.value.link : null;
+  const parsed = link === null ? null : joinLinkOf(link);
+  if (parsed?.ok) linkSecrets.push(linkSecretForms(parsed.ps));
+  if (parsed?.ok === true && parsed.mode === 'o' && parsed.host === OWNER_NAME) return { link, why: null };
+  return { link: null, why: draft === null ? 'his Mac refused the draft' : draft.refusal ? 'the draft carried a refusal' : link === null ? 'Make link answered no link' : 'the link did not read as an Orchestrator link of his door' };
+}
+
+/**
  * One start copy (SP, SO or SH): his fresh Orchestrator link through his own channels (never printed, its secret
  * kept with the run's), the copy launched (its settings file written by hand first for SH) and driven. Its reading,
  * raw; the grader decides. The body never throws, so the helper always judges the launch's census.
@@ -3467,15 +3950,11 @@ async function startDrive(k, id, link, reading) {
 async function startCopy(o, id) {
   const copy = START_COPIES[id];
   const reading = { link: false };
-  const made = await sharing(o, 'proposeShare', folder, 'orchestrator');
-  const draft = made.ok ? made.value : null;
-  const res = draft === null || draft.refusal ? null : await sharing(o, 'confirmShare', { draft: draft.draft, linesRead: [...(draft.details ?? []), draft.line], hashRead: draft.hash });
-  const link = res !== null && res.ok && typeof res.value?.link === 'string' ? res.value.link : null;
-  const parsed = link === null ? null : joinLinkOf(link);
-  if (parsed?.ok) linkSecrets.push(linkSecretForms(parsed.ps));
-  reading.link = parsed?.ok === true && parsed.mode === 'o' && parsed.host === OWNER_NAME;
+  const fresh = await freshOrchestratorLink(o);
+  const link = fresh.link;
+  reading.link = link !== null;
   if (!reading.link) {
-    reading.linkWhy = draft === null ? 'his Mac refused the draft' : draft.refusal ? 'the draft carried a refusal' : link === null ? 'Make link answered no link' : 'the link did not read as an Orchestrator link of his door';
+    reading.linkWhy = fresh.why;
     return reading;
   }
   if (id === 'SH') {
@@ -3501,6 +3980,499 @@ async function startCopy(o, id) {
   );
   return reading;
 }
+
+// ---------------------------------------------------------------------------
+// PHASE 379.2 (build/p3792/SPEC.md §8): the two adopt copies, one launch each, ONE AT A TIME after SH while the owner
+// runs, each HOME holding this file's own clone of the project at ~/p1 before its link
+// ---------------------------------------------------------------------------
+
+/** IN's FREE half, read on the joiner's own OJ (before Join, and once its Code row is done); undefined until then. */
+let inFree;
+/** The protocol-client calls each adopt copy's main recorded, read before it quit (RUN). */
+const adoptProtocol = [];
+/** Every folder this run planted in, or took away from, an adopt copy's HOME, and whether it is under the run's own folder (RUN). */
+const plantsMade = [];
+/** A member folder's marker and the shared folder it is in, as D1 names them. */
+const SHARED_DIR = '.tortie-shared';
+const SHARED_MARKER = '.tortie';
+
+/** A plant's status as this file's own git reads it: every line, the ignored ones among them. */
+const plantStatus = (dir) => git(dir, ['status', '--porcelain=v1', '-uall', '--ignored=matching']).split('\n').filter((l) => l !== '');
+
+/**
+ * THE PLANT, in a copy's HOME before its launch: `p1`, this file's own clone of the served repository (an awaited
+ * child, as the run's own clone of it is, because a `spawnSync` would block the server it asks), so its origin is
+ * P1's own https URL, the share's remote; and `elsewhere`, a plain folder. Its HEAD and status read by this file's
+ * own git, and every path kept for RUN.
+ */
+async function plantAdopt(copy) {
+  const clone = join(copy.home, PROJECT_NAME);
+  const elsewhere = join(copy.home, ELSEWHERE);
+  try {
+    await gitServed(copy.home, ['clone', '-q', SERVED_URL, clone]);
+    mkdirSync(elsewhere, { recursive: true });
+    for (const p of [clone, elsewhere]) plantsMade.push({ copy: copy.name, inRun: within(RUN, realOr(p)) });
+    return { planted: true, origin: git(clone, ['config', 'remote.origin.url']).trim() === SERVED_URL, headBefore: git(clone, ['rev-parse', 'HEAD']).trim(), statusBefore: plantStatus(clone) };
+  } catch (err) {
+    return { planted: false, why: String(err?.message ?? err).slice(0, 200) };
+  }
+}
+
+/** A copy's own local sessions, by id. */
+const localIds = async (k) => (await sessions(k)).filter((s) => s.machine === null).map((s) => s.id);
+/** What a press may make, before it: the copy's local sessions and the stand-ins' launch lines. */
+const madeBefore = async (k) => ({ ids: await localIds(k), launches: launches().length });
+/** What was made since: sessions and stand-in launches; the launch log counts as read when it held the run's earlier launches. */
+async function madeSince(k, before) {
+  const now = await localIds(k);
+  return { sessions: now.filter((id) => !before.ids.includes(id)).length, launches: launches().length - before.launches, launchesRead: before.launches > 0 };
+}
+/** The copy's own invoke recorder: how many times a channel was invoked, from any of its windows (-1 unread). */
+const invokedCount = (k, channel) => mev(k, `globalThis.__p379j ? (globalThis.__p379j.ipc.counts[${J(channel)}] || 0) : -1`).then((n) => Number(n)).catch(() => -1);
+const answersLength = (k) => mev(k, 'globalThis.__p379j ? globalThis.__p379j.ipc.answers.length : -1').then((n) => Number(n)).catch(() => -1);
+/** What main answered each Start since an index of the copy's invoke recorder: printed beside what the sheet drew, never graded. */
+const startAnswersSince = (k, from) =>
+  from < 0
+    ? Promise.resolve(null)
+    : mev(k, `JSON.stringify(globalThis.__p379j ? globalThis.__p379j.ipc.answers.slice(${String(from)}).filter((a) => a.ch === 'sharing:start').map((a) => { try { const v = JSON.parse(a.text); return v && typeof v === 'object' ? { ok: v.ok === true, sentence: typeof v.sentence === 'string' ? v.sentence : null } : null; } catch (e) { return null; } }) : null)`)
+        .then((t) => parsedOrNull(String(t)))
+        .catch(() => null);
+const startedHeard = (k) => value(k, STARTED_HEARD).catch(() => null);
+const refusalsSeen = (k) => value(k, REFUSALS_SEEN).catch(() => null);
+
+/** The main window's front, from the house's own drive: the active project's folder, the active session and whether the window lists it, and the toasts drawn. */
+async function frontNow(k) {
+  const st = await value(k, 'window.__gmuxP95.state()');
+  const project = (st.projects ?? []).find((p) => p.id === st.activeProjectId) ?? null;
+  const session = typeof st.activeSessionId === 'string' ? st.activeSessionId : null;
+  return { project: project?.path ?? null, session, listed: session !== null && (st.sessions ?? []).some((s) => s.id === session), toasts: Array.isArray(st.toasts) ? st.toasts : [] };
+}
+/** The main window moved to a folder's project by the house's own drive (`__gmuxP189Open`, the open project's store action): the project it then has in front. */
+async function moveTo(k, path) {
+  await value(k, `window.__gmuxP189Open(${J(path)})`).catch(() => null);
+  const f = await waitFor(async () => {
+    const x = await frontNow(k).catch(() => null);
+    return x !== null && x.project === path ? x : null;
+  }, 5_000, 200);
+  return { project: f?.project ?? (await frontNow(k).catch(() => null))?.project ?? null };
+}
+
+/** Settings' joined row of one join in the copy's Settings window: its open button's word and mark, and whether it has Leave; null with no row drawn. */
+async function joinedRowOf(cdp, jid) {
+  const sel = J(`[data-shared-join=${J(`share:${jid}`)}]`);
+  const got = await revOn(cdp, `(() => { const row = document.querySelector(${sel}); if (!row || row.getBoundingClientRect().width === 0) return null; const b = row.querySelector('[data-shared-join-open]'); return { label: b ? String(b.innerText || '').trim() : null, attr: b ? b.getAttribute('data-shared-join-open') : null, disabled: b ? b.disabled === true : null, leave: [...row.querySelectorAll('button')].some((x) => String(x.innerText || '').trim() === ${J(LEAVE_WORD)}) }; })()`).catch(() => ({ ok: false }));
+  return got.ok ? got.value : null;
+}
+/** One of that row's own buttons clicked: its open button, or the one that reads Leave. */
+async function clickInRow(cdp, jid, which) {
+  const sel = J(`[data-shared-join=${J(`share:${jid}`)}]`);
+  const find = which === 'open' ? "row.querySelector('[data-shared-join-open]')" : `[...row.querySelectorAll('button')].find((x) => String(x.innerText || '').trim() === ${J(LEAVE_WORD)})`;
+  const got = await revOn(cdp, `(() => { const row = document.querySelector(${sel}); const b = row ? ${find} : null; if (!b || b.disabled) return false; b.click(); return true; })()`).catch(() => ({ ok: false }));
+  return got.ok && got.value === true;
+}
+
+/** A session ended and removed through the main window's own bridge (`sessions.kill`, then `sessions.discard`): true once the window lists it no more. */
+async function endAndRemove(k, id) {
+  if (typeof id !== 'string') return false;
+  const killed = await rev(k, `window.gmux.sessions.kill(${J(id)})`);
+  await sleep(1_500);
+  const discarded = await rev(k, `window.gmux.sessions.discard(${J(id)})`);
+  const gone = await waitFor(async () => ((await sessions(k)).some((s) => s.id === id) ? null : true), 20_000, 300);
+  return killed.ok === true && discarded.ok === true && gone === true;
+}
+
+/** Before Join: main's arrival (a pull never empties the slot, and sends nothing) and the Into row the join sheet drew. */
+async function intoReadings(k) {
+  const got = await sharing(k, 'takeArrival');
+  const a = got.ok && got.value !== null && typeof got.value === 'object' ? got.value : null;
+  const row = await kv(k, 'intoRow()').catch(() => null);
+  return {
+    read: row !== null,
+    arrival: a === null ? null : { flavor: a.flavor ?? null, into: a.into ?? null, hasExisting: Object.prototype.hasOwnProperty.call(a, 'intoExisting'), existing: a.intoExisting ?? null, refusal: a.refusal ?? null },
+    sheet: row === null ? null : { into: row.found ? row.value : null, title: row.found ? row.title : null }
+  };
+}
+/** The Code row as the main window's setup sheet DREW it, waited for until done; `each` runs at every read. */
+async function drawnCodeRow(k, ms, each = () => undefined) {
+  const row = await waitFor(async () => {
+    each();
+    const s = await kv(k, "sheet('setup')").catch(() => null);
+    const r = s?.rows.find((x) => x.id === 'code') ?? null;
+    return r !== null && r.state === 'done' && r.detail !== '' ? r : null;
+  }, ms, 300);
+  return row === null ? { drawn: false, state: null, detail: null } : { drawn: true, state: row.state, detail: row.detail };
+}
+
+/**
+ * One join over `link` at an adopt copy (IN, IP, RJ), the house's way (an `open-url` event in its main): before Join,
+ * main's arrival and the drawn Into row and the sheet's words; Join 600 ms after the sheet drew, the only press; the
+ * setup read to every row Start needs, the copy's home read at every read for a second folder or the clone engine's
+ * temporary one; then the Code row as the setup sheet drew it. The join's id, or null.
+ */
+async function adoptJoin(k, link, out) {
+  const home = k.copy.home;
+  out.home = { reads: 0, secondSeen: false, tempSeen: false };
+  const lookHome = () => {
+    let names;
+    try {
+      names = readdirSync(home);
+    } catch {
+      return;
+    }
+    out.home.reads += 1;
+    if (names.includes(`${PROJECT_NAME}-2`)) out.home.secondSeen = true;
+    if (names.some((n) => n.startsWith('.tortie-clone-'))) out.home.tempSeen = true;
+  };
+  const listed = await sharing(k, 'joins');
+  const before = new Set((listed.ok ? listed.value ?? [] : []).map((x) => String(x.id)));
+  await mev(k, `(() => { const { app } = ${LOAD}('electron'); const ev = { defaultPrevented: false, preventDefault() { ev.defaultPrevented = true; } }; app.emit('open-url', ev, ${J(link)}); return ev.defaultPrevented; })()`);
+  const sheet = await waitFor(async () => {
+    const m = await kv(k, `modal(${J(JOIN_TITLE)})`).catch(() => null);
+    return m !== null && m.buttons.some((b) => b.text === 'Join' && !b.disabled) ? m : null;
+  }, 30_000, 300);
+  out.sheetDrawn = sheet !== null;
+  if (sheet === null) return null;
+  const drawnAt = Date.now();
+  const read = await intoReadings(k);
+  out.arrival = read.arrival;
+  out.sheet = read.sheet === null ? null : { ...read.sheet, words: wordsOf(sheet.text) };
+  lookHome();
+  const wait = 600 - (Date.now() - drawnAt);
+  if (wait > 0) await sleep(wait);
+  if ((await kv(k, `press(${J(JOIN_TITLE)}, 'Join')`)) !== true) throw new Error('the Join button could not be pressed');
+  const joined = await waitFor(async () => {
+    lookHome();
+    const got = await sharing(k, 'joins');
+    return got.ok ? (got.value ?? []).find((x) => x.flavor === 'orchestrator' && !before.has(String(x.id))) ?? null : null;
+  }, 120_000, 500);
+  out.joined = joined !== null;
+  if (joined === null) return null;
+  const jid = String(joined.id).replace(/^share:/, '');
+  out.setupRead = false;
+  const ready = await waitFor(async () => {
+    lookHome();
+    const s = (await sharing(k, 'setup', jid)).value ?? null;
+    if (s !== null) out.setupRead = true;
+    return s !== null && START_ROWS.every((r) => (s.rows ?? []).some((x) => x.id === r && x.state === 'done')) ? s : null;
+  }, 300_000, 500);
+  out.setupReady = ready !== null;
+  out.code = await drawnCodeRow(k, ready === null ? 1_000 : 15_000, lookHome);
+  lookHome();
+  return jid;
+}
+
+/**
+ * Start, the sheet's own press (no line planted: it runs without Skip all permissions at both builds since Phase
+ * 379.1), this file's listener installed first so Start's own event is its liveness: the session it made, by id.
+ */
+async function adoptStart(k, x) {
+  x.listener = { installed: (await value(k, LISTEN_STARTED).catch(() => false)) === true, startEvents: [] };
+  const from = ((await startedHeard(k)) ?? []).length;
+  const idsBefore = await localIds(k);
+  const s = {};
+  await pressStart(k, x.clone, () => kv(k, "sheet('setup')").catch(() => null), s);
+  const made = (await localIds(k)).filter((id) => !idsBefore.includes(id));
+  x.started = { pressedStart: s.pressedStart === true, count: s.made?.count ?? 0, name: s.made?.name ?? null, inClone: s.made?.inClone === true, id: made.length === 1 ? made[0] : null };
+  x.listener.startEvents.push(...((await startedHeard(k)) ?? []).slice(from));
+}
+
+/**
+ * Settings' Open on one join, pressed in the copy's Settings window: the main window moved to `elsewhere` first by
+ * the house's own drive; main's window recorder installed just before the press and taken off after the read; the
+ * main window's front read every 200 ms for at most 5 s, ended early when `until` answers true; then what the main
+ * window heard, how many `sharing:openJoin` main took, and what was made, all raw.
+ */
+async function openOnce(k, x, jid, until) {
+  const out = { pressed: false };
+  const row = (await waitFor(async () => {
+    const r = await joinedRowOf(k.settings, jid);
+    return r !== null && r.label === OPEN_WORD ? r : null;
+  }, 20_000, 300)) ?? (await joinedRowOf(k.settings, jid));
+  out.label = row?.label ?? null;
+  out.attr = row?.attr ?? null;
+  out.moved = await moveTo(k, x.elsewhere);
+  const front0 = await frontNow(k).catch(() => null);
+  out.toastsBefore = front0 === null ? null : front0.toasts.filter((t) => t === FOLDER_GONE).length;
+  const before = await madeBefore(k);
+  const heardFrom = ((await startedHeard(k)) ?? []).length;
+  const asked0 = await invokedCount(k, 'sharing:openJoin');
+  out.raise = { installed: false, calls: null };
+  const samples = [];
+  try {
+    out.raise.installed = (await mev(k, RAISE_ON).catch(() => null)) === 'ok';
+    out.pressed = await clickInRow(k.settings, jid, 'open');
+    const at = Date.now();
+    for (;;) {
+      const f = await frontNow(k).catch(() => null);
+      const ms = Date.now() - at;
+      if (f !== null) samples.push({ ms, project: f.project, session: f.session, listed: f.listed, gone: f.toasts.filter((t) => t === FOLDER_GONE).length });
+      if (f !== null && until !== null && until(f)) break;
+      if (ms >= OPEN_MS) break;
+      await sleep(200);
+    }
+    await sleep(500);
+  } finally {
+    await mev(k, RAISE_CONTROL).catch(() => false);
+    const calls = await mev(k, RAISE_OFF).then((t) => parsedOrNull(String(t))).catch(() => null);
+    out.raise.calls = Array.isArray(calls) ? calls : null;
+  }
+  out.heard = ((await startedHeard(k)) ?? []).slice(heardFrom);
+  const asked1 = await invokedCount(k, 'sharing:openJoin');
+  out.asked = asked0 >= 0 && asked1 >= 0 ? asked1 - asked0 : null;
+  out.made = await madeSince(k, before);
+  return { out, samples };
+}
+/** A sample the window first matched on, or else its last, as a landing: its folder, its session, whether listed, and the moment it matched. */
+function landingOf(samples, match) {
+  const hit = samples.find(match) ?? null;
+  const last = hit ?? samples.at(-1) ?? null;
+  return last === null ? null : { project: last.project, session: last.session, listed: last.listed, ms: hit === null ? null : hit.ms };
+}
+/** OP (1): Open after Start, the orchestrator listed. */
+async function opOne(k, x, jid) {
+  const match = (f) => f.project === x.clone && f.session === x.started.id && f.listed === true;
+  const { out, samples } = await openOnce(k, x, jid, match);
+  return { ...out, landed: landingOf(samples, match) };
+}
+/** OP (2): the orchestrator ended and removed through the window's bridge, then Open. */
+async function opTwo(k, x, jid) {
+  const removed = await endAndRemove(k, x.started.id);
+  if (!removed) return { removed: false };
+  const match = (f) => f.project === x.clone;
+  const { out, samples } = await openOnce(k, x, jid, match);
+  return { removed: true, ...out, landed: landingOf(samples, match) };
+}
+/**
+ * OP (3): the started join's session ended and removed (the second join's, made by RJ; or, with RJ left out, the
+ * first's, which OP (2) removed), the clone's folder taken away by this file (moved into the run's own folder), then
+ * Open, sampled for the whole 5 s: the toast and where the window stays.
+ */
+async function opThree(k, x, jid, orch) {
+  const three = {};
+  three.removed = orch === null ? x.two?.removed === true : await endAndRemove(k, orch);
+  const taken = join(RUN, `${k.copy.name}-${PROJECT_NAME}-taken`);
+  try {
+    renameSync(x.clone, taken);
+  } catch {
+    /* read below */
+  }
+  three.takenAway = !existsSync(x.clone) && existsSync(taken);
+  if (three.takenAway) plantsMade.push({ copy: k.copy.name, inRun: within(RUN, realOr(taken)) });
+  three.ready = three.removed === true && three.takenAway === true;
+  if (!three.ready) {
+    three.why = three.removed !== true ? 'the session Open would bring back was not ended and removed' : "the clone's folder could not be taken away";
+    return three;
+  }
+  const { out, samples } = await openOnce(k, x, jid, null);
+  const base = out.toastsBefore ?? 0;
+  const shown = samples.find((f) => f.gone > base) ?? null;
+  return { ...three, ...out, toast: { ms: shown === null ? null : shown.ms }, stayed: samples.length > 0 && samples.every((f) => f.project === x.elsewhere), samples: samples.length, answers: (await sharing(k, 'joins')).ok === true };
+}
+/** OQ: the open parent's Open after Start, sampled for the whole 5 s. */
+async function oqPress(k, x, jid) {
+  const { out, samples } = await openOnce(k, x, jid, null);
+  return { ...out, stayed: { always: samples.length > 0 && samples.every((f) => f.project === x.elsewhere), ms: samples.at(-1)?.ms ?? null, samples: samples.length } };
+}
+
+/**
+ * RJ (D12, stated): Leave, Settings' own press, on the first join's row; his fresh second link; the second join over
+ * the first join's copy; Start, the sheet's own press, every refusal the sheet draws watched; the copy's marker read
+ * (its sha256 kept, never the id); the copy's `.tortie-shared` deleted, the tortie.sh page's step; and Start again.
+ * Its reading, and what OP (3) needs (the second join and its session), kept out of the reading.
+ */
+async function rejoin(k, o, x, firstJid) {
+  const rj = { left: { pressed: false, gone: false, rowGone: false } };
+  const internal = { jid2: null, orch2: null };
+  const row = await waitFor(async () => joinedRowOf(k.settings, firstJid), 10_000, 300);
+  rj.left.pressed = row !== null && row.leave === true && (await clickInRow(k.settings, firstJid, 'leave'));
+  if (!rj.left.pressed) return { rj, internal };
+  rj.left.gone = (await waitFor(async () => {
+    const got = await sharing(k, 'joins');
+    return got.ok && !(got.value ?? []).some((j) => String(j.id) === `share:${firstJid}`) ? true : null;
+  }, 20_000, 500)) === true;
+  rj.left.rowGone = (await waitFor(async () => ((await joinedRowOf(k.settings, firstJid)) === null ? true : null), 10_000, 300)) === true;
+  const fresh = await freshOrchestratorLink(o);
+  rj.relink = fresh.link !== null;
+  if (!rj.relink) {
+    rj.relinkWhy = fresh.why;
+    return { rj, internal };
+  }
+  rj.rejoin = {};
+  const jid2 = await adoptJoin(k, fresh.link, rj.rejoin);
+  if (jid2 === null) return { rj, internal };
+  internal.jid2 = jid2;
+  rj.marker = { first: sha(`${memberIdOf(firstJid)}\n`), second: sha(`${memberIdOf(jid2)}\n`), after: null };
+  if (rj.rejoin.setupReady !== true) return { rj, internal };
+  const sheetNow = () => kv(k, "sheet('setup')").catch(() => null);
+  const watching = (await value(k, WATCH_REFUSALS).catch(() => false)) === true;
+  const before = await madeBefore(k);
+  const answersFrom = await answersLength(k);
+  await waitFor(async () => (startOn(await sheetNow()) ? true : null), 10_000, 200);
+  rj.refused = { pressed: (await kv(k, "pressIn('setup', 'start')").catch(() => false)) === true };
+  if (rj.refused.pressed) {
+    await waitFor(async () => (((await refusalsSeen(k)) ?? []).length > 0 || (await madeSince(k, before)).sessions > 0 ? true : null), 15_000, 200);
+    await sleep(3_000);
+  }
+  rj.refused.refusals = watching ? await refusalsSeen(k) : null;
+  rj.refused.answers = await startAnswersSince(k, answersFrom);
+  rj.refused.made = await madeSince(k, before);
+  const marker = readOr(join(x.clone, SHARED_DIR, SHARED_MARKER));
+  rj.marker.after = marker === null ? null : sha(marker);
+  rmSync(join(x.clone, SHARED_DIR), { recursive: true, force: true });
+  rj.deleted = !existsSync(join(x.clone, SHARED_DIR));
+  const idsBefore = await localIds(k);
+  const evFrom = ((await startedHeard(k)) ?? []).length;
+  rj.afterDelete = {};
+  await pressStart(k, x.clone, sheetNow, rj.afterDelete);
+  const made = (await localIds(k)).filter((id) => !idsBefore.includes(id));
+  internal.orch2 = made.length === 1 ? made[0] : null;
+  x.listener?.startEvents?.push(...((await startedHeard(k)) ?? []).slice(evFrom));
+  // Printed, never graded: the marker Start wrote once the old folder was gone (the second join's).
+  const markerNow = readOr(join(x.clone, SHARED_DIR, SHARED_MARKER));
+  rj.markerAfterStart = markerNow === null ? null : { sha: sha(markerNow), second: sha(markerNow) === rj.marker.second };
+  return { rj, internal };
+}
+
+/**
+ * Inside one adopt copy's launch: the join (IN's adopt half, IP); at HEAD the first join's marker and the plant read
+ * again; Start (OP, OQ, RJ); the copy's Settings window; then OQ at the open parent, or OP (1) and (2), RJ and OP (3)
+ * at HEAD. Each part's own stop is kept apart, so an arm reads UNREADABLE only for a part it reads.
+ */
+async function adoptDrive(k, o, x, link) {
+  const head = x.name === 'adopthead';
+  await kitOn(k.cdp);
+  let jid = null;
+  try {
+    jid = await adoptJoin(k, link, x);
+    const rec = await mev(k, 'JSON.stringify(globalThis.__p379j ? { counts: globalThis.__p379j.ipc.counts } : null)').then((t) => parsedOrNull(String(t))).catch(() => null);
+    x.presses = pressesOf(rec?.counts ?? null);
+    x.ipcLive = (rec?.counts?.['sharing:joins'] ?? 0) > 0;
+    if (head && x.joined === true) {
+      if (x.setupReady === true) {
+        // The coordinator makes the shared folder in the adopted clone once the Code row is done: its marker, then its
+        // `.gitignore`, in one call of main's; both waited for, so the status below never falls between the two.
+        const marker = await waitFor(() => (existsSync(join(x.clone, SHARED_DIR, '.gitignore')) ? readOr(join(x.clone, SHARED_DIR, SHARED_MARKER)) : null), 30_000, 500);
+        x.firstMarkerSha = marker === null ? null : sha(marker);
+        if (marker !== null) await sleep(500);
+      }
+      try {
+        x.plant.headAfter = git(x.clone, ['rev-parse', 'HEAD']).trim();
+        x.plant.statusAfter = plantStatus(x.clone);
+      } catch {
+        x.plant.headAfter = null;
+        x.plant.statusAfter = null;
+      }
+    }
+  } catch (err) {
+    x.stops.join = String(err?.message ?? err).slice(0, 300);
+    return;
+  }
+  if (jid === null || x.setupReady !== true) return;
+  if (!(head ? on('OP') || on('RJ') : on('OQ'))) return;
+  try {
+    await adoptStart(k, x);
+  } catch (err) {
+    x.stops.start = String(err?.message ?? err).slice(0, 300);
+  }
+  try {
+    k.settings = await attachSettings(k);
+    await revOn(k.settings, "(() => { location.hash = 'shared-projects'; return true; })()");
+    await sleep(1_000);
+    x.settings = { attached: true };
+  } catch (err) {
+    x.settings = { attached: false, why: String(err?.message ?? err).slice(0, 200) };
+    return;
+  }
+  if (!head) {
+    if (x.started?.count !== 1) return;
+    try {
+      x.oq = await oqPress(k, x, jid);
+    } catch (err) {
+      x.stops.oq = String(err?.message ?? err).slice(0, 300);
+    }
+    return;
+  }
+  const opOn = on('OP') && x.started?.count === 1 && typeof x.started?.id === 'string';
+  if (opOn) {
+    try {
+      x.one = await opOne(k, x, jid);
+      x.two = await opTwo(k, x, jid);
+    } catch (err) {
+      x.stops.op = String(err?.message ?? err).slice(0, 300);
+    }
+  }
+  let internal = null;
+  if (on('RJ')) {
+    try {
+      const got = await rejoin(k, o, x, jid);
+      x.rj = got.rj;
+      internal = got.internal;
+    } catch (err) {
+      x.stops.rj = String(err?.message ?? err).slice(0, 300);
+    }
+  }
+  if (opOn && x.stops.op === undefined) {
+    try {
+      if (!on('RJ')) x.three = await opThree(k, x, jid, null);
+      else if (internal === null || internal.orch2 === null) x.three = { ready: false, why: "RJ made no session over the first join's copy, so no started join has an Open to press" };
+      else x.three = await opThree(k, x, internal.jid2, internal.orch2);
+    } catch (err) {
+      x.stops.op3 = String(err?.message ?? err).slice(0, 300);
+    }
+  }
+}
+
+/**
+ * One adopt copy (`adoptparent` at the open parent, `adopthead` at HEAD): his fresh Orchestrator link through his own
+ * channels (never printed, its secret kept with the run's), the plant made in its HOME, the copy launched and driven.
+ * Its readings, raw; the graders decide. The body never throws, so the helper always judges the launch's census.
+ */
+async function adoptCopy(o, name) {
+  const copy = ADOPT_COPIES[name];
+  const x = { name, stops: {}, link: false, clone: join(copy.home, PROJECT_NAME), elsewhere: join(copy.home, ELSEWHERE) };
+  const fresh = await freshOrchestratorLink(o);
+  x.link = fresh.link !== null;
+  if (!x.link) {
+    x.linkWhy = fresh.why;
+    return x;
+  }
+  x.plant = await plantAdopt(copy);
+  if (x.plant.planted !== true) return x;
+  try {
+    await launch(
+      copy,
+      `p379-${copy.name}`,
+      name === 'adopthead' ? ROOT : resolve(OPEN_PARENT),
+      async (k) => {
+        try {
+          await adoptDrive(k, o, x, fresh.link);
+        } catch (err) {
+          x.stops.drive = String(err?.message ?? err).slice(0, 300);
+        } finally {
+          const n = await mev(k, 'globalThis.__p379j ? globalThis.__p379j.protocol.length : -1').catch(() => -1);
+          adoptProtocol.push(Number.isInteger(n) && n >= 0 ? n : null);
+        }
+      },
+      { namesSocket: true }
+    );
+  } catch (err) {
+    x.stops.launch = String(err?.message ?? err).slice(0, 300);
+  }
+  return x;
+}
+
+/** The fields of an adopt copy's join, and the ones every arm after it needs; each arm's reading carries the stop of a part it reads. */
+const JOIN_FIELDS = Object.freeze(['link', 'linkWhy', 'plant', 'sheetDrawn', 'arrival', 'sheet', 'joined', 'setupRead', 'setupReady', 'code', 'home', 'presses', 'ipcLive']);
+const PREREQ_FIELDS = Object.freeze(['link', 'linkWhy', 'plant', 'sheetDrawn', 'joined', 'setupRead', 'setupReady']);
+const pickOf = (x, keys) => Object.fromEntries(keys.filter((key) => x?.[key] !== undefined).map((key) => [key, x[key]]));
+function withStop(reading, x, parts) {
+  const stopped = parts.map((p) => x?.stops?.[p]).find((s) => typeof s === 'string');
+  return stopped === undefined ? reading : { ...reading, stopped };
+}
+const joinReadingOf = (x) => withStop(pickOf(x, JOIN_FIELDS), x, ['launch', 'drive', 'join']);
+const opReadingOf = (x) => withStop({ ...pickOf(x, PREREQ_FIELDS), ...pickOf(x, ['clone', 'elsewhere', 'started', 'listener', 'settings', 'one', 'two', 'three']) }, x, ['launch', 'drive', 'join', 'start', 'op', 'op3']);
+const oqReadingOf = (x) => withStop({ ...pickOf(x, PREREQ_FIELDS), ...pickOf(x, ['clone', 'elsewhere', 'started', 'listener', 'settings']), ...(x?.oq ?? {}) }, x, ['launch', 'drive', 'join', 'start', 'oq']);
+const rjReadingOf = (x) => withStop({ ...pickOf(x, PREREQ_FIELDS), ...pickOf(x, ['firstMarkerSha']), ...(x?.rj ?? {}) }, x, ['launch', 'drive', 'join', 'rj']);
 
 try {
   rmSync(RUN, { recursive: true, force: true });
@@ -3559,11 +4531,12 @@ try {
       return String(run('/bin/sh', ['-lc', `command -v ${bare} || true`], { env }).stdout ?? '').trim().split('\n').pop() ?? '';
     };
     const resolved = { owner: askShell(OWNER, 'claude'), joiner: askShell(JOINER, 'claude'), codex: askShell(OWNER, 'codex') };
-    // PHASE 379.1: each start copy's own scratch login shell, as the joiner's.
-    for (const c of Object.values(START_COPIES)) resolved[c.name] = askShell(c, 'claude');
+    // PHASE 379.1: each start copy's own scratch login shell, as the joiner's; since Phase 379.2 each adopt copy's.
+    const oneLaunchCopies = [...Object.values(START_COPIES), ...Object.values(ADOPT_COPIES)];
+    for (const c of oneLaunchCopies) resolved[c.name] = askShell(c, 'claude');
     const hidden = Object.fromEntries(HIDDEN_BINS.map((b) => [b, askShell(OWNER, b)]));
     const runner = readFileSync(p318.runner, 'utf8');
-    resolvedOk = resolved.owner === join(BIN, 'claude') && resolved.joiner === join(BIN, 'claude') && resolved.codex === join(BIN, 'codex') && Object.values(START_COPIES).every((c) => resolved[c.name] === join(BIN, 'claude')) && runner.includes(STANDIN_PATH);
+    resolvedOk = resolved.owner === join(BIN, 'claude') && resolved.joiner === join(BIN, 'claude') && resolved.codex === join(BIN, 'codex') && oneLaunchCopies.every((c) => resolved[c.name] === join(BIN, 'claude')) && runner.includes(STANDIN_PATH);
     hiddenUnresolved = Object.values(hidden).every((where) => where === '');
     report.readings.resolves = { resolved, hidden };
     if (!resolvedOk || !hiddenUnresolved) {
@@ -3575,8 +4548,9 @@ try {
   JOINER.ts = makeStandin({ dir: join(RUN, 'ts-joiner'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINER_NAME}.` } });
   OWNER.dns = await makeDnsStandin({ name: OWNER_NAME, mode: 'record' });
   JOINER.dns = await makeDnsStandin({ name: JOINER_NAME, mode: 'record' });
-  // PHASE 379.1: each start copy carries the joiner's own Tailscale and DNS stand-ins; its door is never on.
-  for (const c of Object.values(START_COPIES)) {
+  // PHASE 379.1: each start copy carries the joiner's own Tailscale and DNS stand-ins; its door is never on. Since
+  // Phase 379.2 each adopt copy too.
+  for (const c of [...Object.values(START_COPIES), ...Object.values(ADOPT_COPIES)]) {
     c.ts = JOINER.ts;
     c.dns = JOINER.dns;
   }
@@ -3838,6 +4812,9 @@ try {
           const dnsBeforeJoin = JOINER.dns.log().length - dnsAt0;
           // THE RECORDERS' OWN LIFE, asked after the zeros above were read (probe:p378's review).
           const controls = await mev(j, `(() => { const r = ${LOAD}; const x = globalThis.__p379j; if (!x) return 'null'; const n0 = { dns: x.dns.length, net: x.net.length, http: x.http.length }; try { r('node:dns').lookup(379, () => {}); } catch (e) { } const s = new (r('node:net').Socket)(); try { s.connect({ host: '127.0.0.1', port: -1 }); } catch (e) { } try { s.destroy(); } catch (e) { } try { const h = r('node:http'); const agent = new h.Agent(); agent.createConnection = () => { throw new Error('p379 control: no socket'); }; const q = h.request({ host: '127.0.0.1', port: 9, path: '/p379-control', agent }); q.on('error', () => {}); q.destroy(); } catch (e) { } return JSON.stringify({ dns: x.dns.length - n0.dns, net: x.net.length - n0.net, http: x.http.length - n0.http }); })()`).then((t) => JSON.parse(t)).catch(() => null);
+          // PHASE 379.2 (IN, its FREE half): main's arrival and the Into row the sheet drew, read before Join (a pull
+          // never empties the slot and sends nothing), after OJ's own zeros were read.
+          if (on('IN')) inFree = await intoReadings(j).catch((err) => ({ read: false, why: String(err?.message ?? err).slice(0, 200) }));
           // JOIN, 600 ms after the sheet drew (the house's own pause, D23 of 378).
           const wait = 600 - (Date.now() - sheetDrawnAt);
           if (wait > 0) await sleep(wait);
@@ -3884,6 +4861,8 @@ try {
             return s !== null && ['joined', 'folder', 'remote', 'code', 'claude'].every((id) => s.rows.some((r) => r.id === id && r.state === 'done')) ? s : null;
           }, 300_000, 300);
           if (third !== null) moments.push(momentOf(third));
+          // PHASE 379.2 (IN, its FREE half): the Code row as the setup sheet drew it, once done.
+          if (on('IN') && inFree !== undefined && inFree.read === true) inFree.code = await drawnCodeRow(j, third === null ? 1_000 : 15_000);
           const done = third === null ? null : Object.fromEntries(third.rows.map((r) => [r.id, r.state]));
           let originIsShared = false;
           try {
@@ -4642,6 +5621,39 @@ try {
       const p = await phonePoint(o, lastStart);
       if (p !== null) points.push(p);
     }
+
+    // ==================================================================
+    // PHASE 379.2 (build/p3792/SPEC.md §8): THE ADOPT COPIES, one at a time while he runs, after SH and the start
+    // copies' point, `adoptparent` first; each HOME holds this file's own clone of the project at ~/p1 before its
+    // link. Then IN (with the joiner's own free half), OP and RJ from adopthead, and the phone's point after it.
+    // ==================================================================
+    if (['IP', 'OQ'].some((id) => on(id))) {
+      const xp = await adoptCopy(o, 'adoptparent');
+      report.printed.adoptparent = { stops: xp.stops };
+      await armSafely('IP', async () => {
+        arm('IP', joinReadingOf(xp));
+      });
+      await armSafely('OQ', async () => {
+        arm('OQ', oqReadingOf(xp));
+      });
+    }
+    if (['IN', 'OP', 'RJ'].some((id) => on(id))) {
+      const xh = await adoptCopy(o, 'adopthead');
+      report.printed.adopthead = { stops: xh.stops, rejoin: xh.rj === undefined ? null : { answers: xh.rj.refused?.answers ?? null, markerAfterStart: xh.rj.markerAfterStart ?? null } };
+      await armSafely('IN', async () => {
+        arm('IN', { free: inFree ?? null, adopt: joinReadingOf(xh) });
+      });
+      await armSafely('OP', async () => {
+        arm('OP', opReadingOf(xh));
+      });
+      await armSafely('RJ', async () => {
+        arm('RJ', rjReadingOf(xh));
+      });
+      if (on('PH')) {
+        const p = await phonePoint(o, 'adopthead');
+        if (p !== null) points.push(p);
+      }
+    }
   }, { namesSocket: true });
 } catch (err) {
   unreadable += 1;
@@ -4723,7 +5735,7 @@ try {
   // proves it gone (one already gone is "no server" and nothing is signalled), while its TMUX_TMPDIR is still there.
   try {
     const { endScratchServer } = await import('../scratch-tmux.mjs');
-    const tmuxCandidates = [...new Set([ROOT, ...[PARENT, START_PARENT].filter((c) => c !== '').map((c) => resolve(c))].map((c) => join(c, 'build', 'vendor', 'tmux', 'bin', 'tmux')).concat(['tmux']))];
+    const tmuxCandidates = [...new Set([ROOT, ...[PARENT, START_PARENT, OPEN_PARENT].filter((c) => c !== '').map((c) => resolve(c))].map((c) => join(c, 'build', 'vendor', 'tmux', 'bin', 'tmux')).concat(['tmux']))];
     for (const copy of ALL_COPIES) {
       const v = safely(`the ${copy.name}'s scratch tmux server`, () => endScratchServer(copy.socket, { candidates: tmuxCandidates, env: { ...process.env, TMUX_TMPDIR: copy.tmuxTmp } }), null);
       if (v !== null && v.ok === true && v.serverPid === null) continue;
@@ -4811,8 +5823,9 @@ try {
   if (on('PH')) arm('PH', { h0: h0Reads, points });
   const m = manifestSessions(join(OWNER.profile, 'gmux', 'manifest.db'));
   const mj = manifestSessions(join(JOINER.profile, 'gmux', 'manifest.db'));
-  // PHASE 379.1: each start copy's own manifest (one never launched has none, and reads nothing).
-  const mStart = Object.values(START_COPIES).map((c) => manifestSessions(join(c.profile, 'gmux', 'manifest.db')));
+  // PHASE 379.1: each start copy's own manifest (one never launched has none, and reads nothing); since Phase 379.2
+  // each adopt copy's.
+  const mStart = [...Object.values(START_COPIES), ...Object.values(ADOPT_COPIES)].map((c) => manifestSessions(join(c.profile, 'gmux', 'manifest.db')));
   const SHELLS = safely('/etc/shells', () => readFileSync('/etc/shells', 'utf8').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('/')), ['/bin/zsh', '/bin/bash', '/bin/sh']);
   const outsideOf = (mm) => (mm.read ? mm.rows.filter((row) => !(within(RUN, row.argv0) || row.argv0 === 'claude' || (row.agent === 'shell' && (row.argv0 === null || SHELLS.includes(row.argv0))))).map((row) => ({ id: row.id, agent: row.agent, argv0: row.argv0 })) : []);
   const history = { before: HISTORY_BEFORE, after: historyStat(), quiet: null };
@@ -4841,10 +5854,14 @@ try {
     socketsGone,
     census: censusRead.length === 0 ? null : censusRead,
     startLaunches,
+    adoptLaunches,
+    // Since Phase 379.2: the clones planted at ~/p1, the folders beside them and the clone OP (3) took away.
+    plants: { made: plantsMade.length, outside: plantsMade.filter((p) => p.inRun !== true).length },
     history,
-    // Since Phase 379.1, each start copy's main too, read before it quit: one count per launch that reached the helper.
-    protocolRead: Number.isInteger(sec.ipc.owner?.protocol) && Number.isInteger(sec.ipc.joiner?.protocol) && Number.isInteger(sec.ownerFirstProtocol) && sec.ownerFirstProtocol >= 0 && startProtocol.length === startLaunches && startProtocol.every((n) => Number.isInteger(n)),
-    protocolCalls: (sec.ipc.owner?.protocol ?? 0) + (sec.ipc.joiner?.protocol ?? 0) + (sec.ownerFirstProtocol ?? 0) + startProtocol.reduce((n, x) => n + (Number.isInteger(x) ? x : 0), 0),
+    // Since Phase 379.1, each start copy's main too, and since Phase 379.2 each adopt copy's, read before it quit:
+    // one count per launch that reached the helper.
+    protocolRead: Number.isInteger(sec.ipc.owner?.protocol) && Number.isInteger(sec.ipc.joiner?.protocol) && Number.isInteger(sec.ownerFirstProtocol) && sec.ownerFirstProtocol >= 0 && startProtocol.length === startLaunches && startProtocol.every((n) => Number.isInteger(n)) && adoptProtocol.length === adoptLaunches && adoptProtocol.every((n) => Number.isInteger(n)),
+    protocolCalls: (sec.ipc.owner?.protocol ?? 0) + (sec.ipc.joiner?.protocol ?? 0) + (sec.ownerFirstProtocol ?? 0) + [...startProtocol, ...adoptProtocol].reduce((n, x) => n + (Number.isInteger(x) ? x : 0), 0),
     spawnLeaks
   });
   for (const id of ['PA', 'H0', ...[...ARMS].filter((x) => GRADERS[x] !== undefined), 'RUN']) {

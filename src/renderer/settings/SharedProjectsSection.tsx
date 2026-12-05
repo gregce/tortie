@@ -66,11 +66,12 @@
  *     §6's words.
  *
  * ON THE SECOND MAC, an Orchestrator join's row draws `Set up` until Start and
- * `Open` after it (D19), and under it `You give` with `Read` / `Read and
- * write` (D29): RAISING ASKS, as his raise does, over main's line ("Lets <his
- * Mac> type into your Claude Code sessions of <name>, and do anything they
- * can.", Phase 379.1's D8), with Allow and Cancel; lowering is a narrowing and
- * needs no press beyond its own.
+ * `Open` after it (D19; since Phase 379.2's fix round main's push turns it
+ * while the page is open, `withPushedSetup`), and under it `You give` with
+ * `Read` / `Read and write` (D29): RAISING ASKS, as his raise does, over main's
+ * line ("Lets <his Mac> type into your Claude Code sessions of <name>, and do
+ * anything they can.", Phase 379.1's D8), with Allow and Cancel; lowering is a
+ * narrowing and needs no press beyond its own.
  *
  * SET UP OPENS THE SETUP SHEET OVER THIS PAGE, as Invite a Mac opens the share
  * sheet over it. The main window's store (`openSetupSheet`) is that window's
@@ -93,7 +94,7 @@ import type {
   SharedOwnerStatus,
   SharedSetup
 } from '@shared/ipc';
-import type { SharedFlavor, SharedLevel } from '@shared/shared-projects';
+import { SHARED_MACHINE_PREFIX, type SharedFlavor, type SharedLevel } from '@shared/shared-projects';
 import { gmuxBridge } from '../bridge';
 import { AgentIcon, Codicon } from '../icons';
 import { lazyDoor } from '../lazy/door';
@@ -188,6 +189,21 @@ export function joinOpenLabel(join: Pick<SharedJoin, 'flavor'>, setup: Pick<Shar
 }
 
 /**
+ * The setups after main pushed one (Phase 379.2's fix round). A row reads its
+ * setup by its own id, `share:<join id>`, as the page's read keys it, and main
+ * pushes a setup under the join's own id (`setupOf`, src/main/sharing/setup.ts),
+ * so a push is kept under the row's id; under main's id no row would see it, and
+ * `Set up` would not turn to `Open` while the page is open.
+ */
+export function withPushedSetup(
+  setups: Readonly<Record<string, SharedSetup>>,
+  setup: SharedSetup
+): Readonly<Record<string, SharedSetup>> {
+  const row = setup.joinId.startsWith(SHARED_MACHINE_PREFIX) ? setup.joinId : `${SHARED_MACHINE_PREFIX}${setup.joinId}`;
+  return { ...setups, [row]: setup };
+}
+
+/**
  * His shared folders, one group each, in the order main lists them (the Macs
  * first, then the invites). A folder with nothing joined and nothing open is
  * not shared, so it has no group.
@@ -227,7 +243,7 @@ export interface SharedProjectsViewProps {
   // ---- Phase 379. Each optional: a page with no Orchestrator share draws as Phase 378's. ----
   /** His Mac: the builder keys state of each Orchestrator folder, by folder. */
   keys?: Readonly<Record<string, SharedKeysState>>;
-  /** The second Mac: each Orchestrator join's setup, by join id. */
+  /** The second Mac: each Orchestrator join's setup, by its row's id (`share:<join id>`). */
   setups?: Readonly<Record<string, SharedSetup>>;
   /** One line a press answered with, by folder (his Mac) or by join id. */
   notes?: Readonly<Record<string, string>>;
@@ -647,8 +663,8 @@ export function SharedProjectsSection(): React.JSX.Element {
   }, [api, orchestratorFolderKey]);
 
   // The second Mac: each Orchestrator join's setup, from this Mac's own store,
-  // and every push of it, so `Set up` turns to `Open` when Start made the
-  // orchestrator.
+  // and every push of it, kept under the row's id, so `Set up` turns to `Open`
+  // when Start made the orchestrator.
   useEffect(() => {
     if (api === null || typeof api.setup !== 'function' || orchestratorJoins.length === 0) return;
     let alive = true;
@@ -663,7 +679,7 @@ export function SharedProjectsSection(): React.JSX.Element {
     const off =
       typeof api.onSetup === 'function'
         ? api.onSetup((setup) => {
-            if (alive) setSetups((s) => ({ ...s, [setup.joinId]: setup }));
+            if (alive) setSetups((s) => withPushedSetup(s, setup));
           })
         : () => undefined;
     return () => {
