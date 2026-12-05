@@ -8,7 +8,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ### Added
 
-- Share a project as an orchestrator: the Mac that joins brings the project's shared folder, clones its code and starts its own Claude Code orchestrator with one press, each Mac lists the other's sessions and who holds each phase, and a phase one Mac takes is refused on the other. Takes wait while your Mac is asleep ([`3efdc7a0`](https://github.com/gregce/tortie/commit/3efdc7a0)), ([`6433df41`](https://github.com/gregce/tortie/commit/6433df41))
+- Share a project as an orchestrator: the Mac that joins brings the project's shared folder, clones its code and starts its own Claude Code orchestrator with one press, each Mac lists the other's sessions and who holds each phase, and a phase one Mac takes is refused on the other. Takes wait while your Mac is asleep ([`3efdc7a0`](https://github.com/gregce/tortie/commit/3efdc7a0)), ([`6433df41`](https://github.com/gregce/tortie/commit/6433df41)), ([`b8f27f77`](https://github.com/gregce/tortie/commit/b8f27f77))
 - Send keys gives a Mac that joined as an orchestrator the builder keys you choose, sealed to that Mac, and you can read its Claude Code sessions from your own list and type into them once its owner allows it. A key you sent cannot be taken back ([`3efdc7a0`](https://github.com/gregce/tortie/commit/3efdc7a0))
 
 ### Changed
