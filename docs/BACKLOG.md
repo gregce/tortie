@@ -46194,6 +46194,42 @@ REMOTE ACCESS
 - A second group, or a label for the rows outside the group.
 - Renaming Phone or Remote Access.
 
+## Phase 380 — "for the sessions sharing feature, I would like to queue a phase to allow it to work across any of the supported agents that runstory offers, this is different than the orchestrator. the phone already supports this, so it should, too." — Shared Projects, Sessions: every agent Tortie runs, as the phone reaches them (operator, 2026-12-06) QUEUED 2026-12-06
+
+**Subject.** `feat(sharing): a Sessions share reaches every agent's sessions, as the phone does`
+
+**First body line.** `Phase 380: Sessions sharing reaches every agent, not Claude Code alone`
+
+**Semver.** Minor, one item under `## Unreleased`, Changed: a Sessions link now shows the other Mac every agent's sessions in the project, not Claude Code's alone. Not released without his word.
+
+**Tier 3.** It widens what another person's Mac reaches through the door on the public internet, and it moves a stored, hashed scope. The gates, a per-agent matrix over the shipping door (every launchable registry row, as stand-ins), two independent methods one of which is an attack, and the parent (0.121.0) measured.
+
+**Charter.** Phase 377 (build/p377/SPEC.md D1) held a scoped device to ONE agent, `POCKET_DEVICE_AGENT = 'claude'` in `src/main/pocket/device-scope.ts`, "never configurable", and Phase 378 built Sessions sharing on that scope, so a joined Mac sees and types into the project's Claude Code sessions only, and every share surface says `Claude Code sessions only`. A paired phone has no scope and reaches every session of every agent: the Screen and the keys work for any agent, and the press and the message (`src/main/reply/gate.ts`) for Claude Code and Codex. He asked for Sessions sharing to reach every agent the phone reaches. **Orchestrator is not in this phase**: it starts and coordinates Claude Code orchestrators (`src/main/sharing/setup.ts`, `keys-env.ts`, the way back) and stays Claude Code only.
+
+**The mechanism, as read from the tree (the spec settles each D-item first).**
+
+1. The scope's agent. `pocketDeviceScopeOf` accepts `agent` exactly `'claude'`, and `sessionInScope` compares `session.agent === scope.agent`. A Sessions scope gains a value meaning every agent (D-item: a new literal such as `'*'`, or the key's absence read as every agent); `sessionInScope` then holds the project folder and this Mac alone. The invite's `agent` (`src/main/pocket/invites.ts`), the fulfilment check (`pairing.ts` near `invite.agent !== POCKET_DEVICE_AGENT`) and the hash tuple carry it. An Orchestrator scope keeps `'claude'`.
+2. NO SILENT WIDENING. A share made before this phase keeps Claude Code alone; only a link made after it, by his press, reaches every agent (D-item: or a one-press widen on the Mac's row in Settings, Shared Projects, which is a new confirmation). A lowering stays a subtraction.
+3. Older readers. 0.119.0 to 0.121.0 drop a scope row whose `agent` is not `'claude'` whole, so a downgrade unpairs that Mac rather than widening it, which is never wider (D12); the spec measures it.
+4. The joiner. `src/main/sharing/sessions.ts` stamps every listed row `agent: 'claude'`, and `wayback-client.ts` does the same; each row takes the agent the owner's door names (`/v1/sessions` already carries it for the phone), held to the joining Mac's own registry ids, an unknown id drawn as a plain shell. The shared pane (`src/renderer/sharing/SharedPane.tsx`) draws any agent's screen as it draws Claude Code's; keys and paste are agent-agnostic on the door; the press and the message keep `reply/gate.ts`'s two agents.
+5. The words. `CLAUDE_ONLY`, `STEP_SESSIONS` and the Sessions mode line in `src/renderer/sharing/sharing-copy.ts` (the share sheet, the join sheet, Settings, Shared Projects and its 379.3 face) name every agent for a Sessions share and keep Claude Code for an Orchestrator one; the glyph line's mark follows.
+
+**The proof, run rather than read.**
+
+- A per-agent matrix through the shipping door: an owner with a session of every launchable registry row in the shared project (stand-ins under bare names, no vendor process, no token), a Sessions joiner listing, reading and typing into each, a session outside the project or on another machine reached by none; at 0.121.0 the same joiner sees Claude Code's alone.
+- Attack: hostile scopes and invites (an `agent` of another spelling, an Orchestrator scope claiming every agent, a Phase 378 scope replayed as every agent, a scope whose key is missing) refused whole; a pre-380 share still Claude Code alone after the upgrade, by the store's bytes and its hash.
+- A downgrade to 0.121.0 over a store holding an every-agent scope: that Mac unpaired, never wider.
+- Gates: `conformance:pocket` (DS1 to DS9, SP1 to SP10 and the PR rules move on purpose), `conformance:pocket:hostile`, `ablation:p313`, `gate:onlyadd` (no phone wire moves), `conformance:phonecopy`, `npm test`; `probe:p378` and `probe:p377` beside 0.121.0.
+
+**Menus.** None move.
+
+**What is NOT in this phase.**
+
+- Orchestrator for any agent but Claude Code.
+- A per-agent choice on the share sheet (every agent or Claude Code alone).
+- Any change to what a paired phone reaches or to a phone build.
+- Widening a share made before this phase without his press.
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47636,3 +47672,4 @@ cycle rather than only the evening it was written.
 - 2026-12-06, **PHASE 379.4 QUEUED — Settings: Phone joins Remote Access, and Diagnostics moves above it** (Tier 2), on his word before the release he asked for the same day ("move phone under the Remote Access Section ... and diganostics out", then "Above Remote Access").
 - 2026-12-06, **PHASE 379.4 LANDED, `5a820760` — Settings: Phone joins Remote Access, and Diagnostics moves above it** (Tier 2; one CHANGELOG item under Unreleased, Changed, linked). The rail is General through Architecture, then Diagnostics, then REMOTE ACCESS: Phone, Machines, Shared Projects, ending the rail; every page, id and arrow key unchanged. probe:p3782 beside 0.120.0 13 of 13; the verifier's 11 plants all red and its own layout model matched the probe's rectangles; approved with two stale comments fixed and R7's margin gap stated. npm test 1 failed, F15 (p379-folder), 2 of 7 at HEAD and 2 of 7 at 0.120.0 run alone, not this phase's. Next: 0.121.0, on his word ("can u release it so i can install it?").
 - 2026-12-06, **0.121.0 PUBLISHED AS LATEST** (`0f6df6bc`, tag `v0.121.0`, release run 47692496897 green first time, gates on the release commit green). It ships 379.3 (the empty Shared Projects page explains its two modes and starts a share) and 379.4 (Phone joins Remote Access, Diagnostics above it), on his word ("can u release it so i can install it?"). The skills pin held under a fresh install, packaged unsigned, before the tag; the draft checked: both sha512s equal latest-mac.yml, codesign strict, notarized and stapled (app and DMG), arm64, the `tortie` scheme declared. Notes set to the CHANGELOG entry after publishing (the draft had shipped the workflow placeholder for a minute). tortie.sh `2aa0c2e` (changelog), deployed; a fix to its Settings order table (`6ad3aa5`) waits on his go-ahead. No phone change; build 13 stays current.
+- 2026-12-06, **PHASE 380 QUEUED — Shared Projects, Sessions: every agent Tortie runs, as the phone reaches them** (Tier 3), on his word ("allow it to work across any of the supported agents ... different than the orchestrator"). Builds after 379.5 lands; Orchestrator stays Claude Code only.
