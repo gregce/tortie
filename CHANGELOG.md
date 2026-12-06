@@ -8,7 +8,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ### Fixed
 
-- Opening an invite link on the Mac that joins now shows the link in the Join sheet's Invite link box, with its secret hidden, so it no longer looks as if the link did not arrive
+- Opening an invite link on the Mac that joins now shows the link in the Join sheet's Invite link box, with its secret hidden, so it no longer looks as if the link did not arrive ([`b1ba9efa`](https://github.com/gregce/tortie/commit/b1ba9efa))
 
 ## 0.121.0 (2026-12-06)
 

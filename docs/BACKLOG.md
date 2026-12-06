@@ -46194,7 +46194,7 @@ REMOTE ACCESS
 - A second group, or a label for the rows outside the group.
 - Renaming Phone or Remote Access.
 
-## Phase 379.5 — "when i click on the link from the receiving mac, it opens the dialog but doesn't paste into the URL section, so that should be fixed" — Shared Projects: the join sheet's link field says a link arrived (operator, 2026-12-06) QUEUED 2026-12-06
+## Phase 379.5 — "when i click on the link from the receiving mac, it opens the dialog but doesn't paste into the URL section, so that should be fixed" — Shared Projects: the join sheet's link field says a link arrived (operator, 2026-12-06) QUEUED 2026-12-06, LANDED 2026-12-06 `b1ba9efa`
 
 **Subject.** `fix(sharing): the join sheet's link field says a link arrived`
 
@@ -47703,3 +47703,4 @@ cycle rather than only the evening it was written.
 - 2026-12-06, **0.121.0 PUBLISHED AS LATEST** (`0f6df6bc`, tag `v0.121.0`, release run 47692496897 green first time, gates on the release commit green). It ships 379.3 (the empty Shared Projects page explains its two modes and starts a share) and 379.4 (Phone joins Remote Access, Diagnostics above it), on his word ("can u release it so i can install it?"). The skills pin held under a fresh install, packaged unsigned, before the tag; the draft checked: both sha512s equal latest-mac.yml, codesign strict, notarized and stapled (app and DMG), arm64, the `tortie` scheme declared. Notes set to the CHANGELOG entry after publishing (the draft had shipped the workflow placeholder for a minute). tortie.sh `2aa0c2e` (changelog), deployed; a fix to its Settings order table (`6ad3aa5`) waits on his go-ahead. No phone change; build 13 stays current.
 - 2026-12-06, **PHASE 380 QUEUED — Shared Projects, Sessions: every agent Tortie runs, as the phone reaches them** (Tier 3), on his word ("allow it to work across any of the supported agents ... different than the orchestrator"). Builds after 379.5 lands; Orchestrator stays Claude Code only.
 - 2026-12-06, **PHASE 379.5 QUEUED — Shared Projects: the join sheet's link field says a link arrived** (Tier 2), on his report from testing 0.121.0 across two Macs ("it opens the dialog but doesn't paste into the URL section"); he chose "Masked link".
+- 2026-12-06, **PHASE 379.5 LANDED, `b1ba9efa` — Shared Projects: the join sheet's link field says a link arrived** (Tier 2; one CHANGELOG item under Unreleased, Fixed, linked). A clicked or pasted link fills the field with `tortie://join · secret hidden`, nothing of the link in the window. probe:p378 LK beside 0.121.0's code: the parent's empty field reproduced, HEAD's mark, 0 of 6 link parts in the DOM. Verify needs_work on one minor (the colour rule lost to `.input`), fixed and reverified live. Next: Phase 380, Sessions sharing for every agent.
