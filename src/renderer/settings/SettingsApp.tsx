@@ -18,6 +18,13 @@
  * list (`group`), drawn by the pure `railRuns` and `SettingsRail`, with no
  * state, no stored key and no section id of its own, so ↑↓ still walks the
  * sections in the drawn order and every `#id` lands where it did.
+ *
+ * PHASE 379.4 (his answers of 2026-12-06, "move phone under the Remote Access
+ * Section of the left sidebar in settings and diganostics out", then "Above
+ * Remote Access"): Phone is the group's first row, so Remote Access holds
+ * Phone, Machines and Shared Projects, and Diagnostics moves up under
+ * Architecture, so the group ends the rail and nothing below it reads as part
+ * of it. Every id and every page is unchanged.
  */
 
 import React, { useEffect, useState } from 'react';
@@ -138,16 +145,24 @@ export const SECTIONS: RailSection[] = [
   // the activity bar and the View menu, and the one thing this section
   // decides is who fills in that view's contract.
   { id: 'arch', label: 'Architecture', icon: { codicon: 'circuit-board' } },
-  // Phase 316.1 appended this one, under the same rule as the sections above,
-  // and before Diagnostics, which the test pins last. The `device-mobile`
+  // Phase 35 put Diagnostics in the middle and Phase 87 moved it to the end,
+  // because it is the section a person opens when something is wrong rather
+  // than when they are setting something up. Phase 379.4 moved it here, last
+  // of the rows in no group, at his word, because sitting under the Remote
+  // Access group it read as one of the group's rows. A new section in no group
+  // is appended before it; `__tests__/settings-sections.test.ts` holds it here.
+  { id: 'diagnostics', label: 'Diagnostics', icon: { codicon: 'output' } },
+  // Phase 316.1 appended this one, before Diagnostics, which was last then;
+  // since Phase 379.4 it is the Remote Access group's first row. The `device-mobile`
   // glyph, because the section is about the phone and nothing else in Tortie
   // draws that mark, so it cannot be read as pointing somewhere else. It is
   // the one section a menu row opens straight to: Tortie → Pair a Phone…
   // loads this window at `#phone` (`sectionFromHash` below).
-  { id: 'phone', label: 'Phone', icon: { codicon: 'device-mobile' } },
-  // PHASE 378.2: THE REMOTE ACCESS GROUP, directly under Phone, which keeps
-  // its own row outside it. Two rows, each a way another computer reaches
-  // this Mac's work or this Mac reaches another's, and each page unchanged.
+  { id: 'phone', label: 'Phone', icon: { codicon: 'device-mobile' }, group: 'remote-access' },
+  // PHASE 378.2: THE REMOTE ACCESS GROUP. Since Phase 379.4 Phone is its
+  // first row and the group ends the rail: three rows, each a way another
+  // device reaches this Mac's work or this Mac reaches another's, and each
+  // page unchanged.
   //
   // Phase 68 appended Machines (after Appearance until Phase 378.2 moved it
   // here). The `vm` glyph, not `server` and not `remote`. A machine here is
@@ -172,14 +187,6 @@ export const SECTIONS: RailSection[] = [
   // already goes to decide what an agent is and does. There is no rail row to
   // replace, no menu row and no chord: Settings never deep linked to a
   // section, so Agents is the only door and it is the one that opens.
-  // Phase 35 put this here for the reason SpecStory above gives, being that it
-  // was the newest section and the least often visited. Phase 87 moved it to
-  // the end and it now sits last on purpose. Diagnostics is the one section a
-  // person opens when something is wrong rather than when they are setting
-  // something up, so it belongs after the sections they came for.
-  // `__tests__/settings-sections.test.ts` holds it in last place, and a new
-  // section is appended before it rather than after it.
-  { id: 'diagnostics', label: 'Diagnostics', icon: { codicon: 'output' } }
 ];
 
 /**

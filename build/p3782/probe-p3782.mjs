@@ -12,10 +12,20 @@
  * asks for a native menu of the ones on this Mac, and opens the share sheet for
  * the one chosen. Measured in the real app, beside the parent, launch by launch.
  *
+ * PHASE 379.4 MOVED THE RAIL (his answers of 2026-12-06, "move phone under the
+ * Remote Access Section of the left sidebar in settings and diganostics out",
+ * then "Above Remote Access"): at HEAD the rail is General to Architecture,
+ * Diagnostics, then the Remote Access group holding Phone, Machines and Shared
+ * Projects, which ends the rail. RAIL grades each build against its own rail
+ * (0.120.0's D1 at the parent, still UNREADABLE when the parent is not that),
+ * and DL reads Phone's active row inside the group at HEAD. Every page, id and
+ * menu is unchanged, so every other arm holds HEAD to 0.120.0 as before.
+ *
  * THE PARENT IS 0.120.0 (`dbafe912`). Phase 378.2's own parent (9ed740f7) is
  * gone, so the arms that graded 378.2's change (RAIL, SH, DL) now hold HEAD
  * equal to 0.120.0, which draws that change already, and their parent guards
- * read "the parent is 0.120.0".
+ * read "the parent is 0.120.0". Since Phase 379.4 RAIL holds HEAD to its own
+ * rail and 0.120.0 only where HEAD did not move.
  *
  * FIVE LAUNCHES, ONE AT A TIME, each through build/electron-run.mjs's
  * `withElectron` on a profile of its own (`pa-`, `ha-`, `hb-`, `hc-`, `hd-`,
@@ -78,10 +88,14 @@
  * THE ARMS (build/p3782/SPEC.md §8, build/p3793/SPEC.md §8), each graded on
  * what the app drew, on main's own invoke record, on the stand-in's own log and
  * on the profile's own record file, never on a report:
- *   RAIL   pa, ha: the rail at 760 × 560 and 640 × 480 (set in main): the
- *          order, the one group and its label, every row whole, the gaps, ↑
- *          and ↓, at both builds, and HEAD's labels, glyphs, rows and group
- *          where 0.120.0 drew them
+ *   RAIL   pa, ha: the rail at 760 × 560 and 640 × 480 (set in main): each
+ *          build's order and its one group and label (0.120.0's at the
+ *          parent; Phase 379.4's at HEAD, Diagnostics above Remote Access,
+ *          which holds Phone, Machines and Shared Projects and ends the
+ *          rail), every row whole, the gaps, ↑ and ↓ (↓ from Shared
+ *          Projects wraps to General at HEAD), HEAD's labels and glyphs the
+ *          parent's, and its rows above the group and its rail's box where
+ *          0.120.0 drew them
  *   PAGES  pa, ha: every page but Shared Projects with the door off, every
  *          element's rectangle and word the parent's (what moved between two
  *          parent reads a second apart masked and printed); Shared Projects'
@@ -100,8 +114,9 @@
  *          empty face, which HEAD draws there
  *   FA     hd: Tailscale stopped under Turn on, then running, one return, the
  *          confirm block in the sheet, Cancel, nothing confirmed
- *   DL     pa, hb: Pair a Phone… lands on Phone, from Shared Projects too;
- *          Launch defaults; #machines and #shared-projects inside the group;
+ *   DL     pa, hb: Pair a Phone… lands on Phone, from Shared Projects too,
+ *          its active row inside the group at HEAD (Phase 379.4); Launch
+ *          defaults; #machines and #shared-projects inside the group;
  *          #remote-access moves nothing
  *   EF     pa, ha: the empty page at 760 and 1200 px, door off and on: the
  *          parent's ends at the glyph line or the connection; HEAD's title,
@@ -251,10 +266,22 @@ export const FACE_MODES = Object.freeze([
   { id: 'sessions', label: WORDS.sessions, line: WORDS.sessionsLine },
   { id: 'orchestrator', label: WORDS.orchestrator, line: WORDS.orchestratorLine }
 ]);
-/** D1 (378.2): the rail, in the order it is drawn, at HEAD and at 0.120.0 alike. */
+/** D1 (378.2): 0.120.0's rail, the parent's, in the order it is drawn: Phone above the group, Diagnostics last. */
 export const D1_ORDER = Object.freeze(['General', 'Agents', 'Keyboard', 'Launch defaults', 'SpecStory', 'Appearance', 'Catch Me Up', 'Architecture', 'Phone', 'Machines', 'Shared Projects', 'Diagnostics']);
-/** The group's rows, in order. */
+/** 0.120.0's group's rows, in order. */
 export const GROUPED = Object.freeze(['Machines', 'Shared Projects']);
+/**
+ * PHASE 379.4 (his answers of 2026-12-06, "move phone under the Remote Access Section of the left sidebar
+ * in settings and diganostics out", then "Above Remote Access"): HEAD's rail. Diagnostics is the last row
+ * in no group, directly above the group, and the group, Phone first, ends the rail.
+ */
+export const HEAD_ORDER = Object.freeze(['General', 'Agents', 'Keyboard', 'Launch defaults', 'SpecStory', 'Appearance', 'Catch Me Up', 'Architecture', 'Diagnostics', 'Phone', 'Machines', 'Shared Projects']);
+/** HEAD's group's rows, in order. */
+export const HEAD_GROUPED = Object.freeze(['Phone', 'Machines', 'Shared Projects']);
+/** The rows above the group's rows that HEAD draws where 0.120.0 drew them: General to Architecture. */
+export const ABOVE_MOVE = Object.freeze(HEAD_ORDER.slice(0, HEAD_ORDER.indexOf('Diagnostics')));
+/** Where ↓ from Shared Projects lands at HEAD: the rail's arrows wrap (`onNavKeyDown`), and Shared Projects is last. */
+export const HEAD_DOWN_FROM_SHARED = HEAD_ORDER[0];
 export const GROUP_ID = 'remote-access';
 /** The Settings window at its own frame, at its minimum and wide (EF), outside and inside (§0.1 item 1). */
 export const SIZES = Object.freeze({ own: { window: [760, 560], inner: [760, 532] }, min: { window: [640, 480], inner: [640, 452] }, wide: { window: [1200, 560], inner: [1200, 532] } });
@@ -658,18 +685,29 @@ export function comparePresent(p, h) {
 // that throws is a failed clause. UNREADABLE_WHEN is asked first.
 // ---------------------------------------------------------------------------
 
-/** Every RAIL clause is graded at BOTH builds since the rebase (build/p3793/SPEC.md §8): 0.120.0 draws D1 too. */
+/** Every RAIL clause is graded at BOTH builds since the rebase (build/p3793/SPEC.md §8), each against its own build's rail since Phase 379.4. */
 const railsAll = (r) => [r?.parent?.at760, r?.parent?.at640, r?.head?.at760, r?.head?.at640];
 const railKeysAll = (r) => [r?.parent, r?.head];
-/** HEAD's rows (by label) and its group where the parent drew them, at one size. Pure. */
+/** Each build's two rails with what that build must draw: 0.120.0's (D1) at the parent, Phase 379.4's at HEAD. */
+const railsByBuild = (r) => [
+  { x: r?.parent?.at760, order: D1_ORDER, grouped: GROUPED, above: 'Phone', head: false },
+  { x: r?.parent?.at640, order: D1_ORDER, grouped: GROUPED, above: 'Phone', head: false },
+  { x: r?.head?.at760, order: HEAD_ORDER, grouped: HEAD_GROUPED, above: 'Diagnostics', head: true },
+  { x: r?.head?.at640, order: HEAD_ORDER, grouped: HEAD_GROUPED, above: 'Diagnostics', head: true }
+];
+/**
+ * Phase 379.4: HEAD's rows ABOVE the group's (General to Architecture, by label) where the parent drew
+ * them, and the rail's own box the parent's, at one size. Diagnostics, Phone and the group moved on
+ * purpose and are held by the order, group and gap clauses instead. Pure.
+ */
 export function railPlacedAsParent(p, h) {
-  if (!p || !h || !Array.isArray(p.rows) || !Array.isArray(h.rows) || h.rows.length !== p.rows.length || h.groups.length !== p.groups.length) return false;
-  const rowsPlaced = h.rows.every((row) => {
-    const q = p.rows.find((x) => x.text === row.text);
-    return q !== undefined && sameRect(q.r, row.r) && q.group === row.group;
+  if (!p || !h || !Array.isArray(p.rows) || !Array.isArray(h.rows) || h.rows.length !== p.rows.length) return false;
+  const rowsPlaced = ABOVE_MOVE.every((name) => {
+    const q = p.rows.find((x) => x.text === name);
+    const row = h.rows.find((x) => x.text === name);
+    return q !== undefined && row !== undefined && sameRect(q.r, row.r) && q.group === row.group;
   });
-  const groupsPlaced = h.groups.every((g, i) => sameRect(g.r, p.groups[i].r) && sameRect(g.labelR, p.groups[i].labelR));
-  return rowsPlaced && groupsPlaced && near(p.nav?.w, h.nav?.w) && near(p.nav?.h, h.nav?.h);
+  return rowsPlaced && near(p.nav?.w, h.nav?.w) && near(p.nav?.h, h.nav?.h) && near(p.nav?.clientHeight, h.nav?.clientHeight);
 }
 /** The one door-on face, as the parent draws it: Mode on Sessions, the line, the Mac reached, Details, Make link to press. */
 export function doorOnFaceDrawn(on, { project, name }) {
@@ -690,22 +728,37 @@ const pageDiff = (r, id) => comparePage(r.parent[id].a, r.parent[id].b, r.head[i
 
 export const GRADERS = {
   RAIL: {
-    title: 'the rail: Remote Access holds Machines then Shared Projects under Phone, every row whole at both sizes, at both builds, and HEAD where 0.120.0 drew it',
+    title: "the rail: 0.120.0's at the parent; at HEAD (Phase 379.4) Diagnostics directly above Remote Access, which holds Phone, Machines and Shared Projects and ends the rail; every row whole at both sizes, and HEAD's rows above the group where 0.120.0 drew them",
     clauses: [
-      ['the twelve rows in the new order at both sizes, Phone directly above Machines and Diagnostics last', (r) => railsAll(r).every((x) => J(texts(x.rows)) === J(D1_ORDER))],
+      ["the twelve rows in each build's order at both sizes: Phone, Machines, Shared Projects, Diagnostics at 0.120.0; Diagnostics, Phone, Machines, Shared Projects at HEAD", (r) => railsByBuild(r).every(({ x, order }) => J(texts(x.rows)) === J(order))],
       ['exactly one group in the rail, labelled Remote Access by a label inside it', (r) => railsAll(r).every((x) => x.groups.length === 1 && x.roleGroups === 1 && x.groups[0].id === GROUP_ID && x.groups[0].role === 'group' && x.groups[0].label === WORDS.group && x.groups[0].labelInside === true)],
-      ['the group holds Machines then Shared Projects and no other row', (r) => railsAll(r).every((x) => J(x.groups[0]?.rows) === J(GROUPED) && J(x.rows.filter((row) => row.group !== null).map((row) => row.text)) === J(GROUPED) && x.rows.filter((row) => row.group !== null).every((row) => row.group === GROUP_ID))],
+      ["the group holds exactly its build's rows: Machines and Shared Projects at 0.120.0; Phone, Machines and Shared Projects at HEAD, Diagnostics in no group", (r) =>
+        railsByBuild(r).every(({ x, grouped }) => J(x.groups[0]?.rows) === J(grouped) && J(x.rows.filter((row) => row.group !== null).map((row) => row.text)) === J(grouped) && x.rows.filter((row) => row.group !== null).every((row) => row.group === GROUP_ID))],
       ['every row 32 px tall inside the rail, and nothing scrolls, at both sizes', (r) => railsAll(r).every((x) => x.rows.length === 12 && x.rows.every((row) => Math.abs(row.r.h - 32) <= 0.5 && row.r.y >= -0.5 && bottomOf(row.r) <= x.nav.h + 0.5) && x.nav.scrollHeight <= x.nav.clientHeight)],
-      ['the label at least 4 px under Phone, and Diagnostics at least 4 px under the group', (r) =>
-        railsAll(r).every((x) => {
+      ["the group's label at least 4 px under the row directly above it: Phone at 0.120.0, Diagnostics at HEAD", (r) =>
+        railsByBuild(r).every(({ x, above }) => {
           const g = x.groups[0];
-          const phone = rowNamed(x, 'Phone');
-          const diag = rowNamed(x, 'Diagnostics');
-          return g?.labelR !== null && g?.labelR !== undefined && phone !== undefined && diag !== undefined && g.labelR.y - bottomOf(phone.r) >= 3.5 && diag.r.y - bottomOf(g.r) >= 3.5;
+          const row = rowNamed(x, above);
+          return g?.labelR !== null && g?.labelR !== undefined && row !== undefined && g.labelR.y - bottomOf(row.r) >= 3.5;
+        })],
+      ['Diagnostics at least 4 px under the group at 0.120.0; at HEAD the group ends the rail, every row outside it above its label', (r) =>
+        railsByBuild(r).every(({ x, head }) => {
+          const g = x.groups[0];
+          if (g?.r === null || g?.r === undefined || g.labelR === null || g.labelR === undefined) return false;
+          if (!head) {
+            const diag = rowNamed(x, 'Diagnostics');
+            return diag !== undefined && diag.r.y - bottomOf(g.r) >= 3.5;
+          }
+          const lowest = Math.max(...x.rows.map((row) => bottomOf(row.r)));
+          return x.rows.filter((row) => row.group === null).every((row) => bottomOf(row.r) <= g.labelR.y + 0.5) && x.rows.filter((row) => row.group !== null).some((row) => near(bottomOf(row.r), lowest)) && bottomOf(g.r) >= lowest - 0.5;
         })],
       ["the twelve labels and glyphs are the parent's", (r) => J(labelGlyphs(r.head.at760.rows)) === J(labelGlyphs(r.parent.at760.rows)) && J(labelGlyphs(r.head.at640.rows)) === J(labelGlyphs(r.parent.at640.rows))],
-      ['↑ from Machines lands on Phone, and ↓ from Shared Projects on Diagnostics', (r) => railKeysAll(r).every((x) => x.up?.before === 'Machines' && x.up?.after === 'Phone' && x.down?.before === 'Shared Projects' && x.down?.after === 'Diagnostics')],
-      ["HEAD's rows and group where 0.120.0 drew them, at both sizes", (r) => railPlacedAsParent(r.parent.at760, r.head.at760) && railPlacedAsParent(r.parent.at640, r.head.at640)]
+      ['↑ from Machines lands on Phone at both builds; ↓ from Shared Projects on Diagnostics at 0.120.0, and on General at HEAD, where the rail wraps', (r) =>
+        [
+          [r?.parent, 'Diagnostics'],
+          [r?.head, HEAD_DOWN_FROM_SHARED]
+        ].every(([x, down]) => x?.up?.before === 'Machines' && x?.up?.after === 'Phone' && x?.down?.before === 'Shared Projects' && x?.down?.after === down)],
+      ["HEAD's rows above the group (General to Architecture) where 0.120.0 drew them, and the rail's own box the parent's, at both sizes", (r) => railPlacedAsParent(r.parent.at760, r.head.at760) && railPlacedAsParent(r.parent.at640, r.head.at640)]
     ]
   },
   PAGES: {
@@ -815,9 +868,10 @@ export const GRADERS = {
     ]
   },
   DL: {
-    title: 'the links land where they did: Pair a Phone… on Phone, Launch defaults, the grouped pages inside the group, #remote-access nowhere',
+    title: 'the links land where they did: Pair a Phone… on Phone (inside the group since Phase 379.4), Launch defaults, the grouped pages inside the group, #remote-access nowhere',
     clauses: [
       ['Pair a Phone… opens Settings at Phone, its row active', (r) => r.head.pair1.hash === '#phone' && r.head.pair1.section === 'Phone' && r.head.pair1.active === 'Phone' && r.head.pair1.current === 'page'],
+      ["Phase 379.4: Phone's active row is inside the group at HEAD, as it was outside it at 0.120.0", (r) => r.head.pair1.group === GROUP_ID && r.head.pair2.group === GROUP_ID && r.parent.pair1.group === null],
       ['from Shared Projects, Pair a Phone… lands on Phone again', (r) => r.head.sharedBefore.section === SHARED_SECTION && r.head.pair2.hash === '#phone' && r.head.pair2.section === 'Phone' && r.head.pair2.active === 'Phone'],
       ["openSettings('launch-defaults') opens Launch defaults", (r) => r.head.launch.hash === '#launch-defaults' && r.head.launch.section === 'Launch defaults' && r.head.launch.active === 'Launch defaults'],
       ['#machines and #shared-projects open their pages, the active row inside the group', (r) => r.head.machines.section === 'Machines' && r.head.machines.active === 'Machines' && r.head.machines.group === GROUP_ID && r.head.shared.section === SHARED_SECTION && r.head.shared.active === 'Shared Projects' && r.head.shared.group === GROUP_ID],
@@ -1266,6 +1320,10 @@ async function graderSelfTest() {
     say(J(trimmedArgs(['/p1', { '<undefined>': true }])) === J(['/p1']) && J(trimmedArgs(['/p1', 'orchestrator'])) === J(['/p1', 'orchestrator']) && J(trimmedArgs([{ on: true }])) === J([{ on: true }]), "trimmedArgs drops the preload's trailing undefined and keeps a real second argument");
     say(historyHeld({ before: 'a', after: 'a', quiet: null }) === 'unmoved' && historyHeld({ before: 'a', after: 'b', quiet: { again: 'c' } }) === 'his terminal' && historyHeld({ before: 'a', after: 'b', quiet: { again: 'b' } }) === 'held' && historyHeld({ before: 'a', after: 'b', quiet: null }) === 'unread', 'historyHeld: unmoved, his terminal, held and unread');
     say(D1_ORDER.length === 12 && new Set(D1_ORDER).size === 12 && D1_ORDER.indexOf('Machines') === D1_ORDER.indexOf('Phone') + 1 && D1_ORDER.indexOf('Shared Projects') === D1_ORDER.indexOf('Machines') + 1 && D1_ORDER.at(-1) === 'Diagnostics', "D1's order: twelve rows, Machines then Shared Projects right after Phone, Diagnostics last");
+    say(
+      HEAD_ORDER.length === 12 && J([...HEAD_ORDER].sort()) === J([...D1_ORDER].sort()) && J(HEAD_ORDER.slice(-3)) === J(HEAD_GROUPED) && HEAD_ORDER[HEAD_ORDER.length - 4] === 'Diagnostics' && J(ABOVE_MOVE) === J(D1_ORDER.slice(0, 8)) && HEAD_DOWN_FROM_SHARED === 'General',
+      "Phase 379.4's order: the same twelve rows, Diagnostics directly above Phone, Machines and Shared Projects, which end the rail; the eight rows above them 0.120.0's; ↓ from the last row wraps to General"
+    );
     say(shareTitle(PROJECT) === 'Share p1' && WORDS.same.split(/\s+/).length === 6, "the share title and the one sentence's six words");
     // PHASE 379.3's own readers (build/p3793/SPEC.md §5, D7, D8, §0.1 item 4).
     const counts = [WORDS.emptyLead, `${WORDS.sessions} ${WORDS.sessionsLine}`, `${WORDS.orchestrator} ${WORDS.orchestratorLine}`, WORDS.shareAProject, WORDS.emptyFoot].map((s) => s.split(/\s+/).length);

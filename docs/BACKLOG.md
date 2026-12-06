@@ -46157,6 +46157,43 @@ Got a link from someone? Click it on this Mac and Tortie opens it.
 - The re-join cure and C4, which still wait on him.
 - The tortie.sh page and its screenshots, which change only with a release.
 
+## Phase 379.4 — "I think we should move phone under the Remote Access Section of the left sidebar in settings and diganostics out" — Settings: Phone joins Remote Access, and Diagnostics moves above it (operator, 2026-12-06) QUEUED 2026-12-06
+
+**Subject.** `feat(settings): Phone joins Remote Access, and Diagnostics moves above the group`
+
+**First body line.** `Phase 379.4: the Settings rail groups Phone with Machines and Shared Projects`
+
+**Semver.** Minor, one Changed item under `## Unreleased`. The link is added by the follow-up. It rides the release he asked for the same day.
+
+**Tier 2.** A rendered surface with no new state: twelve rail rows in a new order, every page and every id unchanged. He asked for it, so the parent is measured: the gates, one app run beside 0.120.0, and one independent method.
+
+**Charter.** Phase 378.2 drew one labelled group, Remote Access, holding Machines then Shared Projects directly under Phone, which kept its own row (his answer of 2026-12-02, "I want to keep Phone but we should use Remote Access for Shared Projects and Machines to bucket them"), and left Diagnostics last, directly under the group, where it reads as one of the group's rows. On 2026-12-06 he asked to move Phone into the group and Diagnostics out, and chose "Above Remote Access" for Diagnostics:
+
+```
+General · Agents · Keyboard · Launch defaults · SpecStory · Appearance · Catch Me Up · Architecture · Diagnostics
+REMOTE ACCESS
+  Phone
+  Machines
+  Shared Projects
+```
+
+**The mechanism.** `SECTIONS` in `src/renderer/settings/SettingsApp.tsx`: Phone gains `group: 'remote-access'`, and Diagnostics moves to directly after Architecture, so `railRuns` draws two runs, nine rows in no group ending with Diagnostics, then the group, which ends the rail. `SettingsRail`, `railRuns`, `RAIL_GROUPS`, the stylesheet and every page are untouched. ↑↓ walks `SECTIONS` in drawn order as before; every `#id` lands where it did, `#phone` (Tortie → Pair a Phone…) among them, and `#remote-access` nowhere. The rail's height is unchanged (448 px against the 452 px a 640 × 480 window holds): one row leaves the runs outside the group and one joins it.
+
+**The proof, run rather than read.**
+
+- `src/renderer/settings/__tests__/settings-sections.test.ts`: R1 the order, R2 the two runs, R3 Phone the group's first row, R4 Diagnostics in no group directly above it and the group ending the rail, R5 the drawn group holding exactly Phone, Machines and Shared Projects, R7 the height.
+- `probe:p3782` beside 0.120.0 (`dbafe912`): its RAIL arm graded per build, the parent's 0.120.0 rail and HEAD's new one at 760 × 560 and 640 × 480, the rows above the group where the parent drew them, ↑ from Machines on Phone; DL's links landing where they did with Phone's row inside the group; every other arm as Phase 379.3 left it.
+- One independent method by the verifier.
+- Gates: `typecheck`, `build`, `npm test`, `conformance:machines` (it reads every file under `src/renderer/settings/`).
+
+**Menus.** No menu row moves; Tortie → Pair a Phone… still opens Settings at Phone.
+
+**What is NOT in this phase.**
+
+- Any change to a page, the Phone section, Machines, Shared Projects, the door or the phone.
+- A second group, or a label for the rows outside the group.
+- Renaming Phone or Remote Access.
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47596,3 +47633,4 @@ cycle rather than only the evening it was written.
 - 2026-12-04, **0.120.0 PUBLISHED AS LATEST** (`577edfc1`, tag `v0.120.0`, release run 47457195164 on its second attempt: the first stopped in npm test on `harvest-claim-race.test.ts` T1, a 15 s timeout on the runner, before any draft). It ships Orchestrator (379, 379.1, 379.2) and the Remote Access group (378.2). The draft was checked before publishing: both sha512s equal `latest-mac.yml`'s; the app inside the DMG is accepted as Notarized Developer ID and stapled, and the DMG's ticket is stapled; `codesign --deep --strict` is clean; it is arm64, declares the `tortie` scheme, reads 0.120.0 and carries the skills CLI 1.5.22. The public feed and the stable download serve 0.120.0. tortie.sh: the Shared projects page and the pages that name Remote Access (`73a72d5`) and the changelog refresh (`128e3fe`), both live; his tortiedotsh checkout untouched. No phone change. Next: he tries Orchestrator with a second person. Waiting on him: the re-join cure, C4, and builder key names before G9's first real use.
 - 2026-12-06, **PHASE 379.3 QUEUED — Shared Projects: the page explains itself and starts a share when nothing is shared** (Tier 2), on his report that Settings, Shared Projects showed only its title and `Claude Code sessions only` on 0.120.0 with nothing shared; he chose the face ("Modes + start"). Not released without his word.
 - 2026-12-06, **PHASE 379.3 LANDED, `f725c049` — Shared Projects: the page explains itself and starts a share when nothing is shared** (Tier 2; `wf_a39164c3-ae7`; one CHANGELOG item under Unreleased, Changed, linked). With nothing shared or joined, Settings, Shared Projects now draws his face: the lead, the Sessions and Orchestrator rows, Share a Project… (a native menu of this Mac's open, unjoined projects, read only at the press, opening the share sheet) and the foot; with a share, invite or join on the page it is 0.120.0's byte for byte. Verifier approved with four nits stated in the commit body; probe:p3782 beside 0.120.0 13 of 13; battery green but one timing flake in `guarded.test.ts` (10 of 10 three times alone). Two system-wide ENFILE overflows on his Mac during the build (11:35, which logged his session out, and 11:56), cause not found, nothing of ours running at the first. Not released without his word.
+- 2026-12-06, **PHASE 379.4 QUEUED — Settings: Phone joins Remote Access, and Diagnostics moves above it** (Tier 2), on his word before the release he asked for the same day ("move phone under the Remote Access Section ... and diganostics out", then "Above Remote Access").

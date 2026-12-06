@@ -33,9 +33,10 @@
   flex-shrink: 0;
 }
 
-/* One labelled group of rows (Phase 378.2): Remote Access, holding Machines
-   and Shared Projects. Its margin sets it 6px off the rows around it (the
-   rail's 2px gap and 4px), against 2px between rows. */
+/* One labelled group of rows (Phase 378.2): Remote Access, holding Phone,
+   Machines and Shared Projects since Phase 379.4, and ending the rail. Its
+   margin sets it 6px off Diagnostics above it (the rail's 2px gap and 4px),
+   against 2px between rows. */
 .set-nav-group {
   display: flex;
   flex-direction: column;

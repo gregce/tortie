@@ -27,6 +27,13 @@
  * height (R7) from settings.css and the tokens, so a rail that no longer fits
  * the Settings window at its minimum, or that would squeeze its rows rather
  * than scroll, is red here before any app run.
+ *
+ * PHASE 379.4 (his answers of 2026-12-06, "move phone under the Remote Access
+ * Section of the left sidebar in settings and diganostics out", then "Above
+ * Remote Access"): Phone is the group's first row and Diagnostics sits directly
+ * above the group, last of the rows in no group, so the group ends the rail.
+ * Diagnostics is no longer the rail's last row; it is held as the last row
+ * outside the group instead.
  */
 
 import { readFileSync } from 'node:fs';
@@ -43,8 +50,11 @@ const ids = SECTIONS.map((s) => s.id);
 const noop = (): void => undefined;
 
 describe('the Settings rail', () => {
-  it('ends with Diagnostics', () => {
-    expect(ids[ids.length - 1]).toBe('diagnostics');
+  it('ends with the Remote Access group, Diagnostics directly above it', () => {
+    expect(ids[ids.length - 1]).toBe('shared-projects');
+    const outside = SECTIONS.filter((s) => s.group === undefined).map((s) => s.id);
+    expect(outside[outside.length - 1]).toBe('diagnostics');
+    expect(ids[ids.indexOf('diagnostics') + 1]).toBe('phone');
   });
 
   it('carries Diagnostics exactly once', () => {
@@ -58,8 +68,9 @@ describe('the Settings rail', () => {
   });
 
   it('R1: draws the twelve sections in this order', () => {
-    // A new section is appended BEFORE diagnostics. Change this list in the
-    // same commit that changes the rail, and keep diagnostics last.
+    // A new section in no group is appended BEFORE diagnostics. Change this
+    // list in the same commit that changes the rail, and keep diagnostics the
+    // last row outside the group (Phase 379.4).
     expect(ids).toEqual([
       'general',
       'agents',
@@ -73,32 +84,34 @@ describe('the Settings rail', () => {
       'project-line',
       // Phase 158 appended this one before diagnostics.
       'arch',
-      // Phase 316.1 appended this one before diagnostics.
+      // Phase 87 put diagnostics last; Phase 379.4 moved it here, directly
+      // above the Remote Access group. Phase 181 appended a `usage` section
+      // before it and Phase 181.1 removed it the next day: the meters are a
+      // group inside Agents now, and no rail row, menu row or chord names a
+      // Usage page any more.
+      'diagnostics',
+      // Phase 316.1 appended Phone; since Phase 379.4 it is the Remote Access
+      // group's first row.
       'phone',
-      // Phase 378.2: the Remote Access group, directly under Phone.
+      // Phase 378.2: the group's second row.
       'machines',
-      // Phase 378 appended this one before diagnostics, after Phone; since
-      // Phase 378.2 it is the group's second row.
-      'shared-projects',
-      // Phase 181 appended a `usage` section here. Phase 181.1 removed it the
-      // next day: the meters are a group inside Agents now, and no rail row,
-      // menu row or chord names a Usage page any more.
-      'diagnostics'
+      // Phase 378 appended this one after Phone; since Phase 378.2 it is the
+      // group's last row, and since Phase 379.4 the rail's.
+      'shared-projects'
     ]);
     expect(ids.filter((id) => id === 'diagnostics')).toHaveLength(1);
     expect(ids).not.toContain('usage');
   });
 
-  // S4: Phase 378's page, after Phone and before Diagnostics, named as its
-  // menus name it and wearing a glyph no other rail row wears. MOVED BY PHASE
-  // 378.2 (D1): Machines now sits between Phone and Shared Projects, in the
-  // group, so Shared Projects is the group's second row, still directly
-  // before Diagnostics.
-  it('S4: puts Shared Projects after Phone, second in the group, with Diagnostics still last', () => {
+  // S4: Phase 378's page, after Phone, named as its menus name it and wearing
+  // a glyph no other rail row wears. MOVED BY PHASE 378.2 (D1): Machines sits
+  // between Phone and Shared Projects, in the group. MOVED BY PHASE 379.4:
+  // Diagnostics is above the group, so Shared Projects ends the rail.
+  it('S4: puts Shared Projects after Phone and Machines, last in the group and the rail', () => {
     const at = ids.indexOf('shared-projects');
     expect(at).toBe(ids.indexOf('phone') + 2);
     expect(ids[at - 1]).toBe('machines');
-    expect(ids[at + 1]).toBe('diagnostics');
+    expect(ids[at + 1]).toBeUndefined();
     const row = SECTIONS[at];
     expect(row?.label).toBe('Shared Projects');
     expect(row?.icon).toEqual({ codicon: 'organization' });
@@ -111,31 +124,33 @@ describe('the Settings rail', () => {
 describe('the Settings rail’s one group', () => {
   const byId = new Map(SECTIONS.map((s) => [s.id, s]));
 
-  it('R2: the rail is three runs, nine rows in no group, Remote Access holding Machines then Shared Projects, then Diagnostics', () => {
+  it('R2: the rail is two runs, nine rows in no group ending with Diagnostics, then Remote Access holding Phone, Machines and Shared Projects', () => {
     const runs = railRuns(SECTIONS);
     expect(runs.map((run) => [run.group, run.sections.map((s) => s.id)])).toEqual([
-      [null, ['general', 'agents', 'keyboard', 'launch-defaults', 'specstory', 'appearance', 'project-line', 'arch', 'phone']],
-      ['remote-access', ['machines', 'shared-projects']],
-      [null, ['diagnostics']]
+      [null, ['general', 'agents', 'keyboard', 'launch-defaults', 'specstory', 'appearance', 'project-line', 'arch', 'diagnostics']],
+      ['remote-access', ['phone', 'machines', 'shared-projects']]
     ]);
     expect(RAIL_GROUPS['remote-access']).toBe('Remote Access');
     expect(Object.keys(RAIL_GROUPS)).toEqual(['remote-access']);
-    // Only the two rows wear the group.
-    expect(SECTIONS.filter((s) => s.group !== undefined).map((s) => s.id)).toEqual(['machines', 'shared-projects']);
+    // Only the three rows wear the group.
+    expect(SECTIONS.filter((s) => s.group !== undefined).map((s) => s.id)).toEqual(['phone', 'machines', 'shared-projects']);
   });
 
-  it('R3: Phone keeps its own row, outside the group and directly above it', () => {
-    expect(byId.get('phone')?.group).toBeUndefined();
+  it('R3: Phone is the group’s first row (Phase 379.4)', () => {
+    expect(byId.get('phone')?.group).toBe('remote-access');
     const first = SECTIONS.findIndex((s) => s.group === 'remote-access');
-    expect(SECTIONS[first - 1]?.id).toBe('phone');
+    expect(SECTIONS[first]?.id).toBe('phone');
   });
 
-  it('R4: Diagnostics is in no group, so the group does not run to the rail’s end', () => {
+  it('R4: Diagnostics is in no group and directly above it, and the group ends the rail (Phase 379.4)', () => {
     expect(byId.get('diagnostics')?.group).toBeUndefined();
-    expect(SECTIONS[SECTIONS.length - 1]?.group).toBeUndefined();
+    const first = SECTIONS.findIndex((s) => s.group === 'remote-access');
+    expect(SECTIONS[first - 1]?.id).toBe('diagnostics');
+    expect(SECTIONS[SECTIONS.length - 1]?.group).toBe('remote-access');
+    expect(SECTIONS.slice(first).every((s) => s.group === 'remote-access')).toBe(true);
   });
 
-  it('R5: the drawn rail holds exactly one labelled group, Remote Access, around exactly Machines then Shared Projects', () => {
+  it('R5: the drawn rail holds exactly one labelled group, Remote Access, around exactly Phone, Machines then Shared Projects', () => {
     const html = renderToStaticMarkup(createElement(SettingsRail, { sections: SECTIONS, active: 'machines', onSelect: noop, onKeyDown: noop }));
     /** Each button's words, its marks' markup taken out. */
     const buttonLabels = (fragment: string): string[] =>
@@ -148,7 +163,7 @@ describe('the Settings rail’s one group', () => {
     // The group's element, to its own end: its label and exactly two buttons.
     const start = open?.index ?? -1;
     const groupHtml = html.slice(start, html.indexOf('</button></div>', start) + '</button></div>'.length);
-    expect(buttonLabels(groupHtml)).toEqual(['Machines', 'Shared Projects']);
+    expect(buttonLabels(groupHtml)).toEqual(['Phone', 'Machines', 'Shared Projects']);
     // Every other row is outside it, each once, in the list's order.
     const outside = html.slice(0, start) + html.slice(start + groupHtml.length);
     expect(buttonLabels(outside)).toEqual(SECTIONS.filter((s) => s.group === undefined).map((s) => s.label));
@@ -208,7 +223,7 @@ describe('the Settings rail’s room', () => {
     expect(height).toBe(448);
     // The window's inner height at its 640x480 minimum: 480 less the 28px title bar.
     expect(height).toBeLessThanOrEqual(480 - 28);
-    // The label sits gap + margin under Phone, and Diagnostics as far under the group.
+    // The label sits gap + margin under Diagnostics, the row above the group (Phase 379.4).
     expect(gap + groupMargin).toBe(6);
     expect(px(label['line-height'])).toBe(px(label['height']));
     expect(label['text-transform']).toBe('uppercase');

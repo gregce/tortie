@@ -1,6 +1,6 @@
 {
- "about": "probe:p3782 grader fixtures (build/p3782/probe-p3782.mjs --grader-self-test): one honest reading per arm, model readings from build/p3782/SPEC.md (§0.1's parent shapes, D2's rail, §5's words), rebased onto 0.120.0 by build/p3793/SPEC.md D12, and EF, EM, ES and EP from build/p3793/SPEC.md §5 and §8; broken readings each red on the clause it names alone, readings that must still pass, and readings missing what an arm needs, which read UNREADABLE. Every path, name and number is made up.",
- "readings": 253,
+ "about": "probe:p3782 grader fixtures (build/p3782/probe-p3782.mjs --grader-self-test): one honest reading per arm, model readings from build/p3782/SPEC.md (§0.1's parent shapes, D2's rail, §5's words), rebased onto 0.120.0 by build/p3793/SPEC.md D12, and EF, EM, ES and EP from build/p3793/SPEC.md §5 and §8; broken readings each red on the clause it names alone, readings that must still pass, and readings missing what an arm needs, which read UNREADABLE. Every path, name and number is made up. Phase 379.4 (his answers of 2026-12-06): HEAD's RAIL reading is his new rail, Diagnostics above Remote Access, which holds Phone, Machines and Shared Projects and ends the rail; the parent's stays 0.120.0's.",
+ "readings": 261,
  "honest": {
   "RAIL": {
    "parent": {
@@ -527,8 +527,8 @@
        "group": null
       },
       {
-       "text": "Phone",
-       "icon": "device-mobile",
+       "text": "Diagnostics",
+       "icon": "output",
        "r": {
         "x": 8,
         "y": 280,
@@ -540,11 +540,24 @@
        "group": null
       },
       {
+       "text": "Phone",
+       "icon": "device-mobile",
+       "r": {
+        "x": 8,
+        "y": 336,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": "remote-access"
+      },
+      {
        "text": "Machines",
        "icon": "vm",
        "r": {
         "x": 8,
-        "y": 336,
+        "y": 370,
         "w": 183,
         "h": 32
        },
@@ -557,26 +570,13 @@
        "icon": "organization",
        "r": {
         "x": 8,
-        "y": 370,
+        "y": 404,
         "w": 183,
         "h": 32
        },
        "active": false,
        "current": null,
        "group": "remote-access"
-      },
-      {
-       "text": "Diagnostics",
-       "icon": "output",
-       "r": {
-        "x": 8,
-        "y": 408,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": null
       }
      ],
      "groups": [
@@ -596,9 +596,10 @@
         "x": 8,
         "y": 318,
         "w": 183,
-        "h": 84
+        "h": 118
        },
        "rows": [
+        "Phone",
         "Machines",
         "Shared Projects"
        ]
@@ -723,8 +724,8 @@
        "group": null
       },
       {
-       "text": "Phone",
-       "icon": "device-mobile",
+       "text": "Diagnostics",
+       "icon": "output",
        "r": {
         "x": 8,
         "y": 280,
@@ -736,11 +737,24 @@
        "group": null
       },
       {
+       "text": "Phone",
+       "icon": "device-mobile",
+       "r": {
+        "x": 8,
+        "y": 336,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": "remote-access"
+      },
+      {
        "text": "Machines",
        "icon": "vm",
        "r": {
         "x": 8,
-        "y": 336,
+        "y": 370,
         "w": 183,
         "h": 32
        },
@@ -753,26 +767,13 @@
        "icon": "organization",
        "r": {
         "x": 8,
-        "y": 370,
+        "y": 404,
         "w": 183,
         "h": 32
        },
        "active": false,
        "current": null,
        "group": "remote-access"
-      },
-      {
-       "text": "Diagnostics",
-       "icon": "output",
-       "r": {
-        "x": 8,
-        "y": 408,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": null
       }
      ],
      "groups": [
@@ -792,9 +793,10 @@
         "x": 8,
         "y": 318,
         "w": 183,
-        "h": 84
+        "h": 118
        },
        "rows": [
+        "Phone",
         "Machines",
         "Shared Projects"
        ]
@@ -812,7 +814,7 @@
      "from": "Shared Projects",
      "focused": true,
      "before": "Shared Projects",
-     "after": "Diagnostics"
+     "after": "General"
     }
    },
    "stopped": []
@@ -5987,7 +5989,7 @@
      "section": "Phone",
      "active": "Phone",
      "current": "page",
-     "group": null
+     "group": "remote-access"
     },
     "sharedBefore": {
      "hash": "#shared-projects",
@@ -6001,7 +6003,7 @@
      "section": "Phone",
      "active": "Phone",
      "current": "page",
-     "group": null
+     "group": "remote-access"
     },
     "launch": {
      "hash": "#launch-defaults",
@@ -7434,7 +7436,7 @@
    "name": "two rows swapped at 760",
    "expect": "fail",
    "mustFail": [
-    "the twelve rows in the new order at both sizes, Phone directly above Machines and Diagnostics last"
+    "the twelve rows in each build's order at both sizes: Phone, Machines, Shared Projects, Diagnostics at 0.120.0; Diagnostics, Phone, Machines, Shared Projects at HEAD"
    ],
    "ops": [
     {
@@ -7452,172 +7454,18 @@
   },
   {
    "arm": "RAIL",
-   "name": "Machines left in the parent's place at 640",
+   "name": "HEAD at 640 draws 0.120.0's rail (Phone above the group, Diagnostics last)",
    "expect": "fail",
    "mustFail": [
-    "the twelve rows in the new order at both sizes, Phone directly above Machines and Diagnostics last"
+    "the twelve rows in each build's order at both sizes: Phone, Machines, Shared Projects, Diagnostics at 0.120.0; Diagnostics, Phone, Machines, Shared Projects at HEAD",
+    "the group holds exactly its build's rows: Machines and Shared Projects at 0.120.0; Phone, Machines and Shared Projects at HEAD, Diagnostics in no group",
+    "the group's label at least 4 px under the row directly above it: Phone at 0.120.0, Diagnostics at HEAD",
+    "Diagnostics at least 4 px under the group at 0.120.0; at HEAD the group ends the rail, every row outside it above its label"
    ],
    "ops": [
     {
-     "set": "head.at640.rows",
-     "value": [
-      {
-       "text": "General",
-       "icon": "settings-gear",
-       "r": {
-        "x": 8,
-        "y": 8,
-        "w": 183,
-        "h": 32
-       },
-       "active": true,
-       "current": "page",
-       "group": null
-      },
-      {
-       "text": "Agents",
-       "icon": "hubot",
-       "r": {
-        "x": 8,
-        "y": 42,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": null
-      },
-      {
-       "text": "Keyboard",
-       "icon": "keyboard",
-       "r": {
-        "x": 8,
-        "y": 76,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": null
-      },
-      {
-       "text": "Launch defaults",
-       "icon": "rocket",
-       "r": {
-        "x": 8,
-        "y": 110,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": null
-      },
-      {
-       "text": "SpecStory",
-       "icon": "svg:1460",
-       "r": {
-        "x": 8,
-        "y": 144,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": null
-      },
-      {
-       "text": "Appearance",
-       "icon": "symbol-color",
-       "r": {
-        "x": 8,
-        "y": 178,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": null
-      },
-      {
-       "text": "Machines",
-       "icon": "vm",
-       "r": {
-        "x": 8,
-        "y": 336,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": "remote-access"
-      },
-      {
-       "text": "Catch Me Up",
-       "icon": "comment",
-       "r": {
-        "x": 8,
-        "y": 212,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": null
-      },
-      {
-       "text": "Architecture",
-       "icon": "circuit-board",
-       "r": {
-        "x": 8,
-        "y": 246,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": null
-      },
-      {
-       "text": "Phone",
-       "icon": "device-mobile",
-       "r": {
-        "x": 8,
-        "y": 280,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": null
-      },
-      {
-       "text": "Shared Projects",
-       "icon": "organization",
-       "r": {
-        "x": 8,
-        "y": 370,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": "remote-access"
-      },
-      {
-       "text": "Diagnostics",
-       "icon": "output",
-       "r": {
-        "x": 8,
-        "y": 408,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": null
-      }
-     ]
+     "copy": "parent.at640",
+     "to": "head.at640"
     }
    ]
   },
@@ -7640,8 +7488,7 @@
    "name": "a second group drawn",
    "expect": "fail",
    "mustFail": [
-    "exactly one group in the rail, labelled Remote Access by a label inside it",
-    "HEAD's rows and group where 0.120.0 drew them, at both sizes"
+    "exactly one group in the rail, labelled Remote Access by a label inside it"
    ],
    "ops": [
     {
@@ -7662,9 +7509,10 @@
        "x": 8,
        "y": 318,
        "w": 183,
-       "h": 84
+       "h": 118
       },
       "rows": [
+       "Phone",
        "Machines",
        "Shared Projects"
       ]
@@ -7695,17 +7543,19 @@
    "name": "Shared Projects drawn outside the group, at both builds",
    "expect": "fail",
    "mustFail": [
-    "the group holds Machines then Shared Projects and no other row"
+    "the group holds exactly its build's rows: Machines and Shared Projects at 0.120.0; Phone, Machines and Shared Projects at HEAD, Diagnostics in no group",
+    "Diagnostics at least 4 px under the group at 0.120.0; at HEAD the group ends the rail, every row outside it above its label"
    ],
    "ops": [
     {
      "set": "head.at760.groups.0.rows",
      "value": [
+      "Phone",
       "Machines"
      ]
     },
     {
-     "set": "head.at760.rows.10.group",
+     "set": "head.at760.rows.11.group",
      "value": null
     },
     {
@@ -7722,16 +7572,12 @@
   },
   {
    "arm": "RAIL",
-   "name": "Phone drawn inside the group, at both builds",
+   "name": "Phone drawn inside the group at the parent",
    "expect": "fail",
    "mustFail": [
-    "the group holds Machines then Shared Projects and no other row"
+    "the group holds exactly its build's rows: Machines and Shared Projects at 0.120.0; Phone, Machines and Shared Projects at HEAD, Diagnostics in no group"
    ],
    "ops": [
-    {
-     "set": "head.at640.rows.8.group",
-     "value": "remote-access"
-    },
     {
      "set": "parent.at640.rows.8.group",
      "value": "remote-access"
@@ -7772,10 +7618,10 @@
   },
   {
    "arm": "RAIL",
-   "name": "the label 1 px under Phone, at both builds",
+   "name": "the label 1 px under the row above it (Phone, Diagnostics at HEAD), at both builds",
    "expect": "fail",
    "mustFail": [
-    "the label at least 4 px under Phone, and Diagnostics at least 4 px under the group"
+    "the group's label at least 4 px under the row directly above it: Phone at 0.120.0, Diagnostics at HEAD"
    ],
    "ops": [
     {
@@ -7790,16 +7636,12 @@
   },
   {
    "arm": "RAIL",
-   "name": "Diagnostics 2 px under the group, at both builds",
+   "name": "Diagnostics 2 px under the group at the parent",
    "expect": "fail",
    "mustFail": [
-    "the label at least 4 px under Phone, and Diagnostics at least 4 px under the group"
+    "Diagnostics at least 4 px under the group at 0.120.0; at HEAD the group ends the rail, every row outside it above its label"
    ],
    "ops": [
-    {
-     "set": "head.at760.rows.11.r.y",
-     "value": 404
-    },
     {
      "set": "parent.at760.rows.11.r.y",
      "value": 404
@@ -7815,7 +7657,7 @@
    ],
    "ops": [
     {
-     "set": "head.at760.rows.8.icon",
+     "set": "head.at760.rows.9.icon",
      "value": "phone"
     }
    ]
@@ -7825,7 +7667,7 @@
    "name": "↑ from Machines lands on Appearance",
    "expect": "fail",
    "mustFail": [
-    "↑ from Machines lands on Phone, and ↓ from Shared Projects on Diagnostics"
+    "↑ from Machines lands on Phone at both builds; ↓ from Shared Projects on Diagnostics at 0.120.0, and on General at HEAD, where the rail wraps"
    ],
    "ops": [
     {
@@ -10099,7 +9941,7 @@
    "name": "Agents 1 px lower at HEAD at 760 than 0.120.0 drew it",
    "expect": "fail",
    "mustFail": [
-    "HEAD's rows and group where 0.120.0 drew them, at both sizes"
+    "HEAD's rows above the group (General to Architecture) where 0.120.0 drew them, and the rail's own box the parent's, at both sizes"
    ],
    "ops": [
     {
@@ -10111,16 +9953,15 @@
   },
   {
    "arm": "RAIL",
-   "name": "the group 2 px narrower at HEAD at 640",
+   "name": "the rail 2 px narrower at HEAD at 640",
    "expect": "fail",
    "mustFail": [
-    "HEAD's rows and group where 0.120.0 drew them, at both sizes"
+    "HEAD's rows above the group (General to Architecture) where 0.120.0 drew them, and the rail's own box the parent's, at both sizes"
    ],
    "ops": [
     {
-     "nudge": "head.at640.groups.0.r",
-     "side": "w",
-     "by": -2
+     "set": "head.at640.nav.w",
+     "value": 198
     }
    ]
   },
@@ -10129,7 +9970,7 @@
    "name": "↓ from Shared Projects lands on Machines at the parent",
    "expect": "fail",
    "mustFail": [
-    "↑ from Machines lands on Phone, and ↓ from Shared Projects on Diagnostics"
+    "↑ from Machines lands on Phone at both builds; ↓ from Shared Projects on Diagnostics at 0.120.0, and on General at HEAD, where the rail wraps"
    ],
    "ops": [
     {
@@ -11316,6 +11157,311 @@
      "value": [
       "pa share present: Make link never offered"
      ]
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Phase 379.4: Phone drawn outside the group at HEAD, above it",
+   "expect": "fail",
+   "mustFail": [
+    "the group holds exactly its build's rows: Machines and Shared Projects at 0.120.0; Phone, Machines and Shared Projects at HEAD, Diagnostics in no group"
+   ],
+   "ops": [
+    {
+     "set": "head.at760.rows.9.group",
+     "value": null
+    },
+    {
+     "set": "head.at760.groups.0.rows",
+     "value": [
+      "Machines",
+      "Shared Projects"
+     ]
+    },
+    {
+     "set": "head.at760.groups.0.labelR.y",
+     "value": 352
+    },
+    {
+     "set": "head.at760.groups.0.r.y",
+     "value": 352
+    },
+    {
+     "set": "head.at760.groups.0.r.h",
+     "value": 84
+    },
+    {
+     "set": "head.at760.rows.9.r.y",
+     "value": 314
+    },
+    {
+     "set": "head.at760.rows.8.r.y",
+     "value": 280
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Phase 379.4: Diagnostics drawn last at HEAD, under the group",
+   "expect": "fail",
+   "mustFail": [
+    "the twelve rows in each build's order at both sizes: Phone, Machines, Shared Projects, Diagnostics at 0.120.0; Diagnostics, Phone, Machines, Shared Projects at HEAD",
+    "the group's label at least 4 px under the row directly above it: Phone at 0.120.0, Diagnostics at HEAD",
+    "Diagnostics at least 4 px under the group at 0.120.0; at HEAD the group ends the rail, every row outside it above its label"
+   ],
+   "ops": [
+    {
+     "set": "head.at760.rows",
+     "value": [
+      {
+       "text": "General",
+       "icon": "settings-gear",
+       "r": {
+        "x": 8,
+        "y": 8,
+        "w": 183,
+        "h": 32
+       },
+       "active": true,
+       "current": "page",
+       "group": null
+      },
+      {
+       "text": "Agents",
+       "icon": "hubot",
+       "r": {
+        "x": 8,
+        "y": 42,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Keyboard",
+       "icon": "keyboard",
+       "r": {
+        "x": 8,
+        "y": 76,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Launch defaults",
+       "icon": "rocket",
+       "r": {
+        "x": 8,
+        "y": 110,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "SpecStory",
+       "icon": "svg:1460",
+       "r": {
+        "x": 8,
+        "y": 144,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Appearance",
+       "icon": "symbol-color",
+       "r": {
+        "x": 8,
+        "y": 178,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Catch Me Up",
+       "icon": "comment",
+       "r": {
+        "x": 8,
+        "y": 212,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Architecture",
+       "icon": "circuit-board",
+       "r": {
+        "x": 8,
+        "y": 246,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      },
+      {
+       "text": "Phone",
+       "icon": "device-mobile",
+       "r": {
+        "x": 8,
+        "y": 336,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": "remote-access"
+      },
+      {
+       "text": "Machines",
+       "icon": "vm",
+       "r": {
+        "x": 8,
+        "y": 370,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": "remote-access"
+      },
+      {
+       "text": "Shared Projects",
+       "icon": "organization",
+       "r": {
+        "x": 8,
+        "y": 404,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": "remote-access"
+      },
+      {
+       "text": "Diagnostics",
+       "icon": "output",
+       "r": {
+        "x": 8,
+        "y": 442,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Phase 379.4: Diagnostics drawn inside the group at HEAD",
+   "expect": "fail",
+   "mustFail": [
+    "the group holds exactly its build's rows: Machines and Shared Projects at 0.120.0; Phone, Machines and Shared Projects at HEAD, Diagnostics in no group"
+   ],
+   "ops": [
+    {
+     "set": "head.at760.rows.8.group",
+     "value": "remote-access"
+    },
+    {
+     "set": "head.at760.groups.0.rows",
+     "value": [
+      "Diagnostics",
+      "Phone",
+      "Machines",
+      "Shared Projects"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Phase 379.4: the group's box stops above Shared Projects at HEAD, so it does not end the rail",
+   "expect": "fail",
+   "mustFail": [
+    "Diagnostics at least 4 px under the group at 0.120.0; at HEAD the group ends the rail, every row outside it above its label"
+   ],
+   "ops": [
+    {
+     "set": "head.at640.groups.0.r.h",
+     "value": 84
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Phase 379.4: ↓ from Shared Projects lands on Diagnostics at HEAD, as at 0.120.0",
+   "expect": "fail",
+   "mustFail": [
+    "↑ from Machines lands on Phone at both builds; ↓ from Shared Projects on Diagnostics at 0.120.0, and on General at HEAD, where the rail wraps"
+   ],
+   "ops": [
+    {
+     "set": "head.down.after",
+     "value": "Diagnostics"
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Phase 379.4: Architecture 1 px lower at HEAD at 640",
+   "expect": "fail",
+   "mustFail": [
+    "HEAD's rows above the group (General to Architecture) where 0.120.0 drew them, and the rail's own box the parent's, at both sizes"
+   ],
+   "ops": [
+    {
+     "nudge": "head.at640.rows.7.r",
+     "side": "y",
+     "by": 1
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Phase 379.4: the parent draws HEAD's rail, so it is not 0.120.0",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "copy": "head.at760",
+     "to": "parent.at760"
+    }
+   ]
+  },
+  {
+   "arm": "DL",
+   "name": "Phase 379.4: Phone's active row outside the group at HEAD",
+   "expect": "fail",
+   "mustFail": [
+    "Phase 379.4: Phone's active row is inside the group at HEAD, as it was outside it at 0.120.0"
+   ],
+   "ops": [
+    {
+     "set": "head.pair1.group",
+     "value": null
     }
    ]
   }
