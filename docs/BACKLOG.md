@@ -46109,6 +46109,54 @@ Written on 2026-12-01 as the unqueued Orchestrator entry (G6 to G10) and edited 
 
 **Two cures, for his ruling.** (i) The adopt step passes over a clone whose marker names another share: a read of the marker that moves no removal path, and the code then goes into `~/<name>-2`, a second copy. (ii) The setup takes the old folder away through the shared folder's hardened removal path (the third fix round's rename into the trash), which 379.2 kept out of scope because that path is the one Phase 379's MAJOR was about.
 
+## Phase 379.3 — "I thought the settings page for sharing sessions was going to have more information on it? like there is no information or explanation at all?" — Shared Projects: the page explains itself and starts a share when nothing is shared (operator, 2026-12-06) QUEUED 2026-12-06
+
+**Subject.** `feat(sharing): Shared Projects explains its two modes and starts a share when nothing is shared`
+
+**First body line.** `Phase 379.3: the empty Shared Projects page says what sharing is and opens the share sheet`
+
+**Semver.** Minor, one Changed item under `## Unreleased`: Settings, Shared Projects says what the two modes do and can start a share before anything is shared. The link is added by the follow-up. Not released without his word.
+
+**Tier 2.** One rendered surface, words and one press that opens the share sheet that already exists; no new state, no route, no process, no door byte. He reported it, so the parent is measured whatever the tier: the gates, one app run beside 0.120.0, and one independent method.
+
+**Charter.** He opened Settings, Shared Projects on 0.120.0 with nothing shared and nothing joined and saw the title and `Claude Code sessions only`, nothing else. `SharedProjectsView` (`src/renderer/settings/SharedProjectsSection.tsx`) draws a group per shared folder and the Joined list, and with neither it draws nothing: his brief's screen 17 (`e2-settings.png`) drew the page after a share, and no phase designed the empty page. He chose the face on 2026-12-06 ("Modes + start"):
+
+```
+Shared Projects
+✳ Claude Code sessions only
+
+Let another person's Mac work on one of your projects. Nothing is shared yet.
+
+Sessions      They see your Claude Code sessions, and type into them if you allow.
+Orchestrator  Their Mac clones the project and runs its own orchestrator beside yours.
+
+              [ Share a Project… ]
+
+Got a link from someone? Click it on this Mac and Tortie opens it.
+```
+
+**The mechanism.**
+
+1. `SharedProjectsView` draws the empty face only when main's status has been read, it holds no shared folder group and this Mac holds no join. Once either exists the page is exactly 0.120.0's. With the door off, the connection (Phase 378.2) stays where it is, above the empty face.
+2. The two mode rows sit in one `set-card`, each a label and one line, the words declared once in `src/renderer/sharing/sharing-copy.ts` beside the share sheet's Mode words (`Sessions`, `Orchestrator`), so the page and the sheet name the modes alike.
+3. `Share a Project…` reads the open projects at the PRESS (`projects.list()`, never from an effect: `conformance:machines` 132 reads this folder) and opens a NATIVE menu through `ui:popupMenu` of the projects on this Mac that the tab's own menu would offer Share Project… for (`projectTabMenuItems`' rule in `src/renderer/app/Titlebar.tsx`: a local target, not a project this Mac joined), named as their tabs are. Choosing one opens `ShareSheet` over the page through the state Invite a Mac already uses (`inviting`). With no such project the button is disabled and its hover says `Open a project on this Mac first.`
+4. The foot line is plain text, no link and no press.
+
+**The proof, run rather than read.**
+
+- One app run beside the parent (0.120.0, `dbafe912`): the empty face's words and rectangles at 760 and 1200 px; the button's menu listing exactly this Mac's local, unjoined open projects (a project on a loopback machine or none open among the cases); choosing one draws the share sheet whose line and hash equal the tab menu's Share Project… for that project; with a share or a join present, the page byte for byte the parent's; every other Settings page the parent's.
+- One independent method: an attack on when the face draws (status not yet read, door off, a share whose last Mac was removed leaving a note, a join only, an invite only) and hostile project lists, by a harness of the verifier's own over the shipping view.
+- Gates: `typecheck`, `build`, `npm test`, `conformance:pocket` (RA1 to RA3 read this page), `conformance:machines` (132 reads every file under `src/renderer/settings/`), `conformance:phonecopy`.
+
+**Menus.** No app menu row moves; the button's menu is a native popup.
+
+**What is NOT in this phase.**
+
+- Any change to the share sheet, the join sheet, the door, its routes, hash or lines, or a phone's bytes.
+- A share from Settings of a project that is not open, or of a project on another machine.
+- The re-join cure and C4, which still wait on him.
+- The tortie.sh page and its screenshots, which change only with a release.
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47546,3 +47594,4 @@ cycle rather than only the evening it was written.
 - 2026-12-04, **THE GATES LANE IS GREEN AT `222c25e7`** (gates run 47429860006, its second attempt). After 379.1 landed, F15 (`p379-folder.test.ts`, Phase 379's flood of 20,000 stale spool entries) failed three times on GitHub's macos-15 runner, main read 223, 103 and 199 ms against 100. `85600d65` took the test's own synchronous counts out of its measured window and added the measured listing to the bound; the next run read a 27 ms listing and a 199 ms hold, so the stall is the shared runner's (a 100k-symbol budget test overran on the same run). `222c25e7` holds F14 and F15 to 500 ms under CI, about half the 954 ms the first fix round's code held, and to the design's 100 ms in the landing battery. Its first attempt then failed only on Phase 378's C4 (`expected 4 to be less than or equal to 3`), the line race found and not queued, now 2 of the last 5 runs; it waits on him. A release run that meets it is re-run.
 - 2026-12-04, **PHASE 379.2 LANDED, `b8f27f77` — Shared Projects, Orchestrator: Open brings back an orchestrator's project, and Into names the folder the code goes in** (Tier 2; `wf_23d89b8f-b8c`; its link joins `3efdc7a0` and `6433df41` on Phase 379's first Added item). On the second Mac, Settings, Shared Projects' Open after Start now brings the clone's project forward in the main window with the orchestrator in front (the project alone once that session is gone), and the join sheet's Into names the folder the code goes in by the setup's own rule, both folders when `~/<name>` already holds a repository (`~/p1 or ~/p1-2`). The verifier found a MAJOR older than the phase: Settings kept main's setup push under the bare join id while its rows read `share:<id>`, so Open was unreachable on a page left open across Start; the fix ran once and the reverify, pressing live on such a page, approved. probe:p379 29 of 29; landing battery green. The second join after Leave is measured and stated, a NOT QUEUED entry above with two cures for his ruling. Next: 0.120.0.
 - 2026-12-04, **0.120.0 PUBLISHED AS LATEST** (`577edfc1`, tag `v0.120.0`, release run 47457195164 on its second attempt: the first stopped in npm test on `harvest-claim-race.test.ts` T1, a 15 s timeout on the runner, before any draft). It ships Orchestrator (379, 379.1, 379.2) and the Remote Access group (378.2). The draft was checked before publishing: both sha512s equal `latest-mac.yml`'s; the app inside the DMG is accepted as Notarized Developer ID and stapled, and the DMG's ticket is stapled; `codesign --deep --strict` is clean; it is arm64, declares the `tortie` scheme, reads 0.120.0 and carries the skills CLI 1.5.22. The public feed and the stable download serve 0.120.0. tortie.sh: the Shared projects page and the pages that name Remote Access (`73a72d5`) and the changelog refresh (`128e3fe`), both live; his tortiedotsh checkout untouched. No phone change. Next: he tries Orchestrator with a second person. Waiting on him: the re-join cure, C4, and builder key names before G9's first real use.
+- 2026-12-06, **PHASE 379.3 QUEUED — Shared Projects: the page explains itself and starts a share when nothing is shared** (Tier 2), on his report that Settings, Shared Projects showed only its title and `Claude Code sessions only` on 0.120.0 with nothing shared; he chose the face ("Modes + start"). Not released without his word.
