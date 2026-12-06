@@ -301,7 +301,7 @@ describe('S2: the join sheet', () => {
     expect(send).toBeGreaterThan(ask);
   });
 
-  it('S2: draws what the link says, Join primary, never focused, and the field holds nothing', () => {
+  it('S2: draws what the link says, Join primary, never focused, and the field holds the received mark alone (Phase 379.5)', () => {
     const html = renderToStaticMarkup(
       <join.JoinSheetView arrival={ARRIVAL} onJoin={noop} onCancel={noop} onPasteText={noop} />
     );
@@ -311,8 +311,21 @@ describe('S2: the join sheet', () => {
     expect(html).toContain(`<dt>${copy.ROW_YOU_GET}</dt><dd>${copy.YOU_GET_READ}</dd>`);
     expect(html).toContain(copy.CLAUDE_ONLY);
     expect(html).toMatch(/<button type="button" class="btn btn-primary" data-sharing-press="join">Join<\/button>/);
-    expect(html).toMatch(/<input id="sharing-join-link"[^>]*value=""/);
+    // Phase 379.5: the constant stands for the link, and nothing of the link
+    // itself is in the markup.
+    expect(html).toMatch(new RegExp(`<input id="sharing-join-link"[^>]*value="${copy.JOIN_LINK_RECEIVED}"`));
     expect(html).not.toMatch(/autofocus|placeholder/i);
+  });
+
+  it('S2 (379.5): a refused link, or none, leaves the field empty', () => {
+    for (const arrival of [{ ...ARRIVAL, refusal: 'This link no longer works.' }, null]) {
+      const html = renderToStaticMarkup(
+        <join.JoinSheetView arrival={arrival} onJoin={noop} onCancel={noop} onPasteText={noop} />
+      );
+      expect(html).toMatch(/<input id="sharing-join-link"[^>]*value=""/);
+      expect(html).not.toContain(copy.JOIN_LINK_RECEIVED);
+      expect(html).not.toContain('sharing-link-received');
+    }
   });
 
   it('S2: a refused link draws its one sentence in place of the rows, and Join cannot be pressed', () => {

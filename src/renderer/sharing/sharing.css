@@ -119,6 +119,14 @@
 
 /* ------------------------------------------------------------ the link */
 
+/* The join sheet's field once a link was read (Phase 379.5): a constant that
+   stands for the link, drawn quieter than a value a person typed. Two classes,
+   because `.input` sets the colour too and lands later in the built bundle
+   (the Phase 14.2 trap globals.css describes); one class alone never applied. */
+.input.sharing-link-received {
+  color: var(--text-secondary);
+}
+
 .sharing-link-field .input {
   flex: 1 1 auto;
   min-width: 0;

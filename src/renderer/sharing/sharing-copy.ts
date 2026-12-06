@@ -109,6 +109,14 @@ export const BTN_MAKE_LINK = 'Make link';
 export const BTN_CANCEL = 'Cancel';
 /** The read-only field that holds the link once he pressed Make link. */
 export const LABEL_INVITE_LINK = 'Invite link';
+/**
+ * The join sheet's link field once main has read a link (Phase 379.5, his
+ * report of 2026-12-06: "when i click on the link from the receiving mac, it
+ * opens the dialog but doesn't paste into the URL section", and his choice,
+ * "Masked link"). The link's secret never reaches this window (Phase 378 D20),
+ * so the field says a link is in hand and hides the rest.
+ */
+export const JOIN_LINK_RECEIVED = 'tortie://join · secret hidden';
 export const BTN_COPY = 'Copy';
 export const BTN_CANCEL_INVITE = 'Cancel invite';
 export const BTN_DONE = 'Done';

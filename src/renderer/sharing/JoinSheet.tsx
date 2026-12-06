@@ -35,6 +35,14 @@
  * own `.git` folder (main's `intoExisting`), Into names both folders, that one
  * first (`~/p1 or ~/p1-2`), its hover saying when the first is used, because
  * before Join the share's remote is not known; 32 words then.
+ *
+ * PHASE 379.5 (his report of 2026-12-06, "when i click on the link from the
+ * receiving mac, it opens the dialog but doesn't paste into the URL section",
+ * and his choice, "Masked link"): once main has read a link, clicked or
+ * pasted, the field shows `tortie://join · secret hidden`, still taking a paste
+ * and nothing typed, exactly as the empty field did, so the sheet no longer looks as if the link never
+ * arrived. The text is a constant: nothing of the link reaches this window, as
+ * D20 holds. A link main refused, or none, leaves the field empty.
  */
 
 import React, { useEffect, useRef } from 'react';
@@ -52,6 +60,7 @@ import {
   BTN_CANCEL,
   BTN_JOIN,
   CLAUDE_ONLY,
+  JOIN_LINK_RECEIVED,
   JOIN_TITLE,
   LABEL_INVITE_LINK,
   ROW_FROM,
@@ -165,8 +174,8 @@ export function JoinSheetView({ arrival, onJoin, onCancel, onPasteText, fieldRef
           <input
             id="sharing-join-link"
             ref={fieldRef}
-            className="input input-mono"
-            value=""
+            className={readable ? 'input input-mono sharing-link-received' : 'input input-mono'}
+            value={readable ? JOIN_LINK_RECEIVED : ''}
             spellCheck={false}
             autoComplete="off"
             onChange={() => undefined}

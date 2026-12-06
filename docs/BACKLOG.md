@@ -46194,6 +46194,35 @@ REMOTE ACCESS
 - A second group, or a label for the rows outside the group.
 - Renaming Phone or Remote Access.
 
+## Phase 379.5 — "when i click on the link from the receiving mac, it opens the dialog but doesn't paste into the URL section, so that should be fixed" — Shared Projects: the join sheet's link field says a link arrived (operator, 2026-12-06) QUEUED 2026-12-06
+
+**Subject.** `fix(sharing): the join sheet's link field says a link arrived`
+
+**First body line.** `Phase 379.5: a clicked or pasted invite link fills the join sheet's field with a mark`
+
+**Semver.** Patch, one Fixed item under `## Unreleased`. The link is added by the follow-up. Not released without his word.
+
+**Tier 2.** One rendered field on one sheet; no new state, no route, nothing sent. He reported it, so the parent is measured: the gates, one app run beside 0.121.0's code over the real arrival path, and one independent method.
+
+**Charter.** Testing 0.121.0 across two Macs, he clicked a `tortie://join` link on the receiving Mac: the Join sheet opened with its Project, From and You get rows and Join worked, but the `Invite link` field was empty, so the link looked as if it had not arrived. The emptiness was Phase 378's design (build/p378/SPEC.md D20): main reads the link and the sheet holds an opaque handle and display fields, never the link or its secret, and `JoinSheetView` drew `value=""` always. He chose "Masked link" on 2026-12-06.
+
+**The mechanism.** `src/renderer/sharing/JoinSheet.tsx`: once main has read a link (clicked or pasted, `arrival` present with no refusal) the field holds `JOIN_LINK_RECEIVED`, `tortie://join · secret hidden`, declared once in `src/renderer/sharing/sharing-copy.ts`, drawn in `--text-secondary` by `.input.sharing-link-received` (`sharing.css`; two classes, because `.input` sets the colour and lands later in the built bundle). The text is a constant, so nothing of the link reaches the window and D20 holds. A refused link, or none, leaves the field empty. The field keeps the parent's behaviour otherwise: it takes a paste, which goes to main once, and nothing typed.
+
+**The proof, run rather than read.**
+
+- `p378-surfaces.test.tsx` S2: the mark for a readable arrival and nothing of the link, an empty field for a refused link and for none.
+- `probe:p378` LK over the real `open-url` arrival, cold and warm, at 0.121.0's code and at HEAD: the field's value, the renderer's DOM and every input searched for every part of the link, a hostile paste, the mark itself pasted, and the real link pasted again; and the field's computed colour.
+- An attack on the tests by mutants of `JoinSheet.tsx`.
+- Gates: `typecheck`, `build`, `npm test`, `conformance:pocket` (RA1 to RA3 read the share surfaces), `conformance:phonecopy`.
+
+**Menus.** None move.
+
+**What is NOT in this phase.**
+
+- Showing any part of the real link or its secret in the window.
+- A paste that is not a link leaving a good arrival in place (it draws the refusal, as at the parent).
+- Phase 380 (Sessions sharing for every agent), queued after it.
+
 ## Phase 380 — "for the sessions sharing feature, I would like to queue a phase to allow it to work across any of the supported agents that runstory offers, this is different than the orchestrator. the phone already supports this, so it should, too." — Shared Projects, Sessions: every agent Tortie runs, as the phone reaches them (operator, 2026-12-06) QUEUED 2026-12-06
 
 **Subject.** `feat(sharing): a Sessions share reaches every agent's sessions, as the phone does`
@@ -47673,3 +47702,4 @@ cycle rather than only the evening it was written.
 - 2026-12-06, **PHASE 379.4 LANDED, `5a820760` — Settings: Phone joins Remote Access, and Diagnostics moves above it** (Tier 2; one CHANGELOG item under Unreleased, Changed, linked). The rail is General through Architecture, then Diagnostics, then REMOTE ACCESS: Phone, Machines, Shared Projects, ending the rail; every page, id and arrow key unchanged. probe:p3782 beside 0.120.0 13 of 13; the verifier's 11 plants all red and its own layout model matched the probe's rectangles; approved with two stale comments fixed and R7's margin gap stated. npm test 1 failed, F15 (p379-folder), 2 of 7 at HEAD and 2 of 7 at 0.120.0 run alone, not this phase's. Next: 0.121.0, on his word ("can u release it so i can install it?").
 - 2026-12-06, **0.121.0 PUBLISHED AS LATEST** (`0f6df6bc`, tag `v0.121.0`, release run 47692496897 green first time, gates on the release commit green). It ships 379.3 (the empty Shared Projects page explains its two modes and starts a share) and 379.4 (Phone joins Remote Access, Diagnostics above it), on his word ("can u release it so i can install it?"). The skills pin held under a fresh install, packaged unsigned, before the tag; the draft checked: both sha512s equal latest-mac.yml, codesign strict, notarized and stapled (app and DMG), arm64, the `tortie` scheme declared. Notes set to the CHANGELOG entry after publishing (the draft had shipped the workflow placeholder for a minute). tortie.sh `2aa0c2e` (changelog), deployed; a fix to its Settings order table (`6ad3aa5`) waits on his go-ahead. No phone change; build 13 stays current.
 - 2026-12-06, **PHASE 380 QUEUED — Shared Projects, Sessions: every agent Tortie runs, as the phone reaches them** (Tier 3), on his word ("allow it to work across any of the supported agents ... different than the orchestrator"). Builds after 379.5 lands; Orchestrator stays Claude Code only.
+- 2026-12-06, **PHASE 379.5 QUEUED — Shared Projects: the join sheet's link field says a link arrived** (Tier 2), on his report from testing 0.121.0 across two Macs ("it opens the dialog but doesn't paste into the URL section"); he chose "Masked link".

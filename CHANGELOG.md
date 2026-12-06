@@ -4,6 +4,12 @@ Each commit appears once under Added, Changed or Fixed. Every bullet stays on on
 
 The operator set the style on 2026-08-23 by rewriting every entry, and it binds every entry after. An item is one or two sentences. It says what a person can now do or what no longer goes wrong, in plain words, and then stops. A limit that a person will hit goes in the same item in one clause, e.g. "Saves have no undo", and a limit nobody will hit stays in the commit body. No measured numbers unless the number is the point. No build story, no file names, no gate names. The lead paragraph says what the release is about in two or three sentences and lists nothing.
 
+## Unreleased
+
+### Fixed
+
+- Opening an invite link on the Mac that joins now shows the link in the Join sheet's Invite link box, with its secret hidden, so it no longer looks as if the link did not arrive
+
 ## 0.121.0 (2026-12-06)
 
 This release makes the sharing pages in Settings explain themselves. With nothing shared yet, Shared Projects says what each mode does and lets you start a share from there, and Remote Access now holds Phone beside Machines and Shared Projects.
