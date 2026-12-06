@@ -8,7 +8,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ### Changed
 
-- With nothing shared yet, Settings, Shared Projects now says what Sessions and Orchestrator each let another person's Mac do, and Share a Project… starts a share from there for a project open on this Mac
+- With nothing shared yet, Settings, Shared Projects now says what Sessions and Orchestrator each let another person's Mac do, and Share a Project… starts a share from there for a project open on this Mac ([`f725c049`](https://github.com/gregce/tortie/commit/f725c049))
 
 ## 0.120.0 (2026-12-04)
 
