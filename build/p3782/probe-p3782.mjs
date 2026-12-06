@@ -1,11 +1,21 @@
 #!/usr/bin/env node
 /**
- * probe:p3782 — THE PHASE 378.2 APP RUN (build/p3782/SPEC.md §8): the Settings
+ * probe:p3782 — THE PHASE 378.2 APP RUN (build/p3782/SPEC.md §8), REBASED ONTO
+ * 0.120.0 AND EXTENDED BY PHASE 379.3 (build/p3793/SPEC.md §8): the Settings
  * rail draws Machines and Shared Projects in ONE group, Remote Access, under
  * Phone; with the connection off, Share Project… and Settings, Shared Projects
  * turn it on where they are, through the Phone page's own steps, Allow and
- * calls; and the Phone page, every other page and the door's record are the
- * parent's. Measured in the real app, beside the parent, launch by launch.
+ * calls; the Phone page, every other page and the door's record are the
+ * parent's; and (Phase 379.3) Settings, Shared Projects with nothing shared and
+ * nothing joined draws his face, the lead line, the two modes, Share a
+ * Project… and the foot line, whose press reads the open projects at the press,
+ * asks for a native menu of the ones on this Mac, and opens the share sheet for
+ * the one chosen. Measured in the real app, beside the parent, launch by launch.
+ *
+ * THE PARENT IS 0.120.0 (`dbafe912`). Phase 378.2's own parent (9ed740f7) is
+ * gone, so the arms that graded 378.2's change (RAIL, SH, DL) now hold HEAD
+ * equal to 0.120.0, which draws that change already, and their parent guards
+ * read "the parent is 0.120.0".
  *
  * FIVE LAUNCHES, ONE AT A TIME, each through build/electron-run.mjs's
  * `withElectron` on a profile of its own (`pa-`, `ha-`, `hb-`, `hc-`, `hd-`,
@@ -16,18 +26,24 @@
  * 2026-11-02), so the helper reads his session names, read only, around each
  * launch and its teardown ends the scratch server:
  *
- *   pa  the PARENT (`P3782_PARENT_CHECKOUT`, a BUILT 9ed740f7, required: exit 2
- *       without it): the rail, every page with the door off, the door-off share
- *       sheet, then the Phone page's own switch and Allow, and the door-on sheet,
- *       page and links as the parent draws them
- *   ha  HEAD, the share path: the rail and every page, then File → Share
- *       Project… turning the connection on in the sheet with one Allow
+ *   pa  the PARENT (`P3782_PARENT_CHECKOUT`, a BUILT dbafe912, required: exit 2
+ *       without it): the rail, every page with the door off, the empty page
+ *       with the door off, the door-off share sheet, then the Phone page's own
+ *       switch and Allow, the door-on sheet and page, the empty page with the
+ *       door on, one link made (EP), and the links as the parent draws them
+ *   ha  HEAD, the share path: the rail and every page, the empty face with the
+ *       door off, then File → Share Project… turning the connection on in the
+ *       sheet with one Allow, the empty face with the door on, the button's
+ *       menu over three projects (two named alike), the pick, and one link made
  *   hb  HEAD, the Phone path: the Phone page at rest, its lines waiting and
  *       published, and the links
  *   hc  HEAD, the Settings path with Tailscale's approval: Settings, Shared
  *       Projects turning the connection on in the page
- *   hd  HEAD, a failure and the return: Tailscale stopped under the sheet's Turn
- *       on, then running again and the window looked at once
+ *   hd  HEAD with no project open first (EM's none: the press finds nothing,
+ *       the button turns off, a look at the window turns it on), then the
+ *       folder and its shell, and a failure and the return: Tailscale stopped
+ *       under the sheet's Turn on, then running again and the window looked at
+ *       once
  *
  * WHAT IS REAL. The app, its windows and its door, published through the
  * Tailscale STAND-IN (build/p330/tailscale-standin.mjs behind
@@ -44,20 +60,28 @@
  *
  * WHAT IT RECORDS IN MAIN, through main's inspector (`--inspect=0`) once a
  * launch is up: every invoke of `pocket:setDoor`, `pocket:confirmDoor`,
- * `pocket:recheck`, `sharing:proposeShare` and `sharing:confirmShare`, by the
- * window that sent it (main or Settings), with its arguments and time; every
- * `utilityProcess.fork` (the door process is the one whose module is
- * `pocket-door.js`); and `shell.openExternal`, `openPath`, `showItemInFolder`
- * and Electron's clipboard REPLACED by recorders, so nothing opens and nothing
- * reads or writes his pasteboard. The native rows (File → Share Project…,
- * Tortie → Pair a Phone…) are clicked in main, never through macOS.
+ * `pocket:recheck`, `sharing:proposeShare`, `sharing:confirmShare`,
+ * `projects:list` and `ui:popupMenu`, by the window that sent it (main or
+ * Settings), with its arguments and time, and the ANSWER of `projects:list`,
+ * `ui:popupMenu` and `sharing:proposeShare` (its line, Details, hash, name,
+ * folder and refusal; `sharing:confirmShare`'s answer, which carries the link,
+ * is never kept); every `utilityProcess.fork` (the door process is the one
+ * whose module is `pocket-door.js`); and `shell.openExternal`, `openPath`,
+ * `showItemInFolder` and Electron's clipboard REPLACED by recorders, so nothing
+ * opens and nothing reads or writes his pasteboard. `ui:popupMenu`'s handler is
+ * REPLACED by a recorder that answers the run's scripted pick (dismissed, or
+ * the row of one label) and builds no menu, and `Menu.prototype.popup` is
+ * replaced by a counter that opens nothing, so no native menu ever opens on his
+ * screen (RUN reads it 0). The native rows (File → Share Project…, Tortie →
+ * Pair a Phone…) are clicked in main, never through macOS.
  *
- * THE ARMS (SPEC §8), each graded on what the app drew, on main's own invoke
- * record, on the stand-in's own log and on the profile's own record file, never
- * on a report:
+ * THE ARMS (build/p3782/SPEC.md §8, build/p3793/SPEC.md §8), each graded on
+ * what the app drew, on main's own invoke record, on the stand-in's own log and
+ * on the profile's own record file, never on a report:
  *   RAIL   pa, ha: the rail at 760 × 560 and 640 × 480 (set in main): the
- *          order, the one group and its label, every row whole, the gaps, the
- *          labels and glyphs the parent's, ↑ and ↓
+ *          order, the one group and its label, every row whole, the gaps, ↑
+ *          and ↓, at both builds, and HEAD's labels, glyphs, rows and group
+ *          where 0.120.0 drew them
  *   PAGES  pa, ha: every page but Shared Projects with the door off, every
  *          element's rectangle and word the parent's (what moved between two
  *          parent reads a second apart masked and printed); Shared Projects'
@@ -65,50 +89,77 @@
  *   PH     pa, hb: the Phone section at rest, with its lines waiting and
  *          published (the code a first setup shows by itself cancelled first),
  *          the parent's at each
- *   SH     pa, ha: the door-off sheet; Return; Turn on; the confirm block in the
- *          sheet; one Allow; one Funnel start and one door process; the re-ask;
- *          the parent's door-on face; Cancel
+ *   SH     pa, ha: the door-off sheet, 0.120.0's; Return; Turn on; the confirm
+ *          block in the sheet; one Allow; one Funnel start and one door
+ *          process; the re-ask; the parent's door-on face; Cancel
  *   REC    pa, ha, hb: the hash, lines and record file after each Allow, equal
  *          across the parent's Phone path, HEAD's share path and HEAD's Phone path
  *   SP     pa, hc: the page's connection, its switch, its Allow, Tailscale's
  *          approval (Approve in Tailscale drawn, never pressed; the stand-in
- *          approves), published, and the parent's door-on page
+ *          approves), published, and the parent's door-on page outside the
+ *          empty face, which HEAD draws there
  *   FA     hd: Tailscale stopped under Turn on, then running, one return, the
  *          confirm block in the sheet, Cancel, nothing confirmed
  *   DL     pa, hb: Pair a Phone… lands on Phone, from Shared Projects too;
  *          Launch defaults; #machines and #shared-projects inside the group;
  *          #remote-access moves nothing
+ *   EF     pa, ha: the empty page at 760 and 1200 px, door off and on: the
+ *          parent's ends at the glyph line or the connection; HEAD's title,
+ *          glyph line and connection where the parent drew them, then exactly
+ *          one face, his 58 words in order, the two modes, inside the section,
+ *          its lines in --text-secondary, and the button on with no hover
+ *   EM     hd (none) and ha (three projects, two named alike): the list read
+ *          once at the press and never before, the menu's rows the local
+ *          projects of that read in its order with the folder under the two
+ *          alike, at the button's corner; none turns the button off with its
+ *          hover, and a look at the window turns it on, reading nothing; a
+ *          dismissed menu asks main nothing. A project on another machine or
+ *          joined is notDriven in this world (no ssh, no second Mac): printed
+ *   ES     ha: the pick (p2) opens the share sheet over the Settings page with
+ *          one proposeShare of p2's folder alone; File → Share Project… on p2
+ *          asks the same; the two drafts' line and Details equal, each hash its
+ *          own (a draft names a fresh invite, build/p3793/SPEC.md §0.1 item 4)
+ *   EP     pa, ha: a share present (Make link pressed once, Done): the page
+ *          every element, rectangle and word the parent's, the link's minute
+ *          masked, and no face at either build
  *   RUN    all: the preflights, no real Tailscale, UDP to 127.0.0.1 alone, the
  *          DNS questions, the agents held, every manifest program a shell,
- *          nothing left, the socket gone, the census, his history, the recorders
+ *          nothing left, the socket gone, the census, his history, the
+ *          recorders, and no native menu opened
  *
  * THE WORDS IT GRADES ARE SPELLED HERE, never read from the tree, so a
  * constant that drifts is caught rather than agreed with.
  *
  * WHAT IT REFUSES TO DO. It never names his tmux server (it refuses a socket
  * that is not a `gmux-p3782` harness socket); his session names are read only
- * by the helper's own census around each launch. It never presses Make link,
- * Approve in Tailscale, Get Tailscale, Open Tailscale or Copy link, never
- * calls `pocket:setupAction` or `pocket:openApproval`, never reads the pairing
- * code's QR, never runs a real `tailscale`, never asks real DNS, reads no
- * keychain (`--use-mock-keychain`), opens no store but this run's scratch
- * profiles', signals no process of its own (the helper owns the apps, the
- * stand-in's own `endStandinProcesses` its children, each read again by `ps`
- * first), registers nothing with LaunchServices and photographs nothing. It
- * reads his shell history's size and modified time, under the ACCOUNT's home,
- * and nothing else of it.
+ * by the helper's own census around each launch. It never presses Approve in
+ * Tailscale, Get Tailscale, Open Tailscale, Copy or Copy link, never calls
+ * `pocket:setupAction` or `pocket:openApproval`, never reads the pairing code's
+ * QR, never opens a native menu, never runs a real `tailscale`, never asks real
+ * DNS, reads no keychain (`--use-mock-keychain`), opens no store but this run's
+ * scratch profiles', signals no process of its own (the helper owns the apps,
+ * the stand-in's own `endStandinProcesses` its children, each read again by
+ * `ps` first), registers nothing with LaunchServices and photographs nothing.
+ * PHASE 379.3 LIFTS ONE REFUSAL: it presses Make link ONCE PER BUILD (EP), in a
+ * scratch profile behind the stand-ins, and never reads the link: no field's
+ * value, no text of the sheet after the press (only whether it is open and its
+ * buttons' words), and `sharing:confirmShare`'s answer is never kept. It reads
+ * his shell history's size and modified time, under the ACCOUNT's home, and
+ * nothing else of it.
  *
- * HOW LONG. About a minute for every arm at both builds: 60.9 s measured by
- * the Phase 378.2 integrator on 2026-12-04 at load averages of 4.1 falling to
- * 2.8, the parent's launch 26 s of it. Run it by its npm script's two node
- * commands with NPM_CONFIG_UPDATE_NOTIFIER=false: npm's update notifier asks
- * its registry from a fresh HOME.
+ * HOW LONG. About a minute and a half for every arm at both builds: 82.5 s
+ * measured by the Phase 379.3 integrator on 2026-12-06 at load averages of 2.0
+ * rising to 2.3, the parent's launch 39 s of it and HEAD's share launch 21 s.
+ * Before Phase 379.3's arms, 60.9 s by the Phase 378.2 integrator on
+ * 2026-12-04 at 4.1 falling to 2.8. Run it by its npm script's
+ * two node commands with NPM_CONFIG_UPDATE_NOTIFIER=false: npm's update
+ * notifier asks its registry from a fresh HOME.
  *
  * VERIFIERS ONLY: it starts Electrons. Take the orchestrator's lock, keep
  * `tmux` on this file's PATH (the helper's census runs it), and run it outside
  * the history block with HOME and ZDOTDIR in scratch.
  *
- *   npm run build && P3782_PARENT_CHECKOUT=<a BUILT 9ed740f7> npm run -s probe:p3782
+ *   npm run build && P3782_PARENT_CHECKOUT=<a BUILT dbafe912> npm run -s probe:p3782
  *   P3782_ARMS=RAIL,SH,…  the arms to run (default every arm; RUN is always read)
  *   P3782_KEEP=1         keep the scratch world for a re-derivation
  *   P3782_OUT_DIR=<dir>  where the report goes (default out/p3782)
@@ -141,8 +192,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // What the run holds the app against, BY VALUE (SPEC §5, D1, D9 and §0.1)
 // ---------------------------------------------------------------------------
 
-/** The parent this phase is measured against (SPEC: origin/main 9ed740f7, Phase 379's follow-up). */
-export const SNAPSHOT = '9ed740f7';
+/**
+ * The parent this run is measured against: 0.120.0's code (build/p3793/SPEC.md D12). Phase 378.2's own
+ * parent, 9ed740f7, is gone; 0.120.0 already draws 378.2's change, so RAIL, SH and DL hold HEAD to it.
+ */
+export const SNAPSHOT = 'dbafe912';
 /** The words, spelled here and never read from the tree. */
 export const WORDS = Object.freeze({
   group: 'Remote Access',
@@ -172,21 +226,52 @@ export const WORDS = Object.freeze({
   orchestrator: 'Orchestrator',
   reachable: 'This Mac can be reached',
   lineStart: 'Lets the first Mac that opens your link',
-  share: 'Share'
+  share: 'Share',
+  done: 'Done',
+  // Phase 379.3 (build/p3793/SPEC.md §5): his face, spelled here as the charter spells them.
+  emptyLead: "Let another person's Mac work on one of your projects. Nothing is shared yet.",
+  sessionsLine: 'They see your Claude Code sessions, and type into them if you allow.',
+  orchestratorLine: 'Their Mac clones the project and runs its own orchestrator beside yours.',
+  shareAProject: 'Share a Project…',
+  emptyFoot: 'Got a link from someone? Click it on this Mac and Tortie opens it.',
+  openFirst: 'Open a project on this Mac first.'
 });
 /** The share sheet's title for a project. */
 export const shareTitle = (name) => `${WORDS.share} ${name}`;
-/** §5's word counts with the door off, the ceiling each face is held to. */
+/** §5's word counts with the door off, the ceiling each face is held to (the page's counted outside the empty face). */
 export const WORD_CEILING = Object.freeze({ sheet: 19, page: 26 });
-/** D1: the rail at HEAD, in the order it is drawn. */
+/** build/p3793/SPEC.md §5: the empty face's words, in the order drawn. */
+export const FACE_WORDS = Object.freeze(
+  [WORDS.emptyLead, WORDS.sessions, WORDS.sessionsLine, WORDS.orchestrator, WORDS.orchestratorLine, WORDS.shareAProject, WORDS.emptyFoot].join(' ').split(/\s+/)
+);
+/** D13: the face reads exactly this many words. */
+export const FACE_WORD_COUNT = 58;
+/** The two mode rows, in order: their hook, label and line. */
+export const FACE_MODES = Object.freeze([
+  { id: 'sessions', label: WORDS.sessions, line: WORDS.sessionsLine },
+  { id: 'orchestrator', label: WORDS.orchestrator, line: WORDS.orchestratorLine }
+]);
+/** D1 (378.2): the rail, in the order it is drawn, at HEAD and at 0.120.0 alike. */
 export const D1_ORDER = Object.freeze(['General', 'Agents', 'Keyboard', 'Launch defaults', 'SpecStory', 'Appearance', 'Catch Me Up', 'Architecture', 'Phone', 'Machines', 'Shared Projects', 'Diagnostics']);
-/** §0.1 item 1: the parent's rail, flat. */
-export const PARENT_ORDER = Object.freeze(['General', 'Agents', 'Keyboard', 'Launch defaults', 'SpecStory', 'Appearance', 'Machines', 'Catch Me Up', 'Architecture', 'Phone', 'Shared Projects', 'Diagnostics']);
 /** The group's rows, in order. */
 export const GROUPED = Object.freeze(['Machines', 'Shared Projects']);
 export const GROUP_ID = 'remote-access';
-/** The Settings window at its own frame and at its minimum, outside and inside (§0.1 item 1). */
-export const SIZES = Object.freeze({ own: { window: [760, 560], inner: [760, 532] }, min: { window: [640, 480], inner: [640, 452] } });
+/** The Settings window at its own frame, at its minimum and wide (EF), outside and inside (§0.1 item 1). */
+export const SIZES = Object.freeze({ own: { window: [760, 560], inner: [760, 532] }, min: { window: [640, 480], inner: [640, 452] }, wide: { window: [1200, 560], inner: [1200, 532] } });
+/** EF's four readings: the door off and on, each at the window's own width and wide. */
+export const EF_READS = Object.freeze([
+  ['off', 'at760'],
+  ['off', 'at1200'],
+  ['on', 'at760'],
+  ['on', 'at1200']
+]);
+/** The folders the run adds for EM and ES, under its HOME (build/p3793/SPEC.md §8), and the name each tab takes. */
+export const EXTRA_PROJECTS = Object.freeze([
+  { key: 'p2', rel: 'p2', name: 'p2' },
+  { key: 'dupP1', rel: 'dup/p1', name: 'p1' }
+]);
+/** What EM cannot drive in this world, printed and never graded (build/p3793/SPEC.md D12). */
+export const NOT_DRIVEN = Object.freeze(['a project on another machine (no ssh in this world)', 'a project this Mac joined (no second Mac in this world)']);
 /** PAGES: every page but Shared Projects, by hash, and the label its section carries. */
 export const PAGE_LABEL = Object.freeze({
   general: 'General',
@@ -205,7 +290,12 @@ export const PAGE_IDS = Object.freeze(Object.keys(PAGE_LABEL));
 /** Shared Projects' section carries no aria-label; its data hook names it. */
 export const SHARED_SECTION = 'shared-projects';
 /** The channels main's invoke recorder counts, by window. */
-export const WATCHED = Object.freeze(['pocket:setDoor', 'pocket:confirmDoor', 'pocket:recheck', 'sharing:proposeShare', 'sharing:confirmShare']);
+export const WATCHED = Object.freeze(['pocket:setDoor', 'pocket:confirmDoor', 'pocket:recheck', 'sharing:proposeShare', 'sharing:confirmShare', 'projects:list', 'ui:popupMenu']);
+/**
+ * The channels whose ANSWER the recorder keeps beside the call (build/p3793/SPEC.md §8). Never
+ * `sharing:confirmShare`, whose answer carries the link.
+ */
+export const ANSWERED = Object.freeze(['projects:list', 'ui:popupMenu', 'sharing:proposeShare']);
 /** How an expression evaluated in main reaches `require` (probe:p378's). */
 const LOAD = "(typeof require === 'function' ? require : process.mainModule.require.bind(process.mainModule))";
 /** The door process's module: the one `utilityProcess.fork` the door makes. */
@@ -220,7 +310,7 @@ export const DL_STEPS = Object.freeze(['pair1', 'sharedBefore', 'pair2', 'launch
 /** How long a moved history is waited on, starting nothing, before it is read again. */
 export const HISTORY_QUIET_MS = 180_000;
 /** The arms, in the order they are read. */
-export const ARM_IDS = Object.freeze(['RAIL', 'PAGES', 'PH', 'SH', 'REC', 'SP', 'FA', 'DL']);
+export const ARM_IDS = Object.freeze(['RAIL', 'PAGES', 'PH', 'SH', 'REC', 'SP', 'FA', 'DL', 'EF', 'EM', 'ES', 'EP']);
 
 // ---------------------------------------------------------------------------
 // THE READERS' PURE PARTS, injected into the page by their source text so the
@@ -489,6 +579,8 @@ export function trimmedArgs(args) {
 export const hasClasses = (cls, names) => names.every((n) => String(cls ?? '').split(/\s+/).includes(n));
 /** Main's recorded calls of one channel since a moment, from one window or any: `[{ from, at, args }]`. Pure. */
 export const callsFrom = (rec, ch, since = 0, from = null) => (rec?.calls ?? []).filter((c) => c.ch === ch && c.at >= since && (from === null || c.from === from)).map((c) => ({ from: c.from, at: c.at, args: c.args }));
+/** The same, each with the answer the recorder kept beside it (`projects:list`, `ui:popupMenu`, `sharing:proposeShare`). Pure. */
+export const answeredFrom = (rec, ch, since = 0, from = null) => (rec?.calls ?? []).filter((c) => c.ch === ch && c.at >= since && (from === null || c.from === from)).map((c) => ({ from: c.from, at: c.at, args: c.args, answer: c.answer }));
 /** The door processes main forked since a moment: `utilityProcess.fork` of `pocket-door.js`. Pure. */
 export const doorForksSince = (rec, since) => (rec?.forks ?? []).filter((f) => f.at >= since && DOOR_MODULE.test(f.path)).length;
 /** Whitespace folded, as a reader of drawn text folds it. Pure. */
@@ -506,12 +598,79 @@ export function historyHeld(history) {
   return history.quiet.again !== history.after ? 'his terminal' : 'held';
 }
 
+/**
+ * THE RULE, SPELLED HERE (build/p3793/SPEC.md D7): a project the tab's own menu offers Share Project… for
+ * is on this Mac (no machine, or `local`) and not one this Mac joined (`share:`). The probe's own
+ * spelling, so the press is held to the rule rather than agreed with. Pure.
+ */
+export function shareableByProbe(project) {
+  const m = project?.machineId;
+  const local = m === undefined || m === null || m === 'local';
+  return local && !(typeof m === 'string' && m.startsWith('share:'));
+}
+/**
+ * D8: the rows a menu built from one `projects:list` answer must hold: the projects the rule keeps, in
+ * the answer's order, each by its id and name, with its folder as the second line exactly when another
+ * kept row has its name. Pure.
+ */
+export function expectedMenuRows(answer) {
+  const kept = (Array.isArray(answer) ? answer : []).filter(shareableByProbe);
+  return kept.map((p) => (kept.filter((q) => q.name === p.name).length > 1 ? { id: p.id, label: p.name, sublabel: p.path } : { id: p.id, label: p.name }));
+}
+/** An open invite's row with its day and minute masked (`Link open until Thu 16:02`). Pure. */
+export const linkMasked = (text) => (typeof text === 'string' ? text.replace(/\bLink open until (?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) \d{1,2}:\d{2}\b/g, 'Link open until <day hh:mm>') : text);
+/**
+ * Two drafts whose line or Details differ ONLY in the minute the link would end: the two asks straddled
+ * a minute (ES asks once more, and a second straddle is UNREADABLE). Pure.
+ */
+export function straddled(a, b) {
+  const raw = J([a?.line ?? null, a?.details ?? null]) === J([b?.line ?? null, b?.details ?? null]);
+  const clock = (s) => (typeof s === 'string' ? s.replace(/\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) \d{1,2}:\d{2}\b/g, '<day hh:mm>') : s);
+  const masked = (x) => J([clock(x?.line ?? null), (Array.isArray(x?.details) ? x.details : []).map(clock)]);
+  return !raw && masked(a) === masked(b);
+}
+const isLinkRow = (e) => typeof e?.t === 'string' && linkMasked(e.t) !== e.t;
+/**
+ * EP: the page with a share present, HEAD against the parent: every key the same; every word and state
+ * the same once each `Link open until <day> <time>` is masked; every rectangle the same, but that the
+ * link row's own label may change its WIDTH with its digits (its place and height may not). Pure.
+ */
+export function comparePresent(p, h) {
+  const why = [];
+  const c = compareMaps(p, h);
+  if (!c.keysSame) why.push(`the elements differ (${J(c.parentOnly)} parent only, ${J(c.headOnly)} HEAD only)`);
+  for (const k of Object.keys(p?.els ?? {})) {
+    const he = h?.els?.[k];
+    if (he === undefined) continue;
+    const pe = p.els[k];
+    if (J([linkMasked(pe.t ?? null), pe.b ?? null, pe.v ?? null, pe.o ?? null]) !== J([linkMasked(he.t ?? null), he.b ?? null, he.v ?? null, he.o ?? null])) why.push(`${k} reworded`);
+    const [a, b] = [pe.r, he.r];
+    const placed = isLinkRow(pe) || isLinkRow(he) ? near(a.x, b.x) && near(a.y, b.y) && near(a.h, b.h) : sameRect(a, b);
+    if (!placed) why.push(`${k} moved`);
+  }
+  if (linkMasked((p?.wordList ?? []).join(' ')) !== linkMasked((h?.wordList ?? []).join(' '))) why.push('the words differ');
+  if (c.compared === 0) why.push('nothing was compared');
+  return { ok: why.length === 0, why };
+}
+
 // ---------------------------------------------------------------------------
 // THE GRADERS. Each arm: a title and clauses `[name, predicate]`. A clause
 // that throws is a failed clause. UNREADABLE_WHEN is asked first.
 // ---------------------------------------------------------------------------
 
-const railsAtHead = (r) => [r?.head?.at760, r?.head?.at640];
+/** Every RAIL clause is graded at BOTH builds since the rebase (build/p3793/SPEC.md §8): 0.120.0 draws D1 too. */
+const railsAll = (r) => [r?.parent?.at760, r?.parent?.at640, r?.head?.at760, r?.head?.at640];
+const railKeysAll = (r) => [r?.parent, r?.head];
+/** HEAD's rows (by label) and its group where the parent drew them, at one size. Pure. */
+export function railPlacedAsParent(p, h) {
+  if (!p || !h || !Array.isArray(p.rows) || !Array.isArray(h.rows) || h.rows.length !== p.rows.length || h.groups.length !== p.groups.length) return false;
+  const rowsPlaced = h.rows.every((row) => {
+    const q = p.rows.find((x) => x.text === row.text);
+    return q !== undefined && sameRect(q.r, row.r) && q.group === row.group;
+  });
+  const groupsPlaced = h.groups.every((g, i) => sameRect(g.r, p.groups[i].r) && sameRect(g.labelR, p.groups[i].labelR));
+  return rowsPlaced && groupsPlaced && near(p.nav?.w, h.nav?.w) && near(p.nav?.h, h.nav?.h);
+}
 /** The one door-on face, as the parent draws it: Mode on Sessions, the line, the Mac reached, Details, Make link to press. */
 export function doorOnFaceDrawn(on, { project, name }) {
   return (
@@ -531,21 +690,22 @@ const pageDiff = (r, id) => comparePage(r.parent[id].a, r.parent[id].b, r.head[i
 
 export const GRADERS = {
   RAIL: {
-    title: 'the rail: Remote Access holds Machines then Shared Projects under Phone, every row whole at both sizes',
+    title: 'the rail: Remote Access holds Machines then Shared Projects under Phone, every row whole at both sizes, at both builds, and HEAD where 0.120.0 drew it',
     clauses: [
-      ['the twelve rows in the new order at both sizes, Phone directly above Machines and Diagnostics last', (r) => railsAtHead(r).every((x) => J(texts(x.rows)) === J(D1_ORDER))],
-      ['exactly one group in the rail, labelled Remote Access by a label inside it', (r) => railsAtHead(r).every((x) => x.groups.length === 1 && x.roleGroups === 1 && x.groups[0].id === GROUP_ID && x.groups[0].role === 'group' && x.groups[0].label === WORDS.group && x.groups[0].labelInside === true)],
-      ['the group holds Machines then Shared Projects and no other row', (r) => railsAtHead(r).every((x) => J(x.groups[0]?.rows) === J(GROUPED) && J(x.rows.filter((row) => row.group !== null).map((row) => row.text)) === J(GROUPED) && x.rows.filter((row) => row.group !== null).every((row) => row.group === GROUP_ID))],
-      ['every row 32 px tall inside the rail, and nothing scrolls, at both sizes', (r) => railsAtHead(r).every((x) => x.rows.length === 12 && x.rows.every((row) => Math.abs(row.r.h - 32) <= 0.5 && row.r.y >= -0.5 && bottomOf(row.r) <= x.nav.h + 0.5) && x.nav.scrollHeight <= x.nav.clientHeight)],
+      ['the twelve rows in the new order at both sizes, Phone directly above Machines and Diagnostics last', (r) => railsAll(r).every((x) => J(texts(x.rows)) === J(D1_ORDER))],
+      ['exactly one group in the rail, labelled Remote Access by a label inside it', (r) => railsAll(r).every((x) => x.groups.length === 1 && x.roleGroups === 1 && x.groups[0].id === GROUP_ID && x.groups[0].role === 'group' && x.groups[0].label === WORDS.group && x.groups[0].labelInside === true)],
+      ['the group holds Machines then Shared Projects and no other row', (r) => railsAll(r).every((x) => J(x.groups[0]?.rows) === J(GROUPED) && J(x.rows.filter((row) => row.group !== null).map((row) => row.text)) === J(GROUPED) && x.rows.filter((row) => row.group !== null).every((row) => row.group === GROUP_ID))],
+      ['every row 32 px tall inside the rail, and nothing scrolls, at both sizes', (r) => railsAll(r).every((x) => x.rows.length === 12 && x.rows.every((row) => Math.abs(row.r.h - 32) <= 0.5 && row.r.y >= -0.5 && bottomOf(row.r) <= x.nav.h + 0.5) && x.nav.scrollHeight <= x.nav.clientHeight)],
       ['the label at least 4 px under Phone, and Diagnostics at least 4 px under the group', (r) =>
-        railsAtHead(r).every((x) => {
+        railsAll(r).every((x) => {
           const g = x.groups[0];
           const phone = rowNamed(x, 'Phone');
           const diag = rowNamed(x, 'Diagnostics');
           return g?.labelR !== null && g?.labelR !== undefined && phone !== undefined && diag !== undefined && g.labelR.y - bottomOf(phone.r) >= 3.5 && diag.r.y - bottomOf(g.r) >= 3.5;
         })],
       ["the twelve labels and glyphs are the parent's", (r) => J(labelGlyphs(r.head.at760.rows)) === J(labelGlyphs(r.parent.at760.rows)) && J(labelGlyphs(r.head.at640.rows)) === J(labelGlyphs(r.parent.at640.rows))],
-      ['↑ from Machines lands on Phone, and ↓ from Shared Projects on Diagnostics', (r) => r.head.up?.before === 'Machines' && r.head.up?.after === 'Phone' && r.head.down?.before === 'Shared Projects' && r.head.down?.after === 'Diagnostics']
+      ['↑ from Machines lands on Phone, and ↓ from Shared Projects on Diagnostics', (r) => railKeysAll(r).every((x) => x.up?.before === 'Machines' && x.up?.after === 'Phone' && x.down?.before === 'Shared Projects' && x.down?.after === 'Diagnostics')],
+      ["HEAD's rows and group where 0.120.0 drew them, at both sizes", (r) => railPlacedAsParent(r.parent.at760, r.head.at760) && railPlacedAsParent(r.parent.at640, r.head.at640)]
     ]
   },
   PAGES: {
@@ -590,8 +750,9 @@ export const GRADERS = {
           turn.press === 'turn-on'
         );
       }],
-      ['door off: no Mode, no Make link, no Open Phone and no word phone', (r) => r.off.mode === false && r.off.makeLink?.drawn === false && r.off.openPhone === false && r.off.phoneWord === false],
+      ['door off: no Mode, no Make link, no Open Phone and no word phone', (r) => r.off.mode === false && r.off.makeLink?.drawn === false && r.off.openPhone === false && r.off.phoneWord === false && !String(r.off.text ?? '').includes(WORDS.parentNeedsDoor)],
       ["door off: no more words than the spec's 19", (r) => r.off.words > 0 && r.off.words <= WORD_CEILING.sheet],
+      ["door off: HEAD's sheet is 0.120.0's, element, rectangle and word", (r) => mapsSame(r.parentOff, r.off) && Array.isArray(r.off.wordList) && J(r.parentOff.wordList) === J(r.off.wordList)],
       ['Return with the focus in the sheet presses nothing', (r) => r.ret.open === true && r.ret.setDoor === 0 && r.ret.confirmDoor === 0],
       ['Turn on is one setDoor from the main window, asking for on', (r) => r.turnOn.calls.length === 1 && r.turnOn.calls[0].from === 'main' && J(trimmedArgs(r.turnOn.calls[0].args)) === J([{ on: true }])],
       ["the confirm block in the sheet: main's own face and lines, its actions laid out", (r) => {
@@ -630,13 +791,13 @@ export const GRADERS = {
         return o.drawn === true && o.label === WORDS.connectionLabel && o.switch?.label === WORDS.connectionLabel && o.switch.checked === 'false' && o.switch.disabled === false && o.caption === WORDS.same && J(o.notes) === J([WORDS.same]) && J(o.door.steps.map((s) => s.id)) === J(['tailscale', 'publish']);
       }],
       ['door off: no word phone outside the confirm block', (r) => r.off.pagePhoneWord === false],
-      ["door off: no more words than the spec's 26", (r) => r.off.pageWords > 0 && r.off.pageWords <= WORD_CEILING.page],
+      ["door off: no more words than the spec's 26 outside the empty face", (r) => r.off.pageWords > 0 && r.off.pageWords <= WORD_CEILING.page],
       ["its switch drew the steps and the page's own Allow", (r) => r.lines.appeared === true && r.lines.publishState === 'confirm' && r.lines.allow === true],
       ['waiting on Tailscale: Waiting for Tailscale, Approve in Tailscale drawn and never pressed', (r) => {
         const a = r.approval;
         return a.appeared === true && a.publishState === 'approval' && a.stateText === WORDS.waiting && String(a.text ?? '').includes(WORDS.approval) && a.open?.text === WORDS.approve && a.opened === 0;
       }],
-      ["published: the connection gone and the page the parent's", (r) => r.published.listening === true && r.published.connectionGone === true && mapsSame(r.parentOn, r.on)],
+      ["published: the connection gone, the empty face drawn, and the page outside it the parent's", (r) => r.published.listening === true && r.published.connectionGone === true && r.on?.face === 1 && mapsSame(r.parentOn, r.on)],
       ['one setDoor and one confirmDoor, from the Settings window alone', (r) => r.calls.settings.setDoor === 1 && r.calls.settings.confirmDoor === 1 && r.calls.main.setDoor === 0 && r.calls.main.confirmDoor === 0]
     ]
   },
@@ -664,9 +825,103 @@ export const GRADERS = {
       ['every link lands where it landed at the parent', (r) => DL_STEPS.every((s) => r.head[s].section === r.parent[s].section && r.head[s].active === r.parent[s].active)]
     ]
   },
+  EF: {
+    title: "Settings, Shared Projects with nothing shared and nothing joined: 0.120.0's page, then his face, at 760 and 1200 px, door off and on",
+    clauses: [
+      ['the title, the glyph line and the connection where the parent drew them, at both widths', (r) =>
+        EF_READS.every(([door, w]) => {
+          const p = r.parent[door][w];
+          const x = r.head[door][w];
+          return sameRect(p.title, x.title) && sameRect(p.glyph, x.glyph) && (door === 'off' ? sameRect(p.conn, x.conn) : x.conn === null);
+        })],
+      ['exactly one empty face, under the glyph line or the connection, and nothing else after them', (r) => EF_READS.every(([door, w]) => {
+        const x = r.head[door][w];
+        return x.faces === 1 && x.face !== null && x.face.r.y >= x.anchorBottom - 0.5 && Array.isArray(x.after) && x.after.length === 0;
+      })],
+      ['the face says his 58 words, in order', (r) => EF_READS.every(([door, w]) => {
+        const words = r.head[door][w].face.words;
+        return words.length === FACE_WORD_COUNT && J(words) === J(FACE_WORDS);
+      })],
+      ['the two modes, Sessions then Orchestrator, each its label over its line', (r) => EF_READS.every(([door, w]) => J(r.head[door][w].face.modes) === J(FACE_MODES.map((m) => ({ id: m.id, label: m.label, caption: m.line }))))],
+      ['every element of the face inside the section, and nothing overflowing sideways, at both widths', (r) => EF_READS.every(([door, w]) => {
+        const x = r.head[door][w];
+        return x.face.outsideBox === 0 && x.overflow.main <= 0 && x.overflow.sec <= 0;
+      })],
+      ["the lead and the foot line in the root's --text-secondary", (r) => EF_READS.every(([door, w]) => {
+        const c = r.head[door][w].face.colors;
+        return typeof c.secondary === 'string' && c.secondary !== '' && c.lead === c.secondary && c.foot === c.secondary;
+      })],
+      ['Share a Project… on, with no hover, a project being open', (r) => EF_READS.every(([door, w]) => {
+        const b = r.head[door][w].face.button;
+        return b.text === WORDS.shareAProject && b.disabled === false && b.title === null && b.wrapTitle === null && b.inWrap === true;
+      })]
+    ]
+  },
+  EM: {
+    title: "Share a Project…'s menu: the open projects read at the press, the local ones offered natively by name, none turning it off until the window is looked at",
+    clauses: [
+      ['none: one read of the projects at the press, and no menu', (r) => r.none.lists.length === 1 && r.none.menus === 0 && r.none.native === 0],
+      [`none: the button off, its hover and its wrapper's ${WORDS.openFirst}`, (r) => r.none.after.disabled === true && r.none.after.title === WORDS.openFirst && r.none.after.wrapTitle === WORDS.openFirst],
+      ['none: a look at the window turns it on with no hover, reading nothing', (r) => r.none.looked === true && r.none.afterLook.disabled === false && r.none.afterLook.title === null && r.none.afterLook.wrapTitle === null && r.none.listsAfterLook === 0],
+      ['projects: nothing read until the press, then one read from the Settings window', (r) => r.projects.listsBefore === 0 && r.projects.lists.length === 1],
+      ['projects: one menu from the Settings window, its rows the local projects of that read, in its order, by id and name', (r) => {
+        const want = expectedMenuRows(r.projects.lists[0]?.answer);
+        const rows = r.projects.menus[0]?.input?.items ?? [];
+        return r.projects.menus.length === 1 && r.projects.menus[0].from === 'settings' && J(rows.map((x) => [x.id, x.label])) === J(want.map((x) => [x.id, x.label]));
+      }],
+      ['projects: the folder under the two rows named alike and under no other, and nothing else on a row', (r) => {
+        // Each row against the row of its own id, so an order that moved is the clause above's alone.
+        const want = expectedMenuRows(r.projects.lists[0]?.answer);
+        const rows = r.projects.menus[0]?.input?.items ?? [];
+        return (
+          rows.length > 0 &&
+          rows.every((x) => {
+            const w = want.find((y) => y.id === x.id);
+            return w !== undefined && J(Object.keys(x).sort()) === J(Object.keys(w).sort()) && x.sublabel === w.sublabel;
+          })
+        );
+      }],
+      ["projects: the menu at the button's bottom-left corner", (r) => {
+        const input = r.projects.menus[0]?.input;
+        return input !== undefined && Math.abs(input.x - r.projects.corner.x) <= 1 && Math.abs(input.y - r.projects.corner.y) <= 1;
+      }],
+      ['dismissed: nothing asked of main, and no sheet', (r) => r.projects.menus[0]?.answer === null && r.projects.proposeShare === 0 && r.projects.sheetOpen === false]
+    ]
+  },
+  ES: {
+    title: 'the pick opens the share sheet over the Settings page, and its draft is the one File → Share Project… asks for that project',
+    clauses: [
+      ['the pick opens the share sheet over the Settings page, titled Share p2, on Sessions', (r) => {
+        const s = r.settings.sheet;
+        return s.open === true && s.title === shareTitle('p2') && J(s.segments) === J([{ id: 'sessions', text: WORDS.sessions, on: true }, { id: 'orchestrator', text: WORDS.orchestrator, on: false }]);
+      }],
+      ["one proposeShare from the Settings window, with p2's folder alone", (r) => r.settings.calls.length === 1 && r.settings.calls[0].from === 'settings' && J(trimmedArgs(r.settings.calls[0].args)) === J([r.folder])],
+      ['File → Share Project… on p2: one proposeShare from the main window, with the same folder', (r) => r.main.sheet.open === true && r.main.sheet.title === shareTitle('p2') && r.main.calls.length === 1 && r.main.calls[0].from === 'main' && J(trimmedArgs(r.main.calls[0].args)) === J([r.folder])],
+      ["the two drafts' line and Details equal, and neither refused", (r) => {
+        const a = r.settings.calls[0].answer;
+        const b = r.main.calls[0].answer;
+        return typeof a.line === 'string' && a.line.startsWith(WORDS.lineStart) && a.line === b.line && Array.isArray(a.details) && a.details.length > 0 && J(a.details) === J(b.details) && a.refusal === null && b.refusal === null;
+      }],
+      ['each draft names its own invite: two hashes, different', (r) => {
+        const a = r.settings.calls[0].answer;
+        const b = r.main.calls[0].answer;
+        return typeof a.hash === 'string' && a.hash !== '' && typeof b.hash === 'string' && b.hash !== '' && a.hash !== b.hash;
+      }],
+      ['both sheets cancelled, and no link made', (r) => r.cancel.settings === true && r.cancel.main === true && r.confirmShare === 0]
+    ]
+  },
+  EP: {
+    title: "a share present: the page every element, rectangle and word the parent's, and no empty face",
+    clauses: [
+      ['Make link pressed once from the main window, Done closed the sheet, and the pasteboard untouched at both builds', (r) => r.head.made.confirmShare === 1 && r.head.made.from === 'main' && r.head.made.closed === true && r.head.made.clip === 0 && r.parent.made.clip === 0],
+      ["the page with a share: every element, rectangle and word the parent's, the link's minute masked", (r) => comparePresent(r.parent.page, r.head.page).ok],
+      ['no empty face with a share present, at either build', (r) => r.parent.page.face === 0 && r.head.page.face === 0]
+    ]
+  },
   RUN: {
     title: "the run's hygiene",
     clauses: [
+      ['no native menu opened in any launch', (r) => r.recorders.every((x) => x.popups === 0)],
       ['the stand-ins were preflighted before every launch', (r) => r.tailscalePreflights.length === r.launches && r.tailscalePreflights.every((x) => x === true) && r.dnsPreflights.length === r.launches && r.dnsPreflights.every((x) => x === true)],
       ['no real Tailscale and nothing forbidden', (r) => r.realTailscale === 0 && r.samples > 0 && r.forbidden === 0],
       ['UDP to 127.0.0.1 alone', (r) => r.udp.samples > 0 && r.udp.leaks === 0],
@@ -699,8 +954,8 @@ export const UNREADABLE_WHEN = {
     const all = [r?.parent?.at760, r?.parent?.at640, r?.head?.at760, r?.head?.at640];
     if (all.some((x) => x === null || x === undefined || !Array.isArray(x.rows) || !Array.isArray(x.groups) || x.nav === null || x.nav === undefined)) return 'a rail was not read at one size or at one build';
     if ([r.parent.at760, r.head.at760].some((x) => J(x.inner) !== J(SIZES.own.inner)) || [r.parent.at640, r.head.at640].some((x) => J(x.inner) !== J(SIZES.min.inner))) return `the Settings window was not 760 × 532 and 640 × 452 inside at both builds (${J(all.map((x) => x.inner))})`;
-    if ([r.parent.at760, r.parent.at640].some((x) => x.groups.length !== 0 || J(texts(x.rows)) !== J(PARENT_ORDER))) return "the parent's rail is not the parent's (it draws a group or another order), so equal would say nothing";
-    if (r.head.up?.focused !== true || r.head.down?.focused !== true) return 'a rail row never took the focus, so its arrow keys were not pressed on it';
+    if ([r.parent.at760, r.parent.at640].some((x) => x.groups.length !== 1 || x.groups[0]?.id !== GROUP_ID || J(texts(x.rows)) !== J(D1_ORDER))) return "the parent's rail is not 0.120.0's (one Remote Access group, Machines under Phone), so equal would say nothing";
+    if (railKeysAll(r).some((x) => x?.up?.focused !== true || x?.down?.focused !== true)) return 'a rail row never took the focus at one build, so its arrow keys were not pressed on it';
     return null;
   },
   PAGES: (r) => {
@@ -729,7 +984,7 @@ export const UNREADABLE_WHEN = {
   },
   SH: (r) => {
     if (stoppedWhy(r) !== null) return stoppedWhy(r);
-    if (r?.parentOff?.open !== true || !String(r.parentOff.text ?? '').includes(WORDS.parentNeedsDoor) || !(r.parentOff.buttons ?? []).includes(WORDS.openPhone)) return "the parent's door-off sheet was not read as the parent draws it, so the parent is not the parent";
+    if (r?.parentOff?.open !== true || r.parentOff.connection !== 'sheet' || !isMap(r.parentOff) || J((r.parentOff.buttons ?? []).map((b) => b?.text)) !== J([WORDS.cancel, WORDS.turnOn])) return "the parent's door-off sheet was not read as 0.120.0 draws it (the connection, then Cancel and Turn on), so the parent is not 0.120.0";
     if (r?.parentOn?.open !== true || !isMap(r.parentOn) || r.parentOn.makeLink?.drawn !== true || r.parentOn.makeLink.disabled !== false) return "the parent's door-on sheet was not read with Make link to press";
     if (!hooksWhole(r?.live)) return "main's invoke recorder did not take every channel it counts, so its counts say nothing";
     if (r.live.hooks.forkHooked !== true) return "utilityProcess.fork was not counted, so the door's one fork is not known";
@@ -750,7 +1005,8 @@ export const UNREADABLE_WHEN = {
   },
   SP: (r) => {
     if (stoppedWhy(r) !== null) return stoppedWhy(r);
-    if (!isMap(r?.parentOn) || r.parentOn.section !== SHARED_SECTION || r.parentOn.connection !== false || r.parentOn.needsDoor !== false) return "the parent's door-on page was not read";
+    if (!isMap(r?.parentOn) || r.parentOn.section !== SHARED_SECTION || r.parentOn.connection !== false) return "the parent's door-on page was not read";
+    if (r.parentOn.face !== 0) return "the parent's door-on page draws an empty face, so the parent is not 0.120.0";
     if (!hooksWhole(r?.live)) return "main's invoke recorder did not take every channel it counts, so its counts say nothing";
     if (r.live.scenarioTook !== true) return "the stand-in's approval scenario did not take, so Tailscale's approval face says nothing";
     if (r.off === null || r.off === undefined) return 'the page was never read with the door off';
@@ -768,12 +1024,67 @@ export const UNREADABLE_WHEN = {
   DL: (r) => {
     if (stoppedWhy(r) !== null) return stoppedWhy(r);
     for (const build of ['parent', 'head']) for (const s of DL_STEPS) if (r?.[build]?.[s] === null || r?.[build]?.[s] === undefined) return `the ${s} link was not read at ${build === 'parent' ? 'the parent' : 'HEAD'}`;
-    if (r.parent.machines.group !== null) return "the parent's Machines row sits in a group, so the parent is not the parent";
+    if (r.parent.machines.group !== GROUP_ID) return "the parent's Machines row sits outside Remote Access, so the parent is not 0.120.0";
     if (r.parent.pair1.section !== 'Phone') return "the parent's own Pair a Phone… did not land on Phone, so there is nothing to hold HEAD to";
+    return null;
+  },
+  EF: (r) => {
+    if (stoppedWhy(r) !== null) return stoppedWhy(r);
+    for (const build of ['parent', 'head']) {
+      for (const [door, w] of EF_READS) {
+        const x = r?.[build]?.[door]?.[w];
+        const at = `with the door ${door} at ${w === 'at760' ? '760' : '1200'} px at ${build === 'parent' ? 'the parent' : 'HEAD'}`;
+        if (x === null || x === undefined || typeof x !== 'object' || x.title === undefined || x.glyph === undefined) return `the empty page was not read ${at}`;
+        if (J(x.inner) !== J(w === 'at760' ? SIZES.own.inner : SIZES.wide.inner)) return `the empty page was not read at its width ${at} (${J(x.inner)})`;
+        if (x.connection !== (door === 'off')) return `the door was not ${door} ${at}, so the reading is not the face it names`;
+        if (x.groups !== 0 || x.joins !== 0) return `something was shared or joined ${at}, so the page is not the empty page`;
+        if (build === 'parent' && (x.faces !== 0 || !Array.isArray(x.after) || x.after.length !== 0)) return `the parent draws more than the title, the glyph line and the connection ${at}, so it is not 0.120.0`;
+      }
+    }
+    return null;
+  },
+  EM: (r) => {
+    if (stoppedWhy(r) !== null) return stoppedWhy(r);
+    if (!hooksWhole(r?.live)) return "main's invoke recorder did not take every channel it counts, so its counts say nothing";
+    if (r.live.menuReplaced !== true) return "ui:popupMenu was not answered by the recorder, so a native menu could have opened and the menu's record says nothing";
+    if (r.live.popupHooked !== true) return 'Menu.prototype.popup was not counted, so "no native menu" is not known';
+    if (r.none === null || r.none === undefined || r.none.clicked !== true) return 'Share a Project… was not pressed with no project open';
+    if (r.none.replaced !== true || r.none.popupHooked !== true) return "ui:popupMenu or Menu.prototype.popup was not the recorder's in the launch with no project, so its zero menus say nothing";
+    const noneAnswer = r.none.lists?.[0]?.answer;
+    if (Array.isArray(noneAnswer) && noneAnswer.some(shareableByProbe)) return 'a project was open on this Mac where none should be, so the press that finds none says nothing';
+    if (r.projects === null || r.projects === undefined || r.projects.clicked !== true) return 'Share a Project… was not pressed with the three projects open';
+    const answer = r.projects.lists?.[0]?.answer;
+    if (Array.isArray(answer) && J(answer.filter(shareableByProbe).map((p) => p.name).sort()) !== J(['p1', 'p1', 'p2'])) return "the run's three projects (p1, p1 and p2) were not the open ones, so the menu's rows say nothing";
+    if (r.projects.corner === null || r.projects.corner === undefined) return "the button's corner was not read before the press";
+    return null;
+  },
+  ES: (r) => {
+    if (stoppedWhy(r) !== null) return stoppedWhy(r);
+    if (!hooksWhole(r?.live)) return "main's invoke recorder did not take every channel it counts, so its counts say nothing";
+    if (r.live.menuReplaced !== true) return "ui:popupMenu was not answered by the recorder, so the pick was not the run's";
+    if (r.doorOn !== true) return 'the door was not on, so the share sheet drew no draft to compare';
+    if (typeof r.folder !== 'string' || r.folder === '') return "the run did not record p2's folder";
+    if (r.tab?.selected !== true) return 'p2 never came to the front in the main window, so File → Share Project… asked for another project';
+    if (r.settings === null || r.settings === undefined || r.main === null || r.main === undefined) return 'the pick or File → Share Project… was not read';
+    if (straddled(r.settings.calls?.[0]?.answer, r.main.calls?.[0]?.answer)) return `the line's minute moved between the two asks ${String(r.attempts)} time(s), so equal could not be asked`;
+    return null;
+  },
+  EP: (r) => {
+    if (stoppedWhy(r) !== null) return stoppedWhy(r);
+    for (const build of ['parent', 'head']) {
+      const x = r?.[build];
+      const who = build === 'parent' ? 'the parent' : 'HEAD';
+      if (x?.made === null || x?.made === undefined) return `Make link was never pressed at ${who}`;
+      if (!isMap(x.page) || !Array.isArray(x.page.wordList)) return `the page with a share was not read at ${who}`;
+      if (J(x.page.inner) !== J(SIZES.own.inner)) return `the page with a share was not read at 760 × 532 at ${who}`;
+    }
+    if (r.parent.made.confirmShare !== 1 || r.parent.made.closed !== true) return "the parent's Make link was not pressed once and closed, so its page is not the page with one share";
+    if (r.parent.page.groups !== 1 || r.parent.page.invites !== 1) return "the parent's page was not read with the one share it made";
     return null;
   },
   RUN: (r) => {
     if (!(r?.launches >= 1)) return 'no launch ran';
+    if (!Array.isArray(r.recorders) || r.recorders.some((x) => x.read === true && x.popupHooked !== true)) return 'Menu.prototype.popup was not counted in a launch, so "no native menu opened" says nothing';
     if (!Array.isArray(r.manifests) || r.manifests.some((m) => m.read !== true)) return `a manifest could not be read after its app was gone (${J((r.manifests ?? []).filter((m) => m.read !== true).map((m) => m.why))})`;
     if (typeof r.history?.before !== 'string' || typeof r.history?.after !== 'string' || r.history.before.split('|').includes('none') || r.history.after.split('|').includes('none')) return `his shell history could not be read (${J(r.history ?? null)})`;
     if (historyHeld(r.history) === 'unread') return 'his shell history moved and was not read again after the quiet wait';
@@ -954,8 +1265,31 @@ async function graderSelfTest() {
     say(!compareDoorOn(parentFace, face(40, 140, 7)).ok && !compareDoorOn(parentFace, face(60, 163)).ok, 'compareDoorOn refuses an element below the line moved by anything else');
     say(J(trimmedArgs(['/p1', { '<undefined>': true }])) === J(['/p1']) && J(trimmedArgs(['/p1', 'orchestrator'])) === J(['/p1', 'orchestrator']) && J(trimmedArgs([{ on: true }])) === J([{ on: true }]), "trimmedArgs drops the preload's trailing undefined and keeps a real second argument");
     say(historyHeld({ before: 'a', after: 'a', quiet: null }) === 'unmoved' && historyHeld({ before: 'a', after: 'b', quiet: { again: 'c' } }) === 'his terminal' && historyHeld({ before: 'a', after: 'b', quiet: { again: 'b' } }) === 'held' && historyHeld({ before: 'a', after: 'b', quiet: null }) === 'unread', 'historyHeld: unmoved, his terminal, held and unread');
-    say(J(D1_ORDER.filter((x) => !PARENT_ORDER.includes(x))) === '[]' && D1_ORDER.length === 12 && J([...D1_ORDER].sort()) === J([...PARENT_ORDER].sort()) && D1_ORDER.indexOf('Machines') === D1_ORDER.indexOf('Phone') + 1 && D1_ORDER.at(-1) === 'Diagnostics', "D1's order moves Machines alone: the parent's twelve, Machines after Phone, Diagnostics last");
+    say(D1_ORDER.length === 12 && new Set(D1_ORDER).size === 12 && D1_ORDER.indexOf('Machines') === D1_ORDER.indexOf('Phone') + 1 && D1_ORDER.indexOf('Shared Projects') === D1_ORDER.indexOf('Machines') + 1 && D1_ORDER.at(-1) === 'Diagnostics', "D1's order: twelve rows, Machines then Shared Projects right after Phone, Diagnostics last");
     say(shareTitle(PROJECT) === 'Share p1' && WORDS.same.split(/\s+/).length === 6, "the share title and the one sentence's six words");
+    // PHASE 379.3's own readers (build/p3793/SPEC.md §5, D7, D8, §0.1 item 4).
+    const counts = [WORDS.emptyLead, `${WORDS.sessions} ${WORDS.sessionsLine}`, `${WORDS.orchestrator} ${WORDS.orchestratorLine}`, WORDS.shareAProject, WORDS.emptyFoot].map((s) => s.split(/\s+/).length);
+    say(FACE_WORDS.length === FACE_WORD_COUNT && J(counts) === J([14, 14, 13, 3, 14]) && WORDS.shareAProject.endsWith('…') && WORDS.emptyLead.includes("person's"), `the face's words are §5's: 14, 14, 13, 3 and 14, 58 in all (${J(counts)})`);
+    say(shareableByProbe({ machineId: undefined }) && shareableByProbe({ machineId: 'local' }) && shareableByProbe({}) && !shareableByProbe({ machineId: 'studio' }) && !shareableByProbe({ machineId: 'share:0123' }) && !shareableByProbe({ machineId: 'SHARE:x' }), "shareableByProbe keeps this Mac's projects and refuses another machine's and a joined one");
+    const list = [
+      { id: 'a', name: 'p1', path: '/r/p1' },
+      { id: 'b', name: 'p1', path: '/h/dup/p1', machineId: 'local' },
+      { id: 'c', name: 'p1', path: '/far/p1', machineId: 'studio' },
+      { id: 'd', name: 'p2', path: '/h/p2' },
+      { id: 'e', name: 'p2', path: '/j/p2', machineId: 'share:0123456789abcdef' }
+    ];
+    say(
+      J(expectedMenuRows(list)) === J([{ id: 'a', label: 'p1', sublabel: '/r/p1' }, { id: 'b', label: 'p1', sublabel: '/h/dup/p1' }, { id: 'd', label: 'p2' }]) && J(expectedMenuRows([])) === '[]' && J(expectedMenuRows(null)) === '[]',
+      'expectedMenuRows keeps the local rows in order, by id and name, the folder only under the names two kept rows share (a remote or joined p1 or p2 is not counted)'
+    );
+    say(linkMasked('Link open until Thu 16:02') === 'Link open until <day hh:mm>' && linkMasked('Link open until Thursday') === 'Link open until Thursday', "linkMasked masks an invite row's day and minute and nothing else");
+    const draft = (line, hash) => ({ line, details: ['Your project p2 (/h/p2).', 'Until Thu 16:02.'], hash, refusal: null });
+    say(
+      straddled(draft('Lets … before Thu 16:02 read …', 'x'), { ...draft('Lets … before Thu 16:03 read …', 'y'), details: ['Your project p2 (/h/p2).', 'Until Thu 16:03.'] }) && !straddled(draft('Lets … before Thu 16:02 read …', 'x'), draft('Lets … before Thu 16:02 read …', 'y')) && !straddled(draft('Lets … before Thu 16:02 read … p2', 'x'), draft('Lets … before Thu 16:02 read … p3', 'x')),
+      'straddled reads two drafts a minute apart as a straddle, and neither equal drafts nor another folder'
+    );
+    const pageAt = (label, w) => ({ wordList: ['p1', ...label.split(' ')], els: { s: { r: R(0, 0, 500, 200), t: null }, l: { r: R(20, 60, w, 18), t: label }, b: { r: R(400, 60, 80, 28), t: 'Copy link' } } });
+    say(comparePresent(pageAt('Link open until Thu 16:02', 160), pageAt('Link open until Thu 16:11', 157)).ok && !comparePresent(pageAt('Link open until Thu 16:02', 160), { ...pageAt('Link open until Thu 16:11', 157), els: { ...pageAt('x', 1).els, l: { r: R(20, 63, 157, 18), t: 'Link open until Thu 16:11' } } }).ok && !comparePresent(pageAt('Link open until Thu 16:02', 160), pageAt('Link closed until Thu 16:02', 160)).ok, "comparePresent masks the link's minute and lets its label's width move, and nothing else");
   }
   // THE PAGE KIT runs in a window, which this test has none of: here it is compiled, not run. It is
   // made of this file's own constants alone.
@@ -973,23 +1307,28 @@ async function graderSelfTest() {
   // a marker, the handler's own answer handed back, a handler registered later wrapped too, the door's fork
   // counted and still made, nothing opened, his pasteboard never read, and a second install no second wrap.
   {
-    const ctx = createContext({ Buffer });
+    const ctx = createContext({ Buffer, setImmediate });
     runInContext(
       [
-        'var made = { forks: [], opened: [], pasteboard: [] };',
+        'var made = { forks: [], opened: [], pasteboard: [], menus: [], popups: [], closed: 0 };',
         'var handlers = new Map();',
         "handlers.set('pocket:setDoor', (e, a) => ({ set: a }));",
         "handlers.set('pocket:confirmDoor', (e, a) => ({ allowed: true, read: a }));",
         "handlers.set('pocket:recheck', () => ({ state: 'off' }));",
-        "handlers.set('sharing:proposeShare', (e, folder, flavor) => ({ folder, flavor }));",
-        "handlers.set('sharing:confirmShare', () => ({ ok: false }));",
+        "handlers.set('sharing:proposeShare', (e, folder) => Promise.resolve({ draft: 'tok', line: 'Lets ' + folder, details: ['d'], hash: 'h1', name: 'p1', folder, refusal: null }));",
+        "handlers.set('sharing:confirmShare', () => Promise.resolve({ ok: true, link: 'tortie://join/secret-never-kept', invite: 'i', refusal: null }));",
         "handlers.set('pocket:status', () => ({ state: 'off' }));",
+        "handlers.set('projects:list', () => Promise.resolve([{ id: 'a', name: 'p1', path: '/p1', extra: 1 }, { id: 'b', name: 'p2', path: '/p2', machineId: 'studio' }]));",
+        "handlers.set('ui:popupMenu', (e, input) => { made.menus.push(input); return Promise.resolve('opened'); });",
+        'function FakeMenu() {}',
+        'FakeMenu.prototype.popup = function () { made.popups.push(1); };',
         'var fake = {',
         '  ipcMain: { _invokeHandlers: handlers, handle(ch, fn) { handlers.set(ch, fn); } },',
         "  utilityProcess: { fork(p) { made.forks.push(p); return { pid: 7 }; } },",
         "  shell: { openExternal(u) { made.opened.push(u); return Promise.resolve('real'); }, openPath(p) { made.opened.push(p); return Promise.resolve('real'); }, showItemInFolder(p) { made.opened.push(p); } },",
         "  clipboard: { readText() { made.pasteboard.push('read'); return 'his words'; }, writeText() { made.pasteboard.push('write'); } },",
-        '  nativeImage: { createEmpty() { return {}; } }',
+        '  nativeImage: { createEmpty() { return {}; } },',
+        '  Menu: FakeMenu',
         '};',
         "var require = (id) => (id === 'electron' ? fake : null);"
       ].join('\n'),
@@ -1018,14 +1357,43 @@ async function graderSelfTest() {
     } catch (err) {
       why = String(err?.message ?? err);
     }
-    const g = why === null ? JSON.parse(runInContext('JSON.stringify({ rec: globalThis.__p3782, answers, made, pasted })', ctx)) : null;
-    say(why === null && first?.ok === true && J(first.watched) === J([...WATCHED]) && first.forkHooked === true && first.openHooked === true && again?.again === true, `the recorder installs over every watched channel, counts forks and replaces shell, and a second install wraps nothing twice (${why ?? J({ first, again })})`);
+    const g = why === null ? JSON.parse(runInContext('JSON.stringify({ rec: globalThis.__p3782, answers: answers.map((a) => (a && typeof a.then === "function" ? "<promise>" : a)), made, pasted })', ctx)) : null;
+    say(why === null && first?.ok === true && J(first.watched) === J([...WATCHED]) && first.forkHooked === true && first.openHooked === true && first.menuReplaced === true && first.popupHooked === true && again?.again === true && again.menuReplaced === true, `the recorder installs over every watched channel, counts forks, replaces shell, ui:popupMenu and Menu.prototype.popup, and a second install wraps nothing twice (${why ?? J({ first, again })})`);
     const calls = g?.rec?.calls ?? [];
     say(
       J(calls.map((c) => [c.ch, c.from, c.args])) === J([['sharing:proposeShare', 'main', ['/p1', { '<undefined>': true }]], ['pocket:setDoor', 'settings', [{ on: true }]]]) && J(trimmedArgs(calls[0]?.args)) === J(['/p1']),
       `each watched invoke is recorded once, by the window that sent it, the trailing undefined a marker (${J(calls.map((c) => [c.ch, c.from, c.args]))})`
     );
-    say(J(g?.answers) === J([{ folder: '/p1' }, { set: { on: true } }, { state: 'off' }, 'late']) && g?.rec?.counts?.['pocket:late'] === 1 && g?.rec?.byFrom?.main === 2 && g?.rec?.byFrom?.settings === 2, `the handlers' own answers come back, a handler registered later is wrapped, and every invoke is counted by window (${J({ answers: g?.answers, byFrom: g?.rec?.byFrom })})`);
+    say(J(g?.answers) === J(['<promise>', { set: { on: true } }, { state: 'off' }, 'late']) && g?.rec?.counts?.['pocket:late'] === 1 && g?.rec?.byFrom?.main === 2 && g?.rec?.byFrom?.settings === 2, `the handlers' own answers come back, a handler registered later is wrapped, and every invoke is counted by window (${J({ answers: g?.answers, byFrom: g?.rec?.byFrom })})`);
+    // PHASE 379.3: the answers kept, the menu answered by the script, the native menu counted and never opened.
+    let late = null;
+    let lateWhy = null;
+    try {
+      runInContext(
+        [
+          "var p = handlers.get('projects:list')(settings);",
+          "var m1 = handlers.get('ui:popupMenu')(settings, { x: 10.4, y: 20, items: [{ id: 'i1', label: 'p1' }, { id: 'i2', label: 'p2' }] });",
+          "globalThis.__p3782.menuAnswer = { label: 'p2' };",
+          "var m2 = handlers.get('ui:popupMenu')(settings, { x: 1, y: 2, items: [{ type: 'separator' }, { id: 'i1', label: 'p1' }, { id: 'i2', label: 'p2' }] });",
+          "var c = handlers.get('sharing:confirmShare')(main, { draft: 'tok', linesRead: [], hashRead: 'h1' });",
+          'new fake.Menu().popup({ callback: function () { made.closed += 1; } });'
+        ].join('\n'),
+        ctx
+      );
+      await new Promise((r) => setImmediate(r));
+      await new Promise((r) => setImmediate(r));
+      late = JSON.parse(runInContext('JSON.stringify({ rec: globalThis.__p3782, made, ours: globalThis.__p3782.menuIsOurs() })', ctx));
+    } catch (err) {
+      lateWhy = String(err?.message ?? err);
+    }
+    const lc = late?.rec?.calls ?? [];
+    const lists = lc.filter((x) => x.ch === 'projects:list');
+    const menus = lc.filter((x) => x.ch === 'ui:popupMenu');
+    say(lateWhy === null && lists.length === 1 && lists[0].from === 'settings' && J(lists[0].answer) === J([{ id: 'a', name: 'p1', path: '/p1', machineId: null }, { id: 'b', name: 'p2', path: '/p2', machineId: 'studio' }]), `projects:list's answer is kept beside its call, by id, name, path and machine (${lateWhy ?? J(lists)})`);
+    say(lc.find((x) => x.ch === 'sharing:proposeShare')?.answer?.hash === 'h1' && lc.find((x) => x.ch === 'sharing:proposeShare')?.answer?.draft === undefined && J(lc.find((x) => x.ch === 'sharing:proposeShare')?.answer) === J({ line: 'Lets /p1', details: ['d'], hash: 'h1', name: 'p1', folder: '/p1', refusal: null }), "a draft's line, Details, hash, name, folder and refusal are kept, and never its token");
+    say(!J(late ?? {}).includes('secret-never-kept') && lc.filter((x) => x.ch === 'sharing:confirmShare').length === 1 && lc.find((x) => x.ch === 'sharing:confirmShare')?.answer === undefined, "sharing:confirmShare is counted and its answer, which carries the link, is never kept");
+    say(menus.length === 2 && J(menus.map((x) => x.answer)) === J([null, 'i2']) && J(menus[0].args) === J([{ x: 10.4, y: 20, items: [{ id: 'i1', label: 'p1' }, { id: 'i2', label: 'p2' }] }]) && J(late?.made?.menus) === '[]' && late?.ours === true, `ui:popupMenu is answered by the script (dismissed, then the row labelled p2) with its input kept, and the app's own handler never runs (${J(menus.map((x) => x.answer))})`);
+    say(late?.rec?.popups?.length === 1 && J(late?.made?.popups) === '[]' && late?.made?.closed === 1, 'Menu.prototype.popup is counted, opens nothing and closes at once');
     say(J(g?.made?.forks) === J(['/x/out/main/pocket-door.js', '/x/out/main/watcher-process.js']) && doorForksSince(g?.rec, 0) === 1, 'every fork is still made and counted, and the door is the fork of pocket-door.js alone');
     say(J(g?.made?.opened) === '[]' && g?.rec?.open?.length === 1 && g?.pasted === '' && J(g?.made?.pasteboard) === '[]' && g?.rec?.clip?.length === 1, 'nothing reaches the real shell or his pasteboard: each is recorded instead');
     say(callsFrom(g?.rec, 'pocket:setDoor', 0, 'settings').length === 1 && callsFrom(g?.rec, 'pocket:setDoor', 0, 'main').length === 0 && callsFrom(g?.rec, 'sharing:proposeShare', Date.now() + 60_000).length === 0, 'callsFrom filters by channel, window and moment');
@@ -1058,6 +1426,9 @@ const SOURCES = Object.freeze([
   'src/renderer/sharing/ShareSheet.tsx',
   'src/renderer/sharing/sharing-copy.ts',
   'src/renderer/sharing/sharing.css',
+  'src/renderer/sharing/shareable.ts',
+  'src/renderer/app/Titlebar.tsx',
+  'src/renderer/app/menu-actions.ts',
   'src/renderer/app/lazy-modals.tsx',
   'src/main/pocket/invites.ts',
   'src/main/sharing/ipc.ts'
@@ -1082,7 +1453,7 @@ function tmuxOnPath() {
 
 function preflightProblems() {
   const p = [];
-  if (PARENT === '') p.push(`P3782_PARENT_CHECKOUT is not set. The parent (${SNAPSHOT}, built) is the run's reference: every arm compares HEAD with it`);
+  if (PARENT === '') p.push(`P3782_PARENT_CHECKOUT is not set. The parent (${SNAPSHOT}, 0.120.0's code, built) is the run's reference: every arm compares HEAD with it`);
   else {
     const parent = resolve(PARENT);
     if (parent === ROOT) p.push('P3782_PARENT_CHECKOUT is this checkout, so the parent would be HEAD');
@@ -1106,7 +1477,7 @@ function preflightProblems() {
 if (process.argv.includes('--preflight')) {
   const p = preflightProblems();
   for (const x of p) process.stderr.write(`[p3782] REFUSED. ${x}\n`);
-  if (p.length === 0) process.stdout.write(`[p3782] preflight PASS: the parent ${resolve(PARENT)} is built, out/ is current, Electron is unpacked in both checkouts, tmux is on PATH, the stand-ins are here\n`);
+  if (p.length === 0) process.stdout.write(`[p3782] preflight PASS: the parent ${resolve(PARENT)} (${SNAPSHOT}, 0.120.0's code) is built, out/ is current, Electron is unpacked in both checkouts, tmux is on PATH, the stand-ins are here\n`);
   process.exit(p.length === 0 ? 0 : 2);
 }
 
@@ -1187,14 +1558,16 @@ const LAUNCH = Object.freeze({
 const SHORT = mkdtempSync('/private/var/tmp/p3782-');
 /** Which launches the arms asked for need. */
 const NEEDS = Object.freeze({
-  pa: ['RAIL', 'PAGES', 'PH', 'SH', 'REC', 'SP', 'DL'].some(on),
-  ha: ['RAIL', 'PAGES', 'SH', 'REC'].some(on),
+  pa: ['RAIL', 'PAGES', 'PH', 'SH', 'REC', 'SP', 'DL', 'EF', 'EP'].some(on),
+  ha: ['RAIL', 'PAGES', 'SH', 'REC', 'EF', 'EM', 'ES', 'EP'].some(on),
   hb: ['PH', 'REC', 'DL'].some(on),
   hc: on('SP'),
-  hd: on('FA')
+  hd: on('FA') || on('EM')
 });
-/** The parent's Phone path is needed for its door-on faces, its record and its published face. */
-const PARENT_PHONE_PATH = ['PH', 'REC', 'SH', 'SP'].some(on);
+/** The parent's Phone path is needed for its door-on faces, its record and its published face, and turns the door on for EF and EP. */
+const PARENT_PHONE_PATH = ['PH', 'REC', 'SH', 'SP', 'EF', 'EP'].some(on);
+/** HEAD's share path turns the door on at ha, which EF's door-on face, ES's drafts and EP's link need. */
+const HEAD_SHARE_PATH = ['SH', 'REC', 'EF', 'ES', 'EP'].some(on);
 /** Each launch's own paths, as tokens (SPEC §8, PAGES). */
 const tokensFor = (L) => [
   [L.profile, '<PROFILE>'],
@@ -1229,14 +1602,18 @@ class Leak extends Error {}
 const stepErrors = new Map();
 /** Which steps each arm's reading is made of. */
 const STEPS_OF = Object.freeze({
-  RAIL: ['pa rail', 'ha rail', 'ha rail up', 'ha rail down'],
+  RAIL: ['pa rail', 'pa rail up', 'pa rail down', 'ha rail', 'ha rail up', 'ha rail down'],
   PAGES: ['pa pages', 'ha pages'],
   PH: ['pa phone path', 'hb phone path'],
   SH: ['pa door-off sheet', 'pa phone path', 'pa door-on sheet', 'ha share path'],
   REC: ['pa phone path', 'ha share path', 'hb phone path'],
   SP: ['pa phone path', 'pa door-on page', 'hc settings path'],
-  FA: ['hd failure and return'],
-  DL: ['pa links', 'hb links']
+  FA: ['hd world', 'hd failure and return'],
+  DL: ['pa links', 'hb links'],
+  EF: ['pa empty face off', 'pa phone path', 'pa empty face on', 'ha empty face off', 'ha share path', 'ha empty face on'],
+  EM: ['hd no project', 'ha more projects', 'ha share menu'],
+  ES: ['ha share path', 'ha more projects', 'ha share pick'],
+  EP: ['pa phone path', 'pa share present', 'ha share path', 'ha share present']
 });
 const stoppedFor = (id) => STEPS_OF[id].filter((n) => stepErrors.has(n)).map((n) => `${n}: ${stepErrors.get(n)}`);
 /** One step of a launch, timed; a step that throws leaves its reading null and is named on every arm that needed it. */
@@ -1393,7 +1770,7 @@ function kitSource() {
   const stepEl = (e) => stepOf(e.tagName.toLowerCase(), (e.getAttribute('class') || '').split(/\s+/), [...e.attributes].filter((a) => KEY_DATA.test(a.name)).map((a) => [a.name, a.value]));
   const frame = () => Promise.race([new Promise((r) => requestAnimationFrame(() => r())), new Promise((r) => setTimeout(r, 50))]);
   const settle = async () => { await frame(); const s = await settleAnimations(() => document.getAnimations(), (ms) => new Promise((r) => setTimeout(r, ms)), () => Date.now()); await frame(); return s; };
-  const mapOf = (root, skipSel) => {
+  const mapOf = (root, skipSel, dropSel) => {
     const rel = relTo(root.getBoundingClientRect());
     const keys = new Map();
     const keyOf = (e) => {
@@ -1407,9 +1784,11 @@ function kitSource() {
       return key;
     };
     const skips = skipSel ? [...root.querySelectorAll(skipSel)] : [];
+    const drops = dropSel ? [...root.querySelectorAll(dropSel)] : [];
     const els = {};
     for (const e of [root, ...root.querySelectorAll('*')]) {
       if (skips.some((s) => s !== e && s.contains(e))) continue;
+      if (drops.some((s) => s.contains(e))) continue;
       const row = { r: rel(e), t: e.childElementCount === 0 ? (e.textContent || '').trim() : null };
       if (e.tagName === 'BUTTON') row.b = { checked: e.getAttribute('aria-checked'), label: e.getAttribute('aria-label'), disabled: e.disabled };
       if (e.tagName === 'INPUT' || e.tagName === 'TEXTAREA' || e.tagName === 'SELECT') row.v = String(e.value);
@@ -1418,12 +1797,14 @@ function kitSource() {
     }
     return { els, keyOf };
   };
-  // §5's count: a disclosure by its summary, nothing aria-hidden (p378-surfaces.test.tsx's wordsOf).
-  const wordsOf = (root) => {
+  // §5's count: a disclosure by its summary, nothing aria-hidden (p378-surfaces.test.tsx's wordsOf). A
+  // second argument leaves out everything inside what it matches (Phase 379.3: the page outside the face).
+  const wordsOf = (root, skipSel) => {
     const out = [];
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n !== null; n = walker.nextNode()) {
       let skip = false;
+      if (skipSel && n.parentElement !== null && n.parentElement.closest(skipSel) !== null && root.contains(n.parentElement.closest(skipSel))) continue;
       for (let e = n.parentElement; e !== null; e = e.parentElement) {
         if (e.getAttribute('aria-hidden') === 'true') { skip = true; break; }
         if (e.tagName === 'DETAILS') {
@@ -1516,7 +1897,10 @@ function kitSource() {
       const { els } = mapOf(m, 'svg.phone-qr');
       return { inner: [innerWidth, innerHeight], section: sectionLabel(m), words: (m.innerText || '').split(/\s+/).filter((w) => w.length > 0), count: Object.keys(els).length, els };
     },
-    sharedPage: async () => {
+    // The Shared Projects page as drawn. With faceOut, the empty face (Phase 379.3) is left out whole, and
+    // the section's own height, which the face adds to, is not measured: SP compares the rest with the
+    // parent's. Each open invite's id is answered beside it, for the probe to take out as a token.
+    sharedPage: async (faceOut) => {
       const m = document.querySelector('main.set-content');
       const sec = m === null ? null : m.querySelector('[data-settings-section="shared-projects"]');
       if (sec === null) return null;
@@ -1525,9 +1909,82 @@ function kitSource() {
       const rel = relTo(m.getBoundingClientRect());
       const t = sec.querySelector('h1.set-title');
       const g = sec.querySelector('p.sharing-glyph-line');
-      const { els } = mapOf(sec, null);
-      return { inner: [innerWidth, innerHeight], section: sectionLabel(m), title: t === null ? null : rel(t), glyph: g === null ? null : rel(g), connection: sec.querySelector('[data-connection]') !== null, needsDoor: (sec.textContent || '').includes(${J(WORDS.parentNeedsDoor)}), words: wordsOf(sec).length, els };
+      const FACE = '[data-shared-empty]';
+      const { els, keyOf } = mapOf(sec, null, faceOut ? FACE : null);
+      if (faceOut) { const k0 = keyOf(sec); els[k0] = { ...els[k0], r: { ...els[k0].r, h: 0 } }; }
+      const words = wordsOf(sec, faceOut ? FACE : null);
+      return { inner: [innerWidth, innerHeight], section: sectionLabel(m), title: t === null ? null : rel(t), glyph: g === null ? null : rel(g), connection: sec.querySelector('[data-connection]') !== null, face: sec.querySelectorAll(FACE).length, groups: sec.querySelectorAll('[data-shared-folder]').length, inviteIds: [...sec.querySelectorAll('[data-shared-invite]')].map((e) => e.getAttribute('data-shared-invite')), words: words.length, wordList: words, els };
     },
+    // EF: the empty page, from the title down: where the title, the glyph line and the connection sit, what
+    // the section draws after the last of them, and the face (Phase 379.3) read whole.
+    emptyFace: async () => {
+      const m = document.querySelector('main.set-content');
+      const sec = m === null ? null : m.querySelector('[data-settings-section="shared-projects"]');
+      if (sec === null) return null;
+      m.scrollTop = 0;
+      await settle();
+      const rel = relTo(m.getBoundingClientRect());
+      const title = sec.querySelector('h1.set-title');
+      const glyph = sec.querySelector('p.sharing-glyph-line');
+      const conn = sec.querySelector('[data-connection="settings"]');
+      const anchor = conn !== null ? conn : glyph;
+      const faces = [...sec.querySelectorAll('[data-shared-empty]')];
+      const face = faces.length === 1 ? faces[0] : null;
+      const after = anchor === null ? [] : [...sec.querySelectorAll('*')].filter((e) => !anchor.contains(e) && (anchor.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0 && !faces.some((f) => f.contains(e))).map(stepEl);
+      let read = null;
+      if (face !== null) {
+        const sr = rel(sec);
+        const inside = (r) => (r.w === 0 && r.h === 0) || (r.x >= sr.x - 0.5 && r.x + r.w <= sr.x + sr.w + 0.5 && r.y >= sr.y - 0.5 && r.y + r.h <= sr.y + sr.h + 0.5);
+        const btn = face.querySelector('button[data-shared-share="project"]');
+        const wrap = btn === null ? null : btn.closest('.set-shared-invite');
+        const colorOf = (sel) => { const e = face.querySelector(sel); return e === null ? null : getComputedStyle(e).color; };
+        // The root's --text-secondary, resolved the way a colour is: a span coloured by it, read, removed.
+        const swatch = document.createElement('span');
+        swatch.style.color = 'var(--text-secondary)';
+        document.documentElement.appendChild(swatch);
+        const secondary = getComputedStyle(swatch).color;
+        swatch.remove();
+        read = {
+          r: rel(face),
+          words: wordsOf(face),
+          modes: [...face.querySelectorAll('[data-shared-empty-mode]')].map((row) => ({ id: row.getAttribute('data-shared-empty-mode'), label: text(row.querySelector('.set-row-label')), caption: text(row.querySelector('.set-row-caption')) })),
+          button: btn === null ? null : { text: text(btn), disabled: btn.disabled, title: btn.getAttribute('title'), wrapTitle: wrap === null ? null : wrap.getAttribute('title'), inWrap: wrap !== null && face.contains(wrap) },
+          outsideBox: [face, ...face.querySelectorAll('*')].filter((e) => !inside(rel(e))).length,
+          colors: { lead: colorOf('[data-shared-empty-line="lead"]'), foot: colorOf('[data-shared-empty-line="foot"]'), secondary }
+        };
+      }
+      const anchorR = anchor === null ? null : rel(anchor);
+      return {
+        inner: [innerWidth, innerHeight],
+        connection: conn !== null,
+        groups: sec.querySelectorAll('[data-shared-folder]').length,
+        joins: sec.querySelectorAll('[data-shared-join]').length,
+        title: title === null ? null : rel(title),
+        glyph: glyph === null ? null : rel(glyph),
+        conn: conn === null ? null : rel(conn),
+        anchorBottom: anchorR === null ? null : r2(anchorR.y + anchorR.h),
+        after,
+        faces: faces.length,
+        face: read,
+        overflow: { main: m.scrollWidth - m.clientWidth, sec: sec.scrollWidth - sec.clientWidth }
+      };
+    },
+    // EM: Share a Project… as it stands, and its bottom-left corner in the window, where the menu must open.
+    shareButton: () => {
+      const b = document.querySelector('[data-settings-section="shared-projects"] button[data-shared-share="project"]');
+      if (b === null) return { found: false };
+      const w = b.closest('.set-shared-invite');
+      const r = b.getBoundingClientRect();
+      return { found: true, text: text(b), disabled: b.disabled, title: b.getAttribute('title'), wrapTitle: w === null ? null : w.getAttribute('title'), corner: { x: r2(r.left), y: r2(r.bottom) } };
+    },
+    pressShare: () => { const b = document.querySelector('[data-settings-section="shared-projects"] button[data-shared-share="project"]'); if (b === null || b.disabled) return false; b.click(); return true; },
+    // Whether the share sheet is open, and NOTHING else: after Make link it holds the link (EP).
+    sheetOpen: () => document.querySelector('[data-sharing-sheet="share"]') !== null,
+    // The sheet's buttons' words alone: never a field's value and never its text (EP, after Make link).
+    sheetButtons: () => { const m = document.querySelector('[data-sharing-sheet="share"]'); return m === null ? null : [...m.querySelectorAll('button')].map(text); },
+    // A project's tab in the main window, clicked as a person clicks it, and whether it is the one in front.
+    tabTo: (id) => { const w = document.querySelector('.ptab-wrap[data-project-id="' + CSS.escape(id) + '"]'); const b = w === null ? null : w.querySelector('button.ptab'); if (b === null) return false; b.click(); return true; },
+    tabSelected: (id) => { const w = document.querySelector('.ptab-wrap[data-project-id="' + CSS.escape(id) + '"]'); return w !== null && w.classList.contains('selected'); },
     section: async () => {
       await settle();
       const s = document.querySelector('section[aria-label="Phone"]');
@@ -1595,7 +2052,9 @@ function kitSource() {
         notes: [...(sec || document).querySelectorAll('[data-connection-note]')].map(text),
         door: doorFacts(root),
         pagePhoneWord: sec === null ? null : phoneWordOf(sec),
-        pageWords: sec === null ? null : wordsOf(sec).length
+        // §5's 26 counts the page outside the empty face, which Phase 379.3 draws under the connection.
+        pageWords: sec === null ? null : wordsOf(sec, '[data-shared-empty]').length,
+        faceWords: sec === null ? null : sec.querySelectorAll('[data-shared-empty]').length === 0 ? 0 : wordsOf(sec.querySelector('[data-shared-empty]')).length
       };
     },
     click: (sel) => { const b = document.querySelector(sel); if (b === null || b.disabled) return false; b.click(); return true; },
@@ -1695,18 +2154,34 @@ function hooksSource() {
   const r = ${LOAD};
   const electron = r('electron');
   const { ipcMain, clipboard, shell, utilityProcess, nativeImage } = electron;
-  if (globalThis.__p3782) { const g = globalThis.__p3782; return JSON.stringify({ ok: true, again: true, watched: g.watched, forkHooked: g.forkHooked, openHooked: g.openHooked }); }
-  const rec = (globalThis.__p3782 = { calls: [], counts: {}, byFrom: {}, forks: [], open: [], clip: [], errors: [], watched: [], forkHooked: false, openHooked: false });
+  if (globalThis.__p3782) { const g = globalThis.__p3782; return JSON.stringify({ ok: true, again: true, watched: g.watched, forkHooked: g.forkHooked, openHooked: g.openHooked, menuReplaced: g.menuIsOurs(), popupHooked: g.popupHooked }); }
+  const rec = (globalThis.__p3782 = { calls: [], counts: {}, byFrom: {}, forks: [], open: [], clip: [], errors: [], watched: [], forkHooked: false, openHooked: false, menus: [], menuAnswer: null, menuIsOurs: () => false, popups: [], popupHooked: false });
   const WATCH = ${J(WATCHED)};
+  const ANSWER = ${J(ANSWERED)};
   const UNDEF = { '<undefined>': true };
   const kindOf = (e) => { try { const u = String(e && e.sender && e.sender.getURL ? e.sender.getURL() : ''); return u.includes('/renderer/settings/') ? 'settings' : u.includes('/renderer/index.html') ? 'main' : 'other'; } catch (x) { return 'unknown'; } };
   const argsOf = (a) => { try { return JSON.parse(JSON.stringify(a.map((x) => (x === undefined ? UNDEF : x)))); } catch (x) { return [{ '<unserialisable>': true }]; } };
+  // An answer kept beside its call: a project list by its four fields, a draft by the six the arms read
+  // (never its draft token), a menu's pick as it came. sharing:confirmShare is never in ANSWER: its answer
+  // carries the link.
+  const summaryOf = (ch, v) => {
+    if (ch === 'projects:list') return Array.isArray(v) ? v.map((p) => ({ id: p && p.id, name: p && p.name, path: p && p.path, machineId: p && p.machineId !== undefined ? p.machineId : null })) : null;
+    if (ch === 'sharing:proposeShare') return v && typeof v === 'object' ? { line: v.line, details: v.details, hash: v.hash, name: v.name, folder: v.folder, refusal: v.refusal === undefined ? null : v.refusal } : null;
+    return v === undefined ? null : v;
+  };
   const wrap = (ch, fn) => function (e, ...a) {
     const from = kindOf(e);
     rec.counts[ch] = (rec.counts[ch] || 0) + 1;
     rec.byFrom[from] = (rec.byFrom[from] || 0) + 1;
-    if (WATCH.includes(ch)) rec.calls.push({ ch, from, at: Date.now(), args: argsOf(a) });
-    return fn.call(this, e, ...a);
+    const row = WATCH.includes(ch) ? { ch, from, at: Date.now(), args: argsOf(a) } : null;
+    if (row !== null) rec.calls.push(row);
+    const out = fn.call(this, e, ...a);
+    if (row !== null && ANSWER.includes(ch)) {
+      const keep = (v) => { try { row.answer = JSON.parse(JSON.stringify(summaryOf(ch, v))); } catch (x) { row.answer = { '<unserialisable>': true }; } };
+      if (out !== null && out !== undefined && typeof out.then === 'function') out.then(keep, () => { row.answer = { '<rejected>': true }; });
+      else keep(out);
+    }
+    return out;
   };
   const map = ipcMain._invokeHandlers;
   if (!(map instanceof Map)) return JSON.stringify({ ok: false, why: 'ipcMain holds no invoke map' });
@@ -1714,6 +2189,29 @@ function hooksSource() {
   const handle0 = ipcMain.handle;
   ipcMain.handle = function (ch, fn) { return handle0.call(this, ch, wrap(ch, fn)); };
   rec.watched = WATCH.filter((c) => map.has(c));
+  // ui:popupMenu REPLACED (build/p3793/SPEC.md §8): the run's scripted pick, by a row's label, or
+  // dismissed; no Menu is built and the app's own handler never runs, so nothing opens on his screen.
+  if (map.has('ui:popupMenu')) {
+    const menuW = wrap('ui:popupMenu', (e, input) => {
+      const want = rec.menuAnswer;
+      const items = input && Array.isArray(input.items) ? input.items : [];
+      const hit = want && typeof want.label === 'string' ? items.find((i) => i && i.type !== 'separator' && i.label === want.label) : undefined;
+      const id = hit === undefined ? null : hit.id;
+      rec.menus.push({ at: Date.now(), answered: id });
+      return Promise.resolve(id);
+    });
+    map.set('ui:popupMenu', menuW);
+    rec.menuIsOurs = () => map.get('ui:popupMenu') === menuW;
+  }
+  // Menu.prototype.popup REPLACED by a counter that opens nothing and closes at once: RUN reads it 0.
+  try {
+    const M = electron.Menu;
+    if (M && M.prototype && typeof M.prototype.popup === 'function') {
+      const popW = function (opts) { rec.popups.push({ at: Date.now() }); try { if (opts && typeof opts.callback === 'function') setImmediate(opts.callback); } catch (x) { /* nothing to close */ } };
+      M.prototype.popup = popW;
+      rec.popupHooked = M.prototype.popup === popW;
+    }
+  } catch (x) { rec.errors.push('menu: ' + String(x && x.message)); }
   try {
     const fork0 = utilityProcess.fork;
     const forkW = function (modulePath, ...rest) { rec.forks.push({ at: Date.now(), path: String(modulePath) }); return fork0.call(this, modulePath, ...rest); };
@@ -1730,22 +2228,42 @@ function hooksSource() {
   } catch (x) { rec.errors.push('shell: ' + String(x && x.message)); }
   for (const m of ['readText', 'readHTML', 'readRTF', 'readFindText', 'readBookmark', 'readImage', 'readBuffer', 'availableFormats', 'has', 'read']) if (typeof clipboard[m] === 'function') clipboard[m] = () => { rec.clip.push({ at: Date.now(), m }); return m === 'availableFormats' ? [] : m === 'has' ? false : m === 'readImage' ? nativeImage.createEmpty() : m === 'readBuffer' ? Buffer.alloc(0) : m === 'readBookmark' ? { title: '', url: '' } : ''; };
   for (const m of ['writeText', 'writeHTML', 'writeRTF', 'writeFindText', 'writeBookmark', 'writeImage', 'writeBuffer', 'write', 'clear']) if (typeof clipboard[m] === 'function') clipboard[m] = () => { rec.clip.push({ at: Date.now(), m }); };
-  return JSON.stringify({ ok: true, handlers: map.size, watched: rec.watched, forkHooked: rec.forkHooked, openHooked: rec.openHooked, errors: rec.errors });
+  return JSON.stringify({ ok: true, handlers: map.size, watched: rec.watched, forkHooked: rec.forkHooked, openHooked: rec.openHooked, menuReplaced: rec.menuIsOurs(), popupHooked: rec.popupHooked, errors: rec.errors });
 })()`;
 }
-/** What main recorded: the watched calls, the forks, and the recorders' counts. */
+/** What main recorded: the watched calls (with the answers kept), the forks, and the recorders' counts. */
 async function recorded(k) {
-  return JSON.parse(await mev(k, 'JSON.stringify(globalThis.__p3782 ? { calls: globalThis.__p3782.calls, forks: globalThis.__p3782.forks, byFrom: globalThis.__p3782.byFrom, open: globalThis.__p3782.open.length, clip: globalThis.__p3782.clip.length, errors: globalThis.__p3782.errors } : null)'));
+  return JSON.parse(
+    await mev(
+      k,
+      'JSON.stringify(globalThis.__p3782 ? { calls: globalThis.__p3782.calls, forks: globalThis.__p3782.forks, byFrom: globalThis.__p3782.byFrom, open: globalThis.__p3782.open.length, clip: globalThis.__p3782.clip.length, popups: globalThis.__p3782.popups.length, popupHooked: globalThis.__p3782.popupHooked, menuReplaced: globalThis.__p3782.menuIsOurs(), menus: globalThis.__p3782.menus, errors: globalThis.__p3782.errors } : null)'
+    )
+  );
 }
-const logMark = () => (TS === null ? 0 : TS.readLog().length);
+/** The scripted answer the replaced ui:popupMenu gives next: null (dismissed) or `{ label }` (that row's id). */
+async function setMenuAnswer(k, answer) {
+  return mev(k, `(() => { globalThis.__p3782.menuAnswer = ${J(answer)}; return true; })()`);
+}const logMark = () => (TS === null ? 0 : TS.readLog().length);
 const funnelStartsSince = (mark) => (TS === null ? 0 : TS.readLog().slice(mark).filter((e) => e.kind === 'funnel' && e.role !== 'decoy').length);
 
 // ---------------------------------------------------------------------------
 // Launches
 // ---------------------------------------------------------------------------
 
-/** One launch through the helper, after the preflights and the hidden agents. */
-async function launch(name, body) {
+/** THE WORLD: the folder p1 and one shell in it, which puts p1 in front. Its id is kept for a tab click. */
+async function addWorld(k) {
+  const added = await rev(k.cdp, `window.__p293.addProject(${J(P1)})`);
+  if (!added.ok || typeof added.value !== 'string') throw new Error(`p1 was not added: ${J(added)}`);
+  k.ids.p1 = added.value;
+  const shell = await rev(k.cdp, `window.__p293.createSession(${J({ path: P1, name: SHELL_NAME })})`);
+  if (!shell.ok || typeof shell.value !== 'string') throw new Error(`the shell was not created: ${J(shell)}`);
+  await sleep(1_500);
+}
+/**
+ * One launch through the helper, after the preflights and the hidden agents. With `world: false` the
+ * body starts with no project open (EM's none) and adds the world itself with `addWorld`.
+ */
+async function launch(name, body, { world = true } = {}) {
   const L = LAUNCH[name];
   const pre = preflightStandin(TS, TS.binPath);
   tailscalePreflights.push(pre.ok);
@@ -1780,7 +2298,7 @@ async function launch(name, body) {
   });
   launched.push(name);
   const started = Date.now();
-  const rec = { label: L.label, read: false, open: null, clip: null };
+  const rec = { label: L.label, read: false, open: null, clip: null, popups: null, popupHooked: null };
   recorders.push(rec);
   try {
     const answer = await withElectron(
@@ -1797,7 +2315,7 @@ async function launch(name, body) {
       },
       async (handle) => {
         shims.add(handle.pid);
-        const k = { name, L, handle, cdp: null, main: null, settings: null, settingsId: null, hooks: null, startedAt: Date.now(), logAt: logMark() };
+        const k = { name, L, handle, cdp: null, main: null, settings: null, settingsId: null, hooks: null, ids: {}, startedAt: Date.now(), logAt: logMark() };
         try {
           k.cdp = await attachMainWindow(k);
           currentApp = handle.appPid();
@@ -1815,12 +2333,7 @@ async function launch(name, body) {
             agentsRefused = true;
             throw new Error(`agents:list says an agent resolved: ${held.said}; ${only.said}`);
           }
-          // THE WORLD: the folder p1 and one shell in it, which puts p1 in front.
-          const added = await rev(k.cdp, `window.__p293.addProject(${J(P1)})`);
-          if (!added.ok) throw new Error(`p1 was not added: ${added.error}`);
-          const shell = await rev(k.cdp, `window.__p293.createSession(${J({ path: P1, name: SHELL_NAME })})`);
-          if (!shell.ok || typeof shell.value !== 'string') throw new Error(`the shell was not created: ${J(shell)}`);
-          await sleep(1_500);
+          if (world) await addWorld(k);
           return await body(k);
         } finally {
           try {
@@ -1829,6 +2342,8 @@ async function launch(name, body) {
               rec.read = true;
               rec.open = got.open;
               rec.clip = got.clip;
+              rec.popups = got.popups;
+              rec.popupHooked = got.popupHooked;
             }
           } catch {
             /* a main that would not answer: RUN reads UNREADABLE */
@@ -2003,10 +2518,13 @@ async function settledSheet(k, opened, settledOn, ms = 15_000) {
 }
 /** HEAD's door-off face, settled: the connection drawn with its two steps and Turn on to press. */
 const headDoorOffDrawn = (v) => v.connection === 'sheet' && v.door.steps.length >= 2 && v.buttons.some((b) => b.press === 'turn-on' && b.disabled === false);
-/** The parent's door-off sheet, recorded as it draws it once its sentence is there. */
+/**
+ * The parent's door-off sheet, read whole once it settled, as HEAD's is read: 0.120.0 already draws the
+ * connection there (Phase 378.2), so SH holds HEAD's to it element by element.
+ */
 async function parentDoorOff(k) {
-  const sheet = await settledSheet(k, await openShareSheet(k), (v) => String(v.text ?? '').includes(WORDS.parentNeedsDoor), 10_000);
-  const out = sheet === null ? null : { open: sheet.open, title: sheet.title, text: sheet.text, buttons: sheet.buttons.map((b) => b.text) };
+  const sheet = await settledSheet(k, await openShareSheet(k), headDoorOffDrawn);
+  const out = sheet === null || sheet.open !== true ? sheet : tokenizedSheet(sheet, k);
   await cancelSheet(k);
   return out;
 }
@@ -2018,11 +2536,11 @@ async function doorOnSheet(k) {
   return on.ok ? tokenizedSheet(on.value, k) : null;
 }
 const tokenizedSheet = (v, k) => (v === null ? null : { ...v, line: tokenized(v.line, tokensFor(k.L)), els: tokenizedMap(v.els, tokensFor(k.L)) });
-/** The Shared Projects page with the door on, as drawn. */
+/** The Shared Projects page with the door on, as drawn, the empty face left out (SP compares the rest). */
 async function sharedDoorOn(k) {
   await settingsWindow(k);
   const s = await toSection(k, SHARED_SECTION);
-  const page = (await waitKit(s, 'sharedPage()', (v) => v.connection === false && v.needsDoor === false, 20_000, 300)).value;
+  const page = (await waitKit(s, 'sharedPage(true)', (v) => v.connection === false, 20_000, 300)).value;
   return page === null ? null : { ...page, els: tokenizedMap(page.els, tokensFor(k.L)) };
 }
 /** One Settings state, after a link moved it. */
@@ -2054,17 +2572,226 @@ async function readLinks(k) {
 }
 
 // ---------------------------------------------------------------------------
+// PHASE 379.3's steps (build/p3793/SPEC.md §8): EF, EM, ES and EP
+// ---------------------------------------------------------------------------
+
+/** A reading with every string in it tokenized, however deep. Pure. */
+export function tokenizedDeep(value, tokens) {
+  if (typeof value === 'string') return tokenized(value, tokens);
+  if (Array.isArray(value)) return value.map((x) => tokenizedDeep(x, tokens));
+  if (value !== null && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, tokenizedDeep(v, tokens)]));
+  return value;
+}
+const buttonFacts = (v) => (v === null || v === undefined || v.found !== true ? null : { disabled: v.disabled, title: v.title, wrapTitle: v.wrapTitle });
+const sheetFacts = (v) => (v === null || v === undefined || v.open !== true ? { open: false } : { open: true, title: v.title, mode: v.mode, segments: v.segments });
+/**
+ * EF at one build with the door as it stands: Settings, Shared Projects at 760 × 560 and at 1200 × 560
+ * (set in main), each read once it stopped changing (two reads 400 ms apart alike), then 760 again. At
+ * HEAD the face is waited for first, since it draws only once main's status and this Mac's joins are read.
+ */
+async function readEmptyPage(k, { head }) {
+  await settingsWindow(k);
+  // Mounted fresh at both builds alike: by way of General, whatever page Settings was showing.
+  await toSection(k, 'general');
+  const s = await toSection(k, SHARED_SECTION);
+  const out = {};
+  for (const [w, size] of [['at760', SIZES.own], ['at1200', SIZES.wide]]) {
+    if (!(await settingsSize(k, size.window, size.inner))) throw new Error(`the Settings window would not take ${size.window.join(' × ')}`);
+    if (head) await waitKit(s, 'emptyFace()', (v) => v.faces >= 1, 15_000, 300);
+    else await sleep(1_500);
+    let last = await kit(s, 'emptyFace()');
+    for (let i = 0; i < 12; i += 1) {
+      await sleep(400);
+      const next = await kit(s, 'emptyFace()');
+      const same = J(next) === J(last);
+      last = next;
+      if (same) break;
+    }
+    out[w] = last === null ? null : { ...last, after: last.after.map((x) => tokenized(x, tokensFor(k.L))) };
+  }
+  if (!(await settingsSize(k, SIZES.own.window, SIZES.own.inner))) throw new Error('the Settings window would not take 760 × 560 again');
+  return out;
+}
+/**
+ * EM's none, at hd before any project is added: one press reads the list and finds nothing to offer, the
+ * button turns off with its hover, and a look at the Settings window turns it on reading nothing.
+ */
+async function shareNone(k) {
+  await settingsWindow(k);
+  const s = await toSection(k, SHARED_SECTION);
+  const ready = await waitKit(s, 'shareButton()', (v) => v.found === true && v.disabled === false, 20_000, 300);
+  await setMenuAnswer(k, null);
+  const before = await recorded(k);
+  const pressAt = Date.now();
+  const clicked = ready.ok && (await kit(s, 'pressShare()')) === true;
+  const off = await waitKit(s, 'shareButton()', (v) => v.found === true && v.disabled === true, 10_000, 200);
+  await sleep(800);
+  let rec = await recorded(k);
+  const tokens = tokensFor(k.L);
+  const none = {
+    clicked,
+    replaced: rec.menuReplaced === true,
+    popupHooked: rec.popupHooked === true,
+    lists: answeredFrom(rec, 'projects:list', pressAt, 'settings').map((c) => ({ args: c.args, answer: tokenizedDeep(c.answer ?? null, tokens) })),
+    menus: answeredFrom(rec, 'ui:popupMenu', pressAt, 'settings').length,
+    native: rec.popups - before.popups,
+    after: buttonFacts(off.value)
+  };
+  const lookAt = Date.now();
+  none.looked = (await kit(s, 'look()')) === true;
+  const back = await waitKit(s, 'shareButton()', (v) => v.found === true && v.disabled === false, 5_000, 200);
+  await sleep(600);
+  rec = await recorded(k);
+  none.afterLook = buttonFacts(back.value);
+  none.listsAfterLook = callsFrom(rec, 'projects:list', lookAt, 'settings').length;
+  // FA's return is counted from every window: the Settings window is closed before FA opens its sheet.
+  await closeSettings(k);
+  return none;
+}
+/** EM and ES's world at ha: p2 and dup/p1 added beside p1 (whose shell put it in front), each id kept. */
+async function moreProjects(k) {
+  for (const x of EXTRA_PROJECTS) {
+    const added = await rev(k.cdp, `window.__p293.addProject(${J(join(HOME, x.rel))})`);
+    if (!added.ok || typeof added.value !== 'string') throw new Error(`${x.rel} was not added: ${J(added)}`);
+    k.ids[x.key] = added.value;
+  }
+  return { ...k.ids };
+}
+/**
+ * EM's projects, at ha: Settings opened fresh, nothing read until the press, then one read and one menu
+ * from the Settings window, answered dismissed by the run's recorder (no native menu is built).
+ */
+async function shareMenu(k) {
+  const live = { hooks: k.hooks, menuReplaced: false, popupHooked: false };
+  await closeSettings(k);
+  const openedAt = Date.now();
+  await settingsWindow(k);
+  const s = await toSection(k, SHARED_SECTION);
+  const ready = await waitKit(s, 'shareButton()', (v) => v.found === true && v.disabled === false, 20_000, 300);
+  await sleep(1_500);
+  let rec = await recorded(k);
+  const listsBefore = callsFrom(rec, 'projects:list', openedAt, 'settings').length;
+  await setMenuAnswer(k, null);
+  const btn = await kit(s, 'shareButton()');
+  const nativeBefore = rec.popups;
+  const pressAt = Date.now();
+  const clicked = ready.ok && (await kit(s, 'pressShare()')) === true;
+  await waitFor(async () => answeredFrom(await recorded(k), 'ui:popupMenu', pressAt, 'settings').some((c) => c.answer !== undefined), 10_000, 250);
+  await sleep(800);
+  rec = await recorded(k);
+  live.menuReplaced = rec.menuReplaced === true;
+  live.popupHooked = rec.popupHooked === true;
+  const tokens = tokensFor(k.L);
+  return {
+    live,
+    projects: {
+      clicked,
+      listsBefore,
+      lists: answeredFrom(rec, 'projects:list', pressAt, 'settings').map((c) => ({ args: c.args, answer: tokenizedDeep(c.answer ?? null, tokens) })),
+      menus: answeredFrom(rec, 'ui:popupMenu', pressAt, 'settings').map((c) => ({ from: c.from, input: tokenizedDeep(c.args?.[0] ?? null, tokens), answer: c.answer === undefined ? 'unanswered' : c.answer })),
+      corner: btn?.found === true ? btn.corner : null,
+      proposeShare: callsFrom(rec, 'sharing:proposeShare', pressAt, 'settings').length,
+      native: rec.popups - nativeBefore,
+      sheetOpen: (await kit(s, 'sheetOpen()')) === true
+    }
+  };
+}
+/** Until every proposeShare a window asked since a moment has its answer kept. */
+async function draftsAnswered(k, since, from) {
+  await waitFor(async () => {
+    const calls = answeredFrom(await recorded(k), 'sharing:proposeShare', since, from);
+    return calls.length > 0 && calls.every((c) => c.answer !== undefined);
+  }, 15_000, 250);
+}
+/**
+ * ES, at ha with the door on: the menu answers the row labelled p2, the share sheet opens over the
+ * Settings page and is cancelled; then p2's tab is clicked in the main window and File → Share Project…
+ * asks for its draft, cancelled too. A pair whose two lines straddle a minute is asked once more.
+ */
+async function sharePick(k) {
+  const tokens = tokensFor(k.L);
+  const st = await pocketStatus(k);
+  const es = { live: { hooks: k.hooks, menuReplaced: false }, folder: tokenized(join(HOME, 'p2'), tokens), doorOn: st?.state === 'listening', attempts: 0, settings: null, main: null, tab: null, cancel: { settings: false, main: false } };
+  const since = Date.now();
+  const tok = (c) => ({ from: c.from, args: tokenizedDeep(c.args, tokens), answer: tokenizedDeep(c.answer ?? null, tokens) });
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    es.attempts = attempt;
+    await settingsWindow(k);
+    const s = await toSection(k, SHARED_SECTION);
+    await waitKit(s, 'shareButton()', (v) => v.found === true && v.disabled === false, 20_000, 300);
+    await setMenuAnswer(k, { label: 'p2' });
+    const pressAt = Date.now();
+    await kit(s, 'pressShare()');
+    const sheet = await waitKit(s, 'sheet()', (v) => v.open === true && v.mode === true, 30_000, 300);
+    await draftsAnswered(k, pressAt, 'settings');
+    let rec = await recorded(k);
+    es.settings = { sheet: sheetFacts(sheet.value), calls: answeredFrom(rec, 'sharing:proposeShare', pressAt, 'settings').map(tok), picked: answeredFrom(rec, 'ui:popupMenu', pressAt, 'settings').map((c) => c.answer ?? null) };
+    if (es.settings.sheet.open) await kit(s, `clickSheetButton(${J(WORDS.cancel)})`);
+    es.cancel.settings = (await waitKit(s, 'sheetOpen()', (v) => v === false, 10_000, 250)).ok;
+    await setMenuAnswer(k, null);
+    await kit(k.cdp, `tabTo(${J(k.ids.p2 ?? '')})`);
+    es.tab = { selected: (await waitKit(k.cdp, `tabSelected(${J(k.ids.p2 ?? '')})`, (v) => v === true, 10_000, 200)).ok };
+    const mainAt = Date.now();
+    await openShareSheet(k);
+    const mainSheet = await waitKit(k.cdp, 'sheet()', (v) => v.open === true && v.mode === true, 30_000, 300);
+    await draftsAnswered(k, mainAt, 'main');
+    rec = await recorded(k);
+    es.main = { sheet: sheetFacts(mainSheet.value), calls: answeredFrom(rec, 'sharing:proposeShare', mainAt, 'main').map(tok) };
+    es.cancel.main = await cancelSheet(k);
+    es.live.menuReplaced = rec.menuReplaced === true;
+    if (!straddled(es.settings.calls[0]?.answer, es.main.calls[0]?.answer)) break;
+    say(`ES: the two drafts straddled a minute on attempt ${String(attempt)}${attempt === 1 ? '; asking both once more' : ''}`);
+  }
+  es.confirmShare = callsFrom(await recorded(k), 'sharing:confirmShare', since).length;
+  return es;
+}
+/**
+ * EP at one build with the door on: p1 brought to the front, File → Share Project…, Make link pressed ONCE
+ * and Done; the link is never read (only whether the sheet is open and its buttons' words). Then Settings,
+ * Shared Projects read at 760 × 560, each open invite's id taken out as a token.
+ */
+async function sharePresent(k) {
+  if (typeof k.ids.p1 === 'string') {
+    await kit(k.cdp, `tabTo(${J(k.ids.p1)})`);
+    await waitKit(k.cdp, `tabSelected(${J(k.ids.p1)})`, (v) => v === true, 10_000, 200);
+  }
+  const before = await recorded(k);
+  const since = Date.now();
+  await openShareSheet(k);
+  const ready = await waitKit(k.cdp, 'sheet()', (v) => v.open === true && v.makeLink?.drawn === true && v.makeLink.disabled === false, 30_000, 300);
+  if (!ready.ok) throw new Error('the door-on share sheet never offered Make link to press');
+  const pressed = (await kit(k.cdp, `click(${J('[data-sharing-sheet="share"] [data-sharing-press="make-link"]')})`)) === true;
+  const done = await waitKit(k.cdp, 'sheetButtons()', (v) => Array.isArray(v) && v.includes(WORDS.done), 30_000, 300);
+  if (done.ok) await kit(k.cdp, `clickSheetButton(${J(WORDS.done)})`);
+  const closed = await waitKit(k.cdp, 'sheetOpen()', (v) => v === false, 10_000, 250);
+  const rec = await recorded(k);
+  const confirms = callsFrom(rec, 'sharing:confirmShare', since);
+  const made = { pressed, confirmShare: confirms.length, from: confirms[0]?.from ?? null, closed: closed.ok, clip: rec.clip - before.clip };
+  await settingsWindow(k);
+  await toSection(k, 'general');
+  const s = await toSection(k, SHARED_SECTION);
+  if (!(await settingsSize(k, SIZES.own.window, SIZES.own.inner))) throw new Error('the Settings window would not take 760 × 560');
+  const got = await waitKit(s, 'sharedPage(false)', (v) => v.groups === 1 && v.inviteIds.length === 1, 20_000, 300);
+  await sleep(600);
+  const page = (await kit(s, 'sharedPage(false)')) ?? got.value;
+  if (page === null) return { made, page: null };
+  const tokens = [...tokensFor(k.L), ...page.inviteIds.filter((id) => typeof id === 'string' && id.length >= 2).map((id) => [id, '<INVITE>'])];
+  return { made, page: { inner: page.inner, section: page.section, face: page.face, groups: page.groups, invites: page.inviteIds.length, wordList: page.wordList.map((w) => tokenized(w, tokens)), els: tokenizedMap(page.els, tokens) } };
+}
+
+// ---------------------------------------------------------------------------
 // The run
 // ---------------------------------------------------------------------------
 
-const R = { RAIL: { parent: {}, head: {} }, PAGES: { parent: null, head: null, shared: { parent: null, head: null } }, PH: { parent: {}, head: {} }, SH: {}, REC: {}, SP: {}, FA: {}, DL: { parent: null, head: null } };
+const R = { RAIL: { parent: {}, head: {} }, PAGES: { parent: null, head: null, shared: { parent: null, head: null } }, PH: { parent: {}, head: {} }, SH: {}, REC: {}, SP: {}, FA: {}, DL: { parent: null, head: null }, EF: { parent: {}, head: {} }, EM: { live: null, none: null, projects: null }, ES: {}, EP: { parent: null, head: null } };
 
 try {
   rmSync(RUN, { recursive: true, force: true });
   mkdirSync(RUN, { recursive: true });
-  for (const dir of [HOME, P1, NODE_BIN]) mkdirSync(dir, { recursive: true });
+  for (const dir of [HOME, P1, NODE_BIN, ...EXTRA_PROJECTS.map((x) => join(HOME, x.rel))]) mkdirSync(dir, { recursive: true });
   symlinkSync(process.execPath, join(NODE_BIN, 'node'));
   writeFileSync(join(P1, 'README.md'), '# Phase 378.2, the folder shared\n');
+  for (const x of EXTRA_PROJECTS) writeFileSync(join(HOME, x.rel, 'README.md'), `# Phase 379.3, ${x.rel}\n`);
   for (const f of ['.profile', '.zprofile', '.zshrc', '.bashrc']) writeFileSync(join(HOME, f), `export PATH="${APP_PATH}"\nexport HISTFILE=/dev/null\nPS1='p3782 $ '\n`, 'utf8');
   writeFileSync(join(HOME, '.hushlogin'), '');
   TS = makeStandin({ dir: STANDIN_DIR, scenario: { ...DEFAULT_SCENARIO } });
@@ -2079,7 +2806,12 @@ try {
     await launch('pa', async (k) => {
       if (on('RAIL')) {
         const rails = await step('pa rail', () => readRails(k));
-        if (rails !== null) R.RAIL.parent = rails;
+        if (rails !== null) {
+          R.RAIL.parent = rails;
+          // Since the rebase every RAIL clause is graded at both builds, the arrow keys too.
+          R.RAIL.parent.up = await step('pa rail up', () => railKey(k, 'Machines', KEY.up));
+          R.RAIL.parent.down = await step('pa rail down', () => railKey(k, 'Shared Projects', KEY.down));
+        }
       }
       if (on('PAGES')) {
         const pages = await step('pa pages', () => readPages(k, { twice: true }));
@@ -2088,6 +2820,7 @@ try {
           R.PAGES.shared.parent = pages.shared;
         }
       }
+      if (on('EF')) R.EF.parent.off = await step('pa empty face off', () => readEmptyPage(k, { head: false }));
       if (on('SH')) R.SH.parentOff = await step('pa door-off sheet', () => parentDoorOff(k));
       if (PARENT_PHONE_PATH) {
         const path = await step('pa phone path', () => phonePath(k));
@@ -2097,6 +2830,9 @@ try {
         }
         if (on('SH')) R.SH.parentOn = await step('pa door-on sheet', () => doorOnSheet(k));
         if (on('SP')) R.SP.parentOn = await step('pa door-on page', () => sharedDoorOn(k));
+        if (on('EF')) R.EF.parent.on = await step('pa empty face on', () => readEmptyPage(k, { head: false }));
+        // EP makes a link, which ends the empty page: after every read of it.
+        if (on('EP')) R.EP.parent = await step('pa share present', () => sharePresent(k));
       }
       if (on('DL')) R.DL.parent = await step('pa links', () => readLinks(k));
     });
@@ -2122,7 +2858,8 @@ try {
           R.PAGES.shared.head = pages.shared;
         }
       }
-      if (on('SH') || on('REC')) {
+      if (on('EF')) R.EF.head.off = await step('ha empty face off', () => readEmptyPage(k, { head: true }));
+      if (HEAD_SHARE_PATH) {
         await step('ha share path', async () => {
           // Settings stays open on Shared Projects, its own connection drawn, while the sheet turns the door
           // on: two surfaces over one door, and only the sheet's press may reach it.
@@ -2135,7 +2872,8 @@ try {
           const sh = { project: PROJECT, folder: tokenized(P1, tokensFor(k.L)), name: NAME, parentOff: R.SH.parentOff ?? null, parentOn: R.SH.parentOn ?? null, live };
           R.SH = sh;
           const off = await settledSheet(k, await openShareSheet(k), headDoorOffDrawn);
-          sh.off = off === null ? { open: false } : { ...off, els: undefined };
+          // Kept whole since the rebase: SH holds it to 0.120.0's door-off sheet, element by element.
+          sh.off = off === null ? { open: false } : off.open === true ? tokenizedSheet(off, k) : off;
           let rec = await recorded(k);
           live.proposeAtMount = callsFrom(rec, 'sharing:proposeShare', since, 'main').length;
           live.settingsCalls = rec?.byFrom?.settings ?? 0;
@@ -2193,6 +2931,21 @@ try {
           return true;
         });
       }
+      // PHASE 379.3, with the door on: the face, then the menu over three projects, the pick, and a link.
+      if (on('EF')) R.EF.head.on = await step('ha empty face on', () => readEmptyPage(k, { head: true }));
+      if (on('EM') || on('ES')) await step('ha more projects', () => moreProjects(k));
+      if (on('EM')) {
+        const menu = await step('ha share menu', () => shareMenu(k));
+        if (menu !== null) {
+          R.EM.live = menu.live;
+          R.EM.projects = menu.projects;
+        }
+      }
+      if (on('ES')) {
+        const pick = await step('ha share pick', () => sharePick(k));
+        if (pick !== null) R.ES = pick;
+      }
+      if (on('EP')) R.EP.head = await step('ha share present', () => sharePresent(k));
     });
   }
 
@@ -2240,9 +2993,9 @@ try {
         if (approval.ok) TS.approve();
         live.approved = approval.ok;
         const listening = await waitStatus(k, (x) => x.state === 'listening', 90_000);
-        const gone = await waitKit(s, 'sharedPage()', (v) => v.connection === false, 30_000, 300);
+        const gone = await waitKit(s, 'sharedPage(true)', (v) => v.connection === false, 30_000, 300);
         sp.published = { listening: listening.ok, connectionGone: gone.ok };
-        const page = (await waitKit(s, 'sharedPage()', (v) => v.connection === false, 5_000, 300)).value;
+        const page = (await waitKit(s, 'sharedPage(true)', (v) => v.connection === false, 5_000, 300)).value;
         sp.on = page === null ? null : { ...page, els: tokenizedMap(page.els, tokensFor(k.L)) };
         rec = await recorded(k);
         // Approve in Tailscale is never pressed: nothing reached shell from the wait to the end of the path.
@@ -2265,6 +3018,13 @@ try {
     TS.setScenario({ ...DEFAULT_SCENARIO, backendState: 'Stopped' }, { merge: false });
     const scenario = TS.scenario();
     await launch('hd', async (k) => {
+      // EM's none first, with no project open: the launch adds its world only after it.
+      if (on('EM')) R.EM.none = await step('hd no project', () => shareNone(k));
+      const world = await step('hd world', async () => {
+        await addWorld(k);
+        return true;
+      });
+      if (world === null || !on('FA')) return;
       await step('hd failure and return', async () => {
         const live = { hooks: k.hooks, forkHooked: k.hooks?.forkHooked === true, scenarioTook: scenario.backendState === 'Stopped', rewritten: false };
         const fa = { live };
@@ -2308,7 +3068,7 @@ try {
         fa.doorForks = doorForksSince(rec, since);
         return true;
       });
-    });
+    }, { world: false });
     TS.setScenario({ ...DEFAULT_SCENARIO }, { merge: false });
   }
 
@@ -2323,6 +3083,15 @@ try {
   if (on('SP')) arm('SP', { ...R.SP, stopped: stoppedFor('SP') });
   if (on('FA')) arm('FA', { ...R.FA, stopped: stoppedFor('FA') });
   if (on('DL')) arm('DL', { ...R.DL, stopped: stoppedFor('DL') });
+  if (on('EF')) arm('EF', { ...R.EF, stopped: stoppedFor('EF') });
+  if (on('EM')) {
+    // Printed and never graded: what this world cannot drive (build/p3793/SPEC.md D12).
+    report.printed.notDriven = { EM: [...NOT_DRIVEN] };
+    for (const x of NOT_DRIVEN) say(`notDriven EM: ${x}; E11's rows and the verifier's attack hold it`);
+    arm('EM', { ...R.EM, notDriven: [...NOT_DRIVEN], stopped: stoppedFor('EM') });
+  }
+  if (on('ES')) arm('ES', { ...R.ES, stopped: stoppedFor('ES') });
+  if (on('EP')) arm('EP', { ...R.EP, stopped: stoppedFor('EP') });
   if (on('PAGES') && R.PAGES.parent !== null && R.PAGES.head !== null) {
     report.printed.masks = Object.fromEntries(PAGE_IDS.filter((id) => R.PAGES.parent[id]?.a && R.PAGES.parent[id]?.b).map((id) => [id, [...maskOf(R.PAGES.parent[id].a, R.PAGES.parent[id].b)]]));
     for (const [id, keys] of Object.entries(report.printed.masks)) if (keys.length > 0) say(`PAGES masked on ${id}, because it moved between the parent's two reads: ${J(keys)}`);
@@ -2394,7 +3163,7 @@ try {
     socketGone: socketRead && socketAsk.status !== 0,
     census,
     history,
-    recorders: recorders.map((x) => ({ label: x.label, read: x.read, open: x.open, clip: x.clip }))
+    recorders: recorders.map((x) => ({ label: x.label, read: x.read, open: x.open, clip: x.clip, popups: x.popups, popupHooked: x.popupHooked }))
   });
   for (const id of [...ARM_IDS.filter(on), 'RUN']) {
     if (report.arms.some((a) => a.id === id)) continue;

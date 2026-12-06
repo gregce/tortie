@@ -650,13 +650,17 @@ describe('S4: the Settings page', () => {
 
   // MOVED BY PHASE 378.2 (build/p3782/SPEC.md D5, D7): the page turns the
   // connection on where it is, and no longer sends him to Phone.
-  it('S4: with the door off draws the connection, and nothing else, when nothing is shared', () => {
+  // MOVED BY PHASE 379.3 (build/p3793/SPEC.md D1, D2): with nothing shared the
+  // page draws the empty face, under the connection.
+  it('S4: with the door off draws the connection, then the empty face, when nothing is shared', () => {
     const html = view({ status: OFF });
     expect(html).toContain('data-connection="settings"');
     expect(html).toContain(copy.CONNECTION_LABEL);
     expect(html).toContain(copy.CONNECTION_SAME);
     expect(html).not.toContain('Open Phone');
     expect(html).not.toContain(copy.BTN_INVITE_MAC);
+    expect(html.indexOf('data-connection="settings"')).toBeLessThan(html.indexOf('data-shared-empty="true"'));
+    expect(html.split('data-shared-empty="true"')).toHaveLength(2);
   });
 
   it('S4: groups his folders, the Macs first, with the level pressed and Invite a Mac', () => {
@@ -860,8 +864,9 @@ describe('S4: the File rows’ arms', () => {
   it('S4: Share Project… opens the sheet for a project on this Mac and answers one sentence otherwise', () => {
     const text = read('src/renderer/app/menu-actions.ts');
     const arm = text.slice(text.indexOf("case 'share-project': {"), text.indexOf("case 'join-shared-project': {"));
-    expect(arm).toContain('isSharedProject(project)');
-    expect(arm).toContain('isLocalTarget(targetOfProject(project))');
+    // MOVED BY PHASE 379.3 (build/p3793/SPEC.md D7): the rule is declared once,
+    // `canShareProject` in ../shareable.ts, which the tab's menu and Settings ask too.
+    expect(arm).toContain('!canShareProject(project)');
     expect(arm).toContain("s.toast('info', SHARE_NEEDS_LOCAL)");
     expect(arm).toContain('openShareSheet(project.path, project.name)');
     expect(arm.indexOf('if (sheetOpen) return;')).toBeGreaterThan(-1);

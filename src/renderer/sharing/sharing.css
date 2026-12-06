@@ -464,6 +464,16 @@
   margin: 0 0 var(--space-6);
 }
 
+/* Phase 379.3 (build/p3793/SPEC.md D4): the empty page's lead and foot lines,
+   in the same tokens as the line above, under a class of their own because a
+   `.set-shared-note` is a press's answer and these are not. */
+.set-shared-line {
+  margin: 0 0 var(--space-6);
+  font-size: var(--text-sm);
+  line-height: var(--lh-sm);
+  color: var(--text-secondary);
+}
+
 /* ===================================================== Phase 378.2 (D11) */
 
 /* ------------------------------------- the connection, on the share sheet */

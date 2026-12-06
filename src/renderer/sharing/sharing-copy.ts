@@ -48,6 +48,14 @@
  * sent a person to Settings, Phone: the share surfaces now turn the connection
  * on where they are. No word of the share surfaces' own names the phone page
  * (`conformance:pocket` RA3); the one sentence says the iPhone shares it.
+ *
+ * PHASE 379.3 ADDS THE EMPTY PAGE'S WORDS (build/p3793/SPEC.md D5), his, the
+ * face he chose: `FLAVOR_LINE` directly after `FLAVOR_LABEL`, one line per mode
+ * beside the share sheet's own Mode words, and the lead line, `Share a
+ * Project…`, the foot line and the button's hover directly after `CLAUDE_ONLY`
+ * in the Settings, Shared Projects block. `__tests__/p3793-empty-face.test.tsx`
+ * (row E8) holds the face to 58 words exactly. `SHARE_NEEDS_LOCAL` is the File
+ * menu's toast, a different sentence for a different surface.
  */
 
 import type { SharedFlavor, SharedLevel } from '@shared/shared-projects';
@@ -168,6 +176,17 @@ export const SHARED_PROJECTS_TITLE = 'Shared Projects';
 /** The glyph line (his "an icon say so"): Claude Code's mark stands before it. */
 export const CLAUDE_ONLY = 'Claude Code sessions only';
 /**
+ * Phase 379.3 (build/p3793/SPEC.md D5): the page with nothing shared and
+ * nothing joined. His words, the face he chose; the two modes' lines sit
+ * beside `FLAVOR_LABEL` below.
+ */
+export const SHARED_EMPTY_LEAD = "Let another person's Mac work on one of your projects. Nothing is shared yet.";
+/** The press that lists this Mac's open projects in a native menu, then opens the share sheet. */
+export const BTN_SHARE_A_PROJECT = 'Share a Project…';
+export const SHARED_EMPTY_FOOT = 'Got a link from someone? Click it on this Mac and Tortie opens it.';
+/** The button's hover once a press found no project open on this Mac that can be shared. */
+export const SHARE_OPEN_FIRST = 'Open a project on this Mac first.';
+/**
  * `Joined today at 16:02`, from the join time main keeps on disk (D11).
  * Yesterday and the six days before name their day; older joins their date.
  */
@@ -251,6 +270,14 @@ export const ROW_MODE = 'Mode';
 export const FLAVOR_LABEL: Readonly<Record<SharedFlavor, string>> = {
   sessions: 'Sessions',
   orchestrator: 'Orchestrator'
+};
+/**
+ * Phase 379.3 (build/p3793/SPEC.md D5): what each mode lets another person's
+ * Mac do, one line each, under its label on the empty Shared Projects page.
+ */
+export const FLAVOR_LINE: Readonly<Record<SharedFlavor, string>> = {
+  sessions: 'They see your Claude Code sessions, and type into them if you allow.',
+  orchestrator: 'Their Mac clones the project and runs its own orchestrator beside yours.'
 };
 /** The Orchestrator sheet's second step row: the project's shared folder (D2, D13). */
 export const STEP_SHARED_FOLDER = 'Shared folder';

@@ -82,8 +82,10 @@ import {
   showViewAction
 } from './shell-actions';
 // Phase 378. File > Share Project… and File > Join a Shared Project….
-import { isLocalTarget, targetOfProject } from '@shared/workspace-target';
-import { isSharedProject, openShareSheet } from '../state/sharing-slice';
+// Phase 379.3: which projects can be shared is one rule, `canShareProject`
+// (../sharing/shareable.ts), asked here, by a tab's menu and by Settings.
+import { canShareProject } from '../sharing/shareable';
+import { openShareSheet } from '../state/sharing-slice';
 import { isSharedMachineId } from '@shared/shared-projects';
 import { JOIN_UNSUPPORTED, NO_NEW_SESSION_HERE, SHARE_NEEDS_LOCAL } from '../sharing/sharing-copy';
 import { joinSharedAction } from './project-menu';
@@ -304,7 +306,7 @@ export function runMenuAction(action: AnyMenuActionWithProjects): void {
     case 'share-project': {
       if (sheetOpen) return;
       const project = s.activeProject();
-      if (project === null || isSharedProject(project) || !isLocalTarget(targetOfProject(project))) {
+      if (project === null || !canShareProject(project)) {
         s.toast('info', SHARE_NEEDS_LOCAL);
         return;
       }

@@ -4,6 +4,12 @@ Each commit appears once under Added, Changed or Fixed. Every bullet stays on on
 
 The operator set the style on 2026-08-23 by rewriting every entry, and it binds every entry after. An item is one or two sentences. It says what a person can now do or what no longer goes wrong, in plain words, and then stops. A limit that a person will hit goes in the same item in one clause, e.g. "Saves have no undo", and a limit nobody will hit stays in the commit body. No measured numbers unless the number is the point. No build story, no file names, no gate names. The lead paragraph says what the release is about in two or three sentences and lists nothing.
 
+## Unreleased
+
+### Changed
+
+- With nothing shared yet, Settings, Shared Projects now says what Sessions and Orchestrator each let another person's Mac do, and Share a Project… starts a share from there for a project open on this Mac
+
 ## 0.120.0 (2026-12-04)
 
 This release lets two Macs run one project's orchestrator together: the Mac that joins sets itself up from your link, and each Mac sees the other's sessions and who holds each phase. Sharing also moves into Settings under Remote Access, beside Machines, and can turn its connection on where you are.

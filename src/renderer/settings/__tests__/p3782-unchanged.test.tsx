@@ -287,6 +287,32 @@ describe('U2: Settings, Shared Projects with the door on is the parent’s page'
     expect(Object.keys(FIXED?.U2 ?? {}).sort()).toEqual(rowsOf('U2').sort());
   });
   for (const name of rowsOf('U2')) {
+    // MOVED BY PHASE 379.3 (build/p3793/SPEC.md D1, D2, §6): with nothing shared
+    // the page now draws the empty face, once; with it taken out the page is
+    // still the parent's byte for byte. The fixture is the parent's truth and
+    // is not rewritten.
+    if (name === 'nothing') {
+      it('U2: nothing, byte for byte but for the one empty face', () => {
+        const html = DRAWN.U2[name] ?? '';
+        const open = '<div data-shared-empty="true">';
+        expect(html.split(open)).toHaveLength(2);
+        const start = html.indexOf(open);
+        let depth = 0;
+        let end = -1;
+        const tag = /<div\b|<\/div>/g;
+        tag.lastIndex = start;
+        for (let t = tag.exec(html); t !== null; t = tag.exec(html)) {
+          depth += t[0] === '</div>' ? -1 : 1;
+          if (depth === 0) {
+            end = t.index + '</div>'.length;
+            break;
+          }
+        }
+        expect(end).toBeGreaterThan(start);
+        expect(html.slice(0, start) + html.slice(end)).toBe(FIXED?.U2[name]);
+      });
+      continue;
+    }
     it(`U2: ${name}, byte for byte`, () => {
       expect(DRAWN.U2[name]).toBe(FIXED?.U2[name]);
     });

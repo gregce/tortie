@@ -40,7 +40,9 @@
  * while a LIVE run is on, and each effect runs when its dependencies moved (the
  * p3331 harness's shape). A live run calls the component itself, so the
  * element it returns is the view it hands its props to, and a press is that
- * prop called. Outside a live run every hook is React's own.
+ * prop called. Outside a live run every hook is React's own. Since Phase
+ * 379.3 the seam is `../../settings/__tests__/live-react.ts`, shared with
+ * p3793-empty-face's test.
  */
 
 import { readFileSync } from 'node:fs';
@@ -49,6 +51,7 @@ import { fileURLToPath } from 'node:url';
 import type React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { liveRun, type Live, type LiveRun } from '../../settings/__tests__/live-react';
 import type { PocketAllowResult, PocketStatus, SharedOwnerStatus, SharedShareDraft } from '@shared/ipc';
 // The statuses C5 draws are U1's own, from the one module both files read.
 import { NAME, NOW, U1_STATUSES, phoneViewProps } from '../../settings/__tests__/p3782-statuses';
@@ -57,63 +60,11 @@ import { NAME, NOW, U1_STATUSES, phoneViewProps } from '../../settings/__tests__
 // The live seam: react's hooks kept by call order while a live run is on
 // ---------------------------------------------------------------------------
 
-const hoisted = vi.hoisted(() => ({
-  live: null as null | {
-    slots: unknown[];
-    at: number;
-    dirty: boolean;
-    pending: { fn: () => unknown; deps: readonly unknown[] | undefined }[];
-  }
-}));
+const hoisted = vi.hoisted(() => ({ live: null as LiveRun | null }));
 
-vi.mock('react', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('react')>();
-  const slot = <T,>(make: () => T): T => {
-    const h = hoisted.live;
-    if (h === null) throw new Error('no live run');
-    const i = h.at;
-    h.at += 1;
-    if (!(i in h.slots)) h.slots[i] = make();
-    return h.slots[i] as T;
-  };
-  const sameDeps = (a: readonly unknown[] | undefined, b: readonly unknown[] | undefined): boolean =>
-    a !== undefined && b !== undefined && a.length === b.length && a.every((v, i) => Object.is(v, b[i]));
-  const useEffect = (fn: () => unknown, deps?: readonly unknown[]): void => {
-    if (hoisted.live !== null) {
-      hoisted.live.pending.push({ fn, deps });
-      return;
-    }
-    actual.useEffect(fn as () => void, deps as unknown[] | undefined);
-  };
-  const useRef = (init: unknown): { current: unknown } =>
-    hoisted.live !== null ? slot(() => ({ current: init })) : actual.useRef(init);
-  const useCallback = <F,>(fn: F, deps: readonly unknown[]): F => {
-    if (hoisted.live === null) return actual.useCallback(fn as never, deps) as F;
-    const cell = slot(() => ({ fn, deps }));
-    if (!sameDeps(cell.deps, deps)) {
-      cell.fn = fn;
-      cell.deps = deps;
-    }
-    return cell.fn;
-  };
-  const useState = (init: unknown): [unknown, (next: unknown) => void] => {
-    const live = hoisted.live;
-    if (live === null) return actual.useState(init) as [unknown, (next: unknown) => void];
-    const cell = slot(() => {
-      const c = { value: typeof init === 'function' ? (init as () => unknown)() : init, set: (_next: unknown): void => undefined };
-      c.set = (next: unknown): void => {
-        const value = typeof next === 'function' ? (next as (v: unknown) => unknown)(c.value) : next;
-        if (Object.is(value, c.value)) return;
-        c.value = value;
-        live.dirty = true;
-      };
-      return c;
-    });
-    return [cell.value, cell.set];
-  };
-  const hooks = { useCallback, useEffect, useRef, useState };
-  return { ...actual, default: { ...actual, ...hooks }, ...hooks };
-});
+vi.mock('react', async (importOriginal) =>
+  (await import('../../settings/__tests__/live-react')).liveReact(await importOriginal<typeof import('react')>(), hoisted)
+);
 
 // The Settings store behind the env picker reads window, localStorage and
 // document while zustand builds its first state, so they exist before any
@@ -313,59 +264,8 @@ function drawPage(over: Partial<PageProps>): string {
 // The live run: a component called with its hooks kept, its effects run
 // ---------------------------------------------------------------------------
 
-interface Live {
-  /** The element the component returned on its last render. */
-  element(): React.ReactElement<Record<string, unknown>>;
-  /** Render again, and run effects, until nothing more moves. */
-  settle(): Promise<void>;
-  unmount(): void;
-}
-
 function live<P>(component: (props: P) => React.ReactNode, props: P): Live {
-  const h = { slots: [] as unknown[], at: 0, dirty: false, pending: [] as { fn: () => unknown; deps: readonly unknown[] | undefined }[] };
-  const ran: ({ deps: readonly unknown[] | undefined; cleanup: (() => void) | undefined } | undefined)[] = [];
-  let element: React.ReactElement<Record<string, unknown>> | null = null;
-  const same = (a: readonly unknown[] | undefined, b: readonly unknown[] | undefined): boolean =>
-    a !== undefined && b !== undefined && a.length === b.length && a.every((v, i) => Object.is(v, b[i]));
-  const render = (): void => {
-    h.at = 0;
-    h.pending = [];
-    h.dirty = false;
-    hoisted.live = h;
-    try {
-      element = component(props) as React.ReactElement<Record<string, unknown>>;
-    } finally {
-      hoisted.live = null;
-    }
-    h.pending.forEach((effect, i) => {
-      const before = ran[i];
-      if (before !== undefined && same(before.deps, effect.deps)) return;
-      before?.cleanup?.();
-      const cleanup = effect.fn();
-      ran[i] = { deps: effect.deps, cleanup: typeof cleanup === 'function' ? (cleanup as () => void) : undefined };
-    });
-  };
-  render();
-  return {
-    element: () => {
-      if (element === null) throw new Error('nothing was rendered');
-      return element;
-    },
-    settle: async () => {
-      for (let round = 0; round < 50; round += 1) {
-        if (h.dirty) {
-          render();
-          continue;
-        }
-        await new Promise((r) => setTimeout(r, 0));
-        if (!h.dirty) return;
-      }
-      throw new Error('the component never settled');
-    },
-    unmount: () => {
-      for (const r of ran) r?.cleanup?.();
-    }
-  };
+  return liveRun(hoisted, component, props);
 }
 
 /** A window and a document of plain EventTargets holding `gmux`, installed as the globals for one live run. */
@@ -815,7 +715,9 @@ describe('C6: the words of the share surfaces with the door off', () => {
     }
   });
 
-  it('C6: the sheet reads 19 words with the door off and Tailscale installed, and the page 26 with nothing shared', () => {
+  // Phase 379.3: the page's 26 are its words above the empty face, which the
+  // cut below takes away with everything after the connection.
+  it('C6: the sheet reads 19 words with the door off and Tailscale installed, and the page 26 above the empty face with nothing shared', () => {
     const off = STATUSES['off'] ?? null;
     // The connection is drawn over main's status; in a static drawing the
     // sheet's own connection has none yet, so its face is drawn over `off`.

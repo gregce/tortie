@@ -81,7 +81,9 @@
  * no other: a folder on another machine, or a project this Mac joined, is not
  * his to share from here. And a tab on a project this Mac JOINED wears the
  * owner's Mac as its badge, read through `useTabMachineOf` (./ProjectRail.tsx
- * reads the same one), because that project is in no machine list.
+ * reads the same one), because that project is in no machine list. Since Phase
+ * 379.3 that rule is `canShareProject` in ../sharing/shareable.ts, which the
+ * File menu and Settings, Shared Projects ask too.
  */
 
 import React, {
@@ -120,8 +122,10 @@ import {
 } from './projects-position';
 import { ProjectsPositionButton } from './ProjectsPositionButton';
 // Phase 378. Share Project… on a tab's menu, and a joined tab's badge.
-import { isLocalTarget, targetOfProject } from '@shared/workspace-target';
 import type { Project } from '@shared/types';
+// Phase 379.3: the rule Share Project… is offered by, declared once and asked
+// by the File menu and Settings, Shared Projects too.
+import { canShareProject } from '../sharing/shareable';
 import { remoteTabTooltip } from '../machines/project-tab';
 import {
   isSharedProject,
@@ -142,7 +146,7 @@ export function projectTabMenuItems(
   close: (projectId: string) => void
 ): MenuItemSpec[] {
   const rows: MenuItemSpec[] = [];
-  if (isLocalTarget(targetOfProject(project)) && !isSharedProject(project)) {
+  if (canShareProject(project)) {
     rows.push({ label: MENU_SHARE_PROJECT, run: () => openShareSheet(project.path, project.name) });
   }
   rows.push({ label: 'Close project', ...menuGlyph('close'), run: () => close(project.id) });

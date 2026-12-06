@@ -1,6 +1,6 @@
 {
- "about": "probe:p3782 grader fixtures (build/p3782/probe-p3782.mjs --grader-self-test): one honest reading per arm, model readings from build/p3782/SPEC.md (§0.1's parent shapes, D2's rail, §5's words); broken readings each red on the clause it names alone, readings that must still pass, and readings missing what an arm needs, which read UNREADABLE. Every path, name and number is made up.",
- "readings": 165,
+ "about": "probe:p3782 grader fixtures (build/p3782/probe-p3782.mjs --grader-self-test): one honest reading per arm, model readings from build/p3782/SPEC.md (§0.1's parent shapes, D2's rail, §5's words), rebased onto 0.120.0 by build/p3793/SPEC.md D12, and EF, EM, ES and EP from build/p3793/SPEC.md §5 and §8; broken readings each red on the clause it names alone, readings that must still pass, and readings missing what an arm needs, which read UNREADABLE. Every path, name and number is made up.",
+ "readings": 253,
  "honest": {
   "RAIL": {
    "parent": {
@@ -21,7 +21,7 @@
        "icon": "settings-gear",
        "r": {
         "x": 8,
-        "y": 12,
+        "y": 8,
         "w": 183,
         "h": 32
        },
@@ -34,7 +34,7 @@
        "icon": "hubot",
        "r": {
         "x": 8,
-        "y": 46,
+        "y": 42,
         "w": 183,
         "h": 32
        },
@@ -47,7 +47,7 @@
        "icon": "keyboard",
        "r": {
         "x": 8,
-        "y": 80,
+        "y": 76,
         "w": 183,
         "h": 32
        },
@@ -60,7 +60,7 @@
        "icon": "rocket",
        "r": {
         "x": 8,
-        "y": 114,
+        "y": 110,
         "w": 183,
         "h": 32
        },
@@ -73,7 +73,7 @@
        "icon": "svg:1460",
        "r": {
         "x": 8,
-        "y": 148,
+        "y": 144,
         "w": 183,
         "h": 32
        },
@@ -86,20 +86,7 @@
        "icon": "symbol-color",
        "r": {
         "x": 8,
-        "y": 182,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": null
-      },
-      {
-       "text": "Machines",
-       "icon": "vm",
-       "r": {
-        "x": 8,
-        "y": 216,
+        "y": 178,
         "w": 183,
         "h": 32
        },
@@ -112,7 +99,7 @@
        "icon": "comment",
        "r": {
         "x": 8,
-        "y": 250,
+        "y": 212,
         "w": 183,
         "h": 32
        },
@@ -125,7 +112,7 @@
        "icon": "circuit-board",
        "r": {
         "x": 8,
-        "y": 284,
+        "y": 246,
         "w": 183,
         "h": 32
        },
@@ -138,33 +125,46 @@
        "icon": "device-mobile",
        "r": {
         "x": 8,
-        "y": 318,
+        "y": 280,
         "w": 183,
         "h": 32
        },
        "active": false,
        "current": null,
        "group": null
+      },
+      {
+       "text": "Machines",
+       "icon": "vm",
+       "r": {
+        "x": 8,
+        "y": 336,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": "remote-access"
       },
       {
        "text": "Shared Projects",
        "icon": "organization",
        "r": {
         "x": 8,
-        "y": 352,
+        "y": 370,
         "w": 183,
         "h": 32
        },
        "active": false,
        "current": null,
-       "group": null
+       "group": "remote-access"
       },
       {
        "text": "Diagnostics",
        "icon": "output",
        "r": {
         "x": 8,
-        "y": 386,
+        "y": 408,
         "w": 183,
         "h": 32
        },
@@ -173,8 +173,32 @@
        "group": null
       }
      ],
-     "groups": [],
-     "roleGroups": 0
+     "groups": [
+      {
+       "id": "remote-access",
+       "role": "group",
+       "labelledBy": "set-nav-group-remote-access",
+       "label": "Remote Access",
+       "labelInside": true,
+       "labelR": {
+        "x": 8,
+        "y": 318,
+        "w": 183,
+        "h": 16
+       },
+       "r": {
+        "x": 8,
+        "y": 318,
+        "w": 183,
+        "h": 84
+       },
+       "rows": [
+        "Machines",
+        "Shared Projects"
+       ]
+      }
+     ],
+     "roleGroups": 1
     },
     "at640": {
      "inner": [
@@ -193,7 +217,7 @@
        "icon": "settings-gear",
        "r": {
         "x": 8,
-        "y": 12,
+        "y": 8,
         "w": 183,
         "h": 32
        },
@@ -206,7 +230,7 @@
        "icon": "hubot",
        "r": {
         "x": 8,
-        "y": 46,
+        "y": 42,
         "w": 183,
         "h": 32
        },
@@ -219,7 +243,7 @@
        "icon": "keyboard",
        "r": {
         "x": 8,
-        "y": 80,
+        "y": 76,
         "w": 183,
         "h": 32
        },
@@ -232,7 +256,7 @@
        "icon": "rocket",
        "r": {
         "x": 8,
-        "y": 114,
+        "y": 110,
         "w": 183,
         "h": 32
        },
@@ -245,7 +269,7 @@
        "icon": "svg:1460",
        "r": {
         "x": 8,
-        "y": 148,
+        "y": 144,
         "w": 183,
         "h": 32
        },
@@ -258,20 +282,7 @@
        "icon": "symbol-color",
        "r": {
         "x": 8,
-        "y": 182,
-        "w": 183,
-        "h": 32
-       },
-       "active": false,
-       "current": null,
-       "group": null
-      },
-      {
-       "text": "Machines",
-       "icon": "vm",
-       "r": {
-        "x": 8,
-        "y": 216,
+        "y": 178,
         "w": 183,
         "h": 32
        },
@@ -284,7 +295,7 @@
        "icon": "comment",
        "r": {
         "x": 8,
-        "y": 250,
+        "y": 212,
         "w": 183,
         "h": 32
        },
@@ -297,7 +308,7 @@
        "icon": "circuit-board",
        "r": {
         "x": 8,
-        "y": 284,
+        "y": 246,
         "w": 183,
         "h": 32
        },
@@ -310,33 +321,46 @@
        "icon": "device-mobile",
        "r": {
         "x": 8,
-        "y": 318,
+        "y": 280,
         "w": 183,
         "h": 32
        },
        "active": false,
        "current": null,
        "group": null
+      },
+      {
+       "text": "Machines",
+       "icon": "vm",
+       "r": {
+        "x": 8,
+        "y": 336,
+        "w": 183,
+        "h": 32
+       },
+       "active": false,
+       "current": null,
+       "group": "remote-access"
       },
       {
        "text": "Shared Projects",
        "icon": "organization",
        "r": {
         "x": 8,
-        "y": 352,
+        "y": 370,
         "w": 183,
         "h": 32
        },
        "active": false,
        "current": null,
-       "group": null
+       "group": "remote-access"
       },
       {
        "text": "Diagnostics",
        "icon": "output",
        "r": {
         "x": 8,
-        "y": 386,
+        "y": 408,
         "w": 183,
         "h": 32
        },
@@ -345,8 +369,44 @@
        "group": null
       }
      ],
-     "groups": [],
-     "roleGroups": 0
+     "groups": [
+      {
+       "id": "remote-access",
+       "role": "group",
+       "labelledBy": "set-nav-group-remote-access",
+       "label": "Remote Access",
+       "labelInside": true,
+       "labelR": {
+        "x": 8,
+        "y": 318,
+        "w": 183,
+        "h": 16
+       },
+       "r": {
+        "x": 8,
+        "y": 318,
+        "w": 183,
+        "h": 84
+       },
+       "rows": [
+        "Machines",
+        "Shared Projects"
+       ]
+      }
+     ],
+     "roleGroups": 1
+    },
+    "up": {
+     "from": "Machines",
+     "focused": true,
+     "before": "Machines",
+     "after": "Phone"
+    },
+    "down": {
+     "from": "Shared Projects",
+     "focused": true,
+     "before": "Shared Projects",
+     "after": "Diagnostics"
     }
    },
    "head": {
@@ -4640,12 +4700,163 @@
    "name": "p330-mac.tail00000.ts.net",
    "parentOff": {
     "open": true,
-    "title": "Share",
-    "text": "Share\n\nTurn on the door in Phone first.\n\nOpen Phone\nCancel",
+    "title": "Share p1",
+    "connection": "sheet",
+    "notes": [
+     "Your iPhone uses the same connection."
+    ],
     "buttons": [
-     "Open Phone",
-     "Cancel"
-    ]
+     {
+      "text": "Cancel",
+      "cls": "btn btn-secondary",
+      "press": null,
+      "disabled": false
+     },
+     {
+      "text": "Turn on",
+      "cls": "btn btn-primary",
+      "press": "turn-on",
+      "disabled": false
+     }
+    ],
+    "mode": false,
+    "segments": null,
+    "line": null,
+    "reachable": null,
+    "details": null,
+    "makeLink": {
+     "drawn": false,
+     "disabled": null
+    },
+    "openPhone": false,
+    "phoneWord": false,
+    "words": 19,
+    "wordList": [
+     "Share",
+     "p1",
+     "Tailscale",
+     "on",
+     "this",
+     "Mac",
+     "Installed",
+     "Publish",
+     "this",
+     "Mac",
+     "Your",
+     "iPhone",
+     "uses",
+     "the",
+     "same",
+     "connection.",
+     "Cancel",
+     "Turn",
+     "on"
+    ],
+    "text": "Share p1\n1\nTailscale on this Mac\nInstalled\n2\nPublish this Mac\nYour iPhone uses the same connection.\nCancel\nTurn on",
+    "door": {
+     "steps": [
+      {
+       "id": "tailscale",
+       "state": "installed",
+       "title": "Tailscale on this Mac",
+       "stateText": "Installed",
+       "lines": [],
+       "actions": []
+      },
+      {
+       "id": "publish",
+       "state": "",
+       "title": "Publish this Mac",
+       "stateText": null,
+       "lines": [],
+       "actions": []
+      }
+     ],
+     "confirm": false,
+     "confirmCount": 0,
+     "face": null,
+     "added": null,
+     "lines": null,
+     "actionsDisplay": null,
+     "allow": null,
+     "approval": null,
+     "openTailscale": false
+    },
+    "els": {
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0": {
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 480,
+       "h": 262
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > h2.modal-title#0": {
+      "r": {
+       "x": 21,
+       "y": 21,
+       "w": 438,
+       "h": 28
+      },
+      "t": "Share p1"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div[data-connection=sheet]#0": {
+      "r": {
+       "x": 21,
+       "y": 61,
+       "w": 438,
+       "h": 132
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div[data-connection=sheet]#0 > p[data-connection-note]#0": {
+      "r": {
+       "x": 21,
+       "y": 169,
+       "w": 438,
+       "h": 18
+      },
+      "t": "Your iPhone uses the same connection."
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0": {
+      "r": {
+       "x": 21,
+       "y": 213,
+       "w": 438,
+       "h": 28
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-secondary#0": {
+      "r": {
+       "x": 271,
+       "y": 213,
+       "w": 76,
+       "h": 28
+      },
+      "t": "Cancel",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-primary[data-sharing-press=turn-on]#0": {
+      "r": {
+       "x": 355,
+       "y": 213,
+       "w": 104,
+       "h": 28
+      },
+      "t": "Turn on",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     }
+    }
    },
    "parentOn": {
     "open": true,
@@ -4841,11 +5052,15 @@
       "pocket:confirmDoor",
       "pocket:recheck",
       "sharing:proposeShare",
-      "sharing:confirmShare"
+      "sharing:confirmShare",
+      "projects:list",
+      "ui:popupMenu"
      ],
      "forkHooked": true,
      "openHooked": true,
-     "errors": []
+     "errors": [],
+     "menuReplaced": true,
+     "popupHooked": true
     },
     "proposeAtMount": 1,
     "settingsCalls": 9
@@ -4933,6 +5148,81 @@
      "allow": null,
      "approval": null,
      "openTailscale": false
+    },
+    "els": {
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0": {
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 480,
+       "h": 262
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > h2.modal-title#0": {
+      "r": {
+       "x": 21,
+       "y": 21,
+       "w": 438,
+       "h": 28
+      },
+      "t": "Share p1"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div[data-connection=sheet]#0": {
+      "r": {
+       "x": 21,
+       "y": 61,
+       "w": 438,
+       "h": 132
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div[data-connection=sheet]#0 > p[data-connection-note]#0": {
+      "r": {
+       "x": 21,
+       "y": 169,
+       "w": 438,
+       "h": 18
+      },
+      "t": "Your iPhone uses the same connection."
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0": {
+      "r": {
+       "x": 21,
+       "y": 213,
+       "w": 438,
+       "h": 28
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-secondary#0": {
+      "r": {
+       "x": 271,
+       "y": 213,
+       "w": 76,
+       "h": 28
+      },
+      "t": "Cancel",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-primary[data-sharing-press=turn-on]#0": {
+      "r": {
+       "x": 355,
+       "y": 213,
+       "w": 104,
+       "h": 28
+      },
+      "t": "Turn on",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     }
     }
    },
    "ret": {
@@ -5374,7 +5664,6 @@
      "h": 20
     },
     "connection": false,
-    "needsDoor": false,
     "words": 6,
     "els": {
      "section[data-settings-section=shared-projects]#0": {
@@ -5413,7 +5702,8 @@
       },
       "t": "Claude Code sessions only"
      }
-    }
+    },
+    "face": 0
    },
    "live": {
     "hooks": {
@@ -5424,11 +5714,15 @@
       "pocket:confirmDoor",
       "pocket:recheck",
       "sharing:proposeShare",
-      "sharing:confirmShare"
+      "sharing:confirmShare",
+      "projects:list",
+      "ui:popupMenu"
      ],
      "forkHooked": true,
      "openHooked": true,
-     "errors": []
+     "errors": [],
+     "menuReplaced": true,
+     "popupHooked": true
     },
     "scenarioTook": true,
     "approved": true
@@ -5475,7 +5769,8 @@
      "openTailscale": false
     },
     "pagePhoneWord": false,
-    "pageWords": 26
+    "pageWords": 26,
+    "faceWords": 58
    },
    "lines": {
     "switched": true,
@@ -5518,7 +5813,6 @@
      "h": 20
     },
     "connection": false,
-    "needsDoor": false,
     "words": 6,
     "els": {
      "section[data-settings-section=shared-projects]#0": {
@@ -5557,7 +5851,8 @@
       },
       "t": "Claude Code sessions only"
      }
-    }
+    },
+    "face": 1
    },
    "calls": {
     "settings": {
@@ -5581,11 +5876,15 @@
       "pocket:confirmDoor",
       "pocket:recheck",
       "sharing:proposeShare",
-      "sharing:confirmShare"
+      "sharing:confirmShare",
+      "projects:list",
+      "ui:popupMenu"
      ],
      "forkHooked": true,
      "openHooked": true,
-     "errors": []
+     "errors": [],
+     "menuReplaced": true,
+     "popupHooked": true
     },
     "forkHooked": true,
     "scenarioTook": true,
@@ -5665,14 +5964,14 @@
      "section": "Machines",
      "active": "Machines",
      "current": "page",
-     "group": null
+     "group": "remote-access"
     },
     "shared": {
      "hash": "#shared-projects",
      "section": "shared-projects",
      "active": "Shared Projects",
      "current": "page",
-     "group": null
+     "group": "remote-access"
     },
     "remote": {
      "hash": "#remote-access",
@@ -5842,33 +6141,1291 @@
      "label": "p3782-parent",
      "read": true,
      "open": 0,
-     "clip": 0
+     "clip": 0,
+     "popups": 0,
+     "popupHooked": true
     },
     {
      "label": "p3782-head-share",
      "read": true,
      "open": 0,
-     "clip": 0
+     "clip": 0,
+     "popups": 0,
+     "popupHooked": true
     },
     {
      "label": "p3782-head-phone",
      "read": true,
      "open": 0,
-     "clip": 0
+     "clip": 0,
+     "popups": 0,
+     "popupHooked": true
     },
     {
      "label": "p3782-head-settings",
      "read": true,
      "open": 0,
-     "clip": 0
+     "clip": 0,
+     "popups": 0,
+     "popupHooked": true
     },
     {
      "label": "p3782-head-failure",
      "read": true,
      "open": 0,
-     "clip": 0
+     "clip": 0,
+     "popups": 0,
+     "popupHooked": true
     }
    ]
+  },
+  "EF": {
+   "parent": {
+    "off": {
+     "at760": {
+      "inner": [
+       760,
+       532
+      ],
+      "connection": true,
+      "groups": 0,
+      "joins": 0,
+      "title": {
+       "x": 24,
+       "y": 24,
+       "w": 512,
+       "h": 28
+      },
+      "glyph": {
+       "x": 24,
+       "y": 60,
+       "w": 512,
+       "h": 20
+      },
+      "conn": {
+       "x": 24,
+       "y": 96,
+       "w": 512,
+       "h": 186
+      },
+      "anchorBottom": 282,
+      "after": [],
+      "faces": 0,
+      "face": null,
+      "overflow": {
+       "main": 0,
+       "sec": 0
+      }
+     },
+     "at1200": {
+      "inner": [
+       1200,
+       532
+      ],
+      "connection": true,
+      "groups": 0,
+      "joins": 0,
+      "title": {
+       "x": 24,
+       "y": 24,
+       "w": 952,
+       "h": 28
+      },
+      "glyph": {
+       "x": 24,
+       "y": 60,
+       "w": 952,
+       "h": 20
+      },
+      "conn": {
+       "x": 24,
+       "y": 96,
+       "w": 952,
+       "h": 186
+      },
+      "anchorBottom": 282,
+      "after": [],
+      "faces": 0,
+      "face": null,
+      "overflow": {
+       "main": 0,
+       "sec": 0
+      }
+     }
+    },
+    "on": {
+     "at760": {
+      "inner": [
+       760,
+       532
+      ],
+      "connection": false,
+      "groups": 0,
+      "joins": 0,
+      "title": {
+       "x": 24,
+       "y": 24,
+       "w": 512,
+       "h": 28
+      },
+      "glyph": {
+       "x": 24,
+       "y": 60,
+       "w": 512,
+       "h": 20
+      },
+      "conn": null,
+      "anchorBottom": 80,
+      "after": [],
+      "faces": 0,
+      "face": null,
+      "overflow": {
+       "main": 0,
+       "sec": 0
+      }
+     },
+     "at1200": {
+      "inner": [
+       1200,
+       532
+      ],
+      "connection": false,
+      "groups": 0,
+      "joins": 0,
+      "title": {
+       "x": 24,
+       "y": 24,
+       "w": 952,
+       "h": 28
+      },
+      "glyph": {
+       "x": 24,
+       "y": 60,
+       "w": 952,
+       "h": 20
+      },
+      "conn": null,
+      "anchorBottom": 80,
+      "after": [],
+      "faces": 0,
+      "face": null,
+      "overflow": {
+       "main": 0,
+       "sec": 0
+      }
+     }
+    }
+   },
+   "head": {
+    "off": {
+     "at760": {
+      "inner": [
+       760,
+       532
+      ],
+      "connection": true,
+      "groups": 0,
+      "joins": 0,
+      "title": {
+       "x": 24,
+       "y": 24,
+       "w": 512,
+       "h": 28
+      },
+      "glyph": {
+       "x": 24,
+       "y": 60,
+       "w": 512,
+       "h": 20
+      },
+      "conn": {
+       "x": 24,
+       "y": 96,
+       "w": 512,
+       "h": 186
+      },
+      "anchorBottom": 282,
+      "after": [],
+      "faces": 1,
+      "face": {
+       "r": {
+        "x": 24,
+        "y": 306,
+        "w": 512,
+        "h": 250
+       },
+       "words": [
+        "Let",
+        "another",
+        "person's",
+        "Mac",
+        "work",
+        "on",
+        "one",
+        "of",
+        "your",
+        "projects.",
+        "Nothing",
+        "is",
+        "shared",
+        "yet.",
+        "Sessions",
+        "They",
+        "see",
+        "your",
+        "Claude",
+        "Code",
+        "sessions,",
+        "and",
+        "type",
+        "into",
+        "them",
+        "if",
+        "you",
+        "allow.",
+        "Orchestrator",
+        "Their",
+        "Mac",
+        "clones",
+        "the",
+        "project",
+        "and",
+        "runs",
+        "its",
+        "own",
+        "orchestrator",
+        "beside",
+        "yours.",
+        "Share",
+        "a",
+        "Project…",
+        "Got",
+        "a",
+        "link",
+        "from",
+        "someone?",
+        "Click",
+        "it",
+        "on",
+        "this",
+        "Mac",
+        "and",
+        "Tortie",
+        "opens",
+        "it."
+       ],
+       "modes": [
+        {
+         "id": "sessions",
+         "label": "Sessions",
+         "caption": "They see your Claude Code sessions, and type into them if you allow."
+        },
+        {
+         "id": "orchestrator",
+         "label": "Orchestrator",
+         "caption": "Their Mac clones the project and runs its own orchestrator beside yours."
+        }
+       ],
+       "button": {
+        "text": "Share a Project…",
+        "disabled": false,
+        "title": null,
+        "wrapTitle": null,
+        "inWrap": true
+       },
+       "outsideBox": 0,
+       "colors": {
+        "lead": "rgb(152, 152, 159)",
+        "foot": "rgb(152, 152, 159)",
+        "secondary": "rgb(152, 152, 159)"
+       }
+      },
+      "overflow": {
+       "main": 0,
+       "sec": 0
+      }
+     },
+     "at1200": {
+      "inner": [
+       1200,
+       532
+      ],
+      "connection": true,
+      "groups": 0,
+      "joins": 0,
+      "title": {
+       "x": 24,
+       "y": 24,
+       "w": 952,
+       "h": 28
+      },
+      "glyph": {
+       "x": 24,
+       "y": 60,
+       "w": 952,
+       "h": 20
+      },
+      "conn": {
+       "x": 24,
+       "y": 96,
+       "w": 952,
+       "h": 186
+      },
+      "anchorBottom": 282,
+      "after": [],
+      "faces": 1,
+      "face": {
+       "r": {
+        "x": 24,
+        "y": 306,
+        "w": 952,
+        "h": 214
+       },
+       "words": [
+        "Let",
+        "another",
+        "person's",
+        "Mac",
+        "work",
+        "on",
+        "one",
+        "of",
+        "your",
+        "projects.",
+        "Nothing",
+        "is",
+        "shared",
+        "yet.",
+        "Sessions",
+        "They",
+        "see",
+        "your",
+        "Claude",
+        "Code",
+        "sessions,",
+        "and",
+        "type",
+        "into",
+        "them",
+        "if",
+        "you",
+        "allow.",
+        "Orchestrator",
+        "Their",
+        "Mac",
+        "clones",
+        "the",
+        "project",
+        "and",
+        "runs",
+        "its",
+        "own",
+        "orchestrator",
+        "beside",
+        "yours.",
+        "Share",
+        "a",
+        "Project…",
+        "Got",
+        "a",
+        "link",
+        "from",
+        "someone?",
+        "Click",
+        "it",
+        "on",
+        "this",
+        "Mac",
+        "and",
+        "Tortie",
+        "opens",
+        "it."
+       ],
+       "modes": [
+        {
+         "id": "sessions",
+         "label": "Sessions",
+         "caption": "They see your Claude Code sessions, and type into them if you allow."
+        },
+        {
+         "id": "orchestrator",
+         "label": "Orchestrator",
+         "caption": "Their Mac clones the project and runs its own orchestrator beside yours."
+        }
+       ],
+       "button": {
+        "text": "Share a Project…",
+        "disabled": false,
+        "title": null,
+        "wrapTitle": null,
+        "inWrap": true
+       },
+       "outsideBox": 0,
+       "colors": {
+        "lead": "rgb(152, 152, 159)",
+        "foot": "rgb(152, 152, 159)",
+        "secondary": "rgb(152, 152, 159)"
+       }
+      },
+      "overflow": {
+       "main": 0,
+       "sec": 0
+      }
+     }
+    },
+    "on": {
+     "at760": {
+      "inner": [
+       760,
+       532
+      ],
+      "connection": false,
+      "groups": 0,
+      "joins": 0,
+      "title": {
+       "x": 24,
+       "y": 24,
+       "w": 512,
+       "h": 28
+      },
+      "glyph": {
+       "x": 24,
+       "y": 60,
+       "w": 512,
+       "h": 20
+      },
+      "conn": null,
+      "anchorBottom": 80,
+      "after": [],
+      "faces": 1,
+      "face": {
+       "r": {
+        "x": 24,
+        "y": 104,
+        "w": 512,
+        "h": 250
+       },
+       "words": [
+        "Let",
+        "another",
+        "person's",
+        "Mac",
+        "work",
+        "on",
+        "one",
+        "of",
+        "your",
+        "projects.",
+        "Nothing",
+        "is",
+        "shared",
+        "yet.",
+        "Sessions",
+        "They",
+        "see",
+        "your",
+        "Claude",
+        "Code",
+        "sessions,",
+        "and",
+        "type",
+        "into",
+        "them",
+        "if",
+        "you",
+        "allow.",
+        "Orchestrator",
+        "Their",
+        "Mac",
+        "clones",
+        "the",
+        "project",
+        "and",
+        "runs",
+        "its",
+        "own",
+        "orchestrator",
+        "beside",
+        "yours.",
+        "Share",
+        "a",
+        "Project…",
+        "Got",
+        "a",
+        "link",
+        "from",
+        "someone?",
+        "Click",
+        "it",
+        "on",
+        "this",
+        "Mac",
+        "and",
+        "Tortie",
+        "opens",
+        "it."
+       ],
+       "modes": [
+        {
+         "id": "sessions",
+         "label": "Sessions",
+         "caption": "They see your Claude Code sessions, and type into them if you allow."
+        },
+        {
+         "id": "orchestrator",
+         "label": "Orchestrator",
+         "caption": "Their Mac clones the project and runs its own orchestrator beside yours."
+        }
+       ],
+       "button": {
+        "text": "Share a Project…",
+        "disabled": false,
+        "title": null,
+        "wrapTitle": null,
+        "inWrap": true
+       },
+       "outsideBox": 0,
+       "colors": {
+        "lead": "rgb(152, 152, 159)",
+        "foot": "rgb(152, 152, 159)",
+        "secondary": "rgb(152, 152, 159)"
+       }
+      },
+      "overflow": {
+       "main": 0,
+       "sec": 0
+      }
+     },
+     "at1200": {
+      "inner": [
+       1200,
+       532
+      ],
+      "connection": false,
+      "groups": 0,
+      "joins": 0,
+      "title": {
+       "x": 24,
+       "y": 24,
+       "w": 952,
+       "h": 28
+      },
+      "glyph": {
+       "x": 24,
+       "y": 60,
+       "w": 952,
+       "h": 20
+      },
+      "conn": null,
+      "anchorBottom": 80,
+      "after": [],
+      "faces": 1,
+      "face": {
+       "r": {
+        "x": 24,
+        "y": 104,
+        "w": 952,
+        "h": 214
+       },
+       "words": [
+        "Let",
+        "another",
+        "person's",
+        "Mac",
+        "work",
+        "on",
+        "one",
+        "of",
+        "your",
+        "projects.",
+        "Nothing",
+        "is",
+        "shared",
+        "yet.",
+        "Sessions",
+        "They",
+        "see",
+        "your",
+        "Claude",
+        "Code",
+        "sessions,",
+        "and",
+        "type",
+        "into",
+        "them",
+        "if",
+        "you",
+        "allow.",
+        "Orchestrator",
+        "Their",
+        "Mac",
+        "clones",
+        "the",
+        "project",
+        "and",
+        "runs",
+        "its",
+        "own",
+        "orchestrator",
+        "beside",
+        "yours.",
+        "Share",
+        "a",
+        "Project…",
+        "Got",
+        "a",
+        "link",
+        "from",
+        "someone?",
+        "Click",
+        "it",
+        "on",
+        "this",
+        "Mac",
+        "and",
+        "Tortie",
+        "opens",
+        "it."
+       ],
+       "modes": [
+        {
+         "id": "sessions",
+         "label": "Sessions",
+         "caption": "They see your Claude Code sessions, and type into them if you allow."
+        },
+        {
+         "id": "orchestrator",
+         "label": "Orchestrator",
+         "caption": "Their Mac clones the project and runs its own orchestrator beside yours."
+        }
+       ],
+       "button": {
+        "text": "Share a Project…",
+        "disabled": false,
+        "title": null,
+        "wrapTitle": null,
+        "inWrap": true
+       },
+       "outsideBox": 0,
+       "colors": {
+        "lead": "rgb(152, 152, 159)",
+        "foot": "rgb(152, 152, 159)",
+        "secondary": "rgb(152, 152, 159)"
+       }
+      },
+      "overflow": {
+       "main": 0,
+       "sec": 0
+      }
+     }
+    }
+   },
+   "stopped": []
+  },
+  "EM": {
+   "live": {
+    "hooks": {
+     "ok": true,
+     "handlers": 291,
+     "watched": [
+      "pocket:setDoor",
+      "pocket:confirmDoor",
+      "pocket:recheck",
+      "sharing:proposeShare",
+      "sharing:confirmShare",
+      "projects:list",
+      "ui:popupMenu"
+     ],
+     "forkHooked": true,
+     "openHooked": true,
+     "menuReplaced": true,
+     "popupHooked": true,
+     "errors": []
+    },
+    "menuReplaced": true,
+    "popupHooked": true
+   },
+   "none": {
+    "clicked": true,
+    "replaced": true,
+    "popupHooked": true,
+    "lists": [
+     {
+      "args": [],
+      "answer": []
+     }
+    ],
+    "menus": 0,
+    "native": 0,
+    "after": {
+     "disabled": true,
+     "title": "Open a project on this Mac first.",
+     "wrapTitle": "Open a project on this Mac first."
+    },
+    "looked": true,
+    "afterLook": {
+     "disabled": false,
+     "title": null,
+     "wrapTitle": null
+    },
+    "listsAfterLook": 0
+   },
+   "projects": {
+    "clicked": true,
+    "listsBefore": 0,
+    "lists": [
+     {
+      "args": [],
+      "answer": [
+       {
+        "id": "proj-a1",
+        "name": "p1",
+        "path": "<RUN>/p1",
+        "machineId": null
+       },
+       {
+        "id": "proj-c3",
+        "name": "p1",
+        "path": "<HOME>/dup/p1",
+        "machineId": null
+       },
+       {
+        "id": "proj-b2",
+        "name": "p2",
+        "path": "<HOME>/p2",
+        "machineId": null
+       }
+      ]
+     }
+    ],
+    "menus": [
+     {
+      "from": "settings",
+      "input": {
+       "x": 24,
+       "y": 418,
+       "items": [
+        {
+         "id": "proj-a1",
+         "label": "p1",
+         "sublabel": "<RUN>/p1"
+        },
+        {
+         "id": "proj-c3",
+         "label": "p1",
+         "sublabel": "<HOME>/dup/p1"
+        },
+        {
+         "id": "proj-b2",
+         "label": "p2"
+        }
+       ]
+      },
+      "answer": null
+     }
+    ],
+    "corner": {
+     "x": 24,
+     "y": 418
+    },
+    "proposeShare": 0,
+    "native": 0,
+    "sheetOpen": false
+   },
+   "notDriven": [
+    "a project on another machine (no ssh in this world)",
+    "a project this Mac joined (no second Mac in this world)"
+   ],
+   "stopped": []
+  },
+  "ES": {
+   "live": {
+    "hooks": {
+     "ok": true,
+     "handlers": 291,
+     "watched": [
+      "pocket:setDoor",
+      "pocket:confirmDoor",
+      "pocket:recheck",
+      "sharing:proposeShare",
+      "sharing:confirmShare",
+      "projects:list",
+      "ui:popupMenu"
+     ],
+     "forkHooked": true,
+     "openHooked": true,
+     "menuReplaced": true,
+     "popupHooked": true,
+     "errors": []
+    },
+    "menuReplaced": true
+   },
+   "folder": "<HOME>/p2",
+   "doorOn": true,
+   "attempts": 1,
+   "settings": {
+    "sheet": {
+     "open": true,
+     "title": "Share p2",
+     "mode": true,
+     "segments": [
+      {
+       "id": "sessions",
+       "text": "Sessions",
+       "on": true
+      },
+      {
+       "id": "orchestrator",
+       "text": "Orchestrator",
+       "on": false
+      }
+     ]
+    },
+    "calls": [
+     {
+      "from": "settings",
+      "args": [
+       "<HOME>/p2",
+       {
+        "<undefined>": true
+       }
+      ],
+      "answer": {
+       "line": "Lets the first Mac that opens your link before Sun 12:41 read your Claude Code sessions of p2 (<HOME>/p2).",
+       "details": [
+        "Answers on the internet at https://mac.tail00000.ts.net:10000, through Tailscale Funnel on tail00000.ts.net",
+        "Lets the Mac that opens your link read your Claude Code sessions of the one project"
+       ],
+       "hash": "sha256:1f0e…a1",
+       "name": "p2",
+       "folder": "<HOME>/p2",
+       "refusal": null
+      }
+     }
+    ],
+    "picked": [
+     "proj-b2"
+    ]
+   },
+   "tab": {
+    "selected": true
+   },
+   "main": {
+    "sheet": {
+     "open": true,
+     "title": "Share p2",
+     "mode": true,
+     "segments": [
+      {
+       "id": "sessions",
+       "text": "Sessions",
+       "on": true
+      },
+      {
+       "id": "orchestrator",
+       "text": "Orchestrator",
+       "on": false
+      }
+     ]
+    },
+    "calls": [
+     {
+      "from": "main",
+      "args": [
+       "<HOME>/p2",
+       {
+        "<undefined>": true
+       }
+      ],
+      "answer": {
+       "line": "Lets the first Mac that opens your link before Sun 12:41 read your Claude Code sessions of p2 (<HOME>/p2).",
+       "details": [
+        "Answers on the internet at https://mac.tail00000.ts.net:10000, through Tailscale Funnel on tail00000.ts.net",
+        "Lets the Mac that opens your link read your Claude Code sessions of the one project"
+       ],
+       "hash": "sha256:9c4d…07",
+       "name": "p2",
+       "folder": "<HOME>/p2",
+       "refusal": null
+      }
+     }
+    ]
+   },
+   "cancel": {
+    "settings": true,
+    "main": true
+   },
+   "confirmShare": 0,
+   "stopped": []
+  },
+  "EP": {
+   "parent": {
+    "made": {
+     "pressed": true,
+     "confirmShare": 1,
+     "from": "main",
+     "closed": true,
+     "clip": 0
+    },
+    "page": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "shared-projects",
+     "face": 0,
+     "groups": 1,
+     "invites": 1,
+     "wordList": [
+      "Shared",
+      "Projects",
+      "Claude",
+      "Code",
+      "sessions",
+      "only",
+      "p1",
+      "Link",
+      "open",
+      "until",
+      "Sun",
+      "12:41",
+      "Copy",
+      "link",
+      "Cancel",
+      "invite",
+      "Invite",
+      "a",
+      "Mac"
+     ],
+     "els": {
+      "section[data-settings-section=shared-projects]#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 206
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Shared Projects"
+      },
+      "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0": {
+       "r": {
+        "x": 24,
+        "y": 60,
+        "w": 512,
+        "h": 20
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0 > span#0": {
+       "r": {
+        "x": 44,
+        "y": 61,
+        "w": 160,
+        "h": 18
+       },
+       "t": "Claude Code sessions only"
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0": {
+       "r": {
+        "x": 24,
+        "y": 104,
+        "w": 512,
+        "h": 126
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-group-label#0": {
+       "r": {
+        "x": 24,
+        "y": 104,
+        "w": 512,
+        "h": 18
+       },
+       "t": "p1"
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 126,
+        "w": 512,
+        "h": 52
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0": {
+       "r": {
+        "x": 25,
+        "y": 127,
+        "w": 510,
+        "h": 50
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0": {
+       "r": {
+        "x": 41,
+        "y": 143,
+        "w": 200,
+        "h": 18
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 41,
+        "y": 143,
+        "w": 172.5,
+        "h": 18
+       },
+       "t": "Link open until Sun 12:41"
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 330,
+        "y": 139,
+        "w": 88,
+        "h": 26
+       },
+       "t": "Copy link",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#1": {
+       "r": {
+        "x": 424,
+        "y": 139,
+        "w": 100,
+        "h": 26
+       },
+       "t": "Cancel invite",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0": {
+       "r": {
+        "x": 24,
+        "y": 194,
+        "w": 512,
+        "h": 36
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0 > button.btn.btn-primary#0": {
+       "r": {
+        "x": 24,
+        "y": 194,
+        "w": 104,
+        "h": 28
+       },
+       "t": "Invite a Mac",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    }
+   },
+   "head": {
+    "made": {
+     "pressed": true,
+     "confirmShare": 1,
+     "from": "main",
+     "closed": true,
+     "clip": 0
+    },
+    "page": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "shared-projects",
+     "face": 0,
+     "groups": 1,
+     "invites": 1,
+     "wordList": [
+      "Shared",
+      "Projects",
+      "Claude",
+      "Code",
+      "sessions",
+      "only",
+      "p1",
+      "Link",
+      "open",
+      "until",
+      "Sun",
+      "12:43",
+      "Copy",
+      "link",
+      "Cancel",
+      "invite",
+      "Invite",
+      "a",
+      "Mac"
+     ],
+     "els": {
+      "section[data-settings-section=shared-projects]#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 206
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Shared Projects"
+      },
+      "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0": {
+       "r": {
+        "x": 24,
+        "y": 60,
+        "w": 512,
+        "h": 20
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0 > span#0": {
+       "r": {
+        "x": 44,
+        "y": 61,
+        "w": 160,
+        "h": 18
+       },
+       "t": "Claude Code sessions only"
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0": {
+       "r": {
+        "x": 24,
+        "y": 104,
+        "w": 512,
+        "h": 126
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-group-label#0": {
+       "r": {
+        "x": 24,
+        "y": 104,
+        "w": 512,
+        "h": 18
+       },
+       "t": "p1"
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 126,
+        "w": 512,
+        "h": 52
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0": {
+       "r": {
+        "x": 25,
+        "y": 127,
+        "w": 510,
+        "h": 50
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0": {
+       "r": {
+        "x": 41,
+        "y": 143,
+        "w": 200,
+        "h": 18
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 41,
+        "y": 143,
+        "w": 173.2,
+        "h": 18
+       },
+       "t": "Link open until Sun 12:43"
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 330,
+        "y": 139,
+        "w": 88,
+        "h": 26
+       },
+       "t": "Copy link",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#1": {
+       "r": {
+        "x": 424,
+        "y": 139,
+        "w": 100,
+        "h": 26
+       },
+       "t": "Cancel invite",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0": {
+       "r": {
+        "x": 24,
+        "y": 194,
+        "w": 512,
+        "h": 36
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0 > button.btn.btn-primary#0": {
+       "r": {
+        "x": 24,
+        "y": 194,
+        "w": 104,
+        "h": 28
+       },
+       "t": "Invite a Mac",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    }
+   },
+   "stopped": []
   }
  },
  "broken": [
@@ -6083,7 +7640,8 @@
    "name": "a second group drawn",
    "expect": "fail",
    "mustFail": [
-    "exactly one group in the rail, labelled Remote Access by a label inside it"
+    "exactly one group in the rail, labelled Remote Access by a label inside it",
+    "HEAD's rows and group where 0.120.0 drew them, at both sizes"
    ],
    "ops": [
     {
@@ -6134,7 +7692,7 @@
   },
   {
    "arm": "RAIL",
-   "name": "Shared Projects drawn outside the group",
+   "name": "Shared Projects drawn outside the group, at both builds",
    "expect": "fail",
    "mustFail": [
     "the group holds Machines then Shared Projects and no other row"
@@ -6149,12 +7707,22 @@
     {
      "set": "head.at760.rows.10.group",
      "value": null
+    },
+    {
+     "set": "parent.at760.groups.0.rows",
+     "value": [
+      "Machines"
+     ]
+    },
+    {
+     "set": "parent.at760.rows.10.group",
+     "value": null
     }
    ]
   },
   {
    "arm": "RAIL",
-   "name": "Phone drawn inside the group",
+   "name": "Phone drawn inside the group, at both builds",
    "expect": "fail",
    "mustFail": [
     "the group holds Machines then Shared Projects and no other row"
@@ -6162,6 +7730,10 @@
    "ops": [
     {
      "set": "head.at640.rows.8.group",
+     "value": "remote-access"
+    },
+    {
+     "set": "parent.at640.rows.8.group",
      "value": "remote-access"
     }
    ]
@@ -6182,7 +7754,7 @@
   },
   {
    "arm": "RAIL",
-   "name": "a row squeezed to 30 px at 640",
+   "name": "a row squeezed to 30 px at 640, at both builds",
    "expect": "fail",
    "mustFail": [
     "every row 32 px tall inside the rail, and nothing scrolls, at both sizes"
@@ -6191,12 +7763,16 @@
     {
      "set": "head.at640.rows.3.r.h",
      "value": 30
+    },
+    {
+     "set": "parent.at640.rows.3.r.h",
+     "value": 30
     }
    ]
   },
   {
    "arm": "RAIL",
-   "name": "the label 1 px under Phone",
+   "name": "the label 1 px under Phone, at both builds",
    "expect": "fail",
    "mustFail": [
     "the label at least 4 px under Phone, and Diagnostics at least 4 px under the group"
@@ -6205,12 +7781,16 @@
     {
      "set": "head.at640.groups.0.labelR.y",
      "value": 313
+    },
+    {
+     "set": "parent.at640.groups.0.labelR.y",
+     "value": 313
     }
    ]
   },
   {
    "arm": "RAIL",
-   "name": "Diagnostics 2 px under the group",
+   "name": "Diagnostics 2 px under the group, at both builds",
    "expect": "fail",
    "mustFail": [
     "the label at least 4 px under Phone, and Diagnostics at least 4 px under the group"
@@ -6218,6 +7798,10 @@
    "ops": [
     {
      "set": "head.at760.rows.11.r.y",
+     "value": 404
+    },
+    {
+     "set": "parent.at760.rows.11.r.y",
      "value": 404
     }
    ]
@@ -6276,36 +7860,12 @@
   },
   {
    "arm": "RAIL",
-   "name": "the parent reading draws a group, so it is not the parent",
+   "name": "the parent's rail draws no group, so it is not 0.120.0",
    "expect": "unreadable",
    "ops": [
     {
      "set": "parent.at760.groups",
-     "value": [
-      {
-       "id": "remote-access",
-       "role": "group",
-       "labelledBy": "set-nav-group-remote-access",
-       "label": "Remote Access",
-       "labelInside": true,
-       "labelR": {
-        "x": 8,
-        "y": 318,
-        "w": 183,
-        "h": 16
-       },
-       "r": {
-        "x": 8,
-        "y": 318,
-        "w": 183,
-        "h": 84
-       },
-       "rows": [
-        "Machines",
-        "Shared Projects"
-       ]
-      }
-     ]
+     "value": []
     }
    ]
   },
@@ -7416,12 +8976,12 @@
   },
   {
    "arm": "SH",
-   "name": "the parent's door-off sheet says the new words, so it is not the parent",
+   "name": "the parent's door-off sheet draws no connection, so it is not 0.120.0",
    "expect": "unreadable",
    "ops": [
     {
-     "set": "parentOff.text",
-     "value": "Share\n\nTurn on the connection first.\n\nCancel"
+     "set": "parentOff.connection",
+     "value": null
     }
    ]
   },
@@ -7763,7 +9323,7 @@
    "name": "the page holds 30 words",
    "expect": "fail",
    "mustFail": [
-    "door off: no more words than the spec's 26"
+    "door off: no more words than the spec's 26 outside the empty face"
    ],
    "ops": [
     {
@@ -7819,7 +9379,7 @@
    "name": "the connection still drawn once published",
    "expect": "fail",
    "mustFail": [
-    "published: the connection gone and the page the parent's"
+    "published: the connection gone, the empty face drawn, and the page outside it the parent's"
    ],
    "ops": [
     {
@@ -7833,7 +9393,7 @@
    "name": "the door-on page's title 4 px lower",
    "expect": "fail",
    "mustFail": [
-    "published: the connection gone and the page the parent's"
+    "published: the connection gone, the empty face drawn, and the page outside it the parent's"
    ],
    "ops": [
     {
@@ -7878,12 +9438,12 @@
   },
   {
    "arm": "SP",
-   "name": "the parent's page still asks for the door",
+   "name": "the parent's door-on page draws an empty face, so it is not 0.120.0",
    "expect": "unreadable",
    "ops": [
     {
-     "set": "parentOn.needsDoor",
-     "value": true
+     "set": "parentOn.face",
+     "value": 1
     }
    ]
   },
@@ -8233,12 +9793,12 @@
   },
   {
    "arm": "DL",
-   "name": "the parent's Machines row sits in a group",
+   "name": "the parent's Machines row sits outside Remote Access, so it is not 0.120.0",
    "expect": "unreadable",
    "ops": [
     {
      "set": "parent.machines.group",
-     "value": "remote-access"
+     "value": null
     }
    ]
   },
@@ -8531,6 +10091,1231 @@
     {
      "set": "launches",
      "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Agents 1 px lower at HEAD at 760 than 0.120.0 drew it",
+   "expect": "fail",
+   "mustFail": [
+    "HEAD's rows and group where 0.120.0 drew them, at both sizes"
+   ],
+   "ops": [
+    {
+     "nudge": "head.at760.rows.1.r",
+     "side": "y",
+     "by": 1
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "the group 2 px narrower at HEAD at 640",
+   "expect": "fail",
+   "mustFail": [
+    "HEAD's rows and group where 0.120.0 drew them, at both sizes"
+   ],
+   "ops": [
+    {
+     "nudge": "head.at640.groups.0.r",
+     "side": "w",
+     "by": -2
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "↓ from Shared Projects lands on Machines at the parent",
+   "expect": "fail",
+   "mustFail": [
+    "↑ from Machines lands on Phone, and ↓ from Shared Projects on Diagnostics"
+   ],
+   "ops": [
+    {
+     "set": "parent.down.after",
+     "value": "Machines"
+    }
+   ]
+  },
+  {
+   "arm": "RAIL",
+   "name": "Machines never took the focus at the parent",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.up.focused",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "HEAD's door-off sheet 3 px taller than 0.120.0's",
+   "expect": "fail",
+   "mustFail": [
+    "door off: HEAD's sheet is 0.120.0's, element, rectangle and word"
+   ],
+   "ops": [
+    {
+     "nudge": [
+      "off",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0",
+      "r"
+     ],
+     "side": "h",
+     "by": 3
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the door-off sheet draws one word the parent's does not, in the same count",
+   "expect": "fail",
+   "mustFail": [
+    "door off: HEAD's sheet is 0.120.0's, element, rectangle and word"
+   ],
+   "ops": [
+    {
+     "set": "off.wordList.0",
+     "value": "Shares"
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the door-off sheet still says 0.119's sentence",
+   "expect": "fail",
+   "mustFail": [
+    "door off: no Mode, no Make link, no Open Phone and no word phone"
+   ],
+   "ops": [
+    {
+     "set": "off.text",
+     "value": "Share p1\nTurn on the door in Phone first.\nCancel\nTurn on"
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "the parent's door-off sheet offers Open Phone, so it is not 0.120.0",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parentOff.buttons.1.text",
+     "value": "Open Phone"
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "HEAD draws no empty face on the published, empty page",
+   "expect": "fail",
+   "mustFail": [
+    "published: the connection gone, the empty face drawn, and the page outside it the parent's"
+   ],
+   "ops": [
+    {
+     "set": "on.face",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "a native menu opened in one launch",
+   "expect": "fail",
+   "mustFail": [
+    "no native menu opened in any launch"
+   ],
+   "ops": [
+    {
+     "set": "recorders.1.popups",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "RUN",
+   "name": "Menu.prototype.popup was not counted in a launch",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "recorders.0.popupHooked",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the glyph line 2 px lower at HEAD, wide, with the door on",
+   "expect": "fail",
+   "mustFail": [
+    "the title, the glyph line and the connection where the parent drew them, at both widths"
+   ],
+   "ops": [
+    {
+     "nudge": "head.on.at1200.glyph",
+     "side": "y",
+     "by": 2
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the connection 4 px taller at HEAD with the door off",
+   "expect": "fail",
+   "mustFail": [
+    "the title, the glyph line and the connection where the parent drew them, at both widths"
+   ],
+   "ops": [
+    {
+     "nudge": "head.off.at760.conn",
+     "side": "h",
+     "by": 4
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the face drawn twice",
+   "expect": "fail",
+   "mustFail": [
+    "exactly one empty face, under the glyph line or the connection, and nothing else after them"
+   ],
+   "ops": [
+    {
+     "set": "head.off.at760.faces",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "something drawn after the face",
+   "expect": "fail",
+   "mustFail": [
+    "exactly one empty face, under the glyph line or the connection, and nothing else after them"
+   ],
+   "ops": [
+    {
+     "push": "head.on.at760.after",
+     "value": "p.set-shared-note#0"
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the face drawn over the connection",
+   "expect": "fail",
+   "mustFail": [
+    "exactly one empty face, under the glyph line or the connection, and nothing else after them"
+   ],
+   "ops": [
+    {
+     "set": "head.off.at1200.face.r.y",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the lead's first word changed",
+   "expect": "fail",
+   "mustFail": [
+    "the face says his 58 words, in order"
+   ],
+   "ops": [
+    {
+     "set": "head.off.at1200.face.words.0",
+     "value": "Lets"
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the face reads 59 words",
+   "expect": "fail",
+   "mustFail": [
+    "the face says his 58 words, in order"
+   ],
+   "ops": [
+    {
+     "push": "head.on.at760.face.words",
+     "value": "more"
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the two rows' hooks swapped under the same words",
+   "expect": "fail",
+   "mustFail": [
+    "the two modes, Sessions then Orchestrator, each its label over its line"
+   ],
+   "ops": [
+    {
+     "set": "head.on.at760.face.modes.0.id",
+     "value": "orchestrator"
+    },
+    {
+     "set": "head.on.at760.face.modes.1.id",
+     "value": "sessions"
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the face spills 12 px sideways at 760",
+   "expect": "fail",
+   "mustFail": [
+    "every element of the face inside the section, and nothing overflowing sideways, at both widths"
+   ],
+   "ops": [
+    {
+     "set": "head.off.at760.overflow.main",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "one element of the face outside the section",
+   "expect": "fail",
+   "mustFail": [
+    "every element of the face inside the section, and nothing overflowing sideways, at both widths"
+   ],
+   "ops": [
+    {
+     "set": "head.on.at1200.face.outsideBox",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the foot line in another colour",
+   "expect": "fail",
+   "mustFail": [
+    "the lead and the foot line in the root's --text-secondary"
+   ],
+   "ops": [
+    {
+     "set": "head.on.at1200.face.colors.foot",
+     "value": "rgb(0, 0, 0)"
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the button drawn with its hover at rest",
+   "expect": "fail",
+   "mustFail": [
+    "Share a Project… on, with no hover, a project being open"
+   ],
+   "ops": [
+    {
+     "set": "head.off.at760.face.button.title",
+     "value": "Open a project on this Mac first."
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the button off with a project open",
+   "expect": "fail",
+   "mustFail": [
+    "Share a Project… on, with no hover, a project being open"
+   ],
+   "ops": [
+    {
+     "set": "head.on.at760.face.button.disabled",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the parent's empty page draws more than its end, so it is not 0.120.0",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "push": "parent.on.at760.after",
+     "value": "div.extra#0"
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the door was on when HEAD was read off",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head.off.at1200.connection",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "the wide page read at 1100 px",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head.on.at1200.inner",
+     "value": [
+      1100,
+      532
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "a share on the page the parent read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.off.at760.groups",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "HEAD never read with the door on at 760",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "head.on.at760"
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "a step of the run threw, so the arm cannot be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "stopped",
+     "value": [
+      "ha empty face on: no Settings window"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "none: the press read the projects twice",
+   "expect": "fail",
+   "mustFail": [
+    "none: one read of the projects at the press, and no menu"
+   ],
+   "ops": [
+    {
+     "push": "none.lists",
+     "value": {
+      "args": [],
+      "answer": []
+     }
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "none: a menu asked for with nothing to offer",
+   "expect": "fail",
+   "mustFail": [
+    "none: one read of the projects at the press, and no menu"
+   ],
+   "ops": [
+    {
+     "set": "none.menus",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "none: a native menu opened",
+   "expect": "fail",
+   "mustFail": [
+    "none: one read of the projects at the press, and no menu"
+   ],
+   "ops": [
+    {
+     "set": "none.native",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "none: the button stays on",
+   "expect": "fail",
+   "mustFail": [
+    "none: the button off, its hover and its wrapper's Open a project on this Mac first."
+   ],
+   "ops": [
+    {
+     "set": "none.after.disabled",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "none: the wrapper carries no hover",
+   "expect": "fail",
+   "mustFail": [
+    "none: the button off, its hover and its wrapper's Open a project on this Mac first."
+   ],
+   "ops": [
+    {
+     "set": "none.after.wrapTitle",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "none: the look read the projects again",
+   "expect": "fail",
+   "mustFail": [
+    "none: a look at the window turns it on with no hover, reading nothing"
+   ],
+   "ops": [
+    {
+     "set": "none.listsAfterLook",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "none: the button still off after the look",
+   "expect": "fail",
+   "mustFail": [
+    "none: a look at the window turns it on with no hover, reading nothing"
+   ],
+   "ops": [
+    {
+     "set": "none.afterLook.disabled",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "projects: the list read when the page opened",
+   "expect": "fail",
+   "mustFail": [
+    "projects: nothing read until the press, then one read from the Settings window"
+   ],
+   "ops": [
+    {
+     "set": "projects.listsBefore",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "projects: the menu's two p1 rows in the other order",
+   "expect": "fail",
+   "mustFail": [
+    "projects: one menu from the Settings window, its rows the local projects of that read, in its order, by id and name"
+   ],
+   "ops": [
+    {
+     "swap": [
+      "projects",
+      "menus",
+      0,
+      "input",
+      "items"
+     ],
+     "at": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "projects: a project on another machine offered",
+   "expect": "fail",
+   "mustFail": [
+    "projects: one menu from the Settings window, its rows the local projects of that read, in its order, by id and name",
+    "projects: the folder under the two rows named alike and under no other, and nothing else on a row"
+   ],
+   "ops": [
+    {
+     "push": "projects.lists.0.answer",
+     "value": {
+      "id": "proj-d4",
+      "name": "p3",
+      "path": "/far/p3",
+      "machineId": "studio"
+     }
+    },
+    {
+     "push": "projects.menus.0.input.items",
+     "value": {
+      "id": "proj-d4",
+      "label": "p3"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "projects: a joined project offered",
+   "expect": "fail",
+   "mustFail": [
+    "projects: one menu from the Settings window, its rows the local projects of that read, in its order, by id and name",
+    "projects: the folder under the two rows named alike and under no other, and nothing else on a row"
+   ],
+   "ops": [
+    {
+     "push": "projects.lists.0.answer",
+     "value": {
+      "id": "share:0123456789abcdef",
+      "name": "p4",
+      "path": "<HOME>/p4",
+      "machineId": "share:0123456789abcdef"
+     }
+    },
+    {
+     "push": "projects.menus.0.input.items",
+     "value": {
+      "id": "share:0123456789abcdef",
+      "label": "p4"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "projects: a folder under p2's row too",
+   "expect": "fail",
+   "mustFail": [
+    "projects: the folder under the two rows named alike and under no other, and nothing else on a row"
+   ],
+   "ops": [
+    {
+     "set": "projects.menus.0.input.items.2.sublabel",
+     "value": "<HOME>/p2"
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "projects: an icon on a row",
+   "expect": "fail",
+   "mustFail": [
+    "projects: the folder under the two rows named alike and under no other, and nothing else on a row"
+   ],
+   "ops": [
+    {
+     "set": "projects.menus.0.input.items.0.icon",
+     "value": {
+      "dataUrl": "data:image/png;base64,",
+      "template": true
+     }
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "projects: the menu opened 40 px right of the corner",
+   "expect": "fail",
+   "mustFail": [
+    "projects: the menu at the button's bottom-left corner"
+   ],
+   "ops": [
+    {
+     "set": "projects.menus.0.input.x",
+     "value": 64
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "dismissed: a sheet opened anyway",
+   "expect": "fail",
+   "mustFail": [
+    "dismissed: nothing asked of main, and no sheet"
+   ],
+   "ops": [
+    {
+     "set": "projects.sheetOpen",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "dismissed: main asked for a draft",
+   "expect": "fail",
+   "mustFail": [
+    "dismissed: nothing asked of main, and no sheet"
+   ],
+   "ops": [
+    {
+     "set": "projects.proposeShare",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "ui:popupMenu was not the recorder's",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "live.menuReplaced",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "the press with no project was never made",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "none.clicked",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "the launch with no project had main's own menu",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "none.replaced",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "a project was open where none should be",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "none.lists.0.answer",
+     "value": [
+      {
+       "id": "proj-z9",
+       "name": "p9",
+       "path": "<RUN>/p9",
+       "machineId": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "the run's p2 was not among the open projects",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "projects.lists.0.answer.2"
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "the button's corner was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "projects.corner",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "EM",
+   "name": "a step of the run threw, so the arm cannot be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "stopped",
+     "value": [
+      "ha share menu: no Settings window"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "the pick opened the sheet on Orchestrator",
+   "expect": "fail",
+   "mustFail": [
+    "the pick opens the share sheet over the Settings page, titled Share p2, on Sessions"
+   ],
+   "ops": [
+    {
+     "set": "settings.sheet.segments.0.on",
+     "value": false
+    },
+    {
+     "set": "settings.sheet.segments.1.on",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "the pick opened the sheet for p1",
+   "expect": "fail",
+   "mustFail": [
+    "the pick opens the share sheet over the Settings page, titled Share p2, on Sessions"
+   ],
+   "ops": [
+    {
+     "set": "settings.sheet.title",
+     "value": "Share p1"
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "the Settings window asked for an Orchestrator draft",
+   "expect": "fail",
+   "mustFail": [
+    "one proposeShare from the Settings window, with p2's folder alone"
+   ],
+   "ops": [
+    {
+     "set": "settings.calls.0.args",
+     "value": [
+      "<HOME>/p2",
+      "orchestrator"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "the Settings window asked twice",
+   "expect": "fail",
+   "mustFail": [
+    "one proposeShare from the Settings window, with p2's folder alone"
+   ],
+   "ops": [
+    {
+     "copy": "settings.calls.0",
+     "to": "settings.calls.1"
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "File → Share Project… asked for p1's folder",
+   "expect": "fail",
+   "mustFail": [
+    "File → Share Project… on p2: one proposeShare from the main window, with the same folder"
+   ],
+   "ops": [
+    {
+     "set": "main.calls.0.args",
+     "value": [
+      "<RUN>/p1",
+      {
+       "<undefined>": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "the two drafts' lines name two projects",
+   "expect": "fail",
+   "mustFail": [
+    "the two drafts' line and Details equal, and neither refused"
+   ],
+   "ops": [
+    {
+     "set": "main.calls.0.answer.line",
+     "value": "Lets the first Mac that opens your link before Sun 12:41 read your Claude Code sessions of p1 (<RUN>/p1)."
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "the Settings draft refused",
+   "expect": "fail",
+   "mustFail": [
+    "the two drafts' line and Details equal, and neither refused"
+   ],
+   "ops": [
+    {
+     "set": "settings.calls.0.answer.refusal",
+     "value": "Tortie could not share that folder."
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "the two drafts' Details differ",
+   "expect": "fail",
+   "mustFail": [
+    "the two drafts' line and Details equal, and neither refused"
+   ],
+   "ops": [
+    {
+     "push": "main.calls.0.answer.details",
+     "value": "One more line"
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "the two drafts hash alike",
+   "expect": "fail",
+   "mustFail": [
+    "each draft names its own invite: two hashes, different"
+   ],
+   "ops": [
+    {
+     "set": "main.calls.0.answer.hash",
+     "value": "sha256:1f0e…a1"
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "a draft with no hash",
+   "expect": "fail",
+   "mustFail": [
+    "each draft names its own invite: two hashes, different"
+   ],
+   "ops": [
+    {
+     "set": "settings.calls.0.answer.hash",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "a link made",
+   "expect": "fail",
+   "mustFail": [
+    "both sheets cancelled, and no link made"
+   ],
+   "ops": [
+    {
+     "set": "confirmShare",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "the Settings window's sheet never closed",
+   "expect": "fail",
+   "mustFail": [
+    "both sheets cancelled, and no link made"
+   ],
+   "ops": [
+    {
+     "set": "cancel.settings",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "the door was not on",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "doorOn",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "p2 never came to the front",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "tab.selected",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "the two asks straddled a minute again",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "attempts",
+     "value": 2
+    },
+    {
+     "set": "main.calls.0.answer.line",
+     "value": "Lets the first Mac that opens your link before Sun 12:42 read your Claude Code sessions of p2 (<HOME>/p2)."
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "ui:popupMenu was not the recorder's",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "live.menuReplaced",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "a step of the run threw, so the arm cannot be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "stopped",
+     "value": [
+      "ha share pick: no Settings window"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "Make link pressed twice at HEAD",
+   "expect": "fail",
+   "mustFail": [
+    "Make link pressed once from the main window, Done closed the sheet, and the pasteboard untouched at both builds"
+   ],
+   "ops": [
+    {
+     "set": "head.made.confirmShare",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "HEAD's pasteboard written",
+   "expect": "fail",
+   "mustFail": [
+    "Make link pressed once from the main window, Done closed the sheet, and the pasteboard untouched at both builds"
+   ],
+   "ops": [
+    {
+     "set": "head.made.clip",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "the sheet left open after Done at HEAD",
+   "expect": "fail",
+   "mustFail": [
+    "Make link pressed once from the main window, Done closed the sheet, and the pasteboard untouched at both builds"
+   ],
+   "ops": [
+    {
+     "set": "head.made.closed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "the invite row 4 px lower at HEAD",
+   "expect": "fail",
+   "mustFail": [
+    "the page with a share: every element, rectangle and word the parent's, the link's minute masked"
+   ],
+   "ops": [
+    {
+     "nudge": [
+      "head",
+      "page",
+      "els",
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 4
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "the link row's label reworded at HEAD",
+   "expect": "fail",
+   "mustFail": [
+    "the page with a share: every element, rectangle and word the parent's, the link's minute masked"
+   ],
+   "ops": [
+    {
+     "set": [
+      "head",
+      "page",
+      "els",
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0",
+      "t"
+     ],
+     "value": "Link opens until Sun 12:43"
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "the link row's label 3 px lower at HEAD",
+   "expect": "fail",
+   "mustFail": [
+    "the page with a share: every element, rectangle and word the parent's, the link's minute masked"
+   ],
+   "ops": [
+    {
+     "nudge": [
+      "head",
+      "page",
+      "els",
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 3
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "an element HEAD alone draws",
+   "expect": "fail",
+   "mustFail": [
+    "the page with a share: every element, rectangle and word the parent's, the link's minute masked"
+   ],
+   "ops": [
+    {
+     "set": [
+      "head",
+      "page",
+      "els",
+      "section[data-settings-section=shared-projects]#0 > p.extra#0"
+     ],
+     "value": {
+      "r": {
+       "x": 24,
+       "y": 240,
+       "w": 512,
+       "h": 18
+      },
+      "t": "extra"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "an empty face beside the share at HEAD",
+   "expect": "fail",
+   "mustFail": [
+    "no empty face with a share present, at either build"
+   ],
+   "ops": [
+    {
+     "set": "head.page.face",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "the link's label a little narrower at HEAD with its later minute",
+   "expect": "pass",
+   "ops": [
+    {
+     "nudge": [
+      "head",
+      "page",
+      "els",
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0",
+      "r"
+     ],
+     "side": "w",
+     "by": -6
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "the parent's Make link never pressed",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.made.confirmShare",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "the parent's page read with no share",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.page.groups",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "HEAD's page never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head.page",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "HEAD's page read at 640",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head.page.inner",
+     "value": [
+      640,
+      452
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "a step of the run threw, so the arm cannot be read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "stopped",
+     "value": [
+      "pa share present: Make link never offered"
+     ]
     }
    ]
   }

@@ -15,8 +15,26 @@
  *      Mac that joined it (its label, `Joined today at 16:02` from the join
  *      time main keeps on disk, a two-word segmented `Read` / `Read and
  *      write`, and `Remove`), a row per open invite (`Link open until Thu
- *      16:02`, `Copy link`, `Cancel invite`), and `Invite a Mac`.
+ *      16:02`, `Copy link`, `Cancel invite`), and `Invite a Mac`; or, when
+ *      nothing is shared or joined, the empty face (Phase 379.3, below).
  *   4. ON THE SECOND MAC, `Joined`: `<name> on <From>` with `Open` and `Leave`.
+ *
+ * PHASE 379.3, THE EMPTY FACE (build/p3793/SPEC.md D1 to D10). He opened this
+ * page with nothing shared and nothing joined and it drew the title and the
+ * glyph line alone. In the groups' place, and only when main's status has been
+ * read, it holds no shared folder group, this Mac holds no join and this Mac's
+ * joins have been read (`joinsRead`, so the second Mac never flashes it before
+ * its Joined list), the page draws the face he chose: the lead line, one card
+ * of the share sheet's two modes with one line each, `Share a Project…` where
+ * Invite a Mac sits, and the foot line, every word from sharing-copy.ts. With a
+ * share or a join on the page nothing of it is drawn, so the page is 0.120.0's.
+ * `Share a Project…` is the page's ONLY read of the project list, and it reads
+ * at the PRESS (`pressShareProject`, ../sharing/shareable.ts): the projects a
+ * tab's own menu would offer Share Project… for, in a native menu, and the one
+ * chosen opens the share sheet over this page through `inviting`, as Invite a
+ * Mac does. A press that finds none turns the button off with its hover,
+ * `Open a project on this Mac first.`, until this window is next brought to
+ * the front, which reads nothing.
  *
  * RAISING ASKS, LOWERING DOES NOT (D16). `Read and write` opens the small
  * confirmation that draws the device's line as it would then read, the fact
@@ -99,6 +117,7 @@ import { gmuxBridge } from '../bridge';
 import { AgentIcon, Codicon } from '../icons';
 import { lazyDoor } from '../lazy/door';
 import { RaiseConfirm, RaiseConfirmView, ShareSheet, foldersOfStatus } from '../sharing/ShareSheet';
+import { pressShareProject } from '../sharing/shareable';
 import { EnvPickerSheet } from './EnvPickerSheet';
 import { Connection } from './phone/Connection';
 import {
@@ -112,13 +131,18 @@ import {
   BTN_SEND_AGAIN,
   BTN_SEND_KEYS,
   BTN_SET_UP,
+  BTN_SHARE_A_PROJECT,
   CLAUDE_ONLY,
   FLAVOR_LABEL,
+  FLAVOR_LINE,
   JOINED_GROUP,
   LEVEL_LABEL,
   ROW_BUILDER_KEYS,
   ROW_MODE,
   ROW_YOU_GIVE,
+  SHARE_OPEN_FIRST,
+  SHARED_EMPTY_FOOT,
+  SHARED_EMPTY_LEAD,
   SHARED_PROJECTS_TITLE,
   STEP_SHARED_FOLDER,
   builderKeysLine,
@@ -251,6 +275,82 @@ export interface SharedProjectsViewProps {
   onChooseKeys?(folder: string, name: string): void;
   onSetUp?(joinId: string): void;
   onGive?(joinId: string, level: SharedLevel): void;
+  // ---- Phase 379.3. Each optional: absent, the page draws as 0.120.0 drew it, with the empty face where nothing is. ----
+  /** Whether this Mac's joins have been read; `false` holds the empty face back (D1). Absent reads as read. */
+  joinsRead?: boolean;
+  /** A press of Share a Project… found nothing to offer: the button is off, with its hover (D9). */
+  shareNone?: boolean;
+  /** Share a Project… pressed, at the button's bottom left corner (D6). */
+  onShareProject?(at: { x: number; y: number }): void;
+}
+
+/** The two modes, in the share sheet's order. */
+const FLAVORS: readonly SharedFlavor[] = ['sessions', 'orchestrator'];
+
+/**
+ * Whether the page draws the empty face (D1): main's status was read, it holds
+ * no shared folder group, this Mac holds no join, and the joins were read.
+ */
+export function drawsEmptyFace(
+  props: Pick<SharedProjectsViewProps, 'status' | 'joins' | 'joinsRead'>
+): boolean {
+  return (
+    props.status !== null &&
+    sharedFolderGroups(props.status).length === 0 &&
+    props.joins.length === 0 &&
+    props.joinsRead !== false
+  );
+}
+
+/**
+ * The empty face (D3), his words from sharing-copy.ts: the lead line, the two
+ * modes in one card, Share a Project… where Invite a Mac sits, the foot line.
+ */
+function EmptyFace({
+  busy,
+  shareNone,
+  onShareProject
+}: {
+  busy: boolean;
+  shareNone: boolean;
+  onShareProject?: (at: { x: number; y: number }) => void;
+}): React.JSX.Element {
+  const hover = shareNone ? SHARE_OPEN_FIRST : undefined;
+  return (
+    <div data-shared-empty="true">
+      <p className="set-shared-line" data-shared-empty-line="lead">
+        {SHARED_EMPTY_LEAD}
+      </p>
+      <div className="set-card" data-shared-empty-modes="true">
+        {FLAVORS.map((flavor) => (
+          <div key={flavor} className="set-row tall" data-shared-empty-mode={flavor}>
+            <div className="set-row-text">
+              <span className="set-row-label">{FLAVOR_LABEL[flavor]}</span>
+              <span className="set-row-caption">{FLAVOR_LINE[flavor]}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="set-shared-invite" title={hover}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          disabled={busy || shareNone}
+          title={hover}
+          data-shared-share="project"
+          onClick={(e) => {
+            const at = e.currentTarget.getBoundingClientRect();
+            onShareProject?.({ x: at.left, y: at.bottom });
+          }}
+        >
+          {BTN_SHARE_A_PROJECT}
+        </button>
+      </div>
+      <p className="set-shared-line" data-shared-empty-line="foot">
+        {SHARED_EMPTY_FOOT}
+      </p>
+    </div>
+  );
 }
 
 /** The two levels, in the segments' order. */
@@ -348,6 +448,12 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
       {/* Phase 378.2 (D7): the connection, while main says the door is off, and
           nothing at all once it is on. */}
       {doorOff ? <Connection frame="settings" /> : null}
+
+      {/* Phase 379.3 (D1, D2): in the groups' place, only when there are none,
+          no join, and both of main's answers are in. */}
+      {drawsEmptyFace(props) ? (
+        <EmptyFace busy={busy} shareNone={props.shareNone === true} onShareProject={props.onShareProject} />
+      ) : null}
 
       {groups.map((group) => {
         const orchestrator = groupIsOrchestrator(group);
@@ -572,6 +678,10 @@ export function SharedProjectsSection(): React.JSX.Element {
   const [raising, setRaising] = useState<string | null>(null);
   const [inviting, setInviting] = useState<{ folder: string; name: string } | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  // Phase 379.3 (D1, D9): whether this Mac's joins were read, and whether a
+  // press of Share a Project… found nothing to offer.
+  const [joinsRead, setJoinsRead] = useState(false);
+  const [shareNone, setShareNone] = useState(false);
 
   // Read once when the page opens, then follow main's pushes. Main's own
   // memory and this Mac's own store: nothing here reaches another computer.
@@ -586,7 +696,9 @@ export function SharedProjectsSection(): React.JSX.Element {
     );
     void api.joins().then(
       (j) => {
-        if (alive) setJoins(j);
+        if (!alive) return;
+        setJoins(j);
+        setJoinsRead(true);
       },
       () => undefined
     );
@@ -596,7 +708,9 @@ export function SharedProjectsSection(): React.JSX.Element {
       setNow(Date.now());
     });
     const offJoins = api.onJoins((j) => {
-      if (alive) setJoins(j);
+      if (!alive) return;
+      setJoins(j);
+      setJoinsRead(true);
     });
     return () => {
       alive = false;
@@ -615,6 +729,23 @@ export function SharedProjectsSection(): React.JSX.Element {
       },
       () => setBusy(false)
     );
+  }, []);
+
+  // ---- Phase 379.3 (D6, D9) ----
+  // One menu at a time, and none for a page that went away while the list was read.
+  const sharePressing = useRef(false);
+  const shareMounted = useRef(true);
+  // A project is opened in the main window, so coming back to this window is
+  // when a press that found none may find one: the button turns on again. It
+  // reads nothing; the list is read at the next press.
+  useEffect(() => {
+    shareMounted.current = true;
+    const back = (): void => setShareNone(false);
+    window.addEventListener('focus', back);
+    return () => {
+      shareMounted.current = false;
+      window.removeEventListener('focus', back);
+    };
   }, []);
 
   // ---- Phase 379 (D19, D23, D28, D29) ----
@@ -787,6 +918,26 @@ export function SharedProjectsSection(): React.JSX.Element {
               setBusy(false);
             },
             () => setBusy(false)
+          );
+        }}
+        joinsRead={joinsRead}
+        shareNone={shareNone}
+        onShareProject={(at) => {
+          // Phase 379.3 (D6, D8 to D10): the project list is read HERE, at the
+          // press, and nowhere else; the one picked opens the share sheet over
+          // this page as Invite a Mac does.
+          if (sharePressing.current) return;
+          sharePressing.current = true;
+          void pressShareProject(gmuxBridge(), at, () => shareMounted.current).then(
+            (outcome) => {
+              sharePressing.current = false;
+              if (!shareMounted.current) return;
+              if (outcome.kind === 'none') setShareNone(true);
+              else if (outcome.kind === 'picked') setInviting({ folder: outcome.project.path, name: outcome.project.name });
+            },
+            () => {
+              sharePressing.current = false;
+            }
           );
         }}
       />
