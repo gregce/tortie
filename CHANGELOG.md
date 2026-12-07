@@ -8,7 +8,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ### Added
 
-- Your phone now shows the projects your Mac joined, their sessions listed under the Mac that shares them, and you can open and read them and type into them where that Mac lets yours write. It needs the new phone build, and a joined project shows only while its tab is open on your Mac.
+- Your phone now shows the projects your Mac joined, their sessions listed under the Mac that shares them, and you can open and read them and type into them where that Mac lets yours write. It needs the new phone build, and a joined project shows only while its tab is open on your Mac. ([`510ff021`](https://github.com/gregce/tortie/commit/510ff021))
 
 ## 0.123.0 (2026-12-07)
 
