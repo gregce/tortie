@@ -1,6 +1,6 @@
 {
- "note": "probe:p379 grader fixtures (build/p379/probe-p379.mjs --grader-self-test): made-up readings, one honest per arm, one broken per clause that reddens that clause alone, one UNREADABLE per arm. Every path and name is invented. The probe review of 2026-12-03 re-aimed two broken readings and added 44 of its own, each marked `review`. Phase 379.1 added SP, SO, SH and SE (model readings: each clause shown red alone, each arm UNREADABLE when its Skip state could not be set up, and SE equal across two Joined times), WB's clause over D29's old line and its pair, and RUN's census over the start copies' launches; each such reading is marked `phase`. Phase 379.2 added IN, IP, OP, OQ and RJ (model readings over two adopt copies: each clause shown red alone, each arm UNREADABLE when its state could not be set up), RUN's census and plants over those copies, and a delete of their two fields on Phase 379.1's reading from before it; each such reading is marked `phase` 379.2.",
- "readings": 331,
+ "note": "probe:p379 grader fixtures (build/p379/probe-p379.mjs --grader-self-test): made-up readings, one honest per arm, one broken per clause that reddens that clause alone, one UNREADABLE per arm. Every path and name is invented. The probe review of 2026-12-03 re-aimed two broken readings and added 44 of its own, each marked `review`. Phase 379.1 added SP, SO, SH and SE (model readings: each clause shown red alone, each arm UNREADABLE when its Skip state could not be set up, and SE equal across two Joined times), WB's clause over D29's old line and its pair, and RUN's census over the start copies' launches; each such reading is marked `phase`. Phase 379.2 added IN, IP, OP, OQ and RJ (model readings over two adopt copies: each clause shown red alone, each arm UNREADABLE when its state could not be set up), RUN's census and plants over those copies, and a delete of their two fields on Phase 379.1's reading from before it; each such reading is marked `phase` 379.2. Phase 379.6 moved RJ on purpose (the second join after Leave passes over the first join's copy: Phase 379.2's RJ readings go with the arm they graded) and added RU (the rejoin parent refusing at Start, then HEAD over the same profile), each clause shown red alone and each arm UNREADABLE when its state could not be set up, and RUN's census over rejoinparent's second launch; each such reading is marked `phase` 379.6.",
+ "readings": 383,
  "honest": {
   "PA": {
    "paired": true,
@@ -1615,25 +1615,45 @@
     "gone": true,
     "rowGone": true
    },
+   "snap": {
+    "leave": {
+     "read": true,
+     "digest": "c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c379",
+     "entries": 58
+    },
+    "again": {
+     "read": true,
+     "digest": "c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c379",
+     "entries": 58
+    },
+    "apartMs": 6512,
+    "moved": [],
+    "after": {
+     "read": true,
+     "digest": "c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c379",
+     "entries": 58
+    },
+    "movedSinceLeave": []
+   },
    "relink": true,
    "rejoin": {
     "home": {
      "reads": 31,
-     "secondSeen": false,
-     "tempSeen": false
+     "secondSeen": true,
+     "tempSeen": true
     },
     "sheetDrawn": true,
     "arrival": {
      "flavor": "orchestrator",
      "into": "~/p1-2",
-     "hasExisting": true,
-     "existing": "~/p1",
+     "hasExisting": false,
+     "existing": null,
      "refusal": null
     },
     "sheet": {
-     "into": "~/p1 or ~/p1-2",
-     "title": "~/p1 if it is already a clone of this project",
-     "words": 32
+     "into": "~/p1-2",
+     "title": null,
+     "words": 30
     },
     "joined": true,
     "setupRead": true,
@@ -1641,54 +1661,46 @@
     "code": {
      "drawn": true,
      "state": "done",
-     "detail": "~/p1"
+     "detail": "~/p1-2"
+    },
+    "presses": {
+     "join": 1,
+     "start": 0,
+     "acceptRules": 0,
+     "acceptKeys": 0,
+     "give": 0
     }
    },
    "marker": {
     "first": "202c01e42034628c850ddf864bb81470c3a1bf2fab58df41781022d5f567f9ee",
     "second": "9a2db540c64a286fbfdfdcb9419ef56f04e34ed8f1baf5dde5fc890f9ee3cf84",
-    "after": "202c01e42034628c850ddf864bb81470c3a1bf2fab58df41781022d5f567f9ee"
+    "now": "9a2db540c64a286fbfdfdcb9419ef56f04e34ed8f1baf5dde5fc890f9ee3cf84"
    },
-   "refused": {
-    "pressed": true,
-    "refusals": [
-     "Tortie could not write the rules. Nothing was started."
+   "second": {
+    "copies": [
+     "p1",
+     "p1-2"
     ],
+    "tempLeft": false,
+    "origin": true
+   },
+   "started": {
+    "pressed": true,
+    "refusals": [],
     "answers": [
      {
-      "ok": false,
-      "sentence": "Tortie could not write the rules. Nothing was started."
+      "ok": true,
+      "sentence": null
      }
     ],
-    "made": {
-     "sessions": 0,
-     "launches": 0,
-     "launchesRead": true
-    }
-   },
-   "deleted": true,
-   "afterDelete": {
-    "pressedStart": true,
+    "launches": 1,
+    "launchesRead": true,
     "made": {
      "count": 1,
      "name": "orchestrator",
-     "inClone": true
+     "inSecond": true
     },
-    "standin": {
-     "argv": [
-      "--settings",
-      "/Users/someone/p379/standin/settings-6262-0.json",
-      "--session-id",
-      "33333333-4444-4555-8666-777777777777"
-     ],
-     "inClone": true,
-     "launchPid": 6262,
-     "runnerPid": 6262
-    }
-   },
-   "markerAfterStart": {
-    "sha": "9a2db540c64a286fbfdfdcb9419ef56f04e34ed8f1baf5dde5fc890f9ee3cf84",
-    "second": true
+    "standinInSecond": true
    }
   },
   "PH": {
@@ -1759,6 +1771,7 @@
     "no change",
     "no change",
     "no change",
+    "no change",
     "no change"
    ],
    "startLaunches": 3,
@@ -1770,9 +1783,9 @@
    "protocolRead": true,
    "protocolCalls": 0,
    "spawnLeaks": 0,
-   "adoptLaunches": 2,
+   "adoptLaunches": 3,
    "plants": {
-    "made": 5,
+    "made": 7,
     "outside": 0
    }
   },
@@ -1826,6 +1839,185 @@
     "held": 5,
     "heldAfterHalfClose": 2,
     "doorOpenAtEnd": 2
+   }
+  },
+  "RU": {
+   "name": "rejoinparent",
+   "asked": true,
+   "link": true,
+   "clone": "/Users/someone/p379/rejoinparent-home/p1",
+   "second": "/Users/someone/p379/rejoinparent-home/p1-2",
+   "plant": {
+    "planted": true,
+    "origin": true,
+    "headBefore": "3796379637963796379637963796379637963796",
+    "statusBefore": []
+   },
+   "parent": {
+    "home": {
+     "reads": 24,
+     "secondSeen": false,
+     "tempSeen": false
+    },
+    "sheetDrawn": true,
+    "arrival": {
+     "flavor": "orchestrator",
+     "into": "~/p1-2",
+     "hasExisting": true,
+     "existing": "~/p1",
+     "refusal": null
+    },
+    "sheet": {
+     "into": "~/p1 or ~/p1-2",
+     "title": "~/p1 if it is already a clone of this project",
+     "words": 32
+    },
+    "joined": true,
+    "setupRead": true,
+    "setupReady": true,
+    "code": {
+     "drawn": true,
+     "state": "done",
+     "detail": "~/p1"
+    },
+    "firstMarkerSha": "6d1f0c0e3c3796a6d1f0c0e3c3796a6d1f0c0e3c3796a6d1f0c0e3c3796a6d1",
+    "sheetClosed": true,
+    "left": {
+     "pressed": true,
+     "gone": true,
+     "rowGone": true
+    },
+    "snap": {
+     "leave": {
+      "read": true,
+      "digest": "e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e379",
+      "entries": 58
+     },
+     "again": {
+      "read": true,
+      "digest": "e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e379",
+      "entries": 58
+     },
+     "apartMs": 6508,
+     "moved": []
+    },
+    "relink": true,
+    "rejoin": {
+     "home": {
+      "reads": 24,
+      "secondSeen": false,
+      "tempSeen": false
+     },
+     "sheetDrawn": true,
+     "arrival": {
+      "flavor": "orchestrator",
+      "into": "~/p1-2",
+      "hasExisting": true,
+      "existing": "~/p1",
+      "refusal": null
+     },
+     "sheet": {
+      "into": "~/p1 or ~/p1-2",
+      "title": "~/p1 if it is already a clone of this project",
+      "words": 32
+     },
+     "joined": true,
+     "setupRead": true,
+     "setupReady": true,
+     "code": {
+      "drawn": true,
+      "state": "done",
+      "detail": "~/p1"
+     },
+     "presses": {
+      "join": 1,
+      "start": 0,
+      "acceptRules": 0,
+      "acceptKeys": 0,
+      "give": 0
+     }
+    },
+    "marker": {
+     "first": "6d1f0c0e3c3796a6d1f0c0e3c3796a6d1f0c0e3c3796a6d1f0c0e3c3796a6d1",
+     "second": "0b7e5a3796e2b7e5a3796e2b7e5a3796e2b7e5a3796e2b7e5a3796e2b7e5a37"
+    },
+    "refused": {
+     "pressed": true,
+     "refusals": [
+      "Tortie could not write the rules. Nothing was started."
+     ],
+     "answers": [
+      {
+       "ok": false,
+       "sentence": "Tortie could not write the rules. Nothing was started."
+      }
+     ],
+     "made": {
+      "sessions": 0,
+      "launches": 0,
+      "launchesRead": true
+     }
+    },
+    "markerAfter": "6d1f0c0e3c3796a6d1f0c0e3c3796a6d1f0c0e3c3796a6d1f0c0e3c3796a6d1",
+    "quit": {
+     "clicked": true,
+     "exited": true,
+     "code": 0
+    }
+   },
+   "head": {
+    "launched": true,
+    "launchAt": 1700000000000,
+    "states": [
+     "done ~/p1",
+     "running",
+     "done ~/p1-2"
+    ],
+    "code": {
+     "state": "done",
+     "detail": "~/p1-2"
+    },
+    "codeMs": 14200,
+    "ready": true,
+    "second": {
+     "copies": [
+      "p1",
+      "p1-2"
+     ],
+     "tempLeft": false,
+     "origin": true
+    },
+    "setUpPressed": true,
+    "sheetIn": "settings",
+    "drawn": {
+     "state": "done",
+     "detail": "~/p1-2"
+    },
+    "started": {
+     "pressed": true,
+     "refusals": [],
+     "answers": [
+      {
+       "ok": true,
+       "sentence": null
+      }
+     ],
+     "launches": 1,
+     "launchesRead": true,
+     "made": {
+      "count": 1,
+      "name": "orchestrator",
+      "inSecond": true
+     },
+     "standinInSecond": true
+    },
+    "markerNow": "0b7e5a3796e2b7e5a3796e2b7e5a3796e2b7e5a3796e2b7e5a3796e2b7e5a37",
+    "snapAfter": {
+     "read": true,
+     "digest": "e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e379",
+     "entries": 58
+    },
+    "movedSinceLeave": []
    }
   }
  },
@@ -5812,7 +6004,7 @@
      "set": "three",
      "value": {
       "ready": false,
-      "why": "RJ made no session over the first join's copy, so no started join has an Open to press"
+      "why": "RJ made no session for the second join, so no started join has an Open to press"
      }
     }
    ],
@@ -5962,233 +6154,6 @@
    "phase": "379.2"
   },
   {
-   "arm": "RJ",
-   "name": "Leave left the first join listed",
-   "expect": "fail",
-   "mustFail": [
-    "Leave, Settings' own press, took the first join away"
-   ],
-   "ops": [
-    {
-     "set": "left.gone",
-     "value": false
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "the second join's sheet named the parent's ~/p1-2 alone",
-   "expect": "fail",
-   "mustFail": [
-    "the second join's sheet names the first join's copy first: Into ~/p1 or ~/p1-2"
-   ],
-   "ops": [
-    {
-     "set": "rejoin.sheet.into",
-     "value": "~/p1-2"
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "the second join cloned a second copy",
-   "expect": "fail",
-   "mustFail": [
-    "after Join the setup adopts the first join's copy: the Code row it drew done with ~/p1, nothing cloned"
-   ],
-   "ops": [
-    {
-     "set": "rejoin.code.detail",
-     "value": "~/p1-2"
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "a second folder appeared while the second join set up",
-   "expect": "fail",
-   "mustFail": [
-    "after Join the setup adopts the first join's copy: the Code row it drew done with ~/p1, nothing cloned"
-   ],
-   "ops": [
-    {
-     "set": "rejoin.home.secondSeen",
-     "value": true
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "Start refused in other words",
-   "expect": "fail",
-   "mustFail": [
-    "Start, the sheet’s own press, draws Tortie could not write the rules. Nothing was started. and makes nothing"
-   ],
-   "ops": [
-    {
-     "set": "refused.refusals",
-     "value": [
-      "This project’s .tortie-shared folder is not this share’s."
-     ]
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "Start made a session over the old folder",
-   "expect": "fail",
-   "mustFail": [
-    "Start, the sheet’s own press, draws Tortie could not write the rules. Nothing was started. and makes nothing"
-   ],
-   "ops": [
-    {
-     "set": "refused.made.sessions",
-     "value": 1
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "Start drew no refusal",
-   "expect": "fail",
-   "mustFail": [
-    "Start, the sheet’s own press, draws Tortie could not write the rules. Nothing was started. and makes nothing"
-   ],
-   "ops": [
-    {
-     "set": "refused.refusals",
-     "value": []
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "the copy's marker names the second join's share",
-   "expect": "fail",
-   "mustFail": [
-    "the copy's .tortie-shared marker still names the first join's share, not the second's"
-   ],
-   "ops": [
-    {
-     "set": "marker.after",
-     "value": "9a2db540c64a286fbfdfdcb9419ef56f04e34ed8f1baf5dde5fc890f9ee3cf84"
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "the copy's marker was gone",
-   "expect": "fail",
-   "mustFail": [
-    "the copy's .tortie-shared marker still names the first join's share, not the second's"
-   ],
-   "ops": [
-    {
-     "set": "marker.after",
-     "value": null
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "no session after the delete",
-   "expect": "fail",
-   "mustFail": [
-    "with the copy's .tortie-shared deleted, the sheet's Start makes ONE session named orchestrator in ~/p1"
-   ],
-   "ops": [
-    {
-     "set": "afterDelete.made.count",
-     "value": 0
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "the folder was not deleted",
-   "expect": "fail",
-   "mustFail": [
-    "with the copy's .tortie-shared deleted, the sheet's Start makes ONE session named orchestrator in ~/p1"
-   ],
-   "ops": [
-    {
-     "set": "deleted",
-     "value": false
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "the first join's marker was never read",
-   "expect": "unreadable",
-   "ops": [
-    {
-     "set": "firstMarkerSha",
-     "value": null
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "Leave could not be pressed",
-   "expect": "unreadable",
-   "ops": [
-    {
-     "set": "left.pressed",
-     "value": false
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "his Mac made no second link",
-   "expect": "unreadable",
-   "ops": [
-    {
-     "set": "relink",
-     "value": false
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "the stand-ins' launch log was not read before Start",
-   "expect": "unreadable",
-   "ops": [
-    {
-     "set": "refused.made.launchesRead",
-     "value": false
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
-   "arm": "RJ",
-   "name": "the sheet's refusals were not watched",
-   "expect": "unreadable",
-   "ops": [
-    {
-     "set": "refused.refusals",
-     "value": null
-    }
-   ],
-   "phase": "379.2"
-  },
-  {
    "arm": "RUN",
    "name": "an adopt copy's census was not read",
    "expect": "fail",
@@ -6290,6 +6255,994 @@
      "value": "{\"level\":\"read\",\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\"},\"groups\":[{\"id\":\"g1\",\"label\":\"p1\"}],\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p379-rec\",\"statusDot\":\"idle\",\"ageText\":\"1m\",\"agent\":\"claude\",\"kind\":\"claude\"},{\"sessionId\":\"s-std\",\"name\":\"p379-std\",\"statusDot\":\"idle\",\"ageText\":\"1m\",\"agent\":\"claude\",\"kind\":\"claude\"}]}"
     }
    ]
+  },
+  {
+   "arm": "RJ",
+   "name": "Leave left the first join listed",
+   "expect": "fail",
+   "mustFail": [
+    "Leave, Settings' own press, took the first join away"
+   ],
+   "ops": [
+    {
+     "set": "left.gone",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "the second join's Into named both folders, ~/p1 first",
+   "expect": "fail",
+   "mustFail": [
+    "the second join's sheet names ~/p1-2 alone: Into ~/p1-2, with no or"
+   ],
+   "ops": [
+    {
+     "set": "rejoin.sheet.into",
+     "value": "~/p1 or ~/p1-2"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "the second join's Into named the first join's copy",
+   "expect": "fail",
+   "mustFail": [
+    "the second join's sheet names ~/p1-2 alone: Into ~/p1-2, with no or"
+   ],
+   "ops": [
+    {
+     "set": "rejoin.sheet.into",
+     "value": "~/p1"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "main's arrival carried an intoExisting naming ~/p1",
+   "expect": "fail",
+   "mustFail": [
+    "main's arrival names into ~/p1-2 and carries no intoExisting key"
+   ],
+   "ops": [
+    {
+     "set": "rejoin.arrival.hasExisting",
+     "value": true
+    },
+    {
+     "set": "rejoin.arrival.existing",
+     "value": "~/p1"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "main's arrival named ~/p1",
+   "expect": "fail",
+   "mustFail": [
+    "main's arrival names into ~/p1-2 and carries no intoExisting key"
+   ],
+   "ops": [
+    {
+     "set": "rejoin.arrival.into",
+     "value": "~/p1"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "the Code row adopted ~/p1, as the parent does",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the Code row the setup sheet drew is done with ~/p1-2"
+   ],
+   "ops": [
+    {
+     "set": "rejoin.code.detail",
+     "value": "~/p1"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "the Code row was never drawn done",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the Code row the setup sheet drew is done with ~/p1-2"
+   ],
+   "ops": [
+    {
+     "set": "rejoin.code",
+     "value": {
+      "drawn": false,
+      "state": null,
+      "detail": null
+     }
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "a press besides Join before the setup was read",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the Code row the setup sheet drew is done with ~/p1-2"
+   ],
+   "ops": [
+    {
+     "set": "rejoin.presses.start",
+     "value": 1
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "a .tortie-clone- folder was left beside ~/p1-2",
+   "expect": "fail",
+   "mustFail": [
+    "~/p1-2 is a fresh clone of P1's remote, the only copy made, and no clone folder is left beside it"
+   ],
+   "ops": [
+    {
+     "set": "second.tempLeft",
+     "value": true
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "two fresh copies were made",
+   "expect": "fail",
+   "mustFail": [
+    "~/p1-2 is a fresh clone of P1's remote, the only copy made, and no clone folder is left beside it"
+   ],
+   "ops": [
+    {
+     "set": "second.copies",
+     "value": [
+      "p1",
+      "p1-2",
+      "p1-3"
+     ]
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "~/p1-2 is not a clone of P1's remote",
+   "expect": "fail",
+   "mustFail": [
+    "~/p1-2 is a fresh clone of P1's remote, the only copy made, and no clone folder is left beside it"
+   ],
+   "ops": [
+    {
+     "set": "second.origin",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "Start drew the refusal over the fresh copy",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1-2, its stand-in launched once there"
+   ],
+   "ops": [
+    {
+     "set": "started.refusals",
+     "value": [
+      "Tortie could not write the rules. Nothing was started."
+     ]
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "Start made two sessions",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1-2, its stand-in launched once there"
+   ],
+   "ops": [
+    {
+     "set": "started.made.count",
+     "value": 2
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "Start made its session in ~/p1",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1-2, its stand-in launched once there"
+   ],
+   "ops": [
+    {
+     "set": "started.made.inSecond",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "the stand-in was launched twice",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1-2, its stand-in launched once there"
+   ],
+   "ops": [
+    {
+     "set": "started.launches",
+     "value": 2
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "the stand-in's own launch line was not in ~/p1-2",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1-2, its stand-in launched once there"
+   ],
+   "ops": [
+    {
+     "set": "started.standinInSecond",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "Start could not be pressed",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1-2, its stand-in launched once there"
+   ],
+   "ops": [
+    {
+     "set": "started.pressed",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "~/p1-2's marker equals the first join's",
+   "expect": "fail",
+   "mustFail": [
+    "~/p1-2's .tortie-shared marker names the second join's share, not the first's"
+   ],
+   "ops": [
+    {
+     "set": "marker.now",
+     "value": "202c01e42034628c850ddf864bb81470c3a1bf2fab58df41781022d5f567f9ee"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "~/p1-2 holds no marker",
+   "expect": "fail",
+   "mustFail": [
+    "~/p1-2's .tortie-shared marker names the second join's share, not the first's"
+   ],
+   "ops": [
+    {
+     "set": "marker.now",
+     "value": null
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "an entry of ~/p1 moved after Leave",
+   "expect": "fail",
+   "mustFail": [
+    "~/p1 after Start is as Leave left it: every entry outside .git, and its HEAD, config, refs and status"
+   ],
+   "ops": [
+    {
+     "set": "snap.after.digest",
+     "value": "e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e379"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "the first join's marker was never read in ~/p1",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "firstMarkerSha",
+     "value": null
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "Leave could not be pressed",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "left.pressed",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "~/p1 was not read after Leave",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "snap.leave",
+     "value": {
+      "read": false,
+      "why": "ENOENT"
+     }
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "the two reads of ~/p1 after Leave were 3 s apart",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "snap.apartMs",
+     "value": 3000
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "something of the first join still wrote into ~/p1 between the two reads after Leave",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "snap.again.digest",
+     "value": "e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e3796e379"
+    },
+    {
+     "set": "snap.moved",
+     "value": [
+      ".tortie-shared/alive"
+     ]
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "his Mac made no second link",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "relink",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "the second join's sheet never drew",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "rejoin.sheetDrawn",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "the copy's invoke recorder was not read around the second join",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "rejoin.presses",
+     "value": null
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "the marker read in ~/p1 is another share's than the first join's",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "marker.first",
+     "value": "9a2db540c64a286fbfdfdcb9419ef56f04e34ed8f1baf5dde5fc890f9ee3cf84"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "the stand-ins' launch log was not read before Start",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "started.launchesRead",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "the sheet's refusals were not watched",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "started.refusals",
+     "value": null
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RJ",
+   "name": "~/p1 was not read again after Start",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "snap.after",
+     "value": {
+      "read": false,
+      "why": "EACCES"
+     }
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "the rejoin parent's Into named ~/p1-2 alone",
+   "expect": "fail",
+   "mustFail": [
+    "at the rejoin parent, after Leave, the second join's Into reads ~/p1 or ~/p1-2"
+   ],
+   "ops": [
+    {
+     "set": "parent.rejoin.sheet.into",
+     "value": "~/p1-2"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "the rejoin parent cloned a fresh copy",
+   "expect": "fail",
+   "mustFail": [
+    "at the rejoin parent, after Join the second join's Code row is done with ~/p1, nothing cloned"
+   ],
+   "ops": [
+    {
+     "set": "parent.rejoin.code.detail",
+     "value": "~/p1-2"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "a second folder appeared while the rejoin parent set up",
+   "expect": "fail",
+   "mustFail": [
+    "at the rejoin parent, after Join the second join's Code row is done with ~/p1, nothing cloned"
+   ],
+   "ops": [
+    {
+     "set": "parent.rejoin.home.secondSeen",
+     "value": true
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "the rejoin parent did not refuse",
+   "expect": "fail",
+   "mustFail": [
+    "at the rejoin parent, Start, the sheet’s own press, draws exactly Tortie could not write the rules. Nothing was started. and makes nothing"
+   ],
+   "ops": [
+    {
+     "set": "parent.refused.refusals",
+     "value": []
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "the rejoin parent refused in other words",
+   "expect": "fail",
+   "mustFail": [
+    "at the rejoin parent, Start, the sheet’s own press, draws exactly Tortie could not write the rules. Nothing was started. and makes nothing"
+   ],
+   "ops": [
+    {
+     "set": "parent.refused.refusals",
+     "value": [
+      "This project’s .tortie-shared folder is not this share’s."
+     ]
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "the rejoin parent made a session",
+   "expect": "fail",
+   "mustFail": [
+    "at the rejoin parent, Start, the sheet’s own press, draws exactly Tortie could not write the rules. Nothing was started. and makes nothing"
+   ],
+   "ops": [
+    {
+     "set": "parent.refused.made.sessions",
+     "value": 1
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "HEAD kept ~/p1",
+   "expect": "fail",
+   "mustFail": [
+    "at HEAD over the same profile, within 60 s that join's Code row is done with ~/p1-2"
+   ],
+   "ops": [
+    {
+     "set": "head.code.detail",
+     "value": "~/p1"
+    },
+    {
+     "set": "head.codeMs",
+     "value": null
+    },
+    {
+     "set": "head.drawn.detail",
+     "value": "~/p1"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "HEAD healed after 60 s",
+   "expect": "fail",
+   "mustFail": [
+    "at HEAD over the same profile, within 60 s that join's Code row is done with ~/p1-2"
+   ],
+   "ops": [
+    {
+     "set": "head.codeMs",
+     "value": 75000
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "HEAD's sheet drew ~/p1 while main said ~/p1-2",
+   "expect": "fail",
+   "mustFail": [
+    "at HEAD over the same profile, within 60 s that join's Code row is done with ~/p1-2"
+   ],
+   "ops": [
+    {
+     "set": "head.drawn.detail",
+     "value": "~/p1"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "HEAD made two clones",
+   "expect": "fail",
+   "mustFail": [
+    "at HEAD, ~/p1-2 is a fresh clone of P1's remote, the only copy made, and no clone folder is left beside it"
+   ],
+   "ops": [
+    {
+     "set": "head.second.copies",
+     "value": [
+      "p1",
+      "p1-2",
+      "p1-3"
+     ]
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "HEAD left a clone folder",
+   "expect": "fail",
+   "mustFail": [
+    "at HEAD, ~/p1-2 is a fresh clone of P1's remote, the only copy made, and no clone folder is left beside it"
+   ],
+   "ops": [
+    {
+     "set": "head.second.tempLeft",
+     "value": true
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "HEAD's Start refused",
+   "expect": "fail",
+   "mustFail": [
+    "at HEAD, Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1-2, its stand-in launched once there"
+   ],
+   "ops": [
+    {
+     "set": "head.started.refusals",
+     "value": [
+      "Tortie could not write the rules. Nothing was started."
+     ]
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "HEAD's Start made two sessions",
+   "expect": "fail",
+   "mustFail": [
+    "at HEAD, Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1-2, its stand-in launched once there"
+   ],
+   "ops": [
+    {
+     "set": "head.started.made.count",
+     "value": 2
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "HEAD's Start made its session in ~/p1",
+   "expect": "fail",
+   "mustFail": [
+    "at HEAD, Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1-2, its stand-in launched once there"
+   ],
+   "ops": [
+    {
+     "set": "head.started.made.inSecond",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "~/p1-2's marker is the first join's",
+   "expect": "fail",
+   "mustFail": [
+    "at HEAD, ~/p1-2's .tortie-shared marker names the second join's share, not the first's"
+   ],
+   "ops": [
+    {
+     "set": "head.markerNow",
+     "value": "6d1f0c0e3c3796a6d1f0c0e3c3796a6d1f0c0e3c3796a6d1f0c0e3c3796a6d1"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "~/p1 moved",
+   "expect": "fail",
+   "mustFail": [
+    "~/p1 after HEAD’s Start is as launch 1 left it after Leave"
+   ],
+   "ops": [
+    {
+     "set": "head.snapAfter.digest",
+     "value": "c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c379"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "P379_REJOIN_PARENT_CHECKOUT was not set",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "asked",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "his Mac made no link for rejoinparent",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "link",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "the plant was not made",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "plant",
+     "value": {
+      "planted": false,
+      "why": "clone failed"
+     }
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "the rejoin parent's drive stopped",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.stopped",
+     "value": "the Join button could not be pressed"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "the first join at the rejoin parent never got ready",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.setupReady",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "the first join's coordinator never marked ~/p1",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.firstMarkerSha",
+     "value": null
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "Leave could not be pressed at the rejoin parent",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.left.pressed",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "something still wrote into ~/p1 after Leave at the rejoin parent",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.snap.again.digest",
+     "value": "c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c3796c379"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "his Mac made no second link",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.relink",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "the second join at the rejoin parent never joined",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.rejoin.joined",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "the marker read in ~/p1 is another share's",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.marker.first",
+     "value": "0b7e5a3796e2b7e5a3796e2b7e5a3796e2b7e5a3796e2b7e5a3796e2b7e5a37"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "the rejoin parent's refusals were not watched",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.refused.refusals",
+     "value": null
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "launch 1 did not end by the native Quit row",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parent.quit",
+     "value": {
+      "clicked": true,
+      "exited": false,
+      "code": null
+     }
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "HEAD was never launched",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head",
+     "value": {
+      "launched": false
+     }
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "HEAD's drive stopped",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head.stopped",
+     "value": "no Settings window"
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "the stand-ins' launch log was not read before HEAD's Start",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head.started.launchesRead",
+     "value": false
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RU",
+   "name": "~/p1 was not read again after HEAD’s Start",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head.snapAfter",
+     "value": {
+      "read": false,
+      "why": "ENOENT"
+     }
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RUN",
+   "name": "a reading from before Phase 379.6: seven censuses, two adopt launches and five plants",
+   "expect": "pass",
+   "ops": [
+    {
+     "set": "census",
+     "value": [
+      "no change",
+      "no change",
+      "no change",
+      "no change",
+      "no change",
+      "no change",
+      "no change"
+     ]
+    },
+    {
+     "set": "adoptLaunches",
+     "value": 2
+    },
+    {
+     "set": "plants",
+     "value": {
+      "made": 5,
+      "outside": 0
+     }
+    }
+   ],
+   "phase": "379.6"
+  },
+  {
+   "arm": "RUN",
+   "name": "rejoinparent's census read a change",
+   "expect": "fail",
+   "mustFail": [
+    "his census read no change across the launches that name a socket"
+   ],
+   "ops": [
+    {
+     "set": "census.7",
+     "value": "APPEARED on gmux-p379r: one session"
+    }
+   ],
+   "phase": "379.6"
   }
  ]
 }

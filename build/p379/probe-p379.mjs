@@ -60,18 +60,28 @@
  *      does nothing for an Orchestrator join and Into names the first free
  *      folder; exit 2 without it when IP or OQ is asked), then ADOPTHEAD at
  *      HEAD.
+ *  11. and 12. (PHASE 379.6, build/p3796/SPEC.md §8) ONE MORE JOINER after
+ *      ADOPTHEAD, still inside the owner's last launch, its HOME holding this
+ *      file's own clone at `~/p1` as ADOPTHEAD's does: REJOINPARENT, launched
+ *      first at the REJOIN PARENT (`P379_REJOIN_PARENT_CHECKOUT`, a BUILT
+ *      3fed991f, 0.122.0, where a second join after Leave adopts the first
+ *      join's copy and Start refuses; exit 2 without it when RU is asked),
+ *      naming no socket so its scratch server outlives the quit, ended by the
+ *      native Quit row clicked in main; then again at HEAD over the SAME
+ *      profile, naming its socket (the update).
  *
- * Only each copy's LAST launch names its socket (4, 5 and each of 6 to 10), so
- * the sessions PA made live through every arm and the helper's census reads his
- * session names, read only, around each of those launches; its teardown ends
- * each scratch server. The three start copies and the two adopt copies are each
- * of role joiner (the dial relay, GIT_SSL_CAINFO and the preload, the joiner's
- * own Tailscale and DNS stand-ins, its door never on) with a profile, HOME,
- * short TMPDIR and TMUX_TMPDIR and socket of their own:
+ * Only each copy's LAST launch names its socket (4, 5, each of 6 to 10, and
+ * 12), so the sessions PA made live through every arm and the helper's census
+ * reads his session names, read only, around each of those launches; its
+ * teardown ends each scratch server. The three start copies and the three adopt
+ * copies are each of role joiner (the dial relay, GIT_SSL_CAINFO and the
+ * preload, the joiner's own Tailscale and DNS stand-ins, its door never on)
+ * with a profile, HOME, short TMPDIR and TMUX_TMPDIR and socket of their own:
  * `<run>/startparent-profile` (`gmux-p379q…`), `<run>/skipoff-profile`
  * (`gmux-p379f…`), `<run>/handedit-profile` (`gmux-p379h…`),
- * `<run>/adoptparent-profile` (`gmux-p379b…`) and `<run>/adopthead-profile`
- * (`gmux-p379a…`); no profile path of the seven is a prefix of another.
+ * `<run>/adoptparent-profile` (`gmux-p379b…`), `<run>/adopthead-profile`
+ * (`gmux-p379a…`) and `<run>/rejoinparent-profile` (`gmux-p379r…`); no profile
+ * path of the eight is a prefix of another.
  *
  * WHAT IS REAL. The owner's door, published through the STAND-IN Tailscale
  * (build/p330/tailscale-standin.mjs behind GMUX_TAILSCALE_BIN, preflighted by
@@ -201,18 +211,32 @@
  *        onto the clone's project with the orchestrator in front, by one
  *        `sharing:started` carrying the folder; the orchestrator ended and
  *        removed, the project alone; the clone taken away, main's own
- *        `That folder does not exist.`; nothing made at each
+ *        `That folder does not exist.`; nothing made at each (since Phase
+ *        379.6, (3) on the second join's session and its `~/p1-2`)
  *   OQ   (Phase 379.2) adoptparent after Start: Open moves nothing for 5 s
- *   RJ   (Phase 379.2) adopthead: Leave, a second join over the first join's
- *        copy (Into `~/p1 or ~/p1-2`, the Code row `~/p1`), Start drawing
- *        `Tortie could not write the rules. Nothing was started.` over the
- *        first join's marker, and ONE session once that copy's
- *        `.tortie-shared` is deleted: the sentence stated, measured
+ *   RJ   (Phase 379.2, MOVED ON PURPOSE by Phase 379.6) adopthead: Leave, then
+ *        `~/p1` read twice at least 6 s apart (every entry outside `.git` by
+ *        kind, mode, bytes, link and mtime; `.git` by HEAD, config, refs and
+ *        status) and equal, else UNREADABLE; his fresh link: Into `~/p1-2`
+ *        alone, the arrival with no intoExisting; Join, the only press; the
+ *        Code row `~/p1-2`, a fresh clone of P1's remote, no clone folder
+ *        left; Start draws no refusal and makes ONE `orchestrator` there, its
+ *        stand-in launched once, its marker the second join's share; `~/p1`
+ *        after Start as it was after Leave
+ *   RU   (Phase 379.6) rejoinparent: at the rejoin parent a join, Leave, a
+ *        second join (Into `~/p1 or ~/p1-2`, Code `~/p1`) and Start drawing
+ *        `Tortie could not write the rules. Nothing was started.` with nothing
+ *        made (FAIL when the parent does not show it); then HEAD over the same
+ *        profile: that join's Code row `~/p1-2` within 60 s, one clone, Start
+ *        makes ONE `orchestrator` there with the second share's marker, and
+ *        `~/p1` as launch 1 left it
  *   PH   the phone throughout: its answers H0's but the clock (since Phase
- *        379.1, one point more after the start copies, and since Phase 379.2
- *        one more after adopthead)
- *   RUN  hygiene (since Phase 379.1, over the start copies too, and since Phase
- *        379.2 over the adopt copies and their plants)
+ *        379.1, one point more after the start copies, since Phase 379.2 one
+ *        more after adopthead, and since Phase 379.6 one more after
+ *        rejoinparent)
+ *   RUN  hygiene (since Phase 379.1, over the start copies too, since Phase
+ *        379.2 over the adopt copies and their plants, and since Phase 379.6
+ *        over rejoinparent's two launches)
  *
  * WHAT IT NEVER PRINTS. A link, its secret or keys, a canary value, and the
  * joining Mac's label (which the joining copy chooses, and may be a computer's
@@ -237,10 +261,17 @@
  * 13.3; adoptparent 12 s and adopthead 43 s of it), and 453 s in its fix
  * round's run, every arm passing (load averages of 7.3 rising to 42.6 and
  * falling to 14.4; adoptparent 17 s and adopthead 27 s by the log's stamps).
+ * 503 s with Phase 379.6's rejoinparent, every arm passing (the Phase 379.6
+ * integrator's second run, 2026-12-07, at load averages of 43.6 falling to
+ * 20.1; rejoinparent's two launches 17 s and 15 s of it), and 685 s in its
+ * first run at 3.3 rising to 31.3, which waited out RUN's 180 s history check.
+ * RU's first launch quits by the native Quit row with main's inspector let go
+ * first: held across the quit, a Node process waits for its debugger to
+ * disconnect and never ends (measured by that integrator).
  *
  * VERIFIERS ONLY: it starts Electrons. Take the orchestrator's lock.
  *
- *   npm run build && P379_PARENT_CHECKOUT=<a BUILT 3e87955d> P379_START_PARENT_CHECKOUT=<a BUILT 3a493fcf> P379_OPEN_PARENT_CHECKOUT=<a BUILT cec8c95e> npm run -s probe:p379
+ *   npm run build && P379_PARENT_CHECKOUT=<a BUILT 3e87955d> P379_START_PARENT_CHECKOUT=<a BUILT 3a493fcf> P379_OPEN_PARENT_CHECKOUT=<a BUILT cec8c95e> P379_REJOIN_PARENT_CHECKOUT=<a BUILT 3fed991f> npm run -s probe:p379
  *   P379_ARMS=OS,OJ,…   the arms to run (default all; PA, H0 and RUN are always read; SE needs SO, SP and ST; IN
  *                       needs OJ; OP's (3) follows RJ when RJ is asked)
  *   P379_KEEP=1         keep the scratch world for a re-derivation
@@ -250,7 +281,8 @@
  *                                                       3e87955d, scrubbed); starts nothing
  *   node build/p379/probe-p379.mjs --list-graders       every arm and its clauses; starts nothing
  *   node build/p379/probe-p379.mjs --preflight          the parent, the start parent (when SP or SE is asked), the open
- *                                                       parent (when IP or OQ is asked), out/, the stand-ins, openssl,
+ *                                                       parent (when IP or OQ is asked), the rejoin parent (when RU is
+ *                                                       asked), out/, the stand-ins, openssl,
  *                                                       git, tmux on PATH, and (the fix round) the hub reader over a
  *                                                       scratch hub it makes and removes; starts only git
  *
@@ -288,6 +320,7 @@ import {
   rmSync,
   statSync,
   symlinkSync,
+  utimesSync,
   writeFileSync
 } from 'node:fs';
 import { createServer as httpsServer } from 'node:https';
@@ -327,6 +360,14 @@ export const START_SNAPSHOT = '3a493fcf';
  * folder, and the only one of the three parents that starts a session without Skip all permissions.
  */
 export const OPEN_SNAPSHOT = 'cec8c95e';
+/**
+ * PHASE 379.6 (build/p3796/SPEC.md §8): the REJOIN PARENT RU's first launch is measured against, 3fed991f, 0.122.0 as
+ * published, where a second Orchestrator join after Leave adopts the copy the first join used, whose `.tortie-shared`
+ * names the first join's share, and Start answers `Tortie could not write the rules. Nothing was started.`
+ */
+export const REJOIN_SNAPSHOT = '3fed991f';
+/** PHASE 379.6: the question the cure adds to src/main/sharing/folder.ts; a checkout that declares it is not the rejoin parent. */
+export const REJOIN_CURE_NAME = 'sharedFolderAdmits';
 /*
  * PHASE 380 (build/p380/SPEC.md D11): H0's Sessions joiner moved on purpose. A held device's `/v1/sessions` rows name
  * each session's agent since Phase 380, so HEAD's answer to the joiner PA joined names `claude` on every row and the
@@ -740,11 +781,16 @@ export const intoEitherOf = (existing, otherwise) => `${existing} or ${otherwise
 export const intoExistingNoteOf = (existing) => `${existing} if it is already a clone of this project`;
 /** D3: main's own add refusal, the toast Open's event draws in the main window when the clone's folder is gone. */
 export const FOLDER_GONE = 'That folder does not exist.';
-/** D12, stated: Start's answer over the first join's copy after Leave, the sentence the backlog and tortie.sh state. */
+/**
+ * D12: Start's answer over the first join's copy after Leave, the sentence 0.120.0's limits stated. Since Phase 379.6
+ * RU reads it at the rejoin parent (0.122.0), and RJ and RU's HEAD half require it never drawn.
+ */
 export const RULES_NOT_WRITTEN = 'Tortie could not write the rules. Nothing was started.';
 /** The words a person reads on what the arms press and read. */
 export const OPEN_WORD = 'Open';
 export const LEAVE_WORD = 'Leave';
+/** PHASE 379.6 (RU): the setup sheet's own close, Later once ready and Hide while it sets up. */
+export const SETUP_CLOSE_WORDS = Object.freeze(['Later', 'Hide']);
 export const ROW_INTO_WORD = 'Into';
 /** OP's "within 5 s", and OQ's "for 5 s". */
 export const OPEN_MS = 5_000;
@@ -752,7 +798,66 @@ export const OPEN_MS = 5_000;
 export const MEMBER_ID_INFO = 'tortie-share-member-v1';
 export const memberIdOf = (joinId) => sha(`${MEMBER_ID_INFO}\n${joinId}`).slice(0, 32);
 /** IN: a plant's status lines with the ignored `.tortie-shared/` taken out, the one thing an adopted clone may gain. */
+/** PHASE 379.6: the shared folder's name, for the self-test (the run's own SHARED_DIR is declared below it). */
+export const SHARED_DIR_NAME = '.tortie-shared';
 export const statusWithoutShared = (lines) => (Array.isArray(lines) ? lines.filter((l) => !/^!! \.tortie-shared(?:\/|$)/.test(String(l))) : null);
+/**
+ * PHASE 379.6 (RJ, RU): a folder as this file reads it, by `lstat` and never through a link: the folder itself and
+ * every entry outside `.git` (path, kind, mode, `mtimeMs`, a file's sha256, a link's target), and `.git` by its HEAD,
+ * config, every ref's bytes (loose and packed) and this file's own `git status`. Its digest is what RJ and RU compare;
+ * the entries stay here, so two reads can say WHICH entries moved. A folder that cannot be read reads `read: false`.
+ * `status` is this file's own git at run time; the self-test hands it a stand-in, so it starts nothing.
+ */
+function folderSnapshot(dir, status = plantStatus) {
+  const rows = {};
+  try {
+    const entry = (rel, abs) => {
+      const st = lstatSync(abs);
+      const e = { mode: st.mode, mtimeMs: st.mtimeMs };
+      if (st.isSymbolicLink()) e.kind = 'link';
+      else if (st.isDirectory()) e.kind = 'dir';
+      else if (st.isFile()) e.kind = 'file';
+      else e.kind = 'other';
+      if (e.kind === 'link') e.target = readlinkSync(abs);
+      if (e.kind === 'file') e.sha = sha(readFileSync(abs));
+      rows[rel] = e;
+      return e.kind;
+    };
+    const walk = (rel) => {
+      for (const n of readdirSync(rel === '.' ? dir : join(dir, rel)).sort()) {
+        const r = rel === '.' ? n : `${rel}/${n}`;
+        if (r === '.git') continue;
+        if (entry(r, join(dir, r)) === 'dir') walk(r);
+      }
+    };
+    entry('.', dir);
+    walk('.');
+    const gitDir = join(dir, '.git');
+    rows['.git/HEAD'] = { sha: sha(readFileSync(join(gitDir, 'HEAD'))) };
+    rows['.git/config'] = { sha: sha(readFileSync(join(gitDir, 'config'))) };
+    rows['.git/packed-refs'] = { sha: existsSync(join(gitDir, 'packed-refs')) ? sha(readFileSync(join(gitDir, 'packed-refs'))) : null };
+    const refs = (rel) => {
+      for (const n of readdirSync(join(gitDir, rel)).sort()) {
+        const r = `${rel}/${n}`;
+        const st = lstatSync(join(gitDir, r));
+        if (st.isDirectory()) refs(r);
+        else rows[`.git/${r}`] = { kind: st.isSymbolicLink() ? 'link' : 'file', sha: st.isFile() ? sha(readFileSync(join(gitDir, r))) : null };
+      }
+    };
+    refs('refs');
+    rows['.git status'] = { lines: status(dir) };
+  } catch (err) {
+    return { snap: { read: false, why: String(err?.message ?? err).slice(0, 200) }, rows: null };
+  }
+  const entries = Object.keys(rows).filter((k) => k !== '.git status' && !k.startsWith('.git/')).length;
+  return { snap: { read: true, digest: sha(J(Object.keys(rows).sort().map((k) => [k, rows[k]]))), entries }, rows };
+}
+/** PHASE 379.6: the paths two snapshots' rows disagree on, at most ten, for the report; never graded. */
+function snapshotMoved(a, b) {
+  if (a === null || b === null) return null;
+  const keys = [...new Set([...Object.keys(a), ...Object.keys(b)])].sort();
+  return keys.filter((k) => J(a[k] ?? null) !== J(b[k] ?? null)).slice(0, 10);
+}
 /** OP: the session a window has in front: its active id, only while the window lists that session. */
 export const frontOf = (landed) => (landed !== null && typeof landed === 'object' && landed.listed === true && typeof landed.session === 'string' ? landed.session : null);
 /** OP, OQ: main's window recorder's calls on the main window and on a Settings window, this file's own control call set aside. */
@@ -958,6 +1063,22 @@ const adoptLaunchesOf = (r) => (r.adoptLaunches === undefined ? 0 : Number.isInt
 const madeNothing = (m) => m !== null && typeof m === 'object' && m.sessions === 0 && m.launches === 0;
 /** PHASE 379.2 (OP): a window that came to the clone's project within 5 s. */
 const landedOnClone = (landed, clone) => landed !== null && typeof landed === 'object' && typeof clone === 'string' && landed.project === clone && Number.isFinite(landed.ms) && landed.ms <= OPEN_MS;
+/**
+ * PHASE 379.6 (RJ, RU): how far apart the two reads of `~/p1` after Leave are, longer than the shared folder's alive
+ * touch (`ALIVE_TOUCH_MS`, 5 s, src/main/sharing/folder.ts), so a first join still touching its copy is seen.
+ */
+export const SNAP_APART_MS = 6_000;
+/** PHASE 379.6 (RU): the update heals the stuck join within this, from HEAD's renderer being up. */
+export const HEAL_MS = 60_000;
+/** PHASE 379.6: the copies a re-join may leave in the home: the first join's and one fresh one beside it. */
+export const COPIES_AFTER_REJOIN = Object.freeze([PROJECT_NAME, `${PROJECT_NAME}-2`]);
+/** PHASE 379.6: a read of a folder's snapshot, with its digest. */
+const snapRead = (s) => s !== null && typeof s === 'object' && s.read === true && typeof s.digest === 'string' && Number.isInteger(s.entries) && s.entries > 0;
+/** PHASE 379.6: `~/p1-2` a clone of P1's remote, the only copy beside `~/p1`, and no clone engine's folder left. */
+const freshSecond = (s) => s !== null && typeof s === 'object' && s.origin === true && s.tempLeft === false && J(s.copies) === J(COPIES_AFTER_REJOIN);
+/** PHASE 379.6: Start made ONE `orchestrator` in `~/p1-2`, its stand-in launched once there, no refusal drawn. */
+const startedInSecond = (s) =>
+  s !== null && typeof s === 'object' && s.pressed === true && Array.isArray(s.refusals) && s.refusals.length === 0 && s.made?.count === 1 && s.made.name === ORCHESTRATOR_NAME && s.made.inSecond === true && s.launches === 1 && s.standinInSecond === true;
 
 export const GRADERS = {
   PA: {
@@ -1255,15 +1376,35 @@ export const GRADERS = {
       ['Open made no session and started no stand-in', (r) => madeNothing(r.made)]
     ]
   },
+  // PHASE 379.6 (build/p3796/SPEC.md §8): MOVED ON PURPOSE. Phase 379.2 graded the stated defect (the second join
+  // adopting the first join's copy, Start refusing, and ONE session once that copy's .tortie-shared was deleted);
+  // the cure passes that copy over, so the second join clones a fresh one and nothing in the first moves.
   RJ: {
-    title: "after Leave, a second join adopts the first join's copy and Start refuses as stated; with that copy's .tortie-shared deleted, Start makes ONE session",
+    title: "after Leave, a second join passes over the first join's copy: Into ~/p1-2, a fresh clone there, Start makes ONE session, and ~/p1 is as Leave left it",
     clauses: [
       ["Leave, Settings' own press, took the first join away", (r) => r.left?.gone === true && r.left.rowGone === true],
-      ["the second join's sheet names the first join's copy first: Into ~/p1 or ~/p1-2", (r) => r.rejoin?.sheet?.into === intoEitherOf(CLONE_SHOWN, SECOND_SHOWN)],
-      ["after Join the setup adopts the first join's copy: the Code row it drew done with ~/p1, nothing cloned", (r) => r.rejoin?.code?.drawn === true && r.rejoin.code.state === 'done' && r.rejoin.code.detail === CLONE_SHOWN && Number.isInteger(r.rejoin.home?.reads) && r.rejoin.home.reads > 0 && r.rejoin.home.secondSeen === false && r.rejoin.home.tempSeen === false],
-      ['Start, the sheet’s own press, draws Tortie could not write the rules. Nothing was started. and makes nothing', (r) => r.refused?.pressed === true && Array.isArray(r.refused.refusals) && r.refused.refusals.length >= 1 && r.refused.refusals.every((t) => t === RULES_NOT_WRITTEN) && madeNothing(r.refused.made)],
-      ["the copy's .tortie-shared marker still names the first join's share, not the second's", (r) => typeof r.marker?.after === 'string' && r.marker.after === r.marker.first && r.marker.after === r.firstMarkerSha && r.marker.after !== r.marker.second],
-      ["with the copy's .tortie-shared deleted, the sheet's Start makes ONE session named orchestrator in ~/p1", (r) => r.deleted === true && r.afterDelete?.pressedStart === true && r.afterDelete.made?.count === 1 && r.afterDelete.made.name === ORCHESTRATOR_NAME && r.afterDelete.made.inClone === true]
+      ["the second join's sheet names ~/p1-2 alone: Into ~/p1-2, with no or", (r) => r.rejoin?.sheet?.into === SECOND_SHOWN && !String(r.rejoin.sheet.into).includes(' or ')],
+      ["main's arrival names into ~/p1-2 and carries no intoExisting key", (r) => r.rejoin?.arrival?.into === SECOND_SHOWN && r.rejoin.arrival.hasExisting === false],
+      ['after Join, the only press, the Code row the setup sheet drew is done with ~/p1-2', (r) => r.rejoin?.code?.drawn === true && r.rejoin.code.state === 'done' && r.rejoin.code.detail === SECOND_SHOWN && pressedOnly(r.rejoin.presses, ['join'])],
+      ["~/p1-2 is a fresh clone of P1's remote, the only copy made, and no clone folder is left beside it", (r) => freshSecond(r.second)],
+      ['Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1-2, its stand-in launched once there', (r) => startedInSecond(r.started)],
+      ["~/p1-2's .tortie-shared marker names the second join's share, not the first's", (r) => typeof r.marker?.now === 'string' && r.marker.now === r.marker.second && r.marker.now !== r.marker.first],
+      ['~/p1 after Start is as Leave left it: every entry outside .git, and its HEAD, config, refs and status', (r) => snapRead(r.snap?.after) && r.snap.after.digest === r.snap.leave.digest]
+    ]
+  },
+  // PHASE 379.6 (build/p3796/SPEC.md §8, D7, D11): the parent's refusal read LIVE at 0.122.0, then the same profile
+  // at HEAD, the update: the join stuck at the parent chooses once more and Start makes ONE session.
+  RU: {
+    title: 'the re-join at the rejoin parent refuses at Start; the same profile at HEAD clones ~/p1-2 and Start makes ONE session, ~/p1 untouched',
+    clauses: [
+      ["at the rejoin parent, after Leave, the second join's Into reads ~/p1 or ~/p1-2", (r) => r.parent?.rejoin?.sheet?.into === intoEitherOf(CLONE_SHOWN, SECOND_SHOWN)],
+      ["at the rejoin parent, after Join the second join's Code row is done with ~/p1, nothing cloned", (r) => r.parent?.rejoin?.code?.drawn === true && r.parent.rejoin.code.state === 'done' && r.parent.rejoin.code.detail === CLONE_SHOWN && r.parent.rejoin.home?.secondSeen === false && r.parent.rejoin.home.tempSeen === false],
+      ['at the rejoin parent, Start, the sheet’s own press, draws exactly Tortie could not write the rules. Nothing was started. and makes nothing', (r) => r.parent?.refused?.pressed === true && Array.isArray(r.parent.refused.refusals) && r.parent.refused.refusals.length >= 1 && r.parent.refused.refusals.every((t) => t === RULES_NOT_WRITTEN) && madeNothing(r.parent.refused.made)],
+      [`at HEAD over the same profile, within ${String(HEAL_MS / 1000)} s that join's Code row is done with ~/p1-2`, (r) => r.head?.code?.state === 'done' && r.head.code.detail === SECOND_SHOWN && Number.isFinite(r.head.codeMs) && r.head.codeMs <= HEAL_MS && r.head.drawn?.state === 'done' && r.head.drawn.detail === SECOND_SHOWN],
+      ["at HEAD, ~/p1-2 is a fresh clone of P1's remote, the only copy made, and no clone folder is left beside it", (r) => freshSecond(r.head?.second)],
+      ['at HEAD, Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1-2, its stand-in launched once there', (r) => startedInSecond(r.head?.started)],
+      ["at HEAD, ~/p1-2's .tortie-shared marker names the second join's share, not the first's", (r) => typeof r.head?.markerNow === 'string' && r.head.markerNow === r.parent?.marker?.second && r.head.markerNow !== r.parent.marker.first],
+      ['~/p1 after HEAD’s Start is as launch 1 left it after Leave', (r) => snapRead(r.head?.snapAfter) && r.head.snapAfter.digest === r.parent?.snap?.leave?.digest]
     ]
   },
   PH: {
@@ -1337,6 +1478,15 @@ const ADOPT_COPY_RULES = [
   [(x) => typeof x.stopped === 'string', (x) => `the drive stopped: ${x.stopped}`],
   [(x) => x.sheetDrawn !== true, 'the Orchestrator join sheet never drew, so nothing before Join could be read'],
   [(x) => x.joined !== true || x.setupRead !== true, 'the copy never joined, or its setup was never read']
+];
+/**
+ * PHASE 379.6 (RJ, RU): `~/p1` read twice after Leave, at least SNAP_APART_MS apart, and the two reads equal: else
+ * something of the first join still writes into its copy, and `~/p1` read after Start says nothing.
+ */
+const rejoinSnapRules = (at) => [
+  [(x) => !snapRead(at(x)?.leave) || !snapRead(at(x)?.again), '~/p1 was not read twice after Leave'],
+  [(x) => !Number.isFinite(at(x).apartMs) || at(x).apartMs < SNAP_APART_MS, (x) => `the two reads of ~/p1 after Leave were ${String(at(x).apartMs)} ms apart, not ${String(SNAP_APART_MS)}`],
+  [(x) => at(x).leave.digest !== at(x).again.digest, (x) => `something of the first join still writes into its copy after Leave (~/p1 moved between two reads ${String(at(x).apartMs)} ms apart: ${J(at(x).moved ?? null).slice(0, 200)}), so ~/p1 read after Start says nothing`]
 ];
 /** PHASE 379.2 (OP, OQ): a press of Settings' Open whose silence or answer can be read: Start made the session, the listener is alive, the window was moved, the press reached main once, and main's recorder was on its path. */
 const OPEN_PRESS_RULES = [
@@ -1551,17 +1701,45 @@ export const UNREADABLE_WHEN = {
       [(x) => x.two.made?.launchesRead !== true || x.three.made?.launchesRead !== true, "the stand-ins' launch log was not read before OP (2) or (3), so its 0 launches say nothing"]
     ]),
   OQ: (r) => whyOf(r, [...ADOPT_COPY_RULES, ...OPEN_PRESS_RULES, ...pressRules((x) => x)]),
+  // PHASE 379.6: moved with RJ's graders. A state the arm could not set up (the first join's marker in ~/p1, Leave,
+  // ~/p1 still after Leave, the second link and join) reads UNREADABLE; a state the app reached wrong is graded.
   RJ: (r) =>
     whyOf(r, [
       ...ADOPT_COPY_RULES,
-      [(x) => typeof x.firstMarkerSha !== 'string', "the first join's .tortie-shared marker was never read in its copy, so 'still the first join's' compares with nothing"],
+      [(x) => typeof x.firstMarkerSha !== 'string', "the first join's .tortie-shared marker was never read in ~/p1, so the second join was not made over another share's copy"],
       [(x) => x.left?.pressed !== true, "Leave could not be pressed on the first join's row in Settings, so there was no second join to measure"],
+      ...rejoinSnapRules((x) => x.snap),
       [(x) => x.relink !== true, (x) => `his Mac made no second Orchestrator link (${String(x.relinkWhy ?? 'no reading')})`],
       [(x) => x.rejoin === null || x.rejoin === undefined || x.rejoin.sheetDrawn !== true, "the second join's sheet never drew"],
       [(x) => x.rejoin.joined !== true || x.rejoin.setupRead !== true, 'the second join never joined, or its setup was never read'],
-      [(x) => x.marker === null || x.marker === undefined || typeof x.marker.first !== 'string' || typeof x.marker.second !== 'string', "the two joins' ids were not read, so the marker cannot be held to either"],
-      [(x) => x.rejoin.setupReady === true && (x.refused === null || x.refused === undefined || x.refused.made?.launchesRead !== true), "the stand-ins' launch log was not read before Start, so its 0 launches say nothing"],
-      [(x) => x.refused?.pressed === true && !Array.isArray(x.refused.refusals), "the setup sheet's refusals were not watched, so what Start drew is not known"]
+      [(x) => x.rejoin.presses === null || x.rejoin.presses === undefined, "the copy's invoke recorder was not read around the second join, so its presses are not known"],
+      [(x) => x.marker === null || x.marker === undefined || typeof x.marker.first !== 'string' || typeof x.marker.second !== 'string', "the two joins' ids were not read, so a marker cannot be held to either"],
+      [(x) => x.marker.first !== x.firstMarkerSha, "the marker read in ~/p1 is not the first join's share's, so the second join was not made over the first join's copy"],
+      [(x) => x.started?.pressed === true && x.started.launchesRead !== true, "the stand-ins' launch log was not read before Start, so its count of launches says nothing"],
+      [(x) => x.started?.pressed === true && !Array.isArray(x.started.refusals), "the setup sheet's refusals were not watched, so what Start drew is not known"],
+      [(x) => x.rejoin.setupReady === true && !(x.snap.after?.read === true), "~/p1 was not read again after Start, so whether it moved is not known"]
+    ]),
+  RU: (r) =>
+    whyOf(r, [
+      [(x) => x.asked !== undefined && x.asked !== true, 'P379_REJOIN_PARENT_CHECKOUT was not set, so the rejoin parent was not launched'],
+      [(x) => x.link !== true, (x) => `his Mac made no Orchestrator link for rejoinparent (${String(x.linkWhy ?? 'no reading')}), so it could not join`],
+      [(x) => x.plant?.planted !== true || x.plant.origin !== true, (x) => `this file's own clone of the project was not planted at ~/p1 before the link (${String(x.plant?.why ?? 'its origin')})`],
+      [(x) => x.parent === null || x.parent === undefined, 'the rejoin parent was never launched'],
+      [(x) => typeof x.parent.stopped === 'string', (x) => `the rejoin parent's drive stopped: ${x.parent.stopped}`],
+      [(x) => x.parent.sheetDrawn !== true || x.parent.joined !== true || x.parent.setupReady !== true, "the first join at the rejoin parent never reached every row Start needs, so there was no copy to join again over"],
+      [(x) => typeof x.parent.firstMarkerSha !== 'string', "the first join's coordinator at the rejoin parent never marked ~/p1, so the second join was not made over another share's copy"],
+      [(x) => x.parent.left?.pressed !== true || x.parent.left.gone !== true, 'Leave could not be pressed at the rejoin parent, or did not take the first join away'],
+      ...rejoinSnapRules((x) => x.parent.snap),
+      [(x) => x.parent.relink !== true, (x) => `his Mac made no second link for rejoinparent (${String(x.parent.relinkWhy ?? 'no reading')})`],
+      [(x) => x.parent.rejoin === null || x.parent.rejoin === undefined || x.parent.rejoin.sheetDrawn !== true || x.parent.rejoin.joined !== true || x.parent.rejoin.setupRead !== true, 'the second join at the rejoin parent never drew its sheet, joined or had its setup read'],
+      [(x) => x.parent.marker === null || x.parent.marker === undefined || typeof x.parent.marker.first !== 'string' || typeof x.parent.marker.second !== 'string', "the two joins' ids were not read, so a marker cannot be held to either"],
+      [(x) => x.parent.marker.first !== x.parent.firstMarkerSha, "the marker read in ~/p1 is not the first join's share's"],
+      [(x) => x.parent.refused?.pressed === true && (!Array.isArray(x.parent.refused.refusals) || x.parent.refused.made?.launchesRead !== true), "the rejoin parent's refusals were not watched, or the stand-ins' launch log was not read before its Start"],
+      [(x) => x.parent.quit?.exited !== true, 'launch 1 did not end by the native Quit row, so launch 2 is no update of it'],
+      [(x) => x.head === null || x.head === undefined || x.head.launched !== true, 'HEAD was never launched over the rejoin parent’s profile'],
+      [(x) => typeof x.head.stopped === 'string', (x) => `HEAD's drive stopped: ${x.head.stopped}`],
+      [(x) => x.head.started?.pressed === true && (x.head.started.launchesRead !== true || !Array.isArray(x.head.started.refusals)), "the stand-ins' launch log was not read before HEAD's Start, or its refusals were not watched"],
+      [(x) => x.head.code?.state === 'done' && !snapRead(x.head.snapAfter), '~/p1 was not read again after HEAD’s Start']
     ]),
   PH: (r) => (r.h0 === null || r.h0 === undefined ? "H0's reads were never recorded" : !Array.isArray(r.points) || r.points.length < 4 ? 'fewer than four points were read' : null),
   RUN: (r) => (r.manifest?.read !== true ? `the manifest could not be read after the app was gone (${String(r.manifest?.why ?? 'no reading')})` : typeof r.history?.before !== 'string' || typeof r.history?.after !== 'string' || r.history.before.split('|').includes('none') || r.history.after.split('|').includes('none') ? `his shell history could not be read (${J(r.history ?? null)})` : historyHeld(r.history) === 'unread' ? 'his shell history moved and was not read again after the quiet wait' : !Array.isArray(r.census) ? 'the launches that name a socket never ran, so the census was not read' : r.socketsRead !== true ? 'tmux was not reached to ask whether the scratch servers are gone' : r.protocolRead !== true ? "a main's recorder was never read, so its count of protocol calls says nothing" : null)
@@ -1602,8 +1780,8 @@ export function grade(id, reading) {
 export const GRADER_FIXTURES = join(ROOT, 'build', 'p379', 'fixtures', 'graders.json');
 /** The probe review's recorded readings: the integrator's run of this file, scrubbed (build/p379/fixtures/recorded.json). */
 export const RECORDED_FIXTURES = join(ROOT, 'build', 'p379', 'fixtures', 'recorded.json');
-/** PHASE 379.1 and 379.2: the arms they added, which postdate that run, so no run has recorded them yet. */
-export const NOT_RECORDED = Object.freeze(['SP', 'SO', 'SH', 'SE', 'IN', 'IP', 'OP', 'OQ', 'RJ']);
+/** PHASE 379.1, 379.2 and 379.6: the arms they added, which postdate that run, so no run has recorded them yet. */
+export const NOT_RECORDED = Object.freeze(['SP', 'SO', 'SH', 'SE', 'IN', 'IP', 'OP', 'OQ', 'RJ', 'RU']);
 export const PARENT_SHARE = join(ROOT, 'build', 'p379', 'fixtures', 'parent-share.json');
 export const PARENT_SHARE_SHA = '55bbe2a9a81852b36e219217fbda48af9ecbb8092dfef23b6c10d1124512b35c';
 export const PARENT_PHONE = join(ROOT, 'build', 'p378', 'fixtures', 'parent-phone.json');
@@ -1894,7 +2072,70 @@ function graderSelfTest() {
         say(why === null, `the refusal watcher and the window reads compile${why === null ? '' : ` (${why})`}`);
       }
     }
-    say(takesWaitStrip('mac') === 'mac is not answering. Takes and notes wait.' && wordsOf(takesWaitStrip('mac')) === 8 && notAnsweringOf('mac') === 'not answered: mac is not answering. Takes and notes wait.', "§6's strip and the command's not-answered line, as the spec writes them (the strip is eight words)");
+    // PHASE 379.6's readers: the snapshot RJ and RU hold ~/p1 to, over a scratch folder with its git a stand-in (so
+    // nothing is started): each kind of change moves its digest and is named, and what it does not read moves nothing.
+    {
+      let why = null;
+      const got = {};
+      const dir = mkdtempSync(join(tmpdir(), 'p3796-snap-'));
+      try {
+        const p1 = join(dir, 'p1');
+        mkdirSync(join(p1, '.git', 'refs', 'heads'), { recursive: true });
+        mkdirSync(join(p1, SHARED_DIR_NAME), { recursive: true });
+        writeFileSync(join(p1, 'README.md'), 'one\n');
+        writeFileSync(join(p1, '.git', 'HEAD'), 'ref: refs/heads/main\n');
+        writeFileSync(join(p1, '.git', 'config'), '[core]\n');
+        writeFileSync(join(p1, '.git', 'refs', 'heads', 'main'), `${'1'.repeat(40)}\n`);
+        writeFileSync(join(p1, SHARED_DIR_NAME, '.tortie'), 'a\n');
+        symlinkSync('README.md', join(p1, 'l'));
+        const lines = ['!! .tortie-shared/.tortie'];
+        const read = () => folderSnapshot(p1, () => lines.slice());
+        let last = read();
+        got.first = { read: last.snap.read, entries: last.snap.entries, again: read().snap.digest === last.snap.digest };
+        const step = (label, change) => {
+          change();
+          const now = read();
+          got[label] = { moved: now.snap.digest !== last.snap.digest, named: snapshotMoved(last.rows, now.rows) };
+          last = now;
+        };
+        step('bytes', () => writeFileSync(join(p1, 'README.md'), 'two\n'));
+        step('mtime', () => utimesSync(join(p1, 'README.md'), new Date(2026, 0, 1), new Date(2026, 0, 1)));
+        step('mode', () => chmodSync(join(p1, 'README.md'), 0o600));
+        step('link', () => {
+          rmSync(join(p1, 'l'));
+          symlinkSync('elsewhere', join(p1, 'l'));
+        });
+        step('marker', () => writeFileSync(join(p1, SHARED_DIR_NAME, '.tortie'), 'b\n'));
+        step('ref', () => writeFileSync(join(p1, '.git', 'refs', 'heads', 'main'), `${'2'.repeat(40)}\n`));
+        step('status', () => lines.push(' M README.md'));
+        step('index', () => writeFileSync(join(p1, '.git', 'index'), 'not read'));
+        got.unread = folderSnapshot(join(dir, 'none'), () => []).snap.read;
+      } catch (err) {
+        why = String(err?.message ?? err);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+      const named = (label, path) => got[label]?.moved === true && Array.isArray(got[label].named) && got[label].named.includes(path);
+      say(
+        why === null &&
+          got.first.read === true &&
+          got.first.entries === 5 &&
+          got.first.again === true &&
+          named('bytes', 'README.md') &&
+          named('mtime', 'README.md') &&
+          named('mode', 'README.md') &&
+          named('link', 'l') &&
+          named('marker', `${SHARED_DIR_NAME}/.tortie`) &&
+          named('ref', '.git/refs/heads/main') &&
+          named('status', '.git status') &&
+          got.index?.moved === false &&
+          got.unread === false,
+        `folderSnapshot moves on a file's bytes, mtime and mode, a link's target, the shared folder's marker, a ref and git's status, each named, not on what it does not read, and reads a missing folder as unread (${why ?? J(got)})`
+      );
+      say(snapshotMoved(null, {}) === null && J(snapshotMoved({ a: 1, b: 2 }, { a: 1, c: 3 })) === J(['b', 'c']), 'snapshotMoved names the paths two reads disagree on, a path either lacks among them');
+      say(SNAP_APART_MS > 5_000 && HEAL_MS === 60_000 && J(COPIES_AFTER_REJOIN) === J(['p1', 'p1-2']) && REJOIN_SNAPSHOT === '3fed991f' && REJOIN_CURE_NAME === 'sharedFolderAdmits' && J(SETUP_CLOSE_WORDS) === J(['Later', 'Hide']), "RJ's and RU's bounds and words as build/p3796/SPEC.md §8 spells them: two reads more than the alive touch's 5 s apart, 60 s to heal, the two copies, the rejoin parent and the name its cure adds");
+    }
+    say(takesWaitStrip('mac') ==='mac is not answering. Takes and notes wait.' && wordsOf(takesWaitStrip('mac')) === 8 && notAnsweringOf('mac') === 'not answered: mac is not answering. Takes and notes wait.', "§6's strip and the command's not-answered line, as the spec writes them (the strip is eight words)");
     say(noticeOf('A Mac', 'p1') === 'A Mac joined p1.' && sentKeysOf(3, 'A Mac') === 'Sent 3 keys to A Mac. Remove cannot take them back.' && keepsKeysOf('A Mac') === 'A Mac keeps the keys it was sent.' && keysRowOf(3, 'mac') === '3 from mac, sealed' && ruleChangedOf('mac') === 'mac changed a rule.', "§6's notices and the Keys row, as the spec writes them");
     say(takenOf('555') === '555 is yours' && heldOf('555', 'A Mac').test('refused. 555 is held by A Mac since 16:44Z') && !heldOf('555', 'A Mac').test('refused. 556 is held by A Mac since 16:44Z') && !heldOf('555', 'A Mac').test('refused. 555 is held by B Mac since 16:44Z'), "the command's lines: yours, and held by a label since HH:MMZ, a near miss refused");
     say(wordsOf('  Share  p1 \n') === 2, 'wordsOf counts runs of non-space');
@@ -2024,17 +2265,21 @@ const SOURCES = [
   'src/renderer/state/subscriptions.ts',
   'src/renderer/sharing/sharing-copy.ts',
   // PHASE 379.2's fix round: the joined row's Set up and Open, which OP presses.
-  'src/renderer/settings/SharedProjectsSection.tsx'
+  'src/renderer/settings/SharedProjectsSection.tsx',
+  // PHASE 379.6: the question the setup asks of a copy before it adopts it.
+  'src/main/sharing/folder.ts'
 ];
 const PARENT = (process.env['P379_PARENT_CHECKOUT'] ?? '').trim();
 /** PHASE 379.1: the start parent SP runs at (START_SNAPSHOT, built), asked for only when SP or SE is. */
 const START_PARENT = (process.env['P379_START_PARENT_CHECKOUT'] ?? '').trim();
 /** PHASE 379.2: the open parent `adoptparent` runs at (OPEN_SNAPSHOT, built), asked for only when IP or OQ is. */
 const OPEN_PARENT = (process.env['P379_OPEN_PARENT_CHECKOUT'] ?? '').trim();
+/** PHASE 379.6: the rejoin parent `rejoinparent`'s first launch runs at (REJOIN_SNAPSHOT, built), asked for only when RU is. */
+const REJOIN_PARENT = (process.env['P379_REJOIN_PARENT_CHECKOUT'] ?? '').trim();
 /** The open parent's early return, the line that makes its Open do nothing for an Orchestrator join (build/p3792/SPEC.md §0.1). */
 export const OPEN_PARENT_RETURN = 'if (join === null || isOrchestrator(join)) return;';
 /** The arms asked for, read here because the preflight asks whether SP, SE, IP or OQ is among them. */
-const ARMS = new Set(((process.env['P379_ARMS'] ?? '').trim() || 'OS,OJ,KS,ST,SEC,TT,TK,RC,CU,RL,WB,IL,WL,DL,WR,RM,SP,SO,SH,SE,IN,IP,OP,OQ,RJ,PH').split(',').map((x) => x.trim()));
+const ARMS = new Set(((process.env['P379_ARMS'] ?? '').trim() || 'OS,OJ,KS,ST,SEC,TT,TK,RC,CU,RL,WB,IL,WL,DL,WR,RM,SP,SO,SH,SE,IN,IP,OP,OQ,RJ,RU,PH').split(',').map((x) => x.trim()));
 /** The git CGI this run serves the code with: git's own, found by its exec path. */
 function httpBackendPath() {
   const r = spawnSync('git', ['--exec-path'], { encoding: 'utf8', timeout: 10_000 });
@@ -2192,6 +2437,28 @@ function preflightProblems() {
       if (text('src/main/sharing/setup.ts').includes(SKIP_SENTENCE)) p.push(`${op}/src/main/sharing/setup.ts holds "${SKIP_SENTENCE}", so it is the start parent, not the open parent ${OPEN_SNAPSHOT}, where Start runs without the sealed default`);
     }
   }
+  // PHASE 379.6 (build/p3796/SPEC.md §8): RU's first launch runs at the rejoin parent, 0.122.0, where a second join
+  // after Leave adopts the first join's copy and Start refuses; a checkout holding the cure's question is HEAD.
+  if (ARMS.has('RU')) {
+    const rp = REJOIN_PARENT === '' ? null : resolve(REJOIN_PARENT);
+    const rpBundle = rp === null ? null : join(rp, 'out', 'main', 'index.js');
+    const text = (rel) => {
+      try {
+        return rp === null ? '' : readFileSync(join(rp, rel), 'utf8');
+      } catch {
+        return '';
+      }
+    };
+    if (rp === null) p.push(`P379_REJOIN_PARENT_CHECKOUT is not set. RU needs the rejoin parent (${REJOIN_SNAPSHOT}, built), where a second join after Leave adopts the first join's copy and Start refuses`);
+    else if (!existsSync(rpBundle)) p.push(`${rp}/out/main/index.js is missing: build the rejoin parent checkout first`);
+    else if (!existsSync(join(rp, 'node_modules', 'electron', 'dist'))) p.push(`${rp}/node_modules/electron/dist is missing: the rejoin parent has no install`);
+    else {
+      const newer = SOURCES.filter((s) => existsSync(join(rp, s)) && statSync(join(rp, s)).mtimeMs > statSync(rpBundle).mtimeMs);
+      if (newer.length > 0) p.push(`the rejoin parent's out/ is older than ${newer.join(', ')}: build it first`);
+      if (new RegExp(`\\b${REJOIN_CURE_NAME}\\b`).test(text('src/main/sharing/folder.ts'))) p.push(`${rp}/src/main/sharing/folder.ts declares ${REJOIN_CURE_NAME}, so it is HEAD, not the rejoin parent ${REJOIN_SNAPSHOT}`);
+      if (!text('src/main/sharing/setup.ts').includes(RULES_NOT_WRITTEN)) p.push(`${rp}/src/main/sharing/setup.ts does not hold "${RULES_NOT_WRITTEN}", so it is not a build whose Start refuses over another share's copy (${REJOIN_SNAPSHOT})`);
+    }
+  }
   for (const f of ['build/p318/stand-in.mjs', 'build/p337/key-recorder.mjs', 'build/p316/node-phone.mjs', 'build/p379/fixtures/parent-share.json']) if (!existsSync(join(ROOT, f))) p.push(`${f} is missing`);
   if (!existsSync(join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app'))) p.push('node_modules/electron/dist/Electron.app is missing');
   if (!existsSync('/usr/bin/sqlite3')) p.push("/usr/bin/sqlite3 is missing, which reads the manifest's own copy");
@@ -2203,7 +2470,7 @@ function preflightProblems() {
 if (process.argv.includes('--preflight')) {
   const p = preflightProblems();
   for (const x of p) process.stderr.write(`[p379] REFUSED. ${x}\n`);
-  if (p.length === 0) process.stdout.write(`[p379] preflight PASS: the parent ${resolve(PARENT)} is built and is the parent, ${ARMS.has('SP') || ARMS.has('SE') ? `the start parent ${resolve(START_PARENT)} is built and refuses Start without the sealed default, ` : ''}${ARMS.has('IP') || ARMS.has('OQ') ? `the open parent ${resolve(OPEN_PARENT)} is built and its Open does nothing for an Orchestrator join, ` : ''}out/ is current, the stand-ins, the recording, openssl, sqlite3, git http-backend and tmux are here, and the hub reader read a scratch hub's two claims\n`);
+  if (p.length === 0) process.stdout.write(`[p379] preflight PASS: the parent ${resolve(PARENT)} is built and is the parent, ${ARMS.has('SP') || ARMS.has('SE') ? `the start parent ${resolve(START_PARENT)} is built and refuses Start without the sealed default, ` : ''}${ARMS.has('IP') || ARMS.has('OQ') ? `the open parent ${resolve(OPEN_PARENT)} is built and its Open does nothing for an Orchestrator join, ` : ''}${ARMS.has('RU') ? `the rejoin parent ${resolve(REJOIN_PARENT)} is built and holds no ${REJOIN_CURE_NAME}, ` : ''}out/ is current, the stand-ins, the recording, openssl, sqlite3, git http-backend and tmux are here, and the hub reader read a scratch hub's two claims\n`);
   process.exit(p.length === 0 ? 0 : 2);
 }
 
@@ -2352,7 +2619,10 @@ const START_COPIES = Object.freeze({
  */
 const ADOPT_COPIES = Object.freeze({
   adoptparent: copyOf('joiner', { name: 'adoptparent', letter: 'b', adopt: true }),
-  adopthead: copyOf('joiner', { name: 'adopthead', letter: 'a', adopt: true })
+  adopthead: copyOf('joiner', { name: 'adopthead', letter: 'a', adopt: true }),
+  // PHASE 379.6 (build/p3796/SPEC.md §8): RU's copy, launched at the rejoin parent and then at HEAD over the same
+  // profile; only its second launch names its socket, so only that one is a census RUN counts.
+  rejoinparent: copyOf('joiner', { name: 'rejoinparent', letter: 'r', adopt: true })
 });
 const ALL_COPIES = Object.freeze([OWNER, JOINER, ...Object.values(START_COPIES), ...Object.values(ADOPT_COPIES)]);
 {
@@ -2362,7 +2632,7 @@ const ALL_COPIES = Object.freeze([OWNER, JOINER, ...Object.values(START_COPIES),
 /** The clone the second Mac makes (D18: `~/<name>` when free). */
 const CLONE = join(JOINER.home, PROJECT_NAME);
 
-const report = { checkout: ROOT, parent: resolve(PARENT), openParent: OPEN_PARENT === '' ? null : resolve(OPEN_PARENT), load: { start: load() }, arms: [], readings: {}, printed: {}, timings: {} };
+const report = { checkout: ROOT, parent: resolve(PARENT), openParent: OPEN_PARENT === '' ? null : resolve(OPEN_PARENT), rejoinParent: REJOIN_PARENT === '' ? null : resolve(REJOIN_PARENT), load: { start: load() }, arms: [], readings: {}, printed: {}, timings: {} };
 let failures = 0;
 let unreadable = 0;
 function arm(id, reading) {
@@ -4041,6 +4311,41 @@ const SHARED_MARKER = '.tortie';
 /** A plant's status as this file's own git reads it: every line, the ignored ones among them. */
 const plantStatus = (dir) => git(dir, ['status', '--porcelain=v1', '-uall', '--ignored=matching']).split('\n').filter((l) => l !== '');
 
+/** The protocol-client calls rejoinparent's FIRST main recorded, the launch that names no socket (RUN, Phase 379.6). */
+const rejoinFirstProtocol = [];
+/**
+ * PHASE 379.6: `~/p1` read twice after Leave, SNAP_APART_MS apart (a second after Leave first, so the press's own
+ * writes have landed): `{ leave, again, apartMs, moved }`, and the first read's rows kept for the read after Start.
+ */
+async function snapAfterLeave(clone) {
+  await sleep(1_000);
+  const one = folderSnapshot(clone);
+  const at = Date.now();
+  await sleep(SNAP_APART_MS + 500);
+  const two = folderSnapshot(clone);
+  return { snap: { leave: one.snap, again: two.snap, apartMs: Date.now() - at, moved: snapshotMoved(one.rows, two.rows) }, rows: one.rows };
+}
+/**
+ * PHASE 379.6: the home after a re-join: the copies of the project in it (`p1` and every `p1-<n>`), whether the clone
+ * engine's own folder is left, and whether `~/p1-2` is a clone whose origin is P1's https URL (this file's own git).
+ */
+function secondCopyOf(home) {
+  let names = [];
+  try {
+    names = readdirSync(home);
+  } catch {
+    return { copies: null, tempLeft: null, origin: false };
+  }
+  let origin = false;
+  try {
+    origin = git(join(home, `${PROJECT_NAME}-2`), ['config', 'remote.origin.url']).trim() === SERVED_URL;
+  } catch {
+    origin = false;
+  }
+  const copy = new RegExp(`^${PROJECT_NAME}(?:-\\d+)?$`);
+  return { copies: names.filter((n) => copy.test(n)).sort(), tempLeft: names.some((n) => n.startsWith('.tortie-clone-')), origin };
+}
+
 /**
  * THE PLANT, in a copy's HOME before its launch: `p1`, this file's own clone of the served repository (an awaited
  * child, as the run's own clone of it is, because a `spawnSync` would block the server it asks), so its origin is
@@ -4286,19 +4591,21 @@ async function opTwo(k, x, jid) {
 }
 /**
  * OP (3): the started join's session ended and removed (the second join's, made by RJ; or, with RJ left out, the
- * first's, which OP (2) removed), the clone's folder taken away by this file (moved into the run's own folder), then
- * Open, sampled for the whole 5 s: the toast and where the window stays.
+ * first's, which OP (2) removed), that join's folder taken away by this file (moved into the run's own folder; since
+ * Phase 379.6 the second join's is ~/p1-2), then Open, sampled for the whole 5 s: the toast and where the window stays.
  */
-async function opThree(k, x, jid, orch) {
+async function opThree(k, x, jid, orch, folder = x.clone) {
   const three = {};
   three.removed = orch === null ? x.two?.removed === true : await endAndRemove(k, orch);
-  const taken = join(RUN, `${k.copy.name}-${PROJECT_NAME}-taken`);
+  // PHASE 379.6: with RJ, the started join is the second, whose folder is ~/p1-2 (the first join's ~/p1 is RJ's to
+  // read again after Start, and is never taken away).
+  const taken = join(RUN, `${k.copy.name}-${basename(folder)}-taken`);
   try {
-    renameSync(x.clone, taken);
+    renameSync(folder, taken);
   } catch {
     /* read below */
   }
-  three.takenAway = !existsSync(x.clone) && existsSync(taken);
+  three.takenAway = !existsSync(folder) && existsSync(taken);
   if (three.takenAway) plantsMade.push({ copy: k.copy.name, inRun: within(RUN, realOr(taken)) });
   three.ready = three.removed === true && three.takenAway === true;
   if (!three.ready) {
@@ -4317,22 +4624,86 @@ async function oqPress(k, x, jid) {
 }
 
 /**
- * RJ (D12, stated): Leave, Settings' own press, on the first join's row; his fresh second link; the second join over
- * the first join's copy; Start, the sheet's own press, every refusal the sheet draws watched; the copy's marker read
- * (its sha256 kept, never the id); the copy's `.tortie-shared` deleted, the tortie.sh page's step; and Start again.
- * Its reading, and what OP (3) needs (the second join and its session), kept out of the reading.
+ * Leave, Settings' own press, on one join's row: whether it was pressed, the join gone from main's list and its row
+ * from the page (RJ, and RU at the rejoin parent).
+ */
+async function leaveJoin(k, jid) {
+  const left = { pressed: false, gone: false, rowGone: false };
+  const row = await waitFor(async () => joinedRowOf(k.settings, jid), 10_000, 300);
+  left.pressed = row !== null && row.leave === true && (await clickInRow(k.settings, jid, 'leave'));
+  if (!left.pressed) return left;
+  left.gone = (await waitFor(async () => {
+    const got = await sharing(k, 'joins');
+    return got.ok && !(got.value ?? []).some((j) => String(j.id) === `share:${jid}`) ? true : null;
+  }, 20_000, 500)) === true;
+  left.rowGone = (await waitFor(async () => ((await joinedRowOf(k.settings, jid)) === null ? true : null), 10_000, 300)) === true;
+  return left;
+}
+/** The copy's presses from its own invoke recorder, as pressesOf counts them; null unread. */
+async function pressCounts(k) {
+  const rec = await mev(k, 'JSON.stringify(globalThis.__p379j ? { counts: globalThis.__p379j.ipc.counts } : null)').then((t) => parsedOrNull(String(t))).catch(() => null);
+  return pressesOf(rec?.counts ?? null);
+}
+/** The presses between two counts, each kind's difference; null when either is unread. */
+const pressesBetween = (a, b) => (a === null || b === null ? null : Object.fromEntries(Object.keys(b).map((key) => [key, (b[key] ?? 0) - (a[key] ?? 0)])));
+/**
+ * PHASE 379.6: Start, the setup sheet's own press, on the window `at` draws the sheet in (the main window, or the
+ * Settings window after Set up), every refusal the sheet draws watched there: the session it made (main's list, by
+ * id), how many stand-in launches it caused, and whether that session and its stand-in sit in `folder`. A press the
+ * sheet does not take waits for nothing.
+ */
+async function startWatched(k, at, folder) {
+  const started = { pressed: false };
+  const sheetNow = () => kv(at, "sheet('setup')").catch(() => null);
+  const watching = (await value(at, WATCH_REFUSALS).catch(() => false)) === true;
+  const before = await madeBefore(k);
+  const answersFrom = await answersLength(k);
+  await waitFor(async () => (startOn(await sheetNow()) ? true : null), 10_000, 200);
+  started.pressed = (await kv(at, "pressIn('setup', 'start')").catch(() => false)) === true;
+  if (started.pressed) {
+    await waitFor(async () => (((await refusalsSeen(at)) ?? []).length > 0 || (await madeSince(k, before)).sessions > 0 ? true : null), 60_000, 300);
+    await sleep(3_000);
+  }
+  started.refusals = watching ? await refusalsSeen(at) : null;
+  started.answers = await startAnswersSince(k, answersFrom);
+  const since = await madeSince(k, before);
+  started.launches = since.launches;
+  started.launchesRead = since.launchesRead;
+  const now = (await sessions(k)).filter((x) => x.machine === null && !before.ids.includes(x.id));
+  const one = now[0] ?? null;
+  started.made = { count: now.length, name: one?.name ?? null, inSecond: now.length === 1 && (one.cwd === folder || String(one.cwd ?? '').startsWith(`${folder}/`) || one.projectPath === folder) };
+  started.id = now.length === 1 ? one.id : null;
+  const hello = one === null ? null : await waitFor(() => standinOf(one.id), 30_000, 250);
+  const line = hello === null ? null : launches().find((x) => x.pid === Number(hello.runnerPid)) ?? null;
+  started.standinInSecond = line !== null && (line.cwd === realOr(folder) || line.cwd === folder);
+  return started;
+}
+/** The sha256 of a copy's `.tortie-shared` marker, or null. */
+const markerShaIn = (folder) => {
+  const m = readOr(join(folder, SHARED_DIR, SHARED_MARKER));
+  return m === null ? null : sha(m);
+};
+/** The coordinator makes a copy's shared folder once the Code row is done: its marker, then its `.gitignore`, both waited for. */
+async function markerMadeIn(folder, ms = 30_000) {
+  const marker = await waitFor(() => (existsSync(join(folder, SHARED_DIR, '.gitignore')) ? readOr(join(folder, SHARED_DIR, SHARED_MARKER)) : null), ms, 500);
+  if (marker !== null) await sleep(500);
+  return marker === null ? null : sha(marker);
+}
+
+/**
+ * RJ (MOVED ON PURPOSE by Phase 379.6, build/p3796/SPEC.md §8): Leave, Settings' own press, on the first join's row;
+ * `~/p1` read twice after it; his fresh second link; the second join, its Into and arrival read before Join, the only
+ * press; its Code row, the home's copies and `~/p1-2`'s origin; Start, the sheet's own press, every refusal watched;
+ * `~/p1-2`'s marker; and `~/p1` read again. Its reading, and what OP (3) needs (the second join, its session and its
+ * folder), kept out of the reading.
  */
 async function rejoin(k, o, x, firstJid) {
-  const rj = { left: { pressed: false, gone: false, rowGone: false } };
-  const internal = { jid2: null, orch2: null };
-  const row = await waitFor(async () => joinedRowOf(k.settings, firstJid), 10_000, 300);
-  rj.left.pressed = row !== null && row.leave === true && (await clickInRow(k.settings, firstJid, 'leave'));
+  const rj = {};
+  const internal = { jid2: null, orch2: null, folder: x.second };
+  rj.left = await leaveJoin(k, firstJid);
   if (!rj.left.pressed) return { rj, internal };
-  rj.left.gone = (await waitFor(async () => {
-    const got = await sharing(k, 'joins');
-    return got.ok && !(got.value ?? []).some((j) => String(j.id) === `share:${firstJid}`) ? true : null;
-  }, 20_000, 500)) === true;
-  rj.left.rowGone = (await waitFor(async () => ((await joinedRowOf(k.settings, firstJid)) === null ? true : null), 10_000, 300)) === true;
+  const leave = await snapAfterLeave(x.clone);
+  rj.snap = leave.snap;
   const fresh = await freshOrchestratorLink(o);
   rj.relink = fresh.link !== null;
   if (!rj.relink) {
@@ -4340,39 +4711,206 @@ async function rejoin(k, o, x, firstJid) {
     return { rj, internal };
   }
   rj.rejoin = {};
+  const counts0 = await pressCounts(k);
   const jid2 = await adoptJoin(k, fresh.link, rj.rejoin);
+  rj.rejoin.presses = pressesBetween(counts0, await pressCounts(k));
   if (jid2 === null) return { rj, internal };
   internal.jid2 = jid2;
-  rj.marker = { first: sha(`${memberIdOf(firstJid)}\n`), second: sha(`${memberIdOf(jid2)}\n`), after: null };
-  if (rj.rejoin.setupReady !== true) return { rj, internal };
-  const sheetNow = () => kv(k, "sheet('setup')").catch(() => null);
-  const watching = (await value(k, WATCH_REFUSALS).catch(() => false)) === true;
-  const before = await madeBefore(k);
-  const answersFrom = await answersLength(k);
-  await waitFor(async () => (startOn(await sheetNow()) ? true : null), 10_000, 200);
-  rj.refused = { pressed: (await kv(k, "pressIn('setup', 'start')").catch(() => false)) === true };
-  if (rj.refused.pressed) {
-    await waitFor(async () => (((await refusalsSeen(k)) ?? []).length > 0 || (await madeSince(k, before)).sessions > 0 ? true : null), 15_000, 200);
-    await sleep(3_000);
+  rj.marker = { first: sha(`${memberIdOf(firstJid)}\n`), second: sha(`${memberIdOf(jid2)}\n`), now: null };
+  rj.second = secondCopyOf(k.copy.home);
+  if (rj.rejoin.setupReady === true) {
+    const evFrom = ((await startedHeard(k)) ?? []).length;
+    rj.started = await startWatched(k, k, x.second);
+    internal.orch2 = rj.started.id;
+    delete rj.started.id;
+    x.listener?.startEvents?.push(...((await startedHeard(k)) ?? []).slice(evFrom));
+    rj.second = secondCopyOf(k.copy.home);
+    rj.marker.now = markerShaIn(x.second);
   }
-  rj.refused.refusals = watching ? await refusalsSeen(k) : null;
-  rj.refused.answers = await startAnswersSince(k, answersFrom);
-  rj.refused.made = await madeSince(k, before);
-  const marker = readOr(join(x.clone, SHARED_DIR, SHARED_MARKER));
-  rj.marker.after = marker === null ? null : sha(marker);
-  rmSync(join(x.clone, SHARED_DIR), { recursive: true, force: true });
-  rj.deleted = !existsSync(join(x.clone, SHARED_DIR));
-  const idsBefore = await localIds(k);
-  const evFrom = ((await startedHeard(k)) ?? []).length;
-  rj.afterDelete = {};
-  await pressStart(k, x.clone, sheetNow, rj.afterDelete);
-  const made = (await localIds(k)).filter((id) => !idsBefore.includes(id));
-  internal.orch2 = made.length === 1 ? made[0] : null;
-  x.listener?.startEvents?.push(...((await startedHeard(k)) ?? []).slice(evFrom));
-  // Printed, never graded: the marker Start wrote once the old folder was gone (the second join's).
-  const markerNow = readOr(join(x.clone, SHARED_DIR, SHARED_MARKER));
-  rj.markerAfterStart = markerNow === null ? null : { sha: sha(markerNow), second: sha(markerNow) === rj.marker.second };
+  const after = folderSnapshot(x.clone);
+  rj.snap.after = after.snap;
+  rj.snap.movedSinceLeave = snapshotMoved(leave.rows, after.rows);
   return { rj, internal };
+}
+
+/**
+ * RU (Phase 379.6, build/p3796/SPEC.md §8, D7): rejoinparent's FIRST launch, at the rejoin parent: his fresh link and
+ * a join that adopts the plant at `~/p1` (the coordinator's marker waited for), Leave, `~/p1` read twice, his second
+ * link, the second join (Into read, Join the only press, Code row drawn), Start, the sheet's own press, every refusal
+ * watched; then the native Quit row clicked in main. The second join's id is kept for the launch at HEAD.
+ */
+async function rejoinParentDrive(k, o, x, link, internal) {
+  const p = x.parent;
+  await kitOn(k.cdp);
+  const jid = await adoptJoin(k, link, p);
+  if (jid === null || p.setupReady !== true) return;
+  p.firstMarkerSha = await markerMadeIn(x.clone);
+  // Never started, the first join's ready sheet is still up, and a link that arrives waits behind it (the sharing
+  // slice's offerArrival): its own Later closes it, the person's press, before Leave and the second link.
+  p.sheetClosed = await closeSetupSheet(k);
+  k.settings = await attachSettings(k);
+  await revOn(k.settings, "(() => { location.hash = 'shared-projects'; return true; })()");
+  await sleep(1_000);
+  p.left = await leaveJoin(k, jid);
+  if (!p.left.pressed) return;
+  const leave = await snapAfterLeave(x.clone);
+  p.snap = leave.snap;
+  internal.leaveRows = leave.rows;
+  const fresh = await freshOrchestratorLink(o);
+  p.relink = fresh.link !== null;
+  if (!p.relink) {
+    p.relinkWhy = fresh.why;
+    return;
+  }
+  p.rejoin = {};
+  const counts0 = await pressCounts(k);
+  const jid2 = await adoptJoin(k, fresh.link, p.rejoin);
+  p.rejoin.presses = pressesBetween(counts0, await pressCounts(k));
+  if (jid2 === null) return;
+  internal.jid2 = jid2;
+  p.marker = { first: sha(`${memberIdOf(jid)}\n`), second: sha(`${memberIdOf(jid2)}\n`) };
+  if (p.rejoin.setupReady !== true) return;
+  p.refused = await startWatched(k, k, x.clone);
+  p.refused = { pressed: p.refused.pressed, refusals: p.refused.refusals, answers: p.refused.answers, made: { sessions: p.refused.made.count, launches: p.refused.launches, launchesRead: p.refused.launchesRead } };
+  p.markerAfter = markerShaIn(x.clone);
+}
+/** The setup sheet's own Later (ready) or Hide (setting up) pressed in the main window: true once no setup sheet is drawn. */
+async function closeSetupSheet(k) {
+  const pressed = await value(k, `(() => { const m = [...document.querySelectorAll('[data-sharing-sheet="setup"]')].find((x) => x.getBoundingClientRect().width > 0); if (!m) return 'none'; const b = [...m.querySelectorAll('button')].find((x) => ${J(SETUP_CLOSE_WORDS)}.includes(String(x.innerText || '').trim())); if (!b || b.disabled) return 'no button'; b.click(); return 'pressed'; })()`).catch(() => 'unread');
+  if (pressed === 'none') return true;
+  if (pressed !== 'pressed') return false;
+  return (await waitFor(async () => ((await kv(k, "sheet('setup')").catch(() => 'unread')) === null ? true : null), 10_000, 200)) === true;
+}
+/**
+ * The native Quit row clicked in a copy's main, a tick after the inspector's answer; then main's inspector let go,
+ * because a Node process with a debugger attached waits for it to disconnect at exit and so never ends (its own line,
+ * "Waiting for the debugger to disconnect...", measured at the rejoin parent by Phase 379.6's integrator, and the rule
+ * CLAUDE.md's probe:p357 row keeps: never hold main's inspector across a quit); then the app's own exit, waited for.
+ */
+async function quitByMenu(k, ms = 60_000) {
+  const clicked = await mev(k, `(() => { const { Menu } = ${LOAD}('electron'); const top = Menu.getApplicationMenu(); const find = (items) => { for (const i of items) { if (String(i.label).startsWith('Quit ')) return i; if (i.submenu) { const x = find(i.submenu.items); if (x) return x; } } return null; }; const item = top ? find(top.items) : null; if (!item || item.enabled === false) return false; setTimeout(() => item.click(), 50); return true; })()`).catch(() => false);
+  if (clicked !== true) return { clicked: false, exited: false };
+  try {
+    k.main?.close();
+  } catch {
+    /* already gone */
+  }
+  k.main = null;
+  const code = await Promise.race([k.handle.exited.then((c) => ({ c })), sleep(ms).then(() => null)]);
+  return { clicked: true, exited: code !== null, code: code?.c ?? null };
+}
+/**
+ * RU at HEAD over the SAME profile (the update): main's setup of the second join read from the renderer's first
+ * moment, every Code row state kept in order (printed), the moment it is done with `~/p1-2`; the setup sheet (the
+ * main window's, or the Settings window's after its own Set up press); its drawn Code row; the home's copies;
+ * Start, the sheet's own press; `~/p1-2`'s marker; `~/p1` read again.
+ */
+async function rejoinHeadDrive(k, x, internal) {
+  const h = x.head;
+  await kitOn(k.cdp);
+  const jid2 = internal.jid2;
+  h.states = [];
+  h.code = null;
+  h.codeMs = null;
+  // From the launch's own start (h.launchAt, before the helper started Electron), so the app's boot counts too.
+  const settled = await waitFor(async () => {
+    const s = (await sharing(k, 'setup', jid2)).value ?? null;
+    const row = (s?.rows ?? []).find((r) => r.id === 'code') ?? null;
+    if (row !== null) {
+      const step = row.state === 'running' ? 'running' : `${String(row.state)} ${String(row.detail ?? '')}`.trim();
+      if (h.states.at(-1) !== step) h.states.push(step);
+      h.code = { state: row.state, detail: row.detail ?? null };
+      if (h.codeMs === null && row.state === 'done' && row.detail === SECOND_SHOWN) h.codeMs = Date.now() - h.launchAt;
+    }
+    return s !== null && START_ROWS.every((r) => (s.rows ?? []).some((y) => y.id === r && y.state === 'done')) ? s : null;
+  }, HEAL_MS + 30_000, 300);
+  h.ready = settled !== null;
+  h.second = secondCopyOf(k.copy.home);
+  // The sheet: the main window's when it draws one, else Settings' own Set up press opens it there.
+  let at = k;
+  const mainSheet = await waitFor(async () => kv(k, "sheet('setup')").catch(() => null), 5_000, 300);
+  if (mainSheet === null) {
+    k.settings = await attachSettings(k);
+    await revOn(k.settings, "(() => { location.hash = 'shared-projects'; return true; })()");
+    await sleep(1_000);
+    h.setUpPressed = await clickInRow(k.settings, jid2, 'open');
+    at = { ...k, cdp: k.settings };
+  }
+  h.sheetIn = at === k ? 'main' : 'settings';
+  const drawn = await waitFor(async () => {
+    const s = await kv(at, "sheet('setup')").catch(() => null);
+    const r = s?.rows.find((y) => y.id === 'code') ?? null;
+    return r !== null && r.state === 'done' && r.detail !== '' ? r : null;
+  }, 15_000, 300);
+  h.drawn = drawn === null ? null : { state: drawn.state, detail: drawn.detail };
+  if (h.ready) {
+    h.started = await startWatched(k, at, x.second);
+    delete h.started.id;
+    h.second = secondCopyOf(k.copy.home);
+    h.markerNow = markerShaIn(x.second);
+  }
+  const after = folderSnapshot(x.clone);
+  h.snapAfter = after.snap;
+  h.movedSinceLeave = snapshotMoved(internal.leaveRows ?? null, after.rows);
+}
+/**
+ * RU's copy, `rejoinparent`, after adopthead: his fresh link, the plant at `~/p1`, LAUNCH 1 at the rejoin parent
+ * naming no socket (its scratch server outlives the quit), ended by the native Quit row; LAUNCH 2 at HEAD over the
+ * same profile naming its socket. Its reading, raw; the grader decides. The body never throws.
+ */
+async function rejoinCopy(o) {
+  const copy = ADOPT_COPIES.rejoinparent;
+  const x = { name: copy.name, asked: REJOIN_PARENT !== '', link: false, clone: join(copy.home, PROJECT_NAME), second: join(copy.home, `${PROJECT_NAME}-2`) };
+  if (!x.asked) return x;
+  const fresh = await freshOrchestratorLink(o);
+  x.link = fresh.link !== null;
+  if (!x.link) {
+    x.linkWhy = fresh.why;
+    return x;
+  }
+  x.plant = await plantAdopt(copy);
+  if (x.plant.planted !== true) return x;
+  const internal = { jid2: null, leaveRows: null };
+  x.parent = {};
+  try {
+    await launch(copy, `p379-${copy.name}-parent`, resolve(REJOIN_PARENT), async (k) => {
+      try {
+        await rejoinParentDrive(k, o, x, fresh.link, internal);
+      } catch (err) {
+        x.parent.stopped = String(err?.message ?? err).slice(0, 300);
+      } finally {
+        const n = await mev(k, 'globalThis.__p379j ? globalThis.__p379j.protocol.length : -1').catch(() => -1);
+        rejoinFirstProtocol.push(Number.isInteger(n) && n >= 0 ? n : null);
+        x.parent.quit = await quitByMenu(k);
+      }
+    });
+  } catch (err) {
+    x.parent.stopped ??= String(err?.message ?? err).slice(0, 300);
+  }
+  if (internal.jid2 === null || x.parent.quit?.exited !== true) return x;
+  x.head = { launched: false, launchAt: Date.now() };
+  try {
+    await launch(
+      copy,
+      `p379-${copy.name}-head`,
+      ROOT,
+      async (k) => {
+        x.head.launched = true;
+        try {
+          await rejoinHeadDrive(k, x, internal);
+        } catch (err) {
+          x.head.stopped = String(err?.message ?? err).slice(0, 300);
+        } finally {
+          const n = await mev(k, 'globalThis.__p379j ? globalThis.__p379j.protocol.length : -1').catch(() => -1);
+          adoptProtocol.push(Number.isInteger(n) && n >= 0 ? n : null);
+        }
+      },
+      { namesSocket: true }
+    );
+  } catch (err) {
+    x.head.stopped ??= String(err?.message ?? err).slice(0, 300);
+  }
+  return x;
 }
 
 /**
@@ -4456,8 +4994,8 @@ async function adoptDrive(k, o, x, link) {
   if (opOn && x.stops.op === undefined) {
     try {
       if (!on('RJ')) x.three = await opThree(k, x, jid, null);
-      else if (internal === null || internal.orch2 === null) x.three = { ready: false, why: "RJ made no session over the first join's copy, so no started join has an Open to press" };
-      else x.three = await opThree(k, x, internal.jid2, internal.orch2);
+      else if (internal === null || internal.orch2 === null) x.three = { ready: false, why: 'RJ made no session for the second join, so no started join has an Open to press' };
+      else x.three = await opThree(k, x, internal.jid2, internal.orch2, internal.folder);
     } catch (err) {
       x.stops.op3 = String(err?.message ?? err).slice(0, 300);
     }
@@ -4471,7 +5009,7 @@ async function adoptDrive(k, o, x, link) {
  */
 async function adoptCopy(o, name) {
   const copy = ADOPT_COPIES[name];
-  const x = { name, stops: {}, link: false, clone: join(copy.home, PROJECT_NAME), elsewhere: join(copy.home, ELSEWHERE) };
+  const x = { name, stops: {}, link: false, clone: join(copy.home, PROJECT_NAME), second: join(copy.home, `${PROJECT_NAME}-2`), elsewhere: join(copy.home, ELSEWHERE) };
   const fresh = await freshOrchestratorLink(o);
   x.link = fresh.link !== null;
   if (!x.link) {
@@ -5681,7 +6219,8 @@ try {
     }
     if (['IN', 'OP', 'RJ'].some((id) => on(id))) {
       const xh = await adoptCopy(o, 'adopthead');
-      report.printed.adopthead = { stops: xh.stops, rejoin: xh.rj === undefined ? null : { answers: xh.rj.refused?.answers ?? null, markerAfterStart: xh.rj.markerAfterStart ?? null } };
+      // Printed, never graded: what main answered the second join's Start, and the entries of ~/p1 that moved.
+      report.printed.adopthead = { stops: xh.stops, rejoin: xh.rj === undefined ? null : { answers: xh.rj.started?.answers ?? null, movedAfterLeave: xh.rj.snap?.moved ?? null, movedSinceLeave: xh.rj.snap?.movedSinceLeave ?? null } };
       await armSafely('IN', async () => {
         arm('IN', { free: inFree ?? null, adopt: joinReadingOf(xh) });
       });
@@ -5693,6 +6232,36 @@ try {
       });
       if (on('PH')) {
         const p = await phonePoint(o, 'adopthead');
+        if (p !== null) points.push(p);
+      }
+    }
+
+    // ==================================================================
+    // PHASE 379.6 (build/p3796/SPEC.md §8): REJOINPARENT, after adopthead, one launch at a time while he runs: the
+    // re-join at the rejoin parent to Start's refusal, then the same profile at HEAD (the update). Then the phone's
+    // point after it.
+    // ==================================================================
+    if (on('RU')) {
+      const xr = await rejoinCopy(o);
+      // Printed, never graded: the Code row's states at HEAD in order, where the sheet was, what main answered each
+      // Start, and the entries of ~/p1 that moved.
+      report.printed.rejoinparent = {
+        parentStopped: xr.parent?.stopped ?? null,
+        headStopped: xr.head?.stopped ?? null,
+        quit: xr.parent?.quit ?? null,
+        parentAnswers: xr.parent?.refused?.answers ?? null,
+        parentMarkerAfter: xr.parent?.markerAfter === undefined ? null : xr.parent.markerAfter === xr.parent?.marker?.first,
+        headStates: xr.head?.states ?? null,
+        headSheetIn: xr.head?.sheetIn ?? null,
+        headAnswers: xr.head?.started?.answers ?? null,
+        movedAfterLeave: xr.parent?.snap?.moved ?? null,
+        movedSinceLeave: xr.head?.movedSinceLeave ?? null
+      };
+      await armSafely('RU', async () => {
+        arm('RU', xr);
+      });
+      if (on('PH')) {
+        const p = await phonePoint(o, 'rejoinparent');
         if (p !== null) points.push(p);
       }
     }
@@ -5777,7 +6346,7 @@ try {
   // proves it gone (one already gone is "no server" and nothing is signalled), while its TMUX_TMPDIR is still there.
   try {
     const { endScratchServer } = await import('../scratch-tmux.mjs');
-    const tmuxCandidates = [...new Set([ROOT, ...[PARENT, START_PARENT, OPEN_PARENT].filter((c) => c !== '').map((c) => resolve(c))].map((c) => join(c, 'build', 'vendor', 'tmux', 'bin', 'tmux')).concat(['tmux']))];
+    const tmuxCandidates = [...new Set([ROOT, ...[PARENT, START_PARENT, OPEN_PARENT, REJOIN_PARENT].filter((c) => c !== '').map((c) => resolve(c))].map((c) => join(c, 'build', 'vendor', 'tmux', 'bin', 'tmux')).concat(['tmux']))];
     for (const copy of ALL_COPIES) {
       const v = safely(`the ${copy.name}'s scratch tmux server`, () => endScratchServer(copy.socket, { candidates: tmuxCandidates, env: { ...process.env, TMUX_TMPDIR: copy.tmuxTmp } }), null);
       if (v !== null && v.ok === true && v.serverPid === null) continue;
@@ -5902,8 +6471,9 @@ try {
     history,
     // Since Phase 379.1, each start copy's main too, and since Phase 379.2 each adopt copy's, read before it quit:
     // one count per launch that reached the helper.
-    protocolRead: Number.isInteger(sec.ipc.owner?.protocol) && Number.isInteger(sec.ipc.joiner?.protocol) && Number.isInteger(sec.ownerFirstProtocol) && sec.ownerFirstProtocol >= 0 && startProtocol.length === startLaunches && startProtocol.every((n) => Number.isInteger(n)) && adoptProtocol.length === adoptLaunches && adoptProtocol.every((n) => Number.isInteger(n)),
-    protocolCalls: (sec.ipc.owner?.protocol ?? 0) + (sec.ipc.joiner?.protocol ?? 0) + (sec.ownerFirstProtocol ?? 0) + [...startProtocol, ...adoptProtocol].reduce((n, x) => n + (Number.isInteger(x) ? x : 0), 0),
+    protocolRead: Number.isInteger(sec.ipc.owner?.protocol) && Number.isInteger(sec.ipc.joiner?.protocol) && Number.isInteger(sec.ownerFirstProtocol) && sec.ownerFirstProtocol >= 0 && startProtocol.length === startLaunches && startProtocol.every((n) => Number.isInteger(n)) && adoptProtocol.length === adoptLaunches && adoptProtocol.every((n) => Number.isInteger(n)) && rejoinFirstProtocol.every((n) => Number.isInteger(n)),
+    // Since Phase 379.6, rejoinparent's first launch too, which names no socket and so is no census.
+    protocolCalls: (sec.ipc.owner?.protocol ?? 0) + (sec.ipc.joiner?.protocol ?? 0) + (sec.ownerFirstProtocol ?? 0) + [...startProtocol, ...adoptProtocol, ...rejoinFirstProtocol].reduce((n, x) => n + (Number.isInteger(x) ? x : 0), 0),
     spawnLeaks
   });
   for (const id of ['PA', 'H0', ...[...ARMS].filter((x) => GRADERS[x] !== undefined), 'RUN']) {

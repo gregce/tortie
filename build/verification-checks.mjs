@@ -2113,9 +2113,14 @@ export const CHECKS = [
   // (P379_OPEN_PARENT_CHECKOUT, a built cec8c95e, required when IP or OQ is
   // asked) and adopthead at HEAD, for Into against the Code row (IN, IP),
   // Settings' Open after Start (OP, OQ) and the second join after Leave (RJ).
+  // Since Phase 379.6 (build/p3796/SPEC.md §8) RJ is moved on purpose (after
+  // Leave the second join clones ~/p1-2 and Start makes ONE session there,
+  // ~/p1 untouched), and one more joiner after adopthead, rejoinparent, is
+  // launched at a fourth parent (P379_REJOIN_PARENT_CHECKOUT, a built 3fed991f,
+  // required when RU is asked) and then at HEAD over the same profile (RU).
   electron(
     'probe:p379',
-    `${NEEDS.electron}; a built parent checkout (P379_PARENT_CHECKOUT), when SP or SE is asked a built start parent (P379_START_PARENT_CHECKOUT), and when IP or OQ is asked a built open parent (P379_OPEN_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
+    `${NEEDS.electron}; a built parent checkout (P379_PARENT_CHECKOUT), when SP or SE is asked a built start parent (P379_START_PARENT_CHECKOUT), when IP or OQ is asked a built open parent (P379_OPEN_PARENT_CHECKOUT), and when RU is asked a built rejoin parent (P379_REJOIN_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
   ),
   // PHASE 378.2 (build/p3782/SPEC.md §8): Settings groups Machines and Shared
   // Projects under Remote Access, and Share Project… and Settings, Shared

@@ -10,6 +10,10 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 - A shared project's Sessions link now also shows the other Mac the project's shell sessions on this Mac, and lets it type into them once you allow it. A Mac or link shared before this version keeps what it had until you share again, and a Mac on 0.121.0 or older shows those shells as Claude Code sessions ([`914c4892`](https://github.com/gregce/tortie/commit/914c4892))
 
+### Fixed
+
+- Joining a shared project again after leaving it no longer stops at Start: the code now goes into a fresh copy beside the one the first join used, and that old copy is left as it was until you remove it
+
 ## 0.122.0 (2026-12-07)
 
 This release lets a shared project's Sessions link reach every agent's sessions, not just Claude Code's, so the other Mac sees and types into Codex, Gemini and the rest as your phone does. Joining from a clicked link also now shows that the link arrived.

@@ -39,6 +39,17 @@
  * name is replaced, never followed, and read through no link at any component,
  * a FIFO put there never holding main on the open.
  *
+ * ## The question before an adoption (Phase 379.6, build/p3796/SPEC.md D1)
+ *
+ * `sharedFolderAdmits(project, shareId)` asks, WRITING NOTHING, what
+ * `ensureSharedFolder` would answer for the marker: yes when the project holds
+ * no `.tortie-shared`, or a real folder whose marker is `shareId`; no for every
+ * other shape and on every error. It reads exactly as `ensureSharedFolder`
+ * reads (the project's place, one `lstat` in a window, `markerOf`), so it
+ * follows no link and never waits on a FIFO. The second Mac's setup
+ * (`./setup.ts`) asks it before it adopts a copy, so a copy another share
+ * holds (the first join's, after Leave) is passed over and never written.
+ *
  * ## Materializing (D7)
  *
  * A version is written whole into `.v/<version>.tmp-<8 hex>/` (files 0644,
@@ -351,6 +362,33 @@ export function ensureSharedFolder(project: string, shareId: string): { ok: true
     folderLog.warn('the shared folder was not made', { word: diskWord(err) });
     const code = (err as NodeJS.ErrnoException)?.code;
     return { ok: false, sentence: err instanceof RefusedPlace || code === 'EEXIST' || code === 'ELOOP' ? FOLDER_NOT_THIS_SHARE : FOLDER_COULD_NOT };
+  }
+}
+
+/**
+ * THE QUESTION THE SETUP ASKS BEFORE IT ADOPTS A COPY (Phase 379.6,
+ * build/p3796/SPEC.md D1): whether {@link ensureSharedFolder} would take
+ * `project`'s `.tortie-shared` for `shareId`, asked without writing. Yes when
+ * nothing is there, or when it is a real folder whose marker is `shareId`; no
+ * for a link, a file, a FIFO, a folder with no marker, another share's marker
+ * or one nobody can read, and on every error. `shareId` null (the join sheet,
+ * before Join, when no marker can be the join's yet) says yes for nothing there
+ * alone. It reads through the place, one `lstat` in a window and
+ * {@link markerOf}, as `ensureSharedFolder` does; it makes, writes, renames,
+ * removes and logs nothing, and never throws.
+ */
+export function sharedFolderAdmits(project: string, shareId: string | null): boolean {
+  try {
+    if (shareId !== null && (typeof shareId !== 'string' || !SHARE_ID.test(shareId))) return false;
+    // Only an absolute path: `resolve('')` is the working directory, which is no project a setup asks about.
+    const place = typeof project === 'string' && project.startsWith('/') ? placeOf(resolve(project)) : null;
+    if (place === null) return false;
+    const st = inFolder(place, [], (at) => at.lstat(SHARED_FOLDER_NAME));
+    if (st === null) return true;
+    if (st.isSymbolicLink() || !st.isDirectory()) return false;
+    return shareId !== null && markerOf({ place, at: [SHARED_FOLDER_NAME] }) === shareId;
+  } catch {
+    return false;
   }
 }
 

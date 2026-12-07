@@ -20,8 +20,15 @@
  *      and done at once; else the folder the join recorded when it is free;
  *      else the first free `~/<name>-<n>`. That walk is ONE rule,
  *      {@link cloneFolderPlan}, which the join sheet's Into row reads before
- *      Join too ({@link intoOf}, Phase 379.2). Its progress is `cloning · <p>%`
- *      with a bar and `<what git received>, into <folder>`: git's own byte
+ *      Join too ({@link intoOf}, Phase 379.2). Since Phase 379.6
+ *      (build/p3796/SPEC.md D2 to D7) an existing clone, at `~/<name>` or the
+ *      recorded folder, is adopted only when its `.tortie-shared` is absent or
+ *      this share's (`./folder.ts`'s `sharedFolderAdmits`): a copy another
+ *      share holds (the first join's, after Leave) is passed over, never
+ *      written, and the code goes into the first free folder. A join not yet
+ *      started whose Code row is done in such a folder (stuck on 0.120.0 to
+ *      0.122.0) chooses again; after Start nothing chooses again. Its
+ *      progress is `cloning · <p>%` with a bar and `<what git received>, into <folder>`: git's own byte
  *      figure in git's own unit, and never `of <total>`, because git prints no
  *      total and a number nothing produced is not drawn (research 35 §3.10,
  *      the clone dialog's own rule). A name led by a dot is never a folder in
@@ -89,7 +96,9 @@
  * disk only through `./disk.ts`: `O_NOFOLLOW_ANY` and the pinned window, D2
  * whole) and reads only its own copies, through the same door. The one git it runs is `config --get
  * remote.origin.url` in a folder it is about to adopt, with the hook path and
- * the file monitor turned off. Nothing starts on a change of the folder or of
+ * the file monitor turned off, and only once `sharedFolderAdmits` (`./folder.ts`,
+ * a read through the same door) said that folder's `.tortie-shared` is absent
+ * or this share's. Nothing starts on a change of the folder or of
  * a rule alone: Start and Accept are presses, each over the version READ. It
  * reads no keychain, installs no tool, and logs a reason word and never a
  * name, a path, a key or a rule.
@@ -156,7 +165,7 @@ import { getLog } from '../log';
 import { sharedProjectIdOf } from '../manifest/shared-projects-repository';
 import { getSettings, onSettingsUpdated } from '../settings/store';
 import { kindAt, ownList, ownRead, ownRemove, ownWrite } from './disk';
-import { ensureSharedFolder, linkedVersion, materialize } from './folder';
+import { ensureSharedFolder, linkedVersion, materialize, sharedFolderAdmits } from './folder';
 import { heldKeyNames } from './keys';
 import { acceptedKeyNames, sharedKeysConfirmRecord } from './keys-env';
 import { memberCloneReady, memberTreeFor, noteMemberSetup, onMemberMoved } from './orchestrator';
@@ -724,7 +733,11 @@ export function holdsClone(folder: string): boolean {
 
 /** The folders the code may go in, in the order the setup tries them. */
 export interface CloneFolderPlan {
-  /** `<home>/<name>` when it holds its own `.git` folder (adopted when it is a clone of the share's remote), else null. */
+  /**
+   * `<home>/<name>` when it holds its own `.git` folder and its `.tortie-shared`
+   * is one the plan's `admits` takes (Phase 379.6, D2: absent, or this share's),
+   * adopted when it is a clone of the share's remote; else null.
+   */
   readonly adopt: string | null;
   /** The folder the join recorded, when it is a folder in its one spelling directly in the home and not led by a dot, else null. */
   readonly recorded: string | null;
@@ -737,18 +750,19 @@ export interface CloneFolderPlan {
  * and once the share's remote is known {@link cloneNameOf}'s, which falls back
  * to the remote's own name. Null when no folder name is known yet (a name the
  * home refuses, before the remote is known) or it names no folder at all. Pure
- * but for the two questions it is handed.
+ * but for the three questions it is handed; `admits` (Phase 379.6, D2) is
+ * asked only of a candidate that holds its own `.git` folder.
  */
 export function cloneFolderPlan(
   input: { readonly name: string; readonly home: string; readonly remote: string | null; readonly recorded: string | null },
-  ask: { taken(path: string): boolean; holdsClone(folder: string): boolean }
+  ask: { taken(path: string): boolean; holdsClone(folder: string): boolean; admits(folder: string): boolean }
 ): CloneFolderPlan | null {
   const { home, recorded } = input;
   const folderName = input.remote === null ? ownFolderNameOf(input.name) : cloneNameOf(input.name, input.remote);
   if (folderName === null) return null;
   const bare = join(home, folderName);
   const plan: CloneFolderPlan = {
-    adopt: ask.holdsClone(bare) ? bare : null,
+    adopt: ask.holdsClone(bare) && ask.admits(bare) ? bare : null,
     recorded: recorded !== null && isFolder(recorded) && dirname(recorded) === home && !basename(recorded).startsWith('.') ? recorded : null,
     free: cloneFolderFor(folderName, home, (path) => ask.taken(path))
   };
@@ -762,10 +776,17 @@ export function cloneFolderPlan(
  * `folder`, the first free, which the code goes in unless it adopts, and
  * `existing`, `~/<name>` when that holds its own `.git` folder, which the setup
  * adopts exactly when it is a clone of the share's remote (D7). Both in the
- * Code row's own spelling.
+ * Code row's own spelling. Since Phase 379.6 (build/p3796/SPEC.md D4) the
+ * candidate must also hold no `.tortie-shared`: the plan's `admits` is asked
+ * with NO share, because the join's own share is made from keys made at Join,
+ * so before Join no marker can be its own, and a copy holding any shared
+ * folder is one the setup passes over.
  */
 export function intoOf(name: string, home: string): { folder: string; existing: string | null } | null {
-  const plan = cloneFolderPlan({ name, home, remote: null, recorded: null }, { taken: (path) => deps.taken(path), holdsClone });
+  const plan = cloneFolderPlan(
+    { name, home, remote: null, recorded: null },
+    { taken: (path) => deps.taken(path), holdsClone, admits: (folder) => sharedFolderAdmits(folder, null) }
+  );
   if (plan === null || plan.free === null) return null;
   const existing = plan.adopt === null || plan.adopt === plan.free ? null : shownFolder(plan.adopt, home);
   return { folder: shownFolder(plan.free, home), existing };
@@ -1221,26 +1242,49 @@ function sentenceOf(err: unknown): string {
  * The folder the code goes in (D18), walking the one plan ({@link
  * cloneFolderPlan}; Phase 379.2, D6): adopt `~/<name>` when it is a clone of
  * the remote; else the recorded folder when it is free, or adopted when it is
- * a clone of the remote; else the first free.
+ * a clone of the remote; else the first free. Since Phase 379.6
+ * (build/p3796/SPEC.md D3, D8) neither existing folder is adopted, nor is git
+ * asked in it, unless `sharedFolderAdmits` says its `.tortie-shared` is absent
+ * or this join's share's; a walk that passed one over says so once, with no
+ * path.
  */
 async function chooseFolder(run: Run, remote: string): Promise<{ folder: string; adopt: boolean } | null> {
+  let passedOver = false;
+  const admits = (folder: string): boolean => {
+    const yes = sharedFolderAdmits(folder, memberShareIdOf(run.joinId));
+    if (!yes) passedOver = true;
+    return yes;
+  };
+  const said = (choice: { folder: string; adopt: boolean } | null): { folder: string; adopt: boolean } | null => {
+    if (passedOver) sharingLog.info('the setup passed over a copy another share holds');
+    return choice;
+  };
   const plan = cloneFolderPlan(
     { name: run.join.name, home: deps.home(), remote, recorded: run.folder ?? run.join.clone },
-    { taken: (path) => deps.taken(path), holdsClone }
+    { taken: (path) => deps.taken(path), holdsClone, admits }
   );
-  if (plan === null) return null;
-  if (plan.adopt !== null && (await deps.isCloneOf(plan.adopt, remote))) return { folder: plan.adopt, adopt: true };
+  if (plan === null) return said(null);
+  if (plan.adopt !== null && (await deps.isCloneOf(plan.adopt, remote))) return said({ folder: plan.adopt, adopt: true });
   if (plan.recorded !== null) {
-    if (!deps.taken(plan.recorded)) return { folder: plan.recorded, adopt: false };
-    if (await deps.isCloneOf(plan.recorded, remote)) return { folder: plan.recorded, adopt: true };
+    if (!deps.taken(plan.recorded)) return said({ folder: plan.recorded, adopt: false });
+    if (admits(plan.recorded) && (await deps.isCloneOf(plan.recorded, remote))) return said({ folder: plan.recorded, adopt: true });
   }
-  return plan.free === null ? null : { folder: plan.free, adopt: false };
+  return said(plan.free === null ? null : { folder: plan.free, adopt: false });
 }
 
 async function advanceCode(run: Run): Promise<void> {
   const remote = run.remote;
   if (remote === null) return;
-  if (rowState(run, 'code') === 'done' && run.folder !== null && deps.taken(run.folder)) {
+  // Phase 379.6 (build/p3796/SPEC.md D7): a done row keeps its folder after
+  // Start, and before Start only while that folder's `.tortie-shared` is still
+  // absent or this share's, so a join stuck on 0.120.0 to 0.122.0 in another
+  // share's copy chooses again once, after the update.
+  if (
+    rowState(run, 'code') === 'done' &&
+    run.folder !== null &&
+    deps.taken(run.folder) &&
+    (run.started || sharedFolderAdmits(run.folder, memberShareIdOf(run.joinId)))
+  ) {
     setRow(run, 'code', 'done', ROW_CODE, shownFolder(run.folder, deps.home()));
     return;
   }

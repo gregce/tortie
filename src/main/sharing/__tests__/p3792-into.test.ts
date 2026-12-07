@@ -28,18 +28,17 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, join } from 'node:path';
+import { join } from 'node:path';
 import ts from 'typescript';
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { CloneStartInput } from '@shared/ipc/projects';
 import type { SharedSetupRow } from '@shared/ipc/sharing';
-import type { CreateSessionInput, Project, Session } from '@shared/types';
 
-// p379-setup's world: its bare repository, made here with this file's own git.
-import { makeBare } from './bare-repo';
+// p379-setup's world: its bare repository, made here with this file's own git; since Phase 379.6 the fake
+// clone engine and the recording core beside it.
+import { FakeCloner, FakeCore, waitUntil, worldMaker } from './bare-repo';
 
 const hoisted = vi.hoisted(() => ({ userData: '' }));
 
@@ -72,7 +71,6 @@ const stateFiles = await import('../state-files');
 const storeMod = await import('../store');
 
 type SetupDeps = import('../setup').SetupDeps;
-type SetupCloneSink = import('../setup').SetupCloneSink;
 type TreeFile = import('../state-files').TreeFile;
 
 afterEach(() => {
@@ -103,67 +101,12 @@ function treeOf(name: string): { tip: string; files: TreeFile[] } {
   };
 }
 
-/** The engine's contract, faked: a dotted temporary sibling, frames, one rename. */
-class FakeCloner {
-  readonly starts: CloneStartInput[] = [];
-  constructor(private readonly bare: string) {}
-  async start(input: CloneStartInput, sink: SetupCloneSink): Promise<string> {
-    this.starts.push(input);
-    void this.run(input, sink);
-    return input.cloneId;
-  }
-  private async run(input: CloneStartInput, sink: SetupCloneSink): Promise<void> {
-    const temp = mkdtempSync(join(input.parentDir, '.tortie-clone-'));
-    rmSync(temp, { recursive: true, force: true });
-    git(input.parentDir, ['clone', '--quiet', this.bare, temp]);
-    git(temp, ['remote', 'set-url', 'origin', input.url]);
-    const final = join(input.parentDir, input.name);
-    renameSync(temp, final);
-    if (sink.alive()) sink.send(input.cloneId, { cloneId: input.cloneId, done: true, path: final, project: { id: `p-${input.name}`, path: final, name: input.name } });
-  }
-  cancel(): void {}
-  async dispose(): Promise<void> {}
-  async preflight(input: { raw: string }): Promise<{ url: string; host: string }> {
-    return { url: input.raw, host: 'example.invalid' };
-  }
-}
-
-/** The session core, recording the projects the setup adds. */
-class FakeCore {
-  readonly added: string[] = [];
-  listProjects(): Project[] {
-    return [];
-  }
-  listSessions(): Session[] {
-    return [];
-  }
-  async addProject(path: string): Promise<Project> {
-    this.added.push(path);
-    return { id: `p-${String(this.added.length)}`, path, name: basename(path) };
-  }
-  async createSession(input: CreateSessionInput): Promise<Session> {
-    return { id: 'local-1', name: input.name, projectPath: input.projectPath } as unknown as Session;
-  }
-}
-
-let worlds = 0;
+// The engine's contract and the recording core are `./bare-repo.ts`'s since Phase 379.6, shared with p3796-rejoin.
 
 /** A fresh home and bare repository for one case. */
-function makeWorld(): { root: string; home: string; bare: string } {
-  worlds += 1;
-  const root = join(SCRATCH, `w${String(worlds)}`);
-  const home = join(root, 'home');
-  mkdirSync(home, { recursive: true });
-  return { root, home, bare: makeBare(root, git) };
-}
+const makeWorld = worldMaker(SCRATCH, git);
 
-async function until(test: () => boolean, ms = 10_000): Promise<void> {
-  const end = Date.now() + ms;
-  while (!test()) {
-    if (Date.now() > end) throw new Error('timed out waiting');
-    await new Promise((resolve) => setTimeout(resolve, 5));
-  }
-}
+const until = (test: () => boolean, ms = 10_000): Promise<void> => waitUntil(test, ms);
 
 /**
  * Drive the shipping setup over a world to its Code row: the join records the
@@ -172,7 +115,7 @@ async function until(test: () => boolean, ms = 10_000): Promise<void> {
  * answers, and the row is read once it is done or failed.
  */
 async function codeRowOf(w: { root: string; home: string; bare: string }, name: string): Promise<{ code: SharedSetupRow; cloned: string[]; added: string[] }> {
-  const cloner = new FakeCloner(w.bare);
+  const cloner = new FakeCloner(w.bare, git);
   const core = new FakeCore();
   let record: { setup: unknown; clone: string } = { setup: null, clone: storeMod.cloneFolderFor(name, w.home) ?? join(w.home, 'unnamed') };
   const deps: Partial<SetupDeps> = {
@@ -305,9 +248,10 @@ describe('IN1: the Code row’s folder is always the one Into named', () => {
 
   it('IN1 the plan, asked directly: the order the setup walks and the questions it is handed', () => {
     const home = '/Users/someone';
-    const none = { taken: () => false, holdsClone: () => false };
+    // Phase 379.6 moved this row on purpose: the plan's questions gain `admits` (build/p3796/SPEC.md D2), every expectation unchanged.
+    const none = { taken: () => false, holdsClone: () => false, admits: () => true };
     expect(setup.cloneFolderPlan({ name: 'p1', home, remote: null, recorded: null }, none)).toEqual({ adopt: null, recorded: null, free: `${home}/p1` });
-    const clone = { taken: (p: string) => p === `${home}/p1`, holdsClone: (p: string) => p === `${home}/p1` };
+    const clone = { taken: (p: string) => p === `${home}/p1`, holdsClone: (p: string) => p === `${home}/p1`, admits: () => true };
     expect(setup.cloneFolderPlan({ name: 'p1', home, remote: null, recorded: `${home}/p1-2` }, clone)).toEqual({
       adopt: `${home}/p1`,
       recorded: `${home}/p1-2`,
@@ -320,7 +264,7 @@ describe('IN1: the Code row’s folder is always the one Into named', () => {
     expect(setup.cloneFolderPlan({ name: '.zsh-hooks', home, remote: null, recorded: null }, none)).toBeNull();
     expect(setup.cloneFolderPlan({ name: '.zsh-hooks', home, remote: REMOTE, recorded: null }, none)?.free).toBe(`${home}/p1`);
     // Nothing at all to name: none.
-    expect(setup.cloneFolderPlan({ name: 'p1', home, remote: null, recorded: null }, { taken: () => true, holdsClone: () => false })).toBeNull();
+    expect(setup.cloneFolderPlan({ name: 'p1', home, remote: null, recorded: null }, { taken: () => true, holdsClone: () => false, admits: () => true })).toBeNull();
     expect(setup.ownFolderNameOf('  p1  ')).toBe('p1');
     expect(setup.cloneNameOf('.zsh-hooks', REMOTE)).toBe('p1');
     expect(setup.cloneNameOf('.zsh-hooks', null)).toBe('shared-project');
@@ -437,10 +381,14 @@ describe('IN2: Into and the setup read ONE folder rule (read with the TypeScript
   const capabilitiesText = readFileSync(CAPABILITIES, 'utf8');
   const READER = '    intoFor: (name) => intoOf(name, homedir())';
   const GUARD = '  if (!holdsClone(folder)) return false;';
-  const INTO_PLAN = '  const plan = cloneFolderPlan({ name, home, remote: null, recorded: null }, { taken: (path) => deps.taken(path), holdsClone });';
+  // Phase 379.6 moved these two anchors on purpose: the plan is handed `admits` (build/p3796/SPEC.md D2 to D4).
+  const INTO_PLAN = `  const plan = cloneFolderPlan(
+    { name, home, remote: null, recorded: null },
+    { taken: (path) => deps.taken(path), holdsClone, admits: (folder) => sharedFolderAdmits(folder, null) }
+  );`;
   const WALK_PLAN = `  const plan = cloneFolderPlan(
     { name: run.join.name, home: deps.home(), remote, recorded: run.folder ?? run.join.clone },
-    { taken: (path) => deps.taken(path), holdsClone }
+    { taken: (path) => deps.taken(path), holdsClone, admits }
   );`;
 
   it('IN2 the shipping files: one rule, read by both, the adoption check asking its first half first', () => {
