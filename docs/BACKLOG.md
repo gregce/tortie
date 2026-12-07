@@ -46363,6 +46363,39 @@ REMOTE ACCESS
 - End, Remove, Rename or Start on a shared session from the phone.
 - Any change to what an owner's door allows a joining Mac.
 
+## Phase 382 — "if a project is shared (not orchestrator mode), would it be possible to virtualize and show the file system and git history for it (which is currently blank and empty as the joiner?)" — Shared Projects, Sessions: the shared project's files and git history, read-only and live, on the joining Mac (operator, 2026-12-07) QUEUED 2026-12-07
+
+**Subject.** `feat(sharing): a Sessions share can show the project's files and git history, read only`
+
+**First body line.** `Phase 382: the joining Mac reads the shared project's files and git through the owner's door`
+
+**Semver.** Minor, one Added item under `## Unreleased`: a Sessions link can include the project's files and history, which the other Mac browses read only, live, with nothing copied to its disk. Not released without his word.
+
+**Tier 3.** It widens what another person's Mac reads of the owner's disk through the door on the public internet. The gates, research that attacks before the spec, a per-row matrix (the reads, each refusal), two independent methods one of which is an attack, the parent (0.123.0) measured.
+
+**His rulings, 2026-12-07.** Asked two questions: (1) the owner opts in on the share sheet with a **Files and history** choice, **on by default**, named in the link's line, and a link or Mac shared before this phase keeps sessions alone until shared again (no silent widening); (2) the joining Mac sees **what git shows**: tracked files and untracked files git does not ignore; an ignored file (where `.env` and keys usually live) and `.git` itself are never served.
+
+**Charter.** A Sessions join today draws a tab of sessions alone: "A shared tab holds sessions only. It has no files, search, source control or Context" (tortie.sh's limits). Tortie already draws a project that lives somewhere else in its own Explorer, editor and Source Control, read through a transport with no copy on this disk: the project on another machine (`src/renderer/machines/{explorer,editor,scm,history}.ts`, `src/main/machines/remote-scripts.ts`'s `TREE_LIST` and the git reads, `remote-run.ts`). This phase gives a Sessions join that same face with the owner's door as the transport instead of ssh.
+
+**The mechanism, to be settled by the research and the spec.**
+
+1. The owner's door gains read routes (added only, in the peer or share table, never a phone route) answering a folder listing, a file read (capped, binary refused or named), git's log and graph, a commit's diff, and the working changes, each held to the shared project's folder by `src/main/fs/paths.ts`'s containment and to what git shows (`git ls-files` tracked and `--others --exclude-standard`), composed by the readers main already uses; read only; every answer within the door's 2 MiB and the joining Mac's three lines.
+2. The scope and the invite carry the choice (a hashed key or value beside the agent, decided by the spec), written only by a link made after this phase with the box ticked; older readers drop it whole rather than widen.
+3. The joining Mac draws the shared tab as a project in another place: Explorer, file preview and editor read only, Source Control's history, diffs and working changes, refreshed while the tab is open; every write surface absent or refused with its sentence.
+4. The share sheet: one checkbox, **Files and history**, on by default, its words in the line; Settings' rows say which shares include it.
+
+**The proof, run rather than read.** Research (the owner's readers and containment, the remote-machine face's seam) attacked before the spec; probe:p378 extended (a joiner browsing tree, file, history, diff and working changes, equal to the owner's own `git` and files; an ignored `.env`, `.git/config`, a link out of the folder, `..`, a symlinked folder, a FIFO, a 50 MB file, each refused; a link made without the box, and a pre-382 share, reading nothing; nothing written on the joining Mac's disk); the hostile client's arms for every route; the gates (conformance:pocket, the hostile client, ablation:p313, gate:onlyadd unchanged for the phone, conformance:containment, gate:sharedfolder).
+
+**Menus.** None move unless the spec names one.
+
+**What is NOT in this phase.**
+
+- Any write from the joining Mac: save, stage, commit, new file, rename, delete.
+- Search across the shared project, Context, the Architecture pane.
+- Files for an Orchestrator join (it has its own copy).
+- Ignored files, `.git` internals, or anything outside the shared folder.
+- The phone.
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47822,3 +47855,4 @@ cycle rather than only the evening it was written.
 - 2026-12-07, **PHASE 381 QUEUED — Shared Projects on the phone: a joined project's sessions on the joining Mac's paired phone** (Tier 3, research first, then phone build 14 for TestFlight), on his ask. 0.123.0 publishing beside it.
 - 2026-12-07, **PHASE 381 STARTED — Shared Projects on the phone** (`wf_9e61f8fe-168`, script keep/scripts/p381.js; worktree wt-p381 at `7134f358`, parents wt-p381-parent at 0.123.0 `ada77a9a` and probe:p378's three). Research (Mac side, phone side, each attacked) and research 149, spec, four builders (main, ios, gates, probe), integrate, attack and per-row matrix verifiers with the Simulator, fix once, reverify; then phone build 14 archived for him.
 - 2026-12-07, **0.123.0 PUBLISHED as Latest** (380.1, 379.6): release run 47892921849 green; sha512s match latest-mac.yml, codesign strict, stapled app and DMG, Notarized Developer ID, arm64, the `tortie` scheme; notes set to the CHANGELOG entry. tortie.sh `f892d8d` live with, on his yes, the Shared Projects docs for every agent and shells and the re-join's fresh copy (`06dd137`) and the Settings order fix (`2da1334`, was `6ad3aa5`). Phase 381 building.
+- 2026-12-07, **PHASE 382 QUEUED — Shared Projects, Sessions: the shared project's files and git history, read only and live** (Tier 3, research first), on his ask; HIS RULINGS: a Files and history box on the share sheet, on by default, and what git shows (no ignored file, no `.git`). Starts once 381 lands (both move the door's tables and the sharing client).
