@@ -266,7 +266,11 @@ final class SessionsTests: XCTestCase {
         XCTAssertEqual(answer.rows[1].end, .none)
         XCTAssertNil(answer.rows[1].ageText)
         XCTAssertNil(answer.machines[0].label)
-        XCTAssertEqual(answer.asked, SessionsAnswers.asked(.standard))
+        // A door that did not ask for the joins echoes no `with` (Phase 381).
+        var plain = SessionsQuery.standard
+        plain.with = nil
+        XCTAssertEqual(answer.asked, SessionsAnswers.asked(plain))
+        XCTAssertNil(answer.asked.with)
         let again = try XCTUnwrap(try JSONSerialization.jsonObject(with: try JSONEncoder().encode(answer)) as? [String: Any])
         XCTAssertEqual(Set(again.keys), ["asked", "rows", "groups", "agents", "machines", "total", "omitted", "at", "ageNote"])
         XCTAssertEqual((again["groups"] as? [[String: Any]])?.first?["count"] as? Int, 1)
@@ -471,7 +475,7 @@ final class SessionsTests: XCTestCase {
         let model = makeModel(reader)
         await reader.hold(sessions: false, blocked: true)
         let pull = Task { await model.load() }
-        let reached = await eventually { await reader.askedCount == 1 }
+        let reached = await eventually { await reader.askedCount >= 1 }
         XCTAssertTrue(reached)
         // The sessions read was refused, and the list's read has not answered.
         try? await Task.sleep(nanoseconds: 50_000_000)
@@ -619,7 +623,7 @@ final class SessionsTests: XCTestCase {
         let model = makeModel(reader, words: MemoryWords(SessionsWords(show: .ended, group: .none, sort: .oldest)))
         await model.load()
         let asked = await reader.asked
-        XCTAssertEqual(asked, [SessionsQuery(show: .ended, group: .none, sort: .oldest, agent: nil, machine: nil)])
+        XCTAssertEqual(asked, [SessionsQuery(show: .ended, group: .none, sort: .oldest, agent: nil, machine: nil, with: .shared)])
     }
 
     /// Clause (6.4.7): End these selects over the rows drawn: a closed

@@ -279,6 +279,10 @@ struct ScreenPage<Header: View, Tray: View, Trailing: ToolbarContent>: View {
     /// The keys, or nil for a pairing that writes nothing.
     let keys: ScreenKeySender?
     let name: String
+    /// The line drawn while the session takes no keys: today's, or (Phase
+    /// 381, D24) the Mac's own read-only line on another Mac's session its
+    /// owner allowed reading alone.
+    let cannotType: String
     let isTop: Bool
     let foregroundTick: Int
     let header: Header
@@ -302,6 +306,7 @@ struct ScreenPage<Header: View, Tray: View, Trailing: ToolbarContent>: View {
         model: ScreenModel,
         keys: ScreenKeySender?,
         name: String,
+        cannotType: String = Copy.screenCannotType,
         isTop: Bool,
         foregroundTick: Int,
         @ViewBuilder header: () -> Header,
@@ -311,6 +316,7 @@ struct ScreenPage<Header: View, Tray: View, Trailing: ToolbarContent>: View {
         self.model = model
         self.keys = keys
         self.name = name
+        self.cannotType = cannotType
         self.isTop = isTop
         self.foregroundTick = foregroundTick
         self.header = header()
@@ -514,12 +520,13 @@ struct ScreenPage<Header: View, Tray: View, Trailing: ToolbarContent>: View {
 
     /// The Terminal's one line, over its top since Phase 337.3 (D13): a held
     /// selection, the Mac not answering, what the keys came to, or that keys
-    /// cannot reach the session now.
+    /// cannot reach the session now (on another Mac's session at Read, Phase
+    /// 381's read-only line, which the page is handed as `cannotType`).
     private var shownLine: String? {
         if model.selecting { return Copy.screenHeldWhileSelecting }
         if let line = model.line { return line }
         if let said = keys?.line { return said }
-        if keys != nil, let picture = model.picture, !picture.typable { return Copy.screenCannotType }
+        if keys != nil, let picture = model.picture, !picture.typable { return cannotType }
         return nil
     }
 

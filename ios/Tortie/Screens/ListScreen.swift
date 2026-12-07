@@ -67,6 +67,13 @@
 // name (a list clips it at 200) and a fresh offer. It reaches the rows through
 // the environment, as End these does, so the line that draws a row, which
 // conformance:ios rule k pins, does not move. Nothing asks Face ID.
+//
+// ANOTHER MAC'S SESSION (Phase 381, build/p381/SPEC.md D24, D25). A session
+// of a project the Mac joined arrives marked with the level its owner allowed
+// (`shared`), its machine that Mac's name. Its row draws the level's chip
+// after the badge wherever it draws the badge, Needs input included, and is
+// never one End these selects: no circle is drawn for it and its tap ticks
+// nothing. Everything it offers comes from the Mac (no End, no Rename).
 
 import SwiftUI
 
@@ -97,6 +104,11 @@ struct RowDrawing: Equatable, Identifiable, Sendable {
     /// whose Allow for it waits, sends none, which is false. The sheet reads
     /// the session again first, so this decides what is drawn and nothing else.
     let rename: Bool
+    /// Another Mac's session in a project this Mac joined, and the level its
+    /// owner allowed (Phase 381, D24, D25): the chip after the badge wherever
+    /// the row draws the badge, and never a row End these selects. Nil on
+    /// this Mac's own.
+    let shared: SharedLevel?
 
     /// A waiting row reads `project · question`, the way Main.html's first
     /// section does; with no question on the row it reads what every other row
@@ -112,6 +124,7 @@ struct RowDrawing: Equatable, Identifiable, Sendable {
         self.waiting = waiting
         end = row.end
         rename = row.rename
+        shared = row.shared
         if waiting, let question = row.question {
             line = Copy.joined([row.project, question])
         } else {
@@ -591,7 +604,8 @@ struct RowView: View {
                 HStack(spacing: Frame.rowGap) {
                     // End these' circle, drawn only while it selects: nothing
                     // is laid out for it otherwise, so the row is the row.
-                    if let batch, batch.showsMarks {
+                    // Never on another Mac's session (Phase 381, D25).
+                    if let batch, batch.showsMarks, row.shared == nil {
                         EndBatchRowMark(id: row.id, ticked: batch.selected.contains(row.id))
                     }
                     DotView(dot: row.dot, title: row.statusTitle)
@@ -604,6 +618,12 @@ struct RowView: View {
                     if let machine = row.machine, row.drawsMachine {
                         MachineBadge(name: machine)
                             .accessibilityIdentifier(names.rowMachine(row.id))
+                    }
+                    // Phase 381 (D24): another Mac's session says the level
+                    // its owner allowed, after that Mac's badge.
+                    if let shared = row.shared, row.drawsMachine {
+                        SharedChip(level: shared)
+                            .accessibilityIdentifier(ID.sharedChip(names.row(row.id)))
                     }
                     Words(row.age, .age, Tokens.textMuted)
                         .fixedSize()
@@ -640,9 +660,12 @@ struct RowView: View {
         .accessibilityAction(.default, tapped)
     }
 
+    /// While End these takes taps a tap ticks the row, but never another
+    /// Mac's session, which End these never holds (Phase 381, D25): its tap
+    /// does nothing then, as on a row End these is running over.
     private func tapped() {
         if let batch, batch.takesTaps {
-            batch.toggle(row.id)
+            if row.shared == nil { batch.toggle(row.id) }
         } else {
             open()
         }

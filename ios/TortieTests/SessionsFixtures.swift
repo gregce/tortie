@@ -18,11 +18,12 @@ enum SessionsAnswers {
         age: String? = "2m",
         waiting: Bool = false,
         question: String? = nil,
-        end: PocketEndOffer = .offered(batch: true)
+        end: PocketEndOffer = .offered(batch: true),
+        shared: SharedLevel? = nil
     ) -> PocketSessionsRow {
         PocketSessionsRow(
             sessionId: id, name: id, groupIndex: group, machine: machine, statusDot: dot, statusTitle: title,
-            ageText: age, waiting: waiting, question: question, end: end
+            ageText: age, waiting: waiting, question: question, end: end, shared: shared
         )
     }
 
@@ -39,16 +40,17 @@ enum SessionsAnswers {
         waiting: Bool = false,
         collapsed: Bool = false,
         machine: String? = nil,
-        folder: String? = nil
+        folder: String? = nil,
+        shared: SharedLevel? = nil
     ) -> PocketSessionsGroup {
         PocketSessionsGroup(
             id: id, label: label, machine: machine, folder: folder, sessionCount: count, omittedRows: omitted,
-            waiting: waiting, collapsed: collapsed
+            waiting: waiting, collapsed: collapsed, shared: shared
         )
     }
 
     static func asked(_ query: SessionsQuery = .standard) -> PocketSessionsAsked {
-        PocketSessionsAsked(show: query.show, group: query.group, sort: query.sort, agent: query.agent, machine: query.machine)
+        PocketSessionsAsked(show: query.show, group: query.group, sort: query.sort, agent: query.agent, machine: query.machine, with: query.with)
     }
 
     static func answer(

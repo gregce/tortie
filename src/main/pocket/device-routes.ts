@@ -60,6 +60,33 @@
  * `build/p377/fixtures/parent-answers.json`). A 0.119.0 to 0.121.0 joiner reads
  * named keys alone, so it ignores the key and still lists.
  *
+ * ## A phone that asks for the joins (Phase 381)
+ *
+ * Since Phase 381 (build/p381/SPEC.md D1 to D3, D8, D17) the host may hand a
+ * second set of facts, `phoneShared`: the door's own and the projects this
+ * Mac JOINED, made once (`../sharing/phone-shares.ts`). A second object,
+ * `shared = createPocketRoutes(phoneShared.facts)`, is made beside `phone`,
+ * once, and reached only by a PHONE, never by a held device (whose arm returns
+ * before it is named), and only:
+ *
+ *   - by `sessions` when the query names `with` exactly once with exactly the
+ *     contract's word (`POCKET_SESSIONS_WITH`): the word is taken out, the rest
+ *     goes to `shared`, and the answer's `asked` gains `with` LAST; a `with`
+ *     any other way answers null (404), as the parent answers any name it does
+ *     not read;
+ *   - by `blocked` when the query is EXACTLY one `with=shared`; anything else is
+ *     the phone's plain list, as the parent ignores a blocked query;
+ *   - by a by-id read whose id is a shared id (`share:`), which the phone's own
+ *     object answers as an id nobody has.
+ *
+ * On that path, and nowhere else, a row, a group and a session page of a
+ * shared session carry `shared: <level>` as their LAST key, the level read
+ * from `phoneShared.levelOf` (`read` when it answers none, the narrower). A
+ * request without the word reaches `phone` with the very arguments it reached
+ * it with before, so every older phone reads the parent's bytes. The
+ * one-argument `blocked(phoneId)` the callers before this phase use is kept
+ * and reads the phone's plain list.
+ *
  * ## It fails closed
  *
  * Every member asks which device is asking, synchronously, as it is entered: a
@@ -84,6 +111,9 @@ import type {
   PocketSessionsRow,
   PocketTurnsAnswer
 } from '@shared/ipc/pocket';
+import { POCKET_SESSIONS_WITH, type PocketSessionsGroup } from '@shared/ipc/pocket';
+import { isSharedSessionId, type SharedLevel } from '@shared/shared-projects';
+import type { PhoneShares } from '../sharing/phone-shares';
 import { projectInScope, sessionInScope, type PocketDeviceScope } from './device-scope';
 import { createPocketRoutes, type PocketFacts } from './routes';
 
@@ -98,6 +128,12 @@ export interface DeviceRoutesDeps {
   device(phoneId: string): PocketReader | null;
   /** That row's served routes now: servedForDevice(door's served set, its scope). */
   served(phoneId: string): readonly PocketRouteId[];
+  /**
+   * PHASE 381 (build/p381/SPEC.md D4, D17): a phone's facts WITH the projects
+   * this Mac joined, and a shared row's level. Reached by a phone that asked,
+   * never by a held device. Absent, no request reaches anything new.
+   */
+  readonly phoneShared?: Pick<PhoneShares, 'facts' | 'levelOf'>;
 }
 
 /**
@@ -173,12 +209,39 @@ function rowsWithAgents(facts: PocketFacts, rows: readonly PocketSessionsRow[]):
 }
 
 /**
- * D9: the six reads, each handed the verified id LAST. A phone's go through the
- * one object made here; a held device's through composers over its scope made
- * per call; no id, or an id no longer stored, answers null (404).
+ * PHASE 381 (D3): what a query says of the word. `absent`: no `with`; `asked`:
+ * `with` exactly once, exactly the contract's word, compared by equality;
+ * `refused`: `with` any other way.
  */
-export function createDeviceRoutes(deps: DeviceRoutesDeps): {
-  blocked(phoneId?: string): PocketBlockedAnswer | null;
+export function sharedWordOf(query: URLSearchParams): 'absent' | 'asked' | 'refused' {
+  const values = query.getAll('with');
+  if (values.length === 0) return 'absent';
+  return values.length === 1 && POCKET_SESSIONS_WITH.some((word) => word === values[0]) ? 'asked' : 'refused';
+}
+
+/** PHASE 381 (D8): one row or page, with `shared` appended LAST when it names a shared session. */
+function markedShared<T extends { sessionId: string }>(row: T, levelOf: (sessionId: string) => SharedLevel | null): T {
+  return isSharedSessionId(row.sessionId) ? { ...row, shared: levelOf(row.sessionId) ?? 'read' } : row;
+}
+
+/** PHASE 381 (D8): the groups, each with `shared` appended LAST when its rows are a join's. */
+function markedGroups(
+  groups: readonly PocketSessionsGroup[],
+  rows: readonly { group: number; sessionId: string }[],
+  levelOf: (sessionId: string) => SharedLevel | null
+): PocketSessionsGroup[] {
+  return groups.map((group, index) => {
+    const first = rows.find((row) => row.group === index);
+    return first !== undefined && isSharedSessionId(first.sessionId) ? { ...group, shared: levelOf(first.sessionId) ?? 'read' } : group;
+  });
+}
+
+/** The six reads, per device (Phase 377); `blocked` takes the query since Phase 381 and keeps its one-argument form. */
+export interface DeviceRoutes {
+  blocked: {
+    (query: URLSearchParams, phoneId?: string): PocketBlockedAnswer | null;
+    (phoneId?: string): PocketBlockedAnswer | null;
+  };
   session(sessionId: string, phoneId?: string): Promise<PocketSessionAnswer | null>;
   turns(
     sessionId: string,
@@ -188,9 +251,21 @@ export function createDeviceRoutes(deps: DeviceRoutesDeps): {
   sessions(query: URLSearchParams, phoneId?: string): PocketSessionsAnswer | null;
   screen(query: URLSearchParams, closing: () => boolean, phoneId?: string): Promise<PocketScreenAnswer | null>;
   scrollback(query: URLSearchParams, closing: () => boolean, phoneId?: string): Promise<PocketScrollbackAnswer | null>;
-} {
+}
+
+/**
+ * D9: the six reads, each handed the verified id LAST. A phone's go through the
+ * one object made here; a held device's through composers over its scope made
+ * per call; no id, or an id no longer stored, answers null (404).
+ */
+export function createDeviceRoutes(deps: DeviceRoutesDeps): DeviceRoutes {
   /** A phone's reads: the one object, made once, as the host made it before this phase. */
   const phone = createPocketRoutes(deps.facts);
+  /** PHASE 381 (D2, D4): a phone's reads WITH the joins, made once, beside `phone`; null when the host handed none. */
+  const phoneShared = deps.phoneShared;
+  const shared = phoneShared === undefined ? null : createPocketRoutes(phoneShared.facts);
+  /** PHASE 381 (D8): a shared row's level, or null when nothing answers it (then marked `read`, the narrower). */
+  const levelOf = (sessionId: string): SharedLevel | null => phoneShared?.levelOf(sessionId) ?? null;
 
   /**
    * The reads this id reaches NOW, asked synchronously as a member is entered:
@@ -210,34 +285,87 @@ export function createDeviceRoutes(deps: DeviceRoutesDeps): {
    * phone, no id, or a row no longer stored (Phase 378, D31). Asked by
    * `sessions` alone, in the same synchronous turn as its composition.
    */
-  const levelOf = (phoneId: string | undefined): PocketDeviceScope['level'] | null =>
+  const heldLevelOf = (phoneId: string | undefined): PocketDeviceScope['level'] | null =>
     phoneId === undefined ? null : (deps.device(phoneId)?.scope?.level ?? null);
 
+  /**
+   * PHASE 381 (D2, D10): the object a by-id read on this id goes through: the
+   * joins' for a PHONE asking a shared id, when the host has them; otherwise
+   * the very object `routesOf` answered.
+   */
+  const byIdOf = (routes: PocketRoutes, sessionId: string | null): PocketRoutes =>
+    routes === phone && shared !== null && sessionId !== null && isSharedSessionId(sessionId) ? shared : routes;
+
+  /**
+   * PHASE 381 (D3): the phone's blocked list, the joins' only when the query
+   * is EXACTLY one `with=shared`, each shared row marked; else the plain list.
+   */
+  const blockedOf = (routes: PocketRoutes, query: URLSearchParams | null): PocketBlockedAnswer => {
+    if (routes !== phone || shared === null || query === null) return routes.blocked();
+    if ([...query.keys()].length !== 1 || sharedWordOf(query) !== 'asked') return routes.blocked();
+    const answer = shared.blocked();
+    return {
+      ...answer,
+      rows: answer.rows.map((row) => markedShared(row, levelOf)),
+      others: answer.others.map((row) => markedShared(row, levelOf))
+    };
+  };
+
+  /** `blocked(query, phoneId)`, and the one-argument `blocked(phoneId)` of the callers before Phase 381. */
+  function blocked(query: URLSearchParams, phoneId?: string): PocketBlockedAnswer | null;
+  function blocked(phoneId?: string): PocketBlockedAnswer | null;
+  function blocked(first?: URLSearchParams | string, second?: string): PocketBlockedAnswer | null {
+    const query = first instanceof URLSearchParams ? first : null;
+    const phoneId = first instanceof URLSearchParams ? second : first;
+    const routes = routesOf(phoneId);
+    if (routes === null) return null;
+    return blockedOf(routes, query);
+  }
+
   return {
-    blocked(phoneId) {
-      const routes = routesOf(phoneId);
-      if (routes === null) return null;
-      return routes.blocked();
-    },
+    blocked,
     async session(sessionId, phoneId) {
       const routes = routesOf(phoneId);
       if (routes === null) return null;
-      return await routes.session(sessionId);
+      const via = byIdOf(routes, sessionId);
+      const answer = await via.session(sessionId);
+      // PHASE 381 (D8): a shared session's page says its level, last.
+      if (answer === null || via !== shared) return answer;
+      return { ...answer, session: markedShared(answer.session, levelOf) };
     },
     async turns(sessionId, query, phoneId) {
       const routes = routesOf(phoneId);
       if (routes === null) return null;
-      return await routes.turns(sessionId, query);
+      return await byIdOf(routes, sessionId).turns(sessionId, query);
     },
     sessions(query, phoneId) {
       const routes = routesOf(phoneId);
       if (routes === null) return null;
+      // PHASE 381 (D3): a PHONE's word, read once; the rest of the query to the
+      // joins' object, the answer's rows and groups marked and its `asked`
+      // saying the word, last. A `with` any other way is 404.
+      if (routes === phone && shared !== null) {
+        const word = sharedWordOf(query);
+        if (word === 'refused') return null;
+        if (word === 'asked') {
+          const rest = new URLSearchParams(query);
+          rest.delete('with');
+          const joined = shared.sessions(rest);
+          if (joined === null) return null;
+          return {
+            ...joined,
+            asked: { ...joined.asked, with: 'shared' },
+            rows: joined.rows.map((row) => markedShared(row, levelOf)),
+            groups: markedGroups(joined.groups, joined.rows, levelOf)
+          };
+        }
+      }
       const answer = routes.sessions(query);
       // PHASE 378 (build/p378/SPEC.md D31): a held device is told its level as
       // the answer's last key, so the Mac that joined draws Read only or Read
       // and write without guessing from the offers. A phone's answer is the
       // composer's own, untouched, and never carries it.
-      const level = levelOf(phoneId);
+      const level = heldLevelOf(phoneId);
       if (answer === null || level === null) return answer;
       // PHASE 380 (D11): and each row's agent, on this held path alone, in
       // the same synchronous turn as the composition.
@@ -246,12 +374,12 @@ export function createDeviceRoutes(deps: DeviceRoutesDeps): {
     async screen(query, closing, phoneId) {
       const routes = routesOf(phoneId);
       if (routes === null) return null;
-      return await routes.screen(query, closing);
+      return await byIdOf(routes, query.get('id')).screen(query, closing);
     },
     async scrollback(query, closing, phoneId) {
       const routes = routesOf(phoneId);
       if (routes === null) return null;
-      return await routes.scrollback(query, closing);
+      return await byIdOf(routes, query.get('id')).scrollback(query, closing);
     }
   };
 }

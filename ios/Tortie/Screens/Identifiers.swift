@@ -312,6 +312,14 @@
 //   list-sessions-left-out       `n more not shown.` above the foot, when the
 //                                caps left any session out
 //
+// ANOTHER MAC'S SESSION (Phase 381, build/p381/SPEC.md D24):
+//
+//   shared-chip-<owner>          the level's word after the badge of a project
+//                                or a session this Mac joined (`read`, `read
+//                                and write`): `<owner>` is the element whose
+//                                badge it follows, `group-<id>`, `row-<id>`,
+//                                `needs-row-<id>` or `session`
+//
 // NEW SESSION (Phase 346, build/p346/SPEC.md section 4.16):
 //
 //   start-open                   the "+" alone at the bar's trailing edge on
@@ -615,6 +623,15 @@ enum ID {
     static let listClearFilters = "list-clear-filters"
     static let listNoSessions = "list-no-sessions"
     static let listSessionsLeftOut = "list-sessions-left-out"
+
+    // Another Mac's session (Phase 381).
+    /// The level's word after a joined project's or session's badge.
+    static let sharedChip = "shared-chip"
+    /// The chip after `owner`'s badge: `group-<id>`, `row-<id>`,
+    /// `needs-row-<id>` or `session`.
+    static func sharedChip(_ owner: String) -> String { sharedChip + "-" + owner }
+    /// The chip after a session's own badge, on the Terminal and Catch Me Up.
+    static let sessionSharedChip = "shared-chip-session"
 
     // New session (Phase 346).
     static let startOpen = "start-open"

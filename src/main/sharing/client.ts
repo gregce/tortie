@@ -53,6 +53,17 @@
  *   - a line is given back only once the door has closed it (Phase 378.3,
  *     build/p3783/SPEC.md), because the door counts it until then.
  *
+ * Since Phase 381 (build/p381/SPEC.md D11) HIS PHONE's screen of a joined
+ * session is read through {@link ShareClient.screenNow}: UNHELD, on the general
+ * read path, taking no held-poll slot and moving none of the window's pacing,
+ * so the window's panes never wait behind a phone; `./phone-shares.ts` reads
+ * it at most once a second per session and one relayed read at a time per
+ * join. Since its fix round every relayed read goes by the phone's read path
+ * (`phoneRead`): it begins only while a line stays free for the window, and a
+ * window request that would wait for a line cuts it ({@link DoorLines.begin}),
+ * because a slow answer to his phone had held the last line and made the
+ * window's keys wait 7.6 s.
+ *
  * ## A line is given back once the door has closed it
  *
  * The door counts a line from its connection until it has seen it close, and
@@ -223,6 +234,14 @@ export const SHARE_REQUEST_MS = 20_000;
 /** How long a read waits before it is asked once more on a new line. */
 export const SHARE_READ_AGAIN_MS = 150;
 /**
+ * PHASE 381's FIX ROUND: a read of his phone's, cut so a window request had
+ * its line, is asked again no sooner than this (the relay's own gap between
+ * two reads' starts, so a phone still adds at most four requests a second).
+ */
+export const SHARE_PHONE_AGAIN_MS = 250;
+/** How finely a read of his phone's waiting for room asks whether its poll was closed. */
+export const SHARE_PHONE_ROOM_SLICE_MS = 50;
+/**
  * The least a closing line still counts against the door's four, from the
  * moment this Mac began to close it (or saw it closed, when the door closed it
  * first): before Phase 378.3 the whole rule, now a floor beside the door's own
@@ -330,7 +349,13 @@ export type ShareFault =
   /** The answer was larger than any answer the door composes. */
   | 'large'
   /** The client was closed. */
-  | 'closed';
+  | 'closed'
+  /**
+   * PHASE 381's FIX ROUND: a read of HIS PHONE's was cut so the window's
+   * request had its line, or found no line it could take before its bound.
+   * Never a window request's, never a write's.
+   */
+  | 'yielded';
 
 class ShareDialError extends Error {
   constructor(readonly fault: ShareFault) {
@@ -379,6 +404,69 @@ export class DoorLines {
   /** Open now, and the most ever open at once. For the tests (C4). */
   counts(): { open: number; peak: number } {
     return { open: this.open, peak: this.peak };
+  }
+
+  // -------------------------------------------------------------------------
+  // PHASE 381's FIX ROUND: HIS PHONE NEVER HOLDS THE LINE THE WINDOW NEEDS
+  // -------------------------------------------------------------------------
+
+  /** Requests in flight on this door, the window's and his phone's, one line each. */
+  private flying = 0;
+  /** How each read of his phone in flight is cut, for a window request that would wait. */
+  private readonly phoneFlights = new Set<() => void>();
+  private readonly roomWaiters = new Set<() => void>();
+
+  /**
+   * One request begins on this door (`exchange`). A WINDOW request (`cut`
+   * null) that would wait for a line, because every line is in use, cuts a
+   * read of his phone in flight, so the window never waits behind his phone
+   * for longer than that line's close. A read of his PHONE hands the way it is
+   * cut. The answer ends the request, once.
+   */
+  begin(cut: (() => void) | null): () => void {
+    this.flying += 1;
+    if (cut !== null) this.phoneFlights.add(cut);
+    else if (this.flying > SHARE_LINES_MAX) {
+      for (const phone of this.phoneFlights) {
+        phone();
+        break;
+      }
+    }
+    let ended = false;
+    return () => {
+      if (ended) return;
+      ended = true;
+      this.flying -= 1;
+      if (cut !== null) this.phoneFlights.delete(cut);
+      for (const wake of [...this.roomWaiters]) wake();
+    };
+  }
+
+  /**
+   * May a read of his phone begin now? Only while, once it holds its line, one
+   * more stays free: the last line is the window's list's and writes' (the
+   * rule {@link SHARE_POLLS_MAX} keeps for the window's own held polls).
+   */
+  roomForPhone(): boolean {
+    return this.flying <= SHARE_LINES_MAX - 2;
+  }
+
+  /** Wait until a request on this door ends, or `ms`. */
+  roomChanged(ms: number): Promise<void> {
+    return new Promise((resolve) => {
+      const wake = (): void => {
+        clearTimeout(timer);
+        this.roomWaiters.delete(wake);
+        resolve();
+      };
+      const timer = setTimeout(wake, Math.max(0, ms));
+      this.roomWaiters.add(wake);
+    });
+  }
+
+  /** Requests in flight now. For the tests (J17). */
+  inFlight(): number {
+    return this.flying;
   }
 }
 
@@ -586,6 +674,11 @@ class PinnedAgent extends HttpsAgent {
     return Object.values(this.freeSockets).some((list) => list?.includes(socket as Socket) === true);
   }
 
+  /** The door's one gate, which every request through this agent begins and ends on (Phase 381's fix round). */
+  get doorLines(): DoorLines {
+    return this.target.lines;
+  }
+
   /** Close one idle kept line, for a request waiting on the door's gate. */
   dropOneIdle(): boolean {
     for (const list of Object.values(this.freeSockets)) {
@@ -645,16 +738,20 @@ function exchange(
   target: string,
   headers: Record<string, string>,
   body: Buffer | null,
-  timeoutMs: number
+  timeoutMs: number,
+  /** PHASE 381's fix round: a read of HIS PHONE's, which a window request that would wait cuts. */
+  phone = false
 ): Promise<DoorExchange> {
   return new Promise((done) => {
     let settled = false;
     let sent = false;
     let abandoned = false;
+    let end: () => void = () => undefined;
     const finish = (value: DoorExchange): void => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
+      end();
       done(value);
     };
     /** This request is given up: a line it holds closes the way the door can see (D1). */
@@ -704,6 +801,17 @@ function exchange(
       abandon();
       finish({ ok: false, fault: sent ? 'lost' : 'dial', sent });
     }, timeoutMs);
+    // PHASE 381's FIX ROUND: every request is counted on the door's one gate;
+    // a window request that would wait cuts a read of his phone's, whose line
+    // closes the way the door can see and is given back to the window.
+    end = agent.doorLines.begin(
+      phone
+        ? () => {
+            abandon();
+            finish({ ok: false, fault: 'yielded', sent });
+          }
+        : null
+    );
     if (body !== null) req.write(body);
     req.end();
   });
@@ -1292,6 +1400,33 @@ export class ShareClient {
     return once();
   }
 
+  /**
+   * PHASE 381's FIX ROUND: one signed GET for HIS PHONE's relay. It begins only
+   * while one line stays free for the window once it holds its own
+   * ({@link DoorLines.roomForPhone}), and it is cut the moment a window request
+   * would wait for a line; a read cut so is asked again once there is room,
+   * {@link SHARE_PHONE_AGAIN_MS} later at the soonest. It ends by the relay's
+   * bound, its line included, so a read the relay gave up holds no line after.
+   * Never on the window's read path: a broken line is the relay's to report.
+   */
+  private async phoneRead(target: string, relay: ShareRelay): Promise<DoorExchange> {
+    const until = Date.now() + relay.ms;
+    for (;;) {
+      const lines = this.lines;
+      if (this.closed || this.agent === null || this.dial === null || lines === null) return { ok: false, fault: this.closed ? 'closed' : 'nodial', sent: false };
+      if (relay.stop()) return { ok: false, fault: 'closed', sent: false };
+      const left = until - Date.now();
+      if (left <= 0) return { ok: false, fault: 'yielded', sent: false };
+      if (!lines.roomForPhone()) {
+        await lines.roomChanged(Math.min(left, SHARE_PHONE_ROOM_SLICE_MS));
+        continue;
+      }
+      const answer = await exchange(this.agent, this.dial, 'GET', target, { ...this.signed('GET', target, Buffer.alloc(0)) }, null, Math.min(SHARE_REQUEST_MS, left), true);
+      if (answer.ok || answer.fault !== 'yielded') return answer;
+      await new Promise((resolve) => setTimeout(resolve, SHARE_PHONE_AGAIN_MS));
+    }
+  }
+
   /** One signed POST. NEVER retried, whatever became of it (D29). */
   private async write(target: string, fields: Record<string, unknown>): Promise<DoorExchange> {
     return this.post(target, sortedBodyOf(fields));
@@ -1317,9 +1452,10 @@ export class ShareClient {
     return jsonOf(await this.read(SHARE_SESSIONS_TARGET), sessionsAnswerHolds);
   }
 
-  /** One session's page, as the door answers it. */
-  async session(ownerId: string): Promise<PocketSessionAnswer | null> {
-    return jsonOf(await this.read(`/v1/session?id=${queryValue(ownerId)}`), sessionAnswerHolds);
+  /** One session's page, as the door answers it; for HIS PHONE's relay when handed a relay (Phase 381's fix round). */
+  async session(ownerId: string, relay?: ShareRelay): Promise<PocketSessionAnswer | null> {
+    const target = `/v1/session?id=${queryValue(ownerId)}`;
+    return jsonOf(await (relay === undefined ? this.read(target) : this.phoneRead(target, relay)), sessionAnswerHolds);
   }
 
   /**
@@ -1427,12 +1563,28 @@ export class ShareClient {
     });
   }
 
-  /** One page of history, the phone's ask. Never held. */
-  async scrollback(ownerId: string, ask: ShareScrollbackAsk): Promise<PocketScrollbackAnswer | null> {
+  /**
+   * PHASE 381 (build/p381/SPEC.md D11): one screen read for HIS PHONE, UNHELD:
+   * `GET /v1/screen?id=<owner id>` with no `since`, so the owner's door answers
+   * at once, through this client's general reads and so its lines. It takes no
+   * poll slot, queues behind none, and moves none of the window's own pacing
+   * (the held polls, their queue, the hold's queue, the unheld clock or the
+   * change ticks), so the window's panes never wait behind a phone. The relay
+   * in `./phone-shares.ts` paces it, at most once a second per session. Since
+   * the fix round it goes by {@link ShareClient.phoneRead}, so it never holds
+   * the line the window's list and writes need.
+   */
+  async screenNow(ownerId: string, relay: ShareRelay): Promise<PocketScreenAnswer | null> {
+    const answer = jsonOf(await this.phoneRead(`/v1/screen?id=${queryValue(ownerId)}`, relay), screenAnswerHolds);
+    return answer === null ? null : { ...answer, sentence: heldSentence(answer.sentence) };
+  }
+
+  /** One page of history, the phone's ask (his phone's relay's when handed a relay, Phase 381's fix round). Never held. */
+  async scrollback(ownerId: string, ask: ShareScrollbackAsk, relay?: ShareRelay): Promise<PocketScrollbackAnswer | null> {
     const target =
       `/v1/scrollback?id=${queryValue(ownerId)}&from=${queryValue(String(ask.from))}&count=${queryValue(String(ask.count))}` +
       `&depth=${queryValue(String(ask.depth))}&wrap=${queryValue(String(ask.wrap))}&keep=${queryValue(ask.keep)}`;
-    const answer = jsonOf(await this.read(target), scrollbackAnswerHolds);
+    const answer = jsonOf(await (relay === undefined ? this.read(target) : this.phoneRead(target, relay)), scrollbackAnswerHolds);
     // A page refused says the door's sentence in the strip, written out (D6).
     return answer === null ? null : { ...answer, sentence: heldSentence(answer.sentence) };
   }
@@ -1690,3 +1842,29 @@ interface HoldRun {
  * unchanged.
  */
 export type ShareClientLike = Pick<ShareClient, 'sessions' | 'session' | 'screen' | 'scrollback' | 'keys' | 'paste' | 'say' | 'choose'>;
+
+/**
+ * PHASE 381 (build/p381/SPEC.md §6.1): the members HIS PHONE's relay reaches
+ * a join through (`./phone-shares.ts`): the page, the UNHELD screen, a page of
+ * history and the four writes. Never `screen`, the window's held poll, and
+ * never the way back's client, which is not a join.
+ */
+export interface PhoneShareClient extends Pick<ShareClient, 'keys' | 'paste' | 'say' | 'choose'> {
+  /** The fix round: every read the relay makes is handed its relay, so it goes by the phone's read path. */
+  session(ownerId: string, relay: ShareRelay): Promise<PocketSessionAnswer | null>;
+  screenNow(ownerId: string, relay: ShareRelay): Promise<PocketScreenAnswer | null>;
+  scrollback(ownerId: string, ask: ShareScrollbackAsk, relay: ShareRelay): Promise<PocketScrollbackAnswer | null>;
+}
+
+/**
+ * PHASE 381's FIX ROUND: what a read of HIS PHONE's relay carries to the
+ * client: how long it may take, line included, and whether the phone's poll
+ * was closed. A read handed one goes by the phone's read path, which never
+ * holds the line the window needs and is cut for a window request that would
+ * wait.
+ */
+export interface ShareRelay {
+  /** The relay's bound for this read, from when it is handed: the read and its line end by then. */
+  readonly ms: number;
+  readonly stop: () => boolean;
+}

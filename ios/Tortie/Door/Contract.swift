@@ -175,6 +175,12 @@ struct PocketBlockedRow: Equatable, Sendable, Identifiable {
     /// the same offer. The press asks main again by id, so this decides what
     /// is drawn and nothing else.
     var rename: Bool = false
+    /// The session is another Mac's, in a project this Mac joined, and this is
+    /// the level that Mac's owner allowed this Mac (Phase 381, D8, D23): absent
+    /// on every session of this Mac's own, and on every answer to a question
+    /// that did not ask for the joins. `machine` is then that Mac's name. The
+    /// detail decodes this row, so it carries the same mark.
+    var shared: SharedLevel? = nil
 
     var id: String { sessionId }
     var dot: StatusDot { StatusDot(name: statusDot) }
@@ -183,7 +189,7 @@ struct PocketBlockedRow: Equatable, Sendable, Identifiable {
 extension PocketBlockedRow: Codable {
     enum CodingKeys: String, CodingKey {
         case sessionId, name, project, machine, agent, agentLabel, statusLabel, statusTitle
-        case statusDot, question, choices, blockedSince, seenAtWake, ageText, end, rename
+        case statusDot, question, choices, blockedSince, seenAtWake, ageText, end, rename, shared
     }
 
     init(from decoder: Decoder) throws {
@@ -209,11 +215,17 @@ extension PocketBlockedRow: Codable {
         // as `end` is: a value that is not a Boolean refuses the whole answer,
         // as a row missing a field does.
         rename = try c.decodeIfPresent(Bool.self, forKey: .rename) ?? false
+        // Phase 381 (D23): absent on this Mac's own sessions and on a Mac
+        // older than 381. Read STRICTLY, as `rename` is: a level this build
+        // does not know refuses the whole answer, so another Mac's session is
+        // never drawn as this Mac's own.
+        shared = try c.decodeIfPresent(SharedLevel.self, forKey: .shared)
     }
 
     /// Written back as the door writes it: every field the contract always
-    /// sends, a nullable one as `null`, and `rename` only when the Mac offers
-    /// it, because a Mac that offers none sends no key at all (Phase 349).
+    /// sends, a nullable one as `null`, `rename` only when the Mac offers
+    /// it, because a Mac that offers none sends no key at all (Phase 349), and
+    /// `shared` only when it is set (Phase 381).
     func encode(to encoder: Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(sessionId, forKey: .sessionId)
@@ -232,7 +244,19 @@ extension PocketBlockedRow: Codable {
         try c.encode(ageText, forKey: .ageText)
         try c.encode(end, forKey: .end)
         if rename { try c.encode(rename, forKey: .rename) }
+        try c.encodeIfPresent(shared, forKey: .shared)
     }
+}
+
+// MARK: - Another Mac's session (Phase 381)
+
+/// `shared`: the level the owner of a project this Mac joined allowed this
+/// Mac (build/p381/SPEC.md D23), the contract's two words byte for byte
+/// (`SharedLevel` in src/shared/shared-projects.ts). Decoded strictly
+/// wherever it rides: a word this build does not know refuses the answer.
+enum SharedLevel: String, Sendable, Codable {
+    case read
+    case readWrite = "read-write"
 }
 
 // MARK: - End (Phase 317)
@@ -1131,16 +1155,22 @@ struct PocketSessionsAsked: Equatable, Sendable {
     let sort: SessionsSortBy
     let agent: String?
     let machine: String?
+    /// The joins were asked for (Phase 381, D3, D20): echoed only then, so
+    /// absent on every answer to a question without the word and on every
+    /// answer from a Mac older than 381.
+    var with: SessionsWith? = nil
 
-    /// Whether this is the question `query` asked, word for word.
+    /// Whether this is the question `query` asked, word for word, the joins'
+    /// word included (D20), so an answer to the plain question is never drawn
+    /// as the answer to the one that asked for the joins, or the reverse.
     func answers(_ query: SessionsQuery) -> Bool {
         show == query.show && group == query.group && sort == query.sort
-            && agent == query.agent && machine == query.machine
+            && agent == query.agent && machine == query.machine && with == query.with
     }
 }
 
 extension PocketSessionsAsked: Codable {
-    enum CodingKeys: String, CodingKey { case show, group, sort, agent, machine }
+    enum CodingKeys: String, CodingKey { case show, group, sort, agent, machine, with }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -1149,11 +1179,15 @@ extension PocketSessionsAsked: Codable {
         sort = try c.decode(SessionsSortBy.self, forKey: .sort)
         agent = try c.nullable(String.self, forKey: .agent)
         machine = try c.nullable(String.self, forKey: .machine)
+        // Phase 381 (D20): LENIENT absent, STRICT present. A word this build
+        // does not know refuses the whole answer, as every echoed word does.
+        with = try c.decodeIfPresent(SessionsWith.self, forKey: .with)
     }
 
     /// Written back as the door writes it: every key, a filter that is not
     /// set as `null`, so an answer written back reads again (Phase 349, the
-    /// integrator's reconcile beside the rows').
+    /// integrator's reconcile beside the rows'), and `with` only when it was
+    /// asked (Phase 381), never as `null`.
     func encode(to encoder: Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(show, forKey: .show)
@@ -1161,6 +1195,7 @@ extension PocketSessionsAsked: Codable {
         try c.encode(sort, forKey: .sort)
         try c.encode(agent, forKey: .agent)
         try c.encode(machine, forKey: .machine)
+        try c.encodeIfPresent(with, forKey: .with)
     }
 }
 
@@ -1191,13 +1226,17 @@ struct PocketSessionsRow: Equatable, Sendable, Identifiable {
     /// whose Allow waits, which is false. A `var` with a default so every row
     /// built field by field elsewhere keeps its shape.
     var rename: Bool = false
+    /// Another Mac's session in a project this Mac joined, at the level its
+    /// owner allowed (Phase 381, D8, D23), as a blocked row says it; absent on
+    /// this Mac's own. A `var` with a default, as `rename` is.
+    var shared: SharedLevel? = nil
 
     var id: String { sessionId }
 }
 
 extension PocketSessionsRow: Codable {
     enum CodingKeys: String, CodingKey {
-        case sessionId, name, machine, statusDot, statusTitle, ageText, waiting, question, end, rename
+        case sessionId, name, machine, statusDot, statusTitle, ageText, waiting, question, end, rename, shared
         case groupIndex = "group"
     }
 
@@ -1217,11 +1256,13 @@ extension PocketSessionsRow: Codable {
         // or null is no Rename, and a value that is not a Boolean refuses the
         // whole list.
         rename = try c.decodeIfPresent(Bool.self, forKey: .rename) ?? false
+        // Phase 381 (D23): read STRICTLY beside them.
+        shared = try c.decodeIfPresent(SharedLevel.self, forKey: .shared)
     }
 
     /// Written back as the door writes it: every field the contract always
-    /// sends, a nullable one as `null`, and `rename` only when the Mac offers
-    /// it (Phase 349).
+    /// sends, a nullable one as `null`, `rename` only when the Mac offers
+    /// it (Phase 349), and `shared` only when it is set (Phase 381).
     func encode(to encoder: Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(sessionId, forKey: .sessionId)
@@ -1235,6 +1276,7 @@ extension PocketSessionsRow: Codable {
         try c.encode(question, forKey: .question)
         try c.encode(end, forKey: .end)
         if rename { try c.encode(rename, forKey: .rename) }
+        try c.encodeIfPresent(shared, forKey: .shared)
     }
 }
 
@@ -1259,11 +1301,14 @@ struct PocketSessionsGroup: Equatable, Sendable, Identifiable {
     /// Main's: the project starts closed (under All, when none of its
     /// sessions is active).
     let collapsed: Bool
+    /// A project this Mac joined, at the level its owner allowed (Phase 381,
+    /// D7, D8): absent on this Mac's own. `machine` is then the owner's name.
+    var shared: SharedLevel? = nil
 }
 
 extension PocketSessionsGroup: Codable {
     enum CodingKeys: String, CodingKey {
-        case id, label, machine, folder, waiting, collapsed
+        case id, label, machine, folder, waiting, collapsed, shared
         case sessionCount = "count"
         case omittedRows = "omitted"
     }
@@ -1278,10 +1323,13 @@ extension PocketSessionsGroup: Codable {
         omittedRows = try c.doorNumber(forKey: .omittedRows)
         waiting = try c.decode(Bool.self, forKey: .waiting)
         collapsed = try c.decode(Bool.self, forKey: .collapsed)
+        // Phase 381 (D23): read STRICTLY, as the rows' is.
+        shared = try c.decodeIfPresent(SharedLevel.self, forKey: .shared)
     }
 
     /// Written back as the door writes it: every key, a machine or folder
-    /// main did not name as `null` (Phase 349, the integrator's reconcile).
+    /// main did not name as `null` (Phase 349, the integrator's reconcile),
+    /// and `shared` only when it is set (Phase 381).
     func encode(to encoder: Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(id, forKey: .id)
@@ -1292,6 +1340,7 @@ extension PocketSessionsGroup: Codable {
         try c.encode(omittedRows, forKey: .omittedRows)
         try c.encode(waiting, forKey: .waiting)
         try c.encode(collapsed, forKey: .collapsed)
+        try c.encodeIfPresent(shared, forKey: .shared)
     }
 }
 

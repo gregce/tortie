@@ -745,6 +745,35 @@
  * every refusal (the planted resolve, the precheck, the shadow refusal, the
  * scan's verdict) is no run, exit 2, as this header says, where it exited 1.
  *
+ * PHASE 381, THE `shared` GROUP (build/p381/SPEC.md §10.2, `P316_ARMS=shared`,
+ * in the default list, the 18.3 floor with it): a project the Mac JOINED, on
+ * the phone. No Mac is driven: build/p316/hostile-door.mjs's two joined project
+ * arms (P381_ARMS) answer the word `with=shared` as a Mac of Phase 381 does,
+ * every event saying what the phone SENT (`sharedWord`), and HEAD's UI test's
+ * six shared steps (the ios builder's) read what the app drew:
+ *   SR1 to SR6, 26.3 and 18.3, one drive each over `shared-honest`: Sessions
+ *       draws each joined group under its From badge with the level's chip
+ *       (`read`, `read and write`, Copy.swift's own words) and none on this
+ *       Mac's own (SR1); the Read row opens on its Terminal with the chip and
+ *       the Mac's Read only line, and a tap raises no keyboard (SR2); its ⋯
+ *       holds Catch Me Up alone and its long press no Rename, End or Remove
+ *       (SR3); the Read and write row takes `ab`, read off the door's own
+ *       keys bodies on that row and none on another (SR4; the phone's sender
+ *       may send it as one body or two, and the count is printed); under
+ *       Select the joined rows draw no circle and are never ticked, this Mac's
+ *       own is, and End's confirmation, read and CANCELLED, names neither
+ *       (SR5); Needs input holds the joined waiting row with its chip (SR6)
+ *   SR7 26.3 over `shared-older`: the word refused 404, the list drawn by ONE
+ *       more ask without it (never the older-Mac face, no chip), then the door
+ *       told the Mac updated (`sessions-honest` on its stdin, at the drive's
+ *       `sessions-pull-ready`) and a pull asks with the word again and draws
+ *       both joined groups with no relaunch (never latched)
+ *   SRP 26.3, with P381_PARENT_IOS (ada77a9a's ios/, build 13) built here and
+ *       driven by ITS OWN UI test over `shared-honest`: no word sent on any
+ *       read, no chip, and its list the door's plain answer
+ * Nothing in the group ends, renames or removes a session, and no Mac or
+ * agent runs.
+ *
  * PHASE 337, THE `screen` GROUP (build/p337/SPEC.md §7.8, `P316_ARMS=screen`):
  * a session's own screen read and typed into from the phone, with every key
  * and no Face ID (his rulings 1 and 3), and End at the top right. The sessions
@@ -1224,7 +1253,9 @@
  * (exit 2) when the checkout has no build.
  *
  *   npm run -s probe:p316
- *   P316_ARMS=order,floor,deny,hostile,end,reply,screen,pages,sessions,setup,sample,start,remove,paste,rename    which arms (default all; `order` holds N11 and N0 to N8; `end` is Phase 317's, `reply` Phase 318's, `screen` Phase 337's, `pages` Phase 350's, `sessions` Phase 316.7's, `setup` Phase 333.1's, `sample` Phase 333.3's, `start` Phase 346's, `remove` and `paste` Phase 348's, `rename` Phase 349's)
+ *   P316_ARMS=order,floor,deny,hostile,end,reply,screen,pages,sessions,setup,sample,start,remove,paste,rename,shared    which arms (default all; `order` holds N11 and N0 to N8; `end` is Phase 317's, `reply` Phase 318's, `screen` Phase 337's, `pages` Phase 350's, `sessions` Phase 316.7's, `setup` Phase 333.1's, `sample` Phase 333.3's, `start` Phase 346's, `remove` and `paste` Phase 348's, `rename` Phase 349's, `shared` Phase 381's)
+ *   P381_PARENT_IOS=<dir>                 Phase 381's SRP: the directory holding ada77a9a's ios/ (build 13),
+ *                                         built here and driven by its own UI test; SRP reads UNREADABLE without it
  *   P350_PARENT_IOS=<dir>                 Phase 350's PG6: the directory holding c60c2a48's ios/, copied into
  *                                         the run's scratch with this checkout's UI test; P316_PARENT_IOS is
  *                                         read when it is unset
@@ -1308,7 +1339,7 @@ import { DEFAULT_SCENARIO, endStandinProcesses, makeStandin, preflightStandin, w
 import { NAME_SERVERS_VAR, loopbackOnlyServers, makeDnsStandin, nameQuestionsSelfTest, nameQuestionsVerdict } from '../p332/dns-standin.mjs';
 import { manifestSessions, plantedResolve, within } from '../scratch-login.mjs';
 import { AGENTS_LIST_EXPR, hiddenAgentsBesides, hiddenAgentsPrecheck, hiddenAgentsScanVerdict, standInsOnlyVerdict, writeHiddenAgents } from '../hidden-agents.mjs';
-import { HOSTILE_ARMS, HOSTILE_NAME, HOSTILE_PUBLIC_PORT, P348_ARMS, P349_ARMS, P350_ARMS, PAGES_ARMS, PASTE_ARMS, PASTE_FLAG_ARMS, PASTE_UNKNOWN_SENTENCE, REMOVE_ARMS, REMOVE_UNKNOWN_SENTENCE, RENAME_ARMS, RENAME_UNKNOWN_SENTENCE, REPLY_ARMS, SCREEN_ARMS, SCROLLBACK_ARMS, START_ARMS, START_FAR, START_UNKNOWN_SENTENCE, UNKNOWN_STATUS_TITLE, hostileDoorArgv, markdownFixtures } from './hostile-door.mjs';
+import { HOSTILE_ARMS, HOSTILE_NAME, HOSTILE_PUBLIC_PORT, P348_ARMS, P349_ARMS, P350_ARMS, P381_ARMS, SHARED_ARMS, SHARED_FROM_READ, SHARED_IDS, SHARED_READ_ID, SHARED_RW_ID, SHARED_WAIT_ID, PAGES_ARMS, PASTE_ARMS, PASTE_FLAG_ARMS, PASTE_UNKNOWN_SENTENCE, REMOVE_ARMS, REMOVE_UNKNOWN_SENTENCE, RENAME_ARMS, RENAME_UNKNOWN_SENTENCE, REPLY_ARMS, SCREEN_ARMS, SCROLLBACK_ARMS, START_ARMS, START_FAR, START_UNKNOWN_SENTENCE, UNKNOWN_STATUS_TITLE, hostileDoorArgv, markdownFixtures } from './hostile-door.mjs';
 // Phase 350: the stand-in's own readers, so a grade and the stand-in read one spelling of its log, its view and its page.
 import { pageOf as p350PageOf, readLog as p350ReadLog, viewTopOf as p350ViewTopOf } from '../p350/stand-in.mjs';
 // Phase 346: NP10's one loopback port for two Macs, by each connection's server name.
@@ -1350,7 +1381,8 @@ const PROJECT = join(ROOT, 'ios', 'Tortie.xcodeproj');
 // `start` is Phase 346's (build/p346/SPEC.md §6.2): NP1 to NP11 and NPH, NP1, NP3 and NP5 on the floor too; since Phase 348 NB and NP12's tap grid on both runtimes and an iPhone SE.
 // `remove` and `paste` are Phase 348's (build/p348/SPEC.md §8.2): RV1 to RV6 and RVH; PA1 to PA8 and PAH; RV1, PA1 and PA8 on the floor too.
 // `rename` is Phase 349's (build/p349/SPEC.md §8.2): RM1 to RM10, RMP and RMH; RM1 and RM3 on the floor too.
-const ARMS = new Set(((process.env['P316_ARMS'] ?? '').trim() || 'order,floor,deny,hostile,end,reply,screen,pages,sessions,setup,sample,start,remove,paste,rename').split(',').map((s) => s.trim()));
+// `shared` is Phase 381's (build/p381/SPEC.md §10.2): SR1 to SR6 on 26.3 and the floor, SR7 and SRP on 26.3.
+const ARMS = new Set(((process.env['P316_ARMS'] ?? '').trim() || 'order,floor,deny,hostile,end,reply,screen,pages,sessions,setup,sample,start,remove,paste,rename,shared').split(',').map((s) => s.trim()));
 if (ARMS.has('ats')) {
   // The ATS arm left with TailscaleKit (Phase 330): the phone has no tailnet
   // and no ATS exception, so there is nothing for it to prove.
@@ -1362,7 +1394,7 @@ if (ARMS.has('ats')) {
 // Phase 333.1: the setup group's SE8 is the floor's.
 // Phase 333.3: the sample group's SB is the floor's.
 const runtimes =
-  ARMS.has('floor') || ARMS.has('end') || ARMS.has('reply') || ARMS.has('screen') || ARMS.has('sessions') || ARMS.has('hostile') || ARMS.has('setup') || ARMS.has('sample') || ARMS.has('start') || ARMS.has('remove') || ARMS.has('paste') || ARMS.has('rename')
+  ARMS.has('floor') || ARMS.has('end') || ARMS.has('reply') || ARMS.has('screen') || ARMS.has('sessions') || ARMS.has('hostile') || ARMS.has('setup') || ARMS.has('sample') || ARMS.has('start') || ARMS.has('remove') || ARMS.has('paste') || ARMS.has('rename') || ARMS.has('shared')
     ? [RUNTIME_CURRENT, RUNTIME_FLOOR]
     : [RUNTIME_CURRENT];
 
@@ -1485,6 +1517,8 @@ const PARENT_IOS_348 = (process.env['P348_PARENT_IOS'] ?? '').trim();
  * (`P348_PARENT_IOS`) both; either missing reads UNREADABLE.
  */
 const PARENT_IOS_349 = (process.env['P349_PARENT_IOS'] ?? '').trim();
+/** Phase 381's SRP: the directory holding ada77a9a's ios/ (phone build 13), built here and driven by its own UI test. */
+const PARENT_IOS_381 = (process.env['P381_PARENT_IOS'] ?? '').trim();
 /** Phase 337's PSP: a checkout of `aebb4ce9` whose ios/ is the parent's app, or empty. */
 const PARENT_IOS_337 = (process.env['P337_PARENT_IOS'] ?? '').trim();
 /**
@@ -13801,6 +13835,249 @@ function renameSelfTest() {
   return runSelfTestCases(cases);
 }
 
+// ---------------------------------------------------------------------------
+// PHASE 381: a project the Mac joined, on the phone (build/p381/SPEC.md §10.2).
+// The `shared` group's graders, pure over readings, each proved both ways by
+// sharedSelfTest below. The words are Copy.swift's own (never typed here
+// twice); the hostile door's ids and Froms are its own exports.
+// ---------------------------------------------------------------------------
+
+/** The level's two words and the Read line, from Copy.swift. */
+const SHARED_WORDS = Object.freeze({
+  read: copyOf('sharedRead'),
+  readWrite: copyOf('sharedReadWrite'),
+  readOnlyLead: copyOf('sharedReadOnlyLead'),
+  readOnlyTail: copyOf('sharedReadOnlyTail')
+});
+/** D24's chip word for a level the door marked, as the phone draws it. */
+const chipWordOf = (level) => (level === 'read' ? SHARED_WORDS.read : level === 'read-write' ? SHARED_WORDS.readWrite : null);
+/** D24's Terminal line at Read: Copy.sharedReadOnly(from), composed here from Copy.swift's two halves. */
+const sharedReadOnlyOf = (from) => (SHARED_WORDS.readOnlyLead === null || SHARED_WORDS.readOnlyTail === null ? null : `${SHARED_WORDS.readOnlyLead}${from}${SHARED_WORDS.readOnlyTail}`);
+/** The shared steps' own identifiers (ios/Tortie/Screens/Identifiers.swift's `sharedChip`). */
+const SHARED_CHIP = (owner) => `shared-chip-${owner}`;
+/** The door's sessions and blocked reads, in the order it served them: `{ route, word, status, olderMac, at }`. */
+const sharedReadsOf = (events) => events.filter((e) => e.kind === 'request' && (e.route === 'GET /v1/sessions' || e.route === 'GET /v1/blocked')).map((e) => ({ route: e.route, word: e.sharedWord ?? null, status: e.status, olderMac: e.olderMac === true, at: e.at ?? 0, groups: e.sharedGroups ?? null, ids: e.sessions?.ids ?? null }));
+/** The keys bodies the door read on shared ids: `[{ sessionId, typed, level }]`. */
+const sharedKeysOf = (events) => events.filter((e) => e.kind === 'request' && e.route === 'POST /v1/keys' && typeof e.typed === 'string').map((e) => ({ sessionId: e.sessionId, typed: e.typed, level: e.sharedLevel ?? null }));
+/** The groups the door marked in the last answer to the word: `[{ id, level }]`. */
+const sharedGroupsOf = (events) => sharedReadsOf(events).filter((x) => x.route === 'GET /v1/sessions' && x.word === 'asked' && x.status === 200 && Array.isArray(x.groups)).at(-1)?.groups ?? null;
+
+/** SR1: Sessions draws each joined group under its From badge with its level's chip, and no chip on this Mac's own. */
+export function gradeSr1(r) {
+  const unreadable = [];
+  if (r.dump === null || r.dump === undefined) unreadable.push('the shared-list walk printed nothing');
+  else if (r.dump.complete !== true) unreadable.push('the shared-list walk did not reach the end of the list');
+  if (!Array.isArray(r.groups) || r.groups.length !== 2) unreadable.push(`the door marked ${J(r.groups ?? null)} groups, not the two it serves, so what the phone should draw is not known`);
+  if (unreadable.length > 0) return decide([], unreadable, '');
+  const problems = [];
+  for (const g of r.groups) {
+    const chip = el(r.dump, SHARED_CHIP(`group-${g.id}`));
+    if (el(r.dump, `group-${g.id}`) === null) problems.push(`the joined group ${g.id} is not drawn`);
+    if (chip === null) problems.push(`the joined group ${g.id} draws no chip`);
+    else if (chip.label !== chipWordOf(g.level)) problems.push(`the joined group ${g.id}'s chip says ${J(chip.label)}, not ${J(chipWordOf(g.level))}`);
+  }
+  const chips = (r.dump.elements ?? []).filter((x) => String(x.id).startsWith(SHARED_CHIP('group-')));
+  if (chips.length !== r.groups.length) problems.push(`${String(chips.length)} group chip(s) drawn for ${String(r.groups.length)} joined group(s): this Mac's own groups carry one`);
+  for (const id of r.ids ?? []) if (el(r.dump, `row-${id}`) === null) problems.push(`the joined row ${id} is not drawn`);
+  return decide(problems, [], `both joined groups drawn, ${r.groups.map((g) => `${g.id} "${chipWordOf(g.level)}"`).join(' and ')}, every joined row under them, and no chip on this Mac's own`);
+}
+
+/** SR2: the Read row opens on its Terminal with the chip `read`, the Mac's Read only line, and a tap raises no keyboard. */
+export function gradeSr2(r) {
+  if (r.open === null || r.open === undefined || r.line === null || r.line === undefined) return verdict(null, 'the shared-open or shared-read-line step printed nothing');
+  const problems = [];
+  if (r.open.chip?.label !== SHARED_WORDS.read) problems.push(`the page's chip says ${J(r.open.chip?.label ?? null)}, not ${J(SHARED_WORDS.read)}`);
+  if (!String(r.open.machine ?? '').includes(r.from)) problems.push(`the page's badge says ${J(r.open.machine ?? null)}, not ${J(r.from)}`);
+  if (r.line.line !== sharedReadOnlyOf(r.from)) problems.push(`the Terminal's line says ${J(r.line.line ?? null)}, not ${J(sharedReadOnlyOf(r.from))}`);
+  if (r.line.keyboard !== false) problems.push('a tap on the Terminal raised a keyboard at Read');
+  if (r.line.auth === true) problems.push('an owner check came up');
+  return decide(problems, [], `the chip "${SHARED_WORDS.read}", the badge ${r.from}, the line "${String(r.line.line)}" and no keyboard after a tap`);
+}
+
+/** SR3: the Read row's ⋯ holds Catch Me Up alone, and its long press offers no Rename, End or Remove. */
+export function gradeSr3(r) {
+  if (r.menu === null || r.menu === undefined || r.held === null || r.held === undefined) return verdict(null, 'the shared-menu or row-menu-read step printed nothing');
+  if (r.held.found === false) return verdict(null, `the row ${String(r.held.id)} was not found to hold`);
+  const problems = [];
+  if (r.menu.opened !== true) problems.push('the ⋯ did not open');
+  else {
+    if (r.menu.catchUp === null || r.menu.catchUp === undefined) problems.push('the ⋯ holds no Catch Me Up');
+    if (r.menu.end !== null && r.menu.end !== undefined) problems.push(`the ⋯ holds ${J(r.menu.end)}`);
+    if (r.menu.rename !== null && r.menu.rename !== undefined) problems.push(`the ⋯ holds ${J(r.menu.rename)}`);
+  }
+  const forbidden = [RENAME_WORDS.rename, MENU_WORDS.endSession, P348_WORDS.remove];
+  const items = heldItems(r.held);
+  if (items.some((x) => forbidden.includes(x))) problems.push(`the row's long press offers ${J(items)}`);
+  return decide(problems, [], `the ⋯ holds Catch Me Up alone and the row's long press offers ${J(items)}`);
+}
+
+/** SR4: the Read and write row takes `ab`, every keys body on that row and none on another, with no owner check. */
+export function gradeSr4(r) {
+  if (r.ready === null || r.ready === undefined || r.keys === null || r.keys === undefined) return verdict(null, 'the shared-keys step printed nothing');
+  if (!Array.isArray(r.posts)) return verdict(null, "the door's keys bodies were not read");
+  const problems = [];
+  if (r.ready.keyboard !== true) problems.push('a tap on the Read and write Terminal raised no keyboard');
+  const own = r.posts.filter((p) => p.sessionId === r.id);
+  const elsewhere = r.posts.filter((p) => p.sessionId !== r.id);
+  if (own.map((p) => p.typed).join('') !== r.text) problems.push(`the door read ${J(own.map((p) => p.typed))} on the row, not ${J(r.text)}`);
+  if (elsewhere.length > 0) problems.push(`keys bodies reached other shared rows: ${J(elsewhere)}`);
+  if (r.keys.auth === true) problems.push('an owner check came up');
+  return decide(problems, [], `${J(r.text)} in ${String(own.length)} keys bod(y/ies) on the row and none elsewhere`);
+}
+
+/** SR5: under Select a shared row draws no circle and is never ticked; this Mac's own row is; the confirmation never names a shared row. */
+export function gradeSr5(r) {
+  const s = r.select;
+  if (s === null || s === undefined || s.select !== true) return verdict(null, 'Select was not drawn on Sessions');
+  if (s.endEnabled !== true) return verdict(null, "End was not pressable with this Mac's own row ticked, so its confirmation was not read");
+  const problems = [];
+  for (const id of r.shared ?? []) {
+    const m = s.marks?.[id];
+    if (m?.found !== true) problems.push(`the joined row ${id} was not found under Select`);
+    else if (m.circle === true || m.ticked === true) problems.push(`the joined row ${id} drew a circle or was ticked`);
+  }
+  const own = s.marks?.[r.own];
+  if (own?.circle !== true || own?.ticked !== true) problems.push(`this Mac's own row ${String(r.own)} was not ticked (${J(own ?? null)})`);
+  const text = J(s.dialogPressed ?? null).toLowerCase();
+  for (const name of r.names ?? []) if (text.includes(String(name).toLowerCase())) problems.push(`the confirmation names the joined row ${name}`);
+  if (text.includes('already ended')) problems.push('the confirmation calls a row already ended');
+  return decide(problems, [], `the joined rows ${J(r.shared)} not selectable, this Mac's own ticked, the confirmation naming neither joined row`);
+}
+
+/** SR6: Needs input holds the joined waiting row with its chip. */
+export function gradeSr6(r) {
+  if (r.needs === null || r.needs === undefined) return verdict(null, 'the shared-list:needs step printed nothing');
+  const problems = [];
+  if (el(r.needs, `needs-row-${r.id}`) === null) problems.push(`the joined waiting row ${r.id} is not in Needs input`);
+  const chip = el(r.needs, SHARED_CHIP(`needs-row-${r.id}`));
+  if (chip === null) problems.push('the joined waiting row draws no chip');
+  else if (chip.label !== SHARED_WORDS.read) problems.push(`its chip says ${J(chip.label)}, not ${J(SHARED_WORDS.read)}`);
+  return decide(problems, [], `the joined waiting row in Needs input with the chip "${SHARED_WORDS.read}"`);
+}
+
+/**
+ * SR7: a 0.123.0 Mac refuses the word: the phone asks once more without it and draws the list (never the older-Mac
+ * face, no chip); the door told the Mac updated, a pull asks with the word again and draws the joined groups.
+ */
+export function gradeSr7(r) {
+  if (r.released !== true) return verdict(null, 'the door was never told the Mac updated');
+  if (r.first === null || r.first === undefined || r.second === null || r.second === undefined) return verdict(null, 'a shared-list walk printed nothing');
+  const problems = [];
+  const before = (r.reads ?? []).filter((x) => x.route === 'GET /v1/sessions' && x.at <= r.releasedAt);
+  const after = (r.reads ?? []).filter((x) => x.route === 'GET /v1/sessions' && x.at > r.releasedAt);
+  if (!before.some((x) => x.word === 'asked' && x.status === 404)) problems.push('the phone never asked a 0.123.0 Mac with the word');
+  const refusedAt = before.findIndex((x) => x.word === 'asked' && x.status === 404);
+  if (refusedAt === -1 || !before.slice(refusedAt + 1).some((x) => x.word === 'absent' && x.status === 200)) problems.push('the phone did not ask once more without the word after the refusal');
+  if (rowIdsOf(r.first.elements ?? []).length === 0) problems.push('the list was not drawn before the update (the older-Mac face, or nothing)');
+  if ((r.first.elements ?? []).some((x) => String(x.id).startsWith('shared-chip-'))) problems.push('a chip was drawn before the update');
+  if (!after.some((x) => x.word === 'asked' && x.status === 200)) problems.push('the pull after the update did not ask with the word again (latched)');
+  if ((r.second.elements ?? []).filter((x) => String(x.id).startsWith(SHARED_CHIP('group-'))).length !== 2) problems.push('the joined groups were not drawn after the pull');
+  return decide(problems, [], `refused ${String(before.filter((x) => x.word === 'asked').length)}, asked again without the word, the list drawn with no chip; after the update the word asked again and both joined groups drawn`);
+}
+
+/** SRP: build 13 over a door that answers the word sends no word, draws no chip, and lists the door's plain answer. */
+export function gradeSrp(r) {
+  if (r.dump === null || r.dump === undefined) return verdict(null, "build 13's sessions-dump printed nothing");
+  const sessionsReads = (r.reads ?? []).filter((x) => x.route === 'GET /v1/sessions');
+  if (sessionsReads.length === 0 || !Array.isArray(r.plainIds)) return verdict(null, "the door served build 13 no /v1/sessions read, so what it sent is not known");
+  const problems = [];
+  if ((r.reads ?? []).some((x) => x.word !== 'absent')) problems.push(`build 13 sent the word: ${J((r.reads ?? []).filter((x) => x.word !== 'absent').map((x) => `${x.route} ${String(x.word)}`))}`);
+  if ((r.dump.elements ?? []).some((x) => String(x.id).startsWith('shared-chip-'))) problems.push('build 13 drew a chip');
+  const rows = rowIdsOf(r.dump.elements ?? []);
+  if (rows.some((id) => id.startsWith('share:'))) problems.push('build 13 drew a joined row');
+  if (J([...rows].sort()) !== J([...r.plainIds].sort())) problems.push(`build 13 drew ${J(rows)}, not the door's plain answer ${J(r.plainIds)}`);
+  return decide(problems, [], `no word in ${String((r.reads ?? []).length)} read(s), no chip, the plain answer's ${String(rows.length)} row(s)`);
+}
+
+function sharedSelfTest() {
+  const cases = [];
+  const add = (what, grader, input, want) => cases.push({ what, got: () => grader(input).ok, want });
+  const edit = (base, fn) => {
+    const copy = structuredClone(base);
+    fn(copy);
+    return copy;
+  };
+  const R = 'share:0316031603160316:p316-read-1';
+  const W = 'share:0316031603160317:p316-write-1';
+  const WAIT = 'share:0316031603160316:p316-wait-1';
+  const OWN = 'own-1';
+  const groups = [{ id: 'gR', level: 'read' }, { id: 'gW', level: 'read-write' }];
+  const dump = { step: 'shared-list', tag: 'shared', complete: true, elements: [{ id: 'group-gOwn', label: 'tortie' }, { id: `row-${OWN}`, label: 'talk' }, { id: 'group-gR', label: 'p316-shared, p316-friend' }, { id: 'shared-chip-group-gR', label: SHARED_WORDS.read }, { id: `row-${R}`, label: 'p316-read' }, { id: `row-${WAIT}`, label: 'p316-wait' }, { id: 'group-gW', label: 'p316-pair, p316-pal' }, { id: 'shared-chip-group-gW', label: SHARED_WORDS.readWrite }, { id: `row-${W}`, label: 'p316-write' }] };
+  const sr1 = { dump, groups, ids: [R, WAIT, W] };
+  add('SR1 passes both joined groups chipped', gradeSr1, sr1, true);
+  add('SR1 is red on a chip saying the other level', gradeSr1, edit(sr1, (r) => void (r.dump.elements.find((x) => x.id === 'shared-chip-group-gR').label = SHARED_WORDS.readWrite)), false);
+  add('SR1 is red on a joined group with no chip', gradeSr1, edit(sr1, (r) => void (r.dump.elements = r.dump.elements.filter((x) => x.id !== 'shared-chip-group-gW'))), false);
+  add("SR1 is red on a chip on this Mac's own group", gradeSr1, edit(sr1, (r) => void r.dump.elements.push({ id: 'shared-chip-group-gOwn', label: SHARED_WORDS.read })), false);
+  add('SR1 is red on a joined row not drawn', gradeSr1, edit(sr1, (r) => void (r.dump.elements = r.dump.elements.filter((x) => x.id !== `row-${W}`))), false);
+  add('SR1 is red on a joined group not drawn', gradeSr1, edit(sr1, (r) => void (r.dump.elements = r.dump.elements.filter((x) => x.id !== 'group-gR'))), false);
+  add('SR1 is UNREADABLE on a walk that did not finish', gradeSr1, edit(sr1, (r) => void (r.dump.complete = false)), null);
+  add('SR1 is UNREADABLE when the door marked no group', gradeSr1, edit(sr1, (r) => void (r.groups = null)), null);
+  const sr2 = { open: { step: 'shared-open', id: R, face: 'terminal', machine: 'p316-friend', chip: { label: SHARED_WORDS.read }, line: sharedReadOnlyOf('p316-friend') }, line: { step: 'shared-read-line', line: sharedReadOnlyOf('p316-friend'), lineAfterTap: sharedReadOnlyOf('p316-friend'), keyboard: false, auth: false }, from: 'p316-friend' };
+  add('SR2 passes the Read Terminal', gradeSr2, sr2, true);
+  add('SR2 is red on the chip read and write', gradeSr2, edit(sr2, (r) => void (r.open.chip.label = SHARED_WORDS.readWrite)), false);
+  add("SR2 is red on build 13's cannot-type line", gradeSr2, edit(sr2, (r) => void (r.line.line = 'You cannot type here.')), false);
+  add('SR2 is red on a keyboard after a tap', gradeSr2, edit(sr2, (r) => void (r.line.keyboard = true)), false);
+  add('SR2 is red on another badge', gradeSr2, edit(sr2, (r) => void (r.open.machine = 'Mac')), false);
+  add('SR2 is red on an owner check', gradeSr2, edit(sr2, (r) => void (r.line.auth = true)), false);
+  add('SR2 is UNREADABLE with no line read', gradeSr2, edit(sr2, (r) => void (r.line = null)), null);
+  const sr3 = { menu: { step: 'shared-menu', found: true, opened: true, catchUp: MENU_WORDS.catchMeUp, end: null, rename: null }, held: { step: 'row-menu-read', id: R, found: true, items: [] } };
+  add('SR3 passes Catch Me Up alone', gradeSr3, sr3, true);
+  add('SR3 is red on End in the ⋯', gradeSr3, edit(sr3, (r) => void (r.menu.end = MENU_WORDS.endSession)), false);
+  add('SR3 is red on Rename in the ⋯', gradeSr3, edit(sr3, (r) => void (r.menu.rename = RENAME_WORDS.rename)), false);
+  add('SR3 is red on Rename on the long press', gradeSr3, edit(sr3, (r) => void (r.held.items = [{ label: RENAME_WORDS.rename }])), false);
+  add('SR3 is red on no Catch Me Up', gradeSr3, edit(sr3, (r) => void (r.menu.catchUp = null)), false);
+  add('SR3 is red on a ⋯ that did not open', gradeSr3, edit(sr3, (r) => void (r.menu.opened = false)), false);
+  add('SR3 is UNREADABLE with no hold read', gradeSr3, edit(sr3, (r) => void (r.held = null)), null);
+  const sr4 = { id: W, text: 'ab', ready: { step: 'shared-keys-ready', keyboard: true }, keys: { step: 'shared-keys', typed: 2, keyboard: true, auth: false }, posts: [{ sessionId: W, typed: 'a', level: 'read-write' }, { sessionId: W, typed: 'b', level: 'read-write' }] };
+  add('SR4 passes ab on the row in two bodies', gradeSr4, sr4, true);
+  add('SR4 passes ab on the row in one body', gradeSr4, edit(sr4, (r) => void (r.posts = [{ sessionId: W, typed: 'ab', level: 'read-write' }])), true);
+  add('SR4 is red on a lost key', gradeSr4, edit(sr4, (r) => void r.posts.pop()), false);
+  add('SR4 is red on a body on the Read row', gradeSr4, edit(sr4, (r) => void r.posts.push({ sessionId: R, typed: 'x', level: 'read' })), false);
+  add('SR4 is red on no keyboard', gradeSr4, edit(sr4, (r) => void (r.ready.keyboard = false)), false);
+  add('SR4 is red on an owner check', gradeSr4, edit(sr4, (r) => void (r.keys.auth = true)), false);
+  add("SR4 is UNREADABLE with the door's bodies unread", gradeSr4, edit(sr4, (r) => void (r.posts = null)), null);
+  const sr5 = { shared: [R, W], own: OWN, names: ['p316-read', 'p316-write'], select: { step: 'shared-select', select: true, marks: { [R]: { found: true, circle: false, ticked: false }, [W]: { found: true, circle: false, ticked: false }, [OWN]: { found: true, circle: true, ticked: true } }, count: '1 selected', endEnabled: true, dialogPressed: { title: 'End 1 session?', message: 'talk' } } };
+  add('SR5 passes the joined rows unselectable', gradeSr5, sr5, true);
+  add('SR5 is red on a joined row ticked', gradeSr5, edit(sr5, (r) => void (r.select.marks[R] = { found: true, circle: true, ticked: true })), false);
+  add('SR5 is red on a joined row with a circle', gradeSr5, edit(sr5, (r) => void (r.select.marks[W].circle = true)), false);
+  add("SR5 is red on this Mac's own row not ticked", gradeSr5, edit(sr5, (r) => void (r.select.marks[OWN].ticked = false)), false);
+  add('SR5 is red on a confirmation naming a joined row', gradeSr5, edit(sr5, (r) => void (r.select.dialogPressed.message = 'talk, p316-read')), false);
+  add('SR5 is red on already ended', gradeSr5, edit(sr5, (r) => void (r.select.dialogPressed.message = 'talk. 2 already ended.')), false);
+  add('SR5 is UNREADABLE with no Select', gradeSr5, edit(sr5, (r) => void (r.select.select = false)), null);
+  add('SR5 is UNREADABLE with End never pressable', gradeSr5, edit(sr5, (r) => void (r.select.endEnabled = false)), null);
+  const sr6 = { id: WAIT, needs: { step: 'shared-list', tag: 'needs', elements: [{ id: `needs-row-${WAIT}`, label: 'p316-wait' }, { id: `shared-chip-needs-row-${WAIT}`, label: SHARED_WORDS.read }] } };
+  add('SR6 passes the joined waiting row chipped', gradeSr6, sr6, true);
+  add('SR6 is red on no row', gradeSr6, edit(sr6, (r) => void r.needs.elements.shift()), false);
+  add('SR6 is red on no chip', gradeSr6, edit(sr6, (r) => void r.needs.elements.pop()), false);
+  add('SR6 is red on the chip read and write', gradeSr6, edit(sr6, (r) => void (r.needs.elements[1].label = SHARED_WORDS.readWrite)), false);
+  add('SR6 is UNREADABLE with nothing read', gradeSr6, edit(sr6, (r) => void (r.needs = null)), null);
+  const first = { step: 'shared-list', tag: 'shared', complete: true, elements: [{ id: `row-${OWN}`, label: 'talk' }] };
+  const sr7 = { released: true, releasedAt: 100, first, second: dump, reads: [{ route: 'GET /v1/blocked', word: 'absent', status: 200, at: 10 }, { route: 'GET /v1/sessions', word: 'asked', status: 404, at: 20 }, { route: 'GET /v1/sessions', word: 'absent', status: 200, at: 21 }, { route: 'GET /v1/sessions', word: 'asked', status: 200, at: 120 }] };
+  add('SR7 passes the retry and the pull', gradeSr7, sr7, true);
+  add('SR7 is red on no retry without the word (the older-Mac face)', gradeSr7, edit(sr7, (r) => void r.reads.splice(2, 1)), false);
+  add('SR7 is red on a word never sent', gradeSr7, edit(sr7, (r) => void (r.reads[1].word = 'absent')), false);
+  add('SR7 is red on a latched refusal', gradeSr7, edit(sr7, (r) => void (r.reads[3].word = 'absent')), false);
+  add('SR7 is red on no list before the update', gradeSr7, edit(sr7, (r) => void (r.first.elements = [])), false);
+  add('SR7 is red on no joined groups after the pull', gradeSr7, edit(sr7, (r) => void (r.second = first)), false);
+  add('SR7 is UNREADABLE when the door was never told', gradeSr7, edit(sr7, (r) => void (r.released = false)), null);
+  const srp = { dump: { step: 'sessions-dump', tag: 'srp', complete: true, elements: [{ id: `row-${OWN}`, label: 'talk' }] }, reads: [{ route: 'GET /v1/blocked', word: 'absent', status: 200 }, { route: 'GET /v1/sessions', word: 'absent', status: 200 }], plainIds: [OWN] };
+  add('SRP passes build 13 with no word', gradeSrp, srp, true);
+  add('SRP is red on a word sent', gradeSrp, edit(srp, (r) => void (r.reads[1].word = 'asked')), false);
+  add('SRP is red on a chip', gradeSrp, edit(srp, (r) => void r.dump.elements.push({ id: 'shared-chip-group-gR', label: 'read' })), false);
+  add('SRP is red on a joined row', gradeSrp, edit(srp, (r) => void r.dump.elements.push({ id: `row-${R}`, label: 'p316-read' })), false);
+  add('SRP is red on another list', gradeSrp, edit(srp, (r) => void (r.plainIds = [OWN, 'own-2'])), false);
+  add('SRP is UNREADABLE with no sessions read', gradeSrp, edit(srp, (r) => void (r.reads = [r.reads[0]])), null);
+  add("the level's words are Copy.swift's", () => ({ ok: SHARED_WORDS.read === 'read' && SHARED_WORDS.readWrite === 'read and write' && sharedReadOnlyOf('mac') === 'Read only. mac has not let this Mac write.' }), null, true);
+  let bad = 0;
+  for (const c of cases) {
+    const got = c.got();
+    const ok = got === c.want;
+    if (!ok) bad += 1;
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${c.what}: ${got === true ? 'green' : got === false ? 'red' : got === null ? 'UNREADABLE' : String(got)}`);
+  }
+  return { bad, total: cases.length };
+}
+
 function selfTest() {
   const reads = [
     {
@@ -13976,7 +14253,16 @@ function selfTest() {
       ? `${TAG} Phase 349 self-test PASS: ${String(renames.total)} cases (RM1 to RM10, RMP and RMH, the ⋯'s three items in E1, PS10, PM1 and RV1, this file's D7 and the shadow refusal) graded as they must be.`
       : `${TAG} Phase 349 self-test FAIL: ${String(renames.bad)} of ${String(renames.total)} case(s) graded wrongly.`
   );
-  process.exit(bad === 0 && alerts.bad === 0 && tabs.bad === 0 && ends.bad === 0 && replies.bad === 0 && starts.bad === 0 && screens.bad === 0 && sessionsCases.bad === 0 && setupCases.bad === 0 && sampleCases.bad === 0 && recordedCases.bad === 0 && fill.bad === 0 && polish.bad === 0 && renames.bad === 0 && pagesCases.bad === 0 ? 0 : 1);
+  // Phase 381: a project the Mac joined (SR1 to SR7 and SRP), and the hostile door's two arms named.
+  const shared = sharedSelfTest();
+  const sharedNames = J(SHARED_ARMS) === J(['shared-honest', 'shared-older']) && SHARED_ARMS.every((a) => P381_ARMS[a] !== undefined && HOSTILE_ARMS[a] === undefined) && SHARED_IDS.includes(SHARED_READ_ID) && SHARED_IDS.includes(SHARED_RW_ID) && SHARED_IDS.includes(SHARED_WAIT_ID) && typeof SHARED_FROM_READ === 'string';
+  console.log(`${sharedNames ? 'ok  ' : 'FAIL'} the hostile door's two joined project arms are named, outside HOSTILE_ARMS`);
+  console.log(
+    shared.bad === 0 && sharedNames
+      ? `${TAG} Phase 381 self-test PASS: ${String(shared.total)} cases (SR1 to SR7 and SRP) graded as they must be.`
+      : `${TAG} Phase 381 self-test FAIL: ${String(shared.bad)} of ${String(shared.total)} case(s) graded wrongly${sharedNames ? '' : ', and the arms are not named'}.`
+  );
+  process.exit(bad === 0 && alerts.bad === 0 && tabs.bad === 0 && ends.bad === 0 && replies.bad === 0 && starts.bad === 0 && screens.bad === 0 && sessionsCases.bad === 0 && setupCases.bad === 0 && sampleCases.bad === 0 && recordedCases.bad === 0 && fill.bad === 0 && polish.bad === 0 && renames.bad === 0 && pagesCases.bad === 0 && shared.bad === 0 && sharedNames ? 0 : 1);
 }
 // NOT `--self-test`: build/cdp-target.mjs, imported above, runs ITS fixtures
 // and exits when argv holds that exact word.
@@ -20199,6 +20485,129 @@ exit 0
             }
             const v = gradeRmp({ controls: rnControls, b12: older.b12, b11: older.b11, oldMac: report.readings.renameOldMac ?? null });
             arm('RMP build 12 (P349_PARENT_IOS) and build 11 (P348_PARENT_IOS) against this Mac keep their own, and this app against a 348 Mac draws no Rename and no Name', v.ok, v.said);
+          }
+        }
+
+        // ==================================================================
+        // PHASE 381, THE `shared` GROUP (build/p381/SPEC.md §10.2): the
+        // hostile door's joined project arms, driven by HEAD's UI test's
+        // shared steps on 26.3 and the 18.3 floor, SR7 and SRP on 26.3.
+        // ==================================================================
+        if (ARMS.has('shared')) {
+          const shAcks = join(XCODE, 'acks-shared');
+          mkdirSync(shAcks, { recursive: true });
+          /** One shared arm on `sim`: its door started, the app driven, the door ended in a `finally`. */
+          const shDrive = async (sim, name, stepsOf, { test = { id: UI_TEST }, derivedDataPath = undefined, label }) => {
+            await sim.simctl('keychain', 'reset');
+            const door = await startDoorChild(name);
+            doorChildren.add(door.child);
+            let releasedAt = null;
+            try {
+              if (door.facts === null) return { door, r: null, releasedAt, why: door.why ?? 'the hostile door did not start' };
+              const r = await drive(sim, {
+                test,
+                derivedDataPath,
+                label,
+                env: { P316_PAYLOAD: door.facts.payload, P316_STEPS: stepsOf(door.facts).join(','), P316_WAIT_S: '60', P316_ACKS: shAcks, P330_DOOR_ENDPOINT: `127.0.0.1:${String(door.facts.port)}` },
+                onEvent: async (event) => {
+                  // The keys are typed only once this file has read the door's bodies so far (the step's own ack).
+                  if (event.step === 'shared-keys-ready') writeFileSync(join(shAcks, `screen-${String(event.seq)}`), 'ok\n');
+                  // shared-older: the door is told the Mac updated, and only once it says so is the pull acked.
+                  if (event.step === 'sessions-pull-ready') {
+                    door.child.stdin.write('sessions-honest\n');
+                    let released = false;
+                    for (let i = 0; i < 100 && !released; i += 1) {
+                      const ev = door.events.find((e) => e.kind === 'sessions-released') ?? null;
+                      released = ev !== null;
+                      if (released) releasedAt = ev.at;
+                      else await sleep(50);
+                    }
+                    if (released) writeFileSync(join(shAcks, `pull-${String(event.seq)}`), 'ok\n');
+                  }
+                }
+              });
+              return { door, r, releasedAt, why: r.events.length === 0 ? `the UI test printed no P316 line (xcodebuild exited ${String(r.code)})` : null };
+            } finally {
+              await endDoorChild(door.child);
+              doorChildren.delete(door.child);
+            }
+          };
+          const b64 = (text) => Buffer.from(text, 'utf8').toString('base64url');
+          const sharedEvent = (events, step, tag) => events.filter((e) => e.step === step && (tag === undefined || e.tag === tag));
+          /** SR1 to SR6 on one runtime: one drive over shared-honest. */
+          const shMain = async (runtime, where) =>
+            withSimulator({ label: `p316-shared-${where}`, runtime, scratch: join(XCODE, `sim-shared-${where}`), derivedDataPath: DD, keep: KEEP }, async (sim) => {
+              const got = await shDrive(sim, 'shared-honest', (facts) => [
+                'pair',
+                'shared-list',
+                'shared-list:needs',
+                `row-menu-read:sessions:${SHARED_READ_ID}`,
+                `shared-open:${SHARED_READ_ID}`,
+                'shared-read-line',
+                'shared-menu',
+                'back',
+                `shared-open:${SHARED_RW_ID}`,
+                `shared-keys:${b64('ab')}`,
+                'back',
+                `shared-select:${SHARED_READ_ID}+${SHARED_RW_ID}+${facts.sessionToOpen}`
+              ], { label: `shared-honest-${where}` });
+              const say = `${runtime}`;
+              if (got.r === null || got.why !== null) {
+                for (const id of ['SR1', 'SR2', 'SR3', 'SR4', 'SR5', 'SR6']) arm(`${id} ${say}`, null, `the drive did not run: ${String(got.why)}`);
+                return;
+              }
+              const ev = got.r.events;
+              const doorEvents = got.door.events;
+              report.readings[`shared-${where}`] = { lines: ev.length, alive: aliveOf(ev), reads: sharedReadsOf(doorEvents), keys: sharedKeysOf(doorEvents) };
+              const v1 = gradeSr1({ dump: sharedEvent(ev, 'shared-list', 'shared')[0] ?? null, groups: sharedGroupsOf(doorEvents), ids: [...SHARED_IDS] });
+              arm(`SR1 ${say}: Sessions draws each joined group under its From badge with its level's chip, and none on this Mac's own`, v1.ok, v1.said);
+              const opens = sharedEvent(ev, 'shared-open');
+              const v2 = gradeSr2({ open: opens.find((e) => e.id === SHARED_READ_ID) ?? null, line: sharedEvent(ev, 'shared-read-line')[0] ?? null, from: SHARED_FROM_READ });
+              arm(`SR2 ${say}: the Read row's Terminal says the Mac's Read only line, and a tap raises no keyboard`, v2.ok, v2.said);
+              const v3 = gradeSr3({ menu: sharedEvent(ev, 'shared-menu')[0] ?? null, held: ev.find((e) => e.step === 'row-menu-read' && e.id === SHARED_READ_ID) ?? null });
+              arm(`SR3 ${say}: its ⋯ holds Catch Me Up alone and its long press offers no Rename, End or Remove`, v3.ok, v3.said);
+              const v4 = gradeSr4({ id: SHARED_RW_ID, text: 'ab', ready: sharedEvent(ev, 'shared-keys-ready')[0] ?? null, keys: ev.find((e) => e.step === 'screen' && e.name === 'shared-keys') ?? ev.find((e) => e.step === 'shared-keys') ?? null, posts: sharedKeysOf(doorEvents) });
+              arm(`SR4 ${say}: the Read and write row takes ab, its keys bodies at the door and none elsewhere`, v4.ok, v4.said);
+              const v5 = gradeSr5({ shared: [SHARED_READ_ID, SHARED_RW_ID], own: got.door.facts.sessionToOpen, names: ['p316-read', 'p316-write'], select: sharedEvent(ev, 'shared-select')[0] ?? null });
+              arm(`SR5 ${say}: under Select the joined rows are not selectable and the confirmation never names them`, v5.ok, v5.said);
+              const v6 = gradeSr6({ id: SHARED_WAIT_ID, needs: sharedEvent(ev, 'shared-list', 'needs')[0] ?? null });
+              arm(`SR6 ${say}: Needs input holds the joined waiting row with its chip`, v6.ok, v6.said);
+            });
+          await shMain(RUNTIME_CURRENT, 'current');
+          await shMain(RUNTIME_FLOOR, 'floor');
+          // ---- SR7, 26.3: a 0.123.0 Mac, then the Mac updated under the phone ----
+          await withSimulator({ label: 'p316-shared-older', runtime: RUNTIME_CURRENT, scratch: join(XCODE, 'sim-shared-older'), derivedDataPath: DD, keep: KEEP }, async (sim) => {
+            const got = await shDrive(sim, 'shared-older', () => ['pair', 'shared-list', 'sessions-pull:ack', 'shared-list'], { label: 'shared-older' });
+            if (got.r === null || got.why !== null) {
+              arm('SR7 26.3', null, `the drive did not run: ${String(got.why)}`);
+              return;
+            }
+            const lists = sharedEvent(got.r.events, 'shared-list', 'shared');
+            const v = gradeSr7({ released: got.releasedAt !== null, releasedAt: got.releasedAt ?? 0, first: lists[0] ?? null, second: lists[1] ?? null, reads: sharedReadsOf(got.door.events) });
+            arm('SR7 26.3: a 0.123.0 Mac refuses the word, the list is drawn by one more ask without it, and after the update a pull draws the joined groups with no relaunch', v.ok, v.said);
+          });
+          // ---- SRP, 26.3: build 13 (P381_PARENT_IOS) over shared-honest, by its OWN UI test ----
+          if (PARENT_IOS_381 === '') arm('SRP build 13 over a Mac that answers the word', null, 'not run: P381_PARENT_IOS is not set');
+          else {
+            const parentProject = join(resolve(PARENT_IOS_381), 'ios', 'Tortie.xcodeproj');
+            const parentDd = join(XCODE, 'dd-shared-parent');
+            const built = existsSync(parentProject)
+              ? await xcodebuildRun({ label: 'shared-parent', scratch: XCODE, derivedDataPath: parentDd, args: ['build-for-testing', '-project', parentProject, '-scheme', SCHEME, '-configuration', 'Debug', '-destination', 'generic/platform=iOS Simulator'] })
+              : { code: -1 };
+            if (built.code !== 0) arm('SRP build 13 over a Mac that answers the word', null, `not run: the parent's project did not build (${String(built.code)})`);
+            else {
+              await withSimulator({ label: 'p316-shared-parent', runtime: RUNTIME_CURRENT, scratch: join(XCODE, 'sim-shared-parent'), derivedDataPath: parentDd, keep: KEEP }, async (sim) => {
+                const got = await shDrive(sim, 'shared-honest', () => ['pair', 'list', 'sessions-dump:srp'], { test: { id: UI_TEST, project: parentProject }, derivedDataPath: parentDd, label: 'shared-parent' });
+                if (got.r === null || got.why !== null) {
+                  arm('SRP build 13 over a Mac that answers the word', null, `the drive did not run: ${String(got.why)}`);
+                  return;
+                }
+                const reads = sharedReadsOf(got.door.events);
+                const plain = reads.filter((x) => x.route === 'GET /v1/sessions' && x.status === 200 && Array.isArray(x.ids)).at(-1) ?? null;
+                const v = gradeSrp({ dump: got.r.events.filter((e) => e.step === 'sessions-dump' && e.tag === 'srp').at(-1) ?? null, reads, plainIds: plain === null ? null : plain.ids });
+                arm('SRP build 13 (P381_PARENT_IOS) over a Mac that answers the word: no word sent, no chip, the plain list', v.ok, v.said);
+              });
+            }
           }
         }
 

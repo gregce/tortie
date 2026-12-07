@@ -340,6 +340,13 @@ export interface PocketBlockedRow {
    * asks main again by id.
    */
   rename?: boolean;
+  /**
+   * PHASE 381 (build/p381/SPEC.md D8): the level the Mac that shares this
+   * session holds this Mac to, LAST, on an answer to a phone that asked with
+   * the word {@link POCKET_SESSIONS_WITH} alone, and only on a row of a project
+   * this Mac joined. Absent everywhere else, so no older phone reads it.
+   */
+  shared?: 'read' | 'read-write';
 }
 
 /**
@@ -625,6 +632,11 @@ export interface PocketSessionsAsked {
   agent: string | null;
   /** A machine id, `local` for this Mac, or null for no filter. */
   machine: string | null;
+  /**
+   * PHASE 381 (build/p381/SPEC.md D3): `shared` LAST, only on an answer to a
+   * query that carried the word; absent otherwise, never null.
+   */
+  with?: PocketSessionsWith;
 }
 
 /** One session on the Sessions tab, as a client draws it. */
@@ -670,6 +682,13 @@ export interface PocketSessionsRow {
    * phone's. A Mac that joined holds it to its own registry (D12).
    */
   agent?: string;
+  /**
+   * PHASE 381 (build/p381/SPEC.md D8): the level the Mac that shares this
+   * session holds this Mac to, LAST, on an answer to a phone that asked with
+   * the word {@link POCKET_SESSIONS_WITH} alone, and only on a row of a project
+   * this Mac joined. Absent everywhere else, so no older phone reads it.
+   */
+  shared?: 'read' | 'read-write';
 }
 
 /** One project on the Sessions tab: a folder on a machine (D7). */
@@ -705,6 +724,13 @@ export interface PocketSessionsGroup {
   waiting: boolean;
   /** Under All, true when none of this group's rows is active (D8). */
   collapsed: boolean;
+  /**
+   * PHASE 381 (build/p381/SPEC.md D8): the level the Mac that shares this
+   * session holds this Mac to, LAST, on an answer to a phone that asked with
+   * the word {@link POCKET_SESSIONS_WITH} alone, and only on a row of a project
+   * this Mac joined. Absent everywhere else, so no older phone reads it.
+   */
+  shared?: 'read' | 'read-write';
 }
 
 /** One choice of the Agent or Machine menu. */
@@ -2297,3 +2323,15 @@ export interface PocketScrollbackAnswer {
    */
   wraps?: number[];
 }
+
+// ---------------------------------------------------------------------------
+// Phase 381: a project this Mac joined, on its phone (build/p381/SPEC.md D1)
+// ---------------------------------------------------------------------------
+
+/**
+ * Phase 381 (build/p381/SPEC.md D1): the one word a phone asks for the joins
+ * with, `with=shared` on `/v1/sessions` and `/v1/blocked`. A closed set of one,
+ * compared by equality. A query without it is answered as it was before.
+ */
+export const POCKET_SESSIONS_WITH = ['shared'] as const;
+export type PocketSessionsWith = (typeof POCKET_SESSIONS_WITH)[number];

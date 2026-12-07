@@ -48,6 +48,14 @@
  * unmutated run does not. Nothing is written, so the committed mock is never
  * touched.
  *
+ * PHASE 381 (build/p381/SPEC.md §5, §8.6) judges the phone's three words for
+ * another Mac's session beside the rest: the chip's `read` and `read and
+ * write`, LEVEL_CHIP's own, and the Terminal's read-only line, whose two
+ * literal halves are stripReadOnly's template byte for byte around its one
+ * interpolation and whose one composer puts the From between them. Six
+ * mutations prove it (a letter dropped from either half, the From moved, the
+ * Mac's template or chip re-worded, a chip word re-typed). No mock moves.
+ *
  * Usage:  node build/p311/copy-drift.mjs [--self-test] [--quiet]
  */
 
@@ -1846,8 +1854,16 @@ function checkSampleFace(screens, rows = sampleStartRows()) {
    run matches once the phase's words are folded into Copy.swift: Rename, the
    Mac session menu's own word, Save name, the Mac's inline rename press, and
    the name rule's three sentences, src/shared/session-names.ts's own. Its
-   sixth word, the rename not taken, is the phone's own, with a reason. */
-const PHONE_MAC_FLOOR = 95;
+   sixth word, the rename not taken, is the phone's own, with a reason.
+   PHASE 381 RAISED IT FROM 95 TO 99 (build/p381/SPEC.md §5, §8.6), the count
+   the run matches: the shared level's two chip words (LEVEL_CHIP's read and
+   read and write) and the read-only line's two literal halves around its one
+   interpolation (stripReadOnly's), each /// Mac: to
+   src/renderer/sharing/sharing-copy.ts; §8.6 wrote "by three", counting the
+   template as one word, and the run counts its two halves. judgeP381Words
+   holds the halves to the template and the composer to their order. The
+   owned-rule floor stays 113: no mock moves, so no ledger rule joins. */
+const PHONE_MAC_FLOOR = 99;
 /* PHASE 333.1 RAISED PHONE_NAMES_FLOOR FROM 7 TO 9, the count the run matches:
    the second step names Settings and Phone, and the Allow line under "could
    not reach" names Allow, Settings and Phone (build/p3331/SPEC.md §5.6.1). */
@@ -2292,6 +2308,67 @@ const P349_MUTATIONS = [
     module: ['src/shared/session-names.ts', (t) => t.replace("SESSION_NAME_EMPTY = 'Session name cannot be empty.'", "SESSION_NAME_EMPTY = 'A session needs a name.'")],
     names: 'SESSION_NAME_EMPTY'
   }
+];
+
+// ---------------------------------------------------------------------------
+// Phase 381's words (build/p381/SPEC.md §5, D24, §8.6)
+// ---------------------------------------------------------------------------
+
+/** The Mac module that owns Phase 381's three words. */
+export const P381_MAC_MODULE = 'src/renderer/sharing/sharing-copy.ts';
+
+/**
+ * The Mac's two chip words, read from `LEVEL_CHIP`'s object literal, and the
+ * two literal halves of `stripReadOnly`'s template around its ONE
+ * interpolation. Null for anything this reader cannot read whole.
+ */
+export function p381MacWords(module) {
+  if (module === null) return null;
+  const chip = /export const LEVEL_CHIP\b[^=]*=\s*\{([^}]*)\}/.exec(module);
+  const strip = /export const stripReadOnly = \((\w+): string\): string => `([^`]*)`;/.exec(module);
+  if (chip === null || strip === null) return null;
+  const words = {};
+  for (const m of chip[1].matchAll(/(?:'([\w-]+)'|(\w+))\s*:\s*'([^']*)'/g)) words[m[1] ?? m[2]] = m[3];
+  const holes = strip[2].split('${' + strip[1] + '}');
+  if (holes.length !== 2 || /\$\{/.test(holes[0]) || /\$\{/.test(holes[1])) return null;
+  return { read: words.read ?? null, readWrite: words['read-write'] ?? null, lead: holes[0], tail: holes[1] };
+}
+
+/**
+ * Judge Phase 381's words, pure over Copy.swift's text and a module reader: the
+ * chip's two words are LEVEL_CHIP's, and `sharedReadOnly(_:)` composes exactly
+ * `sharedReadOnlyLead + from + sharedReadOnlyTail`, each half the Mac
+ * template's literal half byte for byte, so the phone's read-only line is
+ * the Mac's `stripReadOnly` with the From in the one place the Mac puts it.
+ */
+function judgeP381Words(swift, readModule) {
+  const findings = [];
+  const mac = p381MacWords(readModule(P381_MAC_MODULE));
+  if (mac === null || mac.read === null || mac.readWrite === null) {
+    findings.push({ file: P381_MAC_MODULE, text: 'LEVEL_CHIP, stripReadOnly', why: 'the Mac module holds no LEVEL_CHIP with read and read-write, or no stripReadOnly template of one interpolation, so the phone\'s level words cannot be judged against it (build/p381/SPEC.md §8.6)' });
+    return findings;
+  }
+  const { entries } = copySwiftEntries(swift);
+  const literalOf = (name) => entries.find((e) => e.name === name)?.literal;
+  for (const [name, want] of [['sharedRead', mac.read], ['sharedReadWrite', mac.readWrite], ['sharedReadOnlyLead', mac.lead], ['sharedReadOnlyTail', mac.tail]]) {
+    const got = literalOf(name);
+    if (got === undefined) findings.push({ file: PHONE_COPY, text: `static let ${name}`, why: `${name} is not declared, so the phone draws the shared level from somewhere this gate cannot read (build/p381/SPEC.md D24)` });
+    else if (got !== want) findings.push({ file: PHONE_COPY, text: got, why: `${name} is ${JSON.stringify(got)}; it is ${JSON.stringify(want)}, the Mac's ${P381_MAC_MODULE} word byte for byte (build/p381/SPEC.md §5, §8.6)` });
+  }
+  const fn = /static func sharedReadOnly\(_ (\w+): String\) -> String \{\s*([^}]*?)\s*\}/.exec(swift);
+  if (fn === null) findings.push({ file: PHONE_COPY, text: 'static func sharedReadOnly(_ from: String) -> String', why: 'the read-only line has no one composer, so where the From sits cannot be judged (build/p381/SPEC.md D24)' });
+  else if (fn[2].replace(/\s+/g, '') !== `sharedReadOnlyLead+${fn[1]}+sharedReadOnlyTail`) findings.push({ file: PHONE_COPY, text: fn[2].trim(), why: `sharedReadOnly composes ${JSON.stringify(fn[2].trim())}; it is exactly sharedReadOnlyLead + ${fn[1]} + sharedReadOnlyTail, the Mac's template with the From in its one interpolation (build/p381/SPEC.md §8.6)` });
+  return findings;
+}
+
+/** The mutations that prove Phase 381's words are judged (build/p381/SPEC.md §8.6). */
+const P381_MUTATIONS = [
+  { what: 'a letter dropped from the read-only line\'s lead', swift: (t) => t.replace('static let sharedReadOnlyLead = "Read only. "', 'static let sharedReadOnlyLead = "Rad only. "'), module: null, names: 'Rad only. ' },
+  { what: 'a letter dropped from the read-only line\'s tail', swift: (t) => t.replace('static let sharedReadOnlyTail = " has not let this Mac write."', 'static let sharedReadOnlyTail = " has not let this Mac wrte."'), module: null, names: ' has not let this Mac wrte.' },
+  { what: 'the read-only line composed with the From after the tail', swift: (t) => t.replace('sharedReadOnlyLead + from + sharedReadOnlyTail', 'sharedReadOnlyLead + sharedReadOnlyTail + from'), module: null, names: 'sharedReadOnlyLead + sharedReadOnlyTail + from' },
+  { what: 'the Mac re-words its read-only strip the phone copied', swift: (t) => t, module: [P381_MAC_MODULE, (t) => t.replace('`Read only. ${from} has not let this Mac write.`', '`Read only. ${from} has not let you write.`')], names: 'sharedReadOnlyTail' },
+  { what: 'the chip\'s read and write word re-typed on the phone', swift: (t) => t.replace('static let sharedReadWrite = "read and write"', 'static let sharedReadWrite = "read & write"'), module: null, names: 'sharedReadWrite' },
+  { what: 'the Mac re-words its read chip', swift: (t) => t, module: [P381_MAC_MODULE, (t) => t.replace("  read: 'read',\n  'read-write': 'read and write'", "  read: 'view',\n  'read-write': 'read and write'")], names: 'sharedRead' }
 ];
 
 /** The mutations that prove the Copy.swift judgement can fail. */
@@ -3195,6 +3272,10 @@ function main() {
   // Phase 349's words: Rename's six, as build/p349/SPEC.md §5.2 spells them.
   const p349Findings = judgeP349Words(phoneSwift, readModule);
   findings.push(...p349Findings);
+  // Phase 381's words: the shared level's chip and the read-only line, the
+  // Mac's LEVEL_CHIP and stripReadOnly byte for byte (build/p381/SPEC.md §8.6).
+  const p381Findings = judgeP381Words(phoneSwift, readModule);
+  findings.push(...p381Findings);
 
   // Mechanism 6. It rides this script rather than a second one because the
   // entry says so: "the phase adds a rule to the copy gate below".
@@ -3399,6 +3480,26 @@ function main() {
       if (!red) {
         failed = true;
         console.error(`phonecopy SELF-TEST FAIL: ${mutation.what} produced no finding naming ${mutation.names}, so Phase 349's words are not judged`);
+      } else if (!quiet) {
+        console.log(`  self-test: ${mutation.what} → red, as it must be`);
+      }
+    }
+    for (const mutation of P381_MUTATIONS) {
+      const mutatedSwift = mutation.swift(phoneSwift);
+      const reader = mutation.module === null
+        ? readModule
+        : (path) => (path === mutation.module[0] ? mutation.module[1](readModule(path) ?? '') : readModule(path));
+      const moved = mutatedSwift !== phoneSwift || (mutation.module !== null && reader(mutation.module[0]) !== (readModule(mutation.module[0]) ?? ''));
+      if (!moved) {
+        failed = true;
+        console.error(`phonecopy SELF-TEST FAIL: ${mutation.what} changed nothing, so it proves nothing (the word it breaks is not in the tree yet)`);
+        continue;
+      }
+      const mutated = judgeP381Words(mutatedSwift, reader);
+      const red = mutated.length > p381Findings.length && mutated.some((f) => `${f.text} ${f.why}`.includes(mutation.names));
+      if (!red) {
+        failed = true;
+        console.error(`phonecopy SELF-TEST FAIL: ${mutation.what} produced no finding naming ${mutation.names}, so Phase 381's words are not judged`);
       } else if (!quiet) {
         console.log(`  self-test: ${mutation.what} → red, as it must be`);
       }

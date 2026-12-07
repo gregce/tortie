@@ -119,6 +119,17 @@
  * 379.2, build/p3792/SPEC.md D1): handed on to the setup, which tells the main
  * window by Start's own event once Start made the session.
  *
+ * ## His phone (Phase 381, build/p381/SPEC.md D5, D10)
+ *
+ * The phone paired with THIS Mac is shown what the window lists of the joins,
+ * and nothing more: {@link joinSessionsForPhone} and
+ * {@link joinProjectsForPhone} read the same loop as the merge, never the way
+ * back's tail, and {@link joinTargetForPhone} resolves a phone's relay to a
+ * join's client only while that join lists now and its current list holds the
+ * owner's id. Only `./phone-shares.ts` reads the three; the door's own facts
+ * (`withoutSharedFacts`) still name no joined session, so an alert or the way
+ * back never does.
+ *
  * ## What it does not do
  *
  * It starts no process and sets no status: a shared session's status is the
@@ -157,6 +168,7 @@ import {
   type ShareDoor
 } from './client';
 import { SHARE_SESSION_NAME_FALLBACK, sharedNameOf } from './held-text';
+import type { PhoneShareTarget } from './phone-shares';
 import { JOIN_LINK_EXPIRED, JOIN_LINK_LATE_MS, JOIN_LINK_OWN, JOIN_LINK_SPENT, JOIN_LINK_WRONG_KEY, type JoinLink } from './link';
 import {
   EMPTY_SHARED_STORE,
@@ -798,8 +810,21 @@ export function sharedProjects(): Project[] {
  * (D31), as its client lists them.
  */
 export function sharedSessions(): Session[] {
-  const out: Session[] = [];
   const kept = new Set<string>();
+  const out = joinRowsOf(kept);
+  for (const id of [...firstSeen.keys()]) if (!kept.has(id)) firstSeen.delete(id);
+  for (const id of [...lastGoodNames.keys()]) if (!kept.has(id)) lastGoodNames.delete(id);
+  return [...out, ...waybackSessions()];
+}
+
+/**
+ * The rows of every join this Mac lists NOW, as main's merge draws them (the
+ * first half of {@link sharedSessions}, factored in Phase 381 so the phone and
+ * the window read one loop). Each id it lists is added to `kept`. It prunes
+ * nothing: {@link sharedSessions}, which the core's merge calls, alone does.
+ */
+function joinRowsOf(kept: Set<string>): Session[] {
+  const out: Session[] = [];
   for (const join of store.joins) {
     if (!listsNow(join)) continue;
     const l = listed.get(join.id);
@@ -841,9 +866,7 @@ export function sharedSessions(): Session[] {
       });
     }
   }
-  for (const id of [...firstSeen.keys()]) if (!kept.has(id)) firstSeen.delete(id);
-  for (const id of [...lastGoodNames.keys()]) if (!kept.has(id)) lastGoodNames.delete(id);
-  return [...out, ...waybackSessions()];
+  return out;
 }
 
 /** The way back's sessions (D31), or none: a source that throws lists nothing rather than stopping main's list. */
@@ -948,6 +971,53 @@ export function sharedTargetOf(sessionId: string): { client: ShareClientLike; ow
   } catch {
     return null;
   }
+}
+
+// ---------------------------------------------------------------------------
+// Phase 381: what this Mac's PHONE is shown of its joins (build/p381/SPEC.md D5, D10)
+// ---------------------------------------------------------------------------
+
+/**
+ * PHASE 381 (D5): the rows of every join this Mac lists NOW (an open Sessions
+ * join's, an Orchestrator join's), exactly the window's, and NEVER the way
+ * back's: the way back is not a join, and his phone is not shown it (§15 Q2).
+ * Read by `./phone-shares.ts` alone. Prunes nothing.
+ */
+export function joinSessionsForPhone(): Session[] {
+  ensureStore();
+  return joinRowsOf(new Set<string>());
+}
+
+/**
+ * PHASE 381 (D5): one project row per join this Mac lists now, its machine
+ * the join's own `share:<16 hex>`, its path the join's folder token and its
+ * name the owner's project name as held. An Orchestrator join has no tab, so
+ * its rows group under this row's name rather than the folder token (§15 Q6).
+ * Read by `./phone-shares.ts` alone.
+ */
+export function joinProjectsForPhone(): Project[] {
+  ensureStore();
+  return store.joins
+    .filter((j) => listsNow(j))
+    .map((j) => ({ id: sharedMachineIdOf(j.id), path: j.folder, name: j.name, machineId: sharedMachineIdOf(j.id) }));
+}
+
+/**
+ * PHASE 381 (D10): THE ONE RESOLVER a phone's relay asks, joins only. The id
+ * parsed, its join found by its hex, the join listing now, and the owner's id
+ * IN THAT JOIN'S CURRENT LIST; else null, which the relay answers as an id
+ * nobody has. Never the way back. The level is the one the owner's last list
+ * said, `read` when it said none (the narrower). Asked as each relay begins and
+ * again right before every client call.
+ */
+export function joinTargetForPhone(sessionId: string): PhoneShareTarget | null {
+  const parts = sharedSessionPartsOf(sessionId);
+  if (parts === null) return null;
+  const join = joinOf(parts.joinId);
+  if (join === null || !listsNow(join)) return null;
+  const l = listed.get(join.id);
+  if (l === undefined || !l.rows.some((r) => r.sessionId === parts.ownerId)) return null;
+  return { client: clientFor(join), ownerId: parts.ownerId, level: l.level ?? 'read', from: join.from };
 }
 
 // ---------------------------------------------------------------------------

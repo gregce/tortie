@@ -179,6 +179,20 @@
  *             the facts' sessions and ONE more, a session that ended on
  *             another machine, which D3 offers no Rename; so no earlier answer
  *             moves a byte.
+ *             Since Phase 381 (build/p381/SPEC.md D1, D8, D22, D27): the two
+ *             reads phone build 14 sends that build 13 did not,
+ *             `blocked-with-shared` (`/v1/blocked?with=shared`) and
+ *             `sessions-with-shared` (the sessions request's words with the
+ *             joins' word last), each read back by the shipping
+ *             `sharedWordOf` and, for the sessions one, the rest by the
+ *             shipping `readSessionsQuery`; and three answers composed by the
+ *             SHIPPING `createDeviceRoutes` for a phone over a SEPARATE
+ *             `createPhoneShares` whose facts list the facts' sessions and two
+ *             made-up sessions of a project the Mac joined, one at Read and
+ *             waiting, one at Read and write (`sessions-shared`,
+ *             `blocked-shared`, `session-shared`), each shared row and group
+ *             marked with its level and offering no End or Rename; so no
+ *             earlier answer moves a byte.
  *             five write answers (`end-done`, `choose-changed`, `say-failed`,
  *             `keys-done`, `end-malformed`), each from a FRESH shipping
  *             `createPocketWriteHandler` handed the very bodies the request
@@ -561,8 +575,23 @@ const requestShapes = [
   { name: 'paste', method: 'POST', target: '/v1/paste', body: swiftJson({ dialog: PASTE_MARK, session: SESSION_TALK, text: PASTE_TEXT, turn: PASTE_TURN, write: WRITE_PASTE }), id: null },
   // PHASE 349: the rename, its body as Swift writes it (build/p349/SPEC.md
   // §4.2 step 1). Appended, so every earlier request keeps its clock.
-  { name: 'rename', method: 'POST', target: '/v1/rename', body: swiftJson({ name: RENAME_NAME, session: SESSION_TALK, write: WRITE_RENAME }), id: null }
+  { name: 'rename', method: 'POST', target: '/v1/rename', body: swiftJson({ name: RENAME_NAME, session: SESSION_TALK, write: WRITE_RENAME }), id: null },
+  // PHASE 381: the two reads build 14 sends that build 13 did not, the joins'
+  // word as `blockedTarget(.shared)` and `sessionsTarget` write it (D20, D22).
+  // Appended, so every earlier request keeps its clock.
+  { name: 'blocked-with-shared', method: 'GET', target: '/v1/blocked?with=shared', body: '', id: null, withShared: true },
+  {
+    name: 'sessions-with-shared',
+    method: 'GET',
+    target: `/v1/sessions?show=${queryValue(SESSIONS_ASKED.show)}&group=${queryValue(SESSIONS_ASKED.group)}&sort=${queryValue(SESSIONS_ASKED.sort)}&agent=${queryValue(SESSIONS_ASKED.agent)}&machine=${queryValue(SESSIONS_ASKED.machine)}&with=shared`,
+    body: '',
+    id: null,
+    withShared: true,
+    sharedAsked: SESSIONS_ASKED
+  }
 ];
+/** PHASE 381: the joins' word's reader, the device routes' own (`sharedWordOf`). */
+const { createDeviceRoutes, sharedWordOf } = await import('../../src/main/pocket/device-routes.ts');
 
 const requests = requestShapes.map((shape, i) => {
   const timestamp = String(T + i * 1_000);
@@ -633,6 +662,21 @@ const requests = requestShapes.map((shape, i) => {
     else if (!read.ok) fail(`request ${shape.name}: the shipping readScrollbackQuery refused it (${read.reason})`);
     else if (JSON.stringify({ id: read.id, ...read.ask }) !== JSON.stringify(shape.page)) fail(`request ${shape.name}: the shipping readScrollbackQuery reads ${JSON.stringify({ id: read.id, ...read.ask })}, not ${JSON.stringify(shape.page)}`);
     if (url.pathname !== '/v1/scrollback' || !POCKET_ROUTE_IDS.includes('scrollback')) fail(`request ${shape.name}: /v1/scrollback is not one of the shipping POCKET_ROUTE_IDS`);
+  }
+  // PHASE 381: the device routes' own reader reads the joins' word as ASKED,
+  // and, for the sessions read, the shipping query reader reads the rest back
+  // to exactly the words it was written from.
+  if (shape.withShared === true) {
+    if (typeof sharedWordOf !== 'function') fail(`request ${shape.name}: the shipping device-routes.ts exports no sharedWordOf to read it`);
+    else if (sharedWordOf(url.searchParams) !== 'asked') fail(`request ${shape.name}: the shipping sharedWordOf reads ${String(sharedWordOf(url.searchParams))}, not asked`);
+    if (shape.sharedAsked !== undefined) {
+      const rest = new URLSearchParams(url.searchParams);
+      rest.delete('with');
+      const read = typeof readSessionsQuery === 'function' ? readSessionsQuery(rest) : { ok: false, reason: 'no reader' };
+      if (!read.ok) fail(`request ${shape.name}: the shipping readSessionsQuery refused the rest (${read.reason})`);
+      else if (JSON.stringify(read.asked) !== JSON.stringify(shape.sharedAsked)) fail(`request ${shape.name}: the shipping readSessionsQuery reads ${JSON.stringify(read.asked)} of the rest`);
+    }
+    if (!POCKET_ROUTE_IDS.includes(url.pathname.slice('/v1/'.length))) fail(`request ${shape.name}: ${url.pathname} is not one of the shipping POCKET_ROUTE_IDS`);
   }
   return {
     name: shape.name,
@@ -1858,6 +1902,66 @@ const renameRoutes = createPocketRoutes({
   renames: () => true
 });
 
+// ---------------------------------------------------------------------------
+// PHASE 381 (build/p381/SPEC.md D4, D5, D8, D9): a project the Mac joined
+// ---------------------------------------------------------------------------
+
+const { createPhoneShares } = await import('../../src/main/sharing/phone-shares.ts');
+const sharing381 = await import('../../src/main/sharing/sessions.ts');
+/** A made-up join (16 hex), the project its owner shares, and that Mac's name. */
+const JOIN_381 = sha256hex('tortie-p381-vector join').slice(0, 16);
+const JOIN_381_NAME = 'shared-app';
+const JOIN_381_FROM = 'Their Mac';
+/** The owner's own ids of the two sessions, and this Mac's ids for them. */
+const S_381_READ = sharing381.sharedSessionIdOf(JOIN_381, '9a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d');
+const S_381_WRITE = sharing381.sharedSessionIdOf(JOIN_381, '9a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5e');
+/** Each shared session's level, as the owner's last list said it. */
+const LEVEL_381 = new Map([
+  [S_381_READ, 'read'],
+  [S_381_WRITE, 'read-write']
+]);
+const FOLDER_381 = sharing381.folderTokenOf(JOIN_381_NAME, JOIN_381_FROM);
+const MACHINE_381 = sharing381.sharedMachineIdOf(JOIN_381);
+/** A session of the join, as the window's merge draws one (`joinRowsOf`): its folder the token, its machine the join's. */
+const sharedRow381 = (id, name, status, level) => ({
+  ...aSession(id, name, status, T - 1_200_000, { tmuxName: '' }),
+  projectPath: FOLDER_381,
+  cwd: FOLDER_381,
+  machine: { id: MACHINE_381, label: JOIN_381_FROM, color: sharing381.sharedColorOf(JOIN_381), answering: true, canRestore: false, restoreReason: null, shared: { level } },
+  recordAbsence: 'remote'
+});
+const ROWS_381 = [sharedRow381(S_381_READ, 'their-fix', 'needs_input', 'read'), sharedRow381(S_381_WRITE, 'their-build', 'running', 'read-write')];
+/**
+ * THE PHONE'S SHARED FACTS, made by the SHIPPING `createPhoneShares` over the
+ * facts above with the two joined sessions and the join's project row added,
+ * as the joins `joinSessionsForPhone` lists would add them; its resolver
+ * answers no target, so nothing is relayed and every shared offer is the one
+ * the phone's facts compose for a session it cannot reach. Its writes are
+ * never called by a read.
+ */
+const notWritten = () => {
+  throw new Error('a read writes nothing');
+};
+const phoneShares381 = createPhoneShares({
+  facts: {
+    ...facts,
+    sessions: () => [...sessions, ...ROWS_381],
+    projects: () => [...facts.projects(), { id: MACHINE_381, path: FOLDER_381, name: JOIN_381_NAME, machineId: MACHINE_381 }],
+    blockedSince: () => new Map([[S.waiting, T - 120_000], [S_381_READ, T - 300_000]])
+  },
+  writes: { end: notWritten, choose: notWritten, say: notWritten, keys: notWritten, start: notWritten, remove: notWritten, paste: notWritten, rename: notWritten },
+  now: () => T,
+  target: () => null
+});
+/** A phone's reads through the SHIPPING device routes, the joins handed as `phoneShared` with each row's level. */
+const PHONE_381 = 'p381-vector-phone';
+const deviceRoutes381 = createDeviceRoutes({
+  facts,
+  device: (id) => (id === PHONE_381 ? {} : null),
+  served: () => [...POCKET_ROUTE_IDS],
+  phoneShared: { facts: phoneShares381.facts, levelOf: (id) => LEVEL_381.get(id) ?? null }
+});
+
 const answerShapes = [
   ['blocked', () => routes.blocked()],
   ['session-talk', () => routes.session(S.talk)],
@@ -1919,7 +2023,14 @@ const answerShapes = [
   ['rename-refused-unreachable', () => renameVector('rename-refused-unreachable', renameBodyWith({ session: S_UNSEEN }))],
   ['blocked-rename', () => renameRoutes.blocked()],
   ['session-rename', () => renameRoutes.session(S.talk)],
-  ['sessions-renames', () => renameRoutes.sessions(new URLSearchParams('show=all&group=project&sort=recent'))]
+  ['sessions-renames', () => renameRoutes.sessions(new URLSearchParams('show=all&group=project&sort=recent'))],
+  // PHASE 381: a phone that asked for the joins, through the shipping device
+  // routes over the shipping phone's facts: every session, the join's two
+  // marked; the blocked list, the join's waiting one marked; and the page of
+  // the one read alone. Appended, so every earlier answer keeps its bytes.
+  ['sessions-shared', () => deviceRoutes381.sessions(new URLSearchParams('show=all&group=project&sort=recent&with=shared'), PHONE_381)],
+  ['blocked-shared', () => deviceRoutes381.blocked(new URLSearchParams('with=shared'), PHONE_381)],
+  ['session-shared', () => deviceRoutes381.session(S_381_READ, PHONE_381)]
 ];
 const answers = {};
 for (const [name, compose] of answerShapes) {
@@ -2229,6 +2340,37 @@ for (const [name, compose] of answerShapes) {
     const json = answers[name]?.json ?? '';
     if (json.includes('"rename":') || json.includes('"renames":')) fail(`answer ${name}: an answer from a door that serves no rename carries rename or renames, so it moved`);
   }
+}
+
+// PHASE 381 (build/p381/SPEC.md D3, D8, D9): the answers to a phone that
+// asked for the joins, read back against what their facts were chosen to
+// produce, so a vector set that marked nothing, marked this Mac's own, offered
+// End on another Mac's session or echoed no word is refused by name.
+{
+  const read = (name) => JSON.parse(answers[name]?.json ?? 'null');
+  const same381 = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const brief381 = (answer) => JSON.stringify(answer?.session === undefined ? answer : { sessionId: answer.session.sessionId, shared: answer.session.shared, end: answer.session.end, endConfirm: answer.session.endConfirm });
+  const shared = read('sessions-shared');
+  const blocked = read('blocked-shared');
+  const page = read('session-shared');
+  if (shared?.asked?.with !== 'shared' || Object.keys(shared?.asked ?? {}).at(-1) !== 'with') fail(`answer sessions-shared: its asked is ${JSON.stringify(shared?.asked)}, not the words with \`with: 'shared'\` last`);
+  const ownIds = new Set(sessions.map((s) => s.id));
+  const sharedRows = [...(shared?.rows ?? []), ...(blocked?.rows ?? []), ...(blocked?.others ?? [])];
+  for (const row of sharedRows) {
+    const level = LEVEL_381.get(row.sessionId);
+    if (ownIds.has(row.sessionId) && 'shared' in row) fail(`answer sessions-shared or blocked-shared: this Mac's own ${row.sessionId} carries shared`);
+    if (level !== undefined && (row.shared !== level || Object.keys(row).at(-1) !== 'shared')) fail(`answer sessions-shared or blocked-shared: ${row.sessionId} carries shared ${JSON.stringify(row.shared)}, not ${level} as its last key`);
+    if (level !== undefined && row.end?.state !== 'none') fail(`answer sessions-shared or blocked-shared: another Mac's ${row.sessionId} is offered End (${JSON.stringify(row.end)})`);
+    if (level !== undefined && 'rename' in row) fail(`answer sessions-shared or blocked-shared: another Mac's ${row.sessionId} is offered Rename`);
+  }
+  for (const id of LEVEL_381.keys()) {
+    if (!(shared?.rows ?? []).some((r) => r.sessionId === id)) fail(`answer sessions-shared: ${id} is not listed`);
+  }
+  if (!(blocked?.rows ?? []).some((r) => r.sessionId === S_381_READ)) fail('answer blocked-shared: the waiting joined session is not among the rows that wait');
+  const joinedGroups = (shared?.groups ?? []).filter((g) => 'shared' in g);
+  if (joinedGroups.length !== 1 || joinedGroups[0].machine !== JOIN_381_FROM || joinedGroups[0].label !== JOIN_381_NAME) fail(`answer sessions-shared: the joined groups are ${JSON.stringify(joinedGroups)}, not one under ${JOIN_381_NAME} with ${JOIN_381_FROM}'s badge`);
+  if (page?.session?.sessionId !== S_381_READ || page?.session?.shared !== 'read' || page?.session?.end?.state !== 'none' || page?.session?.endConfirm !== null) fail(`answer session-shared: the page is ${brief381(page)}, not the session read alone, marked read, offering no End`);
+  if (!same381(Object.keys(read('blocked') ?? {}), Object.keys(blocked ?? {}))) fail('answer blocked-shared: its keys are not the plain list\'s');
 }
 
 // ---------------------------------------------------------------------------

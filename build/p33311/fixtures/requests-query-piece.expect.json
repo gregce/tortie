@@ -1,0 +1,19 @@
+{
+  "roots": [],
+  "types": {},
+  "unread": [21, 27, 28, 34, 35, 41, 42],
+  "requests": {
+    "targets": {
+      "DoorClient.blockedTarget": {
+        "path": "/v1/blocked",
+        "query": [
+          { "name": "with", "sent": "sometimes", "value": { "words": "With" } }
+        ]
+      },
+      "DoorClient.twiceAskedTarget": null,
+      "DoorClient.thenAndTarget": null,
+      "DoorClient.twoQuestionsTarget": null,
+      "DoorClient.secondPieceTarget": null
+    }
+  }
+}

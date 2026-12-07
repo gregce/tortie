@@ -156,6 +156,16 @@
  * to M10, since Phase 333.12 joined Phase 333.11.2's fix round; R8g and R8gh
  * among the arms, or `not run` when the tree holds no route ledger); any arm
  * that does not read as it must exits 1.
+ *
+ * PHASE 381 (build/p381/SPEC.md D22, §8.7) adds two READER arms, X15 and
+ * X16, the reader's one new target shape (a builder's ONE `if let` piece
+ * beginning `?`, `blockedTarget(_ with:)`) broken both ways and each refused
+ * by the `requests-query-piece` fixture; it also
+ * adds R2j, the shipping sharedWordOf refusing the word, which R2 reads
+ * before the composer's own query reader since this phase, so 112 arms; and
+ * re-anchors, on the lines the phase rewrote, R5c and C6 (the read switch's
+ * `blocked` arm, now handed the query) and P0b (`blockedTarget` now a
+ * function of the word).
  */
 
 import { spawnSync } from 'node:child_process';
@@ -340,7 +350,7 @@ const ARMS = [
   // gate, conformance:pocket and the pocket vitest. A condition in an arm is
   // invisible to text; driven, each answers that old phone's request 404.
   { id: 'R5b', clause: 'R5', what: "|| query.get('v') === null in the turns arm (the verifier's M9b)", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return id === null\n              ? null\n              : await routes.turns(', to: "return id === null || query.get('v') === null\n              ? null\n              : await routes.turns(" }] },
-  { id: 'R5c', clause: 'R5', what: "query.get('v') === null ? null : in the blocked arm, the phone's main list (the verifier's M9e)", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.blocked(phoneId);', to: "return query.get('v') === null ? null : routes.blocked(phoneId);" }] },
+  { id: 'R5c', clause: 'R5', what: "query.get('v') === null ? null : in the blocked arm, the phone's main list (the verifier's M9e)", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.blocked(query, phoneId);', to: "return query.get('v') === null ? null : routes.blocked(query, phoneId);" }] },
   { id: 'R5d', clause: 'R5', what: "|| query.get('v') === null in the session arm (the verifier's M9d)", edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return id === null ? null : await routes.session(id, phoneId);', to: "return id === null || query.get('v') === null ? null : await routes.session(id, phoneId);" }] },
   { id: 'R5e', clause: 'R5', what: 'the turns arm reads sid where the old phone sends id', edits: [{ file: 'src/main/pocket/ipc.ts', find: "case 'turns': {\n            const id = query.get('id');", to: "case 'turns': {\n            const id = query.get('sid');" }] },
   { id: 'R5f', clause: 'R5', what: "server.ts's pair arm sends an allowed phone's certificate as certificate, not cert", edits: [{ file: 'src/main/pocket/server.ts', find: "return JSON.stringify({ state: 'allowed', cert: answer.cert });", to: "return JSON.stringify({ state: 'allowed', certificate: answer.cert });" }] },
@@ -362,7 +372,7 @@ const ARMS = [
   // away from a key, and the reader leaves it unread.
   { id: 'P0e', clause: 'P0', what: "the sessions answer's lenient start read widened to try? on a plain decode", edits: [{ file: 'ios/Tortie/Door/Contract.swift', find: 'start = (try? c.decodeIfPresent(PocketSessionsStart.self, forKey: .start)) ?? nil', to: 'start = try? c.decode(PocketSessionsStart.self, forKey: .start)' }] },
   { id: 'P0', clause: 'P0', what: 'an idiom the reader does not know in a reachable decoder', edits: [{ file: 'ios/Tortie/Door/Contract.swift', find: '        emptyLine = try c.decode(String.self, forKey: .emptyLine)\n        ageNote = try c.decode(String.self, forKey: .ageNote)', to: '        emptyLine = try c.decode(String.self, forKey: .emptyLine)\n        ageNote = try c.decode(String.self, forKey: .ageNote)\n        x = try c.decodeIfPresentOrDefault(String.self, forKey: .x)' }] },
-  { id: 'P0b', clause: 'P0', what: 'one read called through a renamed signedGet, so the reader no longer sees that route', edits: [{ file: 'ios/Tortie/Door/DoorClient.swift', find: 'try await signedGet(PocketBlockedAnswer.self, target: Self.blockedTarget, door: door)', to: 'try await signedRead(PocketBlockedAnswer.self, target: Self.blockedTarget, door: door)' }] },
+  { id: 'P0b', clause: 'P0', what: 'one read called through a renamed signedGet, so the reader no longer sees that route', edits: [{ file: 'ios/Tortie/Door/DoorClient.swift', find: 'try await signedGet(PocketBlockedAnswer.self, target: Self.blockedTarget(.shared), door: door)', to: 'try await signedRead(PocketBlockedAnswer.self, target: Self.blockedTarget(.shared), door: door)' }] },
   { id: 'P1', clause: 'P1', what: "PocketSessionDetail's screen read with decode, not decodeIfPresent", edits: [{ file: 'ios/Tortie/Door/Contract.swift', find: 'screen = try c.decodeIfPresent(Bool.self, forKey: .screen)', to: 'screen = try c.decode(Bool.self, forKey: .screen)' }] },
   { id: 'P2a', clause: 'P2', what: 'busy removed from PocketWriteAnswer.Outcome', edits: [{ file: 'ios/Tortie/Door/Contract.swift', find: 'enum Outcome: String, Sendable, Codable { case done, refused, failed, busy }', to: 'enum Outcome: String, Sendable, Codable { case done, refused, failed }' }] },
   { id: 'P2b', clause: 'P2', what: 'blockedSince read as a door number', edits: [{ file: 'ios/Tortie/Door/Contract.swift', find: 'blockedSince = try c.decode(Double.self, forKey: .blockedSince)', to: 'blockedSince = try c.doorNumber(forKey: .blockedSince)' }] },
@@ -542,6 +552,13 @@ const ARMS = [
   { id: 'X12', reader: true, fixture: 'requests-unread', what: "the reader's R-f stops reading past H.self", edits: [X12_EDIT] },
   { id: 'X13', reader: true, fixture: 'requests-unread', what: "the reader's R-f stops reading Self as the holder in its own body or extension", edits: [X13_EDIT] },
   { id: 'X14', reader: true, fixture: 'requests-unread', what: "the reader's R-e refuses an optional DoorLine set to nil again", edits: [X14_EDIT] },
+  // PHASE 381 (build/p381/SPEC.md D3): R2 reads a /v1/sessions query's word through the SHIPPING
+  // sharedWordOf; a reader that no longer takes the word refuses build 14's every ask for the joins.
+  { id: 'R2j', clause: 'R2', what: 'the shipping sharedWordOf refusing the joins\' word', edits: [{ file: 'src/main/pocket/device-routes.ts', find: "  return values.length === 1 && POCKET_SESSIONS_WITH.some((word) => word === values[0]) ? 'asked' : 'refused';", to: "  return 'refused';" }] },
+  // PHASE 381 (build/p381/SPEC.md D22, §8.7): the reader's one new target
+  // shape, a builder's ONE `if let` piece beginning `?`, broken both ways.
+  { id: 'X15', reader: true, fixture: 'requests-query-piece', what: "the reader no longer reads a builder's one `?` piece (blockedTarget(_ with:) unread)", edits: [{ file: 'build/p33311/swift-wire.mjs', find: "const queryPiece = index === 1 && pieces.length === 2 && piece.conditional && !hasQuery && piece.e.text.startsWith('?');", to: 'const queryPiece = false;' }] },
+  { id: 'X16', reader: true, fixture: 'requests-query-piece', what: 'the reader reads a `?` piece beside another piece, so a `&` piece could be sent with no `?`', edits: [{ file: 'build/p33311/swift-wire.mjs', find: "const queryPiece = index === 1 && pieces.length === 2 && piece.conditional && !hasQuery && piece.e.text.startsWith('?');", to: "const queryPiece = piece.conditional && !hasQuery && piece.e.text.startsWith('?');" }] },
   // Controls: adding is allowed
   { id: 'C1', control: true, what: 'the Mac adds macVersion?: string to PocketBlockedAnswer and the blocked composer sends it', regen: true, edits: [
     { file: 'src/shared/ipc/pocket.ts', find: 'one spelling, handed over rather than spelled by a client.\n   */\n  ageNote: string;', to: 'one spelling, handed over rather than spelled by a client.\n   */\n  ageNote: string;\n  macVersion?: string;' },
@@ -562,7 +579,7 @@ const ARMS = [
   { id: 'C5', control: true, what: 'the Mac raises PER_SOURCE_MAX to 8', edits: [{ file: 'src/main/pocket/door/limits.ts', find: 'export const PER_SOURCE_MAX = 4;', to: 'export const PER_SOURCE_MAX = 8;' }] },
   // The fix round: R5 drives the arms rather than banning a new name, so main
   // may read a query name an old phone never sends.
-  { id: 'C6', control: true, what: 'the blocked arm reads an optional query name no old phone sends', edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.blocked(phoneId);', to: "return query.get('v') === 'later' ? null : routes.blocked(phoneId);" }] },
+  { id: 'C6', control: true, what: 'the blocked arm reads an optional query name no old phone sends', edits: [{ file: 'src/main/pocket/ipc.ts', find: 'return routes.blocked(query, phoneId);', to: "return query.get('v') === 'later' ? null : routes.blocked(query, phoneId);" }] },
   // Phase 333.11.1: the replay reaches no further than the launch phone.
   { id: 'Z0', control: true, what: 'nothing planted', edits: [] },
   // The fix round: an optional line set to nil makes no line (the

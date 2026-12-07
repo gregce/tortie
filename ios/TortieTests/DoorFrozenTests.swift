@@ -443,7 +443,7 @@ enum FrozenRoute {
         case let answer as PocketSessionsAnswer:
             let asked = SessionsQuery(
                 show: answer.asked.show, group: answer.asked.group, sort: answer.asked.sort,
-                agent: answer.asked.agent, machine: answer.asked.machine
+                agent: answer.asked.agent, machine: answer.asked.machine, with: answer.asked.with
             )
             guard (try? SessionsDrawing(answer, asked: asked)) != nil else { return "lost:drawing" }
         case let answer as PocketSessionAnswer:
@@ -837,9 +837,15 @@ enum FrozenRequest {
         }
         let number = { (name: String) -> Int? in values[name].flatMap { Int($0) } }
         switch path {
-        case DoorClient.blockedTarget, DoorClient.pairTarget, DoorClient.endTarget, DoorClient.chooseTarget, DoorClient.sayTarget, DoorClient.keysTarget, DoorClient.startTarget,
+        case DoorClient.pairTarget, DoorClient.endTarget, DoorClient.chooseTarget, DoorClient.sayTarget, DoorClient.keysTarget, DoorClient.startTarget,
              DoorClient.removeTarget, DoorClient.pasteTarget, DoorClient.renameTarget:
             return parts.count == 1 ? (path, nil) : nil
+        case DoorClient.blockedTarget(nil):
+            // Phase 381 (D22): no query (every set up to build 13), or the
+            // joins' word alone (build 14's), rebuilt by the one builder.
+            if parts.count == 1 { return (DoorClient.blockedTarget(nil), nil) }
+            guard names == ["with"], let with = values["with"].flatMap(SessionsWith.init(rawValue:)) else { return nil }
+            return (DoorClient.blockedTarget(with), nil)
         case "/v1/session":
             guard names == ["id"], let id = values["id"] else { return nil }
             return (DoorClient.sessionTarget(id), id)

@@ -130,13 +130,18 @@ struct SampleBook: @unchecked Sendable {
               let rows = list["rows"] as? [Int], let groups = list["groups"] as? [Int],
               let agents = list["agents"] as? [Int], let machines = list["machines"] as? [Int],
               let total = list["total"], let omitted = list["omitted"] else { throw DoorFailure.refused }
-        let asked: [String: Any] = [
+        var asked: [String: Any] = [
             "show": query.show.rawValue,
             "group": query.group.rawValue,
             "sort": query.sort.rawValue,
             "agent": Self.orNull(query.agent),
             "machine": NSNull()
         ]
+        // Phase 381 (D26): the sample answers the joins' word as a Mac that
+        // joined nothing, echoing it and listing no other Mac's session.
+        if let with = query.with {
+            asked["with"] = with.rawValue
+        }
         let drawnRows = try pick(rows, from: "sessionsRows")
         let drawnGroups = try pick(groups, from: "groups")
         let agentChoices = try pick(agents, from: "choices")

@@ -371,6 +371,27 @@
  * first's release and its own once it has one (OR9). A failure to load or run
  * them is one arm, `OR!`, so the arms after this block still run.
  *
+ * PHASE 381 SHOWS THE PROJECTS A MAC JOINED ON ITS PHONE (build/p381/SPEC.md
+ * §8.4). The door is now composed as the host composes it: the reads handed
+ * the SHIPPING phone's shared facts (`createPhoneShares` over this client's
+ * facts, its resolver a recording relay target) as `phoneShared`, a phone's
+ * writes through those facts' writes, a held device's through the recording
+ * fake as before, and the read switch handing `blocked` its query. Outside
+ * the JH arms no join is planted, so every arm above reads the door it read
+ * before. JH1 every distinct request of every frozen set answered alike with
+ * and without a join, none naming a shared id, nothing relayed; JH2 the word
+ * on /v1/sessions and /v1/blocked, each shared row marked with its level and
+ * the echo last, and six other spellings each 404 on sessions and the plain
+ * list on blocked; JH3 a held device asking with the word, 404 and its own
+ * list, nothing relayed; JH4 a way-back id and a made-up id under a real
+ * join's hex on the four reads and seven writes, 404 and the id nobody has;
+ * JH5 twenty keys and a paste at Read, stopped, nothing sent; JH6 the four
+ * writes at Read and write once each, a replay answered with no second send,
+ * and a phone removed mid-write sending nothing; JH7 End, Remove and Rename on
+ * a listed shared id, the id nobody has; JH8 a relay target that never
+ * answers, the screen answered by 10 s and a write failed by 12 s, both under
+ * the door's 15; JH9 a bare `?` never the joins, the word the joins.
+ *
  * It prints one line, `P313_HOSTILE:{...}`, which the runner beside it reads.
  */
 
@@ -386,7 +407,7 @@ import {
   sign as signWith,
   type KeyObject
 } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { connect as netConnect, type Socket } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -419,6 +440,7 @@ import type { PocketWriteDevice } from '../../src/main/pocket/writes.js';
 import type { PocketDeviceScope } from '../../src/main/pocket/device-scope.js';
 import type { PocketJoinRow, PocketStoredInvite } from '../../src/main/pocket/invites.js';
 import type { PocketStore } from '../../src/main/pocket/pairing.js';
+import type { PhoneShareTarget } from '../../src/main/sharing/phone-shares.js';
 import type { StoredTurn } from '../../src/main/overview/store/index.js';
 import type { Session, SessionStatus } from '../../src/shared/types.js';
 
@@ -489,6 +511,10 @@ const { POCKET_EVERY_AGENT } = await import('../../src/main/pocket/device-scope.
 // PHASE 380.1 (build/p3801/SPEC.md §8.3): the agent-and-shell literal, the same way.
 const { POCKET_EVERY_AGENT_AND_SHELL } = await import('../../src/main/pocket/device-scope.js');
 const { createDeviceRoutes } = await import('../../src/main/pocket/device-routes.js');
+// PHASE 381 (build/p381/SPEC.md §8.4): the SHIPPING phone's shared facts and relay, and its two bounds.
+const { createPhoneShares, PHONE_SHARE_HOLD_MS, PHONE_SHARE_WRITE_MS } = await import('../../src/main/sharing/phone-shares.js');
+// The door's own answer bound, which every relay answers inside (D13).
+const { ANSWER_TIMEOUT_MS } = await import('../../src/main/pocket/door/limits.js');
 const { POCKET_NO_SESSION, scopedPocketWrites } = await import('../../src/main/pocket/device-writes.js');
 const { SESSION_NOT_FOUND } = await import('../../src/shared/lifecycle-words.js');
 // PHASE 378 (build/p378/SPEC.md §8.4): the SHIPPING invites, over this client's
@@ -1392,8 +1418,44 @@ try {
    * the one `createPocketRoutes(facts)` it reached before, a scoped device the
    * same composers over its scope, and an id no longer stored nothing.
    */
+  /**
+   * PHASE 381 (build/p381/SPEC.md §8.4, D4, D17): HIS PHONE, SHOWN THE
+   * PROJECTS ITS MAC JOINED. The SHIPPING `createPhoneShares` over this
+   * client's facts and the recording writes below (reached when called, so a
+   * phone's writes land on them as they did), its resolver a RECORDING RELAY
+   * TARGET the JH arms plant (`jhTargets`), so every relay is counted at its
+   * client and nothing leaves this process. The joined rows are planted beside
+   * the shipping facts' own (`jhRows`, `jhProjects`) in the shape
+   * src/main/sharing/sessions.ts's `joinRowsOf` writes, because the shipping
+   * list of a join is driven by the p381 vitest and the probe. All three are
+   * empty outside the JH arms, so every other arm reads the door it read before.
+   */
+  const jhTargets = new Map<string, PhoneShareTarget>();
+  const jhRows: Session[] = [];
+  const jhProjects: ReturnType<PocketFacts['projects']>[number][] = [];
+  const phoneShares = createPhoneShares({
+    facts,
+    writes: {
+      end: (input) => recordingWrites.end(input),
+      choose: (input, still) => recordingWrites.choose(input, still),
+      say: (input, still) => recordingWrites.say(input, still),
+      keys: (input, still) => recordingWrites.keys(input, still),
+      start: (input, still) => recordingWrites.start(input, still),
+      remove: (input) => recordingWrites.remove(input),
+      paste: (input, still) => recordingWrites.paste(input, still),
+      rename: (input) => recordingWrites.rename(input)
+    },
+    target: (sessionId) => jhTargets.get(sessionId) ?? null
+  });
+  const phoneSharedFacts: PocketFacts = {
+    ...phoneShares.facts,
+    sessions: () => [...phoneShares.facts.sessions(), ...jhRows],
+    projects: () => [...phoneShares.facts.projects(), ...jhProjects]
+  };
   const routes = createDeviceRoutes({
     facts,
+    // PHASE 381 (D17): a phone that asks for the joins reads them, as the host hands them.
+    phoneShared: { facts: phoneSharedFacts, levelOf: phoneShares.levelOf },
     device: (phoneId) => phones.find((p) => p.id === phoneId) ?? null,
     served: (phoneId) => deviceRoutesOf(phoneId)
   });
@@ -1789,7 +1851,8 @@ try {
     const row = phones.find((p) => p.id === phoneId);
     if (row === undefined) return NO_WRITE_DEVICE;
     const scope = row.scope;
-    if (scope === undefined) return phoneWriteDevice(recordingWrites);
+    // PHASE 381 (D17): a PHONE's writes relay a joined session's, as the host picks them; a held device keeps the recording fake.
+    if (scope === undefined) return phoneWriteDevice(phoneShares.writes);
     const sees = (sessionId: string): boolean => facts.sessions().some((s) => s.id === sessionId && sessionInScope(s, scope));
     return { writes: scopedPocketWrites(recordingWrites, sees), sees, serves: (id) => deviceServes(phoneId, id) };
   };
@@ -1866,7 +1929,8 @@ try {
     answer: async (route: PocketRoute, query, closing, phoneId) => {
       switch (route.id) {
         case 'blocked': {
-          const composed = routes.blocked(phoneId);
+          // PHASE 381 (D17): the query too, the id still last.
+          const composed = routes.blocked(query, phoneId);
           blockedComposed += 1;
           // PHASE 333.12 (PR6): withdrawn after the answer is composed.
           if (unserveAfterBlocked) {
@@ -5374,6 +5438,297 @@ try {
       evReply = null;
       pasteRows.splice(pasteRows.findIndex((s) => s.id === 'ses_ev_pi'), 1);
       phones = phones.filter((p) => ![evR, evW, evC].some((d) => d.fields.id === p.id));
+      bind.updatePocketDoor({ pins: pinsOf(phones) });
+      listed = listedBefore;
+      await serveNow(servedBefore);
+    }
+
+    // -----------------------------------------------------------------------
+    // PHASE 381 (build/p381/SPEC.md §8.4): HIS PHONE, SHOWN THE PROJECTS ITS
+    // MAC JOINED. Over the SHIPPING createDeviceRoutes handed the SHIPPING
+    // phone's shared facts (`phoneShares`, above) and the SHIPPING write path
+    // over its writes, two joins are planted (one at Read, one at Read and
+    // write) and a third whose client never answers, each a RECORDING relay
+    // client, so every relay is counted where it would leave this Mac. JH1 the
+    // frozen sets' every request answered alike with and without a join; JH2
+    // the word, honest and every other spelling, on both routes; JH3 a held
+    // device with the word; JH4 a way-back id and a made-up one on every
+    // route; JH5 a Read join's writes; JH6 a Read and write join's four writes
+    // once each, a replay and a phone removed mid-write; JH7 End, Remove and
+    // Rename on a listed shared id; JH8 a relay target that never answers;
+    // JH9 a bare `?` and the word on /v1/blocked.
+    // -----------------------------------------------------------------------
+    {
+      const J = JSON.stringify;
+      const listedBefore = listed;
+      const servedBefore = served;
+      const serveNow = async (next: readonly PocketRouteId[]): Promise<void> => {
+        served = next;
+        bind.updatePocketDoor({ routes: served });
+        await new Promise((resolve) => setImmediate(resolve));
+      };
+      await serveNow(servedRoutesOf(pocketRouteIds(), pocketRouteIds()));
+      const HEX_R = '0123456789abcdef';
+      const HEX_W = 'fedcba9876543210';
+      const HEX_STALL = '00112233445566aa';
+      const SID_R = `share:${HEX_R}:ses_owner_r`;
+      const SID_R_WAIT = `share:${HEX_R}:ses_owner_wait`;
+      const SID_W = `share:${HEX_W}:ses_owner_w`;
+      const SID_STALL = `share:${HEX_STALL}:ses_owner_stall`;
+      const WAY_BACK = 'share:aaaaaaaaaaaaaaaa:ses_way_back';
+      const MADE_UP = `share:${HEX_R}:ses_made_up`;
+      /** Every call a relay client was handed: the join, the verb and the owner's id. */
+      const relayedCalls: { join: string; verb: string; ownerId: string }[] = [];
+      const relaysOf = (verbs?: readonly string[]): number => relayedCalls.filter((c) => verbs === undefined || verbs.includes(c.verb)).length;
+      /** A recording relay client for one join; `stall` makes every call one that never answers. */
+      const clientFor = (join: string, stall = false): PhoneShareTarget['client'] => {
+        const rec = <A extends unknown[], T>(verb: string, answer: (ownerId: string, ...rest: A) => T) =>
+          async (ownerId: string, ...rest: A): Promise<T> => {
+            relayedCalls.push({ join, verb, ownerId });
+            if (stall) return await new Promise<T>(() => undefined);
+            return answer(ownerId, ...rest);
+          };
+        return {
+          session: rec('session', (ownerId: string) => ({ session: { sessionId: ownerId, question: null } }) as never),
+          screenNow: rec('screenNow', (ownerId: string) => {
+            const a = screenAnswerOf(ownerId, null);
+            return { ...a, screen: a.screen === null ? null : { ...a.screen, paste: true, pages: true } } as never;
+          }),
+          scrollback: rec('scrollback', (ownerId: string) => honestPage(ownerId, { from: 0, count: 2, depth: 3_000, wrap: 8, keep: 'bottom' } as PocketScrollbackAsk) as never),
+          keys: rec('keys', () => ({ outcome: 'done' }) as never),
+          paste: rec('paste', () => ({ outcome: 'done' }) as never),
+          say: rec('say', () => ({ outcome: 'done' }) as never),
+          choose: rec('choose', () => ({ outcome: 'done' }) as never)
+        } as unknown as PhoneShareTarget['client'];
+      };
+      const jhRow = (id: string, hex: string, status: SessionStatus, level: 'read' | 'read-write'): Session =>
+        ({
+          ...aSession(id, id.slice(-12), status),
+          tmuxName: '',
+          projectPath: `p1 on mac-${hex.slice(0, 4)}`,
+          cwd: `p1 on mac-${hex.slice(0, 4)}`,
+          machine: { id: `share:${hex}`, label: `mac-${hex.slice(0, 4)}`, color: null, answering: true, canRestore: false, restoreReason: null, shared: { level } },
+          recordAbsence: 'remote'
+        }) as unknown as Session;
+      const plant = (): void => {
+        jhRows.length = 0;
+        jhProjects.length = 0;
+        jhTargets.clear();
+        jhRows.push(jhRow(SID_R, HEX_R, 'idle', 'read'), jhRow(SID_R_WAIT, HEX_R, 'needs_input', 'read'), jhRow(SID_W, HEX_W, 'idle', 'read-write'), jhRow(SID_STALL, HEX_STALL, 'idle', 'read-write'));
+        for (const hex of [HEX_R, HEX_W, HEX_STALL]) jhProjects.push({ id: `share:${hex}`, path: `p1 on mac-${hex.slice(0, 4)}`, name: 'p1', machineId: `share:${hex}` } as never);
+        jhTargets.set(SID_R, { client: clientFor(HEX_R), ownerId: 'ses_owner_r', level: 'read', from: `mac-${HEX_R.slice(0, 4)}` });
+        jhTargets.set(SID_R_WAIT, { client: clientFor(HEX_R), ownerId: 'ses_owner_wait', level: 'read', from: `mac-${HEX_R.slice(0, 4)}` });
+        jhTargets.set(SID_W, { client: clientFor(HEX_W), ownerId: 'ses_owner_w', level: 'read-write', from: `mac-${HEX_W.slice(0, 4)}` });
+        jhTargets.set(SID_STALL, { client: clientFor(HEX_STALL, true), ownerId: 'ses_owner_stall', level: 'read-write', from: `mac-${HEX_STALL.slice(0, 4)}` });
+      };
+      const unplant = (): void => {
+        jhRows.length = 0;
+        jhProjects.length = 0;
+        jhTargets.clear();
+      };
+      /** An answer's status and body, every clock and write id masked, for comparing two answers. */
+      const MASKED = new Set(['at', 'write', 'ageText', 'blockedSince', 'seenAtWake', 'createdAt']);
+      const maskedOf = (answer: Answer): string => {
+        let body: unknown = answer.body;
+        try {
+          body = JSON.parse(answer.body);
+        } catch {
+          // not JSON: compared as it came
+        }
+        return `${String(answer.status)}:${J(body, (k, v) => (MASKED.has(k) ? '#' : v))}`;
+      };
+      const ALL = '/v1/sessions?show=all&group=none&sort=recent';
+      const jhP = await allowAnother('a phone that asks for the joins');
+      const jhH = await allowAnother('a Mac held to his door, at Read');
+      phones = phones.map((p) => (p.id === jhH.fields.id ? { ...p, scope: { project: '/p313/project', level: 'read', agent: 'claude', routes: scopeRoutesFor('read'), invite: '381'.padEnd(32, 'a') } as PocketDeviceScope } : p));
+
+      // JH1. Every frozen request of every set that does not ask for the joins, answered alike with and
+      // without a join. Phone build 14's set (build-14) holds the two requests that carry the word
+      // (`with=shared`); those are JH2's and JH9's, and they answer a join's rows on purpose.
+      {
+        const frozenDir = new URL('../../ios/TortieTests/Fixtures/frozen/', import.meta.url);
+        const seen = new Set<string>();
+        const asks: { method: string; target: string; body: string }[] = [];
+        for (const name of readdirSync(frozenDir).filter((n) => n.endsWith('.vectors.json')).sort()) {
+          const vectors = JSON.parse(readFileSync(new URL(name, frozenDir), 'utf8')) as { requests?: { method: string; target: string; body: string }[] };
+          for (const r of vectors.requests ?? []) {
+            if (!['GET', 'POST'].includes(r.method) || r.target.startsWith('/pair') || r.target.startsWith('/v1/start')) continue;
+            if (new URL(r.target, 'https://door.invalid').searchParams.has('with')) continue;
+            const key = `${r.method} ${r.target} ${r.body}`;
+            if (seen.has(key)) continue;
+            seen.add(key);
+            asks.push(r);
+          }
+        }
+        const pass = async (): Promise<string[]> => {
+          const out: string[] = [];
+          for (const r of asks) {
+            if (r.method === 'GET') out.push(maskedOf(await signedAsk(jhP, r.target)));
+            else {
+              let body = r.body;
+              try {
+                const parsed = JSON.parse(r.body) as Record<string, unknown>;
+                if (typeof parsed['write'] === 'string') parsed['write'] = writeId();
+                body = J(parsed);
+              } catch {
+                // a body that is not JSON is sent as it was frozen
+              }
+              out.push(maskedOf(await writeAs(jhP, r.target, Buffer.from(body, 'utf8'))));
+            }
+          }
+          return out;
+        };
+        unplant();
+        const without = await pass();
+        plant();
+        const relaysBefore = relaysOf();
+        const withJoin = await pass();
+        const differ = asks.map((r, i) => ({ r, a: without[i], b: withJoin[i] })).filter((x) => x.a !== x.b);
+        const leaked = withJoin.filter((b) => b.includes('share:') || b.includes('"shared"') || b.includes('"with"'));
+        record('JH1', 'frozen sets', 'alike', ((g: string): string => (g === `alike-${String(asks.length)}-none-shared-relays0` ? 'alike' : g))(`${differ.length === 0 ? `alike-${String(asks.length)}` : `DIFFER ${String(differ.length)}: ${differ[0].r.method} ${differ[0].r.target}`}-${leaked.length === 0 ? 'none-shared' : `LEAKED ${String(leaked.length)}`}-relays${String(relaysOf() - relaysBefore)}`), 'D2, row J0: a request without the word is answered by the object that answered it before, so no phone up to build 13 and no frozen request reads another person\'s session or a byte more.');
+      }
+
+      // JH2. The word: honest on both routes, and every other spelling.
+      {
+        plant();
+        const honest = await signedAsk(jhP, `${ALL}&with=shared`);
+        const b = bodyOf(honest) as { asked?: Record<string, unknown>; rows?: { sessionId: string; shared?: unknown }[] };
+        const rows = b.rows ?? [];
+        const sharedRows = rows.filter((r) => r.sessionId.startsWith('share:'));
+        const marksOk = sharedRows.length === jhRows.length && sharedRows.every((r) => r.shared === (r.sessionId.includes(HEX_R) ? 'read' : 'read-write')) && rows.filter((r) => !r.sessionId.startsWith('share:')).every((r) => r.shared === undefined);
+        const echoed = b.asked?.['with'] === 'shared' && Object.keys(b.asked ?? {}).pop() === 'with';
+        const odd: string[] = [];
+        for (const q of ['&With=shared', '&with=Shared', '&with=shared&with=shared', '&with=', '&with=all', '&with=%20shared']) {
+          const a = await signedAsk(jhP, `${ALL}${q}`);
+          if (verdict(a) !== 'refused-404' || a.body !== '') odd.push(`sessions${q}:${verdict(a)}`);
+        }
+        const plainBlocked = maskedOf(await signedAsk(jhP, '/v1/blocked'));
+        for (const q of ['?With=shared', '?with=Shared', '?with=shared&with=shared', '?with=', '?with=all', '?with=shared&v=1']) {
+          const a = await signedAsk(jhP, `/v1/blocked${q}`);
+          if (maskedOf(a) !== plainBlocked) odd.push(`blocked${q}:${verdict(a)}${a.body.includes('share:') ? ':SHARED' : ''}`);
+        }
+        const blocked = bodyOf(await signedAsk(jhP, '/v1/blocked?with=shared')) as { rows?: { sessionId: string; shared?: unknown }[]; others?: { sessionId: string; shared?: unknown }[] };
+        const waiting = (blocked.rows ?? []).find((r) => r.sessionId === SID_R_WAIT);
+        record('JH2', 'the word', 'marked', ((g: string): string => (g === 'ok-marked-echoed/odd0/waiting-read' ? 'marked' : g))(`${verdict(honest)}-${marksOk ? 'marked' : `MARKS ${J(sharedRows.map((r) => r.shared))}`}-${echoed ? 'echoed' : `ECHO ${J(b.asked)}`}/odd${String(odd.length)}${odd.length > 0 ? ` ${odd[0]}` : ''}/${waiting?.shared === 'read' ? 'waiting-read' : `WAITING ${J(waiting)}`}`), 'D1 to D3, D8: exactly one with=shared asks for the joins, each joined row marked with its level and the echo last; any other spelling is 404 on sessions and the plain list on blocked, as the parent answers them.');
+      }
+
+      // JH3. A Mac held to his door asking with the word: never the joins.
+      {
+        const before = relaysOf();
+        const sessions = await signedAsk(jhH, `${ALL}&with=shared`);
+        const blockedWord = maskedOf(await signedAsk(jhH, '/v1/blocked?with=shared'));
+        const blockedPlain = maskedOf(await signedAsk(jhH, '/v1/blocked'));
+        const one = await signedAsk(jhH, `/v1/session?id=${SID_R}`);
+        record('JH3', 'held + word', 'refused', ((g: string): string => (g === 'refused-404/own-list/refused-404/relays0' ? 'refused' : g))(`${verdict(sessions)}/${blockedWord === blockedPlain && !blockedWord.includes('share:') ? 'own-list' : 'DIFFERS'}/${verdict(one)}/relays${String(relaysOf() - before)}`), 'D3, D17: a Mac held to his door never re-shares another person\'s sessions; its query goes to its own composer, which refuses with as an unknown parameter and ignores it on blocked.');
+      }
+
+      // JH4. A way-back id and a made-up id on every route: the id nobody has, nothing relayed.
+      {
+        const before = relaysOf();
+        const SB = 'from=0&count=2&depth=3000&wrap=8&keep=bottom';
+        const odd: string[] = [];
+        const bodyFor = (verb: string, id: string): Buffer => Buffer.from(J(
+          verb === 'keys' ? { dialog: null, keys: [{ t: 'ab' }], session: id, turn: '0123456789abcdef-3', write: writeId() }
+          : verb === 'paste' ? { dialog: null, session: id, text: 'ab', turn: '0123456789abcdef-1', write: writeId() }
+          : verb === 'say' ? { session: id, text: 'hello', write: writeId() }
+          : verb === 'choose' ? { mark: 'a1b2c3d4e5f6', marker: '1', question: '0123456789abcdef-12', session: id, write: writeId() }
+          : verb === 'end' ? { batch: false, session: id, write: writeId() }
+          : verb === 'rename' ? { name: 'x', session: id, write: writeId() }
+          : { session: id, write: writeId() }), 'utf8');
+        // The bytes the door answers a write handed the id nobody has: each verb's first answer, every other id's held to it.
+        const nobody = new Map<string, string>();
+        const handedFrom = handed.length;
+        // The fix round (the attack lens's plant P3): two near misses of a listed id, a prefix of its owner's
+        // id and an extension of it, are the id nobody has too, never the listed session's.
+        const NEAR_MISSES = [`share:${HEX_R}:ses_owner`, `${SID_R}x`];
+        for (const id of [WAY_BACK, MADE_UP, ...NEAR_MISSES]) {
+          for (const target of [`/v1/session?id=${id}`, `/v1/turns?id=${id}&limit=2`, `/v1/screen?id=${id}`, `/v1/scrollback?id=${id}&${SB}`]) {
+            const a = await signedAsk(jhP, target);
+            if (verdict(a) !== 'refused-404' || a.body !== '') odd.push(`${target}:${verdict(a)}`);
+          }
+          for (const verb of ['keys', 'paste', 'say', 'choose', 'end', 'remove', 'rename']) {
+            const got = maskedOf(await writeAs(jhP, `/v1/${verb}`, bodyFor(verb, id)));
+            if (!nobody.has(verb)) nobody.set(verb, got);
+            if (got !== nobody.get(verb)) odd.push(`${verb}/${id.slice(0, 22)}:${got.slice(0, 60)}`);
+          }
+        }
+        const real = handed.slice(handedFrom).filter((h) => h.sessionId !== POCKET_NO_SESSION);
+        if (real.length > 0) odd.push(`handed ${real[0].verb}:${real[0].sessionId}`);
+        record('JH4', 'unknown ids', 'nobody', ((g: string): string => (g === 'odd0-relays0' ? 'nobody' : g))(`odd${String(odd.length)}${odd.length > 0 ? ` ${odd[0]}` : ''}-relays${String(relaysOf() - before)}`), 'D10, D16: an id the resolver does not hold now is the id nobody has on every route, read 404 and written as an unknown id\'s bytes, and nothing reaches any client; the parent\'s answers told a phone which ids exist.');
+
+        // JH7. End, Remove and Rename on a listed shared id: the id nobody has's bytes.
+        const before7 = relaysOf();
+        const odd7: string[] = [];
+        const handed7 = handed.length;
+        for (const verb of ['end', 'remove', 'rename']) {
+          for (const id of [SID_W, SID_R]) {
+            const got = maskedOf(await writeAs(jhP, `/v1/${verb}`, bodyFor(verb, id)));
+            if (got !== nobody.get(verb)) odd7.push(`${verb}/${id.slice(-12)}:${got.slice(0, 60)}`);
+          }
+        }
+        const real7 = handed.slice(handed7).filter((h) => h.sessionId !== POCKET_NO_SESSION);
+        if (real7.length > 0) odd7.push(`handed ${real7[0].verb}:${real7[0].sessionId}`);
+        record('JH7', 'End Rm Rn', 'nobody', ((g: string): string => (g === 'nobody-bytes-relays0' ? 'nobody' : g))(`${odd7.length === 0 ? 'nobody-bytes' : `ODD ${odd7[0]}`}-relays${String(relaysOf() - before7)}`), 'D9, D16: no End, Remove or Rename on another person\'s session; each answers exactly what an id nobody has answers.');
+      }
+
+      // JH5. A Read join: twenty keys and a paste send nothing.
+      {
+        const before = relaysOf(['keys', 'paste', 'say', 'choose']);
+        const got = new Set<string>();
+        for (let i = 0; i < 20; i += 1) got.add(said(await writeAs(jhP, '/v1/keys', Buffer.from(J({ dialog: null, keys: [{ t: 'a' }], session: SID_R, turn: '0123456789abcdef-3', write: writeId() }), 'utf8'))));
+        got.add(said(await writeAs(jhP, '/v1/paste', Buffer.from(J({ dialog: null, session: SID_R, text: 'ab', turn: '0123456789abcdef-1', write: writeId() }), 'utf8'))));
+        record('JH5', 'Read writes', 'stopped', ((g: string): string => (g === '200:refused:stopped-relays0' ? 'stopped' : g))(`${[...got].join('/')}-relays${String(relaysOf(['keys', 'paste', 'say', 'choose']) - before)}`), 'D12, D15: at Read a write sends nothing to the owner and answers stopped.');
+      }
+
+      // JH6. A Read and write join: each write once, a replay, a phone removed mid-write.
+      {
+        const before = relaysOf(['keys', 'paste', 'say', 'choose']);
+        const keysBody = Buffer.from(J({ dialog: null, keys: [{ t: 'ab' }], session: SID_W, turn: '0123456789abcdef-3', write: writeId() }), 'utf8');
+        const first = await writeAs(jhP, '/v1/keys', keysBody);
+        const got = [said(first)];
+        got.push(said(await writeAs(jhP, '/v1/paste', Buffer.from(J({ dialog: null, session: SID_W, text: 'ab', turn: '0123456789abcdef-1', write: writeId() }), 'utf8'))));
+        got.push(said(await writeAs(jhP, '/v1/say', Buffer.from(J({ session: SID_W, text: 'hello', write: writeId() }), 'utf8'))));
+        got.push(said(await writeAs(jhP, '/v1/choose', Buffer.from(J({ mark: 'a1b2c3d4e5f6', marker: '1', question: '0123456789abcdef-12', session: SID_W, write: writeId() }), 'utf8'))));
+        const perVerb = ['keys', 'paste', 'say', 'choose'].map((v) => relayedCalls.slice().filter((c) => c.verb === v && c.ownerId === 'ses_owner_w').length);
+        const replay = await writeAs(jhP, '/v1/keys', keysBody);
+        const afterReplay = relaysOf(['keys', 'paste', 'say', 'choose']);
+        removeBeforeWrite = jhP.fields.id;
+        const removed = await writeAs(jhP, '/v1/keys', Buffer.from(J({ dialog: null, keys: [{ t: 'z' }], session: SID_W, turn: '0123456789abcdef-3', write: writeId() }), 'utf8'));
+        phones = [...phones.filter((p) => p.id !== jhP.fields.id), jhP.fields];
+        bind.updatePocketDoor({ pins: pinsOf(phones) });
+        record('JH6', 'R+W writes', 'once', ((g: string): string => (g === 'done-x4-once-each/replay-same-no-send/refused-404-no-send' ? 'once' : g))(`${got.every((g) => g === '200:done') ? 'done-x4' : got.join(',')}-${J(perVerb) === J([1, 1, 1, 1]) ? 'once-each' : `SENT ${J(perVerb)}`}/${replay.status === first.status && replay.body === first.body && afterReplay - before === 4 ? 'replay-same-no-send' : 'REPLAY-DIFFERS'}/${verdict(removed)}-${relaysOf(['keys', 'paste', 'say', 'choose']) === afterReplay ? 'no-send' : 'SENT'}`), 'D15: a write lands once or not at all: each verb reaches the owner once, a replay of its write id answers the ledger\'s bytes with no second send, and a phone removed before the act sends nothing.');
+      }
+
+      // JH8. A relay target that never answers: the screen by 10 s, a write by 12 s, both
+      // under the door's own 15 s. Driven through the SHIPPING reads and the phone's write
+      // device directly, because this client's door cuts every answer at HOSTILE_ANSWER_MS.
+      {
+        const t0 = Date.now();
+        const device = phoneWriteDevice(phoneShares.writes);
+        const sentBefore = relayedCalls.filter((c) => c.verb === 'keys' && c.ownerId === 'ses_owner_stall').length;
+        const [screen, write] = await Promise.all([
+          routes.screen(new URLSearchParams(`id=${SID_STALL}`), () => false, jhP.fields.id).then((a) => ({ a, at: Date.now() - t0 })),
+          (device.writes as PocketWrites)
+            .keys({ sessionId: SID_STALL, keys: [{ t: 'q' }], turn: '0123456789abcdef-3', dialog: null } as never, () => true)
+            .then((a) => ({ a, at: Date.now() - t0 }))
+        ]);
+        const sent = relayedCalls.filter((c) => c.verb === 'keys' && c.ownerId === 'ses_owner_stall').length - sentBefore;
+        const screenOk = screen.a !== null && screen.at >= PHONE_SHARE_HOLD_MS - 1_000 && screen.at < ANSWER_TIMEOUT_MS;
+        const writeOk = write.a.outcome === 'failed' && write.at >= PHONE_SHARE_WRITE_MS - 1_000 && write.at < ANSWER_TIMEOUT_MS && sent === 1;
+        record('JH8', 'stalled', 'bounded', ((g: string): string => (g === 'screen-answered-by-10s/write-failed-by-12s-sent-once' ? 'bounded' : g))(`${screenOk ? 'screen-answered-by-10s' : `SCREEN ${screen.a === null ? 'null (the door 404)' : 'answered'} at ${String(screen.at)} ms`}/${writeOk ? 'write-failed-by-12s-sent-once' : `WRITE ${String(write.a.outcome)} at ${String(write.at)} ms, sent ${String(sent)}`}`), 'D13: every relay answers inside the door\'s own 15 s, so a phone is never told the session is gone by a door 404; a write past its bound is failed and never sent again.');
+      }
+
+      // JH9. A bare `?` on /v1/blocked is never the joins; the word is.
+      {
+        const bare = await signedAsk(jhP, '/v1/blocked?');
+        const plain = maskedOf(await signedAsk(jhP, '/v1/blocked'));
+        const word = await signedAsk(jhP, '/v1/blocked?with=shared');
+        const bareOk = (verdict(bare) === 'refused-404' && bare.body === '') || maskedOf(bare) === plain;
+        record('JH9', 'blocked ?', 'plain', ((g: string): string => (g === 'bare-plain/word-shared' ? 'plain' : g))(`${bareOk ? 'bare-plain' : `BARE ${verdict(bare)}${bare.body.includes('share:') ? ':SHARED' : ''}`}/${verdict(word) === 'ok' && word.body.includes(SID_R_WAIT) ? 'word-shared' : `WORD ${verdict(word)}`}`), 'D22: a bare ? is answered as the parent answers it (the door\'s own refusal or the plain list), never the joins; exactly the word is.');
+      }
+
+      unplant();
+      phones = phones.filter((p) => ![jhP, jhH].some((d) => d.fields.id === p.id));
       bind.updatePocketDoor({ pins: pinsOf(phones) });
       listed = listedBefore;
       await serveNow(servedBefore);

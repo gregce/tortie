@@ -922,6 +922,30 @@
  *        carried to ScreenPicture; be7 no Copy word, identifier or owner check
  *        added by the pull (D10).
  *
+ *   PHASE 381, A PROJECT THE MAC JOINED ON ITS PHONE (build/p381/SPEC.md D20
+ *   to D27, §8.5; his words of 2026-12-07). Two rules move and one is new:
+ *
+ *   (s)  the build is 14 (`PHONE_BUILD`), and its "not uploaded" fixtures 15.
+ *   (aa4) `SESSIONS_QUERY_ORDER` gains `with`, the sixth `if let` piece.
+ *   (bf) NEW, THE JOINS ON THE PHONE: bf1 SessionsWith exactly `shared`,
+ *        SessionsQuery's last stored property `var with: SessionsWith?`, and
+ *        sessionsTarget's sixth piece the word through queryValue; bf2
+ *        blockedTarget(_ with:) the one /v1/blocked spelling, its query only
+ *        `?with=` behind an `if let`, no static target with a query, and every
+ *        blocked read asking `.shared`; bf3 SessionsModel.load's one stored Task
+ *        holding the word's read and at most one more, only after
+ *        withoutJoins(query, after:) answered a refusal (.pairAgain or
+ *        .backToList), and nothing in Screens/Sessions*.swift (a class's
+ *        stored property, a static, @AppStorage, a UserDefaults key) keeping a
+ *        refusal; bf4 SharedLevel exactly read and readWrite = "read-write",
+ *        `shared` decoded by `try c.decodeIfPresent(SharedLevel.self, forKey:
+ *        .shared)` at least three times and never behind `try?`; bf5 no shared
+ *        row reaching End these' selection (the circle and the tap in
+ *        ListScreen.swift, BatchConfirm.of's rows and selection); bf6 the three
+ *        words in Copy.swift under their /// Mac: lines, the read-only line
+ *        composed lead + from + tail, and SharedChip drawn with Tokens and
+ *        Copy alone; bf7 Alerts.isSessionId and its idLength as at the parent.
+ *
  * Every rule also proves its own scanner on texts it holds, before it reads a
  * file, so a scanner that stopped finding is never taken for a clean tree.
  *
@@ -3575,8 +3599,11 @@ export const PHONE_BUNDLE_ID = 'com.itavero.tortie.phone';
  * 1.0.0 (13) since Phase 349 (build/p349/SPEC.md §0.4 rule 12, §7.3), the
  * phone build that calls `rename`, cut from that phase's tree (build 12 was
  * archived from 348's); the "not uploaded" fixtures below are 14.
+ * 1.0.0 (14) since Phase 381 (build/p381/SPEC.md D27, §8.5), the phone build
+ * that asks for the projects its Mac joined (`with=shared`) and draws their
+ * sessions; the "not uploaded" fixtures below are 15.
  */
-export const PHONE_BUILD = '13';
+export const PHONE_BUILD = '14';
 
 /** The asset catalog, relative to the app folder, and the one set it holds. */
 const ICON_CATALOG = 'Assets.xcassets';
@@ -7354,8 +7381,8 @@ export const SESSIONS_CHOICES_FILE = 'Screens/SessionsChoices.swift';
 export const SESSIONS_KEYS = Object.freeze(['tortie.sessions.show', 'tortie.sessions.group', 'tortie.sessions.sort']);
 /** The three closed words a key may hold, by their Swift enum. */
 export const SESSIONS_WORDS = Object.freeze(['SessionsShow', 'SessionsGroupBy', 'SessionsSortBy']);
-/** The query's parameters, in the one order `sessionsTarget` writes them (§6.4.2). */
-export const SESSIONS_QUERY_ORDER = Object.freeze(['show', 'group', 'sort', 'agent', 'machine']);
+/** The query's parameters, in the one order `sessionsTarget` writes them (§6.4.2); `with` sixth since Phase 381 (build/p381/SPEC.md D20, bf1). */
+export const SESSIONS_QUERY_ORDER = Object.freeze(['show', 'group', 'sort', 'agent', 'machine', 'with']);
 /** The one reason the app's UserDefaults use carries (D13). */
 export const SESSIONS_DEFAULTS_REASONS = Object.freeze(['CA92.1']);
 /** The identifiers (aa6) reads, by value: Identifiers.swift names them. */
@@ -8905,8 +8932,8 @@ const selectSwap = (label, text, from, to) => {
   expect('(s) catches a team set by an xcconfig', sRun(pbxSign(), [{ name: 'S.xcconfig', text: `DEVELOPMENT_TEAM = ${RELEASE_TEAM}\n` }]).length > 0);
   expect('(s) leaves an xcconfig comment alone', sRun(pbxSign(), [{ name: 'S.xcconfig', text: `// DEVELOPMENT_TEAM = ${RELEASE_TEAM}\n` }]).length === 0);
   expect('(s) catches another bundle id', sRun(pbxSign({ appRelease: his + identity.replace('com.itavero.tortie.phone;', 'com.itavero.tortie.phone2;') })).length > 0);
-  expect('(s) catches versions that disagree', sRun(pbxSign({ appRelease: his + identity.replace(`CURRENT_PROJECT_VERSION = ${PHONE_BUILD};`, 'CURRENT_PROJECT_VERSION = 14;') })).length > 0);
-  const nextBuild = (text) => text.replace(`CURRENT_PROJECT_VERSION = ${PHONE_BUILD};`, 'CURRENT_PROJECT_VERSION = 14;');
+  expect('(s) catches versions that disagree', sRun(pbxSign({ appRelease: his + identity.replace(`CURRENT_PROJECT_VERSION = ${PHONE_BUILD};`, 'CURRENT_PROJECT_VERSION = 15;') })).length > 0);
+  const nextBuild = (text) => text.replace(`CURRENT_PROJECT_VERSION = ${PHONE_BUILD};`, 'CURRENT_PROJECT_VERSION = 15;');
   expect('(s) catches the app at a build this round does not upload, even when Debug and Release agree', sRun(pbxSign({ appDebug: adHoc + nextBuild(identity), appRelease: his + nextBuild(identity) })).length > 0);
   expect('(s) catches a test bundle at another build', sRun(pbxSign({ testRelease: `${adHoc}        CURRENT_PROJECT_VERSION = 2;\n` })).length > 0);
   expect('(s) accepts a test bundle at this build', sRun(pbxSign({ testRelease: `${adHoc}        CURRENT_PROJECT_VERSION = ${PHONE_BUILD};\n` })).length === 0);
@@ -10788,6 +10815,8 @@ const selectSwap = (label, text, from, to) => {
     '        var target = "/v1/sessions?show=\\(queryValue(query.show.rawValue))&group=\\(queryValue(query.group.rawValue))&sort=\\(queryValue(query.sort.rawValue))"',
     '        if let agent = query.agent { target += "&agent=\\(queryValue(agent))" }',
     '        if let machine = query.machine { target += "&machine=\\(queryValue(machine))" }',
+    // Phase 381 (D20): the word for the joins, the sixth piece.
+    '        if let with = query.with { target += "&with=\\(queryValue(with.rawValue))" }',
     '        return target',
     '    }',
     '    static func queryValue(_ value: String) -> String { value }',
@@ -16340,6 +16369,9 @@ export const SAMPLE_REACH = Object.freeze({
   PushAddress: 'the alert address AlertsKept holds; a value',
   PushEnvironment: 'which of Apple\'s two hosts an address is for; a value',
   BatchSkip: 'why End these left a session, which a Copy word names',
+  // Phase 381 (build/p381/SPEC.md D20, D23): the joins' word a query and the
+  // asked echo hold, and the level a shared row carries; closed words, values.
+  SessionsWith: 'the joins\' word a query and the contract\'s asked echo hold (Phase 381, D20); a closed word',
   Token: 'the colour table Tokens reads',
   Face: 'the type faces Words draws in'
 });
@@ -20203,6 +20235,453 @@ export function ruleHostilePagesArms(hostile, copy) {
   expect('(t) Phase 350: catches a third page arm no rule reads', t50(t50s('\n});', ",\n  'pages-sideways': { ends: 'drawn', pagesFlag: 'absent', posts: 0, at: 'screen-grid', expect: [] }\n});")) > 0);
 }
 
+
+// ---- (bf) THE JOINS ON THE PHONE (Phase 381, build/p381/SPEC.md D20 to D27, §8.5) ----
+//
+// Since Phase 381 the phone asks its Mac for the sessions of the projects that
+// Mac joined with one word, `with=shared`, on /v1/sessions and /v1/blocked,
+// asks once more without it when an older Mac refuses it and remembers no
+// refusal, decodes the level a shared row carries strictly, draws it in the
+// Mac's own words, and never lets End these hold a shared row. Alerts do not
+// move: a shared id is never an alert's session.
+
+/** The file that holds the Sessions tab's model and its one read (D21). */
+const JOINS_SESSIONS_FILE = 'Screens/SessionsScreen.swift';
+/** The Mac module that owns the three words the phone draws for another Mac's session (D24). */
+const JOINS_MAC_WORDS = 'src/renderer/sharing/sharing-copy.ts';
+/** The three words, by Copy name and value (D24; conformance:phonecopy holds them to the Mac byte for byte). */
+export const JOINS_WORDS = Object.freeze([
+  ['sharedRead', 'read'],
+  ['sharedReadWrite', 'read and write'],
+  ['sharedReadOnlyLead', 'Read only. '],
+  ['sharedReadOnlyTail', ' has not let this Mac write.']
+]);
+/** `blockedTarget`'s whole body, white space taken out (D22, bf2). */
+const JOINS_BLOCKED_BODY = '{vartarget="/v1/blocked"ifletwith{target+="?with=\\(queryValue(with.rawValue))"}returntarget}';
+/** `sessionsTarget`'s sixth piece, white space taken out (D20, bf1). */
+const JOINS_SESSIONS_PIECE = 'ifletwith=query.with{target+="&with=\\(queryValue(with.rawValue))"}';
+/** Alerts.isSessionId's body at the parent (ada77a9a), white space taken out: a shared id (with `:`) is never an alert's (bf7). */
+const JOINS_ALERT_ID_BODY = '{idLength.contains(id.utf8.count)&&id.utf8.allSatisfy{bytein(byte>=UInt8(ascii:"A")&&byte<=UInt8(ascii:"Z"))||(byte>=UInt8(ascii:"a")&&byte<=UInt8(ascii:"z"))||(byte>=UInt8(ascii:"0")&&byte<=UInt8(ascii:"9"))||byte==UInt8(ascii:"-")}}';
+
+const joinsSquash = (s) => s.replace(/\s+/g, '');
+
+/** A type's stored properties at its own depth, typed (`var NAME:`) or not (`var NAME =`), its statics included (bf3). */
+function joinsStored(bare, type) {
+  const body = bare.slice(type.open + 1, type.close);
+  const out = [];
+  let depth = 0;
+  for (const line of body.split('\n')) {
+    if (depth === 0) {
+      const m = /^\s*(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:private|fileprivate|internal|public|static|lazy|weak|nonisolated|final)(?:\s*\(\s*\w+\s*\))?\s+)*(?:let|var)\s+([A-Za-z_]\w*)\s*[:=]/.exec(line);
+      if (m !== null) out.push(m[1]);
+    }
+    for (const ch of line) depth += ch === '{' ? 1 : ch === '}' ? -1 : 0;
+  }
+  return out;
+}
+
+/** Rule (bf), pure over the app's Swift files (`{ name, source }`). */
+export function ruleJoinsOnPhone(files) {
+  const findings = [];
+  const said = { pieces: 0, blocked: 0, reads: 0, decodes: 0, words: 0 };
+  const all = files.map((f) => lexedFile(files, f.name)).filter((f) => f !== null);
+  const byName = (name) => all.find((f) => f.name === name) ?? null;
+  const typeIn = (file, name, kind = null) => file?.types.find((t) => t.name === name && (kind === null || t.kind === kind)) ?? null;
+  const typeBody = (file, t) => (t === null ? '' : file.bare.slice(t.open, t.close + 1));
+  const typeCode = (file, t) => (t === null ? '' : file.code.slice(t.open, t.close + 1));
+  const casesOf = (file, t) => [...typeCode(file, t).matchAll(/\bcase\s+([^\n{]+)/g)].flatMap((m) => m[1].split(',').map((c) => c.trim()));
+
+  // bf1 SessionsWith exactly `shared`; SessionsQuery's last stored property is
+  // `var with: SessionsWith?`; sessionsTarget's sixth piece through queryValue.
+  const choices = byName('Screens/SessionsChoices.swift');
+  const withDecls = all.flatMap((f) => f.types.filter((t) => t.name === 'SessionsWith').map((t) => ({ f, t })));
+  if (withDecls.length !== 1 || withDecls[0].f.name !== 'Screens/SessionsChoices.swift' || withDecls[0].t.kind !== 'enum') findings.push(`bf1: SessionsWith is declared ${String(withDecls.length)} time(s); once, an enum in Screens/SessionsChoices.swift (D20)`);
+  else {
+    const cases = casesOf(withDecls[0].f, withDecls[0].t);
+    if (cases.join() !== 'shared') findings.push(`bf1: SessionsWith's cases are ${cases.join(', ') || 'none'}; exactly shared, the contract's one word (POCKET_SESSIONS_WITH, D1)`);
+  }
+  const query = typeIn(choices, 'SessionsQuery');
+  const fields = query === null ? [] : storedFields(choices.bare, query);
+  if (query === null) findings.push('bf1: Screens/SessionsChoices.swift declares no SessionsQuery');
+  else if (fields[fields.length - 1] !== 'with' || !/\bvar\s+with\s*:\s*SessionsWith\s*\?/.test(typeBody(choices, query))) findings.push(`bf1: SessionsQuery's stored properties are ${fields.join(', ')}; the last is var with: SessionsWith?, so a query without the word is build 13's (D20)`);
+  const client = byName('Door/DoorClient.swift');
+  const sessionsTarget = client === null ? undefined : funcsNamed(client, 'sessionsTarget', 'DoorClient')[0];
+  const sessionsCode = sessionsTarget === undefined ? '' : joinsSquash(client.code.slice(sessionsTarget.bodyOpen, sessionsTarget.bodyClose + 1));
+  said.pieces = sessionsCode.split(JOINS_SESSIONS_PIECE).length - 1;
+  if (said.pieces !== 1 || !sessionsCode.endsWith(`${JOINS_SESSIONS_PIECE}returntarget}`)) findings.push('bf1: DoorClient.sessionsTarget does not end with the one piece if let with = query.with { target += "&with=\\(queryValue(with.rawValue))" } before return target; the word is the sixth piece, through queryValue, after machine (D20)');
+
+  // bf2 blockedTarget the one /v1/blocked spelling, its query only `?with=` behind an if let.
+  const blockedStrings = all.flatMap((f) => f.strings.filter((s) => s.value.startsWith('/v1/blocked')).map((s) => ({ f, s })));
+  said.blocked = blockedStrings.length;
+  const blockedFn = client === null ? undefined : funcsNamed(client, 'blockedTarget', 'DoorClient')[0];
+  if (blockedFn === undefined) findings.push('bf2: DoorClient declares no static func blockedTarget(_ with: SessionsWith?) -> String (D22)');
+  else {
+    if (joinsSquash(client.code.slice(blockedFn.bodyOpen, blockedFn.bodyClose + 1)) !== JOINS_BLOCKED_BODY) findings.push('bf2: DoorClient.blockedTarget is not exactly var target = "/v1/blocked", if let with { target += "?with=\\(queryValue(with.rawValue))" }, return target; nil is build 13\'s target and no target ends in a bare ? (D22)');
+    if (!/\bstatic\s+func\s+blockedTarget\s*\(\s*_\s+with\s*:\s*SessionsWith\s*\?\s*\)\s*->\s*String\b/.test(client.bare)) findings.push('bf2: blockedTarget is not static func blockedTarget(_ with: SessionsWith?) -> String (D22)');
+  }
+  if (blockedStrings.length !== 1 || (blockedFn !== undefined && !(blockedStrings[0].f.name === 'Door/DoorClient.swift' && blockedStrings[0].s.start > blockedFn.bodyOpen && blockedStrings[0].s.end < blockedFn.bodyClose))) findings.push(`bf2: /v1/blocked is spelled ${String(blockedStrings.length)} time(s) (${blockedStrings.map((x) => atLine(x.f, x.s.start)).join(', ')}); once, inside DoorClient.blockedTarget (D22)`);
+  if (client !== null && /\bstatic\s+let\s+blockedTarget\b/.test(client.bare)) findings.push('bf2: DoorClient still declares static let blockedTarget, a static target the word cannot reach (D22)');
+  for (const f of all) {
+    for (const m of f.bare.matchAll(/\bblockedTarget\s*\(/g)) {
+      if (isDecl(f.bare, m.index)) continue;
+      const open = m.index + m[0].length - 1;
+      const close = closeParen(f.bare, open);
+      const arg = joinsSquash(f.bare.slice(open + 1, close === -1 ? open + 1 : close));
+      if (arg !== '.shared') findings.push(`bf2: ${atLine(f, m.index)} asks blockedTarget(${arg}); every blocked read build 14 makes asks the joins, .shared (D22)`);
+    }
+  }
+
+  // bf3 The retry: inside load's one stored Task, at most one second read, only
+  // after a refusal, and nothing in the Sessions files remembers the refusal.
+  const sessions = byName(JOINS_SESSIONS_FILE);
+  const load = sessions === null ? undefined : funcsNamed(sessions, 'load', 'SessionsModel')[0];
+  if (load === undefined) findings.push(`bf3: ${JOINS_SESSIONS_FILE} declares no SessionsModel.load, the tab's one read (D21)`);
+  else {
+    const body = bodyText(sessions, load);
+    const reads = [...body.matchAll(/\bdoor\s*\.\s*sessions\s*\(/g)];
+    said.reads = reads.length;
+    // Every Task the read makes, with its span; the one that reads /v1/sessions holds both reads.
+    const spans = [...body.matchAll(/\bTask\s*\{/g)].map((m) => {
+      const open = m.index + m[0].length - 1;
+      let depth = 0;
+      for (let i = open; i < body.length; i += 1) {
+        if (body[i] === '{') depth += 1;
+        else if (body[i] === '}') {
+          depth -= 1;
+          if (depth === 0) return { open, close: i };
+        }
+      }
+      return { open, close: body.length };
+    });
+    const holding = spans.filter((s) => reads.some((r) => r.index > s.open && r.index < s.close));
+    if (holding.length !== 1) findings.push(`bf3: SessionsModel.load reads /v1/sessions inside ${String(holding.length)} Task(s); ONE stored Task holds both reads, so a pull cancels the second read with the first (D21)`);
+    else {
+      const taskOpen = holding[0].open;
+      const taskClose = holding[0].close;
+      if (reads.length !== 2 || reads.some((r) => r.index < taskOpen || r.index > taskClose)) findings.push(`bf3: SessionsModel.load reads /v1/sessions ${String(reads.length)} time(s)${reads.length === 2 ? ', not both inside its one Task' : ''}; twice inside the one Task, the word's read and at most one read without it (D21)`);
+      else {
+        const between = body.slice(reads[0].index, reads[1].index);
+        const second = closeParen(body, reads[1].index + reads[1][0].length - 1);
+        const arg = joinsSquash(body.slice(reads[1].index + reads[1][0].length, second === -1 ? reads[1].index : second));
+        const bound = /\bif\s+let\s+(\w+)\s*=\s*Self\s*\.\s*withoutJoins\s*\(\s*query\s*,\s*after\s*:\s*\w+\s*\)/.exec(between);
+        if (bound === null || arg !== bound[1]) findings.push('bf3: the second read is not door.sessions(<the query withoutJoins answered>), behind if let … = Self.withoutJoins(query, after: <the first read\'s failure>); a read without the word follows only a refusal (D21)');
+        const firstArg = joinsSquash(body.slice(reads[0].index + reads[0][0].length, closeParen(body, reads[0].index + reads[0][0].length - 1)));
+        if (firstArg !== 'query') findings.push(`bf3: the first read asks door.sessions(${firstArg}); it asks the model's query, which always holds the word (D20)`);
+      }
+    }
+  }
+  const without = sessions === null ? undefined : funcsNamed(sessions, 'withoutJoins', 'SessionsModel')[0];
+  if (without === undefined) findings.push('bf3: SessionsModel declares no withoutJoins(_:after:), the one rule for the second read (D21)');
+  else {
+    const w = joinsSquash(bodyText(sessions, without));
+    if (!w.includes('guardquery.with!=nil') || !/case\.pairAgain,\.backToList:varplain=queryplain\.with=nilreturnplain/.test(w) || !w.includes('case.draw:returnnil') || !w.includes('DoorWords.consequence(of:error,reading:.list)')) findings.push('bf3: withoutJoins does not answer the query with its word taken out only after a refusal (DoorWords.consequence(of:reading: .list) .pairAgain or .backToList) of a read that asked it, and nil otherwise (D21)');
+  }
+  for (const f of all.filter((x) => /^Screens\/Sessions[^/]*\.swift$/.test(x.name))) {
+    for (const t of f.types.filter((x) => x.kind === 'class' || x.kind === 'actor')) {
+      for (const name of joinsStored(f.bare, t)) if (/with|shared|join|refus/i.test(name)) findings.push(`bf3: ${f.name}'s ${t.name} keeps ${name}; nothing remembers that a Mac refused the word, so the next read asks with it again (D21)`);
+    }
+    for (const m of f.bare.matchAll(/\bstatic\s+(?:var|let)\s+(\w+)/g)) if (/with|shared|join|refus/i.test(m[1])) findings.push(`bf3: ${atLine(f, m.index)} declares static ${m[1]}; nothing remembers the word's refusal (D21)`);
+    for (const m of f.bare.matchAll(/@(?:AppStorage|SceneStorage)\b/g)) findings.push(`bf3: ${atLine(f, m.index)} stores a setting; the Sessions files keep three words in UserDefaults alone and nothing of the joins (D21)`);
+    for (const s of f.strings) if (/^tortie\./.test(s.value) && /with|shared|join/i.test(s.value)) findings.push(`bf3: ${atLine(f, s.start)} names a key ${JSON.stringify(s.value)}; nothing of the joins is kept (D21)`);
+  }
+
+  // bf4 SharedLevel exactly two words; `shared` decoded strictly, never behind try?.
+  const levels = all.flatMap((f) => f.types.filter((t) => t.name === 'SharedLevel').map((t) => ({ f, t })));
+  if (levels.length !== 1 || levels[0].t.kind !== 'enum') findings.push(`bf4: SharedLevel is declared ${String(levels.length)} time(s); once, an enum (D23)`);
+  else {
+    const cases = casesOf(levels[0].f, levels[0].t).map(joinsSquash);
+    if (cases.join() !== 'read,readWrite="read-write"' || !/\benum\s+SharedLevel\s*:\s*String\b/.test(levels[0].f.bare)) findings.push(`bf4: SharedLevel's cases are ${cases.join(', ')}; exactly read and readWrite = "read-write", raw String, the Mac's two words (D23)`);
+  }
+  const contract = byName('Door/Contract.swift');
+  const decodes = contract === null ? [] : [...contract.code.matchAll(/([^\n]*)\bforKey\s*:\s*\.shared\b[^\n]*/g)].filter((m) => /decode/.test(m[0]));
+  said.decodes = decodes.length;
+  for (const m of decodes) {
+    if (!/^\s*shared\s*=\s*try\s+c\s*\.\s*decodeIfPresent\s*\(\s*SharedLevel\s*\.\s*self\s*,\s*forKey\s*:\s*\.shared\s*\)\s*$/.test(m[0])) findings.push(`bf4: ${atLine(contract, m.index)} reads shared as ${JSON.stringify(m[0].trim())}; it is shared = try c.decodeIfPresent(SharedLevel.self, forKey: .shared), absent nil and a word this build does not know refusing the answer (D23)`);
+  }
+  if (decodes.length < 3) findings.push(`bf4: Door/Contract.swift decodes shared ${String(decodes.length)} time(s); on the blocked row, the Sessions row and the Sessions group, at least three (D23)`);
+  for (const f of all) for (const m of f.bare.matchAll(/\btry\s*\?\s*[\w.]*decodeIfPresent\s*\(\s*SharedLevel\b/g)) findings.push(`bf4: ${atLine(f, m.index)} reads a level behind try?; an unknown level refuses the answer, never reads as this Mac's own row (D23)`);
+
+  // bf5 No shared row reaches End these' selection.
+  const list = byName('Screens/ListScreen.swift');
+  if (list === null) findings.push('bf5: Screens/ListScreen.swift does not exist');
+  else {
+    const marks = [...list.bare.matchAll(/\bEndBatchRowMark\s*\(/g)];
+    for (const m of marks) {
+      const before = list.bare.slice(Math.max(0, m.index - 200), m.index);
+      if (!/\bif\s+let\s+batch\s*,\s*batch\s*\.\s*showsMarks\s*,\s*row\s*\.\s*shared\s*==\s*nil\s*\{\s*$/.test(before)) findings.push(`bf5: ${atLine(list, m.index)} draws End these' circle under no test that the row is not another Mac's (row.shared == nil) (D25)`);
+    }
+    if (marks.length === 0) findings.push('bf5: Screens/ListScreen.swift draws no EndBatchRowMark, so the rule read nothing');
+    const toggles = [...list.bare.matchAll(/\bbatch\s*\.\s*toggle\s*\(/g)];
+    for (const m of toggles) {
+      const line = list.bare.slice(list.bare.lastIndexOf('\n', m.index) + 1, m.index);
+      if (!/\bif\s+row\s*\.\s*shared\s*==\s*nil\s*\{\s*$/.test(line)) findings.push(`bf5: ${atLine(list, m.index)} ticks a row with no test that it is not another Mac's; a shared row's tap ticks nothing (D25)`);
+    }
+  }
+  const batch = byName('Screens/EndBatch.swift');
+  const of = batch === null ? undefined : funcsNamed(batch, 'of', 'BatchConfirm')[0];
+  if (of === undefined) findings.push('bf5: Screens/EndBatch.swift declares no BatchConfirm.of');
+  else {
+    const body = bodyText(batch, of);
+    const filter = /\blet\s+rows\s*=\s*rows\s*\.\s*filter\s*\{\s*\$0\s*\.\s*shared\s*==\s*nil\s*\}/.exec(body);
+    const subtract = /\blet\s+selected\s*=\s*selected\s*\.\s*subtracting\s*\(/.exec(body);
+    const chosen = /\blet\s+chosen\s*=/.exec(body);
+    if (filter === null || subtract === null || chosen === null || filter.index > chosen.index || subtract.index > chosen.index) findings.push('bf5: BatchConfirm.of does not take another Mac\'s rows out of the rows and the selection (let rows = rows.filter { $0.shared == nil }, selected.subtracting(…)) before it counts, so a shared row could be a target or called "already ended" (D25)');
+  }
+
+  // bf6 The three words, each the Mac's, and SharedChip drawn with Tokens alone.
+  const copy = byName('Style/Copy.swift');
+  for (const [name, value] of JOINS_WORDS) {
+    const m = copy === null ? null : new RegExp(`///\\s*Mac:\\s*${JOINS_MAC_WORDS.replace(/[./]/g, '\\$&')}\\s*⟦[^\\n]*⟧\\s*\\n\\s*static\\s+let\\s+${name}\\s*=\\s*"([^"\\n]*)"`).exec(copy.source);
+    if (m === null) findings.push(`bf6: Style/Copy.swift declares no ${name} directly under its /// Mac: ${JOINS_MAC_WORDS} line (D24)`);
+    else if (m[1] !== value) findings.push(`bf6: ${name} is ${JSON.stringify(m[1])}; it is ${JSON.stringify(value)}, the Mac's word (D24, §5)`);
+    else said.words += 1;
+  }
+  if (copy !== null && !/\bstatic\s+func\s+sharedReadOnly\s*\(\s*_\s+(\w+)\s*:\s*String\s*\)\s*->\s*String\s*\{\s*sharedReadOnlyLead\s*\+\s*\1\s*\+\s*sharedReadOnlyTail\s*\}/.test(copy.bare)) findings.push('bf6: Copy.sharedReadOnly(_:) is not sharedReadOnlyLead + from + sharedReadOnlyTail (D24)');
+  const pieces = byName('Screens/Pieces.swift');
+  const chip = typeIn(pieces, 'SharedChip', 'struct');
+  if (chip === null) findings.push('bf6: Screens/Pieces.swift declares no struct SharedChip (D24)');
+  else {
+    const body = typeBody(pieces, chip);
+    if (/\bColor\s*[.(]|\bUIColor\b|#[0-9A-Fa-f]{6}\b|\.foregroundColor\s*\(\s*\./.test(body)) findings.push('bf6: SharedChip names a colour of its own; it is drawn with Tokens alone (rule a)');
+    if (!/\bTokens\s*\./.test(body)) findings.push('bf6: SharedChip draws with no Tokens colour');
+    if (pieces.strings.some((s) => s.start > chip.open && s.end < chip.close && s.value.length > 0)) findings.push('bf6: SharedChip spells a word of its own; its words are Copy.sharedRead and Copy.sharedReadWrite (D24)');
+    if (!/\bCopy\s*\.\s*sharedRead\b/.test(body) || !/\bCopy\s*\.\s*sharedReadWrite\b/.test(body) || !/\bText\s*\(\s*verbatim\s*:/.test(body)) findings.push('bf6: SharedChip does not draw Copy.sharedRead and Copy.sharedReadWrite through Text(verbatim:) (D24)');
+  }
+
+  // bf7 Alerts.isSessionId as at the parent: an id with a colon is never an alert's session.
+  const alerts = byName('Alerts/Alerts.swift');
+  const idFn = alerts === null ? undefined : funcsNamed(alerts, 'isSessionId')[0];
+  if (idFn === undefined || joinsSquash(alerts.code.slice(idFn.bodyOpen, idFn.bodyClose + 1)) !== JOINS_ALERT_ID_BODY || !/\bstatic\s+let\s+idLength\s*=\s*1\s*\.\.\.\s*128\b/.test(alerts.bare)) findings.push('bf7: Alerts.isSessionId or its idLength moved; a shared session\'s id (which holds a colon) is never an alert\'s, so no alert names another person\'s session (D26)');
+
+  return { findings, said };
+}
+
+// Phase 381: (bf) the joins on the phone, proved on texts this file holds,
+// each clause shown red on one break beside the honest shape.
+{
+  const BF_BASE = {
+    'Screens/SessionsChoices.swift': [
+      'enum SessionsWith: String, CaseIterable, Sendable, Codable {',
+      '    case shared',
+      '}',
+      'struct SessionsQuery: Equatable, Sendable {',
+      '    var show: SessionsShow',
+      '    var agent: String?',
+      '    var machine: String?',
+      '    var with: SessionsWith?',
+      '    static let standard = SessionsQuery(show: .standard, agent: nil, machine: nil, with: .shared)',
+      '}',
+      ''
+    ].join('\n'),
+    'Door/DoorClient.swift': [
+      'final class DoorClient {',
+      '    func blocked(_ door: PairedDoor) async throws -> PocketBlockedAnswer {',
+      '        try await signedGet(PocketBlockedAnswer.self, target: Self.blockedTarget(.shared), door: door)',
+      '    }',
+      '    static func blockedTarget(_ with: SessionsWith?) -> String {',
+      '        var target = "/v1/blocked"',
+      '        if let with { target += "?with=\\(queryValue(with.rawValue))" }',
+      '        return target',
+      '    }',
+      '    static func sessionsTarget(_ query: SessionsQuery) -> String {',
+      '        var target = "/v1/sessions?show=\\(queryValue(query.show.rawValue))"',
+      '        if let machine = query.machine { target += "&machine=\\(queryValue(machine))" }',
+      '        if let with = query.with { target += "&with=\\(queryValue(with.rawValue))" }',
+      '        return target',
+      '    }',
+      '    static func queryValue(_ value: String) -> String { value }',
+      '}',
+      ''
+    ].join('\n'),
+    'Screens/SessionsScreen.swift': [
+      'final class SessionsModel: EndBatchList {',
+      '    var words: SessionsWords',
+      '    func load() async {',
+      '        let query = query',
+      '        let door = door',
+      '        let read = Task { [weak self] in',
+      '            guard !Task.isCancelled else { return }',
+      '            var failure: Error',
+      '            do {',
+      '                let answer = try await door.sessions(query)',
+      '                self?.landed(answer, asked: query)',
+      '                return',
+      '            } catch {',
+      '                failure = error',
+      '            }',
+      '            if let plain = Self.withoutJoins(query, after: failure), !Task.isCancelled {',
+      '                do {',
+      '                    let answer = try await door.sessions(plain)',
+      '                    self?.landed(answer, asked: plain)',
+      '                    return',
+      '                } catch {',
+      '                    failure = error',
+      '                }',
+      '            }',
+      '            await self?.failed(failure)',
+      '        }',
+      '        reading = read',
+      '        await read.value',
+      '    }',
+      '    nonisolated static func withoutJoins(_ query: SessionsQuery, after error: Error) -> SessionsQuery? {',
+      '        guard query.with != nil, !DoorWords.isCancellation(error) else { return nil }',
+      '        switch DoorWords.consequence(of: error, reading: .list) {',
+      '        case .pairAgain, .backToList:',
+      '            var plain = query',
+      '            plain.with = nil',
+      '            return plain',
+      '        case .draw:',
+      '            return nil',
+      '        }',
+      '    }',
+      '}',
+      ''
+    ].join('\n'),
+    'Door/Contract.swift': [
+      'enum SharedLevel: String, Sendable, Codable {',
+      '    case read',
+      '    case readWrite = "read-write"',
+      '}',
+      'struct P381Row: Decodable {',
+      '    init(from decoder: Decoder) throws {',
+      '        let c = try decoder.container(keyedBy: CodingKeys.self)',
+      '        shared = try c.decodeIfPresent(SharedLevel.self, forKey: .shared)',
+      '    }',
+      '}',
+      'struct P381Group: Decodable {',
+      '    init(from decoder: Decoder) throws {',
+      '        let c = try decoder.container(keyedBy: CodingKeys.self)',
+      '        shared = try c.decodeIfPresent(SharedLevel.self, forKey: .shared)',
+      '    }',
+      '}',
+      'struct P381Blocked: Decodable {',
+      '    init(from decoder: Decoder) throws {',
+      '        let c = try decoder.container(keyedBy: CodingKeys.self)',
+      '        shared = try c.decodeIfPresent(SharedLevel.self, forKey: .shared)',
+      '    }',
+      '    func encode(to encoder: Encoder) throws {',
+      '        try c.encodeIfPresent(shared, forKey: .shared)',
+      '    }',
+      '}',
+      ''
+    ].join('\n'),
+    'Screens/ListScreen.swift': [
+      'struct RowView: View {',
+      '    var body: some View {',
+      '        HStack {',
+      '            // Never on another Mac\'s session.',
+      '            if let batch, batch.showsMarks, row.shared == nil {',
+      '                EndBatchRowMark(id: row.id, ticked: batch.selected.contains(row.id))',
+      '            }',
+      '        }',
+      '    }',
+      '    private func tapped() {',
+      '        if let batch, batch.takesTaps {',
+      '            if row.shared == nil { batch.toggle(row.id) }',
+      '        } else {',
+      '            open()',
+      '        }',
+      '    }',
+      '}',
+      ''
+    ].join('\n'),
+    'Screens/EndBatch.swift': [
+      'struct BatchConfirm: Equatable {',
+      '    static func of(selected: Set<String>, rows: [RowDrawing]) -> BatchConfirm? {',
+      '        let joined = Set(rows.filter { $0.shared != nil }.map(\\.id))',
+      '        let rows = rows.filter { $0.shared == nil }',
+      '        let selected = selected.subtracting(joined)',
+      '        let chosen = rows.filter { selected.contains($0.id) }',
+      '        return chosen.isEmpty ? nil : nil',
+      '    }',
+      '}',
+      ''
+    ].join('\n'),
+    'Style/Copy.swift': [
+      'enum Copy {',
+      `    /// Mac: ${JOINS_MAC_WORDS} ⟦read: 'read',⟧`,
+      '    static let sharedRead = "read"',
+      '',
+      `    /// Mac: ${JOINS_MAC_WORDS} ⟦'read and write'⟧`,
+      '    static let sharedReadWrite = "read and write"',
+      '',
+      `    /// Mac: ${JOINS_MAC_WORDS} ⟦stripReadOnly⟧`,
+      '    static let sharedReadOnlyLead = "Read only. "',
+      '',
+      `    /// Mac: ${JOINS_MAC_WORDS} ⟦stripReadOnly⟧`,
+      '    static let sharedReadOnlyTail = " has not let this Mac write."',
+      '',
+      '    static func sharedReadOnly(_ from: String) -> String {',
+      '        sharedReadOnlyLead + from + sharedReadOnlyTail',
+      '    }',
+      '}',
+      ''
+    ].join('\n'),
+    'Screens/Pieces.swift': [
+      'struct SharedChip: View {',
+      '    let level: SharedLevel',
+      '    static func word(_ level: SharedLevel) -> String {',
+      '        switch level {',
+      '        case .read: Copy.sharedRead',
+      '        case .readWrite: Copy.sharedReadWrite',
+      '        }',
+      '    }',
+      '    var body: some View {',
+      '        Text(verbatim: Self.word(level))',
+      '            .foregroundStyle(Tokens.textSecondary)',
+      '    }',
+      '}',
+      ''
+    ].join('\n'),
+    'Alerts/Alerts.swift': [
+      'enum Alerts {',
+      '    static let idLength = 1...128',
+      '    private static func isSessionId(_ id: String) -> Bool {',
+      '        idLength.contains(id.utf8.count) && id.utf8.allSatisfy { byte in',
+      '            (byte >= UInt8(ascii: "A") && byte <= UInt8(ascii: "Z"))',
+      '                || (byte >= UInt8(ascii: "a") && byte <= UInt8(ascii: "z"))',
+      '                || (byte >= UInt8(ascii: "0") && byte <= UInt8(ascii: "9"))',
+      '                || byte == UInt8(ascii: "-")',
+      '        }',
+      '    }',
+      '}',
+      ''
+    ].join('\n')
+  };
+  const bfFiles = (edits = {}) => Object.entries({ ...BF_BASE, ...edits }).filter(([, v]) => v !== null).map(([name, source]) => ({ name, source }));
+  const bf = (edits) => ruleJoinsOnPhone(bfFiles(edits)).findings;
+  const bfHas = (edits, clause) => bf(edits).some((f) => f.startsWith(`${clause}:`));
+  const bfSwap = (file, from, to) => {
+    if (!BF_BASE[file].includes(from)) selfFailures.push(`(bf) fixture: ${file} holds no ${JSON.stringify(from.slice(0, 70))}`);
+    return { [file]: BF_BASE[file].replace(from, to) };
+  };
+  expect('(bf) passes the joins in the shape build/p381/SPEC.md §6.2 names', bf().length === 0 && ruleJoinsOnPhone(bfFiles()).said.words === 4);
+  expect('(bf) bf1 catches a second word for the joins', bfHas(bfSwap('Screens/SessionsChoices.swift', '    case shared\n', '    case shared\n    case all\n'), 'bf1'));
+  expect('(bf) bf1 catches the word not the query\'s last field', bfHas(bfSwap('Screens/SessionsChoices.swift', '    var with: SessionsWith?\n', '    var with: SessionsWith?\n    var extra: Int\n'), 'bf1'));
+  expect('(bf) bf1 catches the word written bare', bfHas(bfSwap('Door/DoorClient.swift', 'target += "&with=\\(queryValue(with.rawValue))"', 'target += "&with=\\(with.rawValue)"'), 'bf1'));
+  expect('(bf) bf2 catches a static target with the word in it', bfHas(bfSwap('Door/DoorClient.swift', '    static func blockedTarget(_ with: SessionsWith?) -> String {\n        var target = "/v1/blocked"\n        if let with { target += "?with=\\(queryValue(with.rawValue))" }\n        return target\n    }\n', '    static let blockedTarget = "/v1/blocked?with=shared"\n'), 'bf2'));
+  expect('(bf) bf2 catches a blocked read that does not ask the joins', bfHas(bfSwap('Door/DoorClient.swift', 'Self.blockedTarget(.shared)', 'Self.blockedTarget(nil)'), 'bf2'));
+  expect('(bf) bf2 catches the word appended with &', bfHas(bfSwap('Door/DoorClient.swift', 'target += "?with=', 'target += "&with='), 'bf2'));
+  expect('(bf) bf2 catches /v1/blocked spelled a second time', bfHas(bfSwap('Door/DoorClient.swift', '    static func queryValue', '    static let spare = "/v1/blocked"\n    static func queryValue'), 'bf2'));
+  expect('(bf) bf3 catches a remembered refusal', bfHas(bfSwap('Screens/SessionsScreen.swift', '    var words: SessionsWords\n', '    var words: SessionsWords\n    var joinsRefused = false\n'), 'bf3'));
+  expect('(bf) bf3 catches a second read that follows no refusal', bfHas(bfSwap('Screens/SessionsScreen.swift', 'if let plain = Self.withoutJoins(query, after: failure), !Task.isCancelled {', 'if let plain = Optional(query), !Task.isCancelled {'), 'bf3'));
+  expect('(bf) bf3 catches the word dropped after any failure', bfHas(bfSwap('Screens/SessionsScreen.swift', '        case .draw:\n            return nil\n', '        case .draw:\n            return query\n'), 'bf3'));
+  expect('(bf) bf3 catches a third read', bfHas(bfSwap('Screens/SessionsScreen.swift', '            await self?.failed(failure)\n', '            _ = try? await door.sessions(query)\n            await self?.failed(failure)\n'), 'bf3'));
+  expect('(bf) bf3 catches the second read in a Task of its own', bfHas(bfSwap('Screens/SessionsScreen.swift', '        reading = read\n', '        Task { _ = try? await door.sessions(query) }\n        reading = read\n'), 'bf3'));
+  expect('(bf) bf4 catches a level read behind try?', bfHas(bfSwap('Door/Contract.swift', '    init(from decoder: Decoder) throws {\n        let c = try decoder.container(keyedBy: CodingKeys.self)\n        shared = try c.decodeIfPresent(SharedLevel.self, forKey: .shared)\n    }\n}\nstruct P381Group', '    init(from decoder: Decoder) throws {\n        let c = try decoder.container(keyedBy: CodingKeys.self)\n        shared = try? c.decodeIfPresent(SharedLevel.self, forKey: .shared)\n    }\n}\nstruct P381Group'), 'bf4'));
+  expect('(bf) bf4 catches a third level', bfHas(bfSwap('Door/Contract.swift', '    case readWrite = "read-write"\n', '    case readWrite = "read-write"\n    case owner\n'), 'bf4'));
+  expect('(bf) bf4 catches a decode left out', bfHas(bfSwap('Door/Contract.swift', 'struct P381Blocked: Decodable {\n    init(from decoder: Decoder) throws {\n        let c = try decoder.container(keyedBy: CodingKeys.self)\n        shared = try c.decodeIfPresent(SharedLevel.self, forKey: .shared)\n    }\n', 'struct P381Blocked: Decodable {\n    init(from decoder: Decoder) throws {\n        let c = try decoder.container(keyedBy: CodingKeys.self)\n    }\n'), 'bf4'));
+  expect('(bf) bf5 catches End these\' circle on a shared row', bfHas(bfSwap('Screens/ListScreen.swift', 'if let batch, batch.showsMarks, row.shared == nil {', 'if let batch, batch.showsMarks {'), 'bf5'));
+  expect('(bf) bf5 catches a shared row ticked', bfHas(bfSwap('Screens/ListScreen.swift', 'if row.shared == nil { batch.toggle(row.id) }', 'batch.toggle(row.id)'), 'bf5'));
+  expect('(bf) bf5 catches the confirmation counting a shared row', bfHas(bfSwap('Screens/EndBatch.swift', '        let rows = rows.filter { $0.shared == nil }\n', ''), 'bf5'));
+  expect('(bf) bf6 catches a level word re-typed', bfHas(bfSwap('Style/Copy.swift', 'static let sharedReadWrite = "read and write"', 'static let sharedReadWrite = "read & write"'), 'bf6'));
+  expect('(bf) bf6 catches the read-only line composed in another order', bfHas(bfSwap('Style/Copy.swift', 'sharedReadOnlyLead + from + sharedReadOnlyTail', 'sharedReadOnlyLead + sharedReadOnlyTail + from'), 'bf6'));
+  expect('(bf) bf6 catches the chip in a colour of its own', bfHas(bfSwap('Screens/Pieces.swift', '.foregroundStyle(Tokens.textSecondary)', '.foregroundStyle(Color.gray)'), 'bf6'));
+  expect('(bf) bf6 catches the chip spelling its own word', bfHas(bfSwap('Screens/Pieces.swift', 'case .read: Copy.sharedRead', 'case .read: "read"'), 'bf6'));
+  expect('(bf) bf7 catches an alert id that takes a colon', bfHas(bfSwap('Alerts/Alerts.swift', '|| byte == UInt8(ascii: "-")', '|| byte == UInt8(ascii: "-") || byte == UInt8(ascii: ":")'), 'bf7'));
+  expect('(bf) bf7 catches the alert id\'s length widened', bfHas(bfSwap('Alerts/Alerts.swift', 'static let idLength = 1...128', 'static let idLength = 1...256'), 'bf7'));
+}
+
 // ---------------------------------------------------------------------------
 // Run the rules over the tree
 // ---------------------------------------------------------------------------
@@ -21242,6 +21721,20 @@ if (!existsSync(IOS) || !statSync(IOS).isDirectory()) {
     "a full-screen page: the scroll view's own pan, one page a pull on lift, only where a picture offers pages, through the one key sender, writing and drawing nothing",
     r.findings,
     `be1 panGestureRecognizer.addTarget( ${String(r.said.targets)} time(s), in ScreenScrollView.addGestures, to pulled(_:), and no recogniser made for the pull (aq13's one pan unchanged); be2 nothing in pulled(_:), ScreenPull or ScreenKeySender.page writes an offset, an inset, a size, a zoom or a transform (aq6 unchanged); be3 ScreenPull pure, travel ${String(r.said.travel)} pt declared once, its page asked ${String(r.said.asked)} time(s), in pulled(_:)'s .ended arm; be4 nil unless ${r.said.guards.join(', ') || 'nothing'}, the offer picture?.pages, typable and not asking, the travel counted past the room the rows had; be5 ${String(r.said.pages)} call of a key sender's page(, Screen.swift's page action, guarding pages, typable and asking, ONE key and the one flush, no onSend, and a waiting page dropped when the picture at its write no longer offers it; be6 pages decoded ${String(r.said.decodes)} time(s), decodeIfPresent(Bool.self, forKey: .pages) ?? false, and carried to ScreenPicture; be7 no Copy word, identifier, accessibility word, owner check or line in the pull`
+  );
+}
+
+// Phase 381: (bf), the joins on the phone (build/p381/SPEC.md §8.5), pushed as (be) is.
+RULE_IDS.push('bf');
+if (!existsSync(IOS) || !statSync(IOS).isDirectory()) {
+  record('bf', 'the app', [`${rel(IOS)} does not exist, so there is no app to read`], '');
+} else {
+  const r = ruleJoinsOnPhone(appSwift.map((p) => ({ name: relative(APP, p).split(sep).join('/'), source: read(p) })));
+  record(
+    'bf',
+    "the joins on the phone: one word asked, asked again once without it on a refusal and never remembered, the level decoded strictly and drawn in the Mac's words, and no shared row End these can hold",
+    r.findings,
+    `bf1 SessionsWith exactly shared, SessionsQuery's last field var with, sessionsTarget's ${String(r.said.pieces)} sixth piece through queryValue; bf2 /v1/blocked spelled ${String(r.said.blocked)} time(s), in blockedTarget(_ with:) alone, ?with= behind an if let, every blocked read asking .shared; bf3 ${String(r.said.reads)} reads in SessionsModel.load's one Task, the second only after withoutJoins answered a refusal, and nothing in Screens/Sessions*.swift keeping one; bf4 SharedLevel read and read-write, shared decoded ${String(r.said.decodes)} time(s) by try c.decodeIfPresent(SharedLevel.self, forKey: .shared) and never behind try?; bf5 no shared row's circle, tick or place in BatchConfirm.of; bf6 ${String(r.said.words)} of 4 words under their /// Mac: lines, the read-only line lead + from + tail, SharedChip in Tokens and Copy alone; bf7 Alerts.isSessionId as at the parent`
   );
 }
 

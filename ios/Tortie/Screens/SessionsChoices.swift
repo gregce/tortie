@@ -18,6 +18,13 @@
 // door answered is stored, and nothing is stored on the Mac. A planted value
 // (`-tortie.sessions.show bogus`, UserDefaults' own argument domain) reads the
 // default, so no DEBUG seam is needed to test it.
+//
+// THE JOINS (Phase 381, build/p381/SPEC.md D1, D20, D21). A sixth word,
+// `with`, asks the Mac for the sessions of the projects it joined beside its
+// own. It is a closed list of one (`POCKET_SESSIONS_WITH`), it is never kept,
+// and this build always asks it. A Mac older than 381 answers a question
+// holding it with a refusal, and the Sessions tab then asks once more without
+// it, in the same read and remembering nothing (Screens/SessionsScreen.swift).
 
 import Foundation
 
@@ -49,6 +56,13 @@ enum SessionsSortBy: String, CaseIterable, Sendable, Codable {
     static let standard = SessionsSortBy.recent
 }
 
+/// Which sessions beside the Mac's own the read asks for (Phase 381, D1):
+/// `shared`, the sessions of every project that Mac joined and lists now.
+/// The contract's word, byte for byte (`POCKET_SESSIONS_WITH`).
+enum SessionsWith: String, CaseIterable, Sendable, Codable {
+    case shared
+}
+
 /// The words one `/v1/sessions` read asks with. The door echoes them back as
 /// `asked`, and an answer to any other question is refused whole.
 struct SessionsQuery: Equatable, Sendable {
@@ -59,9 +73,14 @@ struct SessionsQuery: Equatable, Sendable {
     var agent: String?
     /// A machine id (`local` is this Mac), or nil for every machine.
     var machine: String?
+    /// The joins too (Phase 381, D20), or nil for this Mac's own alone, which
+    /// is the question a build up to 13 asks. The tab always asks `.shared`;
+    /// nil is the second read a Mac older than 381 is asked (D21).
+    var with: SessionsWith?
 
-    /// A fresh install's question: Active, under projects, recent first.
-    static let standard = SessionsQuery(show: .standard, group: .standard, sort: .standard, agent: nil, machine: nil)
+    /// A fresh install's question: Active, under projects, recent first, the
+    /// joins too.
+    static let standard = SessionsQuery(show: .standard, group: .standard, sort: .standard, agent: nil, machine: nil, with: .shared)
 }
 
 /// The three words the phone remembers across launches.

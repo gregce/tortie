@@ -95,7 +95,11 @@
  *       Phase 333.12 the write path is handed the served set of a door set
  *       up with the LAUNCH allowed set (the SHIPPING servedRoutesOf(
  *       allowedRoutesFor(allowedRoutesOf(undefined)), pocketRouteIds())), so
- *       a composition that stopped serving a frozen route is red here
+ *       a composition that stopped serving a frozen route is red here.
+ *       Since Phase 381 (build/p381/SPEC.md D3) a /v1/sessions query holding
+ *       `with` is read first by the SHIPPING sharedWordOf (device-routes.ts),
+ *       as a phone's query is: the word asked is taken off and the rest read
+ *       by readSessionsQuery, and a `with` any other way is red
  *   R3  the frozen presentations open under the SHIPPING opener, their proof
  *       holding over the shipping proof text
  *   R4  the Mac's request and connection limits are at least the frozen ones
@@ -249,7 +253,7 @@ const reader = await import('./p33311/swift-wire.mjs');
  * a retirement that removes a set's files without lowering the floor is red,
  * and so is one that lowers the floor without naming the label here.
  */
-const FROZEN_SETS_FLOOR = 4;
+const FROZEN_SETS_FLOOR = 5;
 /**
  * Every frozen set retired by his ruling, label → '<date>: <his words>'. A
  * label any committed copy holds and no working set holds must be named
@@ -428,6 +432,10 @@ const serverMod = await load('src/main/pocket/server.ts');
 // PHASE 333.12: the allowed and served sets, and the legacy list.
 const allowedMod = await load('src/main/pocket/allowed-routes.ts');
 const contractMod = await load('src/shared/ipc/pocket.ts');
+// PHASE 381 (build/p381/SPEC.md D3): the joins' word, read in device-routes.ts
+// before the composer's own query reader and taken off, so the composer never
+// learns it. R2 reads a /v1/sessions request the same way.
+const deviceRoutesMod = await load('src/main/pocket/device-routes.ts');
 
 /**
  * THE LAUNCH SERVED SET (Phase 333.12, build/p33312/SPEC.md §6.3): what a
@@ -2572,7 +2580,20 @@ async function clauseR2(sets) {
       if (!verdict.ok) fail('R2', `${where}: the shipping verifier refuses it (${verdict.reason})`);
       const q = url.searchParams;
       if (fr.id === 'sessions') {
-        const read = routesMod.readSessionsQuery(q);
+        // PHASE 381 (build/p381/SPEC.md D3): the shipping sharedWordOf first, as
+        // createDeviceRoutes reads a phone's query; the word asked is taken off
+        // and the rest is the composer's, a with any other way is a refusal.
+        let composerQuery = q;
+        if (q.has('with')) {
+          const word = typeof deviceRoutesMod.sharedWordOf === 'function' ? deviceRoutesMod.sharedWordOf(q) : null;
+          if (word !== 'asked') {
+            fail('R2', `${where}: the shipping sharedWordOf ${word === null ? `cannot be read (${String(deviceRoutesMod.loadError ?? 'no export')})` : `reads its with as ${word}`}, so a phone that asks for the joins is refused`);
+            continue;
+          }
+          composerQuery = new URLSearchParams(q);
+          composerQuery.delete('with');
+        }
+        const read = routesMod.readSessionsQuery(composerQuery);
         if (!read.ok) fail('R2', `${where}: the shipping readSessionsQuery refuses it (${read.reason})`);
         else if (r.asked !== undefined && reader.canonical(read.asked) !== reader.canonical(r.asked)) fail('R2', `${where}: the shipping readSessionsQuery reads ${JSON.stringify(read.asked)}, not ${JSON.stringify(r.asked)}`);
       } else if (fr.id === 'screen') {

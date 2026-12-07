@@ -518,6 +518,39 @@
  * agent but Claude Code) and `EA3a`, `EA3b` (the '*' arm lives in
  * agentInScope).
  *
+ * PHASE 381 ADDED TWENTY-ONE (build/p381/SPEC.md §8.3), 1,006 entries in all,
+ * at the end of the table, for the projects a Mac joined shown on its phone:
+ * `JS1a` (the composer taught the word), `JS2a` and `JS2b` (the word answered
+ * by the phone's object, a held device reaching the shared object), `JS3a`
+ * (`with: null` on a plain answer), `JS4a` and `JS4b` (sharedSessions() as
+ * the rows, sharedTargetOf as the resolver), `JS5a` (an await between the
+ * last check and the send), `JS6a` and `JS6b` (the screen relayed through
+ * the window's held poll, screenNow taking it), `JS7a` (a write bound of
+ * 16 s), `JS8a` and `JS8b` (typable passed at Read, keys sent at Read),
+ * `JS9a` and `JS9b` (End relayed with the shared id, an unresolved id's keys
+ * handed the shared id), `JS10a` and `JS10b` (the alerts over the phone's
+ * facts, the way back over its writes), `JS11a` (a scoped device handed the
+ * phone's writes), `JS12a` (the id grammar dropped), `JS13a` (a log naming
+ * the text relayed), and `DS9p` and `EA5p` for the two rules the phase moved
+ * (phone-shares.ts naming the device writes for more than POCKET_NO_SESSION,
+ * the window's merge no longer the factored join loop). One more driven
+ * check joined, `joins`, the phase's two vitest files. Every `alsoRed` was
+ * MEASURED on 2026-12-07 (the 22 arms with `DS6a` in 1,170.4 s, load average
+ * 7 to 60, base green on all 19 checks): every arm reddens its own rule,
+ * fifteen redden `joins`, seven the live `hostile` client (JH1 to JH9), and
+ * `JS5a`, `JS6b`, `JS10a`, `DS9p` and `EA5p` are read by the gate alone,
+ * because no row times a statement, reads the client's own pacing, an
+ * alert's composer, an import or the merge's call. `DS6a` was RE-ANCHORED on
+ * the read switch's blocked arm, which hands the query before the id, and
+ * reddens JS11 beside DS6.
+ *
+ * PHASE 381's FIX ROUND ADDED FOUR, 1,010 entries in all: `JS14a`, `JS14b`
+ * and `JS14c` (his phone free to take the window's last line, his phone's
+ * read never cut for the window, the page relayed on the window's read path),
+ * each red on JS14 and on `joins`' row J17, and `J4p` (the owner's id matched
+ * by a prefix), red on `joins`' row J4 alone, as the attack lens found it.
+ * `JS6a` and `JS6b` were RE-ANCHORED on the screen read now handed its relay.
+ *
  * An ablation that leaves the check green is a hole in the check. An ablation
  * that reddens only rules OTHER than its own is a finding about the check
  * rather than about the build, and it is printed as one.
@@ -593,6 +626,7 @@
  *   P313_ONLY=PR1a,PR1b,PR2a,PR3a,PR3b,PR4a,PR5a,PR5b,PR6a,PR7a,PR8a,PR9a,PR10a,WB1a,WB2a,WB3a,WB4a,WB4b,WB5a,WB6a,DS3m,DS6m,DS9m,D4e node build/ablation-p313.mjs  Phase 379's twenty-three and the one it re-anchored
  *   P313_ONLY=EA1a,EA1b,EA1c,EA2a,EA2b,EA2c,EA3a,EA3b,EA3c,EA4a,EA4b,EA5a,EA5b,EA5c,EA6a,EA6b,DS2p,DS4p,SP1p,SP2p,SP9p,SP9q,PR7p node build/ablation-p313.mjs  Phase 380's twenty-three
  *   P313_ONLY=EA2s,EA2t,EA3s,EA3t,EA3u,EA3v,EA3w,PR7s,EA1s,EA1t,SP2s,SP2t,DS2s,DS2t,DS4s,SP1s,SL3s,SL3t,SL1s,SL1t,SP10s,PR6s,EA4s,EA6s,EA6t,SL2s,SH1s node build/ablation-p313.mjs  Phase 380.1's new arms
+ *   P313_ONLY=JS1a,JS2a,JS2b,JS3a,JS4a,JS4b,JS5a,JS6a,JS6b,JS7a,JS8a,JS8b,JS9a,JS9b,JS10a,JS10b,JS11a,JS12a,JS13a,DS9p,EA5p,DS6a node build/ablation-p313.mjs  Phase 381's twenty-one and the one it re-anchored
  *   P313_ONLY=DS2a,DS2p,EA1a,EA1b,EA2a,EA2b,EA2c,EA3a,EA3b,EA6b,PR7p node build/ablation-p313.mjs  the eleven Phase 380.1 re-anchored
  *   P313_ONLY=SU07,SU08,SU21 node build/ablation-p313.mjs  the return's two arms and the confirm call's, read where Phase 378.2 moved them (SU21 re-pointed)
  *   P313_ALLOW_RED_BASE=1 node build/ablation-p313.mjs
@@ -789,7 +823,12 @@ const CHECKS = [
   // over the Settings mark and the words) and the moved p378-invite.test.ts
   // rows (A12's widenings 16 to 18), DRIVEN in the clone. `[p313 shells]` is
   // this harness's own tag, as `unit` is.
-  ['shells', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p3801-shells.test.ts', 'src/main/sharing/__tests__/p3801-joiner-shells.test.ts', 'src/main/pocket/__tests__/p378-invite.test.ts', 'src/renderer/sharing/__tests__/p3801-surfaces.test.tsx'], { tag: 'shells', relative: true }]
+  ['shells', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p3801-shells.test.ts', 'src/main/sharing/__tests__/p3801-joiner-shells.test.ts', 'src/main/pocket/__tests__/p378-invite.test.ts', 'src/renderer/sharing/__tests__/p3801-surfaces.test.tsx'], { tag: 'shells', relative: true }],
+  // PHASE 381 (build/p381/SPEC.md §8.1, §8.3): the phase's two vitest files
+  // (J1 to J16 over the phone's shared facts and the relay; D1 to D5 over the
+  // door), DRIVEN in the clone, for the arms whose edit is a row's "red
+  // without it". `[p313 joins]` is this harness's own tag, as `unit` is.
+  ['joins', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/sharing/__tests__/p381-phone-shares.test.ts', 'src/main/pocket/__tests__/p381-door.test.ts'], { tag: 'joins', relative: true }]
 ];
 
 /**
@@ -9748,11 +9787,13 @@ const ABLATIONS = [
   {
     n: 'DS6a',
     rule: 'DS6',
+    alsoRed: ['JS11'],
     name: 'one read not handed the device',
     why: 'D9: a read handed no id answers 404, or, once someone "fixes" that, a held device the phone’s whole list.',
     file: IPC,
-    from: 'return routes.blocked(phoneId);',
-    to: 'return routes.blocked();',
+    // RE-ANCHORED BY PHASE 381 (build/p381/SPEC.md D17): the blocked arm hands the query, the id still last.
+    from: 'return routes.blocked(query, phoneId);',
+    to: 'return routes.blocked(query);',
     needs: ['gate']
   },
   {
@@ -11250,6 +11291,288 @@ const ABLATIONS = [
     from: '  return row.everyAgent === true && row.shells === true;',
     to: '  return row.everyAgent === true;',
     needs: ['shells']
+  },
+  // ---------------------------------------------------------------------------
+  // PHASE 381 (build/p381/SPEC.md §8.3): a joined project's sessions on the
+  // joining Mac's paired phone. One arm or more per new rule (JS1 to JS13)
+  // and per moved rule (DS9, EA5), each red on the rule that owns it;
+  // `alsoRed` names the checks each was MEASURED reddening beside it.
+  // ---------------------------------------------------------------------------
+  {
+    n: 'JS1a',
+    rule: 'JS1',
+    alsoRed: ['hostile', 'joins'],
+    name: 'the word read in routes.ts',
+    why: 'D2, D3: the composer never learns the word, so a query without it is answered as before and a held device asking with it is refused as an unknown parameter; taught it, a Mac held to his door would answer the word with its own list.',
+    file: ROUTES,
+    from: "const SESSIONS_QUERY_NAMES: readonly string[] = ['show', 'group', 'sort', 'agent', 'machine'];",
+    to: "const SESSIONS_QUERY_NAMES: readonly string[] = ['show', 'group', 'sort', 'agent', 'machine', 'with'];",
+    needs: ['gate', 'hostile', 'joins']
+  },
+  {
+    n: 'JS2a',
+    rule: 'JS2',
+    alsoRed: ['JS3', 'hostile', 'joins'],
+    name: 'the word answered by the phone’s object',
+    why: 'D3: a phone that asks with the word is answered over the shared facts; answered by the phone’s object it is refused as an unknown parameter and his phone never shows a joined project.',
+    file: DEVICE_ROUTES,
+    from: '      if (routes === phone && shared !== null) {',
+    to: '      if (false) {',
+    needs: ['gate', 'hostile', 'joins']
+  },
+  {
+    n: 'JS2b',
+    rule: 'JS2',
+    alsoRed: ['hostile', 'joins'],
+    name: 'a held device reaching the shared object',
+    why: 'D3, D17: a Mac held to his door must never re-share another person’s sessions; a held device’s read of a shared id reaching the shared object hands it a session its scope never named.',
+    file: DEVICE_ROUTES,
+    from: '    routes === phone && shared !== null && sessionId !== null && isSharedSessionId(sessionId) ? shared : routes;',
+    to: '    shared !== null && sessionId !== null && isSharedSessionId(sessionId) ? shared : routes;',
+    needs: ['gate', 'hostile', 'joins']
+  },
+  {
+    n: 'JS3a',
+    rule: 'JS3',
+    alsoRed: ['SP9', 'hostile', 'joins'],
+    name: 'with: null on a plain answer',
+    why: 'D3, P13: an echo only when asked, never "with": null; a plain answer carrying it moves every older phone’s bytes and a frozen set’s.',
+    file: DEVICE_ROUTES,
+    from: '      const answer = routes.sessions(query);',
+    to: '      const plain = routes.sessions(query);\n      const answer = plain === null ? null : { ...plain, asked: { ...plain.asked, with: null as never } };',
+    needs: ['gate', 'hostile', 'joins']
+  },
+  {
+    n: 'JS4a',
+    rule: 'JS4',
+    alsoRed: ['JS12', 'joins'],
+    name: 'sharedSessions() as the phone’s rows',
+    why: 'D5, §15 Q2: the phone is shown the joins alone; sharedSessions() carries the way back’s tail, sessions a second Mac’s Orchestrator runs on his Mac, which the phone is not shown in this phase.',
+    file: 'src/main/sharing/phone-shares.ts',
+    from: "import { joinProjectsForPhone, joinSessionsForPhone, joinTargetForPhone, sharedSessionPartsOf } from './sessions';",
+    to: "import { joinProjectsForPhone, sharedSessions as joinSessionsForPhone, joinTargetForPhone, sharedSessionPartsOf } from './sessions';",
+    needs: ['gate', 'joins']
+  },
+  {
+    n: 'JS4b',
+    rule: 'JS4',
+    alsoRed: ['joins'],
+    name: 'sharedTargetOf as the phone’s resolver',
+    why: 'D10, research 149 M8, M9: sharedTargetOf resolves the way back too and any id under a join’s hex; the phone’s relay would reach a way-back client or send a made-up id to the owner’s door.',
+    file: 'src/main/sharing/phone-shares.ts',
+    from: "import { joinProjectsForPhone, joinSessionsForPhone, joinTargetForPhone, sharedSessionPartsOf } from './sessions';",
+    to: "import { joinProjectsForPhone, joinSessionsForPhone, sharedTargetOf as joinTargetForPhone, sharedSessionPartsOf } from './sessions';",
+    needs: ['gate', 'joins']
+  },
+  {
+    n: 'JS5a',
+    rule: 'JS5',
+    name: 'an await between the last check and the keys sent',
+    why: 'D10, D15: a write is sent as the statement after the door’s last check with nothing awaited between; an await there lets a Remove, a level lowered or a tab closed land between the check and the send.',
+    file: 'src/main/sharing/phone-shares.ts',
+    from: '      const answer = await bounded(t.client.keys(',
+    to: '      await Promise.resolve();\n      const answer = await bounded(t.client.keys(',
+    needs: ['gate']
+  },
+  {
+    n: 'JS6a',
+    rule: 'JS6',
+    alsoRed: ['JS5', 'JS8', 'joins'],
+    name: 'the phone’s screen relayed through the window’s held poll',
+    why: 'D11, research 149 A1: a relayed HELD poll took one of the window’s two slots, and 4 of 9 window changes took 7.5 to 10.0 s.',
+    file: 'src/main/sharing/phone-shares.ts',
+    from: 't.client.screenNow(t.ownerId, relay)',
+    to: 't.client.screen(t.ownerId, null)',
+    needs: ['gate', 'joins']
+  },
+  {
+    n: 'JS6b',
+    rule: 'JS6',
+    name: 'screenNow taking the held poll',
+    why: 'D11: the unheld read touches none of the window’s pacing; through screen( it takes a slot the window’s panes use.',
+    file: 'src/main/sharing/client.ts',
+    from: '  async screenNow(ownerId: string, relay: ShareRelay): Promise<PocketScreenAnswer | null> {\n',
+    to: '  async screenNow(ownerId: string, relay: ShareRelay): Promise<PocketScreenAnswer | null> {\n    if (ownerId.length > 0) return this.screen(ownerId, null);\n',
+    needs: ['gate', 'joins']
+  },
+  {
+    n: 'JS7a',
+    rule: 'JS7',
+    alsoRed: ['joins'],
+    name: 'a write bound of 16 s',
+    why: 'D13: the door answers 404 at 15 s and the phone reads that as the session gone; a relay that may answer later than the door is a session that vanishes from his phone.',
+    file: 'src/main/sharing/phone-shares.ts',
+    from: 'export const PHONE_SHARE_WRITE_MS = 12_000;',
+    to: 'export const PHONE_SHARE_WRITE_MS = 16_000;',
+    needs: ['gate', 'joins']
+  },
+  {
+    n: 'JS8a',
+    rule: 'JS8',
+    alsoRed: ['joins'],
+    name: 'the owner’s typable passed through at Read',
+    why: 'D12: typable describes the session, not the device; at Read the phone would raise a keyboard over a session it may not type into.',
+    file: 'src/main/sharing/phone-shares.ts',
+    from: '    const screen: PocketScreen = { ...answer.screen, typable: false };',
+    to: '    const screen: PocketScreen = { ...answer.screen };',
+    needs: ['gate', 'joins']
+  },
+  {
+    n: 'JS8b',
+    rule: 'JS8',
+    alsoRed: ['hostile', 'joins'],
+    name: 'keys sent at Read',
+    why: 'D12, D15: at Read a write sends nothing; sent, the owner’s door refuses it, and the phone has spent a signed request at the owner on a write this Mac was never allowed.',
+    file: 'src/main/sharing/phone-shares.ts',
+    from: "      if (t.level !== 'read-write' || !still()) return { outcome: 'refused', reason: 'stopped', sentence: SHARE_WRITE_NOT_TAKEN(t.from) };\n      const answer = await bounded(t.client.keys(",
+    to: "      if (!still()) return { outcome: 'refused', reason: 'stopped', sentence: SHARE_WRITE_NOT_TAKEN(t.from) };\n      const answer = await bounded(t.client.keys(",
+    needs: ['gate', 'hostile', 'joins']
+  },
+  {
+    n: 'JS9a',
+    rule: 'JS9',
+    alsoRed: ['hostile', 'joins'],
+    name: 'End relayed with the shared id',
+    why: 'D16, research 149 M2: End on a shared id answers the id nobody has’s bytes; handed the shared id, the door’s own End answers its own refusal and tells a phone which ids exist.',
+    file: 'src/main/sharing/phone-shares.ts',
+    from: '    end: (input) => own.end({ sessionId: isSharedSessionId(input.sessionId) ? POCKET_NO_SESSION : input.sessionId, batch: input.batch }),',
+    to: '    end: (input) => own.end(input),',
+    needs: ['gate', 'hostile', 'joins']
+  },
+  {
+    n: 'JS9b',
+    rule: 'JS9',
+    alsoRed: ['hostile', 'joins'],
+    name: 'an unresolved id’s keys handed the shared id',
+    why: 'D16: a share: id the resolver does not hold (a way-back id, a made-up one, a closed tab’s) is the id nobody has for every verb.',
+    file: 'src/main/sharing/phone-shares.ts',
+    from: '      if (t === null) return own.keys({ sessionId: POCKET_NO_SESSION, keys: input.keys, turn: input.turn, dialog: input.dialog }, still);',
+    to: '      if (t === null) return own.keys(input, still);',
+    needs: ['gate', 'hostile', 'joins']
+  },
+  {
+    n: 'JS10a',
+    rule: 'JS10',
+    name: 'the alerts composed over the phone’s facts',
+    why: 'D4, §0.1 item 1: an alert over the phone’s facts names another person’s session to Apple; the alerts keep the door’s own facts.',
+    file: CAPABILITIES,
+    from: '  const alertRoutes = createPocketRoutes(facts);',
+    to: '  const alertRoutes = createPocketRoutes(phoneShares.facts);',
+    needs: ['gate']
+  },
+  {
+    n: 'JS10b',
+    rule: 'JS10',
+    alsoRed: ['WB6'],
+    name: 'the way back handed the phone’s writes',
+    why: 'D4, §0.1 item 1: the way back answers a second Mac’s asks; over the phone’s writes it would relay a write into a third person’s session.',
+    file: CAPABILITIES,
+    from: '  startWaybackDoors({ facts, writes: pocketWrites });',
+    to: '  startWaybackDoors({ facts, writes: phoneShares.writes });',
+    needs: ['gate']
+  },
+  {
+    n: 'JS11a',
+    rule: 'JS11',
+    alsoRed: ['joins'],
+    name: 'deps.phone for a scoped device',
+    why: 'D17: a Mac held to his door keeps the door’s own writes; handed the phone’s, it relays into another person’s session.',
+    file: IPC,
+    from: 'scopedPocketWrites(this.deps.writes, sees)',
+    to: 'scopedPocketWrites(this.deps.phone?.writes ?? this.deps.writes, sees)',
+    needs: ['gate', 'joins']
+  },
+  {
+    n: 'JS12a',
+    rule: 'JS12',
+    alsoRed: ['joins'],
+    name: 'the id grammar check dropped',
+    why: 'D6, research 149 M11: a row the phone can neither open nor write to is listed; a 128-character owner id makes a 151-character shared id.',
+    file: 'src/main/sharing/phone-shares.ts',
+    from: '...joinSessionsForPhone().filter((s) => isPhoneSessionId(s.id))',
+    to: '...joinSessionsForPhone()',
+    needs: ['gate', 'joins']
+  },
+  {
+    n: 'JS13a',
+    rule: 'JS13',
+    alsoRed: ['SP3'],
+    name: 'a log line naming the text relayed',
+    why: 'D19, Phase 311’s rule: nothing of what crosses is logged; a message’s words in a log line outlive the session and reach a crash report.',
+    file: 'src/main/sharing/phone-shares.ts',
+    from: '  const base = deps.facts;',
+    to: "  const base = deps.facts;\n  console.info('relayed', (deps as unknown as { text?: string }).text);",
+    needs: ['gate']
+  },
+  {
+    n: 'DS9p',
+    rule: 'DS9',
+    name: 'the phone’s relay naming the device writes past the id nobody has',
+    why: 'Phase 381 moved DS9 to let phone-shares.ts name device-writes for POCKET_NO_SESSION alone; anything more is a second door into the scoped writes.',
+    file: 'src/main/sharing/phone-shares.ts',
+    from: "import { POCKET_NO_SESSION } from '../pocket/device-writes';",
+    to: "import { POCKET_NO_SESSION, scopedPocketWrites } from '../pocket/device-writes';\nvoid scopedPocketWrites;",
+    needs: ['gate']
+  },
+  {
+    n: 'EA5p',
+    rule: 'EA5',
+    name: 'the window’s rows no longer the join loop',
+    why: 'Phase 381 factored the join loop into joinRowsOf, which the window’s merge and the phone both read; a merge that stops calling it lists nothing of the joins.',
+    file: SHARING_SESSIONS,
+    from: '  const out = joinRowsOf(kept);',
+    to: '  const out: Session[] = [];',
+    needs: ['gate']
+  },
+  // ---------------------------------------------------------------------------
+  // PHASE 381's FIX ROUND: a read of his phone never holds the line the
+  // window's list and writes need (JS14, row J17: the attack lens's A9, the
+  // window's keys 7,613 ms behind a slow answer to his phone), and the owner's
+  // id is matched exactly (row J4's near misses: the attack lens's plant P3,
+  // which every shipping gate left green).
+  // ---------------------------------------------------------------------------
+  {
+    n: 'JS14a',
+    rule: 'JS14',
+    alsoRed: ['joins'],
+    name: 'his phone free to take the last line',
+    why: 'The fix round: a read of his phone that takes the last line makes the window\u2019s list and keys wait behind it; the attack lens measured 7,613 ms against 18 with the phone off.',
+    file: 'src/main/sharing/client.ts',
+    from: '    return this.flying <= SHARE_LINES_MAX - 2;',
+    to: '    return true;',
+    needs: ['gate', 'joins']
+  },
+  {
+    n: 'JS14b',
+    rule: 'JS14',
+    alsoRed: ['joins'],
+    name: 'his phone\u2019s read never cut for the window',
+    why: 'The fix round: a read of his phone already in flight when the window grows to every line holds the last one until the owner answers, seconds for a large page; cut, the window waits one line\u2019s turn.',
+    file: 'src/main/sharing/client.ts',
+    from: 'null, Math.min(SHARE_REQUEST_MS, left), true);',
+    to: 'null, Math.min(SHARE_REQUEST_MS, left), false);',
+    needs: ['gate', 'joins']
+  },
+  {
+    n: 'JS14c',
+    rule: 'JS14',
+    alsoRed: ['joins'],
+    name: 'the page relayed on the window\u2019s read path',
+    why: 'The fix round: a relayed read not handed its relay goes by the window\u2019s own read path, takes any line and is never cut.',
+    file: 'src/main/sharing/phone-shares.ts',
+    from: 't.client.session(t.ownerId, relay)',
+    to: 't.client.session(t.ownerId)',
+    needs: ['gate', 'joins']
+  },
+  {
+    n: 'J4p',
+    rule: 'joins',
+    name: 'the owner\u2019s id matched by a prefix',
+    why: 'D10, the attack lens\u2019s P3: a forged share:<hex>:s-claude typed into the owner\u2019s s-claude-p1; the resolver holds the owner\u2019s id to the join\u2019s current list exactly.',
+    file: SHARING_SESSIONS,
+    from: '  if (l === undefined || !l.rows.some((r) => r.sessionId === parts.ownerId)) return null;',
+    to: '  if (l === undefined || !l.rows.some((r) => r.sessionId.startsWith(parts.ownerId))) return null;',
+    needs: ['joins']
   }
 ];
 

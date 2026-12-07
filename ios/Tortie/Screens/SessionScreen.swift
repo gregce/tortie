@@ -56,6 +56,14 @@
 // as the confirmations are, so it presents once the menu has closed. It asks
 // NO Face ID (his ruling, "No Face ID, just confirm").
 //
+// ANOTHER MAC'S SESSION (Phase 381, build/p381/SPEC.md D24, D26), in a project
+// this Mac joined, draws the level its owner allowed after that Mac's badge
+// (`SharedChip`), and where the owner allowed reading alone the Terminal's
+// line is the Mac's own `Read only. <From> has not let this Mac write.` in
+// place of today's. Everything else is drawn from the Mac's offers, as for any
+// session: the Mac offers no End, Rename or Remove on it, so the ⋯ holds Catch
+// Me Up alone, and Catch Me Up says the record is on the other machine.
+//
 // Every word is main's or `Copy`'s.
 
 import SwiftUI
@@ -103,6 +111,10 @@ struct SessionDrawing: Equatable, Sendable {
     /// the detail's row: false from a Mac older than 349, one whose Allow for
     /// it waits, and a session on another machine that is not running (D3).
     let rename: Bool
+    /// Another Mac's session, in a project this Mac joined, and the level its
+    /// owner allowed (Phase 381, D24): the chip after the badge, and at Read
+    /// the Terminal's read-only line. Nil on this Mac's own.
+    let shared: SharedLevel?
 
     /// Throws `DoorFailure.malformed` when the counts are not ones the door
     /// could send (ActivityCells.swift), so the screen draws one sentence.
@@ -127,6 +139,15 @@ struct SessionDrawing: Equatable, Sendable {
         reply = detail.replyOffer
         screen = detail.drawsScreen
         rename = detail.rename
+        shared = detail.shared
+    }
+
+    /// The Terminal's line while the session takes no keys (Phase 381, D24):
+    /// on another Mac's session its owner allowed reading alone, the Mac's own
+    /// `Read only. <From> has not let this Mac write.`; otherwise today's.
+    var cannotTypeLine: String {
+        if shared == .read, let machine { return Copy.sharedReadOnly(machine) }
+        return Copy.screenCannotType
     }
 
     /// The card is drawn when it has something to say.
@@ -397,6 +418,10 @@ struct StatusLine: View {
                     .fixedSize()
                     .accessibilityIdentifier(ID.sessionMachine)
             }
+            if let shared = drawing.shared {
+                SharedChip(level: shared)
+                    .accessibilityIdentifier(ID.sessionSharedChip)
+            }
             Spacer(minLength: 0)
         }
         .padding(.horizontal, Frame.gutter)
@@ -441,7 +466,7 @@ struct TerminalPage: View {
 
     var body: some View {
         let drawing = drawing
-        ScreenPage(model: screen, keys: keys, name: drawing.name, isTop: isTop, foregroundTick: foregroundTick) {
+        ScreenPage(model: screen, keys: keys, name: drawing.name, cannotType: drawing.cannotTypeLine, isTop: isTop, foregroundTick: foregroundTick) {
             VStack(alignment: .leading, spacing: 0) {
                 StatusLine(drawing: drawing)
                 if let end { EndLine(model: end, offer: drawing.end, confirm: drawing.endConfirm) }
@@ -845,6 +870,10 @@ struct NowCard: View {
                 if let machine = drawing.machine {
                     MachineBadge(name: machine)
                         .accessibilityIdentifier(ID.sessionMachine)
+                }
+                if let shared = drawing.shared {
+                    SharedChip(level: shared)
+                        .accessibilityIdentifier(ID.sessionSharedChip)
                 }
             }
         }

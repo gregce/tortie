@@ -841,6 +841,106 @@ export const P350_ARMS = Object.freeze({
 });
 /** The page offer arms (Phase 350), in the table's order. */
 export const PAGES_ARMS = Object.freeze(Object.keys(P350_ARMS));
+
+/**
+ * PHASE 381'S ARMS, in a table of their own (build/p381/SPEC.md §10.2), for the
+ * reason P348_ARMS has one: probe:p316's hostile group drives every row of
+ * HOSTILE_ARMS that is not a write, a reply or a start by default and grades it
+ * as a read, and these rows are a Mac that JOINED another person's projects,
+ * which that group's grader cannot read. probe:p316 takes them by name
+ * (SHARED_ARMS below, its `shared` group). Each answers the pairing and every
+ * read honestly; a phone that asks with the word (`with=shared`, D1) is
+ * answered as a Mac of Phase 381 answers it:
+ *   shared-honest  /v1/sessions with the word lists, beside the honest world,
+ *                  two joins: `p316-shared` from `p316-friend` at Read (an
+ *                  idle row and a WAITING one) and `p316-pair` from
+ *                  `p316-pal` at Read and write (an idle row), each row and
+ *                  its group `shared: <level>` as the LAST key, no End, no
+ *                  Rename, `asked.with` last; the word spelled any other way
+ *                  404, as D3 refuses it; /v1/blocked with EXACTLY that one
+ *                  parameter holds the waiting shared row in `rows` and the
+ *                  others in `others`, each marked, and any other query the
+ *                  plain list; a shared id's page offers no End, Rename,
+ *                  Remove or reply and its Terminal is typable at Read and
+ *                  write alone (no `paste`, no `pages` at Read); a keys
+ *                  write on a shared id is RECORDED (`typed`, the probe's own
+ *                  made-up words, never his) and answered `refused`
+ *                  `stopped` with the client's sentence at Read, `done` at
+ *                  Read and write
+ *   shared-older   a 0.123.0 Mac: the word on /v1/sessions refused 404 and on
+ *                  /v1/blocked ignored, until the probe says the Mac updated
+ *                  (`sessions-honest` on the door's stdin, as
+ *                  `sessions-older-mac-recovers` is told), shared-honest's
+ *                  answers after
+ * Without the word every answer is the honest door's own, so build 13 (which
+ * sends no word) reads exactly what it read before. Every /v1/sessions and
+ * /v1/blocked event of these arms carries `sharedWord` (`absent`, `asked` or
+ * `refused`), so the probe grades what the phone SENT.
+ */
+export const P381_ARMS = Object.freeze({
+  'shared-honest': { what: 'a Mac that joined two projects: a shared group at Read (one row waiting) and one at Read and write under their Froms, each marked, their pages offering nothing and their Terminals typable at Read and write alone', ends: 'drawn', shared: 'honest', at: 'screen-list', expect: [] },
+  'shared-older': { what: 'a 0.123.0 Mac: the word refused 404 on /v1/sessions and ignored on /v1/blocked until the probe says the Mac updated, shared-honest after', ends: 'recovers', shared: 'older', at: 'screen-list', expect: [] }
+});
+/** The joined project arms (Phase 381), in the table's order. */
+export const SHARED_ARMS = Object.freeze(Object.keys(P381_ARMS));
+/** D1: the one word, and its one value. */
+export const SHARED_WORD = 'with';
+export const SHARED_WORD_VALUE = 'shared';
+/** The two joins' made-up Froms, projects, hexes and rows (the ids D6's grammar holds). */
+export const SHARED_FROM_READ = 'p316-friend';
+export const SHARED_FROM_RW = 'p316-pal';
+export const SHARED_PROJECT_READ = 'p316-shared';
+export const SHARED_PROJECT_RW = 'p316-pair';
+export const SHARED_READ_ID = 'share:0316031603160316:p316-read-1';
+export const SHARED_WAIT_ID = 'share:0316031603160316:p316-wait-1';
+export const SHARED_RW_ID = 'share:0316031603160317:p316-write-1';
+export const SHARED_IDS = Object.freeze([SHARED_READ_ID, SHARED_WAIT_ID, SHARED_RW_ID]);
+/** A shared id's level, or null for an id no join of this door holds. */
+export const sharedLevelOf = (id) => (id === SHARED_RW_ID ? 'read-write' : id === SHARED_READ_ID || id === SHARED_WAIT_ID ? 'read' : null);
+export const sharedFromOf = (id) => (id === SHARED_RW_ID ? SHARED_FROM_RW : sharedLevelOf(id) === null ? null : SHARED_FROM_READ);
+/** The client's sentence for a write its owner did not take (build/p381/SPEC.md D15), for a Read join. */
+export const sharedNotTaken = (from) => `${from} did not take it. Nothing was done.`;
+/**
+ * D3, read here as a Mac of Phase 381 reads it: `asked` when `with` is present exactly once with exactly
+ * `shared`, `refused` when it is present any other way, `absent` when it is not there.
+ */
+export function sharedWordOf(params) {
+  const all = params.getAll(SHARED_WORD);
+  if (all.length === 0) return 'absent';
+  return all.length === 1 && all[0] === SHARED_WORD_VALUE ? 'asked' : 'refused';
+}
+/** D3 on /v1/blocked: the query is EXACTLY one `with=shared`, or it is no word at all. */
+export const blockedWordOf = (params) => ([...params.keys()].length === 1 && sharedWordOf(params) === 'asked' ? 'asked' : [...params.keys()].length === 0 ? 'absent' : 'ignored');
+/** The three shared rows as /v1/blocked rows, over an honest row's shape, each with no mark yet. */
+export function sharedBlockedRows(template) {
+  const row = (id, name, project, from, waiting) => ({
+    ...structuredClone(template),
+    sessionId: id,
+    name,
+    project,
+    machine: from,
+    agent: 'claude',
+    agentLabel: 'Claude Code',
+    statusLabel: waiting ? 'needs input' : 'idle',
+    statusTitle: waiting ? 'Needs input' : 'Idle',
+    statusDot: waiting ? 'attention' : 'idle',
+    question: waiting ? 'p316 shared question?' : null,
+    choices: [],
+    end: { state: 'none' }
+  });
+  return {
+    waiting: [row(SHARED_WAIT_ID, 'p316-wait', SHARED_PROJECT_READ, SHARED_FROM_READ, true)],
+    others: [row(SHARED_READ_ID, 'p316-read', SHARED_PROJECT_READ, SHARED_FROM_READ, false), row(SHARED_RW_ID, 'p316-write', SHARED_PROJECT_RW, SHARED_FROM_RW, false)]
+  };
+}
+/** A row or group marked with its level as its LAST key (D8), its rename and remove offers gone (D9). */
+export function markShared(o, level) {
+  delete o.rename;
+  delete o.removeConfirm;
+  delete o.shared;
+  o.shared = level;
+  return o;
+}
 /** What `pages-not-boolean`'s pictures carry as `pages`: null on the first read, then 1 and "true" in turn. */
 export const PAGES_NOT_BOOLEAN = Object.freeze([null, 1, 'true']);
 
@@ -1008,7 +1108,7 @@ export const SECOND_MAC_ARMS = Object.freeze({
   twin: { what: 'a second Mac that claims alerts, may share a kept Mac\'s first label, lists another Mac\'s session ids under its own name on twin-mirror, and refuses every signed read after twin-refuse', ends: 'drawn', twin: true, alerts: true }
 });
 /** Every arm a door can be started as. */
-const ALL_ARMS = Object.freeze({ ...HOSTILE_ARMS, ...SECOND_MAC_ARMS, ...P348_ARMS, ...P349_ARMS, ...P350_ARMS });
+const ALL_ARMS = Object.freeze({ ...HOSTILE_ARMS, ...SECOND_MAC_ARMS, ...P348_ARMS, ...P349_ARMS, ...P350_ARMS, ...P381_ARMS });
 /** The most ids one `twin-mirror` may name, and the shape of one. */
 export const MIRROR_MAX = 64;
 const MIRROR_ID = /^[A-Za-z0-9._:-]{1,128}$/;
@@ -1941,6 +2041,11 @@ export async function startHostileDoor(arm, emit = () => undefined, options = {}
     if (p349Spec !== undefined) offerRename(world);
     // Phase 350: a page offer arm's picture is a full-screen program's, its `pages` the arm's.
     const p350Spec = P350_ARMS[arm];
+    // Phase 381: a joined project arm's shared rows, the honest world's beside them.
+    const p381Spec = P381_ARMS[arm];
+    const sharedRows = p381Spec === undefined ? null : sharedBlockedRows(world.blocked.others[0] ?? world.blocked.rows[0]);
+    /** Phase 381: whether this door answers the word (shared-honest at once, shared-older once released). */
+    const sharedAnswers = () => p381Spec !== undefined && (p381Spec.shared === 'honest' || sessionsReleased);
     /** The Phase 349 renames read. */
     let renamePosts = 0;
     /** The Phase 348 writes read, and the sessions a done Remove took. */
@@ -2167,6 +2272,12 @@ export async function startHostileDoor(arm, emit = () => undefined, options = {}
           const event = { route, ...seen, sessionId: typeof parsed?.session === 'string' ? parsed.session : null, verified: verifiedWrite, channelHeld: channelWrite, write: counts.writes, verb: 'keys', keys, items, line: lineSerial(req.socket), query: url.search !== '' };
           if (verifiedWrite !== 'ok' || url.search !== '') return send(res, 404, '', event);
           if (arm === 'keys-404') return send(res, 404, '', event);
+          // PHASE 381: a keys write on a shared id, its words recorded (the probe's own, never his) and refused at Read.
+          if (p381Spec !== undefined && sharedLevelOf(event.sessionId ?? '') !== null) {
+            event.typed = Array.isArray(parsed?.keys) ? parsed.keys.map((k) => (typeof k?.t === 'string' ? k.t : '')).join('') : null;
+            event.sharedLevel = sharedLevelOf(event.sessionId);
+            if (event.sharedLevel === 'read') return send(res, 200, J({ verb: 'keys', write: id, outcome: 'refused', reason: 'stopped', sentence: sharedNotTaken(sharedFromOf(event.sessionId)) }), event);
+          }
           if (arm === 'keys-other-id') return send(res, 200, J({ verb: 'keys', write: otherWriteId(id), outcome: 'done', reason: null, sentence: null }), event);
           return send(res, 200, J({ verb: 'keys', write: id, outcome: 'done', reason: null, sentence: null }), event);
         }
@@ -2183,6 +2294,15 @@ export async function startHostileDoor(arm, emit = () => undefined, options = {}
           // PHASE 348: the arm's own picture (a paste offered, a flag, marks), first read and after;
           // PHASE 350: a page offer arm's full-screen picture, its `pages` the arm's.
           const honest = p350Screen(arm, p348Screen(arm, honestScreen(world, url.searchParams.get('id') ?? world.sessionId, screenSerial), n), n);
+          // PHASE 381 (D12): a Read join's picture takes nothing; a Read and write join's keeps the honest one's.
+          if (p381Spec !== undefined && sharedLevelOf(url.searchParams.get('id') ?? '') !== null && honest.screen !== null && typeof honest.screen === 'object') {
+            if (sharedLevelOf(url.searchParams.get('id')) === 'read') {
+              honest.screen.typable = false;
+              delete honest.screen.paste;
+              delete honest.screen.pages;
+            } else honest.screen.typable = true;
+            Object.assign(ev, { sharedLevel: sharedLevelOf(url.searchParams.get('id')) });
+          }
           const spec = ALL_ARMS[arm];
           const since = url.searchParams.get('since');
           const first = n === 1;
@@ -2531,11 +2651,38 @@ export async function startHostileDoor(arm, emit = () => undefined, options = {}
           const at = Date.now();
           const ev = { ...event, sessionsRead: n, at };
           if (spec.sessions === 'missing' || (spec.sessions === 'missing-first' && !sessionsReleased)) return send(res, 404, '', { ...ev, olderMac: true });
+          // PHASE 381 (D1 to D3, D8): the word read as a Mac of this phase reads it.
+          if (p381Spec !== undefined) {
+            const word = sharedWordOf(url.searchParams);
+            ev.sharedWord = word;
+            if (word === 'refused') return send(res, 404, '', ev);
+            if (word === 'asked') {
+              if (!sharedAnswers()) return send(res, 404, '', { ...ev, olderMac: true });
+              const q = new URLSearchParams(url.searchParams);
+              q.delete(SHARED_WORD);
+              const joined = { ...world.blocked, rows: [...world.blocked.rows, ...structuredClone(sharedRows.waiting)], others: [...world.blocked.others, ...structuredClone(sharedRows.others)] };
+              const shared = sessionsKit === null ? null : sessionsKit.shipping.compose(factsFromBlocked(sessionsKit.seed, joined, undefined, { renames: world.renameOffered === true }), q);
+              if (shared === null || shared === undefined) return send(res, 404, '', { ...ev, refused: 'the composer refused the words' });
+              const marked = new Map();
+              for (const r of shared.rows) {
+                const level = sharedLevelOf(r.sessionId);
+                if (level === null) continue;
+                markShared(r, level);
+                marked.set(r.group, level);
+              }
+              shared.groups.forEach((g, i) => {
+                if (marked.has(i)) markShared(g, marked.get(i));
+              });
+              shared.asked = { ...shared.asked, [SHARED_WORD]: SHARED_WORD_VALUE };
+              return send(res, 200, J(shared), { ...ev, sessions: sessionsSummary(shared, true), sharedGroups: shared.groups.filter((g) => g.shared !== undefined).map((g) => ({ id: g.id, level: g.shared, label: g.label, machine: g.machine })) });
+            }
+          }
           const answer = composeSessions(url.searchParams);
           if (answer === null || answer === undefined) return send(res, 404, '', { ...ev, refused: sessionsKit === null ? `no composer: ${String(sessionsKitWhy)}` : 'the composer refused the words' });
           // PHASE 348: an age note arm's note, on every Sessions answer.
           p348AgeNote(arm, answer);
-          const summary = sessionsSummary(answer, typeof spec.sessions === 'string');
+          // Phase 381: a joined project arm's plain answer is summed whole too, so the probe reads the ids build 13 was sent.
+          const summary = sessionsSummary(answer, typeof spec.sessions === 'string' || p381Spec !== undefined);
           if (cap !== null) {
             const bidi = answer.rows.find((r) => r.sessionId === cap.world.bidiId) ?? null;
             summary.bidi = bidi === null ? null : { id: bidi.sessionId, name: bidi.name, ageText: bidi.ageText };
@@ -2612,11 +2759,28 @@ export async function startHostileDoor(arm, emit = () => undefined, options = {}
           }
           // PHASE 349: the blocked row arm's rows, on every read after pairing's.
           p349Blocked(arm, answer);
+          // PHASE 381 (D3, D8): exactly one with=shared, and a door that answers it, holds the shared rows, each marked.
+          if (p381Spec !== undefined) {
+            const word = blockedWordOf(url.searchParams);
+            event.sharedWord = word;
+            if (word === 'asked' && sharedAnswers()) {
+              answer.rows.push(...structuredClone(sharedRows.waiting).map((r) => markShared(r, sharedLevelOf(r.sessionId))));
+              answer.others.push(...structuredClone(sharedRows.others).map((r) => markShared(r, sharedLevelOf(r.sessionId))));
+              event.sharedRows = SHARED_IDS.length;
+            }
+          }
           return send(res, 200, J(answer), event);
         }
         if (url.pathname === '/v1/session') {
           // PHASE 348: a session a done Remove took is no listed session any more.
           if (removed.has(url.searchParams.get('id') ?? '')) return send(res, 404, '', { ...event, removed: true });
+          // PHASE 381 (D9): a shared id's page, offering no End, Rename, Remove or reply, marked with its level last.
+          if (p381Spec !== undefined && sharedLevelOf(url.searchParams.get('id') ?? '') !== null) {
+            const id = url.searchParams.get('id');
+            const row = [...sharedRows.waiting, ...sharedRows.others].find((r) => r.sessionId === id);
+            const session = { ...structuredClone(world.session.session), ...structuredClone(row), end: { state: 'none' }, endConfirm: null, screen: true, reply: { question: null, mark: null, pressable: [], command: null, canSay: false } };
+            return send(res, 200, J({ session: markShared(session, sharedLevelOf(id)), at: world.at }), { ...event, sharedLevel: sharedLevelOf(id) });
+          }
           if (url.searchParams.get('id') !== world.sessionId) {
             const other = [...world.blocked.rows, ...world.blocked.others].find((r) => r.sessionId === url.searchParams.get('id'));
             if (other === undefined) return send(res, 404, '', event);
@@ -4025,6 +4189,103 @@ async function selfTest() {
       'p350 names',
       PAGES_ARMS.length === 2 && J(PAGES_ARMS) === J(['pages-absent', 'pages-not-boolean']) && PAGES_ARMS.every((a) => P350_ARMS[a].posts === 0 && !Object.hasOwn(HOSTILE_ARMS, a) && !Object.hasOwn(P348_ARMS, a) && !Object.hasOwn(P349_ARMS, a) && !Object.hasOwn(SECOND_MAC_ARMS, a)),
       `${String(PAGES_ARMS.length)} page offer arm(s) (${PAGES_ARMS.join(', ')}), each sending no POST, none in HOSTILE_ARMS, which probe:p316's hostile group drives by default`
+    );
+  }
+  // PHASE 381: the joined project arms (build/p381/SPEC.md §10.2), each driven by the node phone: the word read as a
+  // Mac of this phase reads it, every spelling the word refuses, the marks as the last key, the pages and the
+  // Terminals by level, the keys recorded and refused at Read; shared-older refusing the word until it is told.
+  {
+    const parse = (body) => {
+      try {
+        return JSON.parse(body);
+      } catch {
+        return null;
+      }
+    };
+    const lastIs = (o, key, value) => o !== null && typeof o === 'object' && Object.keys(o).at(-1) === key && o[key] === value;
+    const sharedIn = (o) => (o === null ? null : [...(o.rows ?? []), ...(o.others ?? [])].filter((r) => typeof r?.sessionId === 'string' && r.sessionId.startsWith('share:')));
+    const plainHasNone = (body) => !String(body).includes('"shared"') && !String(body).includes('share:');
+    const ALL = '/v1/sessions?show=all&group=project&sort=recent';
+    for (const arm of SHARED_ARMS) {
+      const events = [];
+      let door = null;
+      try {
+        door = await startHostileDoor(arm, (e) => events.push(e), { md3: SELF_TEST_MD3 });
+        const qr = JSON.parse(door.payload);
+        const d = doorFrom(qr, door.port);
+        const phone = makePhone('p381 self-test phone', qr.dx);
+        const paired = await pairThrough(d, qr, phone, { tries: 3, everyMs: 50 });
+        if (!paired.ok) {
+          check(arm, false, `pairing answered ${J(paired.words)} (${paired.why})`);
+          continue;
+        }
+        const get = (target) => signedGet(phone, d, target);
+        const plain = await get(ALL);
+        const plainBlocked = await get('/v1/blocked');
+        const refusedWords = [];
+        for (const tail of ['&with=', '&with=all', '&with=Shared', '&with=shared&with=shared']) refusedWords.push((await get(`${ALL}${tail}`)).status);
+        const ignoredBlocked = await get('/v1/blocked?with=shared&x=1');
+        let olderReads = null;
+        if (P381_ARMS[arm].shared === 'older') {
+          const before = await get(`${ALL}&with=shared`);
+          const blockedBefore = await get('/v1/blocked?with=shared');
+          olderReads = { sessions: before.status, blockedPlain: blockedBefore.status === 200 && plainHasNone(blockedBefore.body) };
+          door.releaseSessions();
+        }
+        const word = await get(`${ALL}&with=shared`);
+        const wordBlocked = await get('/v1/blocked?with=shared');
+        const w = parse(word.body);
+        const rows = sharedIn(w === null ? null : { rows: w.rows }) ?? [];
+        const groupsMarked = rows.every((r) => lastIs(w.groups[r.group], 'shared', sharedLevelOf(r.sessionId)));
+        const wb = parse(wordBlocked.body);
+        const bRows = sharedIn(wb) ?? [];
+        const page = parse((await get(`/v1/session?id=${encodeURIComponent(SHARED_READ_ID)}`)).body)?.session ?? null;
+        const readPic = (await screenRead(phone, d, SHARED_READ_ID)).answer?.screen ?? null;
+        const rwPic = (await screenRead(phone, d, SHARED_RW_ID)).answer?.screen ?? null;
+        const kRead = await sendKeys(phone, d, SHARED_READ_ID, [{ t: 'ab' }], { turn: readPic?.turn ?? '0316031603160316-1', dialog: null });
+        const kRw = await sendKeys(phone, d, SHARED_RW_ID, [{ t: 'cd' }], { turn: rwPic?.turn ?? '0316031603160316-1', dialog: null });
+        const keyEvents = events.filter((e) => e.route === 'POST /v1/keys');
+        const wordEvents = events.filter((e) => e.route === 'GET /v1/sessions' || e.route === 'GET /v1/blocked').map((e) => e.sharedWord);
+        const shaped =
+          plain.status === 200 && plainHasNone(plain.body) && plainBlocked.status === 200 && plainHasNone(plainBlocked.body) &&
+          J(refusedWords) === J([404, 404, 404, 404]) &&
+          ignoredBlocked.status === 200 && plainHasNone(ignoredBlocked.body) &&
+          word.status === 200 && lastIs(w?.asked ?? null, SHARED_WORD, SHARED_WORD_VALUE) &&
+          J(rows.map((r) => r.sessionId).sort()) === J([...SHARED_IDS].sort()) && rows.every((r) => lastIs(r, 'shared', sharedLevelOf(r.sessionId)) && r.end?.state === 'none' && !Object.hasOwn(r, 'rename') && r.machine === sharedFromOf(r.sessionId)) && groupsMarked &&
+          wordBlocked.status === 200 && J(bRows.map((r) => r.sessionId).sort()) === J([...SHARED_IDS].sort()) && bRows.every((r) => lastIs(r, 'shared', sharedLevelOf(r.sessionId))) && (wb?.rows ?? []).some((r) => r.sessionId === SHARED_WAIT_ID) &&
+          page !== null && lastIs(page, 'shared', 'read') && page.end?.state === 'none' && page.reply?.canSay === false && (page.reply?.pressable ?? []).length === 0 && !Object.hasOwn(page, 'rename') && !Object.hasOwn(page, 'removeConfirm') &&
+          readPic?.typable === false && !Object.hasOwn(readPic ?? {}, 'paste') && rwPic?.typable === true &&
+          parse(kRead.body)?.outcome === 'refused' && parse(kRead.body)?.reason === 'stopped' && parse(kRead.body)?.sentence === sharedNotTaken(SHARED_FROM_READ) && parse(kRw.body)?.outcome === 'done' &&
+          J(keyEvents.map((e) => e.typed)) === J(['ab', 'cd']) &&
+          ['absent', 'refused', 'asked', 'ignored'].every((x) => wordEvents.includes(x)) &&
+          (olderReads === null || (olderReads.sessions === 404 && olderReads.blockedPlain === true));
+        check(arm, shaped, `plain answers hold no shared row: ${String(plainHasNone(plain.body) && plainHasNone(plainBlocked.body))}; the word spelled four other ways ${J(refusedWords)}; with the word ${String(rows.length)} shared row(s), each marked last and its group: ${String(groupsMarked)}; blocked ${String(bRows.length)}; the Read page offers nothing: ${String(page?.reply?.canSay === false)}; typable ${J([readPic?.typable ?? null, rwPic?.typable ?? null])}; keys ${J([parse(kRead.body)?.outcome ?? null, parse(kRw.body)?.outcome ?? null])}, typed ${J(keyEvents.map((e) => e.typed))}${olderReads === null ? '' : `; before the update the word ${String(olderReads.sessions)} and blocked plain: ${String(olderReads.blockedPlain)}`}`);
+      } catch (err) {
+        check(arm, false, `threw: ${String(err?.stack ?? err)}`);
+      } finally {
+        await door?.close();
+      }
+    }
+    // The control: an honest door, which knows no word, answers it as a 0.123.0 Mac (404 on sessions, the plain list on blocked).
+    let door = null;
+    try {
+      door = await startHostileDoor('honest', () => undefined);
+      const qr = JSON.parse(door.payload);
+      const d = doorFrom(qr, door.port);
+      const phone = makePhone('p381 self-test honest phone', qr.dx);
+      const paired = await pairThrough(d, qr, phone, { tries: 3, everyMs: 50 });
+      const s = await signedGet(phone, d, '/v1/sessions?show=all&group=project&sort=recent&with=shared');
+      const b = await signedGet(phone, d, '/v1/blocked?with=shared');
+      check('p381 honest', paired.ok && s.status === 404 && b.status === 200 && !String(b.body).includes('"shared"'), `an honest door answers the word ${String(s.status)} on sessions and ${String(b.status)} with no shared row on blocked, as 0.123.0 does`);
+    } catch (err) {
+      check('p381 honest', false, `threw: ${String(err?.stack ?? err)}`);
+    } finally {
+      await door?.close();
+    }
+    check(
+      'p381 names',
+      J(SHARED_ARMS) === J(['shared-honest', 'shared-older']) && SHARED_ARMS.every((a) => !Object.hasOwn(HOSTILE_ARMS, a) && !Object.hasOwn(P348_ARMS, a) && !Object.hasOwn(P349_ARMS, a) && !Object.hasOwn(P350_ARMS, a) && !Object.hasOwn(SECOND_MAC_ARMS, a)) && SHARED_IDS.every((id) => /^[A-Za-z0-9._:-]{1,128}$/.test(id)),
+      `${String(SHARED_ARMS.length)} joined project arm(s) (${SHARED_ARMS.join(', ')}), none in HOSTILE_ARMS, which probe:p316's hostile group drives by default, every shared id in D6's grammar`
     );
   }
   const failed = results.filter((r) => !r.ok).length;

@@ -72,7 +72,10 @@
  * way but `DoorLine(keeps: …)` as a stored property's whole initializer, and
  * a stored property holding a type that holds kept lines, are unread too;
  * since its fix round, so are a typealias naming such a type and a type that
- * inherits one.
+ * inherits one. Since Phase 381 (build/p381/SPEC.md D22, §8.7) a target
+ * builder whose first string holds no query may hold ONE `if let` piece
+ * beginning `?` (`blockedTarget(_ with:)`), its names sent sometimes; a `?`
+ * piece in any other place is unread (the `requests-query-piece` fixture).
  *
  * Plain node: it imports `node:crypto`, `node:fs`, `node:path` and the lexer,
  * and nothing else, so `build/p316/test-ios.mjs` imports it with no tsx.
@@ -142,7 +145,10 @@ export const SEND_ROWS = Object.freeze([
   { phone: 'SessionsGroupBy', mac: 'POCKET_SESSIONS_GROUP', macFile: 'src/shared/ipc/pocket.ts', macForm: 'array' },
   { phone: 'SessionsSortBy', mac: 'POCKET_SESSIONS_SORT', macFile: 'src/shared/ipc/pocket.ts', macForm: 'array' },
   { phone: 'ScrollbackKeep', mac: 'PocketScrollbackKeep', macFile: 'src/shared/ipc/pocket.ts', macForm: 'union' },
-  { phone: 'ScreenKeyName', mac: 'POCKET_SCREEN_KEY_NAMES', macFile: 'src/shared/ipc/pocket.ts', macForm: 'array' }
+  { phone: 'ScreenKeyName', mac: 'POCKET_SCREEN_KEY_NAMES', macFile: 'src/shared/ipc/pocket.ts', macForm: 'array' },
+  // PHASE 381 (build/p381/SPEC.md D1, D20, D22): the joins' one word, on
+  // /v1/sessions and /v1/blocked, held to the Mac's closed set of one.
+  { phone: 'SessionsWith', mac: 'POCKET_SESSIONS_WITH', macFile: 'src/shared/ipc/pocket.ts', macForm: 'array' }
 ]);
 
 /**
@@ -1753,7 +1759,9 @@ function targetParamsOf(f, name) {
  * null with every statement it cannot read in `unread`. A static
  * `let <x> = "<path>"` has no query; a static func's body is EXACTLY one
  * string expression, or a `var` set to one, `if let` pieces appended with
- * `+=`, and `return` of the var.
+ * `+=`, and `return` of the var. Since Phase 381 (build/p381/SPEC.md D22) a
+ * builder whose first string holds no query may hold ONE `if let` piece that
+ * begins `?`, and no other piece (`blockedTarget(_ with:)`).
  */
 function readTargetBuilder(mod, owner, name, unread) {
   const before = unread.length;
@@ -1825,7 +1833,15 @@ function readTargetBuilder(mod, owner, name, unread) {
   let hasQuery = false;
   const query = [];
   for (const [index, piece] of pieces.entries()) {
-    const split = splitTarget(piece.e.text, index === 0);
+    // PHASE 381 (build/p381/SPEC.md D22, §8.7): ONE more shape. A target whose
+    // first string holds no query and whose ONE `if let` piece begins `?`
+    // (`/v1/blocked`, then `?with=…` when the word is set) sends that piece's
+    // names sometimes, and nothing else. A `?` piece anywhere else (a target
+    // that already has a `?`, a second piece beside it, a piece that is not the
+    // builder's only one) is unread, because a `&` piece after a `?` piece that
+    // was left out would be sent with no `?` before it.
+    const queryPiece = index === 1 && pieces.length === 2 && piece.conditional && !hasQuery && piece.e.text.startsWith('?');
+    const split = queryPiece ? splitTarget(`&${piece.e.text.slice(1)}`, false) : splitTarget(piece.e.text, index === 0);
     if (split.why !== undefined) {
       miss(src.path, piece.line, `${owner}.${name}: ${split.why}`);
       continue;
@@ -1833,6 +1849,8 @@ function readTargetBuilder(mod, owner, name, unread) {
     if (index === 0) {
       path = split.path;
       hasQuery = split.query;
+    } else if (queryPiece) {
+      hasQuery = true;
     } else if (!hasQuery) {
       miss(src.path, piece.line, `${owner}.${name} appends \`&\` to a target with no \`?\``);
       continue;

@@ -4,6 +4,12 @@ Each commit appears once under Added, Changed or Fixed. Every bullet stays on on
 
 The operator set the style on 2026-08-23 by rewriting every entry, and it binds every entry after. An item is one or two sentences. It says what a person can now do or what no longer goes wrong, in plain words, and then stops. A limit that a person will hit goes in the same item in one clause, e.g. "Saves have no undo", and a limit nobody will hit stays in the commit body. No measured numbers unless the number is the point. No build story, no file names, no gate names. The lead paragraph says what the release is about in two or three sentences and lists nothing.
 
+## Unreleased
+
+### Added
+
+- Your phone now shows the projects your Mac joined, their sessions listed under the Mac that shares them, and you can open and read them and type into them where that Mac lets yours write. It needs the new phone build, and a joined project shows only while its tab is open on your Mac.
+
 ## 0.123.0 (2026-12-07)
 
 This release lets a shared project's Sessions link include your shell sessions as well as every agent's, as your phone already sees them. Joining an Orchestrator project again after leaving it now just works, with no folder to delete by hand.

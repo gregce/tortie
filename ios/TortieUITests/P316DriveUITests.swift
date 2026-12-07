@@ -139,6 +139,18 @@ import XCTest
 /// event: a long drive on iOS 18.3 can end the app inside XCTAutomationSupport
 /// (build/p348/SPEC.md section 0 rule 14).
 ///
+/// A PROJECT THE MAC JOINED (Phase 381, build/p381/SPEC.md section 10.2). Six
+/// steps read another Mac's sessions: `shared-list` walks Sessions as
+/// `sessions-dump` does and prints the level's chips (`shared-chip-<owner>`)
+/// beside every row and header, `shared-list:needs` reads Needs input's rows
+/// and chips, `shared-open:<id>` opens a row as `open:` does and prints the
+/// page's badge, chip and line, `shared-read-line` reads the Terminal's line
+/// and whether a tap raised a keyboard, `shared-menu` reads the ⋯'s rows,
+/// `shared-select:<id>+<id>` presses Select, taps each row, prints whether it
+/// drew a circle or ticked, and reads End's confirmation and CANCELS it, and
+/// `shared-keys:<b64url>` types the words with no Return after the probe's
+/// file. Nothing here ends, renames or removes a session.
+///
 /// TERMINAL FIRST (Phase 337.1, build/p3371/SPEC.md section 7.8). A list row
 /// now opens a running session on its Terminal at once, and an ended one on
 /// Catch Me Up (the Conversation renamed). `open:` waits for the session's
@@ -1053,6 +1065,21 @@ private final class Drive {
                 startNameRead()
             } else if step.hasPrefix("start-name:") {
                 startName(String(step.dropFirst("start-name:".count)))
+            } else if step == "shared-list" {
+                // Phase 381 (build/p381/SPEC.md section 10.2): a project the Mac joined.
+                sessionsDump("shared", step: "shared-list", also: [Seen.sharedChipPrefix])
+            } else if step == "shared-list:needs" {
+                sharedNeeds()
+            } else if step.hasPrefix("shared-open:") {
+                sharedOpen(String(step.dropFirst("shared-open:".count)))
+            } else if step == "shared-read-line" {
+                sharedReadLine()
+            } else if step == "shared-menu" {
+                sharedMenu()
+            } else if step.hasPrefix("shared-select:") {
+                sharedSelect(String(step.dropFirst("shared-select:".count)).split(separator: "+").map(String.init))
+            } else if step.hasPrefix("shared-keys:") {
+                sharedKeys(String(step.dropFirst("shared-keys:".count)))
             } else {
                 lines.emit(["step": "unknown-step", "name": step])
             }
@@ -2815,9 +2842,12 @@ private final class Drive {
     /// end, every row, header and line it met printed once, in the order it met
     /// them (a lazy list draws only what is on screen). `complete` is false when
     /// the step's wait ran out before the end.
-    private func sessionsDump(_ tag: String) {
+    private func sessionsDump(_ tag: String, step: String = "sessions-dump", also: [String] = []) {
         goToSessionsList()
-        guard poll({ self.has($0, Seen.listScreen) && !self.has($0, Seen.listLoading) }) else { return missing("sessions-dump") }
+        guard poll({ self.has($0, Seen.listScreen) && !self.has($0, Seen.listLoading) }) else { return missing(step) }
+        // Phase 381: `shared-list` walks the same list and prints the level's
+        // chips too (`also`); every other dump prints what it always printed.
+        let prefixes = Seen.sessionsPrefixes + also
         settleSessions()
         scrollToTop()
         var order: [String] = []
@@ -2834,7 +2864,7 @@ private final class Drive {
             var found: [XCUIElementSnapshot] = []
             var stack: [XCUIElementSnapshot] = [root]
             while let node = stack.popLast() {
-                if Seen.sessionsPrefixes.contains(where: { node.identifier.hasPrefix($0) }) { found.append(node) }
+                if prefixes.contains(where: { node.identifier.hasPrefix($0) }) { found.append(node) }
                 stack.append(contentsOf: node.children.reversed())
             }
             found.sort { $0.frame.minY < $1.frame.minY }
@@ -2881,7 +2911,7 @@ private final class Drive {
             Thread.sleep(forTimeInterval: 0.35)
         }
         var walked: [String: Any] = [
-            "step": "sessions-dump",
+            "step": step,
             "tag": tag,
             "complete": complete,
             "swipes": swipes,
@@ -6463,5 +6493,153 @@ extension Drive {
         Thread.sleep(forTimeInterval: 0.8)
         let create = element(Seen.startCreate)
         lines.emit(["step": "start-name", "missing": false, "typed": text, "value": (name.value as? String).map { $0 as Any } ?? NSNull(), "keyboard": app.keyboards.firstMatch.exists, "create": create.exists ? ["label": create.label, "enabled": create.isEnabled] as Any : NSNull(), "line": find(tree(), Seen.startLine).map { $0.label as Any } ?? NSNull()])
+    }
+}
+
+// MARK: - A project the Mac joined (Phase 381, build/p381/SPEC.md section 10.2)
+
+/// The identifiers Phase 381 adds (ios/Tortie/Screens/Identifiers.swift's
+/// `sharedChip` and `sessionSharedChip`), spelled again because a UI test
+/// cannot import the app.
+private extension Seen {
+    static let sharedChipPrefix = "shared-chip-"
+    static func sharedChip(_ owner: String) -> String { sharedChipPrefix + owner }
+    static let sessionSharedChip = "shared-chip-session"
+    static let listSelectedCount = "list-selected-count"
+}
+
+extension Drive {
+    /// `shared-list:needs`: the Needs input tab read as drawn, every row and
+    /// every level chip on it with its label and frame, from one snapshot
+    /// once two readings agree.
+    fileprivate func sharedNeeds() {
+        _ = selectTab(Seen.tabNeedsInput)
+        guard poll({ self.has($0, Seen.needsScreen) && !self.has($0, Seen.needsLoading) }) else { return missing("shared-list:needs") }
+        Thread.sleep(forTimeInterval: 1)
+        let wanted = { (id: String) in id.hasPrefix("needs-row-") || id.hasPrefix(Seen.sharedChip("needs-row-")) }
+        var found = tree().filter { wanted($0.id) }
+        Thread.sleep(forTimeInterval: 0.75)
+        let again = tree().filter { wanted($0.id) }
+        if again.map(\.id) != found.map(\.id) { found = again }
+        lines.emit([
+            "step": "shared-list",
+            "tag": "needs",
+            "elements": found.map { ["id": $0.id, "label": $0.label, "frame": frameOf($0.frame)] as [String: Any] }
+        ])
+    }
+
+    /// `shared-open:<id>`: the row opened as `open:` opens it (its face and
+    /// dump printed as `shared-open`), then what the session's own page says
+    /// of the other Mac: its badge, the level's chip and the Terminal's line.
+    fileprivate func sharedOpen(_ id: String) {
+        open(id, dumping: "shared-open")
+        let found = tree()
+        lines.emit([
+            "step": "shared-open",
+            "id": id,
+            "face": faceOf(found),
+            "machine": find(found, Seen.sessionMachine).map { $0.label as Any } ?? NSNull(),
+            "chip": find(found, Seen.sessionSharedChip).map { ["label": $0.label, "frame": frameOf($0.frame)] as Any } ?? NSNull(),
+            "line": find(found, Seen.screenLine).map { $0.label as Any } ?? NSNull()
+        ])
+    }
+
+    /// `shared-read-line`: on the Terminal, its one line read, then the
+    /// terminal tapped as a person would to type, and whether a keyboard came
+    /// up within 3 s; the owner check is never asked.
+    fileprivate func sharedReadLine() {
+        let grid = element(Seen.screenGrid)
+        guard grid.waitForExistence(timeout: 10) else { return missing("shared-read-line") }
+        _ = poll { self.has($0, Seen.screenLine) }
+        let before = find(tree(), Seen.screenLine)?.label
+        grid.tap()
+        let keyboard = app.keyboards.firstMatch.waitForExistence(timeout: 3)
+        let after = find(tree(), Seen.screenLine)?.label
+        lines.emit([
+            "step": "shared-read-line",
+            "line": before.map { $0 as Any } ?? NSNull(),
+            "lineAfterTap": after.map { $0 as Any } ?? NSNull(),
+            "keyboard": keyboard,
+            "auth": ownerCheckUp()
+        ])
+    }
+
+    /// `shared-menu`: the Terminal's ⋯ opened, its every row read (the
+    /// `terminal-menu` line), one `shared-menu` line naming them, and the menu
+    /// put away with nothing pressed.
+    fileprivate func sharedMenu() {
+        let menu = openTerminalMenu(for: "shared-menu")
+        lines.emit([
+            "step": "shared-menu",
+            "found": menu.found,
+            "opened": menu.opened,
+            "catchUp": menu.catchUp.map { $0.label as Any } ?? NSNull(),
+            "end": menu.end.map { $0.label as Any } ?? NSNull(),
+            "rename": menu.opened ? (menuItem(id: Seen.terminalMenuRename, words: [Seen.renameWords]).map { $0.element.label as Any } ?? NSNull()) : NSNull()
+        ])
+        if menu.opened { closeTerminalMenu(for: "shared-menu") }
+    }
+
+    /// `shared-select:<id>+<id>`: Select pressed on Sessions, each row tapped,
+    /// and for each whether it drew a circle and whether it is ticked, then
+    /// the bar's count and End's press; when End can be pressed its
+    /// confirmation is read and CANCELLED, never confirmed; then Select's
+    /// Cancel. Nothing is ended.
+    fileprivate func sharedSelect(_ ids: [String]) {
+        goToSessionsList()
+        if !element(Seen.listSelect).exists { scrollToTop() }
+        let press = element(Seen.listSelect)
+        guard onSessionsList(), press.waitForExistence(timeout: 10) else {
+            lines.emit(["step": "shared-select", "asked": ids, "select": false])
+            return
+        }
+        press.tap()
+        Thread.sleep(forTimeInterval: 0.5)
+        var marks: [String: Any] = [:]
+        for id in ids {
+            guard let row = reveal(Seen.row(id)) else {
+                marks[id] = ["found": false]
+                continue
+            }
+            row.tap()
+            Thread.sleep(forTimeInterval: 0.3)
+            let mark = element(Seen.rowSelect(id))
+            marks[id] = ["found": true, "circle": mark.exists, "ticked": mark.exists && mark.isSelected]
+        }
+        let end = element(Seen.listEndSelected)
+        let endEnabled = end.exists && end.isEnabled
+        var dialog: Any = NSNull()
+        if endEnabled {
+            end.tap()
+            dialog = confirmDialog(for: "shared-select", pick: { $0.contains(Seen.cancelPress) ? Seen.cancelPress : nil }).map { $0 as Any } ?? NSNull()
+        }
+        lines.emit([
+            "step": "shared-select",
+            "asked": ids,
+            "select": true,
+            "marks": marks,
+            "count": find(tree(), Seen.listSelectedCount).map { $0.label as Any } ?? NSNull(),
+            "endEnabled": endEnabled,
+            "dialogPressed": dialog
+        ])
+        let cancel = element(Seen.listSelect)
+        if cancel.exists { cancel.tap() }
+    }
+
+    /// `shared-keys:<b64url>`: on the Terminal, the terminal tapped, the
+    /// probe's file waited for, the words typed with NO Return, and the
+    /// Terminal read: the probe counts the keys bodies its door was sent.
+    fileprivate func sharedKeys(_ b64url: String) {
+        guard let text = Self.words(b64url) else { return missing("shared-keys") }
+        let grid = element(Seen.screenGrid)
+        guard grid.waitForExistence(timeout: 10) else { return missing("shared-keys") }
+        grid.tap()
+        let up = app.keyboards.firstMatch.waitForExistence(timeout: 5)
+        if up { passKeyboardIntroduction() }
+        let seq = lines.emit(["step": "shared-keys-ready", "keyboard": up])
+        _ = ack("screen-\(seq)")
+        if up { app.typeText(text) }
+        Thread.sleep(forTimeInterval: 1.5)
+        emitScreen("shared-keys", ["typed": up ? text.count : 0, "keyboard": up, "auth": ownerCheckUp()])
     }
 }

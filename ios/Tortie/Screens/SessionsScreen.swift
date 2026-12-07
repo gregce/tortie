@@ -66,6 +66,17 @@
 // session is handed the answer's `renames`, read beside `start` and never
 // inside it, so its Name row is drawn only on a Mac that serves Rename. This
 // file holds no text field: the one field is Screens/NameField.swift's.
+//
+// THE JOINS (Phase 381, build/p381/SPEC.md D20, D21, D24, D25). Every read
+// asks the joins too (`with=shared`), so a project the Mac joined is listed
+// under the name of the Mac that shares it, its header carrying that Mac's
+// badge and the level it allowed (`SharedChip`), exactly as main groups it.
+// A Mac older than 381 refuses the word: the read then asks ONCE more without
+// it, inside the same stored `Task`, and draws that answer; nothing remembers
+// the refusal, so the next read asks with the word again and a Mac updated
+// while the app is open shows its joins at the next pull. A failure of that
+// second read is today's path, unchanged. A shared row is never one End these
+// selects (Screens/EndBatch.swift).
 
 import SwiftUI
 
@@ -91,6 +102,9 @@ struct GroupDrawing: Equatable, Identifiable, Sendable {
     let leftOut: String?
     /// The rows main chose for it, in main's order.
     let rows: [RowDrawing]
+    /// A project this Mac joined, and the level its owner allowed: the chip
+    /// after the badge (Phase 381, D24). Nil on this Mac's own.
+    let shared: SharedLevel?
 }
 
 /// One agent or machine the menu offers.
@@ -315,6 +329,7 @@ extension GroupDrawing {
         collapsed = group.collapsed
         leftOut = group.omittedRows > 0 ? Copy.othersOmitted(group.omittedRows) : nil
         self.rows = rows
+        shared = group.shared
     }
 }
 
@@ -336,6 +351,7 @@ extension RowDrawing {
         waiting = row.waiting
         end = row.end
         rename = row.rename
+        shared = row.shared
         if grouped {
             line = row.waiting ? (row.question ?? row.statusTitle) : row.statusTitle
         } else if row.waiting, let question = row.question {
@@ -388,9 +404,10 @@ final class SessionsModel: EndBatchList {
         words = store.load()
     }
 
-    /// The question the next read asks.
+    /// The question the next read asks: always the joins too (Phase 381,
+    /// D20). Computed fresh every time, from nothing that remembers a refusal.
     var query: SessionsQuery {
-        SessionsQuery(show: words.show, group: words.group, sort: words.sort, agent: agent, machine: machine)
+        SessionsQuery(show: words.show, group: words.group, sort: words.sort, agent: agent, machine: machine, with: .shared)
     }
 
     /// The one read of `/v1/sessions`. `listToo` reads the list's
@@ -411,12 +428,28 @@ final class SessionsModel: EndBatchList {
         let door = door
         let read = Task { [weak self] in
             guard !Task.isCancelled else { return }
+            var failure: Error
             do {
                 let answer = try await door.sessions(query)
                 self?.landed(answer, asked: query)
+                return
             } catch {
-                await self?.failed(error, listRead: listRead)
+                failure = error
             }
+            // Phase 381 (D21): a Mac older than 381 refuses the joins' word.
+            // Asked ONCE more without it, here, inside this one stored read;
+            // its answer is drawn, and its failure is today's. Nothing is
+            // kept: the next read asks with the word again.
+            if let plain = Self.withoutJoins(query, after: failure), !Task.isCancelled, self?.batchHeld == false {
+                do {
+                    let answer = try await door.sessions(plain)
+                    self?.landed(answer, asked: plain)
+                    return
+                } catch {
+                    failure = error
+                }
+            }
+            await self?.failed(failure, listRead: listRead)
         }
         reading = read
         await read.value
@@ -463,6 +496,22 @@ final class SessionsModel: EndBatchList {
             case .loading:
                 break
             }
+        }
+    }
+
+    /// The second question a read asks (Phase 381, D21): the same words with
+    /// the joins' word left out, only when the first asked it and was REFUSED
+    /// (a 404, which is how a Mac older than 381 answers a word it does not
+    /// know); nil otherwise, and the failure is today's. Pure.
+    nonisolated static func withoutJoins(_ query: SessionsQuery, after error: Error) -> SessionsQuery? {
+        guard query.with != nil, !DoorWords.isCancellation(error) else { return nil }
+        switch DoorWords.consequence(of: error, reading: .list) {
+        case .pairAgain, .backToList:
+            var plain = query
+            plain.with = nil
+            return plain
+        case .draw:
+            return nil
         }
     }
 
@@ -1052,7 +1101,8 @@ private struct GroupHeader: View {
     }
 
     /// What the header draws: the chevron, the label, the count, the
-    /// needs-input dot, the machine badge and the folder, then a hairline.
+    /// needs-input dot, the machine badge, the level's chip on a project this
+    /// Mac joined (Phase 381), and the folder, then a hairline.
     private var content: some View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
@@ -1073,6 +1123,12 @@ private struct GroupHeader: View {
                     if let machine = group.machine {
                         MachineBadge(name: machine)
                             .accessibilityIdentifier(ID.groupMachine(group.id))
+                    }
+                    // Phase 381 (D24): a project this Mac joined says the
+                    // level its owner allowed, after the owner's badge.
+                    if let shared = group.shared {
+                        SharedChip(level: shared)
+                            .accessibilityIdentifier(ID.sharedChip(ID.group(group.id)))
                     }
                 }
                 if let folder = group.folder {

@@ -55,6 +55,13 @@
 //   `/v1/sessions`, whose query is five closed words the door refuses whole
 //   when one is not its own, and `/v1/scrollback`, one page of a session's
 //   history (the Terminal's poll, `/v1/screen`, is Phase 337's).
+//   Since Phase 381 (build/p381/SPEC.md D1, D20, D22) `/v1/sessions` carries a
+//   sixth word, `with=shared`, after the machine, and `/v1/blocked` carries the
+//   same word as its only query, every time: the sessions of the projects the
+//   Mac joined, beside its own. A Mac older than 381 ignores it on
+//   `/v1/blocked` and refuses it on `/v1/sessions`, which the Sessions tab
+//   then asks once more without it. A target built with the word left out is
+//   build 13's, byte for byte.
 //
 //   EVERY READ IS SIGNED, exactly as src/main/pocket/server.ts verifies it:
 //   the target signed is the path and query exactly as sent, whose query
@@ -251,9 +258,13 @@ final class DoorClient: DoorExchanging {
 
     // MARK: The three reads, each signed, each over the phone's identity
 
-    /// `GET /v1/blocked`: every session waiting on him, then everything else.
+    /// `GET /v1/blocked?with=shared`: every session waiting on him, then
+    /// everything else, the sessions of the projects the Mac joined among
+    /// them (Phase 381, D22). Every blocked read asks the joins, the
+    /// pairing's first one included; a Mac older than 381 answers it as
+    /// `/v1/blocked`, so it needs no second read.
     func blocked(_ door: PairedDoor) async throws -> PocketBlockedAnswer {
-        try await signedGet(PocketBlockedAnswer.self, target: Self.blockedTarget, door: door)
+        try await signedGet(PocketBlockedAnswer.self, target: Self.blockedTarget(.shared), door: door)
     }
 
     /// `GET /v1/session?id=`: one session. An answer about another session
@@ -432,7 +443,16 @@ final class DoorClient: DoorExchanging {
     // MARK: Targets, spelled once
 
     static let pairTarget = "/pair"
-    static let blockedTarget = "/v1/blocked"
+
+    /// The ONE builder of a `/v1/blocked` target (Phase 381, D22,
+    /// conformance:ios rule bf2): the path, then `?with=` and the word only
+    /// when it is set, so nil is build 13's target byte for byte and no
+    /// target ends in a bare `?`.
+    static func blockedTarget(_ with: SessionsWith?) -> String {
+        var target = "/v1/blocked"
+        if let with { target += "?with=\(queryValue(with.rawValue))" }
+        return target
+    }
     /// The writes' targets: a path and no query (the door refuses a query on
     /// a write).
     static let endTarget = "/v1/end"
@@ -472,14 +492,17 @@ final class DoorClient: DoorExchanging {
 
     /// The ONE builder of a `/v1/sessions` target (Phase 316.7, conformance:ios
     /// rule aa): the three words always, in the order show, group, sort, then
-    /// the agent and the machine only when a filter is set, every value
-    /// through `queryValue`, so the door reads back the bytes signed here.
+    /// the agent and the machine only when a filter is set, then (Phase 381,
+    /// D20) the joins' word only when it is asked, every value through
+    /// `queryValue`, so the door reads back the bytes signed here. A query
+    /// with no `with` is build 13's target, byte for byte.
     static func sessionsTarget(_ query: SessionsQuery) -> String {
         var target = "/v1/sessions?show=\(queryValue(query.show.rawValue))"
             + "&group=\(queryValue(query.group.rawValue))"
             + "&sort=\(queryValue(query.sort.rawValue))"
         if let agent = query.agent { target += "&agent=\(queryValue(agent))" }
         if let machine = query.machine { target += "&machine=\(queryValue(machine))" }
+        if let with = query.with { target += "&with=\(queryValue(with.rawValue))" }
         return target
     }
 

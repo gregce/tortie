@@ -178,6 +178,7 @@ import {
 // folder on both Macs, Send keys, the second Mac's setup, and the way back's
 // two halves: each started here and stopped in the ordered disposer below.
 import { createPeerDoor, type PeerDoor } from './sharing/peer-door';
+import { createPhoneShares } from './sharing/phone-shares';
 import {
   folderLineFor,
   makeHub,
@@ -654,6 +655,12 @@ export function installMainCapabilities(
     renameOffer: (session) => pocketHost?.renameAllowed() === true && pocketWrites.renameOffer(session),
     renames: () => pocketHost?.renameAllowed() === true
   }));
+  // PHASE 381 (build/p381/SPEC.md D4, D17): HIS PHONE, SHOWN THE PROJECTS THIS
+  // MAC JOINED, over the door's own facts and writes, made once and handed to
+  // the host as `phone` ALONE. The alerts below, the way back's doors and the
+  // phone's start keep `facts` and `pocketWrites`, so none of them names a
+  // session of another person's Mac.
+  const phoneShares = createPhoneShares({ facts, writes: pocketWrites });
   // PHASE 316.5: the phone alerts. The engine's rows are the door's own
   // `/v1/blocked` rows from the same stateless composer over the same facts,
   // so an alert and the phone's list cannot disagree. NOTHING IS COMPOSED
@@ -678,6 +685,8 @@ export function installMainCapabilities(
   pocketHost = new PocketHost({
     facts,
     writes: pocketWrites,
+    // PHASE 381 (D17): a phone that asks for the joins, and nothing else.
+    phone: phoneShares,
     beforeOpen: coreReady,
     // The Apple push key's row and the alert sentence reach the sheet through
     // this port; the door names neither the key nor the sender.

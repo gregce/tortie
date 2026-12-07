@@ -232,6 +232,17 @@
  * stamped on the names deps' monotonic clock, keeps its last round's answers,
  * and `status().nameProgress` carries them to the sheet, which decides nothing
  * from them (`conformance:pocket` D10).
+ *
+ * ## A phone that asks for the joins (Phase 381, build/p381/SPEC.md D4, D17)
+ *
+ * The composer may hand `phone`, the facts and writes of
+ * `../sharing/phone-shares.ts` with the projects this Mac joined. This host
+ * hands its facts to `./device-routes.ts` as `phoneShared`, which answers them
+ * to a phone that asks with the word alone, and its writes to a PHONE's write
+ * device alone ({@link PocketHost.writeDevice}'s `scope === undefined` arm). A
+ * held device keeps the door's own writes and reads, the peer handler is
+ * untouched, and the read switch hands `blocked` its query with the id still
+ * last. Nothing else here names it.
  */
 
 import { app, shell, type IpcMain, type WebContents } from 'electron';
@@ -283,6 +294,7 @@ import { gmuxError } from '../errors';
 import { isHarnessLaunch } from '../harness/launch-gate';
 import { getLog } from '../log';
 import { TAILSCALE_APP_BUNDLE, TAILSCALE_APP_PROGRAM } from '../machines/tailscale';
+import type { PhoneShares } from '../sharing/phone-shares';
 import { handle } from '../typed-ipc';
 import {
   DOOR_SENTENCES,
@@ -702,6 +714,15 @@ export interface PocketHostDeps {
   peer?: PocketPeerPort;
   /** What an Orchestrator share asks outside the door (Phase 379, {@link PocketOrchestratorPort}). */
   orchestrator?: PocketOrchestratorPort;
+  /**
+   * HIS PHONE, SHOWN THE PROJECTS THIS MAC JOINED (Phase 381,
+   * build/p381/SPEC.md D4, D17): `../sharing/phone-shares.ts`'s facts and
+   * writes, made once by `src/main/capabilities.ts` over {@link facts} and
+   * {@link writes}. Handed to the reads as `phoneShared` and to a PHONE's
+   * writes alone; a held device, the peer handler and every other reader keep
+   * the door's own. ABSENT, no request reaches anything new.
+   */
+  readonly phone?: PhoneShares;
 }
 
 /**
@@ -1087,6 +1108,8 @@ export class PocketHost implements PocketSharingPort {
     // id no longer stored answers nothing.
     const routes = createDeviceRoutes({
       facts: deps.facts,
+      // PHASE 381 (D17): a phone that asks for the joins reads them; nothing else does.
+      ...(deps.phone !== undefined ? { phoneShared: deps.phone } : {}),
       device: (phoneId) => this.deviceOf(phoneId),
       served: (phoneId) => this.deviceRoutes(phoneId)
     });
@@ -1153,7 +1176,9 @@ export class PocketHost implements PocketSharingPort {
         // `routes` (`gate:onlyadd` R5 drives it cut out of this file).
         switch (route.id) {
           case 'blocked':
-            return routes.blocked(phoneId);
+            // PHASE 381 (D17): the query is handed too, the id still last; a
+            // query that is not exactly the word reads the plain list.
+            return routes.blocked(query, phoneId);
           case 'session': {
             const id = query.get('id');
             return id === null ? null : await routes.session(id, phoneId);
@@ -1468,7 +1493,8 @@ export class PocketHost implements PocketSharingPort {
     const row = this.deviceOf(phoneId);
     if (row === null) return NO_WRITE_DEVICE;
     const scope = row.scope;
-    if (scope === undefined) return phoneWriteDevice(this.deps.writes);
+    // PHASE 381 (D17): a PHONE's writes relay a joined session's; a held device keeps the door's own.
+    if (scope === undefined) return phoneWriteDevice(this.deps.phone?.writes ?? this.deps.writes);
     const sees = (sessionId: string): boolean =>
       this.deps.facts.sessions().some((s) => s.id === sessionId && sessionInScope(s, scope));
     return {

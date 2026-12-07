@@ -34,6 +34,11 @@
 //
 // The Mac asks both of its End gates again by id for every write, so what the
 // phone drew when it confirmed decides nothing on the Mac.
+//
+// ANOTHER MAC'S SESSION (Phase 381, build/p381/SPEC.md D25) is never selected:
+// its row draws no circle and its tap ticks nothing (Screens/ListScreen.swift
+// `RowView`), and `BatchConfirm.of` takes it out of the rows and the selection
+// before it counts, so the confirmation never names it, not even as ended.
 
 import SwiftUI
 
@@ -61,8 +66,14 @@ struct BatchConfirm: Equatable {
     /// `End 2 sessions`, which is also the reason under iOS's prompt.
     let confirmLabel: String
 
-    /// Nil when no selected row may be ended by a batch.
+    /// Nil when no selected row may be ended by a batch. Another Mac's
+    /// session (Phase 381, D25) is taken out of both before anything is
+    /// counted: it is never a target, never skipped as "already ended" and
+    /// never "no longer here".
     static func of(selected: Set<String>, rows: [RowDrawing]) -> BatchConfirm? {
+        let joined = Set(rows.filter { $0.shared != nil }.map(\.id))
+        let rows = rows.filter { $0.shared == nil }
+        let selected = selected.subtracting(joined)
         let chosen = rows.filter { selected.contains($0.id) }
         let targets = chosen.filter { $0.end.batchMayEnd }
         guard !targets.isEmpty else { return nil }

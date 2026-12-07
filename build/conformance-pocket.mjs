@@ -507,6 +507,28 @@
  * stays green. No phone byte, route, level or frozen set moves. Two hundred and
  * forty rules in all.
  *
+ * PHASE 381 SHOWS A JOINED PROJECT ON THE JOINING MAC'S PHONE
+ * (build/p381/SPEC.md §8.2, D1 to D19), his words of 2026-12-07. A phone asks
+ * with ONE word, with=shared, on /v1/sessions and /v1/blocked; without it, the
+ * phone's one object answers as before. With it, a second object over the
+ * phone's shared facts (src/main/sharing/phone-shares.ts, made once in
+ * capabilities.ts and handed to PocketHost alone) lists the joins' rows marked
+ * with the owner's level, and every read or write on a shared id is relayed
+ * through the client this Mac already holds. Moved on purpose: DS6 (blocked
+ * takes the query before the id, and createDeviceRoutes makes the shared
+ * object beside the phone's, three createPocketRoutes( in all). Thirteen rules
+ * joined: JS1 the word read in one place, JS2 the two objects (a phone without
+ * the word reaching the phone's object with the parent's arguments, a held
+ * device never the shared one), JS3 the echo and the mark last and never
+ * null, JS4 joins only, JS5 a fresh resolver ask (and still() for a write)
+ * right before every client call, JS6 the screen read unheld, JS7 the five
+ * constants and the three bounds below the door's own, JS8 the narrowing at
+ * Read, JS9 the id nobody has, JS10 the wiring, JS11 only a phone, JS12 the
+ * id grammar and JS13 nothing logged of what crosses. Each has its OWN
+ * SELF-TEST (`p381SelfTest`), a plant per clause red on its rule beside a
+ * control that stays green. No phone byte, route, hash line or frozen set
+ * moves. Two hundred and fifty-three rules in all.
+ *
  * HOW IT READS. The source, parsed with the TypeScript compiler's own parser,
  * so a comment, a string and a call are each read as what they are. A rule
  * that could be satisfied by a word in a comment is not a rule, and three of
@@ -522,10 +544,10 @@
  * exist. So a missing module FAILS the rule that needed it, by name, and says
  * which module and which builder owns it.
  *
- *   node build/conformance-pocket.mjs            the gate, Phase 348's, 349's, 350's, 377's, 378's, 379's, 378.2's, 380's and 380.1's self-tests included
+ *   node build/conformance-pocket.mjs            the gate, Phase 348's, 349's, 350's, 377's, 378's, 379's, 378.2's, 380's, 380.1's and 381's self-tests included
  *   node build/conformance-pocket.mjs --list     the rules, and nothing run
  *   P313_NO_SELF_TEST=1 node build/conformance-pocket.mjs   the gate without
- *       Phase 348's, 349's, 350's, 377's, 378's, 379's, 378.2's, 380's and 380.1's self-tests
+ *       Phase 348's, 349's, 350's, 377's, 378's, 379's, 378.2's, 380's, 380.1's and 381's self-tests
  *       (ablation:p313's clone sets it, and the run says so)
  */
 
@@ -800,7 +822,7 @@ const RULES = [
   ['DS3', 'build/p377/SPEC.md D3, D4, D16; build/p378/SPEC.md D7, D9, D11, D16', 'THE STORE: phoneRowOf refuses a row with its own scope key FIRST, before any field of it is read; scopedPhones is named under src/ only in pairing.ts, inside what readPocketStore and writePocketStore reach (a type member aside); the reader hands that key’s rows to scopedPhoneRowOf and never to phoneRowOf or a spread; outside __tests__ no object literal under the domain, or naming PocketPhoneFields, holds a property named scope but scopedPhoneRowOf’s and, since Phase 378, the two composers that write one, joinedDeviceOf (the join’s device) and devicesWithScope (a level a person moves), each still declared; and DRIVEN over a seal that keeps the text and seals nothing: a store of phones alone seals JSON.stringify(store) byte for byte, a held device is sealed under scopedPhones, straight after phones, and never under phones, and since Phase 378 the invites and joins keys are written only when they hold a row'],
   ['DS4', 'build/p377/SPEC.md D5, D6, §5; build/p378/SPEC.md D2, D4; build/p380/SPEC.md D3; build/p3801/SPEC.md D3', 'THE HASH AND THE LINES: NORMALIZE.phones holds ONE conditional on <row>.scope === undefined (or its negation), a row with no scope the parent’s 7-tuple and a held row that tuple with exactly [scope.project, scope.level, scope.agent, scope.routes, scope.invite] appended (five since Phase 378), and reads .scope nowhere else; POCKET_EXECUTION_HASH_ALGORITHM is \'sha256-pocket-exec-v3\'; describePocketDoor’s phone loop opens with if (<row>.scope !== undefined) { lines.push(<the one line composer>(…)); continue; } and draws a row with no scope by the parent’s statements exactly; and DRIVEN: §2.1’s fixture fields hash to ad177978… and with no phone to 82727952…, draw the parent’s nine lines, a held twin hashes apart from the phone and from its other level, and draws §5’s one line for each level. Since Phase 380 (D3): an every-agent twin hashes apart from its Claude Code twin and from its other level, and draws \'to read [and write to] the agent sessions in <folder>\' Since Phase 380.1 (D3): an agent-and-shell twin hashes apart from its every-agent and Claude Code twins and from its other level, and draws \'to read [and write to] the agent and shell sessions in <folder>\'; ad177978… and the nine lines unchanged'],
   ['DS5', 'build/p377/SPEC.md D8, D9', 'SERVER.TS ASKS THE DEVICE: PocketHandlerDeps.deviceServes is required; deps.deviceServes( is asked exactly twice, as the statement right after const verifiedPhone and in refusal 7 as the statement right after !deps.routeServed(route.id), each if (!deps.deviceServes(verifiedPhone, route.id)) return refuse(\'route\'), with nothing awaited between the second and the answer’s return; and deps.answer( is handed verifiedPhone as its fourth and last argument'],
-  ['DS6', 'build/p377/SPEC.md D8, D9, D11', 'EACH READ ANSWERED FOR ITS DEVICE: ipc.ts’s answer: arrow takes four parameters and hands the fourth LAST to each of its six routes.<id>( calls; routes is declared once, as createDeviceRoutes(, and ipc.ts calls no createPocketRoutes( itself; deviceOf, deviceRoutes, deviceServes and writeDevice are declared once each, deviceRoutes reading servedForDevice(this.servedRoutes(), …), deviceServes this.deviceRoutes( and writeDevice the row by this.deviceOf(, answering NO_WRITE_DEVICE, phoneWriteDevice( or scopedPocketWrites( and handing the host’s writes on through nothing else; createPocketHandler( is handed deviceServes and createPocketWriteHandler( device, each an arrow delegating to them; createDeviceRoutes calls createPocketRoutes( exactly twice, once at its top level over deps.facts and once over scopedPocketFacts(; and DRIVEN over a recording createPocketRoutes: the phone’s set made once, and every one of the six reads answering null for no id and an id no longer stored, through the phone’s set for a phone and through a set made per call for a held device'],
+  ['DS6', 'build/p377/SPEC.md D8, D9, D11', 'EACH READ ANSWERED FOR ITS DEVICE: ipc.ts’s answer: arrow takes four parameters and hands the fourth LAST to each of its six routes.<id>( calls; routes is declared once, as createDeviceRoutes(, and ipc.ts calls no createPocketRoutes( itself; deviceOf, deviceRoutes, deviceServes and writeDevice are declared once each, deviceRoutes reading servedForDevice(this.servedRoutes(), …), deviceServes this.deviceRoutes( and writeDevice the row by this.deviceOf(, answering NO_WRITE_DEVICE, phoneWriteDevice( or scopedPocketWrites( and handing the host’s writes on through nothing else; createPocketHandler( is handed deviceServes and createPocketWriteHandler( device, each an arrow delegating to them; createDeviceRoutes calls createPocketRoutes( exactly three times (twice before Phase 381), once at its top level over deps.facts, once at its top level over phoneShared\'s facts and once over scopedPocketFacts(, and since Phase 381 blocked takes the query before the id; and DRIVEN over a recording createPocketRoutes: the phone’s set made once, and every one of the six reads answering null for no id and an id no longer stored, through the phone’s set for a phone and through a set made per call for a held device'],
   ['DS7', 'build/p377/SPEC.md D10, D13, D15', 'A HELD DEVICE’S FACTS, MEMBER BY MEMBER: scopedPocketFacts builds ONE object literal naming exactly PocketFacts’s members, no spread; sessions and projects are arrows reading facts.sessions() and facts.projects() fresh on every call through sessionInScope( and projectInScope(; endOffer, replyOffer, start, removeConfirmOf, pasteAllowed, renameOffer and renames each stand behind served.includes( of their own route(s); every other member is facts.<that member> passed through and altered by nothing; and DRIVEN: only the scope’s sessions, read fresh, only the scope’s folder on this Mac, no offer a level does not serve, the reply and the paste offered at read-write'],
   ['DS8', 'build/p377/SPEC.md D8, D10, D11, D12, D15', 'THE WRITES: PocketWriteDeps has no writes and a REQUIRED device; the write path’s first statement is const device = deps.device(verifiedPhone); const seen = device.sees(session) once, before the in-flight check; the session’s claim, its .has(, .add( and .delete(, each under seen; device.serves( after deps.routeServed( in both stills and both last checks; device-writes.ts’s POCKET_NO_SESSION is \'\', scopedPocketWrites names it, hands seven sessionId fields and holds no string but its start’s answer, and its start reaches no .start of the writes; and DRIVEN over a recording writes: each verb handed the session it sees and \'\' for one it does not, sees asked once at entry, every other field copied as it came, every still wrapped to turn false once the session leaves the scope, and start failed reaching nothing'],
   ['DS9', 'build/p377/SPEC.md D14, D20', 'NO PUSH TO A HELD DEVICE, AND NOTHING OUTSIDE THE DOMAIN NAMES IT: pushDestinations’ loop’s first statement is if (<row>.scope !== undefined) continue;, and no production file outside src/main/pocket/ names device-scope, device-routes or device-writes'],
@@ -849,6 +871,21 @@ const RULES = [
   ['SL1', 'build/p3801/SPEC.md D5; S6', 'THE SUBTRACTION\'S DIRECTION: isPocketSubtraction names shellsTakenFrom once, as devicesWithScope(<before>.phones, <the one device>, shellsTakenFrom)\'s composer; devicesWithScope is handed loweredScopeOf or shellsTakenFrom and nothing else; shellsTakenFrom is named under src/ by device-scope.ts and pairing.ts alone; shape (c)\'s candidate is tested POCKET_EVERY_AGENT over <after>.phones and POCKET_EVERY_AGENT_AND_SHELL over <before>.phones, so the shells are only ever taken away; and DRIVEN over S6\'s rows'],
   ['SL2', 'build/p3801/SPEC.md D6, D16; §0.1 items 1, 3', 'THE UPGRADE HOLDS: DRIVEN over the committed recorder\'s fixed fields, rebuilt here from its seeds with Node\'s own crypto, a phone and a Claude Code Mac, those and a \'*\' Mac, an open \'*\' link and an open Claude Code link hash exactly as build/p3801/fixtures/parent-shell.jsonl recorded them at 0.122.0 (read from the fixture, never typed here); the Claude Code and \'*\' Macs\' lines and the two links\' lines (but their local day and time) are 0.122.0\'s byte for byte; and a \'*\' and a Claude Code scope over the recorder\'s eleven sessions answer exactly as 0.122.0 did, so a \'*\' Mac reaches no shell'],
   ['SL3', 'build/p3801/SPEC.md D3, D15', 'THE WORDS IN ONE PLACE: agentWordsOf is declared once under src/, in pairing.ts; the held device\'s line composer and shareLineOf each ask it once and spell no agent\'s words of their own; no file under src/main/ spells \'agent and shell\' outside it; and DRIVEN, it answers exactly \'Claude Code\', \'agent\' and \'agent and shell\' for the three literals'],
+  // PHASE 381 (build/p381/SPEC.md §8.2): a joined project's sessions on the joining Mac's paired phone.
+  ['JS1', 'build/p381/SPEC.md D1, D2, D3', 'THE WORD, READ IN ONE PLACE: POCKET_SESSIONS_WITH is declared once under src/, in src/shared/ipc/pocket.ts, as [\'shared\'] as const, and named only there and in device-routes.ts; no other file under src/main reads a query parameter spelled with; device-routes.ts compares the word with POCKET_SESSIONS_WITH[0] by === and folds nothing; and routes.ts\'s SESSIONS_QUERY_NAMES is still exactly the five and readSessionsQuery names no with, so the composer never learns the word'],
+  ['JS2', 'build/p381/SPEC.md D2, D3, D4, D17', 'THE TWO OBJECTS: createDeviceRoutes makes the phone\'s object over deps.facts and the shared object over phoneShared\'s facts, once each, at its top level; and DRIVEN over a recording createPocketRoutes: both made as it is built, every phone read without the word reaching the phone\'s object with the parent\'s arguments, a blocked read with any query but exactly with=shared the plain list, the word reaching the shared object with the word taken off, every other spelling of it on sessions null with no object reached, and a held device\'s read with the word reaching its scoped composer alone, its query unchanged'],
+  ['JS3', 'build/p381/SPEC.md D3, D8', 'THE ECHO AND THE MARK: device-routes.ts writes no with or shared key as null; and DRIVEN, the word\'s answer echoes asked.with = "shared" as its LAST key, every shared row, blocked row and other and a shared session carry shared: <level> LAST, this Mac\'s own rows carry none, a group\'s mark is a level and last, and an answer without the word is the phone\'s object\'s own, untouched'],
+  ['JS4', 'build/p381/SPEC.md D5, D10; §15 Q2', 'JOINS ONLY: nothing under src/main/pocket/ or in phone-shares.ts names sharedSessions or sharedTargetOf; joinSessionsForPhone, joinProjectsForPhone and joinTargetForPhone are each declared once, in sharing/sessions.ts, named by phone-shares.ts and no other file, and none of the three reaches the way back'],
+  ['JS5', 'build/p381/SPEC.md D10, D15', 'A FRESH ASK RIGHT BEFORE EVERY CLIENT CALL: every call of the client\'s session, screenNow, scrollback, keys, paste, say or choose in phone-shares.ts is preceded in its block by a resolver ask (target( or joinTargetForPhone() whose binding it reaches the client through, with nothing awaited between, and a write by still() after that ask'],
+  ['JS6', 'build/p381/SPEC.md D11', 'THE SCREEN READ UNHELD: phone-shares.ts calls screenNow( and never a client\'s screen(; ShareClient.screenNow names none of heldPolls, polls, pollQueue, holdQueue, unheldAt or changedAt, makes ONE this.phoneRead( (since the fix round, the phone\'s read path) of /v1/screen?id=<owner id> with no since, and ShareClientLike names no screenNow'],
+  ['JS7', 'build/p381/SPEC.md D11, D13, D14', 'THE BOUNDS: PHONE_SHARE_SCREEN_EVERY_MS (1,000), PHONE_SHARE_HOLD_MS (10,000), PHONE_SHARE_READ_MS (10,000), PHONE_SHARE_WRITE_MS (12,000) and PHONE_SHARE_GAP_MS (250) are each declared once under src/, in phone-shares.ts, as those literals and read there; it spells no 15000; and DRIVEN, the three bounds each read as a number below the door\'s own ANSWER_TIMEOUT_MS, read from door/limits.ts'],
+  ['JS8', 'build/p381/SPEC.md D12, D15', 'AT READ THE RELAY NARROWS: phone-shares.ts writes typable: false, paste: false and pages: false; and DRIVEN over a recording client whose owner says true: at Read the relayed screen answers all three false and the four writes send nothing and answer refused, stopped; at Read and write the screen keeps the owner\'s typable and pages and each write is sent; a relayed write never reaches this Mac\'s own verb with the shared id'],
+  ['JS9', 'build/p381/SPEC.md D16', 'THE ID NOBODY HAS: DRIVEN, end, remove and rename on a listed shared id, a way-back id and a made-up one are each handed to the door\'s own verb as POCKET_NO_SESSION; keys, paste, say and choose on an id the resolver does not hold are too, with nothing sent; and this Mac\'s own ids and a start pass through unchanged'],
+  ['JS10', 'build/p381/SPEC.md D4, D17; §0.1 item 1', 'THE PHONE\'S FACTS REACH POCKETHOST ALONE: capabilities.ts calls createPhoneShares({ facts, writes: pocketWrites }) once, binds it to one const and names that const once more, as new PocketHost({ …, phone }); PocketHost\'s facts and writes, every createPocketRoutes( (the alerts\'), startWaybackDoors( and createPocketStart( name the door\'s own objects'],
+  ['JS11', 'build/p381/SPEC.md D17', 'ONLY A PHONE: ipc.ts names deps.phone only inside createDeviceRoutes\' phoneShared and once inside writeDevice\'s scope === undefined arm; a held device\'s scopedPocketWrites( names no phone; and the read switch calls routes.blocked(query, <the id>) once'],
+  ['JS12', 'build/p381/SPEC.md D6; row J13', 'A ROW THE PHONE CAN NAME: the id grammar is one function, declared once in phone-shares.ts or imported from writes.ts; and DRIVEN, the phone\'s shared facts list this Mac\'s own sessions and a joined row only when its id is 1 to 128 of [A-Za-z0-9._:-], so a 129-character id and one holding a space or a slash are left out and a 128-character, a UUID owner\'s and a plain one are listed'],
+  ['JS13', 'build/p381/SPEC.md D19', 'NOTHING LOGGED OF WHAT CROSSES: no log call in phone-shares.ts names name, screen, text, keys, sentence, question or page'],
+  ['JS14', 'build/p381/SPEC.md §As built, the fix round', 'THE WINDOW\'S LAST LINE: a read of his phone never holds the line the window\'s list and writes need: DoorLines.roomForPhone answers exactly this.flying <= SHARE_LINES_MAX - 2; DoorLines.begin cuts one of this.phoneFlights when a window request makes this.flying pass SHARE_LINES_MAX; exchange( begins every request on agent.doorLines, a phone\'s with the way it is cut; ShareClient.phoneRead asks roomForPhone( before its exchange, names no this.read(, and hands exchange( true as its last argument; screenNow, session and scrollback reach phoneRead; PhoneShareClient requires the relay on session, screenNow and scrollback; and phone-shares.ts hands the relay as the last argument of every client session(, screenNow( and scrollback( call'],
 ];
 
 if (process.argv.includes('--list')) {
@@ -21660,6 +21697,7 @@ function ds6IpcRule() {
   }
   if (routesFile !== null) {
     // createDeviceRoutes calls createPocketRoutes( exactly twice: at its top level over deps.facts, and over scopedPocketFacts(.
+    // MOVED BY PHASE 381 (build/p381/SPEC.md D2, D4): and once more at its top level, over phoneShared's facts, the shared object made beside the phone's.
     const factory = oneFunction(routesFile, 'createDeviceRoutes');
     checked(id);
     if (factory === null || factory.body === undefined) fail(id, `${rel(routesFile)} declares no single createDeviceRoutes (D9)`);
@@ -21667,8 +21705,9 @@ function ds6IpcRule() {
       const made = descendantsOf(factory).filter((n) => ts.isCallExpression(n) && calleeName(n) === 'createPocketRoutes');
       const top = made.filter((c) => factory.body.statements.some((s) => ts.isVariableStatement(s) && inside(c, s)) && squash(c.arguments[0]?.getText() ?? '') === 'deps.facts');
       const scoped = made.filter((c) => c.arguments.length === 1 && ts.isCallExpression(bare(c.arguments[0])) && calleeName(bare(c.arguments[0])) === 'scopedPocketFacts');
+      const sharedTop = made.filter((c) => factory.body.statements.some((s) => ts.isVariableStatement(s) && inside(c, s)) && /^phoneShared\.facts$|^deps\.phoneShared\.facts$/.test(squash(c.arguments[0]?.getText() ?? '')));
       checked(id, 2);
-      if (made.length !== 2 || top.length !== 1 || scoped.length !== 1) fail(id, `${where(routesFile, factory)}: createDeviceRoutes calls createPocketRoutes( ${String(made.length)} time(s) (${made.map((c) => J(squash(c.arguments[0]?.getText() ?? '').slice(0, 40))).join(', ')}); exactly twice, once at its top level over deps.facts (the phone's one object, made once) and once over scopedPocketFacts( (D9)`);
+      if (made.length !== 3 || top.length !== 1 || scoped.length !== 1 || sharedTop.length !== 1) fail(id, `${where(routesFile, factory)}: createDeviceRoutes calls createPocketRoutes( ${String(made.length)} time(s) (${made.map((c) => J(squash(c.arguments[0]?.getText() ?? '').slice(0, 40))).join(', ')}); exactly three times, once at its top level over deps.facts (the phone's one object, made once), once at its top level over phoneShared's facts (the shared object, made once, Phase 381) and once over scopedPocketFacts( (D9; build/p381/SPEC.md D2, D4)`);
       if (callsOf(routesFile).filter((c) => calleeName(c) === 'createPocketRoutes').length !== made.length) fail(id, `${rel(routesFile)} calls createPocketRoutes( outside createDeviceRoutes (D9)`);
     }
     // DRIVEN over a recording createPocketRoutes: no id or an unknown id answers null before either set.
@@ -21706,7 +21745,8 @@ function ds6IpcRule() {
         if (J(made) !== J(['phone'])) fail(id, `createDeviceRoutes makes ${J(made)} as it is built; it makes the phone's one object, once, over deps.facts (D9)`);
         const q = new URLSearchParams('id=s1');
         const callsFor = (r, who) => [
-          ['blocked', () => r.blocked(who)],
+          // MOVED BY PHASE 381 (build/p381/SPEC.md D17): blocked takes the query, the id still last.
+          ['blocked', () => r.blocked(new URLSearchParams(''), who)],
           ['session', () => r.session('s1', who)],
           ['turns', () => r.turns('s1', {}, who)],
           ['sessions', () => r.sessions(q, who)],
@@ -22010,6 +22050,10 @@ function ds9PushRule() {
       const inSharing = file.startsWith(`${SP_SHARING}/`);
       if (inSharing && named[1] === 'scope') continue;
       if (file === WAYBACK_DOOR && /^\.\.\/pocket\/device-(?:routes|writes|scope)$/.test(text)) continue;
+      // MOVED BY PHASE 381 (build/p381/SPEC.md D16): the phone's relay hands the door's own End, Remove
+      // and Rename, and every verb on a shared id it does not resolve, the id nobody has, so
+      // src/main/sharing/phone-shares.ts names device-writes for POCKET_NO_SESSION and nothing else.
+      if (file === JS_PHONE_SHARES && text === '../pocket/device-writes' && ts.isImportDeclaration(node.parent) && J(node.parent.importClause?.namedBindings !== undefined && ts.isNamedImports(node.parent.importClause.namedBindings) ? node.parent.importClause.namedBindings.elements.map((e) => e.getText()) : null) === J(['POCKET_NO_SESSION']) && node.parent.importClause.name === undefined) continue;
       fail(id, `${where(file, node)} names ${J(text)}; the scope, the levels and the device routes live in src/main/pocket/ alone (D20), and since Phase 379 only src/main/sharing/ may name the scope and only its way-back door the device reads and writes, which it answers his asks with (build/p379/SPEC.md D30)`);
     }
   }
@@ -22069,10 +22113,10 @@ const P377_SELF_TESTS = [
   { rule: 'DS5', what: 'refusal 7’s device ask removed', file: AR_SERVER, from: "    if (!deps.routeServed(route.id)) return refuse('route');\n    if (!deps.deviceServes(verifiedPhone, route.id)) return refuse('route');\n", to: "    if (!deps.routeServed(route.id)) return refuse('route');\n" },
   { rule: 'DS5', what: 'deps.answer handed three arguments', file: AR_SERVER, from: 'const body = await deps.answer(route, queryOf(request.target), closing, verifiedPhone);', to: 'const body = await deps.answer(route, queryOf(request.target), closing);' },
   { rule: 'DS5', control: true, what: 'a comment in refusal 7', file: AR_SERVER, from: "    if (!deps.routeServed(route.id)) return refuse('route');\n    if (!deps.deviceServes", to: "    if (!deps.routeServed(route.id)) return refuse('route');\n    // a control comment\n    if (!deps.deviceServes" },
-  { rule: 'DS6', what: 'one read not handed the device', file: AR_IPC, from: 'return routes.blocked(phoneId);', to: 'return routes.blocked();' },
+  { rule: 'DS6', what: 'one read not handed the device', file: AR_IPC, from: 'return routes.blocked(query, phoneId);', to: 'return routes.blocked(query);' },
   { rule: 'DS6', what: 'no id answered through the phone’s set', file: DS_ROUTES, from: '    if (phoneId === undefined) return null;\n', to: '    if (phoneId === undefined) return phone;\n' },
   { rule: 'DS6', what: 'writeDevice handing a held device the phone’s writes', file: AR_IPC, from: 'scopedPocketWrites(this.deps.writes, sees)', to: 'this.deps.writes' },
-  { rule: 'DS6', control: true, what: 'a comment in the answer arrow', file: AR_IPC, from: 'return routes.blocked(phoneId);', to: '// a control comment\n            return routes.blocked(phoneId);' },
+  { rule: 'DS6', control: true, what: 'a comment in the answer arrow', file: AR_IPC, from: 'return routes.blocked(query, phoneId);', to: '// a control comment\n            return routes.blocked(query, phoneId);' },
   { rule: 'DS7', what: 'a held device’s sessions unfiltered', file: DS_ROUTES, from: 'sessions: () => facts.sessions().filter((s) => sessionInScope(s, scope)),', to: 'sessions: () => facts.sessions(),' },
   { rule: 'DS7', what: 'pasteAllowed passed through', file: DS_ROUTES, from: "pasteAllowed: () => served.includes('paste') && facts.pasteAllowed?.() === true,", to: 'pasteAllowed: facts.pasteAllowed?.bind(facts),' },
   { rule: 'DS7', control: true, what: 'a comment among the facts', file: DS_ROUTES, from: "    pasteAllowed: () => served.includes('paste')", to: "    // a control comment\n    pasteAllowed: () => served.includes('paste')" },
@@ -23427,8 +23471,9 @@ const P378_SELF_TESTS = [
   { rule: 'SP9', what: 'a level on a phone’s sessions answer', file: DS_ROUTES, from: '      if (answer === null || level === null) return answer;', to: '      if (answer === null) return answer;' },
   { rule: 'SP9', what: 'each row’s agent added on the phone’s path too (Phase 380)', file: DS_ROUTES, from: '      if (answer === null || level === null) return answer;', to: '      if (answer === null || level === null) return answer === null ? answer : { ...answer, rows: rowsWithAgents(deps.facts, answer.rows) };' },
   { rule: 'SP9', what: 'a row’s agent written into the composer’s own row object (Phase 380)', file: DS_ROUTES, from: '    return agent === undefined ? row : { ...row, agent };', to: '    return agent === undefined ? row : Object.assign(row, { agent });' },
-  { rule: 'SP9', what: 'the level read from the request', file: DS_ROUTES, from: '      const level = levelOf(phoneId);', to: "      const level = query.get('level') as 'read' | 'read-write' | null;" },
-  { rule: 'SP9', control: true, what: 'a comment in the sessions member', file: DS_ROUTES, from: '      const level = levelOf(phoneId);', to: '      // a control comment\n      const level = levelOf(phoneId);' },
+  // RE-ANCHORED BY PHASE 381 (build/p381/SPEC.md §8.2): the held level is heldLevelOf, levelOf now being a shared row's.
+  { rule: 'SP9', what: 'the level read from the request', file: DS_ROUTES, from: '      const level = heldLevelOf(phoneId);', to: "      const level = query.get('level') as 'read' | 'read-write' | null;" },
+  { rule: 'SP9', control: true, what: 'a comment in the sessions member', file: DS_ROUTES, from: '      const level = heldLevelOf(phoneId);', to: '      // a control comment\n      const level = heldLevelOf(phoneId);' },
   { rule: 'SP10', what: 'a lowering no longer a subtraction', file: AR_PAIRING, from: '  if (lowered.length === 1 && after.phones.length === before.phones.length) {', to: '  if (lowered.length === 1 && after.phones.length === before.phones.length && false) {' },
   { rule: 'SP10', what: 'one invite gone answered true without the hashed text', file: AR_PAIRING, from: '    return (\n      canonicalPocketText({ ...before, invites: openBefore.filter((i) => i.id !== closedId) }) ===\n      canonicalPocketText(after)\n    );', to: '    return true;' },
   { rule: 'SP10', control: true, what: 'a comment in isPocketSubtraction', file: AR_PAIRING, from: '  if (lowered.length === 1 && after.phones.length === before.phones.length) {', to: '  // a control comment\n  if (lowered.length === 1 && after.phones.length === before.phones.length) {' }
@@ -25772,9 +25817,18 @@ function ea5JoinerRule() {
   checked(id);
   if (shared === null) fail(id, `${rel(sessions)} declares no single sharedSessions (build/p378/SPEC.md D30)`);
   else {
-    const agents = descendantsOf(shared).filter((n) => ts.isPropertyAssignment(n) && memberName(n) === 'agent' && ts.isObjectLiteralExpression(n.parent));
+    // MOVED BY PHASE 381 (build/p381/SPEC.md D5, §4.1): the join loop is factored into joinRowsOf, which
+    // sharedSessions (the window's merge) and the phone's joinSessionsForPhone both call, so the agent is
+    // read there, and sharedSessions must reach it.
+    const loopFn = oneFunction(sessions, 'joinRowsOf');
+    const reader = loopFn ?? shared;
+    if (loopFn !== null) {
+      checked(id);
+      if (!callsOf(sessions).some((c) => calleeName(c) === 'joinRowsOf' && inside(c, shared))) fail(id, `${where(sessions, shared)}: sharedSessions does not call joinRowsOf, so the window's rows are not the loop whose agent this rule reads (build/p381/SPEC.md D5)`);
+    }
+    const agents = descendantsOf(reader).filter((n) => ts.isPropertyAssignment(n) && memberName(n) === 'agent' && ts.isObjectLiteralExpression(n.parent));
     checked(id);
-    if (agents.length !== 1 || ts.isStringLiteralLike(bare(agents[0].initializer)) || !/\.agent$/.test(squash(bare(agents[0].initializer).getText()))) fail(id, `${where(sessions, shared)}: sharedSessions sets the session's agent as ${J(agents.map((a) => squash(a.initializer.getText())))}; it is the held row's agent, sharedAgentOf's answer, never a literal (build/p380/SPEC.md D12)`);
+    if (agents.length !== 1 || ts.isStringLiteralLike(bare(agents[0].initializer)) || !/\.agent$/.test(squash(bare(agents[0].initializer).getText()))) fail(id, `${where(sessions, reader)}: sharedSessions sets the session's agent as ${J(agents.map((a) => squash(a.initializer.getText())))}; it is the held row's agent, sharedAgentOf's answer, never a literal (build/p380/SPEC.md D12)`);
   }
   // The change test sees an agent moving.
   const drawn = oneFunction(sessions, 'drawnOf');
@@ -26471,6 +26525,1176 @@ async function p3801SelfTest() {
 }
 
 // ---------------------------------------------------------------------------
+// PHASE 381 — a joined project's sessions on the joining Mac's paired phone
+// (build/p381/SPEC.md §8.2, D1 to D19). JS1 to JS13, each read with the
+// TypeScript parser, comments blanked, and each with its own self-test
+// (`p381SelfTest`), a plant per clause red on its rule beside a control that
+// stays green. DS6 moved on purpose (the reads per device: `blocked` takes the
+// query, and createDeviceRoutes makes the shared object beside the phone's).
+// ---------------------------------------------------------------------------
+
+const JS_RULE_IDS = ['JS1', 'JS2', 'JS3', 'JS4', 'JS5', 'JS6', 'JS7', 'JS8', 'JS9', 'JS10', 'JS11', 'JS12', 'JS13', 'JS14'];
+const JS_OWNER = "Phase 381 builder main's";
+const JS_PHONE_SHARES = join(ROOT, 'src', 'main', 'sharing', 'phone-shares.ts');
+const JS_SESSIONS = join(ROOT, 'src', 'main', 'sharing', 'sessions.ts');
+const JS_CLIENT = join(ROOT, 'src', 'main', 'sharing', 'client.ts');
+const JS_CAPABILITIES = join(ROOT, 'src', 'main', 'capabilities.ts');
+const JS_SHARED_POCKET = join(ROOT, 'src', 'shared', 'ipc', 'pocket.ts');
+const JS_LIMITS = join(DOMAIN, 'door', 'limits.ts');
+const JS_ROUTES = join(DOMAIN, 'routes.ts');
+/** The members a phone's relay reaches a join through (§6.1's PhoneShareClient). */
+const JS_CLIENT_VERBS = Object.freeze(['session', 'screenNow', 'scrollback', 'keys', 'paste', 'say', 'choose']);
+/** Of those, the four that write (D15). */
+const JS_CLIENT_WRITES = Object.freeze(['keys', 'paste', 'say', 'choose']);
+/** D13, D14, D11: the five constants and the values §6.1 gives them. */
+const JS_CONSTANTS = Object.freeze({
+  PHONE_SHARE_SCREEN_EVERY_MS: 1000,
+  PHONE_SHARE_HOLD_MS: 10000,
+  PHONE_SHARE_READ_MS: 10000,
+  PHONE_SHARE_WRITE_MS: 12000,
+  PHONE_SHARE_GAP_MS: 250
+});
+/** The three bounds JS7 holds below the door's ANSWER_TIMEOUT_MS. */
+const JS_BOUNDS = Object.freeze(['PHONE_SHARE_HOLD_MS', 'PHONE_SHARE_READ_MS', 'PHONE_SHARE_WRITE_MS']);
+/** What the client's unheld screen read never touches (D11). */
+const JS_POLL_STATE = Object.freeze(['heldPolls', 'polls', 'pollQueue', 'holdQueue', 'unheldAt', 'changedAt']);
+/** What a log line in phone-shares.ts never names (D19). */
+const JS_LOG_WORDS = Object.freeze(['name', 'screen', 'text', 'keys', 'sentence', 'question', 'page']);
+/** Calls that fold a word; the word is compared by === alone (D3). */
+const JS_FOLDS = /^(?:normalize|toLowerCase|toUpperCase|toLocaleLowerCase|toLocaleUpperCase|trim|trimEnd|trimStart|localeCompare|decodeURIComponent|decodeURI)$/;
+/** A made-up shared id in the grammar every relay reads (`share:<16 hex>:<owner id>`). */
+const JS_SID = 'share:0123456789abcdef:ses_owner_1';
+const JS_SID2 = 'share:0123456789abcdef:ses_owner_2';
+
+/** A file a Phase 381 rule needs, or null with the rule failed by name and its owner. */
+function jsFile(path, id) {
+  if (existsSync(path)) return path;
+  fail(id, `${rel(path)} does not exist, so this rule read nothing. It is ${JS_OWNER} (build/p381/SPEC.md §12.1). A gate that passed here would go green on the day the phone reaches another person's sessions by a path nobody read.`);
+  return null;
+}
+
+/** A module loaded in memory for a Phase 381 rule, or null with the rule failed by name. */
+function jsLoad(path, id, stubs) {
+  try {
+    return zLoad(path, stubs);
+  } catch (err) {
+    fail(id, `${rel(path)} could not be loaded in memory to be driven: ${err instanceof Error ? err.message : String(err)}`);
+    return null;
+  }
+}
+
+/** Every identifier or property name a node holds as code. */
+function jsNamesIn(node) {
+  const out = [];
+  for (const n of descendantsOf(node)) {
+    if (ts.isIdentifier(n)) out.push(n.text);
+  }
+  return out;
+}
+
+/** The statement that holds `node` directly inside a block (or a source file), or null. */
+function jsStatementOf(node) {
+  for (let n = node; n !== undefined && n.parent !== undefined; n = n.parent) {
+    if (ts.isBlock(n.parent) || ts.isSourceFile(n.parent) || ts.isCaseClause(n.parent) || ts.isDefaultClause(n.parent)) return n;
+  }
+  return null;
+}
+
+/** The statements of the list `stmt` sits in, or null. */
+function jsSiblingsOf(stmt) {
+  const p = stmt.parent;
+  if (p === undefined) return null;
+  if (ts.isBlock(p) || ts.isSourceFile(p) || ts.isCaseClause(p) || ts.isDefaultClause(p)) return p.statements;
+  return null;
+}
+
+/** The leftmost identifier a member access chain reads (`t.client.keys` → `t`). */
+function jsRootOf(expr) {
+  let e = bare(expr);
+  while (e !== undefined && (ts.isPropertyAccessExpression(e) || ts.isElementAccessExpression(e) || ts.isCallExpression(e) || ts.isNonNullExpression(e))) e = bare(e.expression);
+  return e !== undefined && ts.isIdentifier(e) ? e.text : null;
+}
+
+/** The recording createPocketRoutes the device-routes drives use, and what it saw. */
+function jsRecordingRoutes(labels, answers) {
+  const made = [];
+  const calls = [];
+  const fake = (facts) => {
+    const via = labels.get(facts) ?? 'scoped';
+    made.push(via);
+    const answer = (member) => (...args) => {
+      calls.push({ via, member, args });
+      const a = answers?.(via, member, args);
+      return member === 'blocked' || member === 'sessions' ? (a ?? { via, member, asked: {}, rows: [], others: [], groups: [] }) : Promise.resolve(a ?? (member === 'session' ? { via, member, session: { sessionId: String(args[0]) } } : { via, member }));
+    };
+    return {
+      blocked: answer('blocked'),
+      session: answer('session'),
+      turns: answer('turns'),
+      sessions: answer('sessions'),
+      screen: answer('screen'),
+      scrollback: answer('scrollback')
+    };
+  };
+  return { made, calls, fake };
+}
+
+/** A facts stand-in whose every member is a function (emptyLine a word), as DS6's. */
+function jsFacts() {
+  return new Proxy({}, { get: (_t, k) => (k === 'emptyLine' ? '' : typeof k === 'string' ? () => [] : undefined) });
+}
+
+/** device-routes.ts loaded over a recording createPocketRoutes, or null. */
+function jsDeviceRoutes(id, labels, answers) {
+  const routesFile = jsFile(DS_ROUTES, id);
+  if (routesFile === null) return null;
+  const rec = jsRecordingRoutes(labels, answers);
+  const mod = jsLoad(routesFile, id, { ...AR_STUBS, 'main/pocket/routes': { createPocketRoutes: rec.fake } });
+  if (mod === null) return null;
+  if (typeof mod.createDeviceRoutes !== 'function') {
+    fail(id, `${rel(routesFile)} exports no createDeviceRoutes to drive (D2, D3)`);
+    return null;
+  }
+  return { mod, rec };
+}
+
+/** A query's text with no `with` parameter, for "the parent's arguments". */
+const jsWithout = (q) => {
+  const p = new URLSearchParams(q);
+  p.delete('with');
+  return p.toString();
+};
+
+// ---- JS1, the word read in device-routes.ts alone ----------------------------------
+
+function js1WordRule() {
+  const id = 'JS1';
+  // (a) POCKET_SESSIONS_WITH declared once under src/, in the contract, ['shared'] as const.
+  const decls = productionSources().flatMap((f) => nodesOf(f).filter((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === 'POCKET_SESSIONS_WITH').map((n) => ({ f, n })));
+  checked(id);
+  if (decls.length !== 1 || decls[0].f !== JS_SHARED_POCKET || squash(decls[0].n.initializer?.getText() ?? '') !== "['shared']asconst") {
+    fail(id, `POCKET_SESSIONS_WITH is declared ${String(decls.length)} time(s)${decls.length === 1 ? ` in ${rel(decls[0].f)} as ${J(squash(decls[0].n.initializer?.getText() ?? ''))}` : ''}; once, in ${rel(JS_SHARED_POCKET)}, as ['shared'] as const, the closed set of one word (D1)`);
+  }
+  // (b) Named only by the contract and device-routes.ts.
+  const naming = dsFilesNaming('POCKET_SESSIONS_WITH');
+  checked(id);
+  const stray = naming.filter((f) => f !== JS_SHARED_POCKET && f !== DS_ROUTES);
+  if (stray.length > 0) fail(id, `${stray.map(rel).join(', ')} name POCKET_SESSIONS_WITH; the word is read in ${rel(DS_ROUTES)} alone (D3), so no second reader can answer it another way`);
+  if (!naming.includes(DS_ROUTES)) fail(id, `${rel(DS_ROUTES)} does not name POCKET_SESSIONS_WITH, so the word is not compared with the contract's own member (D3)`);
+  // (c) No file under src/main reads a query parameter spelled 'with' but device-routes.ts.
+  for (const file of productionSources().filter((f) => f.startsWith(join(ROOT, 'src', 'main')))) {
+    for (const call of callsOf(file)) {
+      const name = calleeName(call);
+      if (!['get', 'getAll', 'has'].includes(name ?? '') || !ts.isPropertyAccessExpression(call.expression)) continue;
+      const a = call.arguments[0];
+      if (a === undefined || !ts.isStringLiteralLike(a) || a.text.toLowerCase() !== 'with') continue;
+      checked(id);
+      if (file !== DS_ROUTES) fail(id, `${where(file, call)} reads a query parameter ${J(a.text)}; the joins' word is read in ${rel(DS_ROUTES)} alone (D3)`);
+    }
+  }
+  // (d) In device-routes.ts, compared by === with POCKET_SESSIONS_WITH's member, never folded.
+  if (existsSync(DS_ROUTES)) {
+    // By ===: with POCKET_SESSIONS_WITH[0], or inside a .some( over the set whose callback is one ===.
+    const byIndex = nodesOf(DS_ROUTES).filter((n) => ts.isBinaryExpression(n) && [ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken].includes(n.operatorToken.kind) && [n.left, n.right].some((s) => /^POCKET_SESSIONS_WITH\[0\]$/.test(squash(bare(s).getText()))));
+    const bySome = nodesOf(DS_ROUTES).filter((n) => {
+      if (!ts.isCallExpression(n) || calleeName(n) !== 'some' || !ts.isPropertyAccessExpression(n.expression) || squash(n.expression.expression.getText()) !== 'POCKET_SESSIONS_WITH') return false;
+      const cb = n.arguments[0];
+      if (cb === undefined || !ts.isArrowFunction(cb) || ts.isBlock(cb.body)) return false;
+      const body = bare(cb.body);
+      return ts.isBinaryExpression(body) && body.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken;
+    });
+    checked(id);
+    if (byIndex.length + bySome.length === 0) fail(id, `${rel(DS_ROUTES)} compares nothing with POCKET_SESSIONS_WITH's member by === (POCKET_SESSIONS_WITH[0] === …, or POCKET_SESSIONS_WITH.some((w) => w === …)); the word is the contract's member, compared by equality and nothing else (D3)`);
+    const folds = callsOf(DS_ROUTES).filter((c) => JS_FOLDS.test(calleeName(c) ?? ''));
+    checked(id);
+    for (const c of folds) fail(id, `${where(DS_ROUTES, c)} calls ${calleeName(c)}( ; the joins' word is compared as the phone sent it, so With, SHARED or a padded word is a refusal and never the word (D3)`);
+    const loose = nodesOf(DS_ROUTES).filter((n) => ts.isCallExpression(n) && ['indexOf', 'find', 'findIndex', 'filter', 'startsWith', 'endsWith', 'match', 'test'].includes(calleeName(n) ?? '') && ts.isPropertyAccessExpression(n.expression) && /POCKET_SESSIONS_WITH/.test(n.expression.expression.getText()));
+    for (const c of loose) fail(id, `${where(DS_ROUTES, c)} asks POCKET_SESSIONS_WITH.${calleeName(c)}( ; the word is compared with the set's member by === and nothing looser (D3)`);
+  }
+  // (e) routes.ts's composer does not learn the word.
+  if (existsSync(JS_ROUTES)) {
+    const names = constNamed(JS_ROUTES, 'SESSIONS_QUERY_NAMES');
+    const arr = names === null ? undefined : bare(names.initializer);
+    const inner = arr !== undefined && ts.isCallExpression(arr) ? bare(arr.arguments[0]) : arr;
+    const words = inner !== undefined && ts.isArrayLiteralExpression(inner) ? inner.elements.map((e) => (ts.isStringLiteralLike(e) ? e.text : null)) : null;
+    checked(id);
+    if (words === null || J(words) !== J(['show', 'group', 'sort', 'agent', 'machine'])) fail(id, `${rel(JS_ROUTES)}'s SESSIONS_QUERY_NAMES reads ${J(words)}; still exactly the five, ["show","group","sort","agent","machine"]: the composer never learns the word, so a query without it is answered as before (D2)`);
+    const reader = oneFunction(JS_ROUTES, 'readSessionsQuery');
+    checked(id);
+    if (reader === null) fail(id, `${rel(JS_ROUTES)} declares no single readSessionsQuery (D2)`);
+    else if (descendantsOf(reader).some((n) => (ts.isStringLiteralLike(n) && n.text === 'with') || (ts.isIdentifier(n) && /^POCKET_SESSIONS_WITH$/.test(n.text)))) fail(id, `${where(JS_ROUTES, reader)}: readSessionsQuery names with; the composer is the parent's, and the word is taken off in ${rel(DS_ROUTES)} before it (D2)`);
+  }
+}
+
+// ---- JS2, the two objects, and a phone without the word ------------------------------
+
+function js2ObjectsRule() {
+  const id = 'JS2';
+  const routesFile = jsFile(DS_ROUTES, id);
+  if (routesFile === null) return undefined;
+  const factory = oneFunction(routesFile, 'createDeviceRoutes');
+  checked(id);
+  if (factory === null || factory.body === undefined) {
+    fail(id, `${rel(routesFile)} declares no single createDeviceRoutes (D2)`);
+    return undefined;
+  }
+  // Textual: at the factory's top level, createPocketRoutes( over deps.facts once and over <…>phoneShared<…>.facts once.
+  const topCalls = factory.body.statements.filter((s) => ts.isVariableStatement(s)).flatMap((s) => descendantsOf(s).filter((n) => ts.isCallExpression(n) && calleeName(n) === 'createPocketRoutes'));
+  const overPhone = topCalls.filter((c) => squash(c.arguments[0]?.getText() ?? '') === 'deps.facts');
+  const overShared = topCalls.filter((c) => /phoneShared/.test(c.arguments[0]?.getText() ?? '') && /\.facts$/.test(squash(c.arguments[0]?.getText() ?? '')));
+  checked(id, 2);
+  if (overPhone.length !== 1) fail(id, `${where(routesFile, factory)}: createDeviceRoutes makes the phone's object over deps.facts ${String(overPhone.length)} time(s) at its top level; once, made as it is built and answering every request without the word (D2)`);
+  if (overShared.length !== 1) fail(id, `${where(routesFile, factory)}: createDeviceRoutes makes the shared object over phoneShared's facts ${String(overShared.length)} time(s) at its top level; once, beside the phone's, made as it is built (D4)`);
+  // DRIVEN over a recording createPocketRoutes.
+  const baseFacts = jsFacts();
+  const sharedFacts = jsFacts();
+  const labels = new Map([[baseFacts, 'phone'], [sharedFacts, 'shared']]);
+  const drive = jsDeviceRoutes(id, labels);
+  if (drive === null) return undefined;
+  const { mod, rec } = drive;
+  const held = spScope('read');
+  const rows = { phone: { scope: undefined }, held: { scope: held } };
+  return (async () => {
+    try {
+      rec.made.length = 0;
+      const routes = mod.createDeviceRoutes({
+        facts: baseFacts,
+        device: (phoneId) => rows[phoneId] ?? null,
+        served: () => ['blocked', 'session', 'turns', 'sessions', 'screen', 'scrollback'],
+        phoneShared: { facts: sharedFacts, levelOf: (sid) => (sid.startsWith('share:') ? 'read' : null) }
+      });
+      checked(id);
+      if (J(rec.made) !== J(['phone', 'shared'])) fail(id, `createDeviceRoutes with phoneShared makes ${J(rec.made)} as it is built; it makes the phone's object and the shared object, once each, before any request (D2, D4)`);
+      // (a) A phone without the word reaches the phone's object with the parent's arguments.
+      const plain = [
+        ['sessions show=all', () => routes.sessions(new URLSearchParams('show=all&group=none&sort=recent'), 'phone'), 'sessions', (args) => args[0]?.toString() === 'show=all&group=none&sort=recent'],
+        ['blocked, no query', () => routes.blocked(new URLSearchParams(''), 'phone'), 'blocked', (args) => args.length === 0],
+        ['session s1', () => routes.session('s1', 'phone'), 'session', (args) => args[0] === 's1'],
+        ['screen s1', () => routes.screen(new URLSearchParams('id=s1'), () => false, 'phone'), 'screen', (args) => args[0]?.toString() === 'id=s1'],
+        ['scrollback s1', () => routes.scrollback(new URLSearchParams('id=s1&from=1'), () => false, 'phone'), 'scrollback', (args) => args[0]?.toString() === 'id=s1&from=1'],
+        ['turns s1', () => routes.turns('s1', {}, 'phone'), 'turns', (args) => args[0] === 's1']
+      ];
+      for (const [what, call, member, argsOk] of plain) {
+        rec.calls.length = 0;
+        rec.made.length = 0;
+        await call();
+        checked(id);
+        const c = rec.calls[0];
+        if (rec.calls.length !== 1 || c.via !== 'phone' || c.member !== member || !argsOk(c.args) || rec.made.length > 0) fail(id, `a phone's ${what} without the word reaches ${J(rec.calls.map((x) => `${x.via}.${x.member}`))}${rec.made.length > 0 ? ` and made ${J(rec.made)}` : ''}; it reaches the phone's one object, with the parent's arguments, and nothing else (D2, row J0)`);
+      }
+      // (b) A blocked read with any query but exactly with=shared is the parent's plain list.
+      for (const q of ['with=shared&with=shared', 'with=', 'with=all', 'WITH=shared', 'with=Shared', 'v=1']) {
+        rec.calls.length = 0;
+        await routes.blocked(new URLSearchParams(q), 'phone');
+        checked(id);
+        if (rec.calls.length !== 1 || rec.calls[0].via !== 'phone' || rec.calls[0].member !== 'blocked') fail(id, `a phone's /v1/blocked?${q} reaches ${J(rec.calls.map((x) => `${x.via}.${x.member}`))}; it is the parent's plain list, the phone's object, because the parent ignores a blocked query (D2, D3)`);
+      }
+      // (c) The word reaches the shared object, the word taken off.
+      rec.calls.length = 0;
+      await routes.sessions(new URLSearchParams('show=all&group=none&sort=recent&with=shared'), 'phone');
+      checked(id);
+      if (rec.calls.length !== 1 || rec.calls[0].via !== 'shared' || rec.calls[0].args[0]?.toString() !== 'show=all&group=none&sort=recent') fail(id, `a phone's /v1/sessions with the word reaches ${J(rec.calls.map((x) => `${x.via}.${x.member}:${x.args[0]?.toString?.() ?? ''}`))}; it reaches the shared object, handed the query with the word taken off (D3)`);
+      rec.calls.length = 0;
+      await routes.blocked(new URLSearchParams('with=shared'), 'phone');
+      checked(id);
+      if (rec.calls.length !== 1 || rec.calls[0].via !== 'shared') fail(id, `a phone's /v1/blocked?with=shared reaches ${J(rec.calls.map((x) => `${x.via}.${x.member}`))}; it reaches the shared object (D3)`);
+      // (d) Any other spelling of the word on sessions is 404 with no object reached.
+      for (const q of ['with=', 'with=all', 'with=Shared', 'with=shared&with=shared', 'with=%20shared']) {
+        rec.calls.length = 0;
+        const got = await routes.sessions(new URLSearchParams(`show=all&group=none&sort=recent&${q}`), 'phone');
+        checked(id);
+        if (got !== null || rec.calls.length > 0) fail(id, `a phone's /v1/sessions…&${q} answers ${J(got)} through ${J(rec.calls.map((x) => `${x.via}.${x.member}`))}; it is null (404), as the parent answers any parameter it does not know, with no object reached (D3)`);
+      }
+      // (e) A held device never reaches the shared object: its query goes to its scoped composer unchanged.
+      const heldCalls = [
+        ['sessions with the word', () => routes.sessions(new URLSearchParams('show=all&group=none&sort=recent&with=shared'), 'held'), (args) => args[0]?.toString() === 'show=all&group=none&sort=recent&with=shared'],
+        ['blocked with the word', () => routes.blocked(new URLSearchParams('with=shared'), 'held'), () => true],
+        ['a shared id’s session', () => routes.session(JS_SID, 'held'), (args) => args[0] === JS_SID],
+        ['a shared id’s screen', () => routes.screen(new URLSearchParams(`id=${JS_SID}`), () => false, 'held'), () => true]
+      ];
+      for (const [what, call, argsOk] of heldCalls) {
+        rec.calls.length = 0;
+        await call();
+        checked(id);
+        if (rec.calls.some((x) => x.via !== 'scoped') || (rec.calls.length === 1 && !argsOk(rec.calls[0].args))) fail(id, `a held device's ${what} reaches ${J(rec.calls.map((x) => `${x.via}.${x.member}:${String(x.args[0]?.toString?.() ?? x.args[0])}`))}; it reaches its scoped composer alone with its query unchanged, never the shared object, so a Mac held to his door never re-shares another person's sessions (D3, D17)`);
+      }
+    } catch (err) {
+      fail(id, `createDeviceRoutes threw when driven for the word: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  })();
+}
+
+// ---- JS3, the echo and the mark, last and never null ----------------------------------
+
+function js3MarkRule() {
+  const id = 'JS3';
+  const routesFile = jsFile(DS_ROUTES, id);
+  if (routesFile === null) return undefined;
+  // Textual: no `with: null` or `shared: null` written.
+  for (const n of nodesOf(routesFile)) {
+    if (!ts.isPropertyAssignment(n) || !['with', 'shared'].includes(memberName(n) ?? '')) continue;
+    checked(id);
+    if (bare(n.initializer).kind === ts.SyntaxKind.NullKeyword || bare(n.initializer).kind === ts.SyntaxKind.UndefinedKeyword || (ts.isIdentifier(bare(n.initializer)) && bare(n.initializer).text === 'undefined')) fail(id, `${where(routesFile, n)} writes ${memberName(n)}: ${n.initializer.getText()}; the key is written only when it holds a word, never null (D3, D8)`);
+  }
+  const baseFacts = jsFacts();
+  const sharedFacts = jsFacts();
+  const labels = new Map([[baseFacts, 'phone'], [sharedFacts, 'shared']]);
+  const asked = { show: 'all', group: 'none', sort: 'recent', agent: null, machine: null };
+  const answers = (via, member) => {
+    if (member === 'sessions') return { at: 1, asked: { ...asked }, rows: [{ sessionId: JS_SID, name: 'a', group: 0 }, { sessionId: 's1', name: 'b', group: 1 }], groups: [{ label: 'p1', machine: 'mac' }, { label: 'own', machine: null }], via };
+    if (member === 'blocked') return { at: 1, rows: [{ sessionId: JS_SID, name: 'a' }, { sessionId: 's1', name: 'b' }], others: [{ sessionId: JS_SID2, name: 'c' }, { sessionId: 's2', name: 'd' }], via };
+    if (member === 'session') return { session: { sessionId: via === 'phone' ? 's1' : JS_SID, name: 'a' }, via };
+    return undefined;
+  };
+  const drive = jsDeviceRoutes(id, labels, answers);
+  if (drive === null) return undefined;
+  const { mod } = drive;
+  const lastKey = (o) => Object.keys(o)[Object.keys(o).length - 1];
+  return (async () => {
+    try {
+      const routes = mod.createDeviceRoutes({
+        facts: baseFacts,
+        device: (phoneId) => (phoneId === 'phone' ? { scope: undefined } : null),
+        served: () => ['blocked', 'session', 'turns', 'sessions', 'screen', 'scrollback'],
+        phoneShared: { facts: sharedFacts, levelOf: (sid) => (sid === JS_SID ? 'read' : sid === JS_SID2 ? 'read-write' : null) }
+      });
+      // The word: asked.with last, each shared row and session marked last with its level, no other row.
+      const s = await routes.sessions(new URLSearchParams('show=all&group=none&sort=recent&with=shared'), 'phone');
+      checked(id, 3);
+      if (s?.asked?.with !== 'shared' || lastKey(s.asked) !== 'with') fail(id, `the word's /v1/sessions answer echoes asked ${J(s?.asked)}; asked gains with: "shared" as its LAST key, only on the word path (D3)`);
+      const sharedRow = s?.rows?.find((r) => r.sessionId === JS_SID);
+      const ownRow = s?.rows?.find((r) => r.sessionId === 's1');
+      if (sharedRow?.shared !== 'read' || lastKey(sharedRow) !== 'shared') fail(id, `the word's shared row reads ${J(sharedRow)}; it carries shared: <its level> as its LAST key (D8)`);
+      if (ownRow === undefined || Object.prototype.hasOwnProperty.call(ownRow, 'shared')) fail(id, `the word's row of this Mac's own session reads ${J(ownRow)}; it carries no shared key at all (D8)`);
+      for (const g of s?.groups ?? []) {
+        if (!Object.prototype.hasOwnProperty.call(g, 'shared')) continue;
+        checked(id);
+        if (!['read', 'read-write'].includes(g.shared) || lastKey(g) !== 'shared') fail(id, `a group of the word's answer reads ${J(g)}; a group's mark is a level, its LAST key, never null (D8)`);
+      }
+      const b = routes.blocked(new URLSearchParams('with=shared'), 'phone');
+      checked(id, 2);
+      const bRow = b?.rows?.find((r) => r.sessionId === JS_SID);
+      const bOther = b?.others?.find((r) => r.sessionId === JS_SID2);
+      if (bRow?.shared !== 'read' || lastKey(bRow) !== 'shared' || bOther?.shared !== 'read-write' || lastKey(bOther) !== 'shared') fail(id, `the word's /v1/blocked rows read ${J(bRow)} and others ${J(bOther)}; every shared row and other carries shared: <its level> LAST (D8)`);
+      if ((b?.rows ?? []).concat(b?.others ?? []).some((r) => !r.sessionId.startsWith('share:') && Object.prototype.hasOwnProperty.call(r, 'shared'))) fail(id, 'the word’s /v1/blocked marks a row of this Mac’s own; only a shared session is marked (D8)');
+      const one = await routes.session(JS_SID, 'phone');
+      checked(id);
+      if (one?.session?.shared !== 'read' || lastKey(one.session) !== 'shared') fail(id, `a phone's /v1/session of a shared id reads ${J(one?.session)}; its session carries shared: <its level> LAST (D8)`);
+      // No word: the phone object's answer handed back untouched, no with, no shared.
+      const p = await routes.sessions(new URLSearchParams('show=all&group=none&sort=recent'), 'phone');
+      const pb = routes.blocked(new URLSearchParams(''), 'phone');
+      const ps = await routes.session('s1', 'phone');
+      checked(id, 3);
+      const plainHolds = (o) => !J(o).includes('"shared"') && !J(o?.asked ?? {}).includes('"with"');
+      if (!plainHolds(p) || J(p) !== J(answers('phone', 'sessions'))) fail(id, `a phone's /v1/sessions without the word answers ${J(p).slice(0, 160)}; the phone's object's answer handed back as it composed it, with no with and no shared (D2, D3)`);
+      if (!plainHolds(pb) || J(pb) !== J(answers('phone', 'blocked'))) fail(id, `a phone's /v1/blocked without the word answers ${J(pb).slice(0, 160)}; the phone's object's answer untouched (D2)`);
+      if (!plainHolds(ps) || J(ps) !== J(answers('phone', 'session'))) fail(id, `a phone's /v1/session of its own id answers ${J(ps).slice(0, 160)}; the phone's object's answer untouched (D2)`);
+    } catch (err) {
+      fail(id, `createDeviceRoutes threw when driven for the mark: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  })();
+}
+
+// ---- JS4, joins only, through phone-shares.ts alone ------------------------------------
+
+function js4JoinsRule() {
+  const id = 'JS4';
+  const ps = jsFile(JS_PHONE_SHARES, id);
+  // Nothing under src/main/pocket/ or phone-shares.ts names sharedSessions or sharedTargetOf.
+  for (const file of [...domainFiles, ...(ps === null ? [] : [ps])]) {
+    for (const n of nodesOf(file)) {
+      if (!ts.isIdentifier(n) || !['sharedSessions', 'sharedTargetOf'].includes(n.text)) continue;
+      checked(id);
+      fail(id, `${where(file, n)} names ${n.text}; the phone's rows and relay are the joins' alone (joinSessionsForPhone, joinTargetForPhone), never the way back's tail, which ${n.text} reaches (D5, D10)`);
+    }
+    checked(id);
+  }
+  // The three exports named only by sessions.ts (their declaration) and phone-shares.ts.
+  for (const name of ['joinSessionsForPhone', 'joinProjectsForPhone', 'joinTargetForPhone']) {
+    const naming = dsFilesNaming(name);
+    checked(id);
+    const stray = naming.filter((f) => f !== JS_SESSIONS && f !== JS_PHONE_SHARES);
+    if (stray.length > 0) fail(id, `${stray.map(rel).join(', ')} name ${name}; it is read by ${rel(JS_PHONE_SHARES)} alone (D4, D5, D10)`);
+    if (!naming.includes(JS_PHONE_SHARES)) fail(id, `${rel(JS_PHONE_SHARES)} does not name ${name} (D5, D10)`);
+    const decls = existsSync(JS_SESSIONS) ? functionsNamed(JS_SESSIONS, name) : [];
+    checked(id);
+    if (decls.length !== 1) fail(id, `${rel(JS_SESSIONS)} declares ${name} ${String(decls.length)} time(s); once (§6.1)`);
+  }
+  // joinSessionsForPhone and joinTargetForPhone themselves never reach the way back.
+  if (existsSync(JS_SESSIONS)) {
+    for (const name of ['joinSessionsForPhone', 'joinProjectsForPhone', 'joinTargetForPhone']) {
+      const fn = oneFunction(JS_SESSIONS, name);
+      if (fn === null) continue;
+      checked(id);
+      const reached = descendantsOf(fn).filter((n) => ts.isCallExpression(n) && ['sharedSessions', 'sharedTargetOf', 'waybackSessions'].includes(calleeName(n) ?? '') || (ts.isIdentifier(n) && /^wayback/i.test(n.text)));
+      for (const r of reached) fail(id, `${where(JS_SESSIONS, r)}: ${name} reaches ${r.getText().slice(0, 40)}; the phone is shown the joins alone, never the way back (D5, §15 Q2)`);
+    }
+  }
+}
+
+// ---- JS5, a fresh resolver ask and still(), right before every client call -------------
+
+/** Every call of a client verb in phone-shares.ts: `<x>.client.<verb>(` or `<name>.<verb>(` where name was bound to a client. */
+function jsClientCalls(file) {
+  const out = [];
+  for (const c of callsOf(file)) {
+    if (!ts.isPropertyAccessExpression(c.expression)) continue;
+    const verb = c.expression.name.text;
+    if (!JS_CLIENT_VERBS.includes(verb)) continue;
+    const recv = squash(c.expression.expression.getText());
+    if (!/client$/i.test(recv)) continue;
+    out.push({ call: c, verb });
+  }
+  return out;
+}
+
+/** Whether a statement asks the resolver (a call named target or joinTargetForPhone). */
+const jsAsksResolver = (stmt) => descendantsOf(stmt).some((n) => ts.isCallExpression(n) && ['target', 'joinTargetForPhone'].includes(calleeName(n) ?? ''));
+
+function js5FreshRule() {
+  const id = 'JS5';
+  const ps = jsFile(JS_PHONE_SHARES, id);
+  if (ps === null) return;
+  const calls = jsClientCalls(ps);
+  checked(id);
+  const verbs = new Set(calls.map((c) => c.verb));
+  const missing = JS_CLIENT_VERBS.filter((v) => !verbs.has(v));
+  if (missing.length > 0) fail(id, `${rel(ps)} makes no client call of ${missing.join(', ')}, so this rule read nothing for ${missing.length === 1 ? 'it' : 'them'}; the relay reaches the join's client for its page, its screen, a page of history and the four writes (D11, D12, D15)`);
+  for (const { call, verb } of calls) {
+    checked(id);
+    const stmt = jsStatementOf(call);
+    const siblings = stmt === null ? null : jsSiblingsOf(stmt);
+    if (stmt === null || siblings === null) {
+      fail(id, `${where(ps, call)}: the client's ${verb}( is not a statement of a block this rule can read (D10)`);
+      continue;
+    }
+    const at = siblings.indexOf(stmt);
+    // Before the call inside its own statement: nothing awaited.
+    const ownAwaits = descendantsOf(stmt).filter((n) => ts.isAwaitExpression(n) && n.getEnd() <= call.getStart());
+    // The nearest earlier statement that asks the resolver.
+    let k = at - 1;
+    while (k >= 0 && !jsAsksResolver(siblings[k])) k -= 1;
+    const askedInOwn = jsAsksResolver(stmt) && descendantsOf(stmt).some((n) => ts.isCallExpression(n) && ['target', 'joinTargetForPhone'].includes(calleeName(n) ?? '') && n.getEnd() <= call.getStart());
+    if (k < 0 && !askedInOwn) {
+      fail(id, `${where(ps, call)}: the client's ${verb}( has no fresh resolver ask (target() or joinTargetForPhone()) before it in its block; every relay asks again right before the client call, after every await, so a tab closed or a row gone while it waited sends nothing (D10)`);
+      continue;
+    }
+    const between = askedInOwn ? [] : siblings.slice(k + 1, at);
+    const awaited = [...between.flatMap((s) => descendantsOf(s).filter((n) => ts.isAwaitExpression(n))), ...ownAwaits];
+    const resolverStmt = askedInOwn ? stmt : siblings[k];
+    // An await inside the resolver statement after the ask is between them too.
+    const resolverCall = descendantsOf(resolverStmt).find((n) => ts.isCallExpression(n) && ['target', 'joinTargetForPhone'].includes(calleeName(n) ?? ''));
+    const afterAsk = askedInOwn ? [] : descendantsOf(resolverStmt).filter((n) => ts.isAwaitExpression(n) && resolverCall !== undefined && n.getStart() > resolverCall.getEnd());
+    if (awaited.length + afterAsk.length > 0) fail(id, `${where(ps, call)}: something is awaited between the fresh resolver ask (${where(ps, resolverStmt)}) and the client's ${verb}( ; nothing is, so the target the call reaches is the one asked right before it (D10)`);
+    // The client is the fresh target's.
+    const root = jsRootOf(call.expression.expression);
+    const bound = descendantsOf(resolverStmt).filter((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name)).map((n) => n.name.text);
+    const assigned = descendantsOf(resolverStmt).filter((n) => ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isIdentifier(n.left)).map((n) => n.left.text);
+    if (root === null || ![...bound, ...assigned].includes(root)) fail(id, `${where(ps, call)}: the client's ${verb}( is reached through ${J(root)}, which the fresh resolver ask at ${where(ps, resolverStmt)} does not bind; the call reaches the client of the target asked right before it (D10)`);
+    // A write asks still() between the ask and the call, with nothing awaited.
+    if (JS_CLIENT_WRITES.includes(verb)) {
+      const span = askedInOwn ? [stmt] : [...siblings.slice(k, at), stmt];
+      const stills = span.flatMap((s) => descendantsOf(s).filter((n) => ts.isCallExpression(n) && calleeName(n) === 'still' && n.getEnd() <= call.getStart() && (askedInOwn || resolverCall === undefined || n.getStart() >= resolverCall.getStart())));
+      checked(id);
+      if (stills.length === 0) fail(id, `${where(ps, call)}: the client's ${verb}( is not preceded by still() after the fresh resolver ask; a write asks the door's last check right before the send, with nothing awaited between (D15)`);
+    }
+  }
+}
+
+// ---- JS6, the screen read unheld --------------------------------------------------------
+
+function js6UnheldRule() {
+  const id = 'JS6';
+  const ps = jsFile(JS_PHONE_SHARES, id);
+  if (ps !== null) {
+    const now = callsOf(ps).filter((c) => calleeName(c) === 'screenNow');
+    checked(id);
+    if (now.length === 0) fail(id, `${rel(ps)} calls no screenNow( ; the phone's screen is read UNHELD, through the client's general reads (D11)`);
+    for (const c of callsOf(ps)) {
+      if (!ts.isPropertyAccessExpression(c.expression) || c.expression.name.text !== 'screen') continue;
+      const recv = squash(c.expression.expression.getText());
+      checked(id);
+      if (/client/i.test(recv) || !/^(?:deps\.)?(?:facts|own|door|base|parent)\b/.test(recv)) fail(id, `${where(ps, c)} calls ${recv}.screen( ; a client's screen( is the window's HELD poll and takes one of its two slots, so the phone reads screenNow( alone (D11)`);
+    }
+    for (const n of nodesOf(ps)) {
+      if (ts.isPropertyAccessExpression(n) && n.name.text === 'screen' && /client/i.test(squash(n.expression.getText())) && !(ts.isCallExpression(n.parent) && n.parent.expression === n)) {
+        checked(id);
+        fail(id, `${where(ps, n)} reads a client's screen member as a value; the phone never reaches the held poll (D11)`);
+      }
+    }
+  }
+  if (!existsSync(JS_CLIENT)) {
+    fail(id, `${rel(JS_CLIENT)} does not exist (D11)`);
+    return;
+  }
+  const screenNow = methodOf(JS_CLIENT, 'ShareClient', 'screenNow');
+  checked(id);
+  if (screenNow === null) {
+    fail(id, `${rel(JS_CLIENT)}'s ShareClient declares no screenNow (D11)`);
+    return;
+  }
+  for (const n of descendantsOf(screenNow)) {
+    if (!ts.isIdentifier(n) || !JS_POLL_STATE.includes(n.text)) continue;
+    checked(id);
+    fail(id, `${where(JS_CLIENT, n)}: ShareClient.screenNow names ${n.text}; it touches none of ${JS_POLL_STATE.join(', ')}, so a phone's read takes no slot and moves none of the window's own pacing (D11)`);
+  }
+  const reads = descendantsOf(screenNow).filter((n) => ts.isCallExpression(n) && ['this.read', 'this.phoneRead'].includes(squash(n.expression.getText())));
+  checked(id);
+  if (reads.length !== 1 || squash(reads[0].expression.getText()) !== 'this.phoneRead' || !/^`\/v1\/screen\?id=\$\{queryValue\(\w+\)\}`$/.test(squash(reads[0]?.arguments[0]?.getText() ?? ''))) fail(id, `${where(JS_CLIENT, screenNow)}: screenNow makes ${String(reads.length)} read call(s)${reads.length === 1 ? ` (${reads[0].expression.getText()}) of ${J(reads[0].arguments[0]?.getText())}` : ''}; ONE this.phoneRead(, of /v1/screen?id=<the owner id> with no since, so the owner's door answers at once and the read never holds the window's last line (D11, the fix round)`);
+  for (const n of descendantsOf(screenNow)) {
+    if (ts.isCallExpression(n) && /^(?:screen|hold|poll|queue)/i.test(calleeName(n) ?? '') && squash(n.expression.getText()).startsWith('this.')) {
+      checked(id);
+      fail(id, `${where(JS_CLIENT, n)}: screenNow calls ${n.expression.getText()}( ; its one read is this.read(, never the held poll's machinery (D11)`);
+    }
+  }
+  // Not on the way back's client: PhoneShareClient is a Pick of ShareClient, and ShareClientLike names no screenNow.
+  const like = nodesOf(JS_CLIENT).find((n) => ts.isTypeAliasDeclaration(n) && n.name.text === 'ShareClientLike');
+  checked(id);
+  if (like !== undefined && /screenNow/.test(like.type.getText())) fail(id, `${where(JS_CLIENT, like)}: ShareClientLike names screenNow; the way back's client is never asked it, so it rides PhoneShareClient alone (§4.1)`);
+}
+
+// ---- JS7, the five constants, the three bounds below the door's ------------------------
+
+function js7BoundsRule() {
+  const id = 'JS7';
+  const ps = jsFile(JS_PHONE_SHARES, id);
+  if (ps === null) return;
+  const values = {};
+  for (const [name, want] of Object.entries(JS_CONSTANTS)) {
+    const everywhere = productionSources().flatMap((f) => nodesOf(f).filter((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === name).map((n) => ({ f, n })));
+    checked(id);
+    if (everywhere.length !== 1 || everywhere[0].f !== ps) {
+      fail(id, `${name} is declared ${String(everywhere.length)} time(s) under src/${everywhere.length > 0 ? ` (${everywhere.map((e) => where(e.f, e.n)).join(', ')})` : ''}; once, in ${rel(ps)} (D13, D14)`);
+      continue;
+    }
+    const init = bare(everywhere[0].n.initializer);
+    const value = init !== undefined && ts.isNumericLiteral(init) ? Number(init.text.replace(/_/g, '')) : null;
+    values[name] = value;
+    checked(id);
+    if (value !== want) fail(id, `${where(ps, everywhere[0].n)}: ${name} is ${init === undefined ? 'unset' : J(init.getText())}; it is the literal ${String(want)} (§6.1)`);
+    const uses = nodesOf(ps).filter((n) => ts.isIdentifier(n) && n.text === name && n !== everywhere[0].n.name);
+    checked(id);
+    if (uses.length === 0) fail(id, `${rel(ps)} declares ${name} and reads it nowhere, so the bound it names bounds nothing (D13)`);
+  }
+  // No second ANSWER_TIMEOUT_MS: the door's bound is read where it is declared, never re-declared.
+  for (const n of nodesOf(ps)) {
+    if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && /ANSWER_TIMEOUT/.test(n.name.text)) {
+      checked(id);
+      fail(id, `${where(ps, n)} declares ${n.name.text}; the door's bound is door/limits.ts's ANSWER_TIMEOUT_MS, never spelled again (D13)`);
+    }
+  }
+  // DRIVEN: read the door's own bound as a number and hold the three below it.
+  if (!existsSync(JS_LIMITS)) {
+    fail(id, `${rel(JS_LIMITS)} does not exist, so the door's bound cannot be read (D13)`);
+    return;
+  }
+  const limits = jsLoad(JS_LIMITS, id, AR_STUBS);
+  const door = limits?.ANSWER_TIMEOUT_MS;
+  checked(id);
+  if (typeof door !== 'number' || !Number.isFinite(door)) {
+    fail(id, `${rel(JS_LIMITS)} answers ANSWER_TIMEOUT_MS ${J(door)}, not a number (D13)`);
+    return;
+  }
+  for (const name of JS_BOUNDS) {
+    checked(id);
+    if (typeof values[name] !== 'number' || !(values[name] < door)) fail(id, `${name} is ${J(values[name])}, not below the door's ANSWER_TIMEOUT_MS of ${String(door)}; every relay answers inside the door's own bound, or the door answers the phone 404 and the phone reads the session as gone (D13)`);
+  }
+}
+
+// ---- JS8, at Read the relay narrows --------------------------------------------------------
+
+/** phone-shares.ts loaded with the joins stubbed and the injected target, or null. */
+function jsPhoneShares(id, sessionsStub = {}) {
+  const ps = jsFile(JS_PHONE_SHARES, id);
+  if (ps === null) return null;
+  const mod = jsLoad(ps, id, {
+    ...AR_STUBS,
+    'main/sharing/sessions': {
+      joinSessionsForPhone: () => [],
+      joinProjectsForPhone: () => [],
+      joinTargetForPhone: () => null,
+      // The shipping parse's shape: share:<16 hex>:<owner id>.
+      sharedSessionPartsOf: (sid) => {
+        const m = /^share:([0-9a-f]{16}):(.+)$/.exec(String(sid));
+        return m === null ? null : { joinId: m[1], ownerId: m[2] };
+      },
+      ...sessionsStub
+    },
+    // The client's two sentences, as their makers compose them; the client's network half never loads.
+    'main/sharing/client': {
+      SHARE_WRITE_NOT_TAKEN: (from) => `${from} did not take it. Nothing was done.`,
+      SHARE_WRITE_NO_ANSWER: (from) => `${from} did not answer. It may not have been done.`,
+      SHARE_WRITE_NOT_SENT: (from) => `${from} is not answering. Nothing was sent.`
+    }
+  });
+  if (mod === null) return null;
+  if (typeof mod.createPhoneShares !== 'function') {
+    fail(id, `${rel(ps)} exports no createPhoneShares to drive (§6.1)`);
+    return null;
+  }
+  return mod;
+}
+
+/** A recording client and the screen it answers (`typable`, `paste`, `pages` all true). */
+function jsRecordingClient(log) {
+  const screen = { sessionId: 'ses_owner_1', revision: 'a1b2c3d4e5f6', at: 1, unchanged: false, screen: { cols: 80, rows: 24, typable: true, paste: true, pages: true, lines: [] }, why: null, sentence: null };
+  const rec = (verb, answer) => async (...args) => {
+    log.push({ verb, args });
+    return typeof answer === 'function' ? answer(...args) : answer;
+  };
+  return {
+    session: rec('session', { session: { sessionId: 'ses_owner_1', name: 'a' }, reply: { question: null, pressable: [], canSay: true }, screen: true }),
+    screenNow: rec('screenNow', screen),
+    scrollback: rec('scrollback', { rows: [] }),
+    keys: rec('keys', { outcome: 'done' }),
+    paste: rec('paste', { outcome: 'done' }),
+    say: rec('say', { outcome: 'done' }),
+    choose: rec('choose', { outcome: 'done' })
+  };
+}
+
+/** A recording PocketWrites, every verb answering `done` and logging what it was handed. */
+function jsRecordingWrites(log) {
+  const rec = (verb) => async (input) => {
+    log.push({ verb, sessionId: input?.sessionId });
+    return { outcome: 'done' };
+  };
+  return { end: rec('end'), choose: rec('choose'), say: rec('say'), keys: rec('keys'), start: rec('start'), remove: rec('remove'), paste: rec('paste'), rename: rec('rename') };
+}
+
+const jsWriteInputs = (sessionId) => ({
+  keys: { sessionId, keys: [{ t: 'ab' }], turn: 't', dialog: null },
+  paste: { sessionId, text: 'ab', turn: 't', dialog: null },
+  say: { sessionId, text: 'hello' },
+  choose: { sessionId, question: 'q', mark: 'm', marker: '1' }
+});
+
+function js8ReadRule() {
+  const id = 'JS8';
+  const ps = jsFile(JS_PHONE_SHARES, id);
+  if (ps === null) return undefined;
+  // Textual: typable, paste and pages each written false under a test of the target's level.
+  for (const key of ['typable', 'paste', 'pages']) {
+    const sets = nodesOf(ps).filter((n) => ts.isPropertyAssignment(n) && memberName(n) === key && bare(n.initializer).kind === ts.SyntaxKind.FalseKeyword);
+    // paste and pages are offers the phone reads as false when absent, so taking them out is the same narrowing.
+    const deletes = key === 'typable' ? [] : nodesOf(ps).filter((n) => ts.isDeleteExpression(n) && ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === key);
+    checked(id);
+    if (sets.length + deletes.length === 0) fail(id, `${rel(ps)} ${key === 'typable' ? 'writes no typable: false' : `neither writes ${key}: false nor takes ${key} out`}; at Read the screen relayed says it takes no ${key === 'typable' ? 'keys' : key === 'paste' ? 'paste' : 'page'}, whatever the owner's door said (D12)`);
+  }
+  const mod = jsPhoneShares(id);
+  if (mod === null) return undefined;
+  return (async () => {
+    for (const level of ['read', 'read-write']) {
+      const log = [];
+      const writesLog = [];
+      const client = jsRecordingClient(log);
+      try {
+        const shares = mod.createPhoneShares({
+          facts: jsFacts(),
+          writes: jsRecordingWrites(writesLog),
+          now: () => 1_000_000,
+          target: (sid) => (sid === JS_SID ? { client, ownerId: 'ses_owner_1', level, from: 'mac' } : null)
+        });
+        const session = { id: JS_SID, name: 'a', agent: 'claude', status: 'idle', machine: { id: 'share:0123456789abcdef', label: 'mac' } };
+        const screen = await shares.facts.screen(session, null, () => false);
+        checked(id);
+        const drawn = screen?.screen;
+        if (level === 'read') {
+          if (drawn === null || drawn === undefined || drawn.typable !== false || drawn.paste === true || drawn.pages === true) fail(id, `at Read the relayed screen answers ${J(drawn === undefined || drawn === null ? drawn : { typable: drawn.typable, paste: drawn.paste, pages: drawn.pages })} over an owner answering true for all three; at Read it takes no keys, no paste and no page (typable false, paste and pages false or absent) (D12)`);
+        } else if (drawn?.typable !== true || drawn?.pages !== true) fail(id, `at Read and write the relayed screen answers typable ${J(drawn?.typable)}, pages ${J(drawn?.pages)} over an owner answering true; they are the owner's (D12)`);
+        const before = log.filter((l) => JS_CLIENT_WRITES.includes(l.verb)).length;
+        const outcomes = [];
+        for (const [verb, input] of Object.entries(jsWriteInputs(JS_SID))) {
+          const o = await shares.writes[verb](input, () => true);
+          outcomes.push(`${verb}:${String(o?.outcome)}/${String(o?.reason ?? '')}`);
+        }
+        const sent = log.filter((l) => JS_CLIENT_WRITES.includes(l.verb)).length - before;
+        checked(id);
+        if (level === 'read' && (sent !== 0 || outcomes.some((o) => !/:refused\/stopped$/.test(o)))) fail(id, `at Read the four relayed writes sent ${String(sent)} request(s) to the owner and answered ${outcomes.join(', ')}; at Read nothing is sent and each answers refused, stopped (D12, D15)`);
+        if (level === 'read-write' && sent === 0) fail(id, `at Read and write the four relayed writes sent nothing to the owner (${outcomes.join(', ')}); each is sent once (D15)`);
+        // Nothing reached the door's own verbs for a resolved shared id.
+        checked(id);
+        if (writesLog.some((w) => JS_CLIENT_WRITES.includes(w.verb) && w.sessionId === JS_SID)) fail(id, `a relayed ${writesLog.find((w) => w.sessionId === JS_SID)?.verb} reached this Mac's own verb with the shared id; a shared id's write is the owner's or nobody's (D15, D16)`);
+      } catch (err) {
+        fail(id, `createPhoneShares threw when driven at ${level}: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+  })();
+}
+
+// ---- JS9, End, Remove, Rename and an unresolved id: the id nobody has ---------------------
+
+function js9NobodyRule() {
+  const id = 'JS9';
+  const mod = jsPhoneShares(id);
+  if (mod === null) return undefined;
+  const POCKET_NO_SESSION_FILE = join(DOMAIN, 'device-writes.ts');
+  const dw = existsSync(POCKET_NO_SESSION_FILE) ? jsLoad(POCKET_NO_SESSION_FILE, id, AR_STUBS) : null;
+  const nobody = dw?.POCKET_NO_SESSION;
+  checked(id);
+  if (typeof nobody !== 'string') {
+    fail(id, `${rel(POCKET_NO_SESSION_FILE)} answers POCKET_NO_SESSION ${J(nobody)}; the id nobody has is device-writes.ts's word (D16)`);
+    return undefined;
+  }
+  return (async () => {
+    const writesLog = [];
+    const log = [];
+    const client = jsRecordingClient(log);
+    try {
+      const shares = mod.createPhoneShares({
+        facts: jsFacts(),
+        writes: jsRecordingWrites(writesLog),
+        now: () => 1_000_000,
+        target: (sid) => (sid === JS_SID ? { client, ownerId: 'ses_owner_1', level: 'read-write', from: 'mac' } : null)
+      });
+      // End, Remove, Rename on a listed shared id, a way-back id and a made-up one.
+      for (const sid of [JS_SID, 'share:fedcba9876543210:ses_way_back', 'share:0123456789abcdef:ses_made_up']) {
+        for (const [verb, input] of [['end', { sessionId: sid, batch: false }], ['remove', { sessionId: sid }], ['rename', { sessionId: sid, name: 'x' }]]) {
+          writesLog.length = 0;
+          await shares.writes[verb](input, () => true);
+          checked(id);
+          if (writesLog.length !== 1 || writesLog[0].verb !== verb || writesLog[0].sessionId !== nobody) fail(id, `${verb} on ${sid} reaches ${J(writesLog)}; every share: id is handed to the door's own ${verb} as POCKET_NO_SESSION, so it answers the bytes an unknown id answers and tells a phone nothing of which ids exist (D16)`);
+        }
+      }
+      // The four on an id the resolver does not resolve.
+      for (const [verb, input] of Object.entries(jsWriteInputs('share:0123456789abcdef:ses_made_up'))) {
+        writesLog.length = 0;
+        const sentBefore = log.length;
+        await shares.writes[verb](input, () => true);
+        checked(id);
+        if (writesLog.length !== 1 || writesLog[0].sessionId !== nobody || log.length !== sentBefore) fail(id, `${verb} on a share: id the resolver does not hold reaches ${J(writesLog)} and sent ${String(log.length - sentBefore)} to a client; it is handed to the door's own ${verb} as POCKET_NO_SESSION, with nothing sent (D10, D16)`);
+      }
+      // This Mac's own ids and start pass through unchanged.
+      writesLog.length = 0;
+      await shares.writes.end({ sessionId: 's1', batch: false });
+      await shares.writes.keys(jsWriteInputs('s1').keys, () => true);
+      await shares.writes.start({ agent: 'claude', project: 'p1' }, () => true);
+      checked(id);
+      if (J(writesLog.map((w) => `${w.verb}:${String(w.sessionId)}`)) !== J(['end:s1', 'keys:s1', 'start:undefined'])) fail(id, `this Mac's own end and keys and a start reach ${J(writesLog)}; they pass to the door's own verbs unchanged (D16)`);
+    } catch (err) {
+      fail(id, `createPhoneShares threw when driven for the id nobody has: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  })();
+}
+
+// ---- JS10, capabilities.ts hands the phone's facts to PocketHost alone ----------------------
+
+function js10WiringRule() {
+  const id = 'JS10';
+  const cap = jsFile(JS_CAPABILITIES, id);
+  if (cap === null) return;
+  const made = callsOf(cap).filter((c) => calleeName(c) === 'createPhoneShares');
+  checked(id);
+  if (made.length !== 1) {
+    fail(id, `${rel(cap)} calls createPhoneShares( ${String(made.length)} time(s); once (D4)`);
+    return;
+  }
+  const decl = made[0].parent;
+  const bound = decl !== undefined && ts.isVariableDeclaration(decl) && ts.isIdentifier(decl.name) && bare(decl.initializer) === made[0] ? decl.name.text : null;
+  checked(id);
+  if (bound === null) {
+    fail(id, `${where(cap, made[0])}: createPhoneShares('s answer is not bound to one const; it is, and handed to PocketHost alone (D4)`);
+    return;
+  }
+  const arg = made[0].arguments[0] === undefined ? undefined : bare(made[0].arguments[0]);
+  const factsArg = arg !== undefined && ts.isObjectLiteralExpression(arg) ? propOf(arg, 'facts') : undefined;
+  const writesArg = arg !== undefined && ts.isObjectLiteralExpression(arg) ? propOf(arg, 'writes') : undefined;
+  checked(id);
+  if (factsArg === undefined || !ts.isIdentifier(bare(factsArg)) || bare(factsArg).text !== 'facts' || writesArg === undefined || !ts.isIdentifier(bare(writesArg)) || bare(writesArg).text !== 'pocketWrites') fail(id, `${where(cap, made[0])}: createPhoneShares( is handed ${J(arg?.getText()?.slice(0, 80))}; it is handed { facts, writes: pocketWrites }, the door's own (D4)`);
+  // The bound name appears once more, as PocketHost's phone member, and nowhere else.
+  const uses = nodesOf(cap).filter((n) => ts.isIdentifier(n) && n.text === bound && !(n.parent === decl && decl.name === n));
+  checked(id);
+  const host = nodesOf(cap).filter((n) => ts.isNewExpression(n) && n.expression.getText() === 'PocketHost');
+  const hostObj = host.length === 1 && host[0].arguments?.[0] !== undefined ? bare(host[0].arguments[0]) : undefined;
+  const phoneProp = hostObj !== undefined && ts.isObjectLiteralExpression(hostObj) ? hostObj.properties.find((p) => memberName(p) === 'phone' || (ts.isShorthandPropertyAssignment(p) && p.name.text === 'phone')) : undefined;
+  if (uses.length !== 1 || phoneProp === undefined || !inside(uses[0], phoneProp)) fail(id, `${rel(cap)} names ${bound} ${String(uses.length)} time(s) after it is made${uses.length > 0 ? ` (${uses.map((u) => where(cap, u)).join(', ')})` : ''}; once, as new PocketHost({ …, phone: ${bound} }), so the alerts, the way back, the phone's start and a held device keep the door's own facts and writes (D4, D17)`);
+  if (hostObj !== undefined && ts.isObjectLiteralExpression(hostObj)) {
+    for (const [key, want] of [['facts', 'facts'], ['writes', 'pocketWrites']]) {
+      const v = propOf(hostObj, key);
+      checked(id);
+      if (v === undefined || !ts.isIdentifier(bare(v)) || bare(v).text !== want) fail(id, `${where(cap, host[0])}: PocketHost's ${key} is ${J(v?.getText())}; it is ${want}, the door's own, beside phone (D4)`);
+    }
+  }
+  // The alerts' routes, the way back's doors and the phone's start name the door's own objects.
+  for (const c of callsOf(cap).filter((x) => calleeName(x) === 'createPocketRoutes')) {
+    checked(id);
+    if (c.arguments.length !== 1 || !ts.isIdentifier(bare(c.arguments[0])) || bare(c.arguments[0]).text !== 'facts') fail(id, `${where(cap, c)}: createPocketRoutes( is handed ${J(c.arguments.map((a) => a.getText()))}; the alerts' routes are composed over the door's own facts, so an alert never names another person's session (D4, §0.1 item 1)`);
+  }
+  for (const name of ['startWaybackDoors', 'createPocketStart']) {
+    const calls = callsOf(cap).filter((x) => calleeName(x) === name);
+    checked(id);
+    if (calls.length === 0) fail(id, `${rel(cap)} calls no ${name}( ; this rule reads that it is handed the door's own facts and writes (D4)`);
+    for (const c of calls) {
+      if (descendantsOf(c).some((n) => ts.isIdentifier(n) && (n.text === bound || n.text === 'createPhoneShares'))) fail(id, `${where(cap, c)}: ${name}( is handed ${bound}; it keeps the door's own facts and writes (D4, D17)`);
+    }
+  }
+  const wb = callsOf(cap).find((x) => calleeName(x) === 'startWaybackDoors');
+  const wbArg = wb?.arguments[0] === undefined ? undefined : bare(wb.arguments[0]);
+  if (wbArg !== undefined && ts.isObjectLiteralExpression(wbArg)) {
+    for (const [key, want] of [['facts', 'facts'], ['writes', 'pocketWrites']]) {
+      const v = propOf(wbArg, key);
+      checked(id);
+      if (v === undefined || !ts.isIdentifier(bare(v)) || bare(v).text !== want) fail(id, `${where(cap, wb)}: startWaybackDoors's ${key} is ${J(v?.getText())}; it is ${want}, the door's own (D4, §0.1 item 1)`);
+    }
+  }
+}
+
+// ---- JS11, ipc.ts names deps.phone in two places ------------------------------------------
+
+function js11HostRule() {
+  const id = 'JS11';
+  const ipc = jsFile(AR_IPC, id);
+  if (ipc === null) return;
+  const reads = nodesOf(ipc).filter((n) => ts.isPropertyAccessExpression(n) && n.name.text === 'phone' && /(?:^|\.)deps$/.test(squash(n.expression.getText())));
+  checked(id);
+  const writeDevice = methodOf(ipc, 'PocketHost', 'writeDevice');
+  const routesCall = callsOf(ipc).find((c) => calleeName(c) === 'createDeviceRoutes');
+  const routesArg = routesCall?.arguments[0] === undefined ? undefined : bare(routesCall.arguments[0]);
+  // The property may sit in a spread that adds it only when the host was handed one.
+  const sharedProp = routesArg !== undefined && ts.isObjectLiteralExpression(routesArg) ? descendantsOf(routesArg).find((p) => (ts.isPropertyAssignment(p) || ts.isShorthandPropertyAssignment(p)) && memberName(p) === 'phoneShared') : undefined;
+  const sharedZone = sharedProp === undefined ? undefined : (descendantsOf(routesArg).find((s) => ts.isSpreadAssignment(s) && inside(sharedProp, s)) ?? sharedProp);
+  checked(id);
+  if (sharedProp === undefined) fail(id, `${routesCall === undefined ? rel(ipc) : where(ipc, routesCall)}: createDeviceRoutes( is handed no phoneShared; the phone's shared facts reach the reads there (D17)`);
+  let inWrite = 0;
+  let inRoutes = 0;
+  for (const r of reads) {
+    checked(id);
+    if (sharedZone !== undefined && inside(r, sharedZone)) {
+      inRoutes += 1;
+      continue;
+    }
+    // Inside writeDevice, in the statement that answers a phone: under `if (scope === undefined)`.
+    let ok = false;
+    if (writeDevice !== null && inside(r, writeDevice)) {
+      for (let p = r.parent; p !== undefined && p !== writeDevice; p = p.parent) {
+        if (ts.isIfStatement(p) && /^scope===undefined$/.test(squash(p.expression.getText())) && inside(r, p.thenStatement)) ok = true;
+        if (ts.isCallExpression(p) && ['scopedPocketWrites'].includes(calleeName(p) ?? '')) ok = false;
+      }
+    }
+    if (ok) inWrite += 1;
+    else fail(id, `${where(ipc, r)} names deps.phone outside writeDevice's scope === undefined arm and createDeviceRoutes' phoneShared; the phone's shared facts and writes reach a phone and nothing else (D17)`);
+  }
+  checked(id);
+  if (inWrite !== 1) fail(id, `${writeDevice === null ? rel(ipc) : where(ipc, writeDevice)}: writeDevice names deps.phone ${String(inWrite)} time(s) in its scope === undefined arm; once, phoneWriteDevice(this.deps.phone?.writes ?? this.deps.writes) (D17)`);
+  if (writeDevice !== null) {
+    const scoped = descendantsOf(writeDevice).filter((n) => ts.isCallExpression(n) && calleeName(n) === 'scopedPocketWrites');
+    for (const c of scoped) {
+      checked(id);
+      if (/phone/.test(c.arguments[0]?.getText() ?? '')) fail(id, `${where(ipc, c)}: a held device's writes are scopedPocketWrites( over ${c.arguments[0]?.getText()}; they keep this.deps.writes, so a Mac held to his door never relays another person's session (D17)`);
+    }
+  }
+  // The read switch's blocked arm hands the query and the id, the id last.
+  const blocked = nodesOf(ipc).filter((n) => ts.isCallExpression(n) && squash(n.expression.getText()) === 'routes.blocked');
+  checked(id);
+  if (blocked.length !== 1 || blocked[0].arguments.length !== 2 || !ts.isIdentifier(bare(blocked[0].arguments[0])) || bare(blocked[0].arguments[0]).text !== 'query') fail(id, `${rel(ipc)}: the read switch calls routes.blocked( ${String(blocked.length)} time(s)${blocked.length === 1 ? ` with ${J(blocked[0].arguments.map((a) => a.getText()))}` : ''}; once, routes.blocked(query, <the verified id>), so the word on /v1/blocked reaches the reads (D17)`);
+}
+
+// ---- JS12, a shared row listed only after the id grammar -------------------------------------
+
+function js12GrammarRule() {
+  const id = 'JS12';
+  const ps = jsFile(JS_PHONE_SHARES, id);
+  if (ps === null) return undefined;
+  const longOwner = 'o'.repeat(128 - 'share:0123456789abcdef:'.length + 1);
+  const fitOwner = 'o'.repeat(128 - 'share:0123456789abcdef:'.length);
+  const uuidOwner = '12345678-1234-1234-1234-123456789abc';
+  const rowOf = (sessionId) => ({ id: sessionId, name: sessionId.slice(-6), agent: 'claude', status: 'idle', projectPath: 'share:0123456789abcdef', cwd: 'share:0123456789abcdef', createdAt: 1, lastActivityAt: 1, machine: { id: 'share:0123456789abcdef', label: 'mac', shared: { level: 'read', team: null } } });
+  const ids = {
+    fit: `share:0123456789abcdef:${fitOwner}`,
+    long: `share:0123456789abcdef:${longOwner}`,
+    uuid: `share:0123456789abcdef:${uuidOwner}`,
+    space: 'share:0123456789abcdef:ses owner',
+    slash: 'share:0123456789abcdef:ses/owner',
+    plain: JS_SID
+  };
+  const mod = jsPhoneShares(id, { joinSessionsForPhone: () => Object.values(ids).map(rowOf) });
+  if (mod === null) return undefined;
+  try {
+    const own = [{ id: 's1', name: 'own' }];
+    const facts = new Proxy({}, { get: (_t, k) => (k === 'sessions' ? () => own : k === 'emptyLine' ? '' : typeof k === 'string' ? () => [] : undefined) });
+    const shares = mod.createPhoneShares({ facts, writes: jsRecordingWrites([]), now: () => 1, target: () => null });
+    const listed = new Set(shares.facts.sessions().map((s) => s.id));
+    checked(id, 4);
+    if (!listed.has('s1')) fail(id, 'the phone’s shared facts drop this Mac’s own sessions; they are the door’s own plus the joins (D4)');
+    if (listed.has(ids.long)) fail(id, `a joined row whose shared id is ${String(ids.long.length)} characters is listed; only an id of 1 to 128 of [A-Za-z0-9._:-] is, the writes' and the phone's grammar (D6)`);
+    if (listed.has(ids.space) || listed.has(ids.slash)) fail(id, 'a joined row whose id holds a character outside [A-Za-z0-9._:-] is listed; it is left out (D6)');
+    if (!listed.has(ids.fit) || !listed.has(ids.uuid) || !listed.has(ids.plain)) fail(id, `a joined row of 128 characters, a UUID owner's (${String(ids.uuid.length)}) or a plain one is left out (${J([ids.fit, ids.uuid, ids.plain].filter((x) => !listed.has(x)).map((x) => x.length))}); each is listed (D6, row J13)`);
+  } catch (err) {
+    fail(id, `createPhoneShares threw when driven for the id grammar: ${err instanceof Error ? err.message : String(err)}`);
+  }
+  // Textual: the facts' sessions member filters the joins' rows through ONE function, declared once
+  // in phone-shares.ts (holding the 128) or imported from writes.ts.
+  const member = nodesOf(ps).find((n) => ts.isPropertyAssignment(n) && memberName(n) === 'sessions' && /joinSessionsForPhone\(/.test(n.initializer.getText()));
+  const filter = member === undefined ? undefined : descendantsOf(member).find((n) => ts.isCallExpression(n) && calleeName(n) === 'filter' && /joinSessionsForPhone\(/.test(n.expression.getText()));
+  const cb = filter?.arguments[0];
+  const asked = cb === undefined ? [] : descendantsOf(cb).filter((n) => ts.isCallExpression(n) && ts.isIdentifier(n.expression)).map((n) => n.expression.text);
+  checked(id);
+  if (member === undefined || filter === undefined || asked.length !== 1) {
+    fail(id, `${member === undefined ? rel(ps) : where(ps, member)}: the phone's sessions do not filter joinSessionsForPhone()'s rows through one named check (${J(asked)}); a joined row is listed only after the writes' id grammar (D6)`);
+    return undefined;
+  }
+  const name = asked[0];
+  const importedFromWrites = nodesOf(ps).some((n) => ts.isImportDeclaration(n) && /\/pocket\/writes['"]$/.test(n.moduleSpecifier.getText()) && new RegExp(`\\b${name}\\b`).test(n.importClause?.getText() ?? ''));
+  const decls = functionsNamed(ps, name);
+  checked(id);
+  if (!importedFromWrites && (decls.length !== 1 || !descendantsOf(decls[0]).some((n) => ts.isNumericLiteral(n) && Number(n.text) === 128))) fail(id, `${rel(ps)}: the rows' check ${name} is declared ${String(decls.length)} time(s)${decls.length === 1 ? ' with no 128 in it' : ''} and not imported from writes.ts; ONE function holding the grammar's 128, declared once, so the list and the writes read one grammar (D6)`);
+  if (productionSources().filter((f) => f !== ps).some((f) => functionsNamed(f, name).length > 0)) fail(id, `${name} is declared outside ${rel(ps)} too; the phone's id grammar is one function (D6)`);
+  return undefined;
+}
+
+// ---- JS13, nothing logged of what crosses ------------------------------------------------------
+
+function js13LogRule() {
+  const id = 'JS13';
+  const ps = jsFile(JS_PHONE_SHARES, id);
+  if (ps === null) return;
+  const logCalls = callsOf(ps).filter((c) => ts.isPropertyAccessExpression(c.expression) && ['info', 'warn', 'error', 'debug', 'log', 'trace'].includes(c.expression.name.text) && !/^(?:Math|JSON|Object|Promise|Number|String)$/.test(c.expression.expression.getText()));
+  checked(id);
+  for (const c of logCalls) {
+    for (const a of c.arguments) {
+      for (const n of descendantsOf(a)) {
+        if (!ts.isIdentifier(n) || !JS_LOG_WORDS.includes(n.text)) continue;
+        checked(id);
+        fail(id, `${where(ps, c)}: a log line names ${n.text}; the relay logs no session name, screen, page, text, key or sentence, at most the verb and the outcome word (D19)`);
+      }
+    }
+  }
+}
+
+// ---- JS14, the window's last line (the fix round) --------------------------------------
+
+/** The relayed reads a phone makes, and where each hands its relay: the argument count of the call. */
+const JS_RELAYED_READS = Object.freeze({ session: 2, screenNow: 2, scrollback: 3 });
+
+function js14LineRule() {
+  const id = 'JS14';
+  if (!existsSync(JS_CLIENT)) {
+    fail(id, `${rel(JS_CLIENT)} does not exist (the fix round)`);
+    return;
+  }
+  const say = (what) => fail(id, `${what}; a read of his phone never holds the line the window's list and writes need, so the window's keys never wait behind a slow answer to his phone (the fix round: the attack lens's 7,613 ms)`);
+  // (a) the room: one line stays free for the window once the phone holds its own.
+  const room = methodOf(JS_CLIENT, 'DoorLines', 'roomForPhone');
+  checked(id);
+  const roomReturns = room === null ? [] : descendantsOf(room).filter((n) => ts.isReturnStatement(n));
+  if (room === null || roomReturns.length !== 1 || squash(roomReturns[0].expression?.getText() ?? '') !== 'this.flying<=SHARE_LINES_MAX-2') say(`${room === null ? `${rel(JS_CLIENT)}'s DoorLines declares no roomForPhone` : `${where(JS_CLIENT, room)}: roomForPhone answers ${J(roomReturns.map((r) => r.expression?.getText()))}, not exactly this.flying <= SHARE_LINES_MAX - 2`}`);
+  // (b) the cut: a window request that would wait cuts one of his phone's reads.
+  const begin = methodOf(JS_CLIENT, 'DoorLines', 'begin');
+  checked(id);
+  const beginText = begin === null ? '' : squash(begin.getText());
+  if (begin === null || !beginText.includes('this.flying>SHARE_LINES_MAX') || !beginText.includes('this.phoneFlights')) say(`${begin === null ? `${rel(JS_CLIENT)}'s DoorLines declares no begin` : `${where(JS_CLIENT, begin)}: begin does not cut one of this.phoneFlights when this.flying passes SHARE_LINES_MAX`}`);
+  // (c) every request begins on the door's gate, a phone's with the way it is cut.
+  const exchangeFn = nodesOf(JS_CLIENT).find((n) => ts.isFunctionDeclaration(n) && n.name?.text === 'exchange');
+  const begins = exchangeFn === undefined ? [] : descendantsOf(exchangeFn).filter((n) => ts.isCallExpression(n) && squash(n.expression.getText()) === 'agent.doorLines.begin');
+  checked(id);
+  if (begins.length !== 1 || !ts.isConditionalExpression(bare(begins[0].arguments[0] ?? begins[0])) || squash(bare(begins[0].arguments[0]).condition.getText()) !== 'phone') say(`${exchangeFn === undefined ? `${rel(JS_CLIENT)} declares no exchange` : `${where(JS_CLIENT, exchangeFn)}: exchange( calls agent.doorLines.begin( ${String(begins.length)} time(s)${begins.length === 1 ? ` with ${J(begins[0].arguments[0]?.getText()?.slice(0, 60))}` : ''}; once, with phone ? <the cut> : null`}`);
+  // (d) the phone's read path.
+  const phoneRead = methodOf(JS_CLIENT, 'ShareClient', 'phoneRead');
+  checked(id);
+  if (phoneRead === null) {
+    say(`${rel(JS_CLIENT)}'s ShareClient declares no phoneRead`);
+  } else {
+    const calls = descendantsOf(phoneRead).filter((n) => ts.isCallExpression(n));
+    const asksRoom = calls.filter((c) => calleeName(c) === 'roomForPhone');
+    const reads = calls.filter((c) => squash(c.expression.getText()) === 'this.read');
+    const exchanges = calls.filter((c) => ts.isIdentifier(c.expression) && c.expression.text === 'exchange');
+    const firstExchange = exchanges[0];
+    if (asksRoom.length === 0 || (firstExchange !== undefined && asksRoom[0].getStart() > firstExchange.getStart())) say(`${where(JS_CLIENT, phoneRead)}: phoneRead does not ask roomForPhone( before its exchange(`);
+    if (reads.length > 0) say(`${where(JS_CLIENT, reads[0])}: phoneRead calls this.read( , the window's read path`);
+    if (exchanges.length !== 1 || bare(exchanges[0].arguments[exchanges[0].arguments.length - 1]).kind !== ts.SyntaxKind.TrueKeyword || exchanges[0].arguments.length !== 8) say(`${where(JS_CLIENT, phoneRead)}: phoneRead makes ${String(exchanges.length)} exchange( call(s)${exchanges.length === 1 ? ` whose last argument is ${J(exchanges[0].arguments[exchanges[0].arguments.length - 1]?.getText())}` : ''}; ONE, handed true last, so a window request that would wait cuts it`);
+  }
+  // (e) the three relayed reads reach phoneRead.
+  for (const name of Object.keys(JS_RELAYED_READS)) {
+    const m = methodOf(JS_CLIENT, 'ShareClient', name);
+    checked(id);
+    if (m === null || !descendantsOf(m).some((n) => ts.isCallExpression(n) && squash(n.expression.getText()) === 'this.phoneRead')) say(`${m === null ? `${rel(JS_CLIENT)}'s ShareClient declares no ${name}` : `${where(JS_CLIENT, m)}: ShareClient.${name} never reaches this.phoneRead(`}`);
+  }
+  // (f) PhoneShareClient requires the relay.
+  const iface = nodesOf(JS_CLIENT).find((n) => ts.isInterfaceDeclaration(n) && n.name.text === 'PhoneShareClient');
+  checked(id);
+  if (iface === undefined) {
+    say(`${rel(JS_CLIENT)} declares no interface PhoneShareClient`);
+  } else {
+    for (const name of Object.keys(JS_RELAYED_READS)) {
+      const member = iface.members.find((m) => ts.isMethodSignature(m) && m.name.getText() === name);
+      const last = member?.parameters[member.parameters.length - 1];
+      checked(id);
+      if (member === undefined || last === undefined || last.name.getText() !== 'relay' || last.questionToken !== undefined || squash(last.type?.getText() ?? '') !== 'ShareRelay') say(`${where(JS_CLIENT, member ?? iface)}: PhoneShareClient's ${name} does not require relay: ShareRelay last`);
+    }
+  }
+  // (g) phone-shares.ts hands the relay to every relayed read.
+  const ps = jsFile(JS_PHONE_SHARES, id);
+  if (ps === null) return;
+  const seen = new Set();
+  for (const { call, verb } of jsClientCalls(ps)) {
+    if (!(verb in JS_RELAYED_READS)) continue;
+    seen.add(verb);
+    const last = call.arguments[call.arguments.length - 1];
+    checked(id);
+    if (call.arguments.length !== JS_RELAYED_READS[verb] || last === undefined || !ts.isIdentifier(bare(last)) || bare(last).text !== 'relay') say(`${where(ps, call)}: the client's ${verb}( is handed ${String(call.arguments.length)} argument(s), the last ${J(last?.getText())}; it is handed the relay last, so it goes by the phone's read path`);
+  }
+  checked(id);
+  const unseen = Object.keys(JS_RELAYED_READS).filter((v) => !seen.has(v));
+  if (unseen.length > 0) say(`${rel(ps)} makes no client call of ${unseen.join(', ')}, so this rule read nothing for ${unseen.length === 1 ? 'it' : 'them'}`);
+}
+
+/** JS1 to JS14, each the one function that reads it. */
+const P381_RULE_RUNS = [
+  ['JS1', js1WordRule], ['JS2', js2ObjectsRule], ['JS3', js3MarkRule], ['JS4', js4JoinsRule], ['JS5', js5FreshRule],
+  ['JS6', js6UnheldRule], ['JS7', js7BoundsRule], ['JS8', js8ReadRule], ['JS9', js9NobodyRule], ['JS10', js10WiringRule],
+  ['JS11', js11HostRule], ['JS12', js12GrammarRule], ['JS13', js13LogRule], ['JS14', js14LineRule]
+];
+
+/**
+ * EACH JS RULE'S OWN SELF-TEST (build/p381/SPEC.md §8.2: "each read with the
+ * TypeScript parser, comments blanked, asked again over an in-memory copy with
+ * its rule broken (red on its own id beside an unedited control)"). Phase
+ * 380.1's shape: each plant breaks one clause through {@link OVERLAY}, the
+ * rule runs again over the broken source, and it must go red on a finding of
+ * its own; a plant whose text is not in its file exactly once is red under
+ * its rule. Beside them, each rule's CONTROL plants a comment in a file the
+ * rule reads and must stay GREEN. DS6, moved by this phase, is planted here
+ * too. ablation:p313 breaks the same clauses on disk and sets
+ * P313_NO_SELF_TEST=1 there.
+ */
+const P381_SELF_TESTS = [
+  // JS1, the word read in one place (D1 to D3)
+  { rule: 'JS1', what: 'the word folded before it is compared', file: DS_ROUTES, from: 'POCKET_SESSIONS_WITH.some((word) => word === values[0])', to: 'POCKET_SESSIONS_WITH.some((word) => word === values[0].toLowerCase())' },
+  { rule: 'JS1', what: 'the composer taught the word', file: JS_ROUTES, from: "const SESSIONS_QUERY_NAMES: readonly string[] = ['show', 'group', 'sort', 'agent', 'machine'];", to: "const SESSIONS_QUERY_NAMES: readonly string[] = ['show', 'group', 'sort', 'agent', 'machine', 'with'];" },
+  { rule: 'JS1', control: true, what: 'a comment above the word reader', file: DS_ROUTES, from: "  const values = query.getAll('with');", to: "  // a control comment\n  const values = query.getAll('with');" },
+  // JS2, the two objects (D2, D3, D4, D17)
+  { rule: 'JS2', what: 'the word answered by the phone’s object', file: DS_ROUTES, from: '      if (routes === phone && shared !== null) {', to: '      if (false) {' },
+  { rule: 'JS2', what: 'a blocked query of the word and more read as the word', file: DS_ROUTES, from: "    if ([...query.keys()].length !== 1 || sharedWordOf(query) !== 'asked') return routes.blocked();", to: "    if (sharedWordOf(query) !== 'asked' && query.get('with') !== 'shared') return routes.blocked();" },
+  { rule: 'JS2', what: 'a held device’s shared id read through the shared object', file: DS_ROUTES, from: '    routes === phone && shared !== null && sessionId !== null && isSharedSessionId(sessionId) ? shared : routes;', to: '    shared !== null && sessionId !== null && isSharedSessionId(sessionId) ? shared : routes;' },
+  { rule: 'JS2', control: true, what: 'a comment above the shared object', file: DS_ROUTES, from: '  const shared = phoneShared === undefined ? null : createPocketRoutes(phoneShared.facts);', to: '  // a control comment\n  const shared = phoneShared === undefined ? null : createPocketRoutes(phoneShared.facts);' },
+  // JS3, the echo and the mark (D3, D8)
+  { rule: 'JS3', what: 'the echo not last', file: DS_ROUTES, from: "            asked: { ...joined.asked, with: 'shared' },", to: "            asked: { with: 'shared', ...joined.asked }," },
+  { rule: 'JS3', what: 'every row of the word’s answer marked, this Mac’s own too', file: DS_ROUTES, from: "  return isSharedSessionId(row.sessionId) ? { ...row, shared: levelOf(row.sessionId) ?? 'read' } : row;", to: "  return { ...row, shared: levelOf(row.sessionId) ?? 'read' };" },
+  { rule: 'JS3', control: true, what: 'a comment in the row marker', file: DS_ROUTES, from: "  return isSharedSessionId(row.sessionId) ? { ...row, shared: levelOf(row.sessionId) ?? 'read' } : row;", to: "  // a control comment\n  return isSharedSessionId(row.sessionId) ? { ...row, shared: levelOf(row.sessionId) ?? 'read' } : row;" },
+  // JS4, joins only (D5, D10)
+  { rule: 'JS4', what: 'the phone’s relay naming the way back’s resolver', file: JS_PHONE_SHARES, from: "import { joinProjectsForPhone, joinSessionsForPhone, joinTargetForPhone, sharedSessionPartsOf } from './sessions';", to: "import { joinProjectsForPhone, joinSessionsForPhone, joinTargetForPhone, sharedSessionPartsOf, sharedTargetOf } from './sessions';\nvoid sharedTargetOf;" },
+  { rule: 'JS4', what: 'the phone’s rows reaching the way back', file: JS_SESSIONS, from: '  return joinRowsOf(new Set<string>());', to: '  return [...joinRowsOf(new Set<string>()), ...waybackSessions()];' },
+  { rule: 'JS4', control: true, what: 'a comment in joinSessionsForPhone', file: JS_SESSIONS, from: '  return joinRowsOf(new Set<string>());', to: '  // a control comment\n  return joinRowsOf(new Set<string>());' },
+  // JS5, a fresh ask right before every client call (D10, D15)
+  { rule: 'JS5', what: 'an await between the last check and the keys sent', file: JS_PHONE_SHARES, from: '      const answer = await bounded(t.client.keys(', to: '      await Promise.resolve();\n      const answer = await bounded(t.client.keys(' },
+  { rule: 'JS5', what: 'a message sent with no last check', file: JS_PHONE_SHARES, from: "      if (t.level !== 'read-write' || !still()) return { outcome: 'refused', reason: 'stopped', sentence: SHARE_WRITE_NOT_TAKEN(t.from) };\n      const answer = await bounded(t.client.say(", to: "      if (t.level !== 'read-write') return { outcome: 'refused', reason: 'stopped', sentence: SHARE_WRITE_NOT_TAKEN(t.from) };\n      const answer = await bounded(t.client.say(" },
+  { rule: 'JS5', control: true, what: 'a comment above the keys sent', file: JS_PHONE_SHARES, from: '      const answer = await bounded(t.client.keys(', to: '      // a control comment\n      const answer = await bounded(t.client.keys(' },
+  // JS6, the screen read unheld (D11)
+  { rule: 'JS6', what: 'the phone’s screen read through the window’s held poll', file: JS_PHONE_SHARES, from: 't.client.screenNow(t.ownerId, relay)', to: 't.client.screen(t.ownerId, null)' },
+  { rule: 'JS6', what: 'screenNow touching the held polls', file: JS_CLIENT, from: '  async screenNow(ownerId: string, relay: ShareRelay): Promise<PocketScreenAnswer | null> {\n    const answer = jsonOf(await this.phoneRead(`/v1/screen?id=${queryValue(ownerId)}`, relay), screenAnswerHolds);', to: '  async screenNow(ownerId: string, relay: ShareRelay): Promise<PocketScreenAnswer | null> {\n    void this.heldPolls;\n    const answer = jsonOf(await this.phoneRead(`/v1/screen?id=${queryValue(ownerId)}`, relay), screenAnswerHolds);' },
+  { rule: 'JS6', what: 'screenNow on the window’s read path', file: JS_CLIENT, from: 'jsonOf(await this.phoneRead(`/v1/screen?id=${queryValue(ownerId)}`, relay), screenAnswerHolds);', to: 'jsonOf(await this.read(`/v1/screen?id=${queryValue(ownerId)}`), screenAnswerHolds);' },
+  { rule: 'JS6', control: true, what: 'a comment in screenNow', file: JS_CLIENT, from: '  async screenNow(ownerId: string, relay: ShareRelay): Promise<PocketScreenAnswer | null> {\n    const answer = jsonOf(await this.phoneRead(`/v1/screen?id=${queryValue(ownerId)}`, relay), screenAnswerHolds);', to: '  async screenNow(ownerId: string, relay: ShareRelay): Promise<PocketScreenAnswer | null> {\n    // a control comment\n    const answer = jsonOf(await this.phoneRead(`/v1/screen?id=${queryValue(ownerId)}`, relay), screenAnswerHolds);' },
+  // JS7, the bounds (D11, D13, D14)
+  { rule: 'JS7', what: 'a write bound of 16 s, past the door’s 15', file: JS_PHONE_SHARES, from: 'export const PHONE_SHARE_WRITE_MS = 12_000;', to: 'export const PHONE_SHARE_WRITE_MS = 16_000;' },
+  { rule: 'JS7', what: 'the door’s bound spelled again', file: JS_PHONE_SHARES, from: 'export const PHONE_SHARE_GAP_MS = 250;', to: 'export const PHONE_SHARE_GAP_MS = 250;\nconst ANSWER_TIMEOUT_MS = 15_000;\nvoid ANSWER_TIMEOUT_MS;' },
+  { rule: 'JS7', control: true, what: 'a comment above the write bound', file: JS_PHONE_SHARES, from: 'export const PHONE_SHARE_WRITE_MS = 12_000;', to: '// a control comment\nexport const PHONE_SHARE_WRITE_MS = 12_000;' },
+  // JS8, at Read the relay narrows (D12, D15)
+  { rule: 'JS8', what: 'the owner’s typable passed through at Read', file: JS_PHONE_SHARES, from: '    const screen: PocketScreen = { ...answer.screen, typable: false };', to: '    const screen: PocketScreen = { ...answer.screen };' },
+  { rule: 'JS8', what: 'keys sent at Read', file: JS_PHONE_SHARES, from: "      if (t.level !== 'read-write' || !still()) return { outcome: 'refused', reason: 'stopped', sentence: SHARE_WRITE_NOT_TAKEN(t.from) };\n      const answer = await bounded(t.client.keys(", to: "      if (!still()) return { outcome: 'refused', reason: 'stopped', sentence: SHARE_WRITE_NOT_TAKEN(t.from) };\n      const answer = await bounded(t.client.keys(" },
+  { rule: 'JS8', control: true, what: 'a comment in the narrowing', file: JS_PHONE_SHARES, from: '    const screen: PocketScreen = { ...answer.screen, typable: false };', to: '    // a control comment\n    const screen: PocketScreen = { ...answer.screen, typable: false };' },
+  // JS9, the id nobody has (D16)
+  { rule: 'JS9', what: 'End relayed with the shared id', file: JS_PHONE_SHARES, from: '    end: (input) => own.end({ sessionId: isSharedSessionId(input.sessionId) ? POCKET_NO_SESSION : input.sessionId, batch: input.batch }),', to: '    end: (input) => own.end(input),' },
+  { rule: 'JS9', what: 'an unresolved id’s keys handed the shared id', file: JS_PHONE_SHARES, from: '      if (t === null) return own.keys({ sessionId: POCKET_NO_SESSION, keys: input.keys, turn: input.turn, dialog: input.dialog }, still);', to: '      if (t === null) return own.keys(input, still);' },
+  { rule: 'JS9', control: true, what: 'a comment above End', file: JS_PHONE_SHARES, from: '    end: (input) => own.end({ sessionId: isSharedSessionId(input.sessionId) ? POCKET_NO_SESSION : input.sessionId, batch: input.batch }),', to: '    // a control comment\n    end: (input) => own.end({ sessionId: isSharedSessionId(input.sessionId) ? POCKET_NO_SESSION : input.sessionId, batch: input.batch }),' },
+  // JS10, the phone's facts reach PocketHost alone (D4, D17)
+  { rule: 'JS10', what: 'the alerts composed over the phone’s facts', file: JS_CAPABILITIES, from: '  const alertRoutes = createPocketRoutes(facts);', to: '  const alertRoutes = createPocketRoutes(phoneShares.facts);' },
+  { rule: 'JS10', what: 'the way back handed the phone’s writes', file: JS_CAPABILITIES, from: '  startWaybackDoors({ facts, writes: pocketWrites });', to: '  startWaybackDoors({ facts, writes: phoneShares.writes });' },
+  { rule: 'JS10', control: true, what: 'a comment above the phone’s facts', file: JS_CAPABILITIES, from: '  const phoneShares = createPhoneShares({ facts, writes: pocketWrites });', to: '  // a control comment\n  const phoneShares = createPhoneShares({ facts, writes: pocketWrites });' },
+  // JS11, only a phone (D17)
+  { rule: 'JS11', what: 'a held device handed the phone’s writes', file: AR_IPC, from: 'scopedPocketWrites(this.deps.writes, sees)', to: 'scopedPocketWrites(this.deps.phone?.writes ?? this.deps.writes, sees)' },
+  { rule: 'JS11', what: 'the blocked arm handed no query', file: AR_IPC, from: 'return routes.blocked(query, phoneId);', to: 'return routes.blocked(phoneId);' },
+  { rule: 'JS11', control: true, what: 'a comment in writeDevice', file: AR_IPC, from: '    if (scope === undefined) return phoneWriteDevice(this.deps.phone?.writes ?? this.deps.writes);', to: '    // a control comment\n    if (scope === undefined) return phoneWriteDevice(this.deps.phone?.writes ?? this.deps.writes);' },
+  // JS12, a row the phone can name (D6)
+  { rule: 'JS12', what: 'the joins’ rows listed unchecked', file: JS_PHONE_SHARES, from: '...joinSessionsForPhone().filter((s) => isPhoneSessionId(s.id))', to: '...joinSessionsForPhone()' },
+  { rule: 'JS12', what: 'the grammar’s length widened to 129', file: JS_PHONE_SHARES, from: 'value.length > 128) return false;', to: 'value.length > 129) return false;' },
+  { rule: 'JS12', control: true, what: 'a comment in the grammar', file: JS_PHONE_SHARES, from: 'value.length > 128) return false;', to: 'value.length > 128) return false;\n  // a control comment' },
+  // JS13, nothing logged of what crosses (D19)
+  { rule: 'JS13', what: 'a log line naming the text relayed', file: JS_PHONE_SHARES, from: '  const base = deps.facts;', to: "  const base = deps.facts;\n  const relayLog = { info: (..._a: unknown[]) => undefined };\n  relayLog.info('relayed', (deps as unknown as { text: string }).text);" },
+  { rule: 'JS13', control: true, what: 'a log line naming the verb and the outcome word alone', file: JS_PHONE_SHARES, from: '  const base = deps.facts;', to: "  const base = deps.facts;\n  const relayLog = { info: (..._a: unknown[]) => undefined };\n  relayLog.info('relayed', 'say', 'done');" },
+  // JS14, the window's last line (the fix round)
+  { rule: 'JS14', what: 'his phone free to take the last line', file: JS_CLIENT, from: '    return this.flying <= SHARE_LINES_MAX - 2;', to: '    return true;' },
+  { rule: 'JS14', what: 'his phone’s read never cut for the window', file: JS_CLIENT, from: 'null, Math.min(SHARE_REQUEST_MS, left), true);', to: 'null, Math.min(SHARE_REQUEST_MS, left), false);' },
+  { rule: 'JS14', what: 'the page relayed on the window’s read path', file: JS_PHONE_SHARES, from: 't.client.session(t.ownerId, relay)', to: 't.client.session(t.ownerId)' },
+  { rule: 'JS14', control: true, what: 'a comment in roomForPhone', file: JS_CLIENT, from: '    return this.flying <= SHARE_LINES_MAX - 2;', to: '    // a control comment\n    return this.flying <= SHARE_LINES_MAX - 2;' },
+  // DS6, moved: the shared object made once beside the phone's
+  { rule: 'DS6', what: 'the shared object made a second time, per read', file: DS_ROUTES, from: '          const joined = shared.sessions(rest);', to: '          const joined = createPocketRoutes(phoneShared.facts).sessions(rest);' },
+  { rule: 'DS6', control: true, what: 'a comment above the shared object', file: DS_ROUTES, from: '  const shared = phoneShared === undefined ? null : createPocketRoutes(phoneShared.facts);', to: '  // a control comment\n  const shared = phoneShared === undefined ? null : createPocketRoutes(phoneShared.facts);' }
+];
+
+/** The rules Phase 381 moved or added, each the function that reads it, for its self-test. */
+const P381_SELF_TEST_RULES = [...JS_RULE_IDS, 'DS6'];
+
+/** What the Phase 381 self-test proved, printed above the rule table. */
+const p381SelfTestLines = [];
+
+async function p381SelfTest() {
+  if (process.env['P313_NO_SELF_TEST'] === '1') {
+    p381SelfTestLines.push('self-test skipped: P313_NO_SELF_TEST=1, which ablation:p313 sets for the read gate inside its clone');
+    return;
+  }
+  const runs = new Map([...P377_RULE_RUNS, ...P381_RULE_RUNS]);
+  const covered = new Set();
+  const controlled = new Set();
+  for (const plant of P381_SELF_TESTS) {
+    const run = runs.get(plant.rule);
+    checked(plant.rule);
+    const text = existsSync(plant.file) ? readFileSync(plant.file, 'utf8') : null;
+    const count = text === null ? 0 : text.split(plant.from).length - 1;
+    if (run === undefined || count !== 1) {
+      fail(plant.rule, `the self-test's ${plant.control === true ? 'control' : 'plant'} "${plant.what}" found its text ${String(count)} time(s) in ${rel(plant.file)}; it names it exactly once. Re-point it at the clause it reads, or ${plant.rule}'s Phase 381 self-test proves nothing (build/p381/SPEC.md §8.2)`);
+      continue;
+    }
+    const keptFailures = new Map([...failures].map(([k, v]) => [k, [...v]]));
+    const keptChecks = new Map(checks);
+    OVERLAY.set(plant.file, text.replace(plant.from, () => plant.to));
+    overlayParsed.clear();
+    let threw = null;
+    try {
+      await run();
+    } catch (err) {
+      threw = err instanceof Error ? err.message : String(err);
+    }
+    const own = failures.get(plant.rule).slice(keptFailures.get(plant.rule).length);
+    const counted = own.filter((f) => !P348_NOT_A_FINDING.test(f));
+    OVERLAY.clear();
+    overlayParsed.clear();
+    for (const [k, v] of keptFailures) failures.set(k, v);
+    for (const [k, v] of keptChecks) checks.set(k, v);
+    checked(plant.rule);
+    if (plant.control === true) {
+      controlled.add(plant.rule);
+      if (threw !== null || own.length > 0) fail(plant.rule, `the self-test's control planted ${plant.what} in ${rel(plant.file)}, which breaks no clause, and ${plant.rule} went red (${(threw ?? own[0]).slice(0, 120)}); a rule reads its clause, never the bytes around it (build/p381/SPEC.md §8.2)`);
+      else p381SelfTestLines.push(`self-test ${plant.rule}: control, ${plant.what} → green, as it must be`);
+      continue;
+    }
+    covered.add(plant.rule);
+    if (threw !== null) {
+      fail(plant.rule, `the self-test planted ${plant.what} in ${rel(plant.file)} and ${plant.rule} threw (${threw.slice(0, 120)}) rather than reading it; a rule answers a broken source with a finding (build/p381/SPEC.md §8.2)`);
+    } else if (counted.length === 0) {
+      fail(plant.rule, `the self-test planted ${plant.what} in ${rel(plant.file)} and ${plant.rule} stayed green, so it cannot see the clause it exists for (build/p381/SPEC.md §8.2)`);
+    } else {
+      p381SelfTestLines.push(`self-test ${plant.rule}: ${plant.what} → red, as it must be (${counted[0].slice(0, 90)}${counted[0].length > 90 ? '…' : ''})`);
+    }
+  }
+  for (const id of P381_SELF_TEST_RULES) {
+    if (!covered.has(id)) fail(id, `the Phase 381 self-test plants nothing under ${id}; every clause this phase moved or added is shown red on its own break (build/p381/SPEC.md §8.2)`);
+    if (!controlled.has(id)) fail(id, `the Phase 381 self-test plants no control under ${id}; every such rule is shown green beside an unedited control (build/p381/SPEC.md §8.2)`);
+  }
+}
+
+/** JS1 to JS13, then a red for any rule that checked nothing. */
+async function p381Rules() {
+  for (const [id, run] of P381_RULE_RUNS) {
+    try {
+      await run();
+    } catch (err) {
+      fail(id, `the rule could not be read: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+  for (const id of JS_RULE_IDS) if (checks.get(id) === 0 && failures.get(id).length === 0) fail(id, 'the rule checked nothing, so it proves nothing (build/p381/SPEC.md §8.2)');
+}
+
+// ---------------------------------------------------------------------------
 // The run
 // ---------------------------------------------------------------------------
 
@@ -26591,7 +27815,12 @@ const PHASES = [
   ['Sessions sharing reaches the shells too', p3801Rules, 'SL1'],
   // Then every clause this phase moved or added is shown red on its own break,
   // beside a control that stays green.
-  ['the Phase 380.1 self-test', p3801SelfTest, 'SL1']
+  ['the Phase 380.1 self-test', p3801SelfTest, 'SL1'],
+  // PHASE 381, a joined project's sessions on the joining Mac's paired phone
+  // (build/p381/SPEC.md §8.2). Its rules drive functions in memory.
+  ['a joined project on the phone', p381Rules, 'JS1'],
+  // Then each JS rule is shown red on its own clause, beside a control.
+  ['the Phase 381 self-test', p381SelfTest, 'JS1']
 ];
 
 for (const [name, run, onError] of PHASES) {
@@ -26602,7 +27831,7 @@ for (const [name, run, onError] of PHASES) {
   }
 }
 
-for (const line of [...p348SelfTestLines, ...p349SelfTestLines, ...p350SelfTestLines, ...p377SelfTestLines, ...p378SelfTestLines, ...p379SelfTestLines, ...p3782SelfTestLines, ...p380SelfTestLines, ...p3801SelfTestLines]) process.stdout.write(`  ${line}\n`);
+for (const line of [...p348SelfTestLines, ...p349SelfTestLines, ...p350SelfTestLines, ...p377SelfTestLines, ...p378SelfTestLines, ...p379SelfTestLines, ...p3782SelfTestLines, ...p380SelfTestLines, ...p3801SelfTestLines, ...p381SelfTestLines]) process.stdout.write(`  ${line}\n`);
 let red = 0;
 let total = 0;
 for (const [id, owner, title] of RULES) {

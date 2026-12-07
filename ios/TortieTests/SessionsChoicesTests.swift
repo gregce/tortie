@@ -77,9 +77,13 @@ final class SessionsChoicesTests: XCTestCase {
     /// words always, in the order show, group, sort, then the agent and the
     /// machine only when set, every value through `queryValue`.
     func testTheSessionsTargetIsSpelledOnce() {
-        XCTAssertEqual(DoorClient.sessionsTarget(.standard), "/v1/sessions?show=active&group=project&sort=recent")
+        // Phase 381 (D20): a fresh install asks the joins too, the word last.
+        XCTAssertEqual(DoorClient.sessionsTarget(.standard), "/v1/sessions?show=active&group=project&sort=recent&with=shared")
         let every = SessionsQuery(show: .ended, group: .none, sort: .oldest, agent: "claude", machine: "local")
         XCTAssertEqual(DoorClient.sessionsTarget(every), "/v1/sessions?show=ended&group=none&sort=oldest&agent=claude&machine=local")
+        var everyShared = every
+        everyShared.with = .shared
+        XCTAssertEqual(DoorClient.sessionsTarget(everyShared), "/v1/sessions?show=ended&group=none&sort=oldest&agent=claude&machine=local&with=shared")
         let machineOnly = SessionsQuery(show: .all, group: .project, sort: .name, agent: nil, machine: "studio-pro")
         XCTAssertEqual(DoorClient.sessionsTarget(machineOnly), "/v1/sessions?show=all&group=project&sort=name&machine=studio-pro")
         // An id the door would refuse is still sent as its own bytes, never
@@ -93,6 +97,8 @@ final class SessionsChoicesTests: XCTestCase {
         XCTAssertEqual(SessionsShow.allCases.map(\.rawValue), ["all", "active", "ended"])
         XCTAssertEqual(SessionsGroupBy.allCases.map(\.rawValue), ["project", "none"])
         XCTAssertEqual(SessionsSortBy.allCases.map(\.rawValue), ["recent", "name", "oldest"])
+        // Phase 381 (D1): `POCKET_SESSIONS_WITH`, a closed list of one.
+        XCTAssertEqual(SessionsWith.allCases.map(\.rawValue), ["shared"])
         XCTAssertEqual(SessionsShow.allCases.map(\.word), [Copy.showAll, Copy.showActive, Copy.ended])
         XCTAssertEqual(SessionsGroupBy.allCases.map(\.word), [Copy.groupProject, Copy.groupNone])
         XCTAssertEqual(SessionsSortBy.allCases.map(\.word), [Copy.sortRecent, Copy.sortName, Copy.sortOldest])

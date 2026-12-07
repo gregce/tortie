@@ -174,7 +174,11 @@ final class DoorVectorTests: XCTestCase {
     /// (vectors.mjs asserts that half).
     func testTargetsAreSpelledAsTheDoorReadsThem() throws {
         let byName = Dictionary(uniqueKeysWithValues: v.requests.map { ($0.name, $0) })
-        XCTAssertEqual(DoorClient.blockedTarget, byName["blocked"]?.target)
+        XCTAssertEqual(DoorClient.blockedTarget(nil), byName["blocked"]?.target)
+        // Phase 381 (D22): the read build 14 sends, as the door reads it.
+        let blockedShared = try XCTUnwrap(byName["blocked-with-shared"], "vectors.json carries no blocked-with-shared read: run node build/p316/vectors.mjs")
+        XCTAssertEqual(blockedShared.method, "GET")
+        XCTAssertEqual(DoorClient.blockedTarget(.shared), blockedShared.target)
         let session = try XCTUnwrap(byName["session"])
         XCTAssertEqual(DoorClient.sessionTarget(try XCTUnwrap(session.id)), session.target)
         let older = try XCTUnwrap(byName["turns-older"])
@@ -198,10 +202,19 @@ final class DoorVectorTests: XCTestCase {
             let query = try XCTUnwrap(Self.sessionsQuery(request.target), "\(request.name): \(request.target) is not five closed words")
             XCTAssertEqual(DoorClient.sessionsTarget(query), request.target, request.name)
         }
+        // Phase 381 (D20): the read build 14 sends carries the joins' word
+        // last, and the same words with it left out are build 13's target.
+        let shared = try XCTUnwrap(sessions.first { $0.name == "sessions-with-shared" }, "vectors.json carries no sessions-with-shared read: run node build/p316/vectors.mjs")
+        var asked = try XCTUnwrap(Self.sessionsQuery(shared.target))
+        XCTAssertEqual(asked.with, .shared)
+        XCTAssertTrue(shared.target.hasSuffix("&with=shared"), shared.target)
+        asked.with = nil
+        XCTAssertEqual(DoorClient.sessionsTarget(asked) + "&with=shared", shared.target)
     }
 
     /// The words a `/v1/sessions` target asks with, or nil when it is not
-    /// spelled as the door reads one.
+    /// spelled as the door reads one. A `with` that is not the contract's
+    /// word is not a question this phone asks (Phase 381).
     static func sessionsQuery(_ target: String) -> SessionsQuery? {
         guard let question = target.split(separator: "?", maxSplits: 1).last, target.contains("?") else { return nil }
         var values: [String: String] = [:]
@@ -213,7 +226,12 @@ final class DoorVectorTests: XCTestCase {
         guard let show = values["show"].flatMap(SessionsShow.init(rawValue:)),
               let group = values["group"].flatMap(SessionsGroupBy.init(rawValue:)),
               let sort = values["sort"].flatMap(SessionsSortBy.init(rawValue:)) else { return nil }
-        return SessionsQuery(show: show, group: group, sort: sort, agent: values["agent"], machine: values["machine"])
+        var with: SessionsWith?
+        if let word = values["with"] {
+            guard let known = SessionsWith(rawValue: word) else { return nil }
+            with = known
+        }
+        return SessionsQuery(show: show, group: group, sort: sort, agent: values["agent"], machine: values["machine"], with: with)
     }
 
     // MARK: The writes (Phase 317)
@@ -671,15 +689,49 @@ final class DoorVectorTests: XCTestCase {
     /// none predates the route and fails here by name.
     func testTheSessionsAnswersReadBackAndDraw() throws {
         let names = v.answers.keys.filter { $0.hasPrefix("sessions") }.sorted()
-        // Phase 349 adds the one drawn with Rename served (`sessions-renames`).
-        XCTAssertEqual(names, ["sessions-active-none-name", "sessions-all-project", "sessions-renames"], "vectors.json holds no /v1/sessions answer: run node build/p316/vectors.mjs")
+        // Phase 349 adds the one drawn with Rename served (`sessions-renames`),
+        // and Phase 381 the one a phone that asked for the joins is answered
+        // (`sessions-shared`).
+        XCTAssertEqual(names, ["sessions-active-none-name", "sessions-all-project", "sessions-renames", "sessions-shared"], "vectors.json holds no /v1/sessions answer: run node build/p316/vectors.mjs")
         for name in names {
             let answer = try assertRoundTrip(PocketSessionsAnswer.self, name)
             let asked = SessionsQuery(
                 show: answer.asked.show, group: answer.asked.group, sort: answer.asked.sort,
-                agent: answer.asked.agent, machine: answer.asked.machine
+                agent: answer.asked.agent, machine: answer.asked.machine, with: answer.asked.with
             )
             XCTAssertNoThrow(try SessionsDrawing(answer, asked: asked), "\(name): the shipping composer's answer is refused")
+        }
+    }
+
+    /// Clause (Phase 381, build/p381/SPEC.md D8, D9, D23): the shipping device
+    /// routes' answers to a phone that asked for the joins read back as the
+    /// door wrote them, every shared row, group and page carrying its level and
+    /// no End or Rename, this Mac's own carrying none, and the list drawn for
+    /// the question that asked the joins.
+    func testTheSharedAnswersReadBackMarked() throws {
+        let sessions = try assertRoundTrip(PocketSessionsAnswer.self, "sessions-shared")
+        XCTAssertEqual(sessions.asked.with, .shared)
+        let joined = sessions.rows.filter { $0.shared != nil }
+        XCTAssertEqual(Set(joined.compactMap(\.shared)), [.read, .readWrite], "the vectors' join is not one row at each level")
+        XCTAssertTrue(sessions.rows.contains { $0.shared == nil }, "this Mac's own sessions are gone from the joins' answer")
+        for row in joined {
+            XCTAssertEqual(row.end, .none, row.sessionId)
+            XCTAssertFalse(row.rename, row.sessionId)
+            XCTAssertNotNil(sessions.groups[row.groupIndex].shared, "\(row.sessionId)'s group is not marked")
+        }
+        let drawing = try SessionsDrawing(sessions, asked: SessionsQuery(show: .all, group: .project, sort: .recent, agent: nil, machine: nil, with: .shared))
+        XCTAssertEqual(drawing.groups.filter { $0.shared != nil }.count, 1)
+        let blocked = try assertRoundTrip(PocketBlockedAnswer.self, "blocked-shared")
+        XCTAssertTrue(blocked.rows.contains { $0.shared == .read }, "the joined session that waits is not among the rows that wait")
+        let page = try assertRoundTrip(PocketSessionAnswer.self, "session-shared")
+        XCTAssertEqual(page.session.shared, .read)
+        XCTAssertEqual(page.session.end, .none)
+        XCTAssertNil(page.session.endConfirm)
+        XCTAssertFalse(page.session.rename)
+        // An answer from before this phase carries no mark and no word.
+        for name in ["blocked", "sessions-all-project", "session-talk"] {
+            XCTAssertFalse(try answer(name).json.contains("\"shared\""), "\(name), an answer from before this phase, moved")
+            XCTAssertFalse(try answer(name).json.contains("\"with\""), "\(name), an answer from before this phase, moved")
         }
     }
 
@@ -981,7 +1033,7 @@ final class DoorVectorTests: XCTestCase {
         }
         XCTAssertGreaterThan(offered, 0, "no row offers Rename")
         XCTAssertGreaterThan(plain, 0, "every row offers Rename, the ended remote one among them")
-        let asked = SessionsQuery(show: sessions.asked.show, group: sessions.asked.group, sort: sessions.asked.sort, agent: sessions.asked.agent, machine: sessions.asked.machine)
+        let asked = SessionsQuery(show: sessions.asked.show, group: sessions.asked.group, sort: sessions.asked.sort, agent: sessions.asked.agent, machine: sessions.asked.machine, with: sessions.asked.with)
         XCTAssertNoThrow(try SessionsDrawing(sessions, asked: asked), "the shipping composer's answer with Rename served is refused")
         for name in ["blocked", "sessions-all-project", "sessions-active-none-name"] {
             let raw = try answer(name).json

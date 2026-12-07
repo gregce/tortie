@@ -188,6 +188,13 @@
  * `ScreenPageSenderTests` over the one key sender and a scripted door), and
  * `P350_SUITES` must be named in xcodebuild's own suite lines.
  *
+ * PHASE 381 (build/p381/SPEC.md §8.1, §10.2) adds no door: the word, its
+ * retry, the level's mark and End these are the phone's own (`SharedRowsTests`
+ * over a scripted door, `DoorVectorTests` reading the two new vector
+ * requests, `SessionsTests` the list's choices, `DoorFrozenTests` the
+ * build-14 set beside the four), and `P381_SUITES` must be named in
+ * xcodebuild's own suite lines.
+ *
  * THE ORDER.
  *   1. The preflight: xcodebuild, simctl, the runtime and the device type
  *      (the iPhone 16 Pro, or the one P316_DEVICE names, which that runtime
@@ -1815,6 +1822,13 @@ export const P349_SUITES = Object.freeze(['RenameTests', 'NameFieldTests', 'Rena
 export const P350_SUITES = Object.freeze(['ScreenPullTests', 'ScreenPageSenderTests', 'ScreenInputTests', 'DoorContractTests']);
 
 /**
+ * The test classes Phase 381 adds or reads (build/p381/SPEC.md §10.2), each of
+ * which must appear in xcodebuild's own suite lines, so a class that drops out
+ * of the bundle is not read as a pass.
+ */
+export const P381_SUITES = Object.freeze(['SharedRowsTests', 'DoorVectorTests', 'SessionsTests', 'DoorFrozenTests']);
+
+/**
  * What one configuration's Screen rows left (Phase 337, build/p337/SPEC.md
  * §6.4): the screen door read at least one screen read and one keys write,
  * every signature held, and xcodebuild's output holds every
@@ -3056,6 +3070,11 @@ async function doorsSelfTest() {
     check('suitesNotRun names every Phase 350 suite that never ran', J(suitesNotRun('', P350_SUITES)) === J([...P350_SUITES]) && P350_SUITES.includes('ScreenPullTests') && P350_SUITES.includes('ScreenPageSenderTests'));
     check('suitesNotRun names ScreenPullTests when only it never ran', J(suitesNotRun(P350_SUITES.filter((n) => n !== 'ScreenPullTests').map((n) => `Test Suite '${n}' passed at 2026-10-31 12:00:00.000.`).join('\n'), P350_SUITES)) === J(['ScreenPullTests']));
     check('P350_SUITES names the four classes build/p350/SPEC.md §6 item 10 moves or adds, each once', P350_SUITES.length === 4 && new Set(P350_SUITES).size === 4 && P350_SUITES.includes('ScreenInputTests') && P350_SUITES.includes('DoorContractTests'));
+    check('suitesNotRun names every Phase 381 suite that never ran', J(suitesNotRun('', P381_SUITES)) === J([...P381_SUITES]));
+    check('suitesNotRun names SharedRowsTests when only it never ran', J(suitesNotRun(P381_SUITES.filter((n) => n !== 'SharedRowsTests').map((n) => `Test Suite '${n}' passed at 2026-12-07 12:00:00.000.`).join('\n'), P381_SUITES)) === J(['SharedRowsTests']));
+    check('P381_SUITES names the four classes build/p381/SPEC.md §10.2 lists, each once', P381_SUITES.length === 4 && new Set(P381_SUITES).size === 4 && P381_SUITES.includes('SharedRowsTests') && P381_SUITES.includes('DoorFrozenTests'));
+    // The run asks xcodebuild's own lines for P381_SUITES, read in this file's own text, so the list cannot drop out of the run unseen.
+    check('the run requires P381_SUITES among the suites it reads', /\.\.\.P350_SUITES, \.\.\.P381_SUITES\]\)\]\);/.test(readFileSync(fileURLToPath(import.meta.url), 'utf8').replace(/check\('the run requires P381_SUITES[^\n]*\n/, '')));
   } catch (err) {
     check('the self-test ran', false, String(err?.stack ?? err));
   } finally {
@@ -3338,7 +3357,7 @@ async function main() {
               })
             );
             // Phase 317: every class it adds or changes must have run.
-            const notRun = suitesNotRun(`${run.stdout}${run.stderr}`, [...new Set([...P317_SUITES, ...P318_SUITES, ...P337_SUITES, ...P3371_SUITES, ...P3373_SUITES, ...P33311_SUITES, ...P3333_SUITES, ...P345_SUITES, ...P346_SUITES, ...P348_SUITES, ...P349_SUITES, ...P350_SUITES])]);
+            const notRun = suitesNotRun(`${run.stdout}${run.stderr}`, [...new Set([...P317_SUITES, ...P318_SUITES, ...P337_SUITES, ...P3371_SUITES, ...P3373_SUITES, ...P33311_SUITES, ...P3333_SUITES, ...P345_SUITES, ...P346_SUITES, ...P348_SUITES, ...P349_SUITES, ...P350_SUITES, ...P381_SUITES])]);
             if (notRun.length > 0) say(`${c.name}: xcodebuild names no run of ${notRun.join(', ')}, so those rows were not run`);
             // Phase 333.11: every frozen row, graded against the sealed sets.
             const frozen = frozenRowProblems(`${run.stdout}${run.stderr}`, frozenPre.sets, new Set(frozenPre.proof), frozenToday, c.name);

@@ -901,6 +901,22 @@ enum Copy {
     /// Phone: the door refused the rename before acting (a 404), or the app left before its bytes were handed
     static let renameNotTaken = "Your Mac did not rename it. Nothing was changed."
 
+    // Another Mac's session, in a project this Mac joined (Phase 381,
+    // build/p381/SPEC.md D24): the chip after that Mac's badge, and the
+    // Terminal's one line where its owner allowed reading alone.
+
+    /// Mac: src/renderer/sharing/sharing-copy.ts ⟦read: 'read',⟧
+    static let sharedRead = "read"
+
+    /// Mac: src/renderer/sharing/sharing-copy.ts ⟦'read and write'⟧
+    static let sharedReadWrite = "read and write"
+
+    /// Mac: src/renderer/sharing/sharing-copy.ts ⟦export const stripReadOnly = (from: string): string => `Read only. ${from} has not let this Mac write.`;⟧
+    static let sharedReadOnlyLead = "Read only. "
+
+    /// Mac: src/renderer/sharing/sharing-copy.ts ⟦export const stripReadOnly = (from: string): string => `Read only. ${from} has not let this Mac write.`;⟧
+    static let sharedReadOnlyTail = " has not let this Mac write."
+
     // MARK: - Composed lines. No literal below this point.
 
     /// `Needs your input (3)`, as ⌘J draws it.
@@ -1028,5 +1044,12 @@ enum Copy {
     /// `Not ended. <the reason, in its owner's words>`.
     static func notEnded(_ reason: String) -> String {
         notEndedLead + reason
+    }
+
+    /// `Read only. <From> has not let this Mac write.`: the Terminal's line on
+    /// another Mac's session its owner allowed reading alone (Phase 381, D24),
+    /// the Mac's `stripReadOnly`. `from` is that Mac's name, as its badge says.
+    static func sharedReadOnly(_ from: String) -> String {
+        sharedReadOnlyLead + from + sharedReadOnlyTail
     }
 }

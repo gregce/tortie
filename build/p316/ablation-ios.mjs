@@ -313,6 +313,18 @@
  * hostile door's page arms, one sending a POST and the refused one read as
  * drawn. `ai7` was re-worded, not re-anchored: Meta-x is a 38th name now.
  *
+ * PHASE 381 (build/p381/SPEC.md §8.5) ADDED TWELVE, one or more per clause of
+ * rule (bf), THE JOINS ON THE PHONE: `bf1a` and `bf1b` (a second word for the
+ * joins, the word written bare), `bf2a` and `bf2b` (a blocked read that does
+ * not ask for the joins, the word appended with `&`), `bf3a` and `bf3b` (a
+ * refusal remembered, the word dropped after any failure), `bf4a` (a level
+ * read behind `try?`), `bf5a` and `bf5b` (End these' circle on a shared row,
+ * the confirmation counting one), `bf6a` and `bf6b` (the chip in a colour of
+ * its own, the read-only line composed in another order) and `bf7a` (an alert
+ * id that takes a colon). `s8`, `s11` and `s12` moved to build 14. The (aa)
+ * arms over `sessionsTarget` apply unchanged, the sixth piece sitting after
+ * the five they edit.
+ *
  * THE DELTA RULE. The base is run first. An arm passes only when its own rule
  * was GREEN at the base and is RED with the plant, so a rule that was already
  * red proves nothing and says so. An arm whose anchor is gone from the tree
@@ -345,6 +357,7 @@
  *   P316_ONLY=bb1a,bb2a,bb3a,bb4a,bb5a,bb6a,bb7a,bb8a,bb9a,bb10a node build/p316/ablation-ios.mjs   some of Phase 346's
  *   P316_ONLY=bd1a,bd5a,bd9a,ab50,ad40,ay40,az60,ba20,t60,v62,bb4c node build/p316/ablation-ios.mjs   some of Phase 349's
  *   P316_ONLY=be1a,be1b,be2a,be3a,be3b,be4a,be4b,be4c,be5a,be5b,be5c,be6a,be7a,ai60,ai61,az70,az71,t70,t71 node build/p316/ablation-ios.mjs   Phase 350's nineteen
+ *   P316_ONLY=bf1a,bf1b,bf2a,bf2b,bf3a,bf3b,bf4a,bf5a,bf5b,bf6a,bf6b,bf7a,s8,s11,s12 node build/p316/ablation-ios.mjs   Phase 381's twelve and the three it moved
  *   P316_SCRATCH=/private/var/tmp/<dir> node build/p316/ablation-ios.mjs   the clone under that directory
  */
 
@@ -1506,8 +1519,8 @@ const ARMS = [
     rule: 's',
     what: 'Release a build ahead of Debug',
     file: () => PBX,
-    // Re-pointed by Phase 349: the build is 13 (rule s).
-    edit: (src) => src.replace(/(316A00000000000000000073 \/\* Release \*\/ = \{[\s\S]*?)CURRENT_PROJECT_VERSION = 13;/, '$1CURRENT_PROJECT_VERSION = 14;')
+    // Re-pointed by Phase 381: the build is 14 (rule s).
+    edit: (src) => src.replace(/(316A00000000000000000073 \/\* Release \*\/ = \{[\s\S]*?)CURRENT_PROJECT_VERSION = 14;/, '$1CURRENT_PROJECT_VERSION = 15;')
   },
   {
     id: 's9',
@@ -1855,9 +1868,9 @@ const ARMS = [
   {
     id: 's11',
     rule: 's',
-    what: "the app's Release left at build 12, 348's and the one archived, which App Store Connect refuses as a duplicate (re-pointed by Phase 349)",
+    what: "the app's Release left at build 13, 349's and the one archived, which App Store Connect refuses as a duplicate (re-pointed by Phase 381)",
     file: () => PBX,
-    edit: (src) => src.replace(/(316A00000000000000000073 \/\* Release \*\/ = \{[\s\S]*?)CURRENT_PROJECT_VERSION = 13;/, '$1CURRENT_PROJECT_VERSION = 12;')
+    edit: (src) => src.replace(/(316A00000000000000000073 \/\* Release \*\/ = \{[\s\S]*?)CURRENT_PROJECT_VERSION = 14;/, '$1CURRENT_PROJECT_VERSION = 13;')
   },
   {
     id: 'x10',
@@ -3730,9 +3743,9 @@ const ARMS = [
   {
     id: 's12',
     rule: 's',
-    what: 'the build left at 12 in one configuration (Debug), 348’s and the one archived (re-pointed by Phase 349)',
+    what: 'the build left at 13 in one configuration (Debug), 349’s and the one archived (re-pointed by Phase 381)',
     file: () => PBX,
-    edit: (src) => src.replace('CURRENT_PROJECT_VERSION = 13;', 'CURRENT_PROJECT_VERSION = 12;')
+    edit: (src) => src.replace('CURRENT_PROJECT_VERSION = 14;', 'CURRENT_PROJECT_VERSION = 13;')
   },
   {
     id: 'v32',
@@ -6193,6 +6206,94 @@ const ARMS = [
     what: 'the refused pages arm read as a picture drawn',
     file: () => 'build/p316/hostile-door.mjs',
     edit: (src) => src.replace(/('pages-not-boolean': \{[^\n]*?)ends: 'sentence', (pagesFlag: 'not-boolean',)/, "$1ends: 'drawn', $2")
+  },
+  // ---------------------------------------------------------------------------
+  // PHASE 381 (build/p381/SPEC.md §8.5): (bf), the joins on the phone, one
+  // plant per clause, each red on (bf).
+  // ---------------------------------------------------------------------------
+  {
+    id: 'bf1a',
+    rule: 'bf',
+    what: 'a second word for the joins',
+    file: () => `${APP}/Screens/SessionsChoices.swift`,
+    edit: (src) => src.replace('enum SessionsWith: String, CaseIterable, Sendable, Codable {\n    case shared\n}', 'enum SessionsWith: String, CaseIterable, Sendable, Codable {\n    case shared\n    case all\n}')
+  },
+  {
+    id: 'bf1b',
+    rule: 'bf',
+    what: 'the word written into the sessions target bare, not through queryValue',
+    file: () => DOOR_CLIENT_SWIFT,
+    edit: (src) => src.replace('if let with = query.with { target += "&with=\\(queryValue(with.rawValue))" }', 'if let with = query.with { target += "&with=\\(with.rawValue)" }')
+  },
+  {
+    id: 'bf2a',
+    rule: 'bf',
+    what: 'a blocked read that does not ask for the joins',
+    file: () => DOOR_CLIENT_SWIFT,
+    edit: (src) => src.replace('target: Self.blockedTarget(.shared), door: door)', 'target: Self.blockedTarget(nil), door: door)')
+  },
+  {
+    id: 'bf2b',
+    rule: 'bf',
+    what: 'the blocked target appending the word with &, a target with no ?',
+    file: () => DOOR_CLIENT_SWIFT,
+    edit: (src) => src.replace('if let with { target += "?with=\\(queryValue(with.rawValue))" }', 'if let with { target += "&with=\\(queryValue(with.rawValue))" }')
+  },
+  {
+    id: 'bf3a',
+    rule: 'bf',
+    what: 'the Sessions model remembering that a Mac refused the word',
+    file: () => SESSIONS_SCREEN,
+    edit: (src) => src.replace('final class SessionsModel: EndBatchList {\n', 'final class SessionsModel: EndBatchList {\n    private var joinsRefused = false\n')
+  },
+  {
+    id: 'bf3b',
+    rule: 'bf',
+    what: 'the word dropped after any failure, not only a refusal',
+    file: () => SESSIONS_SCREEN,
+    edit: (src) => src.replace('            plain.with = nil\n            return plain\n        case .draw:\n            return nil\n', '            plain.with = nil\n            return plain\n        case .draw:\n            var plain = query\n            plain.with = nil\n            return plain\n')
+  },
+  {
+    id: 'bf4a',
+    rule: 'bf',
+    what: 'a level read behind try?, an unknown word read as this Mac\'s own row',
+    file: () => CONTRACT_SWIFT,
+    edit: (src) => src.replace('shared = try c.decodeIfPresent(SharedLevel.self, forKey: .shared)', 'shared = try? c.decodeIfPresent(SharedLevel.self, forKey: .shared)')
+  },
+  {
+    id: 'bf5a',
+    rule: 'bf',
+    what: 'End these\' circle drawn on another Mac\'s session',
+    file: () => `${APP}/Screens/ListScreen.swift`,
+    edit: (src) => src.replace('if let batch, batch.showsMarks, row.shared == nil {', 'if let batch, batch.showsMarks {')
+  },
+  {
+    id: 'bf5b',
+    rule: 'bf',
+    what: 'the batch confirmation counting another Mac\'s session',
+    file: () => `${APP}/Screens/EndBatch.swift`,
+    edit: (src) => src.replace('        let rows = rows.filter { $0.shared == nil }\n', '')
+  },
+  {
+    id: 'bf6a',
+    rule: 'bf',
+    what: 'the level chip in a colour of its own',
+    file: () => `${APP}/Screens/Pieces.swift`,
+    edit: (src) => src.replace('        Text(verbatim: Self.word(level))\n            .font(Face.badge.font)\n            .foregroundStyle(Tokens.textSecondary)', '        Text(verbatim: Self.word(level))\n            .font(Face.badge.font)\n            .foregroundStyle(Color.gray)')
+  },
+  {
+    id: 'bf6b',
+    rule: 'bf',
+    what: 'the read-only line composed with the From after the tail',
+    file: () => `${APP}/Style/Copy.swift`,
+    edit: (src) => src.replace('sharedReadOnlyLead + from + sharedReadOnlyTail', 'sharedReadOnlyLead + sharedReadOnlyTail + from')
+  },
+  {
+    id: 'bf7a',
+    rule: 'bf',
+    what: 'an alert id that takes a colon, so an alert could name another Mac\'s session',
+    file: () => `${APP}/Alerts/Alerts.swift`,
+    edit: (src) => src.replace('                || byte == UInt8(ascii: "-")\n', '                || byte == UInt8(ascii: "-")\n                || byte == UInt8(ascii: ":")\n')
   }
 ];
 

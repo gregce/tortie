@@ -293,6 +293,36 @@ struct MachineBadge: View {
     }
 }
 
+/// The level another Mac allowed this one on a project it joined (Phase 381,
+/// build/p381/SPEC.md D24): the Mac's own chip word (`read`, `read and
+/// write`), drawn after that Mac's badge and styled as the badge, in the
+/// muted text colour so the two never read as one name. `Tokens` only.
+struct SharedChip: View {
+    let level: SharedLevel
+
+    /// The chip's word, the Mac's `LEVEL_CHIP`.
+    static func word(_ level: SharedLevel) -> String {
+        switch level {
+        case .read: Copy.sharedRead
+        case .readWrite: Copy.sharedReadWrite
+        }
+    }
+
+    var body: some View {
+        Text(verbatim: Self.word(level))
+            .font(Face.badge.font)
+            .foregroundStyle(Tokens.textSecondary)
+            .lineLimit(1)
+            .padding(.horizontal, Frame.badgePadding)
+            .frame(height: Face.badge.lineHeight)
+            .overlay(
+                RoundedRectangle(cornerRadius: Frame.badgeRadius, style: .continuous)
+                    .strokeBorder(Tokens.border, lineWidth: Frame.hairline)
+            )
+            .fixedSize()
+    }
+}
+
 /// A hairline between rows, below a header, above a foot.
 struct Hairline: View {
     var body: some View {

@@ -1,0 +1,49 @@
+// Phase 381's one target shape (build/p381/SPEC.md D22, §8.7): a builder
+// whose first string holds no query and whose ONE `if let` piece begins `?`
+// sends that piece's names sometimes. Beside it, every other place a `?`
+// piece could sit, each refused: after a target that already has a `?`,
+// followed by a `&` piece (which would then be sent with no `?`), beside a
+// second `?` piece, and as the second of two pieces. Each line the reader
+// must refuse ends `// unread`.
+enum With: String, CaseIterable, Sendable, Codable {
+    case shared
+}
+
+final class DoorClient {
+    static func blockedTarget(_ with: With?) -> String {
+        var target = "/v1/blocked"
+        if let with { target += "?with=\(queryValue(with.rawValue))" }
+        return target
+    }
+
+    static func twiceAskedTarget(_ id: String, with: With?) -> String {
+        var target = "/v1/b?a=\(queryValue(id))"
+        if let with { target += "?with=\(queryValue(with.rawValue))" } // unread
+        return target
+    }
+
+    static func thenAndTarget(_ with: With?, more: String?) -> String {
+        var target = "/v1/c"
+        if let with { target += "?with=\(queryValue(with.rawValue))" } // unread
+        if let more { target += "&more=\(queryValue(more))" } // unread
+        return target
+    }
+
+    static func twoQuestionsTarget(_ with: With?, more: String?) -> String {
+        var target = "/v1/d"
+        if let with { target += "?with=\(queryValue(with.rawValue))" } // unread
+        if let more { target += "?more=\(queryValue(more))" } // unread
+        return target
+    }
+
+    static func secondPieceTarget(_ more: String?, with: With?) -> String {
+        var target = "/v1/e"
+        if let more { target += "&more=\(queryValue(more))" } // unread
+        if let with { target += "?with=\(queryValue(with.rawValue))" } // unread
+        return target
+    }
+
+    static func queryValue(_ value: String) -> String {
+        value
+    }
+}

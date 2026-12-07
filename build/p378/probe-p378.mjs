@@ -256,6 +256,65 @@
  *   DG   (moved) as before, the every-agent-and-shell client having read the
  *        P1 shell beside every agent at HEAD
  *
+ * PHASE 381 (build/p381/SPEC.md §10.1): A PROJECT HIS MAC JOINED, ON THE PHONE
+ * PAIRED WITH HIS MAC. The run gains a FOURTH parent, `P381_PARENT_CHECKOUT` (a
+ * BUILT ada77a9a, 0.123.0; exit 2 without it when a J arm but J0 is asked, and
+ * refused when it names HEAD, another parent, or holds phone-shares.ts), and a
+ * FIFTH copy whose OWN door is on:
+ *
+ *   JOINERP `<run>/joinerphone-profile`, socket `gmux-p378p…`, its door published
+ *           through ITS OWN Tailscale stand-in (public 10000 on its own
+ *           forwarder, `p381-joinerphone.tail00000.ts.net`), its own DNS
+ *           stand-in, and its own relay to his door from 198.51.100.60; a SECOND
+ *           build/p316/node-phone.mjs phone (unedited) pairs with it.
+ *
+ *   THE LAUNCHES: inside HEAD's owner launch, after Phase 378's joiner (which
+ *   now runs only when one of its arms is asked) and before DG's setup, his door
+ *   makes a fresh every-agent-and-shell link of P1 through his window's bridge;
+ *   JOINERP at 0.123.0 joins it, turns its door on (one Allow, pressed through
+ *   its window), pairs the phone and makes one shell of its own in `<run>/jp-own`;
+ *   then JOINERP at HEAD on the same profile, its LAST launch, naming its socket.
+ *
+ *   J0   build/p381/joiner-phone-at.mts at HEAD, run by this file's own node
+ *        through the pinned tsx (no Electron): its `same` bucket deep-equal to
+ *        build/p381/fixtures/parent-joiner-phone.json's, its stderr `same:` line
+ *        7f242f3e…6054
+ *   JP   0.123.0 as the joining Mac: its phone's every plain read 200 with no
+ *        shared row, no `shared` mark and no `with`; `with=shared` 404 on
+ *        sessions and the plain list on blocked; a joined id's session and
+ *        screen 404 (recorded for J13 and JL)
+ *   J13  HEAD over that profile: confirmed and listening with no press, every
+ *        plain read the parent's but the named clock fields
+ *   JL   the word: P1's fourteen agent sessions and its shell, each once, every
+ *        row and its group `shared: read` as the last key, the group `p1` under
+ *        the owner's From, no End or Rename, `asked.with` last; the joining
+ *        Mac's own rows and groups JP's; blocked with the word holds them all
+ *   JR   each joined row's Terminal: every drawn row the owner's own
+ *        `capture-pane -p`, nothing typable, pasteable or pageable at Read; 20
+ *        keys answered `stopped` with the client's own sentence, 0 write routes
+ *        at his door (his request counter) and 0 bytes at the key recorder
+ *   JNW  (the spec's JN, which is Join here) the joining Mac's window shows two
+ *        joined sessions one after the other while the phone reads the P1
+ *        shell's Terminal through the relay without a stop: each of 2 x 10 lines
+ *        written into the owner's pane (as output, never typing) reaches the
+ *        window within the PARENT's slowest plus 250 ms, the parent's window
+ *        timed the same way in JP
+ *   JE   End, Remove and Rename on a joined row: the bytes an id nobody has
+ *        answers, nothing in any stand-in's log, no write route at his door, his
+ *        sessions as they were
+ *   JW   his raise (`proposeRaise`, `confirmRaise`); the phone's keys and a
+ *        bracketed paste once in one renamed agent's own log and no other, say
+ *        once at Claude Code's and Codex's stand-ins, choose once on Claude
+ *        Code's question, the shell a key and a paste on its input line and no
+ *        reply offered; lowered to Read again after
+ *   JX   his door off (rows still listed, the Terminal answered under 15 s and
+ *        never 404, a write answered with the client's own sentence), on again;
+ *        the joining Mac's tab closed, then Leave: no joined row, a Terminal 404,
+ *        a write the unknown id's bytes
+ *   JO   NOT DRIVEN, said so in the report and never a pass: an Orchestrator
+ *        share needs a hub served over git, which probe:p379 sets up and this
+ *        file does not; the vitest row J15 holds it
+ *
  * WHAT IT NEVER PRINTS. The link, its secret, its keys, and the joining Mac's
  * label (which the joining copy chooses, and may be a computer's name): every
  * reading carries a sha256 or a boolean in their place.
@@ -275,14 +334,17 @@
  * HOW LONG. 135 to 404 s before Phase 380 (the 378 integrator's runs). Phase
  * 380's arms add four launches and fifteen sessions; 203 to 236 s measured with
  * them. Phase 380.1 adds five launches and a session; the spec budgets 6 to 10
- * minutes; not yet measured with them.
+ * minutes; not yet measured with them. Phase 381 adds two launches of JOINERP
+ * and J0's recorder (under a second at a load of 5); the spec budgets about 10
+ * minutes more; not yet measured.
  *
  * VERIFIERS ONLY: it starts Electrons. Take the orchestrator's lock.
  *
  *   npm run build && P378_PARENT_CHECKOUT=<a BUILT aef94984> P380_PARENT_CHECKOUT=<a BUILT 0f6df6bc> \
- *     P3801_PARENT_CHECKOUT=<a BUILT 3fed991f> npm run -s probe:p378
+ *     P3801_PARENT_CHECKOUT=<a BUILT 3fed991f> P381_PARENT_CHECKOUT=<a BUILT ada77a9a> npm run -s probe:p378
  *   P378_ARMS=SH,LK,…   the arms to run (default all; PA, H0 and RUN are always read; E0 is run when S0, E1 or DG
- *                       is, S0 when E1 or DS is)
+ *                       is, S0 when E1 or DS is, JP when any J arm but J0 is; Phase 378's joiner only when one of
+ *                       SH, LK, JN, RD, R0, LV, LW, J2, CX, RM, PH or SEC is)
  *   P378_KEEP=1         keep the scratch world for a re-derivation
  *   P380_PARENTS_ONLY=1 development only: PA, E0 and (with P3801_PARENT_CHECKOUT) S0 at the parents, no HEAD
  *                       launch and no HEAD build asked
@@ -290,8 +352,11 @@
  *   P378_OUT_DIR=<dir>  where the report goes (default out/p378)
  *   node build/p378/probe-p378.mjs --grader-self-test   every grader on build/p378/fixtures/graders.json (made-up readings)
  *                                                      and build/p378/fixtures/review.json (the fourth app run's
- *                                                      own readings, with the probe review's cases); starts nothing
- *   node build/p378/probe-p378.mjs --list-graders       every arm and its clauses; starts nothing
+ *                                                      own readings, with the probe review's cases), and Phase 381's
+ *                                                      build/p378/fixtures/graders-p381.json (made-up readings of the
+ *                                                      J arms) and build/p381/fixtures/parent-joiner-phone.json's
+ *                                                      sha256; starts nothing
+ *   node build/p378/probe-p378.mjs --list-graders       every arm and its clauses, and JO's reason; starts nothing
  *   node build/p378/probe-p378.mjs --preflight          the parents, out/, the stand-ins and the anchors; starts nothing
  *
  * Exit 0 when every arm passed, 1 when one failed, 2 when it could not run or
@@ -430,6 +495,136 @@ export const agentKey = (id, folder = 'p1') => (folder === 'p1' ? `agent:${id}` 
 /** In each agent's own log: one key and one paste, the key a token no other agent is sent. */
 export const matrixKeyOf = (i) => `z${'abcdefghijklmnopqrstuvwxyz'[Math.floor(i / 26) % 26]}${'abcdefghijklmnopqrstuvwxyz'[i % 26]}`;
 export const matrixPasteOf = (id) => `p380 paste ${id}`;
+
+// ---------------------------------------------------------------------------
+// PHASE 381 (build/p381/SPEC.md §10.1): the joining Mac's own phone. Spelled
+// here from the spec, never imported from the app.
+// ---------------------------------------------------------------------------
+
+/** The fourth parent (SPEC: ada77a9a, 0.123.0 as tagged): JP and JNW's reference need it. */
+export const P381_SNAPSHOT = 'ada77a9a';
+/** The fifth copy's PROXY v2 source (its relay to his door), its public name, and the phone's label. */
+export const JOINERP_SOURCE = '198.51.100.60';
+export const JOINERP_NAME = 'p381-joinerphone.tail00000.ts.net';
+export const LABEL_JPHONE = 'p381 phone';
+/** D1: the one word a phone asks for the joins with, and its one value. */
+export const WITH_WORD = 'with';
+export const WITH_SHARED = 'shared';
+/** The joiner's own shell, in a folder of its own, so its phone lists one session of this Mac's own. */
+export const JP_OWN_NAME = 'p381-own';
+/**
+ * The reads a build 13 phone makes of the joining Mac (every Show of the default, Group None, an agent filter, the
+ * Machine filter on this Mac, blocked), the same at the parent and at HEAD; the word is read apart (JP's `word`,
+ * JL's `word`).
+ */
+export const J_PLAIN_TARGETS = Object.freeze([
+  ['blocked', '/v1/blocked'],
+  ['sessions', '/v1/sessions'],
+  ['sessions active', '/v1/sessions?show=active&group=project&sort=recent'],
+  ['sessions ended', '/v1/sessions?show=ended&group=project&sort=recent'],
+  ['sessions all', '/v1/sessions?show=all&group=project&sort=recent'],
+  ['sessions all none', '/v1/sessions?show=all&group=none&sort=name'],
+  ['sessions agent=claude', '/v1/sessions?show=all&group=project&sort=recent&agent=claude'],
+  ['sessions machine=local', '/v1/sessions?show=all&group=project&sort=recent&machine=local']
+]);
+export const J_PLAIN_KEYS = Object.freeze(J_PLAIN_TARGETS.map(([k]) => k));
+/** D20: build 14's target is build 13's with `&with=shared` appended after `machine`; D22's blocked target. */
+export const J_WORD_TARGETS = Object.freeze([
+  ['sessions all', `/v1/sessions?show=all&group=project&sort=recent&${WITH_WORD}=${WITH_SHARED}`],
+  ['sessions active', `/v1/sessions?show=active&group=project&sort=recent&${WITH_WORD}=${WITH_SHARED}`],
+  ['blocked', `/v1/blocked?${WITH_WORD}=${WITH_SHARED}`]
+]);
+/** D13: the door's own bound (`ANSWER_TIMEOUT_MS`, src/main/pocket/door/limits.ts), spelled here; a relayed read answers before it. */
+export const DOOR_ANSWER_MS = 15_000;
+/** JNW: how many changes of each window pane are timed, and the slack over the parent's slowest (§10.1 JN). */
+export const WINDOW_CHANGES = 10;
+export const WINDOW_SLACK_MS = 250;
+/**
+ * JNW: D11's hold of the phone's own screen poll (`PHONE_SHARE_HOLD_MS`, src/main/sharing/phone-shares.ts), spelled
+ * here. The phone reads a session whose screen does not move, so after its first answer every poll is held this long
+ * and answered `unchanged`: the drive sees about one answer per hold, never many. The integrator's first run read 3
+ * answers over the drive where the probe builder had asked for 5 or more.
+ */
+export const PHONE_HOLD_MS = 10_000;
+/** J0's record (§2.2): the stable form's `same` bucket sha256 and count, and the fixture's own sha256. */
+export const J0_SAME_SHA = '7f242f3e8eab94b0512a1728325a2535effcf606bcbab72be735056c25696054';
+export const J0_SAME_COUNT = 230;
+export const J0_FIXTURE_SHA = '293601e6fa8486d1a0600154d07764baae496d064445e73d2e8a4448bf3091e3';
+/** §5: the Terminal's line at Read, the client's two sentences for a write its owner did not take or answer (D15, D18). */
+export const SHARE_WRITE_NOT_TAKEN_TAIL = ' did not take it. Nothing was done.';
+export const SHARE_WRITE_NO_ANSWER_TAIL = ' did not answer. It may not have been done.';
+/** A row or group the shared mark reads on: the key `shared`, LAST, one of the two words (D8). */
+export const SHARED_LEVELS = Object.freeze(['read', 'read-write']);
+export const lastKeyIs = (o, key, value) => o !== null && typeof o === 'object' && Object.keys(o).at(-1) === key && o[key] === value;
+/** Whether an answer body holds a shared id, or a `shared` mark or a `with` echo at any depth. */
+export function holdsShared(body) {
+  let o = null;
+  try {
+    o = JSON.parse(body);
+  } catch {
+    return null;
+  }
+  let found = false;
+  const walk = (v) => {
+    if (found) return;
+    if (Array.isArray(v)) v.forEach(walk);
+    else if (v !== null && typeof v === 'object') {
+      if (Object.prototype.hasOwnProperty.call(v, 'shared') || (typeof v.sessionId === 'string' && v.sessionId.startsWith('share:'))) found = true;
+      if (v.asked !== undefined && v.asked !== null && Object.prototype.hasOwnProperty.call(v.asked, WITH_WORD)) found = true;
+      Object.values(v).forEach(walk);
+    }
+  };
+  walk(o);
+  return found;
+}
+/**
+ * The part of a sessions answer that is this Mac's own (JL): its rows not shared, each naming its group by the group's
+ * own id rather than an index (an index moves when a shared group is added before it), in `sessionId` order, and its
+ * groups not shared, every clock field gone. Null when the body is no sessions answer.
+ */
+export function ownPartOf(body) {
+  let o = null;
+  try {
+    o = JSON.parse(body);
+  } catch {
+    return null;
+  }
+  if (o === null || !Array.isArray(o.rows) || !Array.isArray(o.groups)) return null;
+  const rows = o.rows
+    .filter((r) => !(typeof r?.sessionId === 'string' && r.sessionId.startsWith('share:')))
+    .map((r) => ({ ...r, group: o.groups[r.group]?.id ?? null }))
+    .sort((x, y) => (x.sessionId < y.sessionId ? -1 : x.sessionId > y.sessionId ? 1 : 0));
+  const sharedGroups = new Set(o.rows.filter((r) => typeof r?.sessionId === 'string' && r.sessionId.startsWith('share:')).map((r) => r.group));
+  const groups = o.groups.filter((_g, i) => !sharedGroups.has(i));
+  return J(withoutClock({ rows, groups }));
+}
+/** A sessions answer's shared rows, each with its group: `[{ row, group }]`, or null. */
+export function sharedRowsIn(body) {
+  let o = null;
+  try {
+    o = JSON.parse(body);
+  } catch {
+    return null;
+  }
+  if (o === null || !Array.isArray(o.rows) || !Array.isArray(o.groups)) return null;
+  return o.rows.filter((r) => typeof r?.sessionId === 'string' && r.sessionId.startsWith('share:')).map((row) => ({ row, group: o.groups[row.group] ?? null }));
+}
+/** A blocked answer's shared rows, from `rows` and `others`: `[row]`, or null. */
+export function sharedBlockedIn(body) {
+  let o = null;
+  try {
+    o = JSON.parse(body);
+  } catch {
+    return null;
+  }
+  if (o === null || !Array.isArray(o.rows) || !Array.isArray(o.others)) return null;
+  return [...o.rows, ...o.others].filter((r) => typeof r?.sessionId === 'string' && r.sessionId.startsWith('share:'));
+}
+/** Nearest-rank percentile of a list of numbers. */
+export const percentile = (list, p) => {
+  const s = [...list].sort((a, b) => a - b);
+  return s.length === 0 ? null : s[Math.min(s.length - 1, Math.max(0, Math.ceil((p / 100) * s.length) - 1))];
+};
 
 /**
  * Phase 331's overlay shape over the rows this run renames (every launchable row but Claude Code and Codex): each
@@ -1048,6 +1243,124 @@ export const GRADERS = {
       ["the joining Mac's sealed store never held it", (r) => r.joinerStore?.read === true && r.joinerStore?.opened === true && r.joinerStore?.holds === false]
     ]
   },
+  // ======================================================================
+  // PHASE 381 (build/p381/SPEC.md §10.1): a node phone paired to the JOINING Mac.
+  // ======================================================================
+  J0: {
+    title: "the joining Mac's door, recorded at HEAD by build/p381/joiner-phone-at.mts: every answer without the word the parent's, byte for byte",
+    clauses: [
+      ['the recorder ran at HEAD and wrote its stable form', (r) => r.exit === 0 && r.stable === true],
+      [`its same bucket holds the parent's ${String(J0_SAME_COUNT)} answers`, (r) => r.sameCount === J0_SAME_COUNT],
+      ["its same bucket deep-equals the parent record's", (r) => r.deepEqual === true],
+      ["its stderr same line reads the parent's sha256", (r) => r.sameLine === J0_SAME_SHA]
+    ]
+  },
+  JP: {
+    title: "0.123.0 as the joining Mac: its phone sees no shared row, the word on sessions is 404 and on blocked ignored",
+    clauses: [
+      ["the 0.123.0 Mac joined and lists P1's agent and shell sessions", (r) => {
+        const want = reachedNamesOf(r.world, r.launchable, true);
+        return r.joined === true && want !== null && want.length === 15 && J(r.sharedNames) === J(want);
+      }],
+      ["every plain read of its phone answered 200", (r) => holdsExactly(r.reads, J_PLAIN_KEYS) && Object.values(r.reads).every((x) => x?.status === 200)],
+      ["no answer to its phone holds a shared id, a shared mark or a with", (r) => Object.values(r.reads ?? {}).every((x) => holdsShared(x?.body) === false) && holdsShared(r.word?.blocked?.body) === false],
+      ["its own session is listed", (r) => (parsedOrNull(r.reads?.['sessions all']?.body)?.rows ?? []).some((x) => x?.name === JP_OWN_NAME)],
+      ['the word on /v1/sessions is 404, as any unknown parameter', (r) => r.word?.sessions?.status === 404],
+      ['the word on /v1/blocked is ignored: the plain list', (r) => r.word?.blocked?.status === 200 && sameButClock(r.word.blocked.body, r.reads?.blocked?.body)],
+      ["a shared id's session and screen are 404", (r) => r.sharedById?.session?.status === 404 && r.sharedById?.screen?.status === 404]
+    ]
+  },
+  J13: {
+    title: "a build 13 phone (no word) at HEAD's joining Mac: confirmed with no press, every read the parent's",
+    clauses: [
+      ['HEAD opened the 0.123.0 joining Mac\'s door confirmed and listening, with no press', (r) => r.presses === 0 && r.atLaunch?.confirmState === 'confirmed' && r.atLaunch?.state === 'listening'],
+      ["every read without the word equals the parent's but the named clock fields", (r) => holdsExactly(r.parent, J_PLAIN_KEYS) && holdsExactly(r.reads, J_PLAIN_KEYS) && J_PLAIN_KEYS.every((k) => r.reads[k]?.status === r.parent[k].status && sameButClock(r.reads[k].body, r.parent[k].body))],
+      ['no answer without the word holds a shared id, a shared mark or a with', (r) => Object.values(r.reads ?? {}).every((x) => holdsShared(x?.body) === false)]
+    ]
+  },
+  JL: {
+    title: "HEAD as the joining Mac: the phone asks with the word and sees P1's every agent and shell session under the owner's From, marked read",
+    clauses: [
+      ['the word answered 200 on both routes', (r) => Object.values(r.word ?? {}).length === J_WORD_TARGETS.length && Object.values(r.word).every((x) => x?.status === 200)],
+      ["sessions lists P1's agent and shell sessions, each once, and nothing of P2", (r) => {
+        const want = reachedNamesOf(r.world, r.launchable, true);
+        const got = sharedRowsIn(r.word?.['sessions all']?.body);
+        return want !== null && want.length === 15 && got !== null && J(got.map((x) => x.row.name).sort()) === J(want);
+      }],
+      ["every shared row and its group says read as its last key, the group named p1 from the owner's From", (r) => {
+        const got = sharedRowsIn(r.word?.['sessions all']?.body) ?? [];
+        return got.length > 0 && got.every((x) => lastKeyIs(x.row, 'shared', 'read') && lastKeyIs(x.group, 'shared', 'read') && x.group.label === PROJECT_NAME && x.group.machine === FROM && x.row.machine === FROM);
+      }],
+      ['no shared row offers End or Rename', (r) => (sharedRowsIn(r.word?.['sessions all']?.body) ?? [null]).every((x) => x !== null && x.row.end?.state === 'none' && x.row.rename === undefined)],
+      ['asked carries with: shared as its last key', (r) => ['sessions all', 'sessions active'].every((k) => lastKeyIs(parsedOrNull(r.word?.[k]?.body)?.asked ?? null, WITH_WORD, WITH_SHARED))],
+      ["the joining Mac's own rows and groups are the parent's but the clock", (r) => {
+        const head = ownPartOf(r.word?.['sessions all']?.body);
+        return head !== null && head === ownPartOf(r.parent?.['sessions all']?.body);
+      }],
+      ['blocked with the word holds every shared session, each marked read', (r) => {
+        const want = reachedNamesOf(r.world, r.launchable, true) ?? [];
+        const got = sharedBlockedIn(r.word?.blocked?.body);
+        return got !== null && want.length > 0 && J(got.map((x) => x.name).sort()) === J(want) && got.every((x) => lastKeyIs(x, 'shared', 'read'));
+      }]
+    ]
+  },
+  JR: {
+    title: "the phone opens each joined row's Terminal at Read: the owner's own capture-pane, nothing typable, 20 keys reaching nothing",
+    clauses: [
+      ["every joined row's Terminal answered 200", (r) => {
+        const want = reachedNamesOf(r.world, r.launchable, true) ?? [];
+        return want.length === 15 && J(Object.keys(r.screens ?? {}).sort()) === J(want) && Object.values(r.screens).every((s) => s?.status === 200);
+      }],
+      ["every drawn row is the owner's own capture-pane", (r) => Object.values(r.screens ?? {}).length > 0 && Object.values(r.screens).every((s) => rowsEqual(s?.rows, s?.owner))],
+      // `paste` and `pages` are offers: absent reads as no (node-phone's screenPasteOf, the composer's Z31).
+      ['at Read nothing is typable, pasteable or pageable', (r) => Object.values(r.screens ?? {}).length > 0 && Object.values(r.screens).every((s) => s?.typable === false && s?.paste !== true && s?.pages !== true)],
+      ['20 keys reached no write route at the owner', (r) => r.keys?.sent === 20 && r.keys?.ownerWrites === 0],
+      ['each was refused stopped, and the recorder read nothing', (r) => Array.isArray(r.keys?.answers) && r.keys.answers.length === 20 && r.keys.answers.every((a) => a?.outcome === 'refused' && a?.reason === 'stopped' && typeof a?.sentence === 'string' && a.sentence.endsWith(SHARE_WRITE_NOT_TAKEN_TAIL)) && r.keys?.recorderBytes === 0]
+    ]
+  },
+  JW: {
+    title: "his raise, then the phone's keys, paste, say and choose land once each in the right stand-in and no other",
+    clauses: [
+      ['his raise was allowed and the door still confirmed', (r) => r.raise?.allowed === true && r.raise?.confirmState === 'confirmed'],
+      ["the phone's Terminal takes keys after the raise", (r) => r.typableAfter === true],
+      ["keys land once in that agent's own log and in no other", (r) => r.keys?.own === 1 && Array.isArray(r.keys?.elsewhere) && r.keys.elsewhere.length === 0 && r.keys?.outcome === 'done'],
+      ["a paste lands bracketed once in that agent's own log and in no other", (r) => r.paste?.own === 1 && r.paste?.bracketed === true && Array.isArray(r.paste?.elsewhere) && r.paste.elsewhere.length === 0 && r.paste?.outcome === 'done'],
+      ["say lands once at Claude Code's stand-in and once at Codex's", (r) => r.say?.claude?.submits === 1 && r.say.claude.text === true && r.say?.codex?.submits === 1 && r.say.codex.text === true],
+      ["choose is pressed once on Claude Code's question", (r) => r.choose?.commits === 1 && r.choose?.outcome === 'done'],
+      ['the shell takes a key and a paste and is offered no reply', (r) => r.shell?.keyOwn === true && r.shell?.pasteOwn === true && r.shell?.canSay === false && Array.isArray(r.shell?.pressable) && r.shell.pressable.length === 0]
+    ]
+  },
+  JE: {
+    title: "End, Remove and Rename from the phone on a joined row: the unknown id's bytes, nothing in any log, his sessions as they were",
+    clauses: [
+      ["each answers the bytes an id nobody has answers", (r) => ['end', 'remove', 'rename'].every((v) => r.answers?.[v]?.shared?.status === r.answers?.[v]?.unknown?.status && typeof r.answers?.[v]?.shared?.body === 'string' && withWrite(r.answers[v].shared.body, r.answers[v].shared.write, 'W') === withWrite(r.answers[v].unknown.body, r.answers[v].unknown.write, 'W'))],
+      ['nothing reached any stand-in or the owner', (r) => r.logBytes === 0 && r.ownerWrites === 0],
+      ["his sessions are as they were", (r) => Array.isArray(r.ownerBefore) && r.ownerBefore.length > 0 && J(r.ownerAfter) === J(r.ownerBefore)]
+    ]
+  },
+  JNW: {
+    title: "the joiner's window on joined sessions while the phone's Terminal reads a third: each change within the parent's slowest plus 250 ms",
+    clauses: [
+      ['every change reached the window, at the parent and at HEAD', (r) => Array.isArray(r.ref) && Array.isArray(r.head) && r.ref.length === 2 * WINDOW_CHANGES && r.head.length === 2 * WINDOW_CHANGES && [...r.ref, ...r.head].every((x) => Number.isFinite(x))],
+      [`each change at HEAD within the parent's slowest plus ${String(WINDOW_SLACK_MS)} ms`, (r) => Math.max(...r.head) <= Math.max(...r.ref) + WINDOW_SLACK_MS],
+      // A held poll answers within PHONE_HOLD_MS plus a read, so a drive of `ms` sees at least one answer per
+      // hold and a second (an answer at once, then the hold), and nothing but 200.
+      ["the phone's Terminal was read through the relay throughout", (r) => Number.isFinite(r.phone?.ms) && r.phone.ms > 0 && r.phone?.reads200 >= Math.max(2, Math.floor(r.phone.ms / (PHONE_HOLD_MS + 1_000))) && r.phone?.other === 0]
+    ]
+  },
+  JX: {
+    title: "the owner's door turned off, then the joiner's tab closed, then Leave: what the phone sees is what the Mac lists",
+    clauses: [
+      ["door off: the joined rows stay listed", (r) => {
+        const want = reachedNamesOf(r.world, r.launchable, true) ?? [];
+        return want.length === 15 && J(r.off?.listed) === J(want);
+      }],
+      ['door off: the Terminal is answered within the door\'s 15 s, never 404', (r) => r.off?.screen?.status === 200 && r.off.screen.ms < DOOR_ANSWER_MS],
+      ["door off: a write is answered with the client's own sentence, never 404", (r) => r.off?.write?.status === 200 && ['failed', 'refused'].includes(r.off.write.outcome) && typeof r.off.write.sentence === 'string' && r.off.write.sentence.startsWith(FROM)],
+      ['tab closed: no joined row, its Terminal 404, a write the unknown id\'s bytes', (r) => Array.isArray(r.closed?.listed) && r.closed.listed.length === 0 && r.closed?.screen?.status === 404 && r.closed?.write?.same === true],
+      ["Leave: no joined row, its Terminal 404, a write the unknown id's bytes", (r) => Array.isArray(r.left?.listed) && r.left.listed.length === 0 && r.left?.screen?.status === 404 && r.left?.write?.same === true]
+    ]
+  },
   RUN: {
     title: "the run's hygiene",
     clauses: [
@@ -1164,6 +1477,16 @@ export const UNREADABLE_WHEN = {
             : !(r.secrets > 0)
               ? 'no secret was minted'
               : null,
+  // PHASE 381. Each premise read before any clause, so a recorder that recorded nothing is never a pass.
+  J0: (r) => (r.fixture !== true ? "build/p381/fixtures/parent-joiner-phone.json is not the parent's record (missing, unparsed or another sha256)" : r.exit === null || r.exit === undefined ? 'the recorder never ran' : null),
+  JP: (r) => (r.parentIsParent !== true ? 'the launch recorded as 0.123.0 holds phone-shares.ts or lacks the sharing client, so it is not the parent' : r.paired !== true ? "the phone never paired with the 0.123.0 joining Mac's door, so its reads say nothing" : r.world === null || r.world === undefined || !Array.isArray(r.launchable) ? "the world or the registry's launchable rows were not recorded" : r.reads === null || r.reads === undefined || r.word === null || r.word === undefined ? "the phone's reads were not recorded" : null),
+  J13: (r) => (r.parent === null || r.parent === undefined ? "JP's reads were never recorded, so there is nothing to compare with" : r.atLaunch === null || r.atLaunch === undefined ? "HEAD's joining door was never read at launch" : r.reads === null || r.reads === undefined ? "HEAD's plain reads were not recorded" : null),
+  JL: (r) => (r.parent === null || r.parent === undefined ? "JP's reads were never recorded, so the joiner's own part has nothing to equal" : r.world === null || r.world === undefined || !Array.isArray(r.launchable) ? "the world or the registry's launchable rows were not recorded" : r.word === null || r.word === undefined ? 'the word was never asked' : null),
+  JR: (r) => (r.screens === null || r.screens === undefined ? "no joined row's Terminal was read" : !Object.values(r.screens).every((s) => s?.via === 'capture-pane') ? "a screen's owner rows were not tmux's own capture-pane of the owner's pane, so equal says nothing" : r.counterLive !== true ? "his request counter counted no relayed screen read, so its 0 writes say nothing" : r.recorderLive !== true ? "the key recorder's log was not read" : r.world === null || r.world === undefined || !Array.isArray(r.launchable) ? "the world or the registry's launchable rows were not recorded" : null),
+  JW: (r) => (r.raise === null || r.raise === undefined ? 'the raise was never asked' : r.say?.offered !== true ? "the joining Mac's door never offered a message on Claude Code's stand-in, so a say could not be sent" : r.choose?.offered !== true ? "the joining Mac's door never offered the stand-in's question, so its press could not be sent" : r.keys === null || r.keys === undefined || r.paste === null || r.paste === undefined ? "the agents' logs were never read" : r.shell === null || r.shell === undefined || r.shell.captured !== true ? "this file's own capture-pane of the P1 shell was not read" : null),
+  JE: (r) => (r.answers === null || r.answers === undefined ? 'no write was sent' : r.counterLive !== true ? "his request counter counted nothing, so its 0 writes say nothing" : r.logsLive !== true ? "the stand-ins' logs were not read" : null),
+  JNW: (r) => (r.ref === null || r.ref === undefined ? "the parent's window was never timed, so there is no reference" : r.head === null || r.head === undefined ? "HEAD's window was never timed" : r.phone === null || r.phone === undefined ? "the phone's relayed reads were not counted" : null),
+  JX: (r) => (r.world === null || r.world === undefined || !Array.isArray(r.launchable) ? "the world or the registry's launchable rows were not recorded" : r.off === null || r.off === undefined || r.off.doorOff !== true ? "the owner's door never read off, so what the phone saw says nothing" : r.closed === null || r.closed === undefined || r.closed.tabClosed !== true ? "the joiner's tab was never read closed" : r.left === null || r.left === undefined || r.left.leftJoin !== true ? 'the join was never read left' : null),
   RUN: (r) => (r.manifest?.read !== true ? `the manifest could not be read after the app was gone (${String(r.manifest?.why ?? 'no reading')})` : typeof r.history?.before !== 'string' || typeof r.history?.after !== 'string' || r.history.before.split('|').includes('none') || r.history.after.split('|').includes('none') ? `his shell history could not be read (${J(r.history ?? null)})` : historyHeld(r.history) === 'unread' ? 'his shell history moved and was not read again after the quiet wait' : !Array.isArray(r.census) ? 'the launches that name a socket never ran, so the census was not read' : !Number.isInteger(r.censusWant) ? 'the run never said how many launches name a socket' : !Array.isArray(r.installs) ? 'the installs fence was never read' : r.socketsRead !== true ? 'tmux was not reached to ask whether the scratch servers are gone' : r.protocolRead !== true ? "a main's recorder was never read, so its count of protocol calls says nothing" : null)
 };
 
@@ -1211,6 +1534,33 @@ export const ARMS_OF_P3801 = Object.freeze(['S0', 'DS']);
  * each, kept in the fixtures as `moved3801`: every one must now read otherwise.
  */
 export const MOVED_BY_P3801 = Object.freeze(['E0', 'E1', 'SH', 'JN', 'RD', 'LV', 'DG']);
+/**
+ * Phase 381's own arms (build/p381/SPEC.md §10.1). The spec's window arm is named JN there, which is Phase 378's
+ * Join here, so it is JNW; and JO (the Orchestrator join on the phone) is not driven by this file (the owner's hub
+ * is probe:p379's), so it is NOT_DRIVEN_P381 and the vitest row J15 is its proof.
+ */
+export const ARMS_OF_P381 = Object.freeze(['J0', 'JP', 'J13', 'JL', 'JR', 'JW', 'JE', 'JNW', 'JX']);
+export const NOT_DRIVEN_P381 = Object.freeze({ JO: "not driven: an Orchestrator share needs a hub served over git, which probe:p379 sets up and this file does not; the shipping Orchestrator join's rows on the phone are held by src/main/sharing/__tests__/p381-phone-shares.test.ts row J15" });
+/** Phase 381's grader fixtures, kept apart from 378's so neither file moves the other's counts. */
+export const GRADER_FIXTURES_P381 = join(ROOT, 'build', 'p378', 'fixtures', 'graders-p381.json');
+/** J0's parent record (build/p381/SPEC.md §2.2), the spec step's byte copy. */
+export const J0_FIXTURE = join(ROOT, 'build', 'p381', 'fixtures', 'parent-joiner-phone.json');
+export const J0_RECORDER = join(ROOT, 'build', 'p381', 'joiner-phone-at.mts');
+/** J0's reading from a run of the recorder: its exit, its stable form and stderr, against the fixture. */
+export function j0ReadingOf({ exit, stableText, stderr, fixtureText }) {
+  const fixture = typeof fixtureText === 'string' && sha(fixtureText) === J0_FIXTURE_SHA ? parsedOrNull(fixtureText) : null;
+  const stable = typeof stableText === 'string' ? parsedOrNull(stableText) : null;
+  const line = /^same: (\d+) entries, sha256 ([0-9a-f]{64})$/m.exec(String(stderr ?? ''));
+  return {
+    fixture: fixture !== null && Array.isArray(fixture.same),
+    exit: Number.isInteger(exit) ? exit : null,
+    stable: stable !== null && Array.isArray(stable.same),
+    sameCount: Array.isArray(stable?.same) ? stable.same.length : null,
+    deepEqual: fixture !== null && Array.isArray(stable?.same) && J(stable.same) === J(fixture.same),
+    sameLine: line === null ? null : line[2],
+    lineCount: line === null ? null : Number(line[1])
+  };
+}
 export const GRADER_FIXTURES = join(ROOT, 'build', 'p378', 'fixtures', 'graders.json');
 /** The probe review's recorded readings and the cases written over them (the fourth app run's own readings). */
 export const REVIEW_FIXTURES = join(ROOT, 'build', 'p378', 'fixtures', 'review.json');
@@ -1275,12 +1625,27 @@ function graderSelfTest() {
   }
   let clauses = 0;
   let recordedCases = 0;
+  // PHASE 381: its own fixtures file, read beside 378's and merged into one set of honest and broken readings.
+  let fixtures381 = null;
+  try {
+    fixtures381 = JSON.parse(readFileSync(GRADER_FIXTURES_P381, 'utf8'));
+  } catch (err) {
+    say(false, `${GRADER_FIXTURES_P381.slice(ROOT.length + 1)} does not read: ${String(err?.message ?? err)}`);
+  }
   if (fixtures !== null) {
     const honest = {};
     for (const [id, v] of Object.entries(fixtures.honest ?? {})) honest[id] = v;
     for (const id of ['PA', 'H0', ...Object.keys(honest).filter((x) => x !== 'PA' && x !== 'H0')]) if (honest[id] !== undefined) honest[id] = resolveRefs(honest[id], honest);
-    const broken = Array.isArray(fixtures.broken) ? fixtures.broken : [];
+    const broken = Array.isArray(fixtures.broken) ? [...fixtures.broken] : [];
     say(Object.keys(honest).length + broken.length === fixtures.readings, `the fixtures hold ${String(Object.keys(honest).length + broken.length)} readings, as their own count says (${String(fixtures.readings)})`);
+    if (fixtures381 !== null) {
+      const h381 = fixtures381.honest ?? {};
+      const b381 = Array.isArray(fixtures381.broken) ? fixtures381.broken : [];
+      say(Object.keys(h381).length + b381.length === fixtures381.readings, `the Phase 381 fixtures hold ${String(Object.keys(h381).length + b381.length)} readings, as their own count says (${String(fixtures381.readings)})`);
+      say(J(Object.keys(h381).sort()) === J([...ARMS_OF_P381].sort()) && Object.keys(h381).every((id) => honest[id] === undefined), `the Phase 381 fixtures hold one honest reading per Phase 381 arm, and none of 378's (${J(Object.keys(h381))})`);
+      for (const [id, v] of Object.entries(h381)) honest[id] = v;
+      broken.push(...b381);
+    }
     say(J(Object.keys(honest).sort()) === J(Object.keys(GRADERS).sort()), `one honest reading per grader (${J(Object.keys(honest))})`);
     for (const id of Object.keys(GRADERS)) {
       const v = verdictOf(id, structuredClone(honest[id]));
@@ -1335,7 +1700,7 @@ function graderSelfTest() {
       const list = Array.isArray(review.list) ? review.list : [];
       recordedCases = list.length;
       say(list.length === review.cases && list.length > 0, `the recorded cases are ${String(list.length)}, as their own count says (${String(review.cases)})`);
-      const of378 = Object.keys(GRADERS).filter((id) => !ARMS_OF_P380.includes(id) && !ARMS_OF_P3801.includes(id));
+      const of378 = Object.keys(GRADERS).filter((id) => !ARMS_OF_P380.includes(id) && !ARMS_OF_P3801.includes(id) && !ARMS_OF_P381.includes(id));
       say(J(Object.keys(review.recorded ?? {}).sort()) === J([...of378].sort()), "the recorded run holds one reading per grader of Phase 378's (Phase 380's own arms came after it)");
       const seen = new Map(of378.filter((id) => !MOVED_BY_P380.includes(id)).map((id) => [id, new Set()]));
       let retired = 0;
@@ -1407,6 +1772,36 @@ function graderSelfTest() {
       text = null;
     }
     say(text !== null && sha(text) === PARENT_PHONE_SHA, `${PARENT_PHONE.slice(ROOT.length + 1)} is the spec step's stable recording, sha256 ${PARENT_PHONE_SHA.slice(0, 8)}… (${text === null ? 'missing' : sha(text).slice(0, 8)})`);
+  }
+  // PHASE 381: J0's parent record, and this file's own readings of the phone's answers.
+  {
+    let text = null;
+    try {
+      text = readFileSync(J0_FIXTURE, 'utf8');
+    } catch {
+      text = null;
+    }
+    const fixture = text === null ? null : parsedOrNull(text);
+    say(text !== null && sha(text) === J0_FIXTURE_SHA && Array.isArray(fixture?.same) && fixture.same.length === J0_SAME_COUNT, `${J0_FIXTURE.slice(ROOT.length + 1)} is the spec step's parent record, sha256 ${J0_FIXTURE_SHA.slice(0, 8)}…, ${String(J0_SAME_COUNT)} answers in its same bucket (${text === null ? 'missing' : `${sha(text).slice(0, 8)}, ${String(fixture?.same?.length ?? 'no')} answers`})`);
+    if (fixture !== null) {
+      const stderr = `same: 230 entries, sha256 ${J0_SAME_SHA}\nmoves: 68 entries\n`;
+      const whole = j0ReadingOf({ exit: 0, stableText: text, stderr, fixtureText: text });
+      const one = structuredClone(fixture);
+      one.same[0].status = 999;
+      const moved = j0ReadingOf({ exit: 0, stableText: J(one), stderr, fixtureText: text });
+      const other = j0ReadingOf({ exit: 0, stableText: text, stderr, fixtureText: `${text} ` });
+      say(verdictOf('J0', whole).state === 'pass' && verdictOf('J0', moved).state === 'fail' && J(verdictOf('J0', moved).failed) === J(["its same bucket deep-equals the parent record's"]) && verdictOf('J0', other).state === 'unreadable', "j0ReadingOf reads the recorder's stable form and stderr against the fixture: its own record passes, one moved answer fails on the deep-equal alone, and another fixture is UNREADABLE");
+    }
+    const row = (id, extra = {}) => ({ sessionId: id, name: `n-${id}`, group: 0, machine: null, ...extra });
+    const plain = J({ asked: { show: 'all', group: 'project', sort: 'recent', agent: null, machine: null }, rows: [row('a'), row('b')], groups: [{ id: 'g1', label: 'own', machine: null, folder: null, count: 2, omitted: 0, waiting: false }] });
+    const word = J({ asked: { show: 'all', group: 'project', sort: 'recent', agent: null, machine: null, with: 'shared' }, rows: [row('share:0123456789abcdef:x', { group: 0, machine: 'mac', shared: 'read' }), row('b', { group: 1 }), row('a', { group: 1 })], groups: [{ id: 'g0', label: 'p1', machine: 'mac', folder: null, count: 1, omitted: 0, waiting: false, shared: 'read' }, { id: 'g1', label: 'own', machine: null, folder: null, count: 2, omitted: 0, waiting: false }] });
+    say(holdsShared(plain) === false && holdsShared(word) === true && holdsShared(J({ rows: [{ shared: 'read' }] })) === true && holdsShared(J({ asked: { with: 'shared' } })) === true && holdsShared('not json') === null, 'holdsShared finds a share: id, a shared mark and a with echo at any depth, and none in a plain answer');
+    say(ownPartOf(word) === ownPartOf(plain) && ownPartOf(word.replace('"n-a"', '"n-z"')) !== ownPartOf(plain), "ownPartOf reads this Mac's own rows by their group's id, so a shared group placed first moves nothing, and a renamed own row does");
+    const got = sharedRowsIn(word);
+    say(got.length === 1 && got[0].group.label === 'p1' && lastKeyIs(got[0].row, 'shared', 'read') && lastKeyIs(got[0].group, 'shared', 'read') && !lastKeyIs({ shared: 'read', x: 1 }, 'shared', 'read') && sharedRowsIn(plain).length === 0, "sharedRowsIn pairs each shared row with its group, and lastKeyIs reads the mark as the LAST key only");
+    say(J(sharedBlockedIn(J({ rows: [{ sessionId: 'share:a:b' }], others: [{ sessionId: 'x' }, { sessionId: 'share:c:d' }] })).map((x) => x.sessionId)) === J(['share:a:b', 'share:c:d']), "sharedBlockedIn reads blocked's rows and others");
+    say(percentile([5, 1, 3, 2, 4], 50) === 3 && percentile([5, 1, 3, 2, 4], 90) === 5 && percentile([], 50) === null, 'percentile is the nearest rank');
+    say(J(J_WORD_TARGETS.map(([, t]) => t)) === J(['/v1/sessions?show=all&group=project&sort=recent&with=shared', '/v1/sessions?show=active&group=project&sort=recent&with=shared', '/v1/blocked?with=shared']), "the word's targets are build 13's with `&with=shared` appended after `machine`, and blocked's one parameter (D20, D22)");
   }
   // This file's own readings.
   {
@@ -1568,6 +1963,7 @@ if (process.argv.includes('--list-graders')) {
     process.stdout.write(`${id}: ${g.title}\n`);
     for (const [name] of g.clauses) process.stdout.write(`  - ${name}\n`);
   }
+  for (const [id, why] of Object.entries(NOT_DRIVEN_P381)) process.stdout.write(`${id}: ${why}\n`);
   process.exit(0);
 }
 
@@ -1594,7 +1990,11 @@ const SOURCES = [
   // Phase 380's.
   'src/main/sharing/sessions.ts',
   'src/renderer/sharing/sharing-copy.ts',
-  'src/renderer/settings/SharedProjectsSection.tsx'
+  'src/renderer/settings/SharedProjectsSection.tsx',
+  // Phase 381's.
+  'src/main/sharing/phone-shares.ts',
+  'src/main/sharing/client.ts',
+  'src/main/capabilities.ts'
 ];
 const PARENT = (process.env['P378_PARENT_CHECKOUT'] ?? '').trim();
 /** The second parent, 0.121.0 (Phase 380): E0, E1 and DG need it. */
@@ -1602,7 +2002,11 @@ const PARENT380 = (process.env['P380_PARENT_CHECKOUT'] ?? '').trim();
 /** The third parent, 0.122.0 (Phase 380.1): S0, E1 and DS need it. */
 const PARENT3801 = (process.env['P3801_PARENT_CHECKOUT'] ?? '').trim();
 /** The arms asked, read here because the preflight needs to know whether the second and third parents are. */
-const ARMS_ASKED = new Set(((process.env['P378_ARMS'] ?? '').trim() || 'E0,S0,E1,SH,LK,JN,RD,R0,LV,LW,J2,CX,RM,DS,DG,PH,SEC').split(',').map((x) => x.trim()));
+/** The fourth parent, 0.123.0 (Phase 381): JP, J13, JL and the window's reference need it as the joining Mac. */
+const PARENT381 = (process.env['P381_PARENT_CHECKOUT'] ?? '').trim();
+const ARMS_ASKED = new Set(((process.env['P378_ARMS'] ?? '').trim() || 'E0,S0,E1,SH,LK,JN,RD,R0,LV,LW,J2,CX,RM,DS,DG,PH,SEC,J0,JP,J13,JL,JR,JW,JE,JNW,JX').split(',').map((x) => x.trim()));
+// Phase 381: every J arm but J0 stands on JP's 0.123.0 joining Mac (its profile, its phone and its reads), so asking any asks JP.
+if (ARMS_OF_P381.some((id) => id !== 'J0' && id !== 'JP' && ARMS_ASKED.has(id))) ARMS_ASKED.add('JP');
 // Phase 380.1: E1 and DS stand on S0's 0.122.0 Mac, so asking either asks S0.
 if (ARMS_ASKED.has('E1') || ARMS_ASKED.has('DS')) ARMS_ASKED.add('S0');
 // S0, E1 and DG stand on E0's 0.121.0 Mac, so asking any asks E0.
@@ -1618,6 +2022,10 @@ if (PARENTS_ONLY) ARMS_ASKED.add('E0');
 if (PARENTS_ONLY && PARENT3801 !== '') ARMS_ASKED.add('S0');
 const NEEDS_380 = ARMS_OF_P380.some((id) => ARMS_ASKED.has(id));
 const NEEDS_3801 = ARMS_OF_P3801.some((id) => ARMS_ASKED.has(id));
+/** Phase 381: the joining Mac's phone (JP and after); J0 alone launches nothing. */
+const NEEDS_381 = ARMS_ASKED.has('JP');
+/** Phase 378's joiner (SH to SEC): run only when one of its arms is asked, so a run of Phase 381's arms alone needs no link of 378's. */
+const NEEDS_378_JOINER = ['SH', 'LK', 'JN', 'RD', 'R0', 'LV', 'LW', 'J2', 'CX', 'RM', 'PH', 'SEC'].some((id) => ARMS_ASKED.has(id));
 
 /** The bundle files HEAD's main is made of, for the counters' anchors. */
 function bundleFiles(checkout) {
@@ -1664,6 +2072,13 @@ function preflightProblems() {
     else if (!existsSync(join(resolve(PARENT3801), 'out', 'main', 'index.js'))) p.push(`${resolve(PARENT3801)}/out/main/index.js is missing: build the 0.122.0 checkout first`);
     else if ([ROOT, resolve(PARENT || '/nonexistent'), resolve(PARENT380 || '/nonexistent')].includes(resolve(PARENT3801))) p.push('P3801_PARENT_CHECKOUT names HEAD, the 378 parent or 0.121.0, not 0.122.0');
   }
+  if (NEEDS_381) {
+    if (PARENT381 === '') p.push(`P381_PARENT_CHECKOUT is not set. JP, J13, JL and the window's reference need 0.123.0 (${P381_SNAPSHOT}, built) as the joining Mac; leave the J arms but J0 out with P378_ARMS to run without it`);
+    else if (!existsSync(join(resolve(PARENT381), 'out', 'main', 'index.js'))) p.push(`${resolve(PARENT381)}/out/main/index.js is missing: build the 0.123.0 checkout first`);
+    else if ([ROOT, resolve(PARENT || '/nonexistent'), resolve(PARENT380 || '/nonexistent'), resolve(PARENT3801 || '/nonexistent')].includes(resolve(PARENT381))) p.push('P381_PARENT_CHECKOUT names HEAD or another parent, not 0.123.0');
+    else if (existsSync(join(resolve(PARENT381), 'src', 'main', 'sharing', 'phone-shares.ts'))) p.push('P381_PARENT_CHECKOUT holds src/main/sharing/phone-shares.ts, so it is not 0.123.0');
+  }
+  if (ARMS_ASKED.has('J0') && !existsSync(J0_FIXTURE)) p.push(`${J0_FIXTURE.slice(ROOT.length + 1)} is missing, which J0 is held to`);
   const bundle = join(ROOT, 'out', 'main', 'index.js');
   if (PARENTS_ONLY) {
     /* HEAD is not launched, so its bundle is not asked for */
@@ -1683,7 +2098,7 @@ function preflightProblems() {
 if (process.argv.includes('--preflight')) {
   const p = preflightProblems();
   for (const x of p) process.stderr.write(`[p378] REFUSED. ${x}\n`);
-  if (p.length === 0) process.stdout.write(`[p378] preflight PASS: the parent ${resolve(PARENT)}${NEEDS_380 ? `, 0.121.0 ${resolve(PARENT380)}` : ''}${NEEDS_3801 ? `, 0.122.0 ${resolve(PARENT3801)}` : ''} built, out/ is current with both counters' anchors, the stand-ins and the recording are here\n`);
+  if (p.length === 0) process.stdout.write(`[p378] preflight PASS: the parent ${resolve(PARENT)}${NEEDS_380 ? `, 0.121.0 ${resolve(PARENT380)}` : ''}${NEEDS_3801 ? `, 0.122.0 ${resolve(PARENT3801)}` : ''}${NEEDS_381 ? `, 0.123.0 ${resolve(PARENT381)}` : ''} built, out/ is current with both counters' anchors, the stand-ins and the recording are here\n`);
   process.exit(p.length === 0 ? 0 : 2);
 }
 
@@ -1807,7 +2222,9 @@ const JOINER = copyOf('joiner');
 const JOINER0 = copyOf('joiner0', 'k');
 // Phase 380.1's fourth copy: the Mac that joins at 0.122.0 (socket gmux-p378m…).
 const JOINER1 = copyOf('joiner1', 'm');
-const COPIES = [OWNER, JOINER, JOINER0, JOINER1];
+// Phase 381's fifth copy: the joining Mac whose own door its phone reads (socket gmux-p378p…), 0.123.0 then HEAD.
+const JOINERP = copyOf('joinerphone', 'p');
+const COPIES = [OWNER, JOINER, JOINER0, JOINER1, JOINERP];
 for (const a of COPIES) for (const b of COPIES) if (a !== b && (a.profile.startsWith(b.profile) || a.home.startsWith(b.home))) refuse('one profile path is a prefix of another');
 
 const report = { checkout: ROOT, parent: resolve(PARENT), load: { start: load() }, arms: [], readings: {}, printed: {}, timings: {} };
@@ -1938,6 +2355,9 @@ const joiner1Relay = makeRelay(JOINER1_SOURCE);
 JOINER.relay = joinerRelay;
 JOINER0.relay = joiner0Relay;
 JOINER1.relay = joiner1Relay;
+// Phase 381: the joining phone's Mac's own relay to his door, from a source of its own.
+const joinerPRelay = makeRelay(JOINERP_SOURCE);
+JOINERP.relay = joinerPRelay;
 
 // ---------------------------------------------------------------------------
 // The joining Mac's preload, written at run time (see the header)
@@ -2929,6 +3349,511 @@ async function settingsShared(k, devices) {
   }
 }
 
+
+// ---------------------------------------------------------------------------
+// PHASE 381 (build/p381/SPEC.md §10.1): the joining Mac's own phone
+// ---------------------------------------------------------------------------
+
+/** JP's reads, which J13 and JL hold HEAD's to; the window's reference times; the joining Mac's device on his list. */
+let jpReads = null;
+let jnwRef = null;
+let jpDevice = null;
+let jpPhone = null;
+/** The owner's door's write routes, counted by his request counter (D15: a write at Read sends nothing). */
+const ownerWritesIn = (list) => (Array.isArray(list) ? list.filter(([route]) => WRITE_ROUTES.includes(String(route))).length : null);
+/** The joining Mac's forwarder: its own Tailscale stand-in's newest live funnel entry. */
+const forwarderOf = (copy) => copy.ts?.readFunnel().at(-1)?.forwarderPort ?? 0;
+/** A phone paired to a copy's own door (PA's `pairPhone` over that copy's forwarder). */
+async function pairPhoneAt(k, copy, label) {
+  const offered = await pocket(k, 'beginPairing');
+  if (!offered.ok) return { ok: false, why: offered.error.slice(0, 200) };
+  const read = phoneLib.readOffer(offered.value.payload);
+  if (!read.ok) return { ok: false, why: `the code does not read the phone's way: ${read.why}` };
+  const phone = phoneLib.makePhone(label, read.offer.dx);
+  const door = { get port() { return forwarderOf(copy); }, name: read.offer.host, publicPort: read.offer.port, pin: read.offer.fp };
+  const paired = await phoneLib.pairThrough(door, read.offer, phone, {
+    tries: 20,
+    everyMs: 500,
+    between: async () => {
+      const sheet = await pocket(k, 'pairingState');
+      if (sheet.ok && sheet.value.state === 'presented') await pocket(k, 'allowPhone', { linesRead: sheet.value.lines, hashRead: sheet.value.hash });
+    }
+  });
+  await pocket(k, 'cancelPairing');
+  if (!paired.ok) return { ok: false, why: `pairing answered ${J(paired.words)} (${paired.why})` };
+  const first = await phoneLib.signedGet(phone, door, '/v1/blocked');
+  return { ok: first.status === 200, why: first.status === 200 ? '' : `the first read answered ${String(first.status)}`, phone, door, fp: read.offer.fp };
+}
+/** A copy's door on, confirmed by the Allow pressed through its window, and listening (PA's steps). */
+async function doorOnAt(k, copy, name) {
+  await pocket(k, 'setDoor', { on: true });
+  const offered = await waitStatus(k, (s) => (s.confirmState === 'confirmed' && s.state === 'listening') || (s.confirmable === true && s.state !== 'opening' && (s.confirmLines ?? []).some((l) => l.includes(`https://${name}:${String(PUBLIC_PORT)}`))), 60_000);
+  if (!offered.ok) throw new Error(`${copy.role}'s door never offered its lines on ${String(PUBLIC_PORT)}: ${J({ state: offered.status?.state, refusal: offered.status?.refusal })}`);
+  if (offered.status.confirmState !== 'confirmed') await pocket(k, 'confirmDoor', { linesRead: offered.status.confirmLines, hashRead: offered.status.confirmHash });
+  const listening = await waitStatus(k, (s) => s.confirmState === 'confirmed' && s.state === 'listening' && (s.pairable === true || s.pairable === undefined), 90_000);
+  if (!listening.ok) throw new Error(`${copy.role}'s door never listened: ${J({ state: listening.status?.state, confirmState: listening.status?.confirmState })}`);
+  return listening.status;
+}
+/**
+ * The joining Mac's own shell, settled: its row read idle through the phone, up to 30 s. JP and J13 compare the
+ * parent's reads with HEAD's byte for byte but the clock, and a shell still printing its first prompt reads
+ * `working` (the integrator's first run read it so at the parent 3 s after its start and `idle` at HEAD 22 s
+ * later), which is the world's moment and not either build's answer, so both builds read once it is idle.
+ */
+async function jOwnSettled(P) {
+  return waitFor(async () => {
+    const r = await ask(P, 'GET', '/v1/sessions?show=all&group=project&sort=recent', null);
+    const row = (parsedOrNull(r?.body)?.rows ?? []).find((x) => x?.name === JP_OWN_NAME);
+    return row?.statusDot === 'idle' ? true : null;
+  }, 30_000, 500);
+}
+/** The joining Mac's phone's plain reads (J_PLAIN_TARGETS), by key. */
+async function jPlainReads(P) {
+  const out = {};
+  for (const [key, target] of J_PLAIN_TARGETS) out[key] = await ask(P, 'GET', target, null);
+  return out;
+}
+/** The word's reads (J_WORD_TARGETS), by key. */
+async function jWordReads(P) {
+  const out = {};
+  for (const [key, target] of J_WORD_TARGETS) out[key] = await ask(P, 'GET', target, null);
+  return out;
+}
+/** A line written to an OWNER session's pane terminal as a program's output (never typing), closed in a `finally`. */
+function printLineInto(ownerSessionId, text) {
+  const tty = paneFormat(ownerSessionId, '#{pane_tty}');
+  if (typeof tty !== 'string' || !/^\/dev\/ttys[0-9]+$/.test(tty)) return false;
+  const fd = openSync(tty, fsConstants.O_WRONLY | fsConstants.O_NOCTTY);
+  try {
+    writeSync(fd, `\r\n${text}\r\n`);
+  } finally {
+    closeSync(fd);
+  }
+  return true;
+}
+/** Every byte any stand-in of the run read since `from`: the key recorders' logs and p318's stand-ins' reads. */
+function standinBytesSince(from) {
+  let names = [];
+  try {
+    names = readdirSync(STANDIN_DIR);
+  } catch {
+    return null;
+  }
+  let bytes = 0;
+  for (const n of names) {
+    if (/^(rec|agent-.+)-\d+\.jsonl$/.test(n)) {
+      for (const o of hexLogSince(n, from)) bytes += o.hex.length / 2;
+    } else if (/^reads-\d+\.jsonl$/.test(n)) {
+      for (const line of readFileSync(join(STANDIN_DIR, n), 'utf8').split('\n')) {
+        try {
+          const o = JSON.parse(line);
+          if (o.kind === 'read' && typeof o.hex === 'string' && BigInt(o.t) >= BigInt(from)) bytes += o.hex.length / 2;
+        } catch {
+          /* a line cut by a read racing the append */
+        }
+      }
+    }
+  }
+  return bytes;
+}
+/** How many times `hex` occurs in a renamed agent's log since `from` (P1), and the agents whose logs hold it besides. */
+function agentHexCounts(hex, from, ownId) {
+  const count = (id, tag) => {
+    const reads = agentReads(id, tag, from);
+    if (reads === null) return 0;
+    return reads.map((x) => x.hex).join('').split(hex).length - 1;
+  };
+  const own = count(ownId, 'p1');
+  const elsewhere = [];
+  for (const id of OVERLAID_IDS) for (const tag of ['p1', 'p2']) if (!(id === ownId && tag === 'p1') && count(id, tag) > 0) elsewhere.push(`${id}:${tag}`);
+  if (recorderHex(from).includes(hex)) elsewhere.push('rec');
+  return { own, elsewhere };
+}
+/** A joining copy's shared project and rows, by name: `{ projectId, ids: { name: sharedId } }`, or null. */
+async function joinedOf(j) {
+  const s = await sharedRowsOf(j).catch(() => null);
+  return s === null ? null : { projectId: s.projectId, ids: Object.fromEntries(s.rows.map((r) => [r.name, r.id])) };
+}
+/** The joining copy's own window shows a shared session's terminal: its tab brought forward, the session selected. */
+async function openIn(j, projectId, sid) {
+  if (projectId !== null) await kv(j, `activateTab(${J(projectId)})`).catch(() => false);
+  await value(j, `window.__gmuxP95.select(${J(sid)})`);
+  return waitFor(async () => ((await kv(j, `found(${J(sid)})`).catch(() => false)) ? true : null), 20_000, 300);
+}
+/**
+ * JNW's measure: the joining Mac's window shows joined session A, then C, and each of WINDOW_CHANGES lines written
+ * into the owner's pane is timed until the window's terminal draws it; meanwhile `phone` (when given) reads a third
+ * joined session's screen without a stop. The window shows one pane at a time (it draws one session), so its two
+ * panes are read one after the other: the vitest row J9 holds two at once.
+ */
+async function windowTimes(j, joined, names, phone) {
+  const loop = { stop: false, reads200: 0, other: 0 };
+  const began = Date.now();
+  const reader =
+    phone === null
+      ? Promise.resolve()
+      : (async () => {
+          let since = null;
+          while (!loop.stop) {
+            const r = await phoneLib.screenRead(phone.P.phone, phone.P.door, phone.sid, { since }).catch(() => ({ status: 0 }));
+            if (r.status === 200) {
+              loop.reads200 += 1;
+              since = typeof r.answer?.revision === 'string' ? r.answer.revision : since;
+            } else {
+              loop.other += 1;
+              await sleep(250);
+            }
+          }
+        })();
+  const times = [];
+  try {
+    for (const name of names) {
+      const sid = joined.ids[name];
+      const oid = ownerIdOf(name);
+      if (typeof sid !== 'string' || oid === null || (await openIn(j, joined.projectId, sid)) === null) {
+        for (let i = 0; i < WINDOW_CHANGES; i += 1) times.push(null);
+        continue;
+      }
+      await sleep(1_500);
+      for (let i = 0; i < WINDOW_CHANGES; i += 1) {
+        const mark = `p381 mark ${name} ${String(i).padStart(2, '0')} ${randomBytes(3).toString('hex')}`;
+        const started = Date.now();
+        if (!printLineInto(oid, mark)) {
+          times.push(null);
+          continue;
+        }
+        const seen = await waitFor(async () => {
+          const r = await kv(j, `rows(${J(sid)})`).catch(() => null);
+          return r !== null && Array.isArray(r.rows) && r.rows.some((x) => String(x).includes(mark)) ? true : null;
+        }, 20_000, 25);
+        times.push(seen === true ? Date.now() - started : null);
+        await sleep(400);
+      }
+    }
+  } finally {
+    loop.stop = true;
+    await reader;
+  }
+  return { times, phone: phone === null ? null : { reads200: loop.reads200, other: loop.other, ms: Date.now() - began } };
+}
+/** The world's names the joined window and the phone read in JNW: two renamed recorders and the P1 shell. */
+const jnwNames = () => ({ window: [agentSessionName(OVERLAID_IDS[0]), agentSessionName(OVERLAID_IDS[1])], phone: NAMES.shell });
+
+/**
+ * One launch of the joining phone's Mac (JOINERP) at a checkout, while his door runs: its own door on and confirmed
+ * (at the parent) or opened as it was left (at HEAD), its phone paired once (at the parent), the link joined once (at
+ * the parent), then `body(j, joined)`.
+ */
+async function joinerPhoneLaunch(label, checkout, { link = null, namesSocket = false }, body) {
+  return launch(
+    JOINERP,
+    label,
+    checkout,
+    async (j) => {
+      await kv(j, `stubClipboard(${J(PASTE_TEXT)})`).catch(() => null);
+      const want = (reachedNamesOf(worldReading(), STAND_IN_IDS, true) ?? []).length;
+      if (link !== null) {
+        const joinTitle = 'Join a Shared Project';
+        await mev(j, `(() => { const { app } = ${LOAD}('electron'); const ev = { defaultPrevented: false, preventDefault() { ev.defaultPrevented = true; } }; app.emit('open-url', ev, ${J(link)}); return ev.defaultPrevented; })()`);
+        const sheet = await waitFor(async () => kv(j, `modal(${J(joinTitle)})`).catch(() => null), 30_000, 300);
+        if (sheet === null) throw new Error(`${label}: the join sheet never drew`);
+        await sleep(800);
+        if ((await kv(j, `press(${J(joinTitle)}, 'Join')`)) !== true) throw new Error(`${label}: the Join button could not be pressed`);
+      }
+      const listed = await waitFor(async () => {
+        const s = await joinedOf(j);
+        return s !== null && Object.keys(s.ids).length >= want ? s : null;
+      }, 120_000, 500);
+      await sleep(2_000);
+      return body(j, listed === null ? null : await joinedOf(j));
+    },
+    { namesSocket }
+  );
+}
+
+async function phase381(o) {
+  // A fresh every-agent-and-shell link of P1 at Read, made through his window's bridge (as DG's setup makes one).
+  const made = await sharing(o, 'proposeShare', folder);
+  const draft = made.ok ? made.value : null;
+  const res = draft === null || draft.refusal ? { ok: false } : await sharing(o, 'confirmShare', { draft: draft.draft, linesRead: [...(draft.details ?? []), draft.line], hashRead: draft.hash });
+  const linkP = res.ok && typeof res.value?.link === 'string' ? joinLinkOf(res.value.link) : null;
+  if (linkP?.ok) {
+    secrets.push(secretForms(linkP.ps));
+    sec.confirmCalls += 1;
+  }
+  if (!linkP?.ok) throw new Error('his door made no link for the joining phone\'s Mac: every Phase 381 arm is UNREADABLE');
+  const devicesBefore = new Set(((await sharing(o, 'status')).value?.macs ?? []).map((m) => m.device));
+  const names = jnwNames();
+
+  // ------------------------------------------------------------------ JP: the joining Mac at 0.123.0
+  await armSafely('JP', async () => {
+    await joinerPhoneLaunch('p381-parent-joinerphone-jp', resolve(PARENT381), { link: res.value.link }, async (j, joined) => {
+      await doorOnAt(j, JOINERP, JOINERP_NAME);
+      jpPhone = await pairPhoneAt(j, JOINERP, LABEL_JPHONE);
+      if (!jpPhone.ok) throw new Error(`the phone did not pair with the 0.123.0 joining Mac: ${jpPhone.why}`);
+      const own = join(RUN, 'jp-own');
+      mkdirSync(own, { recursive: true });
+      await waitFor(async () => ((await rev(j, "typeof window.__p293 === 'object'")).value === true ? true : null), 30_000, 300);
+      await rev(j, `window.__p293.addProject(${J(own)})`);
+      const shell = await rev(j, `window.__p293.createSession(${J({ path: own, name: JP_OWN_NAME })})`);
+      if (!shell.ok) throw new Error(`the joining Mac's own shell was not made: ${J(shell)}`);
+      await sleep(3_000);
+      const st = await sharing(o, 'status');
+      jpDevice = (st.value?.macs ?? []).map((m) => m.device).find((d) => !devicesBefore.has(d)) ?? null;
+      if ((await jOwnSettled(jpPhone)) === null) throw new Error("the 0.123.0 joining Mac's own shell never read idle on its phone within 30 s");
+      jpReads = await jPlainReads(jpPhone);
+      const word = { sessions: await ask(jpPhone, 'GET', J_WORD_TARGETS[0][1], null), blocked: await ask(jpPhone, 'GET', J_WORD_TARGETS[2][1], null) };
+      const anyShared = joined === null ? null : Object.values(joined.ids)[0] ?? null;
+      const sharedById = anyShared === null ? null : { session: await ask(jpPhone, 'GET', `/v1/session?id=${encodeURIComponent(anyShared)}`, null), screen: await ask(jpPhone, 'GET', `/v1/screen?id=${encodeURIComponent(anyShared)}`, null) };
+      arm('JP', {
+        parentIsParent: !existsSync(join(resolve(PARENT381), 'src', 'main', 'sharing', 'phone-shares.ts')) && existsSync(join(resolve(PARENT381), 'src', 'main', 'sharing', 'client.ts')),
+        paired: jpPhone.ok,
+        joined: joined !== null,
+        sharedNames: joined === null ? null : Object.keys(joined.ids).sort(),
+        world: worldReading(),
+        launchable: [...STAND_IN_IDS],
+        reads: jpReads,
+        word,
+        sharedById
+      });
+      // The window's reference: the parent's own panes, the phone reading the P1 shell's screen (404 at the parent).
+      if (on('JNW') && joined !== null) {
+        const w = await windowTimes(j, joined, names.window, { P: jpPhone, sid: joined.ids[names.phone] });
+        jnwRef = w.times;
+        report.printed.jnwRef = { times: w.times, phone: w.phone, load: load() };
+      }
+    });
+  });
+  if (jpPhone === null || !jpPhone.ok || jpReads === null) throw new Error('the 0.123.0 joining Mac never answered its phone: every later Phase 381 arm is UNREADABLE');
+
+  // ------------------------------------------------------------------ HEAD as the joining Mac
+  await joinerPhoneLaunch('p381-head-joinerphone', ROOT, { namesSocket: true }, async (j, joined) => {
+    const atLaunch = await waitStatus(j, (s) => s.confirmState === 'confirmed' && s.state === 'listening', 90_000);
+    const P = jpPhone;
+    const sharedIdOf = (name) => joined?.ids?.[name] ?? null;
+
+    // ---------------------------------------------------------------- J13
+    await armSafely('J13', async () => {
+      if ((await jOwnSettled(P)) === null) throw new Error("HEAD's joining Mac's own shell never read idle on its phone within 30 s");
+      const reads = await jPlainReads(P);
+      arm('J13', { presses: 0, atLaunch: atLaunch.status === null ? null : { confirmState: atLaunch.status.confirmState, state: atLaunch.status.state }, reads, parent: jpReads });
+    });
+
+    // ---------------------------------------------------------------- JL
+    await armSafely('JL', async () => {
+      arm('JL', { word: await jWordReads(P), parent: jpReads, world: worldReading(), launchable: [...STAND_IN_IDS] });
+    });
+    if (joined === null) throw new Error('HEAD\'s joining Mac lists no joined row: every later Phase 381 arm is UNREADABLE');
+    const want = reachedNamesOf(worldReading(), STAND_IN_IDS, true) ?? [];
+
+    // ---------------------------------------------------------------- JR, at Read
+    await armSafely('JR', async () => {
+      const c0 = await counters(o);
+      const screens = {};
+      for (const name of want) {
+        const sid = sharedIdOf(name);
+        const oid = ownerIdOf(name);
+        let last = null;
+        await waitFor(async () => {
+          const r = sid === null ? { status: 0, answer: null } : await phoneLib.screenRead(P.phone, P.door, sid);
+          const ow = oid === null ? null : captureOf(oid);
+          const s = r.answer?.screen ?? null;
+          last = { status: r.status, rows: s === null ? null : rowsOfScreen(s.lines), owner: ow === null ? null : trimRows(ow), via: ow === null ? null : 'capture-pane', typable: s?.typable ?? null, paste: s?.paste ?? null, pages: s?.pages ?? null };
+          return r.status === 200 && rowsEqual(last.rows, last.owner) ? true : null;
+        }, 12_000, 1_000);
+        screens[name] = last;
+      }
+      // 20 keys on the Claude Code key recorder's joined row, at Read.
+      const sRec = sharedIdOf(NAMES.rec);
+      const before = await counters(o);
+      const from = hr();
+      const answers = [];
+      for (let i = 0; i < 20; i += 1) {
+        const k = await phoneLib.sendKeys(P.phone, P.door, sRec, [{ t: String.fromCharCode(97 + (i % 26)) }], { turn: FIXTURE_Q, dialog: null });
+        const a = parsedOrNull(k.body);
+        answers.push(a === null ? { status: k.status } : { outcome: a.outcome ?? null, reason: a.reason ?? null, sentence: a.sentence ?? null });
+      }
+      await sleep(1_500);
+      const after = await counters(o);
+      arm('JR', {
+        screens,
+        keys: { sent: 20, answers, ownerWrites: before === null || after === null ? null : ownerWritesIn(after.req.slice(before.req.length)), recorderBytes: recorderReads(from) === null ? null : recorderHex(from).length / 2 },
+        counterLive: c0 !== null && after !== null && after.req.slice(c0.req.length).some(([r]) => r === 'screen'),
+        recorderLive: recorderReads(from) !== null,
+        world: worldReading(),
+        launchable: [...STAND_IN_IDS]
+      });
+    });
+
+    // ---------------------------------------------------------------- JNW, HEAD's window under the relayed phone
+    await armSafely('JNW', async () => {
+      const w = await windowTimes(j, joined, names.window, { P, sid: sharedIdOf(names.phone) });
+      report.printed.jnwHead = { times: w.times, phone: w.phone, load: load() };
+      arm('JNW', { ref: jnwRef, head: w.times, phone: w.phone });
+    });
+
+    // ---------------------------------------------------------------- JE
+    await armSafely('JE', async () => {
+      const sid = sharedIdOf(NAMES.std);
+      const ownerBefore = (await sessions(o)).filter((s) => Object.values(ids).includes(s.id)).map((s) => [s.id, s.status === 'exited' || s.status === 'discarded' ? s.status : 'live']).sort();
+      const c0 = await counters(o);
+      const from = hr();
+      const answers = {};
+      const verbs = {
+        end: (session, write) => phoneLib.endSession(P.phone, P.door, session, { write }),
+        remove: (session, write) => phoneLib.removeSession(P.phone, P.door, { session, write }),
+        rename: (session, write) => phoneLib.renameSession(P.phone, P.door, { session, name: 'p381 renamed', write })
+      };
+      for (const [verb, call] of Object.entries(verbs)) {
+        const w1 = phoneLib.freshWriteId();
+        const w2 = phoneLib.freshWriteId();
+        const a = await call(sid, w1);
+        const b = await call(UNKNOWN, w2);
+        answers[verb] = { shared: { status: a.status, body: typeof a.body === 'string' ? a.body : '', write: w1 }, unknown: { status: b.status, body: typeof b.body === 'string' ? b.body : '', write: w2 } };
+      }
+      await sleep(2_000);
+      const c1 = await counters(o);
+      const ownerAfter = (await sessions(o)).filter((s) => Object.values(ids).includes(s.id)).map((s) => [s.id, s.status === 'exited' || s.status === 'discarded' ? s.status : 'live']).sort();
+      const bytes = standinBytesSince(from);
+      arm('JE', { answers, logBytes: bytes, logsLive: bytes !== null, ownerWrites: c0 === null || c1 === null ? null : ownerWritesIn(c1.req.slice(c0.req.length)), counterLive: c0 !== null && c1 !== null, ownerBefore, ownerAfter });
+    });
+
+    // ---------------------------------------------------------------- JW, after his raise
+    await armSafely('JW', async () => {
+      const out = {};
+      const proposed = jpDevice === null ? { ok: false } : await sharing(o, 'proposeRaise', jpDevice);
+      const lines = proposed.ok && proposed.value !== null ? proposed.value.lines : null;
+      const confirmed = lines === null ? { ok: false } : await sharing(o, 'confirmRaise', { device: jpDevice, linesRead: lines, hashRead: proposed.value.hash });
+      const door = await status(o);
+      out.raise = { allowed: confirmed.ok === true, confirmState: door?.confirmState ?? null };
+      // The relayed screen takes keys once the owner's next answer says read and write.
+      const agentId = OVERLAID_IDS[2] ?? OVERLAID_IDS[0];
+      const sAgent = sharedIdOf(agentSessionName(agentId));
+      const typable = await waitFor(async () => {
+        const r = await phoneLib.screenRead(P.phone, P.door, sAgent);
+        return r.status === 200 && r.answer?.screen?.typable === true ? r.answer.screen : null;
+      }, 30_000, 1_000);
+      out.typableAfter = typable !== null;
+      // keys
+      {
+        const token = `p381k${agentId.replace(/[^a-z0-9]/g, '')}`;
+        const from = hr();
+        const k = await phoneLib.sendKeys(P.phone, P.door, sAgent, [{ t: token }], { turn: typable?.turn ?? FIXTURE_Q, dialog: typable?.dialog ?? null });
+        await waitFor(() => (agentHexCounts(Buffer.from(token).toString('hex'), from, agentId).own > 0 ? true : null), 15_000, 200);
+        await sleep(1_000);
+        out.keys = { ...agentHexCounts(Buffer.from(token).toString('hex'), from, agentId), outcome: parsedOrNull(k.body)?.outcome ?? null };
+      }
+      // paste, bracketed
+      {
+        const text = `p381 paste ${agentId}`;
+        const screen = (await phoneLib.screenRead(P.phone, P.door, sAgent)).answer?.screen ?? null;
+        const from = hr();
+        const p = await phoneLib.pasteText(P.phone, P.door, { session: sAgent, text, turn: screen?.turn ?? FIXTURE_Q, dialog: screen?.dialog ?? null });
+        const bracketedHex = Buffer.from(`\u001b[200~${text}\u001b[201~`).toString('hex');
+        await waitFor(() => (agentHexCounts(Buffer.from(text).toString('hex'), from, agentId).own > 0 ? true : null), 15_000, 200);
+        await sleep(1_000);
+        const c = agentHexCounts(Buffer.from(text).toString('hex'), from, agentId);
+        out.paste = { own: c.own, elsewhere: c.elsewhere, bracketed: agentHexCounts(bracketedHex, from, agentId).own === 1, outcome: parsedOrNull(p.body)?.outcome ?? null };
+      }
+      // say at Claude Code's stand-in and at Codex's, each at its empty prompt, from the door's own offer
+      const pageOf = async (sid) => parsedOrNull((await ask(P, 'GET', `/v1/session?id=${encodeURIComponent(sid)}`, null)).body)?.session ?? null;
+      out.say = {};
+      for (const [who, ownerKey, name] of [['claude', 'std', NAMES.std], ['codex', agentKey('codex'), agentSessionName('codex')]]) {
+        await tell(ids[ownerKey], [who === 'claude' ? { op: 'work', ms: 300 } : { op: 'idle' }]).catch(() => null);
+        const sid = sharedIdOf(name);
+        const offered = await waitFor(async () => ((await pageOf(sid))?.reply?.canSay === true ? true : null), 30_000, 1_000);
+        const text = `p381 say ${who}`;
+        const from = hr();
+        if (offered) await phoneLib.sayText(P.phone, P.door, sid, text);
+        await waitFor(() => ((logFrom(ids[ownerKey], from) ?? []).some((l) => l.kind === 'submitted') ? true : null), 15_000, 200);
+        await sleep(500);
+        const subs = (logFrom(ids[ownerKey], from) ?? []).filter((l) => l.kind === 'submitted');
+        out.say[who] = { offered: offered === true, submits: subs.length, text: subs.length === 1 && subs[0].hex === Buffer.from(text).toString('hex') };
+      }
+      out.say.offered = out.say.claude.offered === true && out.say.codex.offered === true;
+      // choose on Claude Code's stand-in's question
+      {
+        await tell(ids.std, [{ op: 'press', command: 'ls p381 choose' }]).catch(() => null);
+        const sid = sharedIdOf(NAMES.std);
+        const reply = await waitFor(async () => {
+          const rp = (await pageOf(sid))?.reply ?? null;
+          return rp !== null && Array.isArray(rp.pressable) && rp.pressable.length > 0 ? rp : null;
+        }, 30_000, 1_000);
+        const from = hr();
+        const c = reply === null ? null : await phoneLib.chooseOption(P.phone, P.door, sid, { question: reply.question, mark: reply.mark, marker: reply.pressable[0] });
+        await waitFor(() => ((logFrom(ids.std, from) ?? []).some((l) => l.kind === 'commit') ? true : null), 15_000, 200);
+        await sleep(500);
+        out.choose = { offered: reply !== null, commits: (logFrom(ids.std, from) ?? []).filter((l) => l.kind === 'commit').length, outcome: c === null ? null : parsedOrNull(c.body)?.outcome ?? null };
+        await tell(ids.std, [{ op: 'work', ms: 300 }]).catch(() => null);
+      }
+      // the shell: a key and a paste on its input line (no Enter, no line break), no reply offered
+      {
+        const sid = sharedIdOf(NAMES.shell);
+        const screen = (await phoneLib.screenRead(P.phone, P.door, sid)).answer?.screen ?? null;
+        await phoneLib.sendKeys(P.phone, P.door, sid, [{ t: 'p381shk' }], { turn: screen?.turn ?? FIXTURE_Q, dialog: screen?.dialog ?? null });
+        const keyOwn = (await waitFor(() => ((captureOf(ids.shell) ?? []).join('\n').includes('p381shk') ? true : null), 15_000, 250)) === true;
+        const screen2 = (await phoneLib.screenRead(P.phone, P.door, sid)).answer?.screen ?? null;
+        await phoneLib.pasteText(P.phone, P.door, { session: sid, text: 'p381 shell paste', turn: screen2?.turn ?? FIXTURE_Q, dialog: screen2?.dialog ?? null });
+        const pasteOwn = (await waitFor(() => ((captureOf(ids.shell) ?? []).join('\n').includes('p381 shell paste') ? true : null), 15_000, 250)) === true;
+        const page = await pageOf(sid);
+        out.shell = { captured: captureOf(ids.shell) !== null, keyOwn, pasteOwn, canSay: page?.reply?.canSay === true, pressable: Array.isArray(page?.reply?.pressable) ? page.reply.pressable : page === null ? null : [] };
+        const tid = tmuxIdOf(OWNER, ids.shell);
+        if (tid !== null) tmuxOut(OWNER, 'send-keys', '-t', tid, 'C-u');
+      }
+      arm('JW', out);
+      // Lowered again, so what follows reads the default level.
+      await sharing(o, 'setLevel', { device: jpDevice, level: 'read' }).catch(() => null);
+    });
+
+    // ---------------------------------------------------------------- JX: the door off, the tab closed, Leave
+    await armSafely('JX', async () => {
+      const sid = sharedIdOf(NAMES.shell);
+      const listedNow = async () => (sharedRowsIn((await ask(P, 'GET', J_WORD_TARGETS[0][1], null)).body) ?? []).map((x) => x.row.name).sort();
+      const keysOn = async (session) => {
+        const w = phoneLib.freshWriteId();
+        const k = await phoneLib.sendKeys(P.phone, P.door, session, [{ t: 'x' }], { turn: FIXTURE_Q, dialog: null, write: w });
+        return { status: k.status, body: typeof k.body === 'string' ? k.body : '', write: w };
+      };
+      const sameAsUnknown = async (session) => {
+        const a = await keysOn(session);
+        const b = await keysOn(UNKNOWN);
+        return a.status === b.status && withWrite(a.body, a.write, 'W') === withWrite(b.body, b.write, 'W');
+      };
+      // (a) his door off
+      await pocket(o, 'setDoor', { on: false });
+      const offRead = await waitStatus(o, (s) => s.state !== 'listening', 30_000);
+      await sleep(3_000);
+      const started = Date.now();
+      const scr = await phoneLib.screenRead(P.phone, P.door, sid);
+      const ms = Date.now() - started;
+      const wr = await keysOn(sid);
+      const wa = parsedOrNull(wr.body);
+      const off = { doorOff: offRead.ok, listed: await listedNow(), screen: { status: scr.status, ms, why: scr.answer?.why ?? null }, write: { status: wr.status, outcome: wa?.outcome ?? null, sentence: wa?.sentence ?? null } };
+      // his door on again: it opens as it was left, or is allowed again here
+      await doorOnAt(o, OWNER, OWNER_NAME).catch((err) => (report.printed.jxDoorBack = String(err?.message ?? err)));
+      await waitFor(async () => ((await listedNow()).length > 0 ? true : null), 60_000, 1_000);
+      // (b) the joining Mac's tab closed: the project's own removal, which keeps the join (D30)
+      await rev(j, `window.gmux.projects.remove(${J(joined.projectId)})`);
+      const tabClosed = await waitFor(async () => {
+        const js = await sharing(j, 'joins');
+        return js.ok && Array.isArray(js.value) && js.value.length > 0 && js.value.every((x) => x.open === false) ? true : null;
+      }, 20_000, 500);
+      await sleep(1_500);
+      const closed = { tabClosed: tabClosed === true, listed: await listedNow(), screen: { status: (await phoneLib.screenRead(P.phone, P.door, sid)).status }, write: { same: await sameAsUnknown(sid) } };
+      // (c) Leave
+      const joinId = ((await sharing(j, 'joins')).value ?? [])[0]?.id ?? null;
+      if (joinId !== null) await sharing(j, 'leave', joinId);
+      const leftJoin = await waitFor(async () => {
+        const js = await sharing(j, 'joins');
+        return js.ok && Array.isArray(js.value) && js.value.length === 0 ? true : null;
+      }, 20_000, 500);
+      await sleep(1_500);
+      const left = { leftJoin: leftJoin === true, listed: await listedNow(), screen: { status: (await phoneLib.screenRead(P.phone, P.door, sid)).status }, write: { same: await sameAsUnknown(sid) } };
+      arm('JX', { world: worldReading(), launchable: [...STAND_IN_IDS], off, closed, left });
+    });
+  });
+}
+
 // ---------------------------------------------------------------------------
 // The run
 // ---------------------------------------------------------------------------
@@ -3022,12 +3947,12 @@ try {
       for (const name of Object.keys(INHERITED)) delete env[name];
       return (String(run('/bin/sh', ['-lc', `command -v ${bare} || true`], { env }).stdout ?? '').trim().split('\n').pop() ?? '');
     };
-    const resolved = { owner: askShell(OWNER, 'claude'), joiner: askShell(JOINER, 'claude'), joiner0: askShell(JOINER0, 'claude'), joiner1: askShell(JOINER1, 'claude'), codex: askShell(OWNER, 'codex') };
+    const resolved = { owner: askShell(OWNER, 'claude'), joiner: askShell(JOINER, 'claude'), joiner0: askShell(JOINER0, 'claude'), joiner1: askShell(JOINER1, 'claude'), joinerphone: askShell(JOINERP, 'claude'), codex: askShell(OWNER, 'codex') };
     // PHASE 380: each renamed row's run name resolves to its wrapper, and none of its real names resolves at all.
     const renamed = Object.fromEntries(OVERLAID_IDS.map((id) => [agentBinOf(id), askShell(OWNER, agentBinOf(id))]));
     const hidden = Object.fromEntries(REAL_NAMES.map((b) => [b, askShell(OWNER, b)]));
     const runner = readFileSync(p318.runner, 'utf8');
-    resolvedOk = resolved.owner === join(BIN, 'claude') && resolved.joiner === join(BIN, 'claude') && resolved.joiner0 === join(BIN, 'claude') && resolved.joiner1 === join(BIN, 'claude') && resolved.codex === join(BIN, 'codex') && runner.includes(STANDIN_PATH) && Object.entries(renamed).every(([b, at]) => at === join(BIN, b));
+    resolvedOk = resolved.owner === join(BIN, 'claude') && resolved.joiner === join(BIN, 'claude') && resolved.joiner0 === join(BIN, 'claude') && resolved.joiner1 === join(BIN, 'claude') && resolved.joinerphone === join(BIN, 'claude') && resolved.codex === join(BIN, 'codex') && runner.includes(STANDIN_PATH) && Object.entries(renamed).every(([b, at]) => at === join(BIN, b));
     hiddenUnresolved = Object.values(hidden).every((where) => where === '');
     resolved.renamed = renamed;
     report.readings.resolves = { resolved, hidden };
@@ -3050,18 +3975,45 @@ try {
     }
     say(`installs (${checkout === ROOT ? 'HEAD' : checkout}): ${v.said}`);
   }
+  // ======================================================================
+  // PHASE 381, J0: the joining Mac's door recorded at HEAD, by the pinned tsx, against the parent's record. It starts
+  // no Electron: one door listener and one forwarder inside the recorder's own process, ended by it.
+  // ======================================================================
+  if (on('J0')) {
+    await armSafely('J0', async () => {
+      const out = join(RUN, 'j0-stable.json');
+      const r = run(process.execPath, [tsxCli(), '--tsconfig', 'tsconfig.node.json', J0_RECORDER, ROOT, out], { cwd: ROOT, timeout: 300_000, env: { ...process.env, HOME: OWNER.home, PATH: APP_PATH } });
+      let stableText = null;
+      try {
+        stableText = readFileSync(out, 'utf8');
+      } catch {
+        stableText = null;
+      }
+      let fixtureText = null;
+      try {
+        fixtureText = readFileSync(J0_FIXTURE, 'utf8');
+      } catch {
+        fixtureText = null;
+      }
+      arm('J0', j0ReadingOf({ exit: r.status, stableText, stderr: r.stderr, fixtureText }));
+    });
+  }
   OWNER.ts = makeStandin({ dir: join(RUN, 'ts-owner'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${OWNER_NAME}.`, servedPorts: [8443] } });
   JOINER.ts = makeStandin({ dir: join(RUN, 'ts-joiner'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINER_NAME}.` } });
   JOINER0.ts = makeStandin({ dir: join(RUN, 'ts-joiner0'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINER0_NAME}.` } });
   JOINER1.ts = makeStandin({ dir: join(RUN, 'ts-joiner1'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINER1_NAME}.` } });
+  // Phase 381: the joining phone's Mac publishes its own door; its stand-in says 8443 is held, so the door takes 10000.
+  JOINERP.ts = makeStandin({ dir: join(RUN, 'ts-joinerphone'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINERP_NAME}.`, servedPorts: [8443] } });
   OWNER.dns = await makeDnsStandin({ name: OWNER_NAME, mode: 'record' });
   JOINER.dns = await makeDnsStandin({ name: JOINER_NAME, mode: 'record' });
   JOINER0.dns = await makeDnsStandin({ name: JOINER0_NAME, mode: 'record' });
   JOINER1.dns = await makeDnsStandin({ name: JOINER1_NAME, mode: 'record' });
+  JOINERP.dns = await makeDnsStandin({ name: JOINERP_NAME, mode: 'record' });
   await joinerRelay.listen();
   await secondRelay.listen();
   await joiner0Relay.listen();
   await joiner1Relay.listen();
+  await joinerPRelay.listen();
   watch = watchForRealTailscale({ roots: () => [...shims, ...apps].filter((p) => p > 0), everyMs: 1_000 });
   say(`measuring ${ROOT} beside the parent ${resolve(PARENT)}${NEEDS_380 ? ` and 0.121.0 ${resolve(PARENT380)}` : ''}${NEEDS_3801 ? ` and 0.122.0 ${resolve(PARENT3801)}` : ''}; sockets ${COPIES.map((c) => c.socket).join(', ')}; load ${load()}`);
 
@@ -3356,6 +4308,8 @@ try {
         const p = await phonePoint(o, 'SH');
         if (p !== null) points.push(p);
       }
+      // Phase 381: Phase 378's joiner runs only when one of its arms is asked (NEEDS_378_JOINER).
+      if (NEEDS_378_JOINER) {
       if (link1 === null) throw new Error('no link was made, so no Mac can join: every arm after SH is UNREADABLE');
       writeFileSync(COLD_LINK, link1.text, { mode: 0o600 });
 
@@ -4112,6 +5066,19 @@ try {
         },
         { namesSocket: true, cold: true }
       );
+      }
+
+      // ------------------------------------------------------------ PHASE 381, at HEAD's owner
+      // The joining phone's Mac at 0.123.0 then HEAD, its phone paired once, before DG's setup (which leaves his
+      // store as 0.121.0 and 0.122.0 open it). JX turns his door off and on again and leaves the join.
+      if (NEEDS_381) {
+        try {
+          await phase381(o);
+        } catch (err) {
+          report.printed.phase381 = String(err?.message ?? err);
+          say(`Phase 381's block stopped: ${String(err?.message ?? err)}`);
+        }
+      }
 
       // ------------------------------------------------------------ DG's setup (Phase 380), at HEAD
       // A fresh every-agent link joined by this file's own node client (as J2's control is, and kept), and a second
@@ -4340,6 +5307,7 @@ try {
   await secondRelay.close().catch(() => undefined);
   await joiner0Relay.close().catch(() => undefined);
   await joiner1Relay.close().catch(() => undefined);
+  await joinerPRelay.close().catch(() => undefined);
   // Every agent stand-in this run started, each read again before it is signalled; never by pattern.
   const helloPids = new Set(safely("the stand-ins' hellos", () => hellos(STANDIN_DIR), []).flatMap((h) => [Number(h.pid), Number(h.runnerPid)]).filter((p) => Number.isInteger(p) && p > 1));
   const ours = (rows, pid) => {
@@ -4472,6 +5440,7 @@ try {
     protocolCalls: (sec.ipc.owner?.protocol ?? 0) + (sec.ipc.joiner?.protocol ?? 0),
     spawnLeaks
   });
+  for (const [id, why] of Object.entries(NOT_DRIVEN_P381)) if (NEEDS_381 || ARMS.has(id)) report.arms.push({ id, ok: null, notDriven: true, said: why });
   for (const id of ['PA', 'H0', ...[...ARMS].filter((x) => GRADERS[x] !== undefined), 'RUN']) {
     if (report.arms.some((a) => a.id === id)) continue;
     if (report.error === undefined) cannotRead(id, 'the run never read it');
