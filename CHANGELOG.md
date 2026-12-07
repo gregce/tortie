@@ -12,7 +12,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ### Fixed
 
-- Joining a shared project again after leaving it no longer stops at Start: the code now goes into a fresh copy beside the one the first join used, and that old copy is left as it was until you remove it
+- Joining a shared project again after leaving it no longer stops at Start: the code now goes into a fresh copy beside the one the first join used, and that old copy is left as it was until you remove it ([`680531bd`](https://github.com/gregce/tortie/commit/680531bd))
 
 ## 0.122.0 (2026-12-07)
 
