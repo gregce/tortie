@@ -8,7 +8,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ### Changed
 
-- A shared project's Sessions link now lets the other Mac see every agent's sessions in that project, not just Claude Code's, and type into them once you allow it. A Mac or link shared before this version keeps Claude Code's alone until you share again, and a Mac on an older version that joins a new link marks every session as Claude Code's.
+- A shared project's Sessions link now lets the other Mac see every agent's sessions in that project, not just Claude Code's, and type into them once you allow it. A Mac or link shared before this version keeps Claude Code's alone until you share again, and a Mac on an older version that joins a new link marks every session as Claude Code's ([`a115f26e`](https://github.com/gregce/tortie/commit/a115f26e))
 
 ### Fixed
 
