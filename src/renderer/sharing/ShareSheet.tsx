@@ -2,10 +2,12 @@
  * The two sheets on HIS Mac that end in a press over a hashed line (Phase 378,
  * build/p378/SPEC.md D3, D5, D16, D42): Share, and the raise to Read and write.
  *
- * SHARE (D42). Title `Share <name>`; Claude Code's mark and main's share line
- * ("Lets the first Mac that opens your link before Thu 16:02 read your Claude
- * Code sessions of p1 (/Users/someone/p1).", the hashed fact his press records,
- * D3); one step row, `This Mac can be reached` with the public name, drawn done
+ * SHARE (D42). Title `Share <name>`; main's share line ("Lets the first Mac
+ * that opens your link before Thu 16:02 read your agent sessions of p1
+ * (/Users/someone/p1).", the hashed fact his press records, D3), after Claude
+ * Code's mark only for an Orchestrator draft, whose line names Claude Code
+ * (Phase 380, build/p380/SPEC.md D18: a Sessions draft made since reaches
+ * every agent's sessions, and the renderer draws main's bytes); one step row, `This Mac can be reached` with the public name, drawn done
  * in the Phone page's step style; the rest of the door's lines under a shut
  * `Details`. Before the press, `Make link` and `Cancel`; after it, the read-only
  * `Invite link` field with `Copy`, then `Cancel invite` and `Done`.
@@ -38,7 +40,8 @@
  * with two segments, `Sessions` and `Orchestrator`; Sessions is where the sheet
  * opens, and a Sessions share asks main exactly as the parent asked
  * (`proposeShare(folder)`, no second argument), so its line, its hash and its
- * link are the parent's byte for byte. Choosing Orchestrator asks main for an
+ * link are main's Sessions draft (the parent's byte for byte until Phase 380
+ * made that draft an every-agent one in main). Choosing Orchestrator asks main for an
  * Orchestrator draft (`proposeShare(folder, 'orchestrator')`): main's ONE line
  * then also says the joined Mac uses the project's shared folder, which is the
  * fact his press records, and the steps card gains `Shared folder`. A segment
@@ -187,11 +190,16 @@ export function sheetKeyDown(
   }
 }
 
-/** Claude Code's mark and one line: the glyph says what is shared (his ask). */
-function GlyphLine({ text }: { text: string }): React.JSX.Element {
+/**
+ * Main's one line, after Claude Code's mark when the line says Claude Code (his
+ * ask that an icon say so). Since Phase 380 (D18) the mark stands only before
+ * an Orchestrator draft's line: a Sessions draft made now reaches every agent's
+ * sessions and its line says agent sessions, so it is drawn with no mark.
+ */
+function GlyphLine({ text, mark }: { text: string; mark: boolean }): React.JSX.Element {
   return (
     <p className="sharing-glyph-line">
-      <AgentIcon agent="claude" size={14} className="sharing-glyph" />
+      {mark ? <AgentIcon agent="claude" size={14} className="sharing-glyph" /> : null}
       <span>{text}</span>
     </p>
   );
@@ -493,7 +501,7 @@ export function ShareSheetView(props: ShareSheetViewProps): React.JSX.Element {
               </p>
             ) : showLine ? (
               <>
-                <GlyphLine text={current.line} />
+                <GlyphLine text={current.line} mark={draftFlavor(current) === 'orchestrator'} />
                 {(status !== null && status.reachable !== null) || folder !== null ? (
                   <div className="sharing-steps">
                     {status !== null && status.reachable !== null ? <ReachableRow name={status.reachable} /> : null}

@@ -892,11 +892,11 @@ describe('A11', () => {
 });
 
 // ---------------------------------------------------------------------------
-// A12 — fulfil(): the one shape, and the twelve widenings
+// A12 — fulfil(): the one shape, and the twelve widenings (fifteen since Phase 380)
 // ---------------------------------------------------------------------------
 
 describe('A12', () => {
-  it('A12: isPocketFulfilment accepts the honest join and refuses each of D9’s twelve widenings', () => {
+  it('A12: isPocketFulfilment accepts the honest join and refuses each of D9’s twelve widenings, and Phase 380’s three more', () => {
     const phone = phoneRow(makeMac('Phone'));
     const invite = inviteFields();
     const other = inviteFields({ id: 'b'.repeat(32), project: P2, name: 'p2' });
@@ -936,6 +936,27 @@ describe('A12', () => {
     ];
     expect(widenings.length).toBe(12);
     for (const [what, a, d, i] of widenings) expect(isPocketFulfilment(before, a, i, d), what).toBe(false);
+    // PHASE 380 (build/p380/SPEC.md D4; moved on purpose): rows 13 to 15, each
+    // over the door that holds the invite it names. The honest every-agent join
+    // is accepted first, its device the invite's agent exactly.
+    const star = inviteFields({ agent: '*' });
+    const beforeStar: PocketExecutionFields = { ...BASE, phones: [phone], invites: [star, other] };
+    const afterStar = (d: PocketPhoneFields): PocketExecutionFields => ({ ...beforeStar, invites: [other], phones: [phone, d] });
+    const starDevice = joinedDeviceOf(presented, star);
+    expect(starDevice.scope?.agent).toBe('*');
+    expect(isPocketFulfilment(beforeStar, afterStar(starDevice), star, starDevice)).toBe(true);
+    const starOverClaude = { ...device, scope: { ...device.scope!, agent: '*' as const } };
+    const claudeOverStar = { ...starDevice, scope: { ...starDevice.scope!, agent: 'claude' as const } };
+    const starOrch = inviteFields({ agent: '*', routes: scopeRoutesFor('read', 'orchestrator') });
+    const beforeOrch: PocketExecutionFields = { ...BASE, phones: [phone], invites: [starOrch, other] };
+    const starOrchDevice = joinedDeviceOf(presented, starOrch);
+    const more: [string, PocketExecutionFields, PocketExecutionFields, PocketPhoneFields, PocketInviteFields][] = [
+      ['13 an every-agent device over a Claude Code invite', before, after(starOverClaude), starOverClaude, invite],
+      ['14 a Claude Code device over an every-agent invite', beforeStar, afterStar(claudeOverStar), claudeOverStar, star],
+      ['15 an every-agent invite beside the four peer routes', beforeOrch, { ...beforeOrch, invites: [other], phones: [phone, starOrchDevice] }, starOrchDevice, starOrch]
+    ];
+    expect(widenings.length + more.length).toBe(15);
+    for (const [what, b, a, d, i] of more) expect(isPocketFulfilment(b, a, i, d), what).toBe(false);
     // Another invite named the other way: the device is honest for `other`, but `invite` is the one handed.
     expect(isPocketFulfilment(before, after(joinedDeviceOf(presented, other)), invite, joinedDeviceOf(presented, other))).toBe(false);
     // An invite the door does not hold: neither spent nor added beside every invite kept.
@@ -1391,13 +1412,14 @@ describe('the link and the secret', () => {
     const device = h.store().phones[0] as PocketPhoneFields;
     expect(heard[0]).toEqual(device);
     expect(device.id).toBe(phoneIdOf(mac.signPublic));
-    expect(device.scope).toEqual({ project: P1, level: 'read', agent: 'claude', routes: READ_SORTED, invite: made.invite });
+    // PHASE 380 (D4; moved on purpose): a Sessions draft is every agent's, and the join copies it.
+    expect(device.scope).toEqual({ project: P1, level: 'read', agent: '*', routes: READ_SORTED, invite: made.invite });
     expect(device.pushToken).toBe('');
     const recorded = JSON.parse(recordFile()) as { confirmations: Record<string, { lines: string[]; at: number }> };
     expect(recorded.confirmations['pocket:door']?.lines).toEqual(describePocketDoor(h.rawFields()).lines);
     expect(recorded.confirmations['pocket:door']?.at).toBe(NOW);
     expect(describePocketDoor(h.rawFields()).lines).toContain(
-      `Allows "Studio", key ${pairing.pairFingerprint(mac.signPublic, mac.exchangePublic, mac.clientPublic)}, to read the Claude Code sessions in ${P1}`
+      `Allows "Studio", key ${pairing.pairFingerprint(mac.signPublic, mac.exchangePublic, mac.clientPublic)}, to read the agent sessions in ${P1}`
     );
     expect(h.store().joins).toEqual([
       { device: device.id, at: NOW, challenge: challengeOf(secretOfLink(made.link), SHARE.challenge), cert: certOf(mac.clientPublic), until: NOW + POCKET_RESERVE_MS }

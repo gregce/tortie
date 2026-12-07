@@ -86,8 +86,9 @@
  *
  * ## A device's own limits (Phase 377, build/p377/SPEC.md D8, D9)
  *
- * A paired device may be held to the Claude Code sessions of one project at
- * one level (`./device-scope.ts`). The door-wide served set is still asked
+ * A paired device may be held to the agent sessions its scope names (Claude
+ * Code's, or since Phase 380 every launchable agent's) of one project at one
+ * level (`./device-scope.ts`). The door-wide served set is still asked
  * first, before the pairing arm and the signature, so a waiting route spends
  * no nonce. Once the signature holds, main knows WHICH device asked, and asks
  * {@link PocketHandlerDeps.deviceServes} whether the route serves THAT device:

@@ -450,6 +450,38 @@
  * peer port and the orchestrator port after it, so its names dep rides the
  * onResume line).
  *
+ * PHASE 380 ADDED TWENTY-THREE (build/p380/SPEC.md §8.2), 958 entries in all,
+ * at the end of the table, for a Sessions share that reaches every agent:
+ * `EA1a` to `EA6b`, at least one per EA rule (an Orchestrator draft written
+ * every agent, '*' spelled a second time, a join that writes Claude Code over
+ * any link, each of the three readers accepting every agent beside a peer
+ * route, the every-agent arm comparing the session's agent with the scope's, a
+ * shell added to the reach, the reach read from a list of the scope's own, a
+ * lowering and a raise that move the agent, sharedAgentOf answering the raw id
+ * or an absent agent as a shell, every shared session stamped Claude Code
+ * again, everyAgent on an Orchestrator Mac and on every Sessions link), and
+ * `DS2p`, `DS4p`, `SP1p`, `SP2p`, `SP9p`, `SP9q` and `PR7p`, one per DRIVEN
+ * clause the phase moved in an older rule (an absent agent key, every line
+ * saying Claude Code, the invite's agent left out of its slot, the join taking
+ * the device's own agent, each row's agent on the phone's path and written
+ * into the composer's row, the draft's agent not its flavor's). One more
+ * driven check joined, `agents`, the phase's two vitest files
+ * (`p380-every-agent.test.ts`, `p380-joiner-agents.test.ts`), the moved
+ * `p378-invite.test.ts` and `p378-door.test.ts` (E11, the status's
+ * `everyAgent`, and the moved H7 live there; the integrator joined it) in the
+ * clone, this harness's own tag as `unit` is.
+ * Every `alsoRed` was MEASURED on 2026-12-06 (the 30 arms in 679.6 s, load
+ * average 21 to 26): sixteen redden `agents`, four the live `hostile` client.
+ * `EA2c` (the join check's own refusal), `DS2p` and `SP9q` are read by their
+ * gate rule alone: the join check is shadowed by the scope's reader for a
+ * device that presents (EA2 reads its own if), and no vitest row reaches the
+ * other two edits. `EA6a` and `EA6b` redden `agents` too since the
+ * integrator joined `p378-door.test.ts` (E11 drives the status). Seven arms were
+ * RE-ANCHORED on lines the phase rewrote, each keeping its intent and its
+ * rule: `DS2a` (the agent's one test names both literals), `SP9a` (the phone's
+ * answer is handed back by its own statement) and `A12a`, `A12b`, `A12c`,
+ * `A12k`, `A12l` (the join's shape takes `invite.agent`).
+ *
  * An ablation that leaves the check green is a hole in the check. An ablation
  * that reddens only rules OTHER than its own is a finding about the check
  * rather than about the build, and it is printed as one.
@@ -523,6 +555,7 @@
  *   P313_ONLY=A12a,A12b,A12c,A12d,A12e,A12f,A12g,A12h,A12i,A12j,A12k,A12l node build/ablation-p313.mjs  D9's twelve widenings
  *   P313_ONLY=A3,AR8i,AR10a,AR10b,AR10c,L5s node build/ablation-p313.mjs  the six Phase 378 re-anchored
  *   P313_ONLY=PR1a,PR1b,PR2a,PR3a,PR3b,PR4a,PR5a,PR5b,PR6a,PR7a,PR8a,PR9a,PR10a,WB1a,WB2a,WB3a,WB4a,WB4b,WB5a,WB6a,DS3m,DS6m,DS9m,D4e node build/ablation-p313.mjs  Phase 379's twenty-three and the one it re-anchored
+ *   P313_ONLY=EA1a,EA1b,EA1c,EA2a,EA2b,EA2c,EA3a,EA3b,EA3c,EA4a,EA4b,EA5a,EA5b,EA5c,EA6a,EA6b,DS2p,DS4p,SP1p,SP2p,SP9p,SP9q,PR7p node build/ablation-p313.mjs  Phase 380's twenty-three
  *   P313_ONLY=SU07,SU08,SU21 node build/ablation-p313.mjs  the return's two arms and the confirm call's, read where Phase 378.2 moved them (SU21 re-pointed)
  *   P313_ALLOW_RED_BASE=1 node build/ablation-p313.mjs
  *   P313_SCRATCH=/private/var/tmp/<dir> node build/ablation-p313.mjs  the clone under that directory
@@ -635,6 +668,8 @@ const SHARING_CONTRACT = 'src/shared/ipc/sharing.ts';
 const PEER_SERVER = 'src/main/pocket/peer-server.ts';
 const WAYBACK_DOOR = 'src/main/sharing/wayback-door.ts';
 const WAYBACK_CLIENT = 'src/main/sharing/wayback-client.ts';
+// PHASE 380: the joining Mac's sessions, where a shared row's agent is held.
+const SHARING_SESSIONS = 'src/main/sharing/sessions.ts';
 
 /**
  * The checks this harness runs inside the clone, in order. Each prints its
@@ -700,7 +735,14 @@ const CHECKS = [
   // host, way-back and registrar files, DRIVEN in the clone, for the arms whose
   // edit is a §9.1 row's "red without it" (R1 to R12, L1 to L4, O1 to O9, W1 to
   // W14, I1 to I4). `[p313 orchestrator]` is this harness's own tag, as `unit` is.
-  ['orchestrator', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p379-door.test.ts', 'src/main/pocket/door/__tests__/p379-peer-listener.test.ts', 'src/main/pocket/__tests__/p379-host.test.ts', 'src/main/sharing/__tests__/p379-wayback.test.ts', 'src/main/sharing/__tests__/p379-registrar.test.ts'], { tag: 'orchestrator', relative: true }]
+  ['orchestrator', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p379-door.test.ts', 'src/main/pocket/door/__tests__/p379-peer-listener.test.ts', 'src/main/pocket/__tests__/p379-host.test.ts', 'src/main/sharing/__tests__/p379-wayback.test.ts', 'src/main/sharing/__tests__/p379-registrar.test.ts'], { tag: 'orchestrator', relative: true }],
+  // PHASE 380 (build/p380/SPEC.md §8.2, §8.5): the phase's two vitest files
+  // (E1 to E11 over the scope, the invite, the hash, the join and the status;
+  // J1 to J6 over the joining Mac's rows), the moved p378-invite.test.ts
+  // rows and p378-door.test.ts, where E11 (the status's everyAgent) and the
+  // moved H7 live, DRIVEN in the clone. `[p313 agents]` is this harness's own tag, as
+  // `unit` is.
+  ['agents', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p380-every-agent.test.ts', 'src/main/sharing/__tests__/p380-joiner-agents.test.ts', 'src/main/pocket/__tests__/p378-invite.test.ts', 'src/main/pocket/__tests__/p378-door.test.ts'], { tag: 'agents', relative: true }]
 ];
 
 /**
@@ -9531,8 +9573,9 @@ const ABLATIONS = [
     name: 'the scope’s agent compared with startsWith',
     why: 'D1, his "only work for claude code sessions": the agent is the literal claude by ===, and a scope that says claudex or "claude " is not Claude Code (row A4).',
     file: DEVICE_SCOPE,
-    from: '  if (agent !== POCKET_DEVICE_AGENT) return null;',
-    to: '  if (!String(agent).startsWith(POCKET_DEVICE_AGENT)) return null;',
+    // RE-ANCHORED BY PHASE 380 (build/p380/SPEC.md D1, D2): the one test names both literals now.
+    from: '  if (agent !== POCKET_DEVICE_AGENT && agent !== POCKET_EVERY_AGENT) return null;',
+    to: '  if (!String(agent).startsWith(POCKET_DEVICE_AGENT) && agent !== POCKET_EVERY_AGENT) return null;',
     needs: ['gate', 'devices']
   },
   {
@@ -10072,8 +10115,9 @@ const ABLATIONS = [
     name: 'a level on a phone’s sessions answer',
     why: 'D31, rows H7 and P1: a phone’s answer is the composer’s own object, byte for byte as before; a level on it moves every phone’s sessions bytes.',
     file: DEVICE_ROUTES,
-    from: '      return answer === null || level === null ? answer : { ...answer, level };',
-    to: "      return answer === null ? answer : { ...answer, level: level ?? 'read' };",
+    // RE-ANCHORED BY PHASE 380 (build/p380/SPEC.md D11): the phone's answer is handed back by its own statement.
+    from: '      if (answer === null || level === null) return answer;',
+    to: '      if (answer === null) return answer;',
     needs: ['gate', 'shares']
   },
   {
@@ -10183,8 +10227,8 @@ const ABLATIONS = [
     name: 'a join at read and write accepted',
     why: 'D9: the link never gives Read and write; only his press in Settings raises a Mac.',
     file: PAIRING,
-    from: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];",
-    to: '  const want = [invite.project, scope.level, POCKET_DEVICE_AGENT, [...invite.routes], invite.id];',
+    from: "  const want = [invite.project, 'read', invite.agent, [...invite.routes], invite.id];",
+    to: '  const want = [invite.project, scope.level, invite.agent, [...invite.routes], invite.id];',
     needs: ['gate', 'shares']
   },
   {
@@ -10194,8 +10238,8 @@ const ABLATIONS = [
     name: 'a join for another folder accepted',
     why: 'D9, case L1: the invite names one folder, the one his line drew; a join naming another reaches sessions he never shared.',
     file: PAIRING,
-    from: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];",
-    to: "  const want = [scope.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];",
+    from: "  const want = [invite.project, 'read', invite.agent, [...invite.routes], invite.id];",
+    to: "  const want = [scope.project, 'read', invite.agent, [...invite.routes], invite.id];",
     needs: ['gate', 'shares']
   },
   {
@@ -10205,8 +10249,8 @@ const ABLATIONS = [
     name: 'a join for another agent accepted',
     why: 'D9, his "only work for claude code sessions": a joined Mac reaches Claude Code and nothing else.',
     file: PAIRING,
-    from: "  const scope = device.scope === undefined ? null : pocketDeviceScopeOf(device.scope);\n  if (scope === null) return false;\n  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];",
-    to: "  const scope = device.scope === undefined ? null : device.scope;\n  if (scope === null) return false;\n  const want = [invite.project, 'read', scope.agent, [...invite.routes], invite.id];",
+    from: "  const scope = device.scope === undefined ? null : pocketDeviceScopeOf(device.scope);\n  if (scope === null) return false;\n  // PHASE 380 (D4): the device's agent is the invite's, exactly.\n  const want = [invite.project, 'read', invite.agent, [...invite.routes], invite.id];",
+    to: "  const scope = device.scope === undefined ? null : device.scope;\n  if (scope === null) return false;\n  // PHASE 380 (D4): the device's agent is the invite's, exactly.\n  const want = [invite.project, 'read', scope.agent, [...invite.routes], invite.id];",
     needs: ['gate', 'shares']
   },
   {
@@ -10293,8 +10337,8 @@ const ABLATIONS = [
     name: 'a join with a wider route list accepted',
     why: 'D2, D9: the stored routes are the invite’s copy of the Read list; a wider copy waits for no press when a later build widens a level.',
     file: PAIRING,
-    from: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];",
-    to: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...scope.routes], invite.id];",
+    from: "  const want = [invite.project, 'read', invite.agent, [...invite.routes], invite.id];",
+    to: "  const want = [invite.project, 'read', invite.agent, [...scope.routes], invite.id];",
     needs: ['gate', 'shares']
   },
   {
@@ -10304,8 +10348,8 @@ const ABLATIONS = [
     name: 'a join naming another invite accepted',
     why: 'D9: the device names the invite it spent, so Cancel of that invite and Remove of that Mac name one another.',
     file: PAIRING,
-    from: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];",
-    to: "  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], scope.invite];",
+    from: "  const want = [invite.project, 'read', invite.agent, [...invite.routes], invite.id];",
+    to: "  const want = [invite.project, 'read', invite.agent, [...invite.routes], scope.invite];",
     needs: ['gate', 'shares']
   },
   // -------------------------------------------------------------------------
@@ -10595,6 +10639,262 @@ const ABLATIONS = [
     from: "import type { PeerAsk } from '../pocket/peer-server';",
     to: "import type { PeerAsk } from '../pocket/peer-server';\nimport { scopedPocketWrites } from '../pocket/device-writes';\nvoid scopedPocketWrites;",
     needs: ['gate']
+  },
+  // ---------------------------------------------------------------------------
+  // PHASE 380 (build/p380/SPEC.md §8.2): a Sessions share reaches every agent.
+  // One arm or more per new clause (EA1 to EA6) and per moved DRIVEN clause
+  // (DS2, DS4, SP1, SP2, SP9, SP10, PR6, PR7), each red on the rule that owns
+  // it; `alsoRed` names the checks each was MEASURED reddening beside it.
+  // ---------------------------------------------------------------------------
+  {
+    n: 'EA1a',
+    rule: 'EA1',
+    alsoRed: ['PR7', 'agents'],
+    name: 'an every-agent invite drafted for an Orchestrator link too',
+    why: 'D4, and the main session’s default: Orchestrator stays Claude Code only; an Orchestrator link that reached every agent would hand the second person every session and the shared folder on one press.',
+    file: INVITES,
+    from: "      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT,",
+    to: '      agent: POCKET_EVERY_AGENT,',
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'EA1b',
+    rule: 'EA1',
+    alsoRed: ['EA6'],
+    name: "'*' spelled a second time, beside the Mac's status",
+    why: 'D1: the literal is spelled once, as POCKET_EVERY_AGENT; a second spelling is one a later round changes in one place and not the other.',
+    file: IPC,
+    from: 'macs.push(scope.agent === POCKET_EVERY_AGENT ? { ...mac, everyAgent: true } : mac);',
+    to: "macs.push(scope.agent === '*' ? { ...mac, everyAgent: true } : mac);",
+    needs: ['gate']
+  },
+  {
+    n: 'EA1c',
+    rule: 'EA1',
+    alsoRed: ['agents'],
+    name: 'joinedDeviceOf writing Claude Code whatever the invite said',
+    why: 'D4: the join writes exactly the reach his press agreed to; a join that writes Claude Code over an every-agent link narrows it with no word, and one that wrote every agent over a Claude Code link would widen a share made before this phase.',
+    file: PAIRING,
+    from: "    level: 'read',\n    agent: invite.agent,\n    routes: Object.freeze([...invite.routes]),",
+    to: "    level: 'read',\n    agent: POCKET_DEVICE_AGENT,\n    routes: Object.freeze([...invite.routes]),",
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'EA2a',
+    rule: 'EA2',
+    alsoRed: ['hostile', 'agents'],
+    name: 'the scope reader accepting every agent beside a peer route',
+    why: 'D2: an Orchestrator scope claiming every agent is refused whole at every read, so no planted store can make one.',
+    file: DEVICE_SCOPE,
+    from: '  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n',
+    to: '',
+    needs: ['gate', 'agents', 'hostile']
+  },
+  {
+    n: 'EA2b',
+    rule: 'EA2',
+    alsoRed: ['agents'],
+    name: 'the invite reader accepting every agent beside a peer route',
+    why: 'D2: an Orchestrator invite claiming every agent is refused whole as the store is read.',
+    file: PAIRING,
+    from: '  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n',
+    to: '',
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'EA2c',
+    rule: 'EA2',
+    name: 'the join check accepting an every-agent invite beside a peer route',
+    why: 'D4, row 15: the join’s one check refuses an every-agent invite that carries the peer routes on its own, whatever a device’s scope says.',
+    file: PAIRING,
+    from: '  if (invite.agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(invite.routes)) return false;\n',
+    to: '',
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'EA3a',
+    rule: 'EA3',
+    alsoRed: ['DS2', 'agents'],
+    name: 'the every-agent arm comparing the session’s agent with the scope’s',
+    why: 'D5: under an every-agent scope a session whose agent is literally \'*\' would be inside; the arm asks the compiled list and nothing else.',
+    file: DEVICE_SCOPE,
+    from: '      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId)',
+    to: '      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId) || session.agent === scope.agent',
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'EA3b',
+    rule: 'EA3',
+    alsoRed: ['DS2', 'hostile', 'agents'],
+    name: 'a shell added to the reach',
+    why: 'D5 and Phase 346’s answer 7: a shell is his own login shell, outside every share; the reach is the compiled launchable list.',
+    file: DEVICE_SCOPE,
+    from: '      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId)',
+    to: "      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId) || session.agent === 'shell'",
+    needs: ['gate', 'agents', 'hostile']
+  },
+  {
+    n: 'EA3c',
+    rule: 'EA3',
+    alsoRed: ['DS2'],
+    name: 'the reach read from a list of the scope’s own, not the registry',
+    why: 'D5, refusal 5: the every-agent reach is the COMPILED launchable list, which no configuration reaches; a list of its own is one a later round widens unseen.',
+    file: DEVICE_SCOPE,
+    from: "import { LAUNCHABLE_AGENT_IDS } from '../agents/registry';",
+    to: "const LAUNCHABLE_AGENT_IDS: readonly string[] = Object.freeze(['claude', 'codex', 'gemini', 'pi', 'opencode', 'shell']);",
+    needs: ['gate']
+  },
+  {
+    n: 'EA4a',
+    rule: 'EA4',
+    alsoRed: ['SP10', 'PR6', 'agents'],
+    name: 'loweredScopeOf writing Claude Code',
+    why: 'D6: a lowering keeps the agent, so the lowering of an every-agent Mac is still a subtraction and never narrows it with no word.',
+    file: DEVICE_SCOPE,
+    from: "    level: 'read',\n    agent: scope.agent,",
+    to: "    level: 'read',\n    agent: POCKET_DEVICE_AGENT,",
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'EA4b',
+    rule: 'EA4',
+    alsoRed: ['PR6', 'agents'],
+    name: 'raisedScopeOf writing every agent',
+    why: 'D6, NO SILENT WIDENING: a raise of a Claude Code Mac stays Claude Code’s; a level press never widens which agents a Mac reaches.',
+    file: DEVICE_SCOPE,
+    from: "    level: 'read-write',\n    agent: scope.agent,",
+    to: "    level: 'read-write',\n    agent: POCKET_EVERY_AGENT,",
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'EA5a',
+    rule: 'EA5',
+    alsoRed: ['agents'],
+    name: 'sharedAgentOf answering the raw id',
+    why: 'D12: the owner’s door is whoever wrote the link, so no id it sends is drawn unless this Mac’s compiled registry has it.',
+    file: SHARING_SESSIONS,
+    from: "  return typeof raw === 'string' && LAUNCHABLE_AGENT_IDS.includes(raw as LaunchableAgentId) ? raw : 'shell';",
+    to: "  return typeof raw === 'string' ? raw : 'shell';",
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'EA5b',
+    rule: 'EA5',
+    alsoRed: ['agents'],
+    name: 'an absent agent read as a shell',
+    why: 'D12: an owner on 0.121.0 or older sends no agent and its scope is Claude Code’s, so absent is Claude Code; read as a shell every joined Mac of an older owner draws no Claude Code mark.',
+    file: SHARING_SESSIONS,
+    from: "  if (raw === undefined) return 'claude';\n",
+    to: '',
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'EA5c',
+    rule: 'EA5',
+    alsoRed: ['agents'],
+    name: 'every shared session stamped Claude Code again',
+    why: 'D12: the joining Mac draws each row as its own agent; stamped Claude Code, a Gemini session shared with it is drawn with Claude’s mark.',
+    file: SHARING_SESSIONS,
+    from: '        agent: row.agent as AgentKind,',
+    to: "        agent: 'claude',",
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'EA6a',
+    rule: 'EA6',
+    name: 'everyAgent set for an Orchestrator Mac',
+    why: 'D16: an Orchestrator Mac is Claude Code’s by its reader; a status saying every agent for it would draw a row that is false.',
+    file: IPC,
+    from: "macs.push({ ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id) });",
+    to: "macs.push({ ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id), everyAgent: true });",
+    alsoRed: ['agents'],
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'EA6b',
+    rule: 'EA6',
+    name: 'everyAgent set for every Sessions link',
+    why: 'D16: a Claude Code link made before this phase reaches Claude Code alone, and Settings draws Claude’s mark on its row from this fact.',
+    file: IPC,
+    from: 'if (!isOrchestratorInvite(invite)) return invite.agent === POCKET_EVERY_AGENT ? { ...open, everyAgent: true } : open;',
+    to: 'if (!isOrchestratorInvite(invite)) return { ...open, everyAgent: true };',
+    alsoRed: ['agents'],
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'DS2p',
+    rule: 'DS2',
+    name: 'an absent agent key accepted by the scope reader’s test',
+    why: 'D1: every agent is a VALUE of the key, never its absence, so a row that lost a key never reads wider.',
+    file: DEVICE_SCOPE,
+    from: '  if (agent !== POCKET_DEVICE_AGENT && agent !== POCKET_EVERY_AGENT) return null;',
+    to: '  if (agent !== POCKET_DEVICE_AGENT && agent !== POCKET_EVERY_AGENT && agent !== undefined) return null;',
+    needs: ['gate']
+  },
+  {
+    n: 'DS4p',
+    rule: 'DS4',
+    alsoRed: ['SP1', 'PR7', 'agents'],
+    name: 'every line saying Claude Code whatever the agent',
+    why: 'D3: the line is the hashed fact his press records, so it says what the scope or the link reaches; an every-agent link drawn as Claude Code’s is consent to less than it gives.',
+    file: PAIRING,
+    from: "  return agent === POCKET_EVERY_AGENT ? 'agent' : 'Claude Code';",
+    to: "  return agent === POCKET_EVERY_AGENT ? 'Claude Code' : 'Claude Code';",
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'SP1p',
+    rule: 'SP1',
+    alsoRed: ['agents'],
+    name: 'the invite’s agent left out of its hashed slot',
+    why: 'D3: \'*\' is hashed in the agent place, so an every-agent link is a fact his record holds; written as Claude Code there, a widened link hashes as the narrow one.',
+    file: PAIRING,
+    from: "  return ['invite-v1', invite.id, invite.project, invite.name, invite.level, [...invite.routes], invite.agent, invite.end];",
+    to: "  return ['invite-v1', invite.id, invite.project, invite.name, invite.level, [...invite.routes], 'claude', invite.end];",
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'SP2p',
+    rule: 'SP2',
+    alsoRed: ['agents'],
+    name: 'the join’s shape taking the device’s own agent',
+    why: 'D4, rows 13 and 14: the device’s agent must equal the invite’s; taken from the device, an every-agent device joins over a Claude Code link made before this phase.',
+    file: PAIRING,
+    from: "  const want = [invite.project, 'read', invite.agent, [...invite.routes], invite.id];",
+    to: "  const want = [invite.project, 'read', scope.agent, [...invite.routes], invite.id];",
+    needs: ['gate', 'agents']
+  },
+  {
+    n: 'SP9p',
+    rule: 'SP9',
+    alsoRed: ['hostile', 'agents'],
+    name: 'each row’s agent added on the phone’s path too',
+    why: 'D11, §7: a phone is answered as before, byte for byte; an agent on its rows moves every phone’s sessions bytes.',
+    file: DEVICE_ROUTES,
+    from: '      if (answer === null || level === null) return answer;',
+    to: '      if (answer === null || level === null) return answer === null ? answer : { ...answer, rows: rowsWithAgents(deps.facts, answer.rows) };',
+    needs: ['gate', 'agents', 'hostile']
+  },
+  {
+    n: 'SP9q',
+    rule: 'SP9',
+    name: 'a row’s agent written into the composer’s own row object',
+    why: 'D11: the held path composes new rows; writing into the composer’s own objects changes what anything else holding them reads.',
+    file: DEVICE_ROUTES,
+    from: '    return agent === undefined ? row : { ...row, agent };',
+    to: '    return agent === undefined ? row : Object.assign(row, { agent });',
+    needs: ['gate']
+  },
+  {
+    n: 'PR7p',
+    rule: 'PR7',
+    alsoRed: ['EA1', 'hostile', 'agents'],
+    name: 'the draft’s agent decided by something other than its flavor',
+    why: 'D4: only the flavor decides, Sessions every agent and Orchestrator Claude Code; a Sessions draft written Claude Code’s is a link that does not reach what this phase promises.',
+    file: INVITES,
+    from: "      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT,",
+    to: '      agent: POCKET_DEVICE_AGENT,',
+    needs: ['gate', 'agents', 'hostile']
   }
 ];
 

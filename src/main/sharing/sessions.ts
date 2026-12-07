@@ -53,6 +53,22 @@
  *   - the session page reaches the window as its held name and its reply
  *     offer alone, the command dropped, through {@link sharedPageOf} (D5).
  *
+ * ## Agents (Phase 380, build/p380/SPEC.md D11 to D15)
+ *
+ * Since Phase 380 a Sessions share may reach every agent's sessions, and the
+ * owner's door tells a held device each row's agent (`agent`, the row's last
+ * key). The door is whoever wrote the link, so the id is held to THIS Mac's
+ * own compiled registry by ONE function, {@link sharedAgentOf}, and nothing
+ * else here reads a row's `agent`: absent is Claude Code (an owner on 0.121.0
+ * or older, whose scope is Claude Code's alone, so that is true); an id this
+ * Mac can launch is that agent; anything else is drawn as a plain shell. An
+ * agent never refuses an answer, as a name never does. An Orchestrator join's
+ * rows pass the same rule (its owner's scope is Claude Code's, so every row
+ * says so), and the way back still stamps Claude Code (`./wayback-client.ts`).
+ * A shared session is no agent's on this Mac's own paths: every path that keys
+ * on a session's agent skips a shared id (`isSharedSessionId`), as it skipped
+ * a shared Claude Code row before.
+ *
  * ## Join (D21, D34): the one place anything is sent
  *
  * `sharing:join` claims the link from the slot (`./arrival.ts`, the one way its
@@ -118,7 +134,8 @@ import {
   type SharedFlavor,
   type SharedLevel
 } from '@shared/shared-projects';
-import type { CreateSessionInput, Project, Session, SessionStatus } from '@shared/types';
+import type { AgentKind, CreateSessionInput, LaunchableAgentId, Project, Session, SessionStatus } from '@shared/types';
+import { LAUNCHABLE_AGENT_IDS } from '../agents/registry';
 import { getLog } from '../log';
 import { claimJoinLink, releaseJoinArrival } from './arrival';
 import {
@@ -278,6 +295,8 @@ interface SharedRow {
   readonly statusDot: string;
   readonly statusTitle: string;
   readonly waiting: boolean;
+  /** PHASE 380 (D12): the agent the row is drawn as, {@link sharedAgentOf}'s answer. */
+  readonly agent: string;
 }
 
 /** What one open join's last list said. */
@@ -533,8 +552,21 @@ function drawnOf(l: Listed | undefined): string {
     l.answering,
     l.level,
     l.label,
-    l.rows.map((r) => [r.sessionId, r.name, r.statusDot, r.statusTitle, r.waiting])
+    l.rows.map((r) => [r.sessionId, r.name, r.statusDot, r.statusTitle, r.waiting, r.agent])
   ]);
+}
+
+/**
+ * PHASE 380 (build/p380/SPEC.md D12): the agent a shared row is drawn as. The
+ * one reader of a row's `agent`. Absent (`undefined`) is Claude Code's, which an
+ * owner on 0.121.0 or older sends, whose scope is Claude Code's alone; a string
+ * that is one of THIS Mac's compiled launchable ids is itself; anything else (an
+ * unknown id, `shell`, `*`, a number, an object, a long string) is `shell`, a
+ * plain shell. Never the door's raw value.
+ */
+export function sharedAgentOf(raw: unknown): string {
+  if (raw === undefined) return 'claude';
+  return typeof raw === 'string' && LAUNCHABLE_AGENT_IDS.includes(raw as LaunchableAgentId) ? raw : 'shell';
 }
 
 /**
@@ -553,7 +585,9 @@ function heldRowsOf(joinId: string, rows: readonly PocketSessionsRow[]): SharedR
       name: name ?? lastGoodNames.get(id) ?? SHARE_SESSION_NAME_FALLBACK,
       statusDot: row.statusDot,
       statusTitle: row.statusTitle,
-      waiting: row.waiting
+      waiting: row.waiting,
+      // PHASE 380 (D12): read as `unknown`, held to this Mac's own registry.
+      agent: sharedAgentOf(row.agent as unknown)
     };
   });
 }
@@ -782,7 +816,8 @@ export function sharedSessions(): Session[] {
         tmuxName: '',
         projectPath: join.folder,
         cwd: join.folder,
-        agent: 'claude',
+        // PHASE 380 (D12): the row's held agent, `claude` from an older owner.
+        agent: row.agent as AgentKind,
         ...sharedStatusOf(row),
         createdAt: seen,
         machine: {

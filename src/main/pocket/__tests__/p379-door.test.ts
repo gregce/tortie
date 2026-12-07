@@ -518,6 +518,8 @@ describe('R5', () => {
       const { link, invite } = share(h, 'orchestrator');
       expect(invite.routes).toEqual(ORCH_READ);
       expect(invite.level).toBe('read');
+      // PHASE 380 (D4): an Orchestrator draft stays Claude Code's.
+      expect(invite.agent).toBe('claude');
       expect(keysOf(link)).toEqual(['v', 'h', 'p', 'fp', 'dk', 'dx', 'ps', 'n', 'm', 'e']);
       expect(new URL(link).searchParams.get('m')).toBe('o');
       expect(link).toContain(`&n=${b64u(Buffer.from('p1'))}&m=o&e=`);
@@ -578,7 +580,11 @@ describe('R5', () => {
       const mac = makeMac('Studio');
       expect(h.invites.present(presentationOf(new URL(link).searchParams.get('ps') ?? '', mac)).state).toBe('allowed');
       const fp = pairFingerprint(mac.signPublic, mac.exchangePublic, mac.clientPublic);
-      expect(describePocketDoor(h.fields()).lines).toContain(`Allows "Studio", key ${fp}, to read the Claude Code sessions in /Users/someone/p1`);
+      // PHASE 380 (D3, D4; moved on purpose): a Sessions link drafted now is every
+      // agent's, so its device's line says so; a Claude Code invite's line (the
+      // facts above, as 0.121.0 made them) is Phase 378's byte for byte.
+      expect(invite.agent).toBe('*');
+      expect(describePocketDoor(h.fields()).lines).toContain(`Allows "Studio", key ${fp}, to read the agent sessions in /Users/someone/p1`);
       // An Orchestrator invite of the same folder is a different agreement: its slot hashes apart.
       const orchFacts = { ...facts, routes: scopeRoutesFor('read', 'orchestrator') };
       expect(pocketExecutionHash(fieldsWithInvite(BASE, orchFacts))).not.toBe(pocketExecutionHash(fieldsWithInvite(BASE, facts)));

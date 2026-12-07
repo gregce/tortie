@@ -18,6 +18,13 @@
  * re-derives the spec step's recorded stable form whole (sha256 `55bbe2a9…`),
  * through THIS tree's client, so a Sessions share is P3's byte for byte.
  *
+ * PHASE 380 (build/p380/SPEC.md D4, D11; moved on purpose): a Sessions draft
+ * made since Phase 380 is an every-agent invite, so K5 plants its invite as
+ * 0.121.0 made it (Claude Code's, `plantClaudeShare`) and holds the parent's
+ * form byte for byte with exactly one difference taken out: D11's `agent` on
+ * every row of a held device's sessions answer, each of which must read
+ * `claude`. `p380-joiner-agents.test.ts` holds the every-agent share.
+ *
  * THE LINK'S `m`. The grammar's one new key is `./link.ts`'s, a file no
  * builder of this phase owns; the parser this file meets refuses an `m` it
  * does not know. So a join here strips `&m=o` from the link the shipping
@@ -32,7 +39,7 @@
  * writes only under a mkdtemp it removes.
  */
 
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { connect, createServer, type Server, type Socket } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -101,7 +108,8 @@ const { createDeviceRoutes } = await import('../../pocket/device-routes');
 const { scopedPocketWrites } = await import('../../pocket/device-writes');
 const scopeMod = await import('../../pocket/device-scope');
 const pairing = await import('../../pocket/pairing');
-const { PocketInvites } = await import('../../pocket/invites');
+const { PocketInvites, joinLinkOf } = await import('../../pocket/invites');
+const { inviteIdOf } = await import('../../pocket/door-crypto');
 const { createPeerHandler } = await import('../../pocket/peer-server');
 const wire = await import('../../pocket/door/wire');
 const { POCKET_PEER_ROUTE_IDS } = await import('../../pocket/door/table');
@@ -449,6 +457,32 @@ function shareP1(flavor: 'sessions' | 'orchestrator'): string {
   return shared.link;
 }
 
+/**
+ * PHASE 380 (D4): a Share of P1 AS 0.121.0 MADE IT, a Claude Code invite, which
+ * no shipping draft makes any more: the draft's end minute and routes, a fresh
+ * secret and its derived id, `agent: 'claude'`, then the press's own order
+ * (the record over the lines drawn, then the store write, then the link).
+ * Answers the lines drawn and the link.
+ */
+function plantClaudeShare(): { lines: readonly string[]; link: string } {
+  const d = invites.draft(P1, 'p1');
+  if (!('draft' in d)) throw new Error(`draft refused: ${d.refusal}`);
+  invites.dropDraft();
+  const secret = randomBytes(16);
+  const invite = { ...d.invite, id: inviteIdOf(secret), agent: scopeMod.POCKET_DEVICE_AGENT };
+  const before = fields();
+  const next = pairing.fieldsWithInvite(before, invite);
+  const drawn = pairing.describePocketDoor(next);
+  const beforeShare = pairing.pocketRecordOnFile().record;
+  if (beforeShare === null) throw new Error('no record on file');
+  const record = pairing.confirmPocketDoor(next, { acknowledgement: pairing.POCKET_CONFIRM_ACKNOWLEDGEMENT, linesRead: drawn.lines, hashRead: drawn.hash });
+  if (record === null) throw new Error('the share could not be recorded');
+  const stored = { ...invite, secret: secret.toString('base64url'), beforeShare };
+  ownerStore = { ...ownerStore, invites: [...(ownerStore.invites ?? []), stored] } as PocketStore;
+  bind.updatePocketDoor({ pins: pinsOf() });
+  return { lines: drawn.lines, link: joinLinkOf(stored, before, made.identity, doorPin!) };
+}
+
 /** Join through the shipping slot and this tree's sessions and client, with the harness dial. */
 async function joinWith(link: string, flavor: 'orchestrator' | null) {
   resetJoinLinkSlotForTests();
@@ -550,13 +584,10 @@ describe('p379 — an Orchestrator join through the §2.3 world', () => {
     };
     try {
       out['door hash before share'] = doorHashBefore;
-      const d = invites.draft(P1, 'p1');
-      if (!('draft' in d)) throw new Error(`draft refused: ${d.refusal}`);
-      const next = pairing.fieldsWithInvite(fields(), d.invite);
-      const drawn = pairing.describePocketDoor(next);
-      out['share lines (minute and folder masked)'] = drawn.lines.map((l: string) => l.replace(/before [A-Z][a-z]{2} [0-9]{2}:[0-9]{2}/, 'before <Ddd HH:MM>'));
-      const shared = invites.confirm({ draft: d.draft, linesRead: drawn.lines, hashRead: drawn.hash });
-      if (!('link' in shared)) throw new Error(`share refused: ${shared.refusal}`);
+      // PHASE 380 (D4): the invite as 0.121.0 made it, Claude Code's.
+      const planted = plantClaudeShare();
+      out['share lines (minute and folder masked)'] = planted.lines.map((l: string) => l.replace(/before [A-Z][a-z]{2} [0-9]{2}:[0-9]{2}/, 'before <Ddd HH:MM>'));
+      const shared = { link: planted.link };
       bind.updatePocketDoor({ windowOpen: true, windowUntil: invites.deadline() ?? Date.now() + 60_000 });
       const reading = parseJoinLink(shared.link);
       if (!reading.ok) throw new Error(`link: ${reading.reason}`);
@@ -581,7 +612,23 @@ describe('p379 — an Orchestrator join through the §2.3 world', () => {
       out['door hash after join moved'] = pairing.describePocketDoor(fields()).hash !== doorHashBefore;
       const client = new clientMod.ShareClient({ door, device: { ...keys, cert: present.cert }, from: 'mac' }, { env });
       shareClient = client;
-      out['sessions'] = await client.sessions();
+      // PHASE 380 (D11): a held device's rows each carry their agent, last;
+      // a Claude Code device's every one `claude`. Taken out for P3's form.
+      const listedNow = await client.sessions();
+      const rowAgents = (listedNow?.rows ?? []).map((r) => (r as { agent?: unknown }).agent);
+      expect(rowAgents.length).toBeGreaterThan(0);
+      expect(rowAgents.every((a) => a === 'claude')).toBe(true);
+      expect((listedNow?.rows ?? []).every((r) => Object.keys(r).at(-1) === 'agent')).toBe(true);
+      out['sessions'] =
+        listedNow === null
+          ? null
+          : {
+              ...listedNow,
+              rows: listedNow.rows.map((r) => {
+                const { agent: _agent, ...rest } = r as typeof r & { agent?: string };
+                return rest;
+              })
+            };
       out['session s-claude-p1'] = await client.session('s-claude-p1');
       out['session s-shell-p1'] = await client.session('s-shell-p1');
       out['screen s-claude-p1'] = await client.screen('s-claude-p1', null);

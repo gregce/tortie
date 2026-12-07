@@ -2069,14 +2069,20 @@ export const CHECKS = [
   // a relay of the probe's own on 127.0.0.1 (GMUX_HARNESS_SHARE_DIAL), the
   // phone is build/p316/node-phone.mjs, `claude` and `codex` are
   // build/p318/stand-in.mjs (build/p337/key-recorder.mjs behind one) under
-  // their bare names, every other probed registry row is hidden through
-  // build/hidden-agents.mjs and `agents:list` read back, so no agent runs, no
-  // token is spent and nothing leaves the Mac. `--grader-self-test` grades
-  // build/p378/fixtures/graders.json; it, `--preflight` and `--list-graders`
-  // start nothing.
+  // their bare names, every other probed registry row hidden through
+  // build/hidden-agents.mjs until Phase 380 (below) and `agents:list` read back,
+  // so no agent runs, no token is spent and nothing leaves the Mac.
+  // `--grader-self-test` grades build/p378/fixtures/graders.json; it, `--preflight` and `--list-graders`
+  // start nothing. PHASE 380 (build/p380/SPEC.md §10): a second parent,
+  // P380_PARENT_CHECKOUT (a built 0f6df6bc, 0.121.0, required when E0, E1 or DG
+  // is asked), a third copy (the 0.121.0 joiner, socket gmux-p378k…), and every
+  // launchable registry row a stand-in: Claude Code and Codex under their own
+  // names, the other eleven key recorders under p380-<id> through the profile's
+  // agents.json, confirmed in the scratch profile, with an installs fence over
+  // each checkout's own resolver refusing the run on any copy outside it.
   electron(
     'probe:p378',
-    `${NEEDS.electron}; a built parent checkout (P378_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
+    `${NEEDS.electron}; a built parent checkout (P378_PARENT_CHECKOUT) and, for E0, E1 and DG, a built 0.121.0 checkout (P380_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
   ),
   // PHASE 379 (build/p379/SPEC.md §11): one project's orchestrator run from two
   // scratch Torties. Electrons through build/electron-run.mjs, the parent first

@@ -18,7 +18,11 @@
  *   page is the parent's byte for byte, and with it, the page with the face
  *   taken out is.
  * - E8, THE WORDS: §5's words exactly, spelled here and not read from the copy,
- *   58 of them.
+ *   57 of them since Phase 380 (58 before it).
+ * - PHASE 380 (build/p380/SPEC.md D17): the page's glyph line is gone and each
+ *   Mac or link row reaching Claude Code alone carries the mark; E1 to E7 hold
+ *   the page to the parent's fixture with exactly those moves applied (at380),
+ *   and the fixture is not rewritten.
  * - E9, THE STRUCTURE (D3, D4): existing classes, one new tokens-only rule.
  * - E10, THE HOVER (D9): drawn only once a press found none.
  * - E13, THE PRESS (D6 to D10): the section over a fake bridge, in
@@ -187,6 +191,24 @@ function withoutFace(html: string): string {
 const faces = (html: string): number => html.split(FACE_OPEN).length - 1;
 
 /**
+ * MOVED BY PHASE 380 (build/p380/SPEC.md D17): the parent's page with exactly
+ * that phase's moves applied, read from the parent's own bytes and never from
+ * the code under test (the fixture is not rewritten): the glyph line under the
+ * title taken out, and its mark, wrapped with `Claude Code sessions only` as
+ * hover and name, after the label of every Mac and link row (no case here
+ * says `everyAgent`).
+ */
+const PARENT_GLYPH = /<p class="sharing-glyph-line set-shared-glyph">(<span class="gmux-icon sharing-glyph"[^>]*>[\s\S]*?<\/span>)<span>Claude Code sessions only<\/span><\/p>/;
+function at380(parent: string | undefined): string {
+  const glyph = PARENT_GLYPH.exec(parent ?? '');
+  if (glyph === null) throw new Error('the parent page drew no glyph line');
+  const mark = `<span class="set-shared-claude" role="img" title="Claude Code sessions only" aria-label="Claude Code sessions only">${glyph[1] ?? ''}</span>`;
+  return (parent ?? '')
+    .replace(glyph[0], '')
+    .replace(/(data-shared-(?:device|invite)="[^"]*"><div class="set-row-text"><span class="set-row-label">[^<]*)<\/span>/g, `$1${mark}</span>`);
+}
+
+/**
  * The words a person reads in drawn markup, as Phase 378's surfaces test
  * counts them: the text of every element, less what is drawn for the eye alone
  * (`aria-hidden`) and less what a SHUT disclosure holds beyond its summary.
@@ -219,51 +241,55 @@ describe('E0: the parent fixture', () => {
 // ---------------------------------------------------------------------------
 
 describe('E1 to E7: the face draws only with nothing shared, nothing joined and both answers in', () => {
-  it('E1: status not read: the parent’s page byte for byte, and no face', () => {
-    expect(DRAWN['unread']).toBe(FIXED?.['unread']);
+  // MOVED BY PHASE 380 (D17): every comparison with the parent below reads the
+  // parent's page through at380, its moves and nothing else.
+  it('E1: status not read: the parent’s page at Phase 380, and no face', () => {
+    expect(DRAWN['unread']).toBe(at380(FIXED?.['unread']));
     expect(DRAWN['unread']).not.toContain('data-shared-empty');
   });
 
-  it('E2: door on, nothing shared or joined: one face, after the glyph line; without it, the parent’s page', () => {
+  it('E2: door on, nothing shared or joined: one face, after the title and no glyph line; without it, the parent’s page at Phase 380', () => {
     const html = DRAWN['nothing'] ?? '';
     expect(faces(html)).toBe(1);
-    expect(html.indexOf(FACE_OPEN)).toBeGreaterThan(html.indexOf(copy.CLAUDE_ONLY));
-    expect(withoutFace(html)).toBe(FIXED?.['nothing']);
+    expect(html.indexOf(FACE_OPEN)).toBeGreaterThan(html.indexOf(copy.SHARED_PROJECTS_TITLE));
+    expect(html).not.toContain(copy.CLAUDE_ONLY);
+    expect(withoutFace(html)).toBe(at380(FIXED?.['nothing']));
     expect(shared.drawsEmptyFace({ status: ON, joins: [] })).toBe(true);
   });
 
-  it('E3: joins not yet read: no face, the parent’s page', () => {
+  it('E3: joins not yet read: no face, the parent’s page at Phase 380', () => {
     const html = drawPage({ joinsRead: false });
     expect(html).not.toContain('data-shared-empty');
-    expect(html).toBe(FIXED?.['nothing']);
+    expect(html).toBe(at380(FIXED?.['nothing']));
     expect(drawPage({ joinsRead: true })).toBe(DRAWN['nothing']);
   });
 
-  it('E4: an open invite alone: no face, the parent’s page', () => {
+  it('E4: an open invite alone: no face, the parent’s page at Phase 380, the link’s row marked', () => {
     expect(DRAWN['invite-alone']).not.toContain('data-shared-empty');
-    expect(DRAWN['invite-alone']).toBe(FIXED?.['invite-alone']);
+    expect(DRAWN['invite-alone']).toBe(at380(FIXED?.['invite-alone']));
+    expect(DRAWN['invite-alone']).toContain('class="set-shared-claude"');
   });
 
-  it('E5: a join alone: no face, the parent’s page', () => {
+  it('E5: a join alone: no face, the parent’s page at Phase 380', () => {
     expect(DRAWN['join-alone']).not.toContain('data-shared-empty');
-    expect(DRAWN['join-alone']).toBe(FIXED?.['join-alone']);
+    expect(DRAWN['join-alone']).toBe(at380(FIXED?.['join-alone']));
   });
 
-  it('E6: a removal note alone: the face, then the note, each once; without the face, the parent’s page', () => {
+  it('E6: a removal note alone: the face, then the note, each once; without the face, the parent’s page at Phase 380', () => {
     const html = DRAWN['note-alone'] ?? '';
     expect(faces(html)).toBe(1);
     expect(html.split(NOTE)).toHaveLength(2);
     expect(html.indexOf(FACE_OPEN)).toBeLessThan(html.indexOf(NOTE));
-    expect(withoutFace(html)).toBe(FIXED?.['note-alone']);
+    expect(withoutFace(html)).toBe(at380(FIXED?.['note-alone']));
   });
 
-  it('E7: door off, nothing shared: the connection first, then the face; without it, the parent’s page', () => {
+  it('E7: door off, nothing shared: the connection first, then the face; without it, the parent’s page at Phase 380', () => {
     const html = DRAWN['door-off'] ?? '';
     expect(faces(html)).toBe(1);
     const connection = html.indexOf('data-connection="settings"');
     expect(connection).toBeGreaterThan(-1);
     expect(connection).toBeLessThan(html.indexOf(FACE_OPEN));
-    expect(withoutFace(html)).toBe(FIXED?.['door-off']);
+    expect(withoutFace(html)).toBe(at380(FIXED?.['door-off']));
   });
 });
 
@@ -275,7 +301,8 @@ describe('E1 to E7: the face draws only with nothing shared, nothing joined and 
 const SPELLED = [
   "Let another person's Mac work on one of your projects. Nothing is shared yet.",
   'Sessions',
-  'They see your Claude Code sessions, and type into them if you allow.',
+  // MOVED BY PHASE 380 (D17): a Sessions share made now reaches every agent's sessions.
+  'They see your agent sessions, and type into them if you allow.',
   'Orchestrator',
   'Their Mac clones the project and runs its own orchestrator beside yours.',
   'Share a Project…',
@@ -285,15 +312,16 @@ const SPELLED = [
 describe('E8 to E10: the face as drawn', () => {
   const face = faceOf(DRAWN['nothing'] ?? '') ?? '';
 
-  it('E8: reads §5’s words exactly, in order, 58 of them, and no word phone', () => {
+  it('E8: reads §5’s words exactly, in order, 57 of them, and no word phone', () => {
     expect(wordsOf(face)).toEqual(SPELLED.join(' ').split(' '));
-    expect(wordsOf(face)).toHaveLength(58);
+    expect(wordsOf(face)).toHaveLength(57);
     expect(Object.keys(copy.FLAVOR_LINE).sort()).toEqual(['orchestrator', 'sessions']);
     expect(wordsOf(face).join(' ')).not.toMatch(/\bphone\b/i);
     // The hover is the button's alone and drawn only after a press found none.
     expect(copy.SHARE_OPEN_FIRST).toBe('Open a project on this Mac first.');
-    // The page with the door on and nothing shared: the parent's 6, and the face's 58.
-    expect(wordsOf(DRAWN['nothing'] ?? '')).toHaveLength(64);
+    // The page with the door on and nothing shared: the title's 2 and the face's 57 (Phase 380:
+    // the parent's 6 lost the glyph line's 4, and the face its Claude Code).
+    expect(wordsOf(DRAWN['nothing'] ?? '')).toHaveLength(59);
   });
 
   it('E9: the structure is the page’s existing classes, and the one new rule is tokens only', () => {

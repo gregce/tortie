@@ -664,6 +664,12 @@ export interface PocketSessionsRow {
    * {@link POCKET_SESSIONS_BUDGET_BYTES}, as End's do.
    */
   rename?: boolean;
+  /**
+   * PHASE 380 (build/p380/SPEC.md D11): the registry id of the session this row
+   * names, on a HELD device's answer alone (device-routes.ts); never on a
+   * phone's. A Mac that joined holds it to its own registry (D12).
+   */
+  agent?: string;
 }
 
 /** One project on the Sessions tab: a folder on a machine (D7). */

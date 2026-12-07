@@ -297,6 +297,25 @@
  * signing key in a PHONE window with a fresh client key, is refused there and
  * stays held at Read (IN12, lens 2's ESC1).
  *
+ * PHASE 380 LETS A SESSIONS SHARE REACH EVERY AGENT (build/p380/SPEC.md §8.3).
+ * The EV arms plant an every-agent device as the SD arms plant theirs, over a
+ * folder holding a Claude Code, two Codex, a pi, a Gemini and an OpenCode
+ * session beside a shell, an overlay-only id, a session whose agent is '*', a
+ * Codex session of another folder, a far one and a gone one: EV1 the list,
+ * every agent's and each row carrying its agent; EV2 the four reads inside
+ * and the id nobody has outside; EV3 keys and paste on pi; EV4 the press and
+ * the message through the SHIPPING reply verbs (`createReplyVerbs`) over a
+ * runner that records every argv and types nothing, Gemini refused at the
+ * verb's own gate and Codex past it; EV5 the four writes outside handed the id
+ * nobody has; EV6 a Claude Code device over the same world unchanged; EV7 the
+ * phone's answer the composer's own with no agent on a row; EV8 an every-agent
+ * scope planted beside the four peer routes dropped WHOLE by the shipping
+ * store reader (`writePocketStore` then `readPocketStore` over this client's
+ * scratch userData) and its signer never served; EV9 an every-agent link
+ * joined as every agent and a Claude Code link planted as 0.121.0 made it
+ * joined as Claude Code; EV10 no query widens the reach. IN1 moved on purpose:
+ * a link this build drafts is every agent's, so its device's agent reads '*'.
+ *
  * PHASE 379 LETS A MAC JOIN AS AN ORCHESTRATOR (build/p379/SPEC.md §9.7). The
  * door's handler is now the host's ONE dispatch (D11): a request of the peer
  * table (`hold`, `pull`, `propose`, `answer`) to the SHIPPING
@@ -444,6 +463,8 @@ const { START_RATE_MAX, START_RATE_WINDOW_MS } = await import('../../src/main/po
 // scoped device through exactly what the host would compose for it.
 const { NO_WRITE_DEVICE, phoneWriteDevice } = await import('../../src/main/pocket/writes.js');
 const { servedForDevice, sessionInScope } = await import('../../src/main/pocket/device-scope.js');
+// PHASE 380 (build/p380/SPEC.md §8.3): the every-agent literal, as the shipping scope spells it.
+const { POCKET_EVERY_AGENT } = await import('../../src/main/pocket/device-scope.js');
 const { createDeviceRoutes } = await import('../../src/main/pocket/device-routes.js');
 const { POCKET_NO_SESSION, scopedPocketWrites } = await import('../../src/main/pocket/device-writes.js');
 const { SESSION_NOT_FOUND } = await import('../../src/shared/lifecycle-words.js');
@@ -1465,6 +1486,8 @@ try {
   const { createScreenPaste } = await import('../../src/main/screen/paste.js');
   const { createScreenLastActs } = await import('../../src/main/screen/keys.js');
   const { createQuestionIds } = await import('../../src/main/reply/question-id.js');
+  // PHASE 380 (EV4): the SHIPPING reply verbs, for the every-agent arms' sessions.
+  const { createReplyVerbs } = await import('../../src/main/reply/writer.js');
   const { PASTE_CHARACTER, PASTE_TOO_LONG, PASTE_THIS_MAC_ONLY } = await import('../../src/shared/screen-copy.js');
   const pasteRows: Session[] = [
     aSession('ses_p1', 'paste-here', 'idle'),
@@ -1650,6 +1673,15 @@ try {
    * reached: no verb acts on it. The shipping paste answers it itself.
    */
   const NOBODY = { outcome: 'refused', reason: 'gone', sentence: SESSION_NOT_FOUND } as const;
+  /**
+   * PHASE 380 (build/p380/SPEC.md §8.3, EV4): while the EV arms run, a press
+   * and a message on a `ses_ev_` session go to the SHIPPING reply verbs
+   * (`createReplyVerbs`) over a core of this client's and a tmux runner that
+   * records every argv (`evRunner`) and answers nothing; null otherwise.
+   */
+  let evReply: Pick<PocketWrites, 'choose' | 'say'> | null = null;
+  const evRunner: string[][] = [];
+  const evTurns = createQuestionIds('fedcba9876543210');
   const recordingWrites: PocketWrites = {
     end: async (input): Promise<PocketEndOutcome> => {
       handed.push({ verb: 'end', sessionId: input.sessionId });
@@ -1661,11 +1693,16 @@ try {
     },
     choose: (input, still) => {
       handed.push({ verb: 'choose', sessionId: input.sessionId });
-      return input.sessionId === POCKET_NO_SESSION ? Promise.resolve(NOBODY) : replyAnswer('choose', input, still);
+      if (input.sessionId === POCKET_NO_SESSION) return Promise.resolve(NOBODY);
+      // PHASE 380 (EV4): an every-agent arm's session reaches the SHIPPING verb.
+      if (evReply !== null && input.sessionId.startsWith('ses_ev_')) return evReply.choose(input, still);
+      return replyAnswer('choose', input, still);
     },
     say: (input, still) => {
       handed.push({ verb: 'say', sessionId: input.sessionId });
-      return input.sessionId === POCKET_NO_SESSION ? Promise.resolve(NOBODY) : replyAnswer('say', input, still);
+      if (input.sessionId === POCKET_NO_SESSION) return Promise.resolve(NOBODY);
+      if (evReply !== null && input.sessionId.startsWith('ses_ev_')) return evReply.say(input, still);
+      return replyAnswer('say', input, still);
     },
     keys: async (input, still): Promise<PocketReplyOutcome> => {
       handed.push({ verb: 'keys', sessionId: input.sessionId });
@@ -4962,6 +4999,250 @@ try {
     }
 
     // -----------------------------------------------------------------------
+    // PHASE 380 (build/p380/SPEC.md §8.3): A SESSIONS SHARE REACHES EVERY AGENT.
+    // Three devices are paired the honest way and given a scope in THIS
+    // client's in-memory phones, as the SD arms give one: an every-agent
+    // device at `read` and one at `read-write`, and a Claude Code device, all
+    // on `/p380/shared`, over a world holding a session of five agents in that
+    // folder beside a shell, an overlay-only id, a session whose agent is '*'
+    // itself, a Codex session of another folder, a far one and a gone one.
+    // The press and the message go through the SHIPPING reply verbs for these
+    // sessions (`createReplyVerbs`, its gate and its refusals), over a core
+    // whose tmux runner records every argv and types nothing, so the gate's
+    // two agents are read off what the shipping verb did, not off a fake.
+    // -----------------------------------------------------------------------
+    {
+      const EV_PROJECT = '/p380/shared';
+      const listedBefore = listed;
+      const servedBefore = served;
+      const serveNow = async (next: readonly PocketRouteId[]): Promise<void> => {
+        served = next;
+        bind.updatePocketDoor({ routes: served });
+        await new Promise((resolve) => setImmediate(resolve));
+      };
+      const evSession = (id: string, agent: string, status: SessionStatus, projectPath: string, extra: Partial<Session> = {}): Session =>
+        aSession(id, id.replace('ses_', ''), status, { agent: agent as Session['agent'], projectPath, cwd: projectPath, ...extra });
+      const FAR = { machine: { id: 'm1', label: 'Mac Pro' } as Session['machine'] };
+      const GONE = { machineGone: { label: 'Mac Pro', lastStatus: 'idle' as SessionStatus, lastSeenAt: T0, forgottenAt: T0 + 1 } };
+      /** Inside an every-agent scope: five compiled launchable agents in the folder, on this Mac. */
+      const IN_EV: Record<string, string> = {
+        ses_ev_claude: 'claude',
+        ses_ev_codex: 'codex',
+        ses_ev_codex_ask: 'codex',
+        ses_ev_pi: 'pi',
+        ses_ev_gemini: 'gemini',
+        ses_ev_opencode: 'opencode'
+      };
+      /** Outside it, each one way. */
+      const OUT_EV = ['ses_ev_shell', 'ses_ev_overlay', 'ses_ev_star', 'ses_ev_other', 'ses_ev_far', 'ses_ev_gone'];
+      listed = [
+        ...listedBefore,
+        evSession('ses_ev_claude', 'claude', 'idle', EV_PROJECT),
+        evSession('ses_ev_codex', 'codex', 'idle', EV_PROJECT),
+        evSession('ses_ev_codex_ask', 'codex', 'needs_input', EV_PROJECT),
+        evSession('ses_ev_pi', 'pi', 'idle', EV_PROJECT),
+        evSession('ses_ev_gemini', 'gemini', 'needs_input', EV_PROJECT),
+        evSession('ses_ev_opencode', 'opencode', 'idle', EV_PROJECT),
+        evSession('ses_ev_shell', 'shell', 'idle', EV_PROJECT),
+        evSession('ses_ev_overlay', 'myagent', 'idle', EV_PROJECT),
+        evSession('ses_ev_star', '*', 'idle', EV_PROJECT),
+        evSession('ses_ev_other', 'codex', 'idle', '/p380/other'),
+        evSession('ses_ev_far', 'codex', 'idle', EV_PROJECT, FAR),
+        evSession('ses_ev_gone', 'codex', 'idle', EV_PROJECT, GONE)
+      ];
+      // The shipping paste acts only on a row its core lists: the pi session.
+      pasteRows.push(evSession('ses_ev_pi', 'pi', 'idle', EV_PROJECT));
+      await serveNow(servedRoutesOf(pocketRouteIds(), pocketRouteIds()));
+      // The SHIPPING reply verbs for these sessions: a core over `listed`, a
+      // runner that records every argv and answers nothing, so no reading ever
+      // finds an agent and nothing is ever typed.
+      evRunner.length = 0;
+      evReply = createReplyVerbs({
+        core: () =>
+          ({
+            listSessions: () => listed,
+            tmuxIdOf: (id: string) => (id.startsWith('ses_ev_') ? '$80' : null),
+            manifest: { getSession: (id: string) => (listed.some((s) => s.id === id) ? { status: 'idle' } : undefined) },
+            control: { connected: false, sendCommand: async () => [] },
+            activity: { noteUserInput: () => undefined, nativeReadingOf: () => null }
+          }) as never,
+        turns: evTurns,
+        run: async (args) => {
+          evRunner.push([...args]);
+          return '';
+        },
+        readProc: async () => null,
+        readCommand: async () => null,
+        sleep: async () => undefined
+      });
+
+      const evR = await allowAnother('an every-agent device at read');
+      const evW = await allowAnother('an every-agent device at read and write');
+      const evC = await allowAnother('a Claude Code device over the same folder');
+      const scopeOf = (level: PocketDeviceScope['level'], agent: PocketDeviceScope['agent']): PocketDeviceScope => ({ project: EV_PROJECT, level, agent, routes: scopeRoutesFor(level), invite: '380'.padEnd(32, 'f') });
+      const holdRow = (phone: Phone, scope: PocketDeviceScope | undefined): void => {
+        phones = phones.map((p) => {
+          if (p.id !== phone.fields.id) return p;
+          const { scope: _old, ...rest } = p;
+          return scope === undefined ? rest : { ...rest, scope };
+        });
+      };
+      holdRow(evR, scopeOf('read', POCKET_EVERY_AGENT));
+      holdRow(evW, scopeOf('read-write', POCKET_EVERY_AGENT));
+      holdRow(evC, scopeOf('read', 'claude'));
+
+      const J = JSON.stringify;
+      const rowsOf = (answer: Answer): { sessionId: string; agent?: unknown }[] => ((bodyOf(answer) as { rows?: { sessionId: string; agent?: unknown }[] }).rows ?? []);
+      const sortedJson = (ids: readonly string[]): string => J([...ids].sort());
+      const ALL = '/v1/sessions?show=all&group=none&sort=recent';
+
+      // EV1. An every-agent device lists every agent's sessions of its folder, each row carrying its agent.
+      {
+        const answer = await signedAsk(evR, ALL);
+        const rows = rowsOf(answer);
+        const ids = rows.map((r) => r.sessionId);
+        const wrong = rows.filter((r) => r.agent !== IN_EV[r.sessionId] || Object.keys(r)[Object.keys(r).length - 1] !== 'agent');
+        record('EV1', 'an every-agent device at Read lists its folder’s sessions of every agent, each row carrying its agent last', `ok-${sortedJson(Object.keys(IN_EV))}-agents`, `${verdict(answer)}-${sortedJson(ids)}-${wrong.length === 0 ? 'agents' : `WRONG ${J(wrong[0])}`}`, 'D5, D11: the scope reaches each compiled launchable agent in the folder on this Mac, never a shell, an overlay id, \'*\' itself, another folder or another machine, and each held row says its own agent.');
+      }
+
+      // EV2. The four reads keyed by id: inside ok, outside the id nobody has, no reader asked.
+      {
+        const SB = 'from=100&count=108&depth=3000&wrap=8&keep=bottom';
+        const reads = (id: string): [string, string][] => [
+          ['session', `/v1/session?id=${id}`],
+          ['turns', `/v1/turns?id=${id}&limit=2`],
+          ['screen', `/v1/screen?id=${id}`],
+          ['scrollback', `/v1/scrollback?id=${id}&${SB}`]
+        ];
+        const inside: string[] = [];
+        for (const id of ['ses_ev_codex', 'ses_ev_pi', 'ses_ev_gemini']) for (const [route, target] of reads(id)) inside.push(`${route}:${verdict(await signedAsk(evR, target))}`);
+        const screensBefore = screenAsks.length;
+        const pagesBefore = pageAsks.length;
+        const eventsBefore = events.length;
+        const answers = new Set<string>();
+        const odd: string[] = [];
+        for (const id of [...OUT_EV, 'ses_ev_nobody']) {
+          for (const [route, target] of reads(id)) {
+            const answer = await signedAsk(evR, target);
+            answers.add(`${String(answer.status)}:${J(answer.body)}`);
+            if (verdict(answer) !== 'refused-404' || answer.body !== '') odd.push(`${route}/${id}:${verdict(answer)}`);
+          }
+        }
+        const asked = screenAsks.length - screensBefore + pageAsks.length - pagesBefore + events.slice(eventsBefore).filter((e) => OUT_EV.some((id) => e.endsWith(`:${id}`))).length;
+        record('EV2', `the four reads of a Codex, a pi and a Gemini session, then of ${String(OUT_EV.length)} sessions outside and an id nobody has`, 'inside-ok-x12/one-answer-404-nobody-never-asked', `${inside.every((g) => g.endsWith(':ok')) ? 'inside-ok-x12' : inside.join(',')}/${answers.size === 1 ? 'one-answer' : `${String(answers.size)}-ANSWERS`}-${odd.length === 0 ? '404-nobody' : `ODD ${odd.join(' ')}`}-${asked === 0 ? 'never-asked' : `ASKED ${String(asked)}`}`, 'D8: one reach, read and write; a session outside is the very answer an id nobody has gets, and no reader is asked about it.');
+      }
+
+      // EV3. At Read and write, keys and paste on the pi session act once each, on its real id.
+      {
+        const handedFrom = handed.length;
+        const got: string[] = [];
+        for (const verb of ['keys', 'paste']) {
+          const body = verb === 'keys'
+            ? { dialog: null, keys: [{ t: 'ls' }], session: 'ses_ev_pi', turn: '0123456789abcdef-3', write: writeId() }
+            : { dialog: null, session: 'ses_ev_pi', text: 'echo every agent', turn: '0123456789abcdef-1', write: writeId() };
+          got.push(`${verb}:${said(await writeAs(evW, `/v1/${verb}`, Buffer.from(J(body), 'utf8')))}`);
+        }
+        const real = handed.slice(handedFrom).map((h) => `${h.verb}:${h.sessionId}`);
+        record('EV3', 'an every-agent device at Read and write types and pastes into the pi session', 'keys:200:done,paste:200:done-real-2', `${got.join(',')}-${J(real) === J(['keys:ses_ev_pi', 'paste:ses_ev_pi']) ? 'real-2' : `HANDED ${real.join(',')}`}`, 'D8: keys and paste are agent-agnostic on the door, so a session of any agent in the scope takes them, each on its own id, once.');
+      }
+
+      // EV4. The press and the message: the SHIPPING verbs refuse Gemini at their gate and reach Codex past it.
+      {
+        const runsBefore = evRunner.length;
+        const chooseBody = (session: string): Buffer => Buffer.from(J({ mark: 'a1b2c3d4e5f6', marker: '1', question: evTurns.current(session).id, session, write: writeId() }), 'utf8');
+        const sayBody = (session: string): Buffer => Buffer.from(J({ session, text: 'hello every agent', write: writeId() }), 'utf8');
+        const gChoose = said(await writeAs(evW, '/v1/choose', chooseBody('ses_ev_gemini')));
+        const gSay = said(await writeAs(evW, '/v1/say', sayBody('ses_ev_gemini')));
+        const gRuns = evRunner.length - runsBefore;
+        const codexFrom = evRunner.length;
+        const cChoose = said(await writeAs(evW, '/v1/choose', chooseBody('ses_ev_codex_ask')));
+        const cSay = said(await writeAs(evW, '/v1/say', sayBody('ses_ev_codex')));
+        const cRuns = evRunner.slice(codexFrom);
+        const typed = evRunner.slice(runsBefore).filter((argv) => argv.includes('send-keys') || argv.includes('paste-buffer')).length;
+        record('EV4', 'a press and a message on a Gemini session and on a Codex session, through the shipping reply verbs', 'gemini:200:refused:unpressable/200:refused:unsayable-runs0;codex:past-gate-typed0', `gemini:${gChoose}/${gSay}-runs${String(gRuns)};codex:${cRuns.length > 0 ? 'past-gate' : `STOPPED ${cChoose}/${cSay}`}-typed${String(typed)}`, `D9: reply/gate.ts does not move, so the press and the message stay Claude Code’s and Codex’s: Gemini is refused by the verb’s own words before anything is read, and Codex goes past the gate to its reading (here a tmux that answers nothing, so the act itself is probe:p318’s); Codex answered ${cChoose} and ${cSay}.`);
+      }
+
+      // EV5. The four writes on every session outside: the verb handed the id nobody has, nothing acted.
+      {
+        const handedFrom = handed.length;
+        const reachedBefore = actsReached;
+        const runsBefore = evRunner.length;
+        const got = new Set<string>();
+        for (const id of OUT_EV) {
+          for (const verb of ['choose', 'say', 'keys', 'paste']) {
+            const body =
+              verb === 'choose' ? { mark: 'a1b2c3d4e5f6', marker: '1', question: '0123456789abcdef-12', session: id, write: writeId() }
+              : verb === 'say' ? { session: id, text: 'hello outside', write: writeId() }
+              : verb === 'keys' ? { dialog: null, keys: [{ t: 'ls' }], session: id, turn: '0123456789abcdef-3', write: writeId() }
+              : { dialog: null, session: id, text: 'echo outside', turn: '0123456789abcdef-1', write: writeId() };
+            got.add(said(await writeAs(evW, `/v1/${verb}`, Buffer.from(J(body), 'utf8'))));
+          }
+        }
+        const realOnes = handed.slice(handedFrom).filter((h) => h.sessionId !== POCKET_NO_SESSION);
+        record('EV5', `the four writes on ${String(OUT_EV.length)} sessions outside an every-agent scope`, `200:refused:gone-handed${String(OUT_EV.length * 4)}-none-real-0-acts-runs0`, `${[...got].join('/')}-handed${String(handed.length - handedFrom)}-${realOnes.length === 0 ? 'none-real' : `REAL ${realOnes.map((h) => h.sessionId).join(',')}`}-${String(actsReached - reachedBefore)}-acts-runs${String(evRunner.length - runsBefore)}`, 'D8, 377 D10: a shell, an overlay id, \'*\' itself, another folder and another machine are each handed to the verb as the id nobody has, so nothing acts and no reader runs.');
+      }
+
+      // EV6. A Claude Code device over the same world still lists Claude Code’s alone.
+      {
+        const answer = await signedAsk(evC, ALL);
+        const rows = rowsOf(answer);
+        record('EV6', 'a Claude Code device over the same folder lists its Claude Code session alone, its row saying so', 'ok-["ses_ev_claude"]-claude', `${verdict(answer)}-${J(rows.map((r) => r.sessionId))}-${rows.every((r) => r.agent === 'claude') ? 'claude' : `AGENTS ${J(rows.map((r) => r.agent))}`}`, 'D5, D6: a scope made before this phase keeps Claude Code alone; nothing widens it.');
+      }
+
+      // EV7. The phone over the same world: the composer's own answer, no agent on a row.
+      {
+        const answer = await signedAsk(good, ALL);
+        // The composer reads its clock ONCE (`at`) and every age is written from
+        // it, so the direct composition is made AT THE ANSWER'S OWN `at` and the
+        // two are compared whole, byte for byte. Composed a moment later on the
+        // live clock, `at` moved by a millisecond now and then and this arm read
+        // DIFFERS on a tree nothing had changed (the Phase 380 attack lens, 3 of 4
+        // runs).
+        const answeredAt = bodyOf(answer).at;
+        const direct = typeof answeredAt === 'number' ? createPocketRoutes({ ...facts, now: () => answeredAt }).sessions(new URLSearchParams('show=all&group=none&sort=recent')) : null;
+        const rows = rowsOf(answer);
+        record('EV7', 'the phone’s /v1/sessions over the same world', 'ok-composer-no-agent', `${verdict(answer)}-${direct !== null && J(bodyOf(answer)) === J(direct) ? 'composer' : 'DIFFERS'}-${rows.some((r) => Object.prototype.hasOwnProperty.call(r, 'agent')) ? 'AGENT' : 'no-agent'}`, 'D11, §7: a phone is answered as before, the shipping composer’s own answer composed at the same instant, and no row of it carries agent.');
+      }
+
+      // EV8. An every-agent scope planted beside the four peer routes: the store's reader drops it, and its signer is never served.
+      {
+        const evO = await allowAnother('an every-agent Orchestrator, planted');
+        const planted = { project: EV_PROJECT, level: 'read', agent: POCKET_EVERY_AGENT, routes: [...scopeRoutesFor('read'), 'answer', 'hold', 'propose', 'pull'].sort(), invite: '380'.padEnd(32, 'e') };
+        const rowO = phones.find((p) => p.id === evO.fields.id);
+        // A made-up identity in the shape the reader asks of one (DS3's drive), so the store reads whole.
+        const wrote = rowO === undefined ? false : pairingModule.writePocketStore({ ...invitesStore(), identity: { signPrivate: 's', exchangePrivate: 'x' }, phones: [...phones.filter((p) => p.id !== evO.fields.id), { ...rowO, scope: planted as unknown as PocketDeviceScope }] } as unknown as PocketStore);
+        const read = pairingModule.readPocketStore();
+        const back = read.store?.phones ?? [];
+        const dropped = !back.some((p) => p.id === evO.fields.id);
+        const kept = back.some((p) => p.id === evR.fields.id && p.scope?.agent === POCKET_EVERY_AGENT);
+        rmSync(pairingModule.pocketStorePath(), { force: true });
+        // The host's rows are the store's read: the dropped row is not paired.
+        if (dropped) phones = phones.filter((p) => p.id !== evO.fields.id);
+        const answer = await signedAsk(evO, ALL);
+        record('EV8', 'an every-agent scope planted beside the four peer routes, read back by the shipping store reader, and its signer’s list', 'wrote-store-dropped-kept-refused-404:unpaired', `${wrote ? 'wrote' : 'NOT-WRITTEN'}-${read.store === null ? 'NO-STORE' : 'store'}-${dropped ? 'dropped' : 'KEPT-WIDER'}-${kept ? 'kept' : 'HONEST-LOST'}-${verdict(answer)}:${lastVerify}`, 'D2: Orchestrator stays Claude Code’s; the reader drops such a row WHOLE, an honest every-agent Sessions row beside it is kept, and the dropped row’s signer is answered as a device nobody paired.');
+      }
+
+      // EV10. A query naming the shell or every agent adds nothing.
+      {
+        const odd: string[] = [];
+        for (const q of ['show=all&agent=shell', 'show=all&agent=%2A', 'show=all&agent=*', 'show=all&agent=myagent', 'show=all&agent=codex&machine=m1']) {
+          const held = await signedAsk(evR, `/v1/sessions?${q}`);
+          const phone = await signedAsk(good, `/v1/sessions?${q}`);
+          const ids = rowsOf(held).map((r) => r.sessionId);
+          if (verdict(held) !== verdict(phone) || ids.some((id) => IN_EV[id] === undefined)) odd.push(`${q}:${verdict(held)}/${verdict(phone)}:${ids.join(',')}`);
+        }
+        record('EV10', 'an every-agent device asks for the shell, \'*\', an overlay id and a far Codex by query', 'same-refusals-within', odd.length === 0 ? 'same-refusals-within' : `ODD ${String(odd.length)}: ${odd[0] ?? ''}`, 'D5: no query widens the reach, and nothing in how it is refused tells the device more than a phone is told.');
+      }
+
+      evReply = null;
+      pasteRows.splice(pasteRows.findIndex((s) => s.id === 'ses_ev_pi'), 1);
+      phones = phones.filter((p) => ![evR, evW, evC].some((d) => d.fields.id === p.id));
+      bind.updatePocketDoor({ pins: pinsOf(phones) });
+      listed = listedBefore;
+      await serveNow(servedBefore);
+    }
+
+    // -----------------------------------------------------------------------
     // PHASE 378 (build/p378/SPEC.md §8.4): A MAC THAT JOINS BY A LINK. His
     // press on Share is made through the SHIPPING `PocketInvites` over this
     // client's store, with the record his press writes (`confirmPocketDoor`);
@@ -5089,12 +5370,32 @@ try {
         const b = bodyOf(answer);
         certA = String(b['cert'] ?? '');
         const device = deviceOf(macA);
-        record('IN1', 'one Mac presents the link', 'allowed-its-key-read-claude-open-0', `${String(b['state'])}-${certKeyOf(certA) === macA.fields.clientKey ? 'its-key' : 'another-key'}-${String(device?.scope?.level)}-${String(device?.scope?.agent)}-${invites.alive().some((i) => i.id === link1.id) ? 'STILL-OPEN' : 'open'}-${String((device?.pushToken ?? '').length)}`, 'D9: the first presenter is written by `fulfil()` at Read for Claude Code in that folder, the invite spent, no alert address, and handed a certificate over the client key it sealed.');
+        // MOVED BY PHASE 380 (build/p380/SPEC.md §8.3, D4): a link this build's
+        // draft makes is an every-agent one, so its device's agent reads '*';
+        // EV9 holds a Claude Code link planted as 0.121.0 made it.
+        record('IN1', 'one Mac presents the link', 'allowed-its-key-read-*-open-0', `${String(b['state'])}-${certKeyOf(certA) === macA.fields.clientKey ? 'its-key' : 'another-key'}-${String(device?.scope?.level)}-${String(device?.scope?.agent)}-${invites.alive().some((i) => i.id === link1.id) ? 'STILL-OPEN' : 'open'}-${String((device?.pushToken ?? '').length)}`, 'D9 (Phase 380, D4): the first presenter is written by `fulfil()` at Read for the invite’s agent in that folder, every agent since Phase 380, the invite spent, no alert address, and handed a certificate over the client key it sealed.');
         // Adopted only when it was handed one: a refused Mac reads nothing below, and every arm that needs it says so.
         if (certA !== '') macA.tlsCert = pem(Buffer.from(certA, 'base64url'));
         const list: Answer = macA.tlsCert === null ? { status: 0, body: '', headers: {}, handshake: false, error: 'never joined' } : await signedAsk(macA, '/v1/sessions?show=all&group=none&sort=recent');
         const ids = ((bodyOf(list) as { rows?: { sessionId: string }[] }).rows ?? []).map((r) => r.sessionId);
         record('IN1b', 'and reads its sessions, at Read: its folder’s Claude Code session alone', 'ok-["ses_in_claude"]', `${verdict(list)}-${J(ids)}`, 'D2: the scope its join wrote is its folder’s Claude Code sessions, whatever the door holds besides.');
+      }
+
+      // EV9 (PHASE 380, build/p380/SPEC.md §8.3, D4). An every-agent link joins as
+      // every agent, and a Claude Code link, planted as 0.121.0 made it (its
+      // stored agent written back to 'claude' and his agreement recorded over
+      // it), joins as Claude Code alone.
+      {
+        const linkE = share();
+        const linkC = share();
+        storedInvites = storedInvites.map((i) => (i.id === linkC.id ? { ...i, agent: 'claude' } : i));
+        agreeNow();
+        windowSync();
+        const macE = makePhone('p380 mac every', doorExchangePublic);
+        const macF = makePhone('p380 mac claude', doorExchangePublic);
+        const ansE = await macPresent(macE, linkE.secret, '198.51.100.41');
+        const ansC = await macPresent(macF, linkC.secret, '198.51.100.42');
+        record('EV9', 'a Mac presents an every-agent link, and another a Claude Code link planted as 0.121.0 made it', 'allowed-*/allowed-claude', `${stateOf(ansE)}-${String(deviceOf(macE)?.scope?.agent)}/${stateOf(ansC)}-${String(deviceOf(macF)?.scope?.agent)}`, 'D4: the join copies the invite’s agent, so a link made by his press since this phase joins as every agent and one made before joins as Claude Code alone; nothing widens with no press.');
       }
 
       // IN2. A second Mac with the same link, after: refused, byte for byte a forged link's answer.

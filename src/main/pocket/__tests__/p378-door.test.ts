@@ -737,7 +737,9 @@ describe('H1: the phone is asked first, and an invite stays open beside it', () 
     const offer = await one.beginPairing();
     const mac = keysFor('Studio');
     const id = await joinAsMac(one, link, mac);
-    expect(rowOf(id).scope).toMatchObject({ project: P1, level: 'read', agent: 'claude' });
+    // PHASE 380 (build/p380/SPEC.md D4; moved on purpose): a Sessions link made
+    // since Phase 380 joins as every agent's.
+    expect(rowOf(id).scope).toMatchObject({ project: P1, level: 'read', agent: '*' });
     expect(one.pairing.view().state).toBe('waiting');
     // A PHONE presentation made over the link's secret is refused: the derivations never cross.
     const ps = new URL(link).searchParams.get('ps') ?? '';
@@ -916,7 +918,8 @@ describe('H5: a level is lowered with no press, and raised only over a fresh has
     const id = await joinAsMac(one, link, mac);
     expect(deviceServes(one, id, 'keys')).toBe(false);
     const raise = one.proposeRaise(id);
-    expect(raise?.lines).toEqual([expect.stringMatching(/^Allows "Studio", key [0-9a-f ]+, to read and write to the Claude Code sessions in \/Users\/someone\/p1$/)]);
+    // PHASE 380 (D3, D6; moved on purpose): the joined Mac is every agent's, and the raise keeps it so.
+    expect(raise?.lines).toEqual([expect.stringMatching(/^Allows "Studio", key [0-9a-f ]+, to read and write to the agent sessions in \/Users\/someone\/p1$/)]);
     // A stale hash: the door as it reads now, not raised.
     expect(() => one.confirmRaise({ device: id, linesRead: raise?.lines ?? [], hashRead: pairing.pocketExecutionHash(one.fields()) })).toThrow();
     expect(rowOf(id).scope?.level).toBe('read');
@@ -1026,6 +1029,11 @@ describe('H7: the sessions answer tells a held device its level, and never a pho
     expect(Object.keys(asMac).at(-1)).toBe('level');
     expect(asMac['level']).toBe('read');
     expect((asMac['rows'] as { sessionId: string }[]).map((r) => r.sessionId)).toEqual(['s-claude-p1']);
+    // PHASE 380 (build/p380/SPEC.md D11; moved on purpose): each held row's agent, last.
+    for (const row of asMac['rows'] as Record<string, unknown>[]) {
+      expect(Object.keys(row).at(-1)).toBe('agent');
+      expect(row['agent']).toBe('claude');
+    }
     const raise = one.proposeRaise(id);
     one.confirmRaise({ device: id, linesRead: raise?.lines ?? [], hashRead: raise?.hash ?? '' });
     const raised = JSON.parse((await one.handler(signed(one, mac, 'sessions', 'GET', target), OPEN)).body ?? '{}') as Record<string, unknown>;
@@ -1033,6 +1041,8 @@ describe('H7: the sessions answer tells a held device its level, and never a pho
     const asPhone = JSON.parse((await one.handler(signed(one, phone, 'sessions', 'GET', target), OPEN)).body ?? '{}') as Record<string, unknown>;
     expect(Object.prototype.hasOwnProperty.call(asPhone, 'level')).toBe(false);
     expect((asPhone['rows'] as unknown[]).length).toBe(3);
+    // PHASE 380 (D11): never on a phone's row.
+    expect((asPhone['rows'] as Record<string, unknown>[]).some((r) => 'agent' in r)).toBe(false);
   });
 });
 
@@ -1422,6 +1432,54 @@ describe('D16: a raise whose store write fails is recorded back as it was', () =
   });
 });
 
+describe('E11 (Phase 380, build/p380/SPEC.md D16): the sharing status says each share’s reach', () => {
+  it('E11: `everyAgent` on the every-agent Mac and link alone; never on a Claude Code row, nor on an Orchestrator one', async () => {
+    const { scopeRoutesFor } = await import('../device-scope');
+    const one = await publishedHost();
+    const { link } = share(one);
+    const every = await joinAsMac(one, link, keysFor('Every'));
+    const { invite: everyLink } = share(one);
+    // Planted beside them as 0.121.0 wrote them: a Claude Code Mac, a Claude
+    // Code link, and an Orchestrator Mac (always Claude Code's).
+    const held = readPocketStore().store;
+    if (held === null) throw new Error('no store');
+    const open = (held.invites ?? [])[0];
+    if (open === undefined) throw new Error('no open invite');
+    const rowFor = (who: Keys, scope: Record<string, unknown>): PocketPhoneFields =>
+      ({ id: phoneIdOf(who.presented.signingKey), ...who.presented, pushToken: '', pushEnvironment: '', scope }) as unknown as PocketPhoneFields;
+    const claudeMac = keysFor('Claude');
+    const orchMac = keysFor('Orch');
+    const secret = randomBytes(16);
+    const claudeLink = crypto.inviteIdOf(secret);
+    expect(
+      pairing.writePocketStore({
+        ...held,
+        phones: [
+          ...held.phones,
+          rowFor(claudeMac, { project: P1, level: 'read', agent: 'claude', routes: scopeRoutesFor('read'), invite: 'a'.repeat(32) }),
+          rowFor(orchMac, { project: P2, level: 'read', agent: 'claude', routes: scopeRoutesFor('read', 'orchestrator'), invite: 'b'.repeat(32) })
+        ],
+        invites: [...(held.invites ?? []), { ...open, id: claudeLink, secret: secret.toString('base64url'), agent: 'claude' }]
+      })
+    ).toBe(true);
+    // The host holds the store it last wrote; a relaunch reads the planted one.
+    const status = relaunch().sharingStatus();
+    const macOf = (label: string) => status.macs.find((m) => m.label === label);
+    expect(macOf('Every')?.everyAgent).toBe(true);
+    expect(Object.keys(macOf('Every') ?? {}).at(-1)).toBe('everyAgent');
+    expect(macOf('Every')?.device).toBe(every);
+    expect(macOf('Claude') === undefined ? 'absent' : 'everyAgent' in (macOf('Claude') ?? {})).toBe(false);
+    expect(macOf('Orch')?.flavor).toBe('orchestrator');
+    expect('everyAgent' in (macOf('Orch') ?? {})).toBe(false);
+    const linkOf = (id: string) => status.invites.find((i) => i.id === id);
+    expect(linkOf(everyLink)?.everyAgent).toBe(true);
+    expect(linkOf(claudeLink)).toBeDefined();
+    expect('everyAgent' in (linkOf(claudeLink) ?? {})).toBe(false);
+    expect(status.macs.filter((m) => m.everyAgent === true).map((m) => m.label)).toEqual(['Every']);
+    expect(status.invites.filter((i) => i.everyAgent === true).map((i) => i.id)).toEqual([everyLink]);
+  });
+});
+
 describe('§6.3: what Settings, Shared Projects draws', () => {
   it('the door, its Mac with its join time, and its links, and never a secret', async () => {
     const off = host();
@@ -1434,8 +1492,9 @@ describe('§6.3: what Settings, Shared Projects draws', () => {
     const status = one.sharingStatus();
     expect(status.doorOn).toBe(true);
     expect(status.reachable).toBe(NAME);
-    expect(status.macs).toEqual([{ device: id, label: 'Studio', folder: P1, name: 'p1', level: 'read', joinedAt }]);
-    expect(status.invites.map((i) => [i.id, i.folder, i.name])).toEqual([[open, P1, 'p1']]);
+    // PHASE 380 (D16; moved on purpose): an every-agent Mac and link say so, appended last.
+    expect(status.macs).toEqual([{ device: id, label: 'Studio', folder: P1, name: 'p1', level: 'read', joinedAt, everyAgent: true }]);
+    expect(status.invites.map((i) => [i.id, i.folder, i.name, i.everyAgent])).toEqual([[open, P1, 'p1', true]]);
     expect(status.invites.map((i) => i.id)).not.toContain(invite);
     const ps = new URL(link).searchParams.get('ps') ?? '';
     expect(JSON.stringify(status)).not.toContain(ps);

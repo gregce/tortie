@@ -1,7 +1,8 @@
 /**
  * THE OWNER'S INVITE (Phase 378, build/p378/SPEC.md D1 to D17; research 148
- * §3): a link that lets ONE Mac join, at Read, for the Claude Code sessions of
- * one folder, agreed to by his press on Make link before that Mac is seen.
+ * §3): a link that lets ONE Mac join, at Read, for the agent sessions the
+ * invite names (see "Every agent" below) of one folder, agreed to by his press
+ * on Make link before that Mac is seen.
  *
  * ## His press is the confirmation, given ahead of time (D3 to D5)
  *
@@ -78,6 +79,16 @@
  * before. Making the hub and the folder is the host's, after the record and the
  * store write; nothing here makes either.
  *
+ * ## Every agent (Phase 380, build/p380/SPEC.md D1 to D7)
+ *
+ * An invite's `agent` is one of `./device-scope.ts`'s two literals. Since
+ * Phase 380 EVERY Sessions draft is an every-agent invite, and only his press
+ * on Make link makes one; an Orchestrator draft is Claude Code's always, and
+ * the readers refuse `'*'` beside a peer route. An invite stored before this
+ * phase keeps `'claude'` byte for byte, joins as Claude Code alone, and its
+ * hash does not move. The join copies the invite's agent into the device's
+ * scope, and nothing else writes one.
+ *
  * ## What this module does not do
  *
  * It spawns nothing, opens no socket and starts no process: a join starts
@@ -94,7 +105,14 @@ import type { SharedFlavor } from '@shared/shared-projects';
 import type { ConfirmRecord } from '../config/confirm-record';
 import { gmuxError } from '../errors';
 import { getLog } from '../log';
-import { POCKET_DEVICE_AGENT, holdsOrchestratorRoutes, isPocketScopeProject, scopeRoutesFor } from './device-scope';
+import {
+  POCKET_DEVICE_AGENT,
+  POCKET_EVERY_AGENT,
+  holdsOrchestratorRoutes,
+  isPocketScopeProject,
+  scopeRoutesFor,
+  type PocketDeviceAgent
+} from './device-scope';
 import {
   SHARE_PAIRING_INFOS,
   inviteIdOf,
@@ -140,10 +158,11 @@ const pocketLog = getLog('pocket');
 /**
  * An open invite (D1): its id, derived from its secret; the secret, 16 bytes,
  * base64url; the folder as `Session.projectPath` records it; the project's name
- * at the press; Read; a sorted copy of the Read routes; Claude Code; and the
- * end, a whole epoch minute. Since Phase 379 (D13) an Orchestrator invite's
- * routes are the Read routes and the four peer routes, sorted
- * ({@link isOrchestratorInvite}); no other key moved.
+ * at the press; Read; a sorted copy of the Read routes; the agent (Claude
+ * Code's, or since Phase 380 every agent's, D1); and the end, a whole epoch
+ * minute. Since Phase 379 (D13) an Orchestrator invite's routes are the Read
+ * routes and the four peer routes, sorted ({@link isOrchestratorInvite}); no
+ * other key moved.
  */
 export interface PocketInvite {
   readonly id: string;
@@ -152,7 +171,7 @@ export interface PocketInvite {
   readonly name: string;
   readonly level: 'read';
   readonly routes: readonly PocketRouteId[];
-  readonly agent: typeof POCKET_DEVICE_AGENT;
+  readonly agent: PocketDeviceAgent;
   readonly end: number;
 }
 
@@ -416,6 +435,9 @@ export class PocketInvites {
    * PHASE 379 (D13): `flavor` is the share sheet's Mode. An `orchestrator`
    * draft's routes are the Read list and the four peer routes; a `sessions`
    * draft, the default, is the draft this always made.
+   *
+   * PHASE 380 (build/p380/SPEC.md D4): a `sessions` draft's agent is every
+   * agent's, an `orchestrator` draft's Claude Code's.
    */
   draft(
     folder: string,
@@ -445,7 +467,8 @@ export class PocketInvites {
       name: shown,
       level: 'read',
       routes: scopeRoutesFor('read', flavor),
-      agent: POCKET_DEVICE_AGENT,
+      // PHASE 380 (D4): a Sessions link reaches every agent; Orchestrator stays Claude Code's.
+      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT,
       end: endMinuteOf(now)
     });
     const draft: Draft = { id: randomBytes(16).toString('hex'), secret, invite, at: now };

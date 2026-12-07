@@ -10,8 +10,9 @@
  * `PocketSharingPort` and to nothing else. On the Mac that JOINS, a link arrives
  * (by `open-url`, or pasted), fills a sheet that sends nothing before Join, and
  * the client in `src/main/sharing/client.ts` pairs with the owner's door and
- * reads and writes his Claude Code sessions of that one folder through the
- * door's own routes, at the level his Mac allows. Those channels (`takeArrival`
+ * reads and writes his sessions of that one folder (Claude Code's, or since
+ * Phase 380 every agent's) through the door's own routes, at the level his Mac
+ * allows. Those channels (`takeArrival`
  * to `choose`) are `src/main/sharing/`'s.
  *
  * WHAT NEVER CROSSES THIS BRIDGE. The invite's secret reaches the renderer in
@@ -81,6 +82,13 @@ export interface SharedJoinedMac {
    * a name or a value.
    */
   keysSent?: number | null;
+  /**
+   * APPENDED (Phase 380, D16). True when this Mac or link reaches every
+   * launchable agent's sessions of the folder; absent means Claude Code's alone,
+   * so a status a build before this one composed reads narrower, never wider.
+   * Never on an Orchestrator row.
+   */
+  everyAgent?: true;
 }
 
 /** An invite he made and nobody has used yet. Never its secret (D7). */
@@ -96,6 +104,13 @@ export interface SharedOpenInvite {
    * Sessions invite, whose row is the parent's key for key.
    */
   flavor?: SharedFlavor;
+  /**
+   * APPENDED (Phase 380, D16). True when this Mac or link reaches every
+   * launchable agent's sessions of the folder; absent means Claude Code's alone,
+   * so a status a build before this one composed reads narrower, never wider.
+   * Never on an Orchestrator row.
+   */
+  everyAgent?: true;
 }
 
 /**

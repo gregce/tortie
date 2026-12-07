@@ -1,6 +1,6 @@
 {
  "about": "probe:p3782 grader fixtures (build/p3782/probe-p3782.mjs --grader-self-test): one honest reading per arm, model readings from build/p3782/SPEC.md (§0.1's parent shapes, D2's rail, §5's words), rebased onto 0.120.0 by build/p3793/SPEC.md D12, and EF, EM, ES and EP from build/p3793/SPEC.md §5 and §8; broken readings each red on the clause it names alone, readings that must still pass, and readings missing what an arm needs, which read UNREADABLE. Every path, name and number is made up. Phase 379.4 (his answers of 2026-12-06): HEAD's RAIL reading is his new rail, Diagnostics above Remote Access, which holds Phone, Machines and Shared Projects and ends the rail; the parent's stays 0.120.0's.",
- "readings": 261,
+ "readings": 270,
  "honest": {
   "RAIL": {
    "parent": {
@@ -3953,12 +3953,7 @@
       "w": 512,
       "h": 28
      },
-     "glyph": {
-      "x": 24,
-      "y": 60,
-      "w": 512,
-      "h": 20
-     }
+     "glyph": null
     }
    },
    "stopped": []
@@ -5390,7 +5385,7 @@
       "on": false
      }
     ],
-    "line": "Lets the first Mac that opens your link before Thu 16:09 read your Claude Code sessions of p1 (<RUN>/p1).",
+    "line": "Lets the first Mac that opens your link before Thu 16:09 read your agent sessions of p1 (<RUN>/p1).",
     "reachable": {
      "title": "This Mac can be reached",
      "state": "p330-mac.tail00000.ts.net"
@@ -5449,15 +5444,6 @@
       },
       "t": null
      },
-     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0 > span.gmux-icon.sharing-glyph#0": {
-      "r": {
-       "x": 21,
-       "y": 104,
-       "w": 14,
-       "h": 14
-      },
-      "t": ""
-     },
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0 > span#0": {
       "r": {
        "x": 41,
@@ -5465,7 +5451,7 @@
        "w": 418,
        "h": 40
       },
-      "t": "Lets the first Mac that opens your link before Thu 16:09 read your Claude Code sessions of p1 (<RUN>/p1)."
+      "t": "Lets the first Mac that opens your link before Thu 16:09 read your agent sessions of p1 (<RUN>/p1)."
      },
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0": {
       "r": {
@@ -5834,24 +5820,6 @@
        "h": 28
       },
       "t": "Shared Projects"
-     },
-     "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0": {
-      "r": {
-       "x": 24,
-       "y": 60,
-       "w": 512,
-       "h": 20
-      },
-      "t": null
-     },
-     "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0 > span#0": {
-      "r": {
-       "x": 44,
-       "y": 60,
-       "w": 170,
-       "h": 20
-      },
-      "t": "Claude Code sessions only"
      }
     },
     "face": 1
@@ -6334,25 +6302,20 @@
        "w": 512,
        "h": 28
       },
-      "glyph": {
+      "glyph": null,
+      "conn": {
        "x": 24,
        "y": 60,
        "w": 512,
-       "h": 20
-      },
-      "conn": {
-       "x": 24,
-       "y": 96,
-       "w": 512,
        "h": 186
       },
-      "anchorBottom": 282,
+      "anchorBottom": 246,
       "after": [],
       "faces": 1,
       "face": {
        "r": {
         "x": 24,
-        "y": 306,
+        "y": 270,
         "w": 512,
         "h": 250
        },
@@ -6375,8 +6338,7 @@
         "They",
         "see",
         "your",
-        "Claude",
-        "Code",
+        "agent",
         "sessions,",
         "and",
         "type",
@@ -6420,7 +6382,7 @@
         {
          "id": "sessions",
          "label": "Sessions",
-         "caption": "They see your Claude Code sessions, and type into them if you allow."
+         "caption": "They see your agent sessions, and type into them if you allow."
         },
         {
          "id": "orchestrator",
@@ -6461,25 +6423,20 @@
        "w": 952,
        "h": 28
       },
-      "glyph": {
+      "glyph": null,
+      "conn": {
        "x": 24,
        "y": 60,
        "w": 952,
-       "h": 20
-      },
-      "conn": {
-       "x": 24,
-       "y": 96,
-       "w": 952,
        "h": 186
       },
-      "anchorBottom": 282,
+      "anchorBottom": 246,
       "after": [],
       "faces": 1,
       "face": {
        "r": {
         "x": 24,
-        "y": 306,
+        "y": 270,
         "w": 952,
         "h": 214
        },
@@ -6502,8 +6459,7 @@
         "They",
         "see",
         "your",
-        "Claude",
-        "Code",
+        "agent",
         "sessions,",
         "and",
         "type",
@@ -6547,7 +6503,7 @@
         {
          "id": "sessions",
          "label": "Sessions",
-         "caption": "They see your Claude Code sessions, and type into them if you allow."
+         "caption": "They see your agent sessions, and type into them if you allow."
         },
         {
          "id": "orchestrator",
@@ -6590,20 +6546,15 @@
        "w": 512,
        "h": 28
       },
-      "glyph": {
-       "x": 24,
-       "y": 60,
-       "w": 512,
-       "h": 20
-      },
+      "glyph": null,
       "conn": null,
-      "anchorBottom": 80,
+      "anchorBottom": 52,
       "after": [],
       "faces": 1,
       "face": {
        "r": {
         "x": 24,
-        "y": 104,
+        "y": 68,
         "w": 512,
         "h": 250
        },
@@ -6626,8 +6577,7 @@
         "They",
         "see",
         "your",
-        "Claude",
-        "Code",
+        "agent",
         "sessions,",
         "and",
         "type",
@@ -6671,7 +6621,7 @@
         {
          "id": "sessions",
          "label": "Sessions",
-         "caption": "They see your Claude Code sessions, and type into them if you allow."
+         "caption": "They see your agent sessions, and type into them if you allow."
         },
         {
          "id": "orchestrator",
@@ -6712,20 +6662,15 @@
        "w": 952,
        "h": 28
       },
-      "glyph": {
-       "x": 24,
-       "y": 60,
-       "w": 952,
-       "h": 20
-      },
+      "glyph": null,
       "conn": null,
-      "anchorBottom": 80,
+      "anchorBottom": 52,
       "after": [],
       "faces": 1,
       "face": {
        "r": {
         "x": 24,
-        "y": 104,
+        "y": 68,
         "w": 952,
         "h": 214
        },
@@ -6748,8 +6693,7 @@
         "They",
         "see",
         "your",
-        "Claude",
-        "Code",
+        "agent",
         "sessions,",
         "and",
         "type",
@@ -6793,7 +6737,7 @@
         {
          "id": "sessions",
          "label": "Sessions",
-         "caption": "They see your Claude Code sessions, and type into them if you allow."
+         "caption": "They see your agent sessions, and type into them if you allow."
         },
         {
          "id": "orchestrator",
@@ -7264,10 +7208,6 @@
      "wordList": [
       "Shared",
       "Projects",
-      "Claude",
-      "Code",
-      "sessions",
-      "only",
       "p1",
       "Link",
       "open",
@@ -7288,7 +7228,7 @@
         "x": 24,
         "y": 24,
         "w": 512,
-        "h": 206
+        "h": 170
        },
        "t": null
       },
@@ -7301,28 +7241,10 @@
        },
        "t": "Shared Projects"
       },
-      "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0": {
-       "r": {
-        "x": 24,
-        "y": 60,
-        "w": 512,
-        "h": 20
-       },
-       "t": null
-      },
-      "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0 > span#0": {
-       "r": {
-        "x": 44,
-        "y": 61,
-        "w": 160,
-        "h": 18
-       },
-       "t": "Claude Code sessions only"
-      },
       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0": {
        "r": {
         "x": 24,
-        "y": 104,
+        "y": 68,
         "w": 512,
         "h": 126
        },
@@ -7331,7 +7253,7 @@
       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-group-label#0": {
        "r": {
         "x": 24,
-        "y": 104,
+        "y": 68,
         "w": 512,
         "h": 18
        },
@@ -7340,7 +7262,7 @@
       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0": {
        "r": {
         "x": 24,
-        "y": 126,
+        "y": 90,
         "w": 512,
         "h": 52
        },
@@ -7349,7 +7271,7 @@
       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0": {
        "r": {
         "x": 25,
-        "y": 127,
+        "y": 91,
         "w": 510,
         "h": 50
        },
@@ -7358,7 +7280,7 @@
       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0": {
        "r": {
         "x": 41,
-        "y": 143,
+        "y": 107,
         "w": 200,
         "h": 18
        },
@@ -7367,7 +7289,7 @@
       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0": {
        "r": {
         "x": 41,
-        "y": 143,
+        "y": 107,
         "w": 173.2,
         "h": 18
        },
@@ -7376,7 +7298,7 @@
       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#0": {
        "r": {
         "x": 330,
-        "y": 139,
+        "y": 103,
         "w": 88,
         "h": 26
        },
@@ -7390,7 +7312,7 @@
       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#1": {
        "r": {
         "x": 424,
-        "y": 139,
+        "y": 103,
         "w": 100,
         "h": 26
        },
@@ -7404,7 +7326,7 @@
       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0": {
        "r": {
         "x": 24,
-        "y": 194,
+        "y": 158,
         "w": 512,
         "h": 36
        },
@@ -7413,7 +7335,7 @@
       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0 > button.btn.btn-primary#0": {
        "r": {
         "x": 24,
-        "y": 194,
+        "y": 158,
         "w": 104,
         "h": 28
        },
@@ -7861,7 +7783,7 @@
    "name": "Shared Projects' title 2 px lower",
    "expect": "fail",
    "mustFail": [
-    "Shared Projects: the title and the glyph line where the parent drew them"
+    "Shared Projects: the title where the parent drew it, and no glyph line at the top of the page"
    ],
    "ops": [
     {
@@ -8634,7 +8556,7 @@
    "name": "Make link 5 px lower than the parent drew it",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute"
+    "the door-on face is the parent's but the line's minute, and the line says agent sessions with no Claude Code mark"
    ],
    "ops": [
     {
@@ -8654,7 +8576,7 @@
    "name": "Make link cannot be pressed on the door-on face",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute"
+    "the door-on face is the parent's but the line's minute, and the line says agent sessions with no Claude Code mark"
    ],
    "ops": [
     {
@@ -8668,7 +8590,7 @@
    "name": "the door-on face names another Mac",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute"
+    "the door-on face is the parent's but the line's minute, and the line says agent sessions with no Claude Code mark"
    ],
    "ops": [
     {
@@ -9221,7 +9143,7 @@
    "name": "the connection still drawn once published",
    "expect": "fail",
    "mustFail": [
-    "published: the connection gone, the empty face drawn, and the page outside it the parent's"
+    "published: the connection gone, the empty face drawn, and the page outside it the parent's but the glyph line"
    ],
    "ops": [
     {
@@ -9235,7 +9157,7 @@
    "name": "the door-on page's title 4 px lower",
    "expect": "fail",
    "mustFail": [
-    "published: the connection gone, the empty face drawn, and the page outside it the parent's"
+    "published: the connection gone, the empty face drawn, and the page outside it the parent's but the glyph line"
    ],
    "ops": [
     {
@@ -10054,7 +9976,7 @@
    "name": "HEAD draws no empty face on the published, empty page",
    "expect": "fail",
    "mustFail": [
-    "published: the connection gone, the empty face drawn, and the page outside it the parent's"
+    "published: the connection gone, the empty face drawn, and the page outside it the parent's but the glyph line"
    ],
    "ops": [
     {
@@ -10090,16 +10012,20 @@
   },
   {
    "arm": "EF",
-   "name": "the glyph line 2 px lower at HEAD, wide, with the door on",
+   "name": "Phase 380: a glyph line drawn at HEAD with the door on",
    "expect": "fail",
    "mustFail": [
-    "the title, the glyph line and the connection where the parent drew them, at both widths"
+    "the title where the parent drew it, no glyph line, and the connection as the parent drew it but higher, at both widths"
    ],
    "ops": [
     {
-     "nudge": "head.on.at1200.glyph",
-     "side": "y",
-     "by": 2
+     "set": "head.on.at1200.glyph",
+     "value": {
+      "x": 24,
+      "y": 60,
+      "w": 512,
+      "h": 20
+     }
     }
    ]
   },
@@ -10108,7 +10034,7 @@
    "name": "the connection 4 px taller at HEAD with the door off",
    "expect": "fail",
    "mustFail": [
-    "the title, the glyph line and the connection where the parent drew them, at both widths"
+    "the title where the parent drew it, no glyph line, and the connection as the parent drew it but higher, at both widths"
    ],
    "ops": [
     {
@@ -10123,7 +10049,7 @@
    "name": "the face drawn twice",
    "expect": "fail",
    "mustFail": [
-    "exactly one empty face, under the glyph line or the connection, and nothing else after them"
+    "exactly one empty face, under the title or the connection, and nothing else after them"
    ],
    "ops": [
     {
@@ -10137,7 +10063,7 @@
    "name": "something drawn after the face",
    "expect": "fail",
    "mustFail": [
-    "exactly one empty face, under the glyph line or the connection, and nothing else after them"
+    "exactly one empty face, under the title or the connection, and nothing else after them"
    ],
    "ops": [
     {
@@ -10151,7 +10077,7 @@
    "name": "the face drawn over the connection",
    "expect": "fail",
    "mustFail": [
-    "exactly one empty face, under the glyph line or the connection, and nothing else after them"
+    "exactly one empty face, under the title or the connection, and nothing else after them"
    ],
    "ops": [
     {
@@ -10165,7 +10091,7 @@
    "name": "the lead's first word changed",
    "expect": "fail",
    "mustFail": [
-    "the face says his 58 words, in order"
+    "the face says his 57 words, in order"
    ],
    "ops": [
     {
@@ -10179,7 +10105,7 @@
    "name": "the face reads 59 words",
    "expect": "fail",
    "mustFail": [
-    "the face says his 58 words, in order"
+    "the face says his 57 words, in order"
    ],
    "ops": [
     {
@@ -10984,7 +10910,7 @@
    "name": "the invite row 4 px lower at HEAD",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
    ],
    "ops": [
     {
@@ -11005,7 +10931,7 @@
    "name": "the link row's label reworded at HEAD",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
    ],
    "ops": [
     {
@@ -11025,7 +10951,7 @@
    "name": "the link row's label 3 px lower at HEAD",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
    ],
    "ops": [
     {
@@ -11046,7 +10972,7 @@
    "name": "an element HEAD alone draws",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
    ],
    "ops": [
     {
@@ -11462,6 +11388,793 @@
     {
      "set": "head.pair1.group",
      "value": null
+    }
+   ]
+  },
+  {
+   "arm": "PAGES",
+   "name": "Phase 380: HEAD still draws the glyph line at the top of Shared Projects",
+   "expect": "fail",
+   "mustFail": [
+    "Shared Projects: the title where the parent drew it, and no glyph line at the top of the page"
+   ],
+   "ops": [
+    {
+     "set": "shared.head.glyph",
+     "value": {
+      "x": 24,
+      "y": 60,
+      "w": 512,
+      "h": 20
+     }
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Phase 380: HEAD's door-on face is 0.120.0's, a Claude Code line after the mark",
+   "expect": "fail",
+   "mustFail": [
+    "the door-on face is the parent's but the line's minute, and the line says agent sessions with no Claude Code mark"
+   ],
+   "ops": [
+    {
+     "set": "on",
+     "value": {
+      "open": true,
+      "title": "Share p1",
+      "connection": null,
+      "notes": [],
+      "buttons": [
+       {
+        "text": "Cancel",
+        "cls": "btn btn-secondary",
+        "press": null,
+        "disabled": false
+       },
+       {
+        "text": "Make link",
+        "cls": "btn btn-primary",
+        "press": "make-link",
+        "disabled": false
+       }
+      ],
+      "mode": true,
+      "segments": [
+       {
+        "id": "sessions",
+        "text": "Sessions",
+        "on": true
+       },
+       {
+        "id": "orchestrator",
+        "text": "Orchestrator",
+        "on": false
+       }
+      ],
+      "line": "Lets the first Mac that opens your link before Thu 16:09 read your Claude Code sessions of p1 (<RUN>/p1).",
+      "reachable": {
+       "title": "This Mac can be reached",
+       "state": "p330-mac.tail00000.ts.net"
+      },
+      "details": "Details",
+      "makeLink": {
+       "drawn": true,
+       "disabled": false
+      },
+      "openPhone": false,
+      "phoneWord": false,
+      "words": 34,
+      "els": {
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0": {
+        "r": {
+         "x": 0,
+         "y": 0,
+         "w": 480,
+         "h": 330
+        },
+        "t": null
+       },
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > h2.modal-title#0": {
+        "r": {
+         "x": 21,
+         "y": 21,
+         "w": 438,
+         "h": 28
+        },
+        "t": "Share p1"
+       },
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-mode#0": {
+        "r": {
+         "x": 21,
+         "y": 61,
+         "w": 438,
+         "h": 28
+        },
+        "t": null
+       },
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-mode#0 > span.sharing-mode-label#0": {
+        "r": {
+         "x": 21,
+         "y": 66,
+         "w": 40,
+         "h": 18
+        },
+        "t": "Mode"
+       },
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0": {
+        "r": {
+         "x": 21,
+         "y": 101,
+         "w": 438,
+         "h": 40
+        },
+        "t": null
+       },
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0 > span.gmux-icon.sharing-glyph#0": {
+        "r": {
+         "x": 21,
+         "y": 104,
+         "w": 14,
+         "h": 14
+        },
+        "t": ""
+       },
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0 > span#0": {
+        "r": {
+         "x": 41,
+         "y": 101,
+         "w": 418,
+         "h": 40
+        },
+        "t": "Lets the first Mac that opens your link before Thu 16:09 read your Claude Code sessions of p1 (<RUN>/p1)."
+       },
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0": {
+        "r": {
+         "x": 21,
+         "y": 153,
+         "w": 438,
+         "h": 42
+        },
+        "t": null
+       },
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0 > div.phone-step#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+        "r": {
+         "x": 66,
+         "y": 165,
+         "w": 160,
+         "h": 18
+        },
+        "t": "This Mac can be reached"
+       },
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0": {
+        "r": {
+         "x": 21,
+         "y": 207,
+         "w": 438,
+         "h": 20
+        },
+        "t": null,
+        "o": false
+       },
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0 > summary#0": {
+        "r": {
+         "x": 21,
+         "y": 207,
+         "w": 438,
+         "h": 20
+        },
+        "t": "Details"
+       },
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0": {
+        "r": {
+         "x": 21,
+         "y": 281,
+         "w": 438,
+         "h": 28
+        },
+        "t": null
+       },
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 286,
+         "y": 281,
+         "w": 68,
+         "h": 28
+        },
+        "t": "Cancel",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       },
+       "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-primary[data-sharing-press=make-link]#0": {
+        "r": {
+         "x": 362,
+         "y": 281,
+         "w": 97,
+         "h": 28
+        },
+        "t": "Make link",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Phase 380: the mark is drawn before HEAD's every-agent line",
+   "expect": "fail",
+   "mustFail": [
+    "the door-on face is the parent's but the line's minute, and the line says agent sessions with no Claude Code mark"
+   ],
+   "ops": [
+    {
+     "set": [
+      "on",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0 > span.gmux-icon.sharing-glyph#0"
+     ],
+     "value": {
+      "r": {
+       "x": 21,
+       "y": 104,
+       "w": 14,
+       "h": 14
+      },
+      "t": ""
+     }
+    }
+   ]
+  },
+  {
+   "arm": "SP",
+   "name": "Phase 380: HEAD still draws the glyph line above the face",
+   "expect": "fail",
+   "mustFail": [
+    "published: the connection gone, the empty face drawn, and the page outside it the parent's but the glyph line"
+   ],
+   "ops": [
+    {
+     "set": "on",
+     "value": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "shared-projects",
+      "title": {
+       "x": 24,
+       "y": 24,
+       "w": 512,
+       "h": 28
+      },
+      "glyph": {
+       "x": 24,
+       "y": 60,
+       "w": 512,
+       "h": 20
+      },
+      "connection": false,
+      "words": 6,
+      "els": {
+       "section[data-settings-section=shared-projects]#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 56
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Shared Projects"
+       },
+       "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0": {
+        "r": {
+         "x": 24,
+         "y": 60,
+         "w": 512,
+         "h": 20
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0 > span#0": {
+        "r": {
+         "x": 44,
+         "y": 60,
+         "w": 170,
+         "h": 20
+        },
+        "t": "Claude Code sessions only"
+       }
+      },
+      "face": 1
+     }
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "Phase 380: the connection where the parent's was, under a line HEAD no longer draws",
+   "expect": "fail",
+   "mustFail": [
+    "the title where the parent drew it, no glyph line, and the connection as the parent drew it but higher, at both widths"
+   ],
+   "ops": [
+    {
+     "set": "head.off.at760.conn.y",
+     "value": 96
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "Phase 380: the face says 0.121.0's Claude Code line",
+   "expect": "fail",
+   "mustFail": [
+    "the face says his 57 words, in order",
+    "the two modes, Sessions then Orchestrator, each its label over its line"
+   ],
+   "ops": [
+    {
+     "set": "head.on.at760.face.words",
+     "value": [
+      "Let",
+      "another",
+      "person's",
+      "Mac",
+      "work",
+      "on",
+      "one",
+      "of",
+      "your",
+      "projects.",
+      "Nothing",
+      "is",
+      "shared",
+      "yet.",
+      "Sessions",
+      "They",
+      "see",
+      "your",
+      "Claude",
+      "Code",
+      "sessions,",
+      "and",
+      "type",
+      "into",
+      "them",
+      "if",
+      "you",
+      "allow.",
+      "Orchestrator",
+      "Their",
+      "Mac",
+      "clones",
+      "the",
+      "project",
+      "and",
+      "runs",
+      "its",
+      "own",
+      "orchestrator",
+      "beside",
+      "yours.",
+      "Share",
+      "a",
+      "Project…",
+      "Got",
+      "a",
+      "link",
+      "from",
+      "someone?",
+      "Click",
+      "it",
+      "on",
+      "this",
+      "Mac",
+      "and",
+      "Tortie",
+      "opens",
+      "it."
+     ]
+    },
+    {
+     "set": "head.on.at760.face.modes.0.caption",
+     "value": "They see your Claude Code sessions, and type into them if you allow."
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "Phase 380: HEAD's page still draws the glyph line",
+   "expect": "fail",
+   "mustFail": [
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
+   ],
+   "ops": [
+    {
+     "set": [
+      "head",
+      "page"
+     ],
+     "value": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "shared-projects",
+      "face": 0,
+      "groups": 1,
+      "invites": 1,
+      "wordList": [
+       "Shared",
+       "Projects",
+       "Claude",
+       "Code",
+       "sessions",
+       "only",
+       "p1",
+       "Link",
+       "open",
+       "until",
+       "Sun",
+       "12:43",
+       "Copy",
+       "link",
+       "Cancel",
+       "invite",
+       "Invite",
+       "a",
+       "Mac"
+      ],
+      "els": {
+       "section[data-settings-section=shared-projects]#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 206
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Shared Projects"
+       },
+       "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0": {
+        "r": {
+         "x": 24,
+         "y": 60,
+         "w": 512,
+         "h": 20
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0 > span#0": {
+        "r": {
+         "x": 44,
+         "y": 61,
+         "w": 160,
+         "h": 18
+        },
+        "t": "Claude Code sessions only"
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0": {
+        "r": {
+         "x": 24,
+         "y": 104,
+         "w": 512,
+         "h": 126
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-group-label#0": {
+        "r": {
+         "x": 24,
+         "y": 104,
+         "w": 512,
+         "h": 18
+        },
+        "t": "p1"
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 126,
+         "w": 512,
+         "h": 52
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0": {
+        "r": {
+         "x": 25,
+         "y": 127,
+         "w": 510,
+         "h": 50
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0": {
+        "r": {
+         "x": 41,
+         "y": 143,
+         "w": 200,
+         "h": 18
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 41,
+         "y": 143,
+         "w": 173.2,
+         "h": 18
+        },
+        "t": "Link open until Sun 12:43"
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 330,
+         "y": 139,
+         "w": 88,
+         "h": 26
+        },
+        "t": "Copy link",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#1": {
+        "r": {
+         "x": 424,
+         "y": 139,
+         "w": 100,
+         "h": 26
+        },
+        "t": "Cancel invite",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0": {
+        "r": {
+         "x": 24,
+         "y": 194,
+         "w": 512,
+         "h": 36
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0 > button.btn.btn-primary#0": {
+        "r": {
+         "x": 24,
+         "y": 194,
+         "w": 104,
+         "h": 28
+        },
+        "t": "Invite a Mac",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "Phase 380: the glyph line gone but nothing below it moved up",
+   "expect": "fail",
+   "mustFail": [
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
+   ],
+   "ops": [
+    {
+     "set": [
+      "head",
+      "page"
+     ],
+     "value": {
+      "inner": [
+       760,
+       532
+      ],
+      "section": "shared-projects",
+      "face": 0,
+      "groups": 1,
+      "invites": 1,
+      "wordList": [
+       "Shared",
+       "Projects",
+       "p1",
+       "Link",
+       "open",
+       "until",
+       "Sun",
+       "12:43",
+       "Copy",
+       "link",
+       "Cancel",
+       "invite",
+       "Invite",
+       "a",
+       "Mac"
+      ],
+      "els": {
+       "section[data-settings-section=shared-projects]#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 206
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > h1.set-title#0": {
+        "r": {
+         "x": 24,
+         "y": 24,
+         "w": 512,
+         "h": 28
+        },
+        "t": "Shared Projects"
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0": {
+        "r": {
+         "x": 24,
+         "y": 104,
+         "w": 512,
+         "h": 126
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-group-label#0": {
+        "r": {
+         "x": 24,
+         "y": 104,
+         "w": 512,
+         "h": 18
+        },
+        "t": "p1"
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0": {
+        "r": {
+         "x": 24,
+         "y": 126,
+         "w": 512,
+         "h": 52
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0": {
+        "r": {
+         "x": 25,
+         "y": 127,
+         "w": 510,
+         "h": 50
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0": {
+        "r": {
+         "x": 41,
+         "y": 143,
+         "w": 200,
+         "h": 18
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0": {
+        "r": {
+         "x": 41,
+         "y": 143,
+         "w": 173.2,
+         "h": 18
+        },
+        "t": "Link open until Sun 12:43"
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#0": {
+        "r": {
+         "x": 330,
+         "y": 139,
+         "w": 88,
+         "h": 26
+        },
+        "t": "Copy link",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#1": {
+        "r": {
+         "x": 424,
+         "y": 139,
+         "w": 100,
+         "h": 26
+        },
+        "t": "Cancel invite",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0": {
+        "r": {
+         "x": 24,
+         "y": 194,
+         "w": 512,
+         "h": 36
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0 > button.btn.btn-primary#0": {
+        "r": {
+         "x": 24,
+         "y": 194,
+         "w": 104,
+         "h": 28
+        },
+        "t": "Invite a Mac",
+        "b": {
+         "checked": null,
+         "label": null,
+         "disabled": false
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "Phase 380: the card moved up by more than the rest",
+   "expect": "fail",
+   "mustFail": [
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
+   ],
+   "ops": [
+    {
+     "nudge": [
+      "head",
+      "page",
+      "els",
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0",
+      "r"
+     ],
+     "side": "y",
+     "by": -6
     }
    ]
   }

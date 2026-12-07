@@ -100,7 +100,8 @@
  * ## A device has its own limits (Phase 377, build/p377/SPEC.md D8, D9, D11, D14)
  *
  * A stored device row may carry a scope: one project's folder on this Mac, a
- * level, and the agent, always Claude Code (`./device-scope.ts`). A row with
+ * level, and the agent, Claude Code's or since Phase 380 every launchable
+ * agent's (`./device-scope.ts`; Orchestrator's always Claude Code's). A row with
  * none is a phone and is answered exactly as before. Which device asked is
  * known only once the signature holds, and only by the verified id; the
  * scope is then read from the sealed store by that id, never from anything
@@ -296,6 +297,7 @@ import {
 import { allowedRoutesFor, proposedRoutes, servedRoutesOf, waitingRoutesOf } from './allowed-routes';
 import { createDeviceRoutes } from './device-routes';
 import {
+  POCKET_EVERY_AGENT,
   holdsOrchestratorRoutes,
   isOrchestratorScope,
   loweredScopeOf,
@@ -3053,7 +3055,15 @@ export class PocketHost implements PocketSharingPort {
       // PHASE 379 (D28): an Orchestrator Mac says so, with how many keys it was
       // sent (Send keys, then Send again). A Sessions Mac's row is the parent's,
       // key for key: the contract's two fields are optional.
-      macs.push(isOrchestratorScope(scope) ? { ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id) } : mac);
+      // PHASE 380 (build/p380/SPEC.md D16): a Sessions Mac whose scope reaches
+      // every agent says so; a Claude Code Mac's row is the parent's, key for
+      // key, and an Orchestrator Mac never carries it (its scope is Claude
+      // Code's by its reader).
+      if (isOrchestratorScope(scope)) {
+        macs.push({ ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id) });
+      } else {
+        macs.push(scope.agent === POCKET_EVERY_AGENT ? { ...mac, everyAgent: true } : mac);
+      }
     }
     // PHASE 379 (D13, D6; the integrator): an Orchestrator invite says so, and
     // every folder an Orchestrator invite or Mac names gets its Shared folder
@@ -3061,7 +3071,8 @@ export class PocketHost implements PocketSharingPort {
     const orchestratorFolders = new Set<string>(macs.filter((mac) => mac.flavor === 'orchestrator').map((mac) => mac.folder));
     const invites: SharedOpenInvite[] = this.invites.alive().map((invite) => {
       const open: SharedOpenInvite = { id: invite.id, folder: invite.project, name: invite.name, end: invite.end };
-      if (!isOrchestratorInvite(invite)) return open;
+      // PHASE 380 (D16): an every-agent link says so; a Claude Code link's row is the parent's.
+      if (!isOrchestratorInvite(invite)) return invite.agent === POCKET_EVERY_AGENT ? { ...open, everyAgent: true } : open;
       orchestratorFolders.add(invite.project);
       return { ...open, flavor: 'orchestrator' };
     });

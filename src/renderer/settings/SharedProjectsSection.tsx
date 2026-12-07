@@ -4,7 +4,8 @@
  *
  * Top to bottom, and nothing else:
  *
- *   1. The title and, with Claude Code's mark, `Claude Code sessions only`.
+ *   1. The title. (Until Phase 380 it had, with Claude Code's mark, `Claude
+ *      Code sessions only` under it; see PHASE 380 below.)
  *   2. When the door is not on, the connection, turned on here (Phase 378.2,
  *      build/p3782/SPEC.md D5 to D7; it replaced Phase 378's sentence and its
  *      Open Phone): the Phone page's own steps 1 and 2 under a switch row
@@ -27,7 +28,8 @@
  * its Joined list), the page draws the face he chose: the lead line, one card
  * of the share sheet's two modes with one line each, `Share a Project…` where
  * Invite a Mac sits, and the foot line, every word from sharing-copy.ts. With a
- * share or a join on the page nothing of it is drawn, so the page is 0.120.0's.
+ * share or a join on the page nothing of it is drawn, so the page is 0.120.0's
+ * (less the glyph line and plus the row marks Phase 380 moved).
  * `Share a Project…` is the page's ONLY read of the project list, and it reads
  * at the PRESS (`pressShareProject`, ../sharing/shareable.ts): the projects a
  * tab's own menu would offer Share Project… for, in a native menu, and the one
@@ -101,6 +103,17 @@
  * phase adds are main's own memory and this Mac's own store (a join's setup),
  * and the builder keys line, which main composes from his own login shell's
  * exported NAMES when an Orchestrator group is on the page.
+ *
+ * PHASE 380, A MARK PER ROW (build/p380/SPEC.md D16, D17). A Sessions share
+ * made since Phase 380 reaches every agent's sessions of its folder, so one
+ * line at the top of the page saying `Claude Code sessions only` would be
+ * false of it once the page holds both kinds. The line is gone. A joined Mac's
+ * row and an open link's row that reach Claude Code's sessions alone (main
+ * sends no `everyAgent`: a Mac or link shared before Phase 380, or an
+ * Orchestrator one) draw Claude Code's mark after the label, with `Claude Code
+ * sessions only` as its hover and accessible name; an every-agent row draws
+ * nothing more. The empty face's Sessions line says agent sessions. The page
+ * with nothing on it reads 59 words (it read 64).
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -194,6 +207,30 @@ export function groupIsOrchestrator(group: SharedFolderGroup): boolean {
 /** Whether a join on this Mac is an Orchestrator join (D18): main said so; absent means Sessions. */
 export function joinIsOrchestrator(join: Pick<SharedJoin, 'flavor'>): boolean {
   return join.flavor === 'orchestrator';
+}
+
+/**
+ * Phase 380 (build/p380/SPEC.md D16, D17): whether a joined Mac or an open link
+ * reaches Claude Code's sessions alone. Main says `everyAgent: true` of a
+ * Sessions share made since Phase 380 and of nothing else; absent, from a main
+ * before it or on a Mac or link shared before it or an Orchestrator one, reads
+ * as Claude Code alone: narrower, never wider. Read from main's fact, never
+ * guessed from the flavor.
+ */
+export function reachesClaudeAlone(row: Pick<SharedJoinedMac | SharedOpenInvite, 'everyAgent'>): boolean {
+  return row.everyAgent !== true;
+}
+
+/**
+ * Claude Code's mark after such a row's label (D17, his "an icon say so"): its
+ * words are its hover and its accessible name, never words on the resting face.
+ */
+function ClaudeOnlyMark(): React.JSX.Element {
+  return (
+    <span className="set-shared-claude" role="img" title={CLAUDE_ONLY} aria-label={CLAUDE_ONLY}>
+      <AgentIcon agent="claude" size={14} className="sharing-glyph" />
+    </span>
+  );
 }
 
 /** The send button's word: `Send keys` before the first send, `Send again` after it (D28, Q13). */
@@ -440,10 +477,8 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
   return (
     <section data-settings-section="shared-projects">
       <h1 className="set-title">{SHARED_PROJECTS_TITLE}</h1>
-      <p className="sharing-glyph-line set-shared-glyph">
-        <AgentIcon agent="claude" size={14} className="sharing-glyph" />
-        <span>{CLAUDE_ONLY}</span>
-      </p>
+      {/* Phase 380 (D17): no page-wide glyph line; each row that reaches
+          Claude Code's sessions alone carries the mark instead. */}
 
       {/* Phase 378.2 (D7): the connection, while main says the door is off, and
           nothing at all once it is on. */}
@@ -487,7 +522,10 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
             {group.macs.map((mac) => (
               <div key={mac.device} className="set-row tall" data-shared-device={mac.device}>
                 <div className="set-row-text">
-                  <span className="set-row-label">{mac.label}</span>
+                  <span className="set-row-label">
+                    {mac.label}
+                    {reachesClaudeAlone(mac) ? <ClaudeOnlyMark /> : null}
+                  </span>
                   <span className="set-row-caption">{joinedAtLine(mac.joinedAt, now)}</span>
                 </div>
                 <div className="set-shared-actions">
@@ -517,7 +555,10 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
             {group.invites.map((invite) => (
               <div key={invite.id} className="set-row" data-shared-invite={invite.id}>
                 <div className="set-row-text">
-                  <span className="set-row-label">{linkOpenUntil(invite.end)}</span>
+                  <span className="set-row-label">
+                    {linkOpenUntil(invite.end)}
+                    {reachesClaudeAlone(invite) ? <ClaudeOnlyMark /> : null}
+                  </span>
                 </div>
                 <div className="set-shared-actions">
                   <button

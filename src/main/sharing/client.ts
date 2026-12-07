@@ -235,7 +235,7 @@ export const SHARE_LINE_GRACE_MS = 250;
  * so a door that has not answered a close by then is not answering.
  */
 export const SHARE_LINE_CLOSE_MS = KEEP_ALIVE_TIMEOUT_MS;
-/** The `/v1/sessions` target this client reads: every Claude Code session the scope holds, the phone's spelling. */
+/** The `/v1/sessions` target this client reads: every session the scope holds (Claude Code's, or since Phase 380 every agent's), the phone's spelling. */
 export const SHARE_SESSIONS_TARGET = '/v1/sessions?show=all&group=project&sort=recent';
 /** The variable a harness launch dials loopback with (D33). Never read outside a harness launch. */
 export const SHARE_DIAL_ENV = 'GMUX_HARNESS_SHARE_DIAL';
@@ -1308,7 +1308,11 @@ export class ShareClient {
     return exchange(this.agent, this.dial, 'POST', target, headers, body, SHARE_REQUEST_MS);
   }
 
-  /** The Claude Code sessions the owner's door lets this Mac see, with the level it holds this Mac to. */
+  /**
+   * The sessions the owner's door lets this Mac see (Claude Code's, or since
+   * Phase 380 every agent's), with the level it holds this Mac to. A row's
+   * `agent` is not judged here: `./sessions.ts`'s `sharedAgentOf` holds it.
+   */
   async sessions(): Promise<PocketSessionsAnswer | null> {
     return jsonOf(await this.read(SHARE_SESSIONS_TARGET), sessionsAnswerHolds);
   }

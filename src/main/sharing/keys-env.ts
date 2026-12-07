@@ -7,8 +7,10 @@
  *
  * A session gets keys only when ALL of these hold, and any doubt answers none:
  *
- *  1. Its agent is Claude Code. Only Claude Code sessions are shared, and only
- *     they get keys (D27, §4.9).
+ *  1. Its agent is Claude Code. Only Claude Code sessions are shared through
+ *     an Orchestrator join, and only they get keys (D27, §4.9). A Sessions
+ *     share reaches every agent's sessions since Phase 380, but a Sessions
+ *     join has no keys, and this rule does not move.
  *  2. Its folder is an Orchestrator join's clone folder or inside it. The
  *     folder and the clone are compared by their real paths, never case-folded
  *     and never normalized, so `/var` and `/private/var` are one folder and two

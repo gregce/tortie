@@ -17,6 +17,11 @@
  *   the press, a refused draft that names its project, and Orchestrator's
  *   faces (D7, D8: only a draft that names no project gains the name).
  *
+ * PHASE 380 MOVES U2 AND U3 ON PURPOSE (build/p380/SPEC.md D17, D18): the
+ * drawn markup is compared with the parent's markup with exactly that phase's
+ * moves applied (`pageAt380`, `sheetAt380`), and the fixture stays the
+ * parent's truth, unrewritten.
+ *
  * THE FIXTURE IS WRITTEN ONLY ON PURPOSE: `P3782_WRITE_UNCHANGED=<path>` names
  * a file OUTSIDE the repository, the markup is written there, and a person
  * copies it in. No battery sets it, and a path inside the repository is
@@ -270,6 +275,27 @@ function rowsOf(row: 'U1' | 'U2' | 'U3'): string[] {
   return Object.keys(DRAWN[row]);
 }
 
+/**
+ * MOVED BY PHASE 380 (build/p380/SPEC.md D17, D18): the parent's markup with
+ * exactly Phase 380's moves applied, read from the parent's own bytes and
+ * never from the code under test. The fixture is the parent's truth and is not
+ * rewritten. ON THE PAGE: the glyph line under the title taken out, and its
+ * mark, wrapped with `Claude Code sessions only` as hover and name, after the
+ * label of every Mac and link row (none of these statuses says `everyAgent`).
+ * ON THE SHARE SHEET: a Sessions draft's line drawn with no mark.
+ */
+const PARENT_GLYPH = /<p class="sharing-glyph-line set-shared-glyph">(<span class="gmux-icon sharing-glyph"[^>]*>[\s\S]*?<\/span>)<span>Claude Code sessions only<\/span><\/p>/;
+function pageAt380(parent: string): string {
+  const glyph = PARENT_GLYPH.exec(parent);
+  if (glyph === null) throw new Error('the parent page drew no glyph line');
+  const mark = `<span class="set-shared-claude" role="img" title="Claude Code sessions only" aria-label="Claude Code sessions only">${glyph[1] ?? ''}</span>`;
+  return parent
+    .replace(glyph[0], '')
+    .replace(/(data-shared-(?:device|invite)="[^"]*"><div class="set-row-text"><span class="set-row-label">[^<]*)<\/span>/g, `$1${mark}</span>`);
+}
+const sheetAt380 = (parent: string): string =>
+  parent.replace(/(<p class="sharing-glyph-line">)<span class="gmux-icon sharing-glyph"[^>]*>[\s\S]*?<\/span>/, '$1');
+
 describe('U1: the Phone page draws every face as the untouched tree drew it', () => {
   it('U1: the fixture holds exactly the faces this file draws', () => {
     expect(FIXED, 'fixtures/p3782-unchanged.json is missing').not.toBeNull();
@@ -309,12 +335,12 @@ describe('U2: Settings, Shared Projects with the door on is the parent’s page'
           }
         }
         expect(end).toBeGreaterThan(start);
-        expect(html.slice(0, start) + html.slice(end)).toBe(FIXED?.U2[name]);
+        expect(html.slice(0, start) + html.slice(end)).toBe(pageAt380(FIXED?.U2[name] ?? ''));
       });
       continue;
     }
-    it(`U2: ${name}, byte for byte`, () => {
-      expect(DRAWN.U2[name]).toBe(FIXED?.U2[name]);
+    it(`U2: ${name}, byte for byte but for Phase 380's moves`, () => {
+      expect(DRAWN.U2[name]).toBe(pageAt380(FIXED?.U2[name] ?? ''));
     });
   }
 });
@@ -324,8 +350,11 @@ describe('U3: the share sheet with the door on is the parent’s sheet', () => {
     expect(Object.keys(FIXED?.U3 ?? {}).sort()).toEqual(rowsOf('U3').sort());
   });
   for (const name of rowsOf('U3')) {
-    it(`U3: ${name}, byte for byte`, () => {
-      expect(DRAWN.U3[name]).toBe(FIXED?.U3[name]);
+    // MOVED BY PHASE 380 (D18): a Sessions draft's line has no mark; every
+    // Orchestrator face is the parent's byte for byte.
+    const orchestrator = name.startsWith('orchestrator');
+    it(`U3: ${name}, byte for byte${orchestrator ? '' : " but for Phase 380's move"}`, () => {
+      expect(DRAWN.U3[name]).toBe(orchestrator ? FIXED?.U3[name] : sheetAt380(FIXED?.U3[name] ?? ''));
     });
   }
 });

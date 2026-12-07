@@ -46,6 +46,20 @@
  * phone ever reads the key (`p378-door.test.ts` H7; the phone's bytes,
  * `build/p378/fixtures/parent-phone.json`).
  *
+ * ## A held device is told each row's agent (Phase 380, build/p380/SPEC.md D11)
+ *
+ * Since Phase 380 a held device's `sessions` rows each carry one more key,
+ * last, `agent`: the registry id of the session the row names, read from ONE
+ * `facts.sessions()` read in the same synchronous turn as the composition (the
+ * composer read the same list in that turn, so every row's session is in it).
+ * A Mac that joined by a link draws each row as that agent, held to its own
+ * registry (`../sharing/sessions.ts`'s `sharedAgentOf`). It is added here, on
+ * the held path alone, as `level` is: a phone's answer is the composer's own
+ * object, and no phone row ever carries it (`p380-every-agent.test.ts` E10;
+ * `build/p378/fixtures/parent-phone.json` and
+ * `build/p377/fixtures/parent-answers.json`). A 0.119.0 to 0.121.0 joiner reads
+ * named keys alone, so it ignores the key and still lists.
+ *
  * ## It fails closed
  *
  * Every member asks which device is asking, synchronously, as it is entered: a
@@ -67,6 +81,7 @@ import type {
   PocketScrollbackAnswer,
   PocketSessionAnswer,
   PocketSessionsAnswer,
+  PocketSessionsRow,
   PocketTurnsAnswer
 } from '@shared/ipc/pocket';
 import { projectInScope, sessionInScope, type PocketDeviceScope } from './device-scope';
@@ -142,6 +157,22 @@ export function scopedPocketFacts(
 type PocketRoutes = ReturnType<typeof createPocketRoutes>;
 
 /**
+ * PHASE 380 (build/p380/SPEC.md D11): a held device's rows, each with its
+ * session's registry id appended last as `agent`, read from ONE fresh
+ * `facts.sessions()`. A row whose session that read does not hold keeps the
+ * composer's own row with no `agent`, which a joined Mac reads as Claude Code
+ * (narrower, never wider). Called on the held path alone.
+ */
+function rowsWithAgents(facts: PocketFacts, rows: readonly PocketSessionsRow[]): PocketSessionsRow[] {
+  const agents = new Map<string, string>();
+  for (const s of facts.sessions()) agents.set(s.id, s.agent);
+  return rows.map((row) => {
+    const agent = agents.get(row.sessionId);
+    return agent === undefined ? row : { ...row, agent };
+  });
+}
+
+/**
  * D9: the six reads, each handed the verified id LAST. A phone's go through the
  * one object made here; a held device's through composers over its scope made
  * per call; no id, or an id no longer stored, answers null (404).
@@ -207,7 +238,10 @@ export function createDeviceRoutes(deps: DeviceRoutesDeps): {
       // and write without guessing from the offers. A phone's answer is the
       // composer's own, untouched, and never carries it.
       const level = levelOf(phoneId);
-      return answer === null || level === null ? answer : { ...answer, level };
+      if (answer === null || level === null) return answer;
+      // PHASE 380 (D11): and each row's agent, on this held path alone, in
+      // the same synchronous turn as the composition.
+      return { ...answer, rows: rowsWithAgents(deps.facts, answer.rows), level };
     },
     async screen(query, closing, phoneId) {
       const routes = routesOf(phoneId);

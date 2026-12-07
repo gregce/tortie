@@ -327,6 +327,13 @@ export const START_SNAPSHOT = '3a493fcf';
  * folder, and the only one of the three parents that starts a session without Skip all permissions.
  */
 export const OPEN_SNAPSHOT = 'cec8c95e';
+/*
+ * PHASE 380 (build/p380/SPEC.md D11): H0's Sessions joiner moved on purpose. A held device's `/v1/sessions` rows name
+ * each session's agent since Phase 380, so HEAD's answer to the joiner PA joined names `claude` on every row and the
+ * parent's names none: H0 holds HEAD's reads to the parent's with each row's agent taken out, and reads the agents on
+ * their own (every one Claude Code's, a Claude Code scope's). The recorded run of 3e87955d now answers FAIL on that
+ * one clause, named in build/p379/fixtures/recorded.json. Orchestrator does not move: every other arm is as it was.
+ */
 /** The owner's public name, made up; its first label is the join sheet's From and his Mac's name on the second Mac. */
 export const OWNER_NAME = 'p379-owner.tail00000.ts.net';
 export const JOINER_NAME = 'p379-joiner.tail00000.ts.net';
@@ -594,6 +601,34 @@ export function sameButClock(a, b) {
     return false;
   }
 }
+/**
+ * PHASE 380 (build/p380/SPEC.md D11): a HELD device's `/v1/sessions` rows name their session's agent since Phase
+ * 380, appended last, on the held path alone. H0's Sessions joiner joined at the parent, so HEAD names `claude` on
+ * every row where the parent named none: the comparison with the parent is made with each row's `agent` taken out
+ * (`withoutRowAgents`), and what was taken out is read on its own (`rowAgentsOf`). Any other text is answered as it
+ * came, so a body that does not parse is never made equal to another.
+ */
+export function withoutRowAgents(text) {
+  let v;
+  try {
+    v = JSON.parse(text);
+  } catch {
+    return text;
+  }
+  if (v === null || typeof v !== 'object' || !Array.isArray(v.rows)) return text;
+  return J({ ...v, rows: v.rows.map((r) => (r !== null && typeof r === 'object' && !Array.isArray(r) ? Object.fromEntries(Object.entries(r).filter(([k]) => k !== 'agent')) : r)) });
+}
+/** Each row's `agent` (null where a row carries none), or null when the body is no list of rows. */
+export function rowAgentsOf(text) {
+  try {
+    const v = JSON.parse(text);
+    return Array.isArray(v?.rows) ? v.rows.map((r) => (r !== null && typeof r === 'object' && Object.prototype.hasOwnProperty.call(r, 'agent') ? r.agent : null)) : null;
+  } catch {
+    return null;
+  }
+}
+/** The Sessions joiner's reads with every row's agent taken out (Phase 380). */
+const sjWithoutAgents = (reads) => (reads === null || reads === undefined || typeof reads !== 'object' ? reads : Object.fromEntries(Object.entries(reads).map(([k, x]) => [k, x !== null && typeof x === 'object' && typeof x.body === 'string' ? { ...x, body: withoutRowAgents(x.body) } : x])));
 /** The KEYS of an answer at every depth, as one sorted list of paths (H0's "P1's and P3's keys byte for byte"). */
 export function keyPathsOf(text) {
   let v;
@@ -945,7 +980,14 @@ export const GRADERS = {
       ["the phone's reads equal the parent's but the named clock fields", (r) => readsLikeParent(r.reads, r.parent?.reads)],
       ["an id nobody has: every answer byte for byte the parent's", (r) => every(r.parent?.unknown, () => true) && sameKeys(r.unknown, r.parent.unknown) && J(Object.keys(r.parent.unknown).sort()) === J(UNKNOWN_ENTRIES.map(([k]) => k).sort()) && Object.keys(r.parent.unknown).every((k) => r.unknown?.[k]?.status === r.parent.unknown[k].status && r.unknown[k].body === r.parent.unknown[k].body)],
       ["the phone's keys landed in the shell, answered as at the parent", (r) => r.keys?.status === 200 && r.keys.outcome === 'done' && r.keys.captureHas === true && r.keys.body === withWrite(r.parent?.keys?.body ?? '', r.parent?.keys?.write ?? '', r.keys.write)],
-      ["the Sessions joiner's reads equal the parent's but the named clock fields, key for key", (r) => readsLikeParent(r.sessionsShare?.reads, r.parent?.sessionsShare?.reads, SJ_READ_KEYS) && SJ_READ_KEYS.every((k) => J(keyPathsOf(r.sessionsShare.reads[k].body)) === J(keyPathsOf(r.parent.sessionsShare.reads[k].body)))],
+      // PHASE 380 (D11): each row's agent is HEAD's on purpose, so it is taken out of HEAD's reads before they are held
+      // to the parent's, and read by the clause after this one.
+      ["the Sessions joiner's reads equal the parent's but the named clock fields and each row's agent, key for key", (r) => readsLikeParent(sjWithoutAgents(r.sessionsShare?.reads), r.parent?.sessionsShare?.reads, SJ_READ_KEYS) && SJ_READ_KEYS.every((k) => J(keyPathsOf(withoutRowAgents(r.sessionsShare.reads[k].body))) === J(keyPathsOf(r.parent.sessionsShare.reads[k].body)))],
+      ["the door names every row the Sessions joiner lists Claude Code's, where the parent named none (Phase 380, D11)", (r) => {
+        const head = rowAgentsOf(r.sessionsShare?.reads?.sessions?.body);
+        const parent = rowAgentsOf(r.parent?.sessionsShare?.reads?.sessions?.body);
+        return Array.isArray(head) && head.length > 0 && head.every((a) => a === 'claude') && Array.isArray(parent) && parent.length === head.length && parent.every((a) => a === null);
+      }],
       ["the Sessions joiner's keys at Read answered byte for byte as at the parent, and nothing typed", (r) => r.sessionsShare?.keysAtRead?.status === r.parent?.sessionsShare?.keysAtRead?.status && r.sessionsShare.keysAtRead.body === r.parent.sessionsShare.keysAtRead.body && r.sessionsShare.recorderBytes === 0],
       ['the manifest is at 21 with its minimum 13 and the shared projects table, every parent session kept with its name, agent and argv', (r) => r.manifest?.version === 21 && r.manifest?.minimum === 13 && r.manifest?.table === true && Array.isArray(r.parent?.manifest?.sessions) && r.parent.manifest.sessions.length > 0 && r.parent.manifest.sessions.every((p) => (r.manifest.sessions ?? []).some((h) => h.id === p.id && h.sha === p.sha))],
       ['no answer to the phone carries a level', (r) => Object.values(r.reads ?? {}).every((x) => !Object.prototype.hasOwnProperty.call(parsedOrNull(x.body) ?? {}, 'level'))]

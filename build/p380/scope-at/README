@@ -1,0 +1,5 @@
+Phase 380's scope recorder (build/p380/SPEC.md D20). From this checkout's root, under the history block, with TZ=UTC:
+
+  TZ=UTC P380_TREE=<a checkout> node node_modules/vitest/vitest.mjs run --config build/p380/scope-at/vitest.config.mts | sed -n 's/^P380|//p'
+
+P380_TREE is the tree whose src/ is measured: this checkout, or the parent at 0f6df6bc (0.121.0). The six lines it prints at the parent are build/p380/fixtures/parent-scope.jsonl, byte for byte (sha256 4de24bce...). At HEAD only the lines D1 to D6 move should differ: the reader taking '*', the every-agent reach, the held rows' agent, the '*' row read back, its line and its hash, and the every-agent invite and join. It starts nothing, and is in no battery.

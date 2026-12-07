@@ -123,8 +123,10 @@ const BRIEF = { shareSessions: 37, shareOrchestrator: 45, page: 36 } as const;
 // ---------------------------------------------------------------------------
 
 const FOLDER = '/Users/someone/p1';
+// MOVED BY PHASE 380 (build/p380/SPEC.md D3): main's Sessions draft is an
+// every-agent one; the Orchestrator line below does not move.
 const SESSIONS_LINE =
-  'Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1).';
+  'Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).';
 const ORCHESTRATOR_LINE =
   'Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1) and use its shared folder.';
 const DETAILS = ['Publishes this Mac at mac.tail00000.ts.net:10000', 'Allows "phone", key AAAA, to reach every session'];
@@ -332,9 +334,10 @@ describe('U1: the share sheet', () => {
     expect(html).not.toContain(copy.STEP_SHARED_FOLDER);
   });
 
-  it('U1: the Sessions sheet reads 37 words after the press, the brief’s count (s1)', () => {
+  // MOVED BY PHASE 380 (D3): main's every-agent line is one word shorter.
+  it('U1: the Sessions sheet reads 36 words after the press, under the brief’s count (s1)', () => {
     const words = wordsOf(shareView({ made: MADE }));
-    expect(words).toHaveLength(37);
+    expect(words).toHaveLength(36);
     expect(words.length).toBeLessThanOrEqual(BRIEF.shareSessions);
   });
 
@@ -378,12 +381,13 @@ describe('U2: the join sheet', () => {
     expect(wordsOf(joinView(ORCHESTRATOR_ARRIVAL))).toHaveLength(30);
   });
 
-  it('U2: a Sessions link draws Phase 378’s three rows and 21 words, untouched', () => {
+  // MOVED BY PHASE 380 (D18): a Sessions link draws no Claude Code line, 21 less 4.
+  it('U2: a Sessions link draws Phase 378’s three rows and 17 words', () => {
     const html = joinView(ARRIVAL);
     expect(html).toContain(`<dt>${copy.ROW_YOU_GET}</dt><dd>${copy.YOU_GET_READ}</dd>`);
     expect(html).not.toContain(copy.ROW_YOU_GIVE);
     expect(html).not.toContain(copy.ROW_INTO);
-    expect(wordsOf(html)).toHaveLength(21);
+    expect(wordsOf(html)).toHaveLength(17);
     // A Sessions link that carries an Into by mistake still draws no Into.
     expect(joinView({ ...ARRIVAL, into: '~/p1' })).not.toContain(copy.ROW_INTO);
   });
@@ -495,17 +499,19 @@ describe('U3: Settings on his Mac', () => {
     expect(copy.builderKeysLine(0, 4, 0)).toBe('0 of 4');
   });
 
-  it('U3: reads 34 of §6’s words with the brief’s Mac sent its keys, under the brief’s 36 (e2)', () => {
+  // MOVED BY PHASE 380 (D17): the page's glyph line is gone, 34 less 4.
+  it('U3: reads 30 of §6’s words with the brief’s Mac sent its keys, under the brief’s 36 (e2)', () => {
     const html = page({
       status: { ...ON, macs: [{ ...ORCH_MAC, keysSent: 6 }] },
       keys: { [FOLDER]: { chosen: SIX, offered: 36, sentTo: 1 } }
     });
     const words = wordsOf(html);
-    expect(spoken(words)).toHaveLength(34);
+    expect(spoken(words)).toHaveLength(30);
     expect(words.length).toBeLessThanOrEqual(BRIEF.page);
   });
 
-  it('U3: a Sessions group draws Phase 378’s page: no Mode, no Send keys, no Builder keys, 29 words', () => {
+  // MOVED BY PHASE 380 (D17): the page's glyph line is gone, 29 less 4.
+  it('U3: a Sessions group draws Phase 378’s page: no Mode, no Send keys, no Builder keys, 25 words', () => {
     const end = new Date(2026, 11, 3, 16, 2, 0).getTime();
     const html = page({
       status: { ...ON, macs: [SESSIONS_MAC], invites: [{ id: 'i-9', folder: FOLDER, name: 'P1', end }] },
@@ -514,7 +520,7 @@ describe('U3: Settings on his Mac', () => {
     expect(html).not.toContain(copy.ROW_MODE);
     expect(html).not.toContain(copy.BTN_SEND_KEYS);
     expect(html).not.toContain(copy.ROW_BUILDER_KEYS);
-    expect(wordsOf(html)).toHaveLength(29);
+    expect(wordsOf(html)).toHaveLength(25);
   });
 
   it('U3: an open Orchestrator link with no Mac yet makes its group an Orchestrator group, once main says so', () => {

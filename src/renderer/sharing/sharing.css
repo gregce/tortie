@@ -40,7 +40,9 @@
 /* --------------------------------------------------------- the glyph line */
 
 /* Claude Code's mark, then one line: what is shared, said once (his ask that
-   an icon say these are Claude Code sessions only). */
+   an icon say these are Claude Code sessions only). Since Phase 380 the mark
+   stands only before a line that names Claude Code (an Orchestrator share or
+   link); a Sessions share's line is drawn here with no mark. */
 .sharing-glyph-line {
   display: flex;
   align-items: flex-start;
@@ -321,8 +323,14 @@
 
 /* ----------------------------------------- Settings, Shared Projects (D45) */
 
-.set-shared-glyph {
-  margin: calc(-1 * var(--space-4)) 0 var(--space-6);
+/* Phase 380 (build/p380/SPEC.md D17): the page's glyph line is gone. Claude
+   Code's mark sits after the label of a row that reaches Claude Code's
+   sessions alone, its words on hover. */
+.set-shared-claude {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: var(--space-2);
+  color: var(--text-secondary);
 }
 
 .set-shared-actions {

@@ -21,6 +21,16 @@
  * and DL reads Phone's active row inside the group at HEAD. Every page, id and
  * menu is unchanged, so every other arm holds HEAD to 0.120.0 as before.
  *
+ * PHASE 380 MOVED SHARED PROJECTS' WORDS (build/p380/SPEC.md D3, D17, D18): a
+ * Sessions share made now reaches every agent's sessions. At HEAD the page has
+ * no glyph line under its title (a row that reaches Claude Code alone carries
+ * the mark instead), the empty face's Sessions line says agent sessions (57
+ * words), and the share sheet's line says agent sessions with no mark before
+ * it. PAGES, EF, SP, EP and SH hold HEAD to the parent's reading with exactly
+ * that taken out (`withoutTopGlyph`, `shiftedWithoutTopGlyph`, `everyAgentLine`):
+ * everything that lay below the line moved up by one same amount, read from
+ * HEAD and required to be up, and nothing else moved or reworded.
+ *
  * THE PARENT IS 0.120.0 (`dbafe912`). Phase 378.2's own parent (9ed740f7) is
  * gone, so the arms that graded 378.2's change (RAIL, SH, DL) now hold HEAD
  * equal to 0.120.0, which draws that change already, and their parent guards
@@ -99,19 +109,20 @@
  *   PAGES  pa, ha: every page but Shared Projects with the door off, every
  *          element's rectangle and word the parent's (what moved between two
  *          parent reads a second apart masked and printed); Shared Projects'
- *          title and glyph line where they were
+ *          title where it was, and (Phase 380) no glyph line under it
  *   PH     pa, hb: the Phone section at rest, with its lines waiting and
  *          published (the code a first setup shows by itself cancelled first),
  *          the parent's at each
  *   SH     pa, ha: the door-off sheet, 0.120.0's; Return; Turn on; the confirm
  *          block in the sheet; one Allow; one Funnel start and one door
- *          process; the re-ask; the parent's door-on face; Cancel
+ *          process; the re-ask; the parent's door-on face, its line saying
+ *          agent sessions with no mark since Phase 380; Cancel
  *   REC    pa, ha, hb: the hash, lines and record file after each Allow, equal
  *          across the parent's Phone path, HEAD's share path and HEAD's Phone path
  *   SP     pa, hc: the page's connection, its switch, its Allow, Tailscale's
  *          approval (Approve in Tailscale drawn, never pressed; the stand-in
  *          approves), published, and the parent's door-on page outside the
- *          empty face, which HEAD draws there
+ *          empty face but its glyph line (Phase 380), which HEAD draws there
  *   FA     hd: Tailscale stopped under Turn on, then running, one return, the
  *          confirm block in the sheet, Cancel, nothing confirmed
  *   DL     pa, hb: Pair a Phone… lands on Phone, from Shared Projects too,
@@ -119,9 +130,10 @@
  *          defaults; #machines and #shared-projects inside the group;
  *          #remote-access moves nothing
  *   EF     pa, ha: the empty page at 760 and 1200 px, door off and on: the
- *          parent's ends at the glyph line or the connection; HEAD's title,
- *          glyph line and connection where the parent drew them, then exactly
- *          one face, his 58 words in order, the two modes, inside the section,
+ *          parent's ends at the glyph line or the connection; HEAD's title
+ *          where the parent drew it, no glyph line (Phase 380) and the
+ *          connection as the parent drew it but higher, then exactly one face,
+ *          his 57 words in order, the two modes, inside the section,
  *          its lines in --text-secondary, and the button on with no hover
  *   EM     hd (none) and ha (three projects, two named alike): the list read
  *          once at the press and never before, the menu's rows the local
@@ -136,7 +148,8 @@
  *          own (a draft names a fresh invite, build/p3793/SPEC.md §0.1 item 4)
  *   EP     pa, ha: a share present (Make link pressed once, Done): the page
  *          every element, rectangle and word the parent's, the link's minute
- *          masked, and no face at either build
+ *          masked, but the glyph line, below which everything is one same
+ *          amount higher at HEAD (Phase 380), and no face at either build
  *   RUN    all: the preflights, no real Tailscale, UDP to 127.0.0.1 alone, the
  *          DNS questions, the agents held, every manifest program a shell,
  *          nothing left, the socket gone, the census, his history, the
@@ -245,7 +258,12 @@ export const WORDS = Object.freeze({
   done: 'Done',
   // Phase 379.3 (build/p3793/SPEC.md §5): his face, spelled here as the charter spells them.
   emptyLead: "Let another person's Mac work on one of your projects. Nothing is shared yet.",
-  sessionsLine: 'They see your Claude Code sessions, and type into them if you allow.',
+  // PHASE 380 (build/p380/SPEC.md D17): a Sessions share made now reaches every agent's sessions.
+  sessionsLine: 'They see your agent sessions, and type into them if you allow.',
+  // PHASE 380 (D17, D18): the parent's words HEAD no longer draws at the top of Shared Projects, and the share line's.
+  claudeOnly: 'Claude Code sessions only',
+  claudeLineWords: 'read your Claude Code sessions of',
+  everyLineWords: 'read your agent sessions of',
   orchestratorLine: 'Their Mac clones the project and runs its own orchestrator beside yours.',
   shareAProject: 'Share a Project…',
   emptyFoot: 'Got a link from someone? Click it on this Mac and Tortie opens it.',
@@ -259,8 +277,8 @@ export const WORD_CEILING = Object.freeze({ sheet: 19, page: 26 });
 export const FACE_WORDS = Object.freeze(
   [WORDS.emptyLead, WORDS.sessions, WORDS.sessionsLine, WORDS.orchestrator, WORDS.orchestratorLine, WORDS.shareAProject, WORDS.emptyFoot].join(' ').split(/\s+/)
 );
-/** D13: the face reads exactly this many words. */
-export const FACE_WORD_COUNT = 58;
+/** D13: the face reads exactly this many words; 57 since Phase 380 (build/p380/SPEC.md D17), whose Sessions line is a word shorter. */
+export const FACE_WORD_COUNT = 57;
 /** The two mode rows, in order: their hook, label and line. */
 export const FACE_MODES = Object.freeze([
   { id: 'sessions', label: WORDS.sessions, line: WORDS.sessionsLine },
@@ -681,6 +699,76 @@ export function comparePresent(p, h) {
 }
 
 // ---------------------------------------------------------------------------
+// PHASE 380 (build/p380/SPEC.md D17, D18): what moved on purpose, spelled as
+// the parent's reading turned into the one HEAD must draw. Shared Projects
+// lost the glyph line at the top of its page (a row that reaches Claude Code
+// alone carries the mark instead), and a Sessions share's line says agent
+// sessions with no mark before it. Every comparison below holds HEAD to the
+// parent's reading with exactly that taken out, and to nothing looser.
+// ---------------------------------------------------------------------------
+
+/** The key of the parent's glyph line at the top of Shared Projects, or one inside it. Pure. */
+export const isTopGlyphKey = (k) => String(k).split(' > ').some((seg) => /^p\.set-shared-glyph(?:\.|\[|#)/.test(seg));
+/** The parent's reading with its top glyph line taken out: the line's elements, and its four words. Pure. */
+export function withoutTopGlyph(map) {
+  if (map === null || map === undefined || typeof map !== 'object' || map.els === null || typeof map.els !== 'object') return map;
+  const els = Object.fromEntries(Object.entries(map.els).filter(([k]) => !isTopGlyphKey(k)));
+  const out = { ...map, els };
+  if (Array.isArray(map.wordList)) {
+    const w = map.wordList;
+    const line = WORDS.claudeOnly.split(/\s+/);
+    const at = w.findIndex((_, i) => line.every((x, j) => w[i + j] === x));
+    if (at !== -1) {
+      out.wordList = [...w.slice(0, at), ...w.slice(at + line.length)];
+      if (typeof map.words === 'number') out.words = map.words - line.length;
+    }
+  }
+  return out;
+}
+/**
+ * The parent's page with a share, as HEAD must draw it (EP): its top glyph line taken out, everything below it
+ * moved up by one same amount `dy`, read from HEAD at the first element below the line both draw, and what holds the
+ * line shorter by the same amount. `{ ok, why, dy, expected }`; `dy` must be below zero. Pure.
+ */
+export function shiftedWithoutTopGlyph(p, h) {
+  const why = [];
+  const lineKey = Object.keys(p?.els ?? {}).find((k) => isTopGlyphKey(k) && /^p\.set-shared-glyph/.test(k.split(' > ').at(-1))) ?? null;
+  if (lineKey === null) return { ok: false, why: ['the parent drew no glyph line at the top of the page'], dy: null, expected: null };
+  const line = p.els[lineKey].r;
+  const lineBottom = line.y + line.h;
+  const kept = withoutTopGlyph(p);
+  const below = Object.keys(kept.els).filter((k) => kept.els[k].r.y >= lineBottom - 0.5 && h?.els?.[k] !== undefined).sort((a, b) => kept.els[a].r.y - kept.els[b].r.y);
+  if (below.length === 0) return { ok: false, why: ['nothing below the line is drawn at both builds'], dy: null, expected: null };
+  const dy = h.els[below[0]].r.y - kept.els[below[0]].r.y;
+  if (!(dy < -0.5)) why.push(`what lay below the line moved by ${String(dy)} px, not up`);
+  const holds = (k) => lineKey.startsWith(`${k} > `);
+  const els = {};
+  for (const [k, e] of Object.entries(kept.els)) {
+    if (e.r.y >= lineBottom - 0.5) els[k] = { ...e, r: { ...e.r, y: e.r.y + dy } };
+    else if (holds(k)) els[k] = { ...e, r: { ...e.r, h: e.r.h + dy } };
+    else els[k] = e;
+  }
+  return { ok: why.length === 0, why, dy, expected: { ...kept, els } };
+}
+/**
+ * The parent's door-on share sheet as HEAD must draw a Sessions draft (SH): the mark inside the line taken out, and
+ * the line's words `read your agent sessions of` where the parent's say Claude Code's. Pure.
+ */
+export function everyAgentLine(p) {
+  if (p === null || p === undefined || typeof p !== 'object' || p.els === null || typeof p.els !== 'object') return p;
+  const swap = (t) => (typeof t === 'string' ? t.split(WORDS.claudeLineWords).join(WORDS.everyLineWords) : t);
+  const els = Object.fromEntries(
+    Object.entries(p.els)
+      .filter(([k]) => !(linePlace(k) === 'inside' && k.split(' > ').some((seg) => /^span(\.[^#]*)?\.sharing-glyph(\.|#|$)/.test(seg))))
+      .map(([k, e]) => [k, { ...e, t: swap(e.t) }])
+  );
+  const out = { ...p, els };
+  if (typeof p.line === 'string') out.line = swap(p.line);
+  if (Array.isArray(p.wordList)) out.wordList = swap(p.wordList.join(' ')).split(/\s+/).filter((w) => w !== '');
+  return out;
+}
+
+// ---------------------------------------------------------------------------
 // THE GRADERS. Each arm: a title and clauses `[name, predicate]`. A clause
 // that throws is a failed clause. UNREADABLE_WHEN is asked first.
 // ---------------------------------------------------------------------------
@@ -762,7 +850,7 @@ export const GRADERS = {
     ]
   },
   PAGES: {
-    title: "every other page with the door off: the parent's elements, rectangles and words; Shared Projects' title and glyph line where they were",
+    title: "every other page with the door off: the parent's elements, rectangles and words; Shared Projects' title where it was, and no glyph line under it since Phase 380",
     clauses: [
       ["every page holds the parent's elements, outside what moved between the parent's two reads", (r) => PAGE_IDS.every((id) => pageDiff(r, id).sameKeys)],
       ['every element where the parent drew it', (r) => PAGE_IDS.every((id) => pageDiff(r, id).moved.length === 0)],
@@ -771,7 +859,8 @@ export const GRADERS = {
           const d = pageDiff(r, id);
           return d.reworded.length === 0 && d.wordsSame !== false;
         })],
-      ['Shared Projects: the title and the glyph line where the parent drew them', (r) => sameRect(r.shared.parent.title, r.shared.head.title) && sameRect(r.shared.parent.glyph, r.shared.head.glyph)]
+      // PHASE 380 (build/p380/SPEC.md D17): the page-wide glyph line is gone; a row that reaches Claude Code alone carries the mark.
+      ['Shared Projects: the title where the parent drew it, and no glyph line at the top of the page', (r) => sameRect(r.shared.parent.title, r.shared.head.title) && r.shared.head.glyph === null]
     ]
   },
   PH: {
@@ -819,7 +908,8 @@ export const GRADERS = {
       }],
       ['published: one Funnel start and one door process', (r) => r.published.listening === true && r.published.funnelStarts === 1 && r.published.doorForks === 1],
       ['the sheet asked main for its draft once more, with the folder alone', (r) => r.reask.calls.length === 1 && r.reask.calls[0].from === 'main' && J(trimmedArgs(r.reask.calls[0].args)) === J([r.folder])],
-      ["the door-on face is the parent's but the line's minute", (r) => doorOnFaceDrawn(r.on, r) && compareDoorOn(r.parentOn, r.on).ok],
+      // PHASE 380 (D3, D18): HEAD's Sessions draft reaches every agent, so its line says agent sessions with no mark before it.
+      ["the door-on face is the parent's but the line's minute, and the line says agent sessions with no Claude Code mark", (r) => doorOnFaceDrawn(r.on, r) && typeof r.on.line === 'string' && r.on.line.includes(WORDS.everyLineWords) && compareDoorOn(everyAgentLine(r.parentOn), r.on).ok],
       ['Cancel closed the sheet with no link made', (r) => r.cancel.closed === true && r.cancel.confirmShare === 0],
       ['the Settings window turned nothing on and confirmed nothing', (r) => r.settings.setDoor === 0 && r.settings.confirmDoor === 0]
     ]
@@ -850,7 +940,8 @@ export const GRADERS = {
         const a = r.approval;
         return a.appeared === true && a.publishState === 'approval' && a.stateText === WORDS.waiting && String(a.text ?? '').includes(WORDS.approval) && a.open?.text === WORDS.approve && a.opened === 0;
       }],
-      ["published: the connection gone, the empty face drawn, and the page outside it the parent's", (r) => r.published.listening === true && r.published.connectionGone === true && r.on?.face === 1 && mapsSame(r.parentOn, r.on)],
+      // PHASE 380 (D17): the page outside the face is the parent's with its top glyph line taken out.
+      ["published: the connection gone, the empty face drawn, and the page outside it the parent's but the glyph line", (r) => r.published.listening === true && r.published.connectionGone === true && r.on?.face === 1 && mapsSame(withoutTopGlyph(r.parentOn), r.on)],
       ['one setDoor and one confirmDoor, from the Settings window alone', (r) => r.calls.settings.setDoor === 1 && r.calls.settings.confirmDoor === 1 && r.calls.main.setDoor === 0 && r.calls.main.confirmDoor === 0]
     ]
   },
@@ -880,19 +971,21 @@ export const GRADERS = {
     ]
   },
   EF: {
-    title: "Settings, Shared Projects with nothing shared and nothing joined: 0.120.0's page, then his face, at 760 and 1200 px, door off and on",
+    title: "Settings, Shared Projects with nothing shared and nothing joined: 0.120.0's page, then his face, at 760 and 1200 px, door off and on; no glyph line since Phase 380",
     clauses: [
-      ['the title, the glyph line and the connection where the parent drew them, at both widths', (r) =>
+      // PHASE 380 (D17): no glyph line at HEAD, so the connection sits higher by its place, as wide and as tall.
+      ['the title where the parent drew it, no glyph line, and the connection as the parent drew it but higher, at both widths', (r) =>
         EF_READS.every(([door, w]) => {
           const p = r.parent[door][w];
           const x = r.head[door][w];
-          return sameRect(p.title, x.title) && sameRect(p.glyph, x.glyph) && (door === 'off' ? sameRect(p.conn, x.conn) : x.conn === null);
+          const conn = door === 'off' ? x.conn !== null && near(p.conn.x, x.conn.x) && near(p.conn.w, x.conn.w) && near(p.conn.h, x.conn.h) && x.conn.y < p.conn.y - 0.5 && x.conn.y >= x.title.y + x.title.h - 0.5 : x.conn === null;
+          return sameRect(p.title, x.title) && p.glyph !== null && x.glyph === null && conn;
         })],
-      ['exactly one empty face, under the glyph line or the connection, and nothing else after them', (r) => EF_READS.every(([door, w]) => {
+      ['exactly one empty face, under the title or the connection, and nothing else after them', (r) => EF_READS.every(([door, w]) => {
         const x = r.head[door][w];
         return x.faces === 1 && x.face !== null && x.face.r.y >= x.anchorBottom - 0.5 && Array.isArray(x.after) && x.after.length === 0;
       })],
-      ['the face says his 58 words, in order', (r) => EF_READS.every(([door, w]) => {
+      ['the face says his 57 words, in order', (r) => EF_READS.every(([door, w]) => {
         const words = r.head[door][w].face.words;
         return words.length === FACE_WORD_COUNT && J(words) === J(FACE_WORDS);
       })],
@@ -968,7 +1061,11 @@ export const GRADERS = {
     title: "a share present: the page every element, rectangle and word the parent's, and no empty face",
     clauses: [
       ['Make link pressed once from the main window, Done closed the sheet, and the pasteboard untouched at both builds', (r) => r.head.made.confirmShare === 1 && r.head.made.from === 'main' && r.head.made.closed === true && r.head.made.clip === 0 && r.parent.made.clip === 0],
-      ["the page with a share: every element, rectangle and word the parent's, the link's minute masked", (r) => comparePresent(r.parent.page, r.head.page).ok],
+      // PHASE 380 (D17): the parent's page with its top glyph line taken out and everything below it moved up by one amount.
+      ["the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked", (r) => {
+        const s = shiftedWithoutTopGlyph(r.parent.page, r.head.page);
+        return s.ok && comparePresent(s.expected, r.head.page).ok;
+      }],
       ['no empty face with a share present, at either build', (r) => r.parent.page.face === 0 && r.head.page.face === 0]
     ]
   },
@@ -1023,7 +1120,7 @@ export const UNREADABLE_WHEN = {
       if (masked > Math.max(5, Math.ceil(Object.keys(reads[0].els).length * 0.05))) return `the parent's ${id} page moved in ${String(masked)} elements between two reads a second apart, so it never settled`;
     }
     const s = r?.shared;
-    if ([s?.parent?.title, s?.parent?.glyph, s?.head?.title, s?.head?.glyph].some((x) => x === null || x === undefined)) return "Shared Projects' title and glyph line were not read at both builds";
+    if ([s?.parent?.title, s?.parent?.glyph, s?.head?.title].some((x) => x === null || x === undefined) || s?.head?.glyph === undefined) return "Shared Projects' title and glyph line were not read at both builds";
     return null;
   },
   PH: (r) => {
@@ -1327,7 +1424,24 @@ async function graderSelfTest() {
     say(shareTitle(PROJECT) === 'Share p1' && WORDS.same.split(/\s+/).length === 6, "the share title and the one sentence's six words");
     // PHASE 379.3's own readers (build/p3793/SPEC.md §5, D7, D8, §0.1 item 4).
     const counts = [WORDS.emptyLead, `${WORDS.sessions} ${WORDS.sessionsLine}`, `${WORDS.orchestrator} ${WORDS.orchestratorLine}`, WORDS.shareAProject, WORDS.emptyFoot].map((s) => s.split(/\s+/).length);
-    say(FACE_WORDS.length === FACE_WORD_COUNT && J(counts) === J([14, 14, 13, 3, 14]) && WORDS.shareAProject.endsWith('…') && WORDS.emptyLead.includes("person's"), `the face's words are §5's: 14, 14, 13, 3 and 14, 58 in all (${J(counts)})`);
+    // Phase 380 (build/p380/SPEC.md D17): the Sessions mode's line is a word shorter, so 13 and 57 in all.
+    say(FACE_WORDS.length === FACE_WORD_COUNT && FACE_WORD_COUNT === 57 && J(counts) === J([14, 13, 13, 3, 14]) && WORDS.shareAProject.endsWith('…') && WORDS.emptyLead.includes("person's"), `the face's words are §5's as Phase 380 moved them: 14, 13, 13, 3 and 14, 57 in all (${J(counts)})`);
+    // Phase 380's own readers: the parent's top glyph line taken out, the share line made every agent's.
+    {
+      const sec = 'section[data-settings-section=shared-projects]#0';
+      const p = { els: { [sec]: { r: { x: 24, y: 24, w: 512, h: 120 }, t: null }, [`${sec} > h1.set-title#0`]: { r: { x: 24, y: 24, w: 512, h: 28 }, t: 'Shared Projects' }, [`${sec} > p.set-shared-glyph.sharing-glyph-line#0`]: { r: { x: 24, y: 60, w: 512, h: 20 }, t: null }, [`${sec} > p.set-shared-glyph.sharing-glyph-line#0 > span#0`]: { r: { x: 44, y: 60, w: 200, h: 20 }, t: 'Claude Code sessions only' }, [`${sec} > div.set-card#0`]: { r: { x: 24, y: 96, w: 512, h: 40 }, t: 'x' } }, wordList: ['Shared', 'Projects', 'Claude', 'Code', 'sessions', 'only', 'x'], words: 7 };
+      const h = { els: { [sec]: { r: { x: 24, y: 24, w: 512, h: 84 }, t: null }, [`${sec} > h1.set-title#0`]: { r: { x: 24, y: 24, w: 512, h: 28 }, t: 'Shared Projects' }, [`${sec} > div.set-card#0`]: { r: { x: 24, y: 60, w: 512, h: 40 }, t: 'x' } }, wordList: ['Shared', 'Projects', 'x'], words: 3 };
+      const w = withoutTopGlyph(p);
+      const s = shiftedWithoutTopGlyph(p, h);
+      const off = structuredClone(h);
+      off.els[`${sec} > div.set-card#0`].r.y = 62;
+      say(Object.keys(w.els).length === 3 && J(w.wordList) === J(['Shared', 'Projects', 'x']) && w.words === 3 && s.ok && s.dy === -36 && comparePresent(s.expected, h).ok && !comparePresent(shiftedWithoutTopGlyph(p, off).expected, off).ok && !shiftedWithoutTopGlyph(p, p).ok && withoutTopGlyph(null) === null, 'withoutTopGlyph takes out the top glyph line and its four words; shiftedWithoutTopGlyph moves what lay below it up by one amount, read from HEAD, and refuses an element off it and a page that did not move');
+      const sheet = 'div.modal#0';
+      const lineK = `${sheet} > p.sharing-glyph-line#0`;
+      const pOn = { line: 'Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/f).', els: { [lineK]: { r: { x: 0, y: 0, w: 400, h: 40 }, t: null }, [`${lineK} > span.gmux-icon.sharing-glyph#0`]: { r: { x: 0, y: 0, w: 14, h: 14 }, t: null }, [`${lineK} > span.gmux-icon.sharing-glyph#0 > svg#0`]: { r: { x: 0, y: 0, w: 14, h: 14 }, t: null }, [`${lineK} > span#0`]: { r: { x: 20, y: 0, w: 380, h: 40 }, t: 'Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/f).' } } };
+      const e = everyAgentLine(pOn);
+      say(J(Object.keys(e.els)) === J([lineK, `${lineK} > span#0`]) && e.line.includes(' read your agent sessions of ') && e.els[`${lineK} > span#0`].t.includes(' read your agent sessions of ') && !e.line.includes('Claude Code') && everyAgentLine(null) === null, "everyAgentLine takes the mark and everything inside it out of the line, and says agent sessions where the parent's line said Claude Code's");
+    }
     say(shareableByProbe({ machineId: undefined }) && shareableByProbe({ machineId: 'local' }) && shareableByProbe({}) && !shareableByProbe({ machineId: 'studio' }) && !shareableByProbe({ machineId: 'share:0123' }) && !shareableByProbe({ machineId: 'SHARE:x' }), "shareableByProbe keeps this Mac's projects and refuses another machine's and a joined one");
     const list = [
       { id: 'a', name: 'p1', path: '/r/p1' },
@@ -1627,7 +1741,21 @@ const PARENT_PHONE_PATH = ['PH', 'REC', 'SH', 'SP', 'EF', 'EP'].some(on);
 /** HEAD's share path turns the door on at ha, which EF's door-on face, ES's drafts and EP's link need. */
 const HEAD_SHARE_PATH = ['SH', 'REC', 'EF', 'ES', 'EP'].some(on);
 /** Each launch's own paths, as tokens (SPEC §8, PAGES). */
+/**
+ * The build's own version (the General page draws "Version 0.121.0."; its words
+ * are compared one by one, so the number alone is masked), since Phase 380: the parent is 0.120.0 and HEAD a later release, so
+ * the line differs by the version alone and says nothing about this phase.
+ */
+const versionWordOf = (checkout) => {
+  try {
+    const v = JSON.parse(readFileSync(join(checkout, 'package.json'), 'utf8')).version;
+    return typeof v === 'string' && /^\d+\.\d+\.\d+$/.test(v) ? v : null;
+  } catch {
+    return null;
+  }
+};
 const tokensFor = (L) => [
+  [versionWordOf(L.checkout), '<VERSION>'],
   [L.profile, '<PROFILE>'],
   [HOME, '<HOME>'],
   [RUN, '<RUN>'],
@@ -1985,7 +2113,8 @@ function kitSource() {
       const title = sec.querySelector('h1.set-title');
       const glyph = sec.querySelector('p.sharing-glyph-line');
       const conn = sec.querySelector('[data-connection="settings"]');
-      const anchor = conn !== null ? conn : glyph;
+      // Phase 380: with no glyph line, the title is what the face sits under when the connection is gone.
+      const anchor = conn !== null ? conn : glyph !== null ? glyph : title;
       const faces = [...sec.querySelectorAll('[data-shared-empty]')];
       const face = faces.length === 1 ? faces[0] : null;
       const after = anchor === null ? [] : [...sec.querySelectorAll('*')].filter((e) => !anchor.contains(e) && (anchor.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0 && !faces.some((f) => f.contains(e))).map(stepEl);

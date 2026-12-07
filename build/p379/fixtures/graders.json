@@ -1,6 +1,6 @@
 {
  "note": "probe:p379 grader fixtures (build/p379/probe-p379.mjs --grader-self-test): made-up readings, one honest per arm, one broken per clause that reddens that clause alone, one UNREADABLE per arm. Every path and name is invented. The probe review of 2026-12-03 re-aimed two broken readings and added 44 of its own, each marked `review`. Phase 379.1 added SP, SO, SH and SE (model readings: each clause shown red alone, each arm UNREADABLE when its Skip state could not be set up, and SE equal across two Joined times), WB's clause over D29's old line and its pair, and RUN's census over the start copies' launches; each such reading is marked `phase`. Phase 379.2 added IN, IP, OP, OQ and RJ (model readings over two adopt copies: each clause shown red alone, each arm UNREADABLE when its state could not be set up), RUN's census and plants over those copies, and a delete of their two fields on Phase 379.1's reading from before it; each such reading is marked `phase` 379.2.",
- "readings": 328,
+ "readings": 331,
  "honest": {
   "PA": {
    "paired": true,
@@ -153,7 +153,16 @@
     "captureHas": true
    },
    "sessionsShare": {
-    "reads": "$PA.sessionsShare.reads",
+    "reads": {
+     "sessions": {
+      "status": 200,
+      "body": "{\"level\":\"read\",\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\"},\"groups\":[{\"id\":\"g1\",\"label\":\"p1\"}],\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p379-rec\",\"statusDot\":\"idle\",\"ageText\":\"1m\",\"agent\":\"claude\"},{\"sessionId\":\"s-std\",\"name\":\"p379-std\",\"statusDot\":\"idle\",\"ageText\":\"1m\",\"agent\":\"claude\"}]}"
+     },
+     "session std": {
+      "status": 200,
+      "body": "{\"level\":\"read\",\"session\":{\"sessionId\":\"s-std\",\"name\":\"p379-std\",\"at\":1800000000000},\"reply\":null}"
+     }
+    },
     "keysAtRead": {
      "status": 404,
      "body": ""
@@ -2009,7 +2018,7 @@
    "name": "the Sessions joiner's page grew a key",
    "expect": "fail",
    "mustFail": [
-    "the Sessions joiner's reads equal the parent's but the named clock fields, key for key"
+    "the Sessions joiner's reads equal the parent's but the named clock fields and each row's agent, key for key"
    ],
    "ops": [
     {
@@ -6239,6 +6248,48 @@
     }
    ],
    "phase": "379.2"
+  },
+  {
+   "arm": "H0",
+   "name": "Phase 380: a row of the Sessions joiner's list names no agent",
+   "expect": "fail",
+   "mustFail": [
+    "the door names every row the Sessions joiner lists Claude Code's, where the parent named none (Phase 380, D11)"
+   ],
+   "ops": [
+    {
+     "set": "sessionsShare.reads.sessions.body",
+     "value": "{\"level\":\"read\",\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\"},\"groups\":[{\"id\":\"g1\",\"label\":\"p1\"}],\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p379-rec\",\"statusDot\":\"idle\",\"ageText\":\"1m\"},{\"sessionId\":\"s-std\",\"name\":\"p379-std\",\"statusDot\":\"idle\",\"ageText\":\"1m\",\"agent\":\"claude\"}]}"
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "Phase 380: a row of the Sessions joiner's list names every agent ('*'), for a Claude Code scope",
+   "expect": "fail",
+   "mustFail": [
+    "the door names every row the Sessions joiner lists Claude Code's, where the parent named none (Phase 380, D11)"
+   ],
+   "ops": [
+    {
+     "set": "sessionsShare.reads.sessions.body",
+     "value": "{\"level\":\"read\",\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\"},\"groups\":[{\"id\":\"g1\",\"label\":\"p1\"}],\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p379-rec\",\"statusDot\":\"idle\",\"ageText\":\"1m\",\"agent\":\"*\"},{\"sessionId\":\"s-std\",\"name\":\"p379-std\",\"statusDot\":\"idle\",\"ageText\":\"1m\",\"agent\":\"*\"}]}"
+    }
+   ]
+  },
+  {
+   "arm": "H0",
+   "name": "Phase 380: the agent rides another key of a row, which the comparison still holds",
+   "expect": "fail",
+   "mustFail": [
+    "the Sessions joiner's reads equal the parent's but the named clock fields and each row's agent, key for key"
+   ],
+   "ops": [
+    {
+     "set": "sessionsShare.reads.sessions.body",
+     "value": "{\"level\":\"read\",\"asked\":{\"show\":\"active\",\"group\":\"project\",\"sort\":\"recent\"},\"groups\":[{\"id\":\"g1\",\"label\":\"p1\"}],\"rows\":[{\"sessionId\":\"s-rec\",\"name\":\"p379-rec\",\"statusDot\":\"idle\",\"ageText\":\"1m\",\"agent\":\"claude\",\"kind\":\"claude\"},{\"sessionId\":\"s-std\",\"name\":\"p379-std\",\"statusDot\":\"idle\",\"ageText\":\"1m\",\"agent\":\"claude\",\"kind\":\"claude\"}]}"
+    }
+   ]
   }
  ]
 }

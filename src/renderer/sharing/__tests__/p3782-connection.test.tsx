@@ -716,8 +716,9 @@ describe('C6: the words of the share surfaces with the door off', () => {
   });
 
   // Phase 379.3: the page's 26 are its words above the empty face, which the
-  // cut below takes away with everything after the connection.
-  it('C6: the sheet reads 19 words with the door off and Tailscale installed, and the page 26 above the empty face with nothing shared', () => {
+  // cut below takes away with everything after the connection. MOVED BY PHASE
+  // 380 (build/p380/SPEC.md D17): the page's glyph line is gone, so 22.
+  it('C6: the sheet reads 19 words with the door off and Tailscale installed, and the page 22 above the empty face with nothing shared', () => {
     const off = STATUSES['off'] ?? null;
     // The connection is drawn over main's status; in a static drawing the
     // sheet's own connection has none yet, so its face is drawn over `off`.
@@ -727,8 +728,8 @@ describe('C6: the words of the share surfaces with the door off', () => {
       'Your', 'iPhone', 'uses', 'the', 'same', 'connection.', 'Cancel', 'Turn', 'on'
     ]);
     const page = drawPage({}).replace(/<div data-connection="settings">[\s\S]*$/, '') + drawConnection({ frame: 'settings', status: off });
-    expect(wordsOf(page)).toHaveLength(26);
-    expect(wordsOf(page).slice(0, 6)).toEqual(['Shared', 'Projects', 'Claude', 'Code', 'sessions', 'only']);
+    expect(wordsOf(page)).toHaveLength(22);
+    expect(wordsOf(page).slice(0, 3)).toEqual(['Shared', 'Projects', 'Let']);
   });
 
   it('C6: the words for a door that was off are gone, and the three new ones are declared once', () => {

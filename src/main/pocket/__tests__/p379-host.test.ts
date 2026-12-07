@@ -717,7 +717,8 @@ describe('O2: the posted peer set is non-empty exactly while an Orchestrator dev
 
 const ORCHESTRATOR_LINE =
   /^Lets the first Mac that opens your link before [A-Z][a-z]{2} \d{2}:\d{2} read your Claude Code sessions of p1 \(\/Users\/someone\/p1\) and use its shared folder\.$/;
-const SESSIONS_LINE = /^Lets the first Mac that opens your link before [A-Z][a-z]{2} \d{2}:\d{2} read your Claude Code sessions of p1 \(\/Users\/someone\/p1\)\.$/;
+/** PHASE 380 (D3; moved on purpose): a Sessions draft is every agent's, and its line says so. */
+const SESSIONS_LINE = /^Lets the first Mac that opens your link before [A-Z][a-z]{2} \d{2}:\d{2} read your agent sessions of p1 \(\/Users\/someone\/p1\)\.$/;
 const NO_REMOTE = 'Orchestrator needs an https remote to clone from. Nothing was changed.';
 
 describe('O3: an Orchestrator draft draws D13’s line, and is refused for a folder with no https remote', () => {

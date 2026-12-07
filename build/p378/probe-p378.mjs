@@ -81,10 +81,13 @@
  * `<p1>/p378-rec` is build/p337/key-recorder.mjs instead (in bracketed-paste
  * mode, its log the bytes it read), after the wrapper printed this run's
  * preface of numbered lines holding wide characters, combining marks, box
- * drawing and colours, so that pane has a history to scroll. Every other probed
- * row is hidden (build/hidden-agents.mjs, its precheck asked) and each copy's
- * own `agents:list` is read back: exit 2 unless only the stand-ins resolved.
- * NO VENDOR PROCESS RUNS AND NO MODEL TURN IS SPENT.
+ * drawing and colours, so that pane has a history to scroll. Since Phase 380
+ * every other launchable row is a stand-in too, under a name of the run's own
+ * (see PHASE 380 below), so no row is hidden; build/hidden-agents.mjs's
+ * precheck is still asked, which holds the registry's probed rows to its own
+ * table, and each copy's own `agents:list` is read back: exit 2 unless only the
+ * stand-ins resolved, each under the run. NO VENDOR PROCESS RUNS AND NO MODEL
+ * TURN IS SPENT.
  *
  * THE WORLD. Folder P1 (`<run>/p1`): a Claude Code stand-in (`p378-std`), the
  * key recorder as Claude Code (`p378-rec`) and a shell (`p378-shell`); folder
@@ -137,6 +140,66 @@
  *        run's, nothing left running, both scratch sockets gone, his census
  *        unchanged, his histories unmoved, no `tortie:` registration
  *
+ * PHASE 380 (build/p380/SPEC.md §10): A SESSIONS SHARE REACHES EVERY AGENT.
+ * The run gains a SECOND parent, `P380_PARENT_CHECKOUT` (a BUILT 0f6df6bc,
+ * 0.121.0; exit 2 without it when E0, E1 or DG is asked), a THIRD copy, and a
+ * world of every launchable registry row:
+ *
+ *   JOINER0 `<run>/joiner0-profile`, socket `gmux-p378k…`, a Mac that joins
+ *           at 0.121.0 through a relay of its own (198.51.100.40).
+ *
+ *   THE WORLD, made at PA: in P1, beside the four above, ONE session of every
+ *   row of the checkout's own `LAUNCHABLE_AGENT_IDS` (read through the pinned
+ *   tsx, never listed by hand): Claude Code is `p378-std` and `p378-rec`,
+ *   Codex `p380-codex` (build/p318/stand-in.mjs, so its offer is the reader's
+ *   own), and each of the other eleven `p380-<id>`, build/p337/key-recorder.mjs
+ *   behind a wrapper that prints one line naming its agent; in P2 a Codex
+ *   (`p380-codex-two`) and a Gemini (`p380-gemini-two`), outside the scope.
+ *   THE ELEVEN ARE RENAMED, NEVER THEIR REAL NAMES: the profile's agents.json
+ *   gives each of those rows the binary `p380-<id>` (Phase 331's overlay shape)
+ *   and PA confirms each row through `config:confirm` in the scratch profile,
+ *   so the app's scan and every create reach this run's wrapper and nothing
+ *   else. A real copy of a row's own name in one of Tortie's install folders
+ *   (`/opt/homebrew/bin`, `/usr/local/bin`) is never asked its version, which
+ *   a stand-in under the real name would have done, because the scan probes
+ *   every shadowed copy. THE INSTALLS FENCE (probe:p346's, copied here, since
+ *   importing that probe runs it) reads every candidate name of every
+ *   launchable row along the walk each checkout's create makes, with this
+ *   overlay merged by that checkout's own parser: any copy outside the run
+ *   refuses the run, exit 2, before anything starts.
+ *
+ *   THE LAUNCHES now: PA (the 378 parent), then E0 (the OWNER at 0.121.0 with
+ *   JOINER0 inside it), then HEAD's owner with H0, E1 (JOINER0 again, at
+ *   0.121.0), the HEAD joiner (SH to RM) and DG's setup, then DG (the OWNER at
+ *   0.121.0 with JOINER0 a last time). Each copy's LAST launch names its
+ *   socket.
+ *
+ *   E0   0.121.0 shares P1 (a Claude Code link, its line saying so) and the
+ *        0.121.0 joiner lists exactly P1's two Claude Code sessions
+ *   E1   HEAD opens that store with no press, its hash and lines 0.121.0's
+ *        last; the 0.121.0 Mac still lists Claude Code's alone, the door
+ *        telling it `agent: 'claude'` on every row (read by the joiner's own
+ *        preload from the answer's bytes); Settings draws its row with Claude
+ *        Code's mark and no line at the top of the page
+ *   SH, LK, JN, RD, LV (moved): the HEAD Share is an every-agent link: its line
+ *        says agent sessions with no mark, the join sheet draws no glyph line
+ *        and 17 words at most, the joiner lists P1's fourteen agent sessions
+ *        (every launchable row, Claude Code twice) each as its own agent (its
+ *        row's agent, the mark the owner draws for the same session, and the
+ *        agent the door sent), no shell and nothing of P2, opens each and
+ *        matches the owner's `capture-pane -p` row for row, and after his raise
+ *        types one key and one paste into each of the thirteen agents, every
+ *        byte in that agent's own log and in no other; Codex is offered a
+ *        message, Gemini nothing (no line drawn, a digit a key and never
+ *        choose); P2's Codex and Gemini and the P1 shell answer as an id
+ *        nobody has with nothing in any log
+ *   DG   HEAD's last act joins a fresh every-agent link with this file's own
+ *        node client and leaves a second one open; 0.121.0 over that store
+ *        reads `changed` and publishes nothing until the Allow this file
+ *        presses through main; after it the every-agent Mac is refused, the
+ *        parent's own reading holds neither every-agent row nor link, and the
+ *        0.121.0 Mac lists Claude Code's two sessions as before: never wider
+ *
  * WHAT IT NEVER PRINTS. The link, its secret, its keys, and the joining Mac's
  * label (which the joining copy chooses, and may be a computer's name): every
  * reading carries a sha256 or a boolean in their place.
@@ -153,19 +216,23 @@
  * It reads his shell history's size and modified time, under the ACCOUNT's
  * home, and nothing else of it.
  *
- * HOW LONG. Not yet measured; the spec budgets 10 to 20 minutes.
+ * HOW LONG. 135 to 404 s before Phase 380 (the 378 integrator's runs). Phase
+ * 380's arms add four launches and fifteen sessions; the spec budgets 12 to 25
+ * minutes; not yet measured with them.
  *
  * VERIFIERS ONLY: it starts Electrons. Take the orchestrator's lock.
  *
- *   npm run build && P378_PARENT_CHECKOUT=<a BUILT aef94984> npm run -s probe:p378
- *   P378_ARMS=SH,LK,…   the arms to run (default all; PA, H0 and RUN are always read)
+ *   npm run build && P378_PARENT_CHECKOUT=<a BUILT aef94984> P380_PARENT_CHECKOUT=<a BUILT 0f6df6bc> npm run -s probe:p378
+ *   P378_ARMS=SH,LK,…   the arms to run (default all; PA, H0 and RUN are always read; E0 is run when E1 or DG is)
  *   P378_KEEP=1         keep the scratch world for a re-derivation
+ *   P380_PARENTS_ONLY=1 development only: PA and E0 at the two parents, no HEAD launch and no HEAD build asked
+ *                       for; every later arm reads UNREADABLE and the run exits 2, never a pass
  *   P378_OUT_DIR=<dir>  where the report goes (default out/p378)
  *   node build/p378/probe-p378.mjs --grader-self-test   every grader on build/p378/fixtures/graders.json (made-up readings)
  *                                                      and build/p378/fixtures/review.json (the fourth app run's
  *                                                      own readings, with the probe review's cases); starts nothing
  *   node build/p378/probe-p378.mjs --list-graders       every arm and its clauses; starts nothing
- *   node build/p378/probe-p378.mjs --preflight          the parent, out/, the stand-ins and the anchors; starts nothing
+ *   node build/p378/probe-p378.mjs --preflight          the parents, out/, the stand-ins and the anchors; starts nothing
  *
  * Exit 0 when every arm passed, 1 when one failed, 2 when it could not run or
  * an arm could not be READ. A launch refused because an agent other than the
@@ -210,6 +277,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const J = JSON.stringify;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const sha = (x) => createHash('sha256').update(x).digest('hex');
+/** A door's confirm lines as one sha256 each: a line can carry a joining copy's label, which is never printed. */
+const linesDigest = (lines) => (Array.isArray(lines) ? lines.map((l) => (typeof l === 'string' ? sha(l) : null)) : null);
 
 // ---------------------------------------------------------------------------
 // What the run holds the app against, BY VALUE
@@ -231,6 +300,8 @@ export const PROJECT_NAME = 'p1';
 export const NAMES = Object.freeze({ std: 'p378-std', rec: 'p378-rec', shell: 'p378-shell', two: 'p378-two' });
 export const LABEL_PHONE = 'p378 phone';
 export const LABEL_CONTROL = 'p378 control';
+/** Phase 380's DG: this file's own node client, joined by an every-agent link HEAD made. */
+export const LABEL_DG = 'p380 dg';
 /** What the phone types into the P1 shell at each build, with no Enter (PA, H0). */
 export const KEYS_TEXT = '# p378';
 /** What this run pastes: never his pasteboard. */
@@ -243,8 +314,100 @@ export const HISTORY_QUIET_MS = 180_000;
 /** D13: an invite lasts 24 hours from the minute it ends on; this run moves the owner's clock past it. */
 export const DAY_MS = 24 * 60 * 60_000;
 export const CLOCK_SHIFT_MS = DAY_MS + 3 * 60_000;
-/** The brief's ceilings (SPEC §5, "the brief's word counts are the ceiling"). */
-export const WORDS = Object.freeze({ shareBefore: 37, shareAfter: 37, join: 21, joining: 28, stripRead: 9, stripRw: 3, stripGone: 9, notice: 6, header: 3 });
+/**
+ * The brief's ceilings (SPEC §5, "the brief's word counts are the ceiling"). The join sheet's moved with Phase
+ * 380 (build/p380/SPEC.md D18): a Sessions link draws no glyph line, 17 words (21 before).
+ */
+export const WORDS = Object.freeze({ shareBefore: 37, shareAfter: 37, join: 17, joining: 28, stripRead: 9, stripRw: 3, stripGone: 9, notice: 6, header: 3 });
+
+// ---------------------------------------------------------------------------
+// PHASE 380 (build/p380/SPEC.md §10): the second parent, the third copy, and
+// the world of every launchable agent
+// ---------------------------------------------------------------------------
+
+/** The second parent (SPEC: origin/main 0f6df6bc, 0.121.0 as released). */
+export const P380_SNAPSHOT = '0f6df6bc';
+/** The third copy's PROXY v2 source, apart from the other two relays'. */
+export const JOINER0_SOURCE = '198.51.100.40';
+export const JOINER0_NAME = 'p380-joiner0.tail00000.ts.net';
+/** The two agents build/p318/stand-in.mjs stands in for, under their own names; every other row is renamed. */
+export const P318_AGENTS = Object.freeze(['claude', 'codex']);
+/** The only agents a press or a message reaches (src/main/reply/gate.ts, unmoved by Phase 380, D9). */
+export const REPLY_AGENTS = Object.freeze(['claude', 'codex']);
+/** The name an overlaid row's binary and launch argv are given: nothing outside this run is called that. */
+export const agentBinOf = (id) => `p380-${id}`;
+/** The session names Phase 380 adds: one per renamed row and Codex in P1, a Codex and a Gemini in P2. */
+export const agentSessionName = (id, folder = 'p1') => (folder === 'p1' ? `p380-${id}` : `p380-${id}-two`);
+/** The world's key for an added session. */
+export const agentKey = (id, folder = 'p1') => (folder === 'p1' ? `agent:${id}` : `agent:${id}:two`);
+/** In each agent's own log: one key and one paste, the key a token no other agent is sent. */
+export const matrixKeyOf = (i) => `z${'abcdefghijklmnopqrstuvwxyz'[Math.floor(i / 26) % 26]}${'abcdefghijklmnopqrstuvwxyz'[i % 26]}`;
+export const matrixPasteOf = (id) => `p380 paste ${id}`;
+
+/**
+ * Phase 331's overlay shape over the rows this run renames (every launchable row but Claude Code and Codex): each
+ * row's binaries and launch argv `p380-<id>`, so the app's scan and every create reach this run's wrapper and no
+ * real copy of the row's own name is ever asked its version.
+ */
+export function agentOverlay(ids) {
+  for (const id of ids) if (!/^[a-z][a-z0-9-]*$/.test(String(id))) throw new Error(`probe:p378: ${J(id)} is not a plain registry id`);
+  return { schema: 1, agents: ids.map((id) => ({ id, binaries: [agentBinOf(id)], launch: { argv: [agentBinOf(id)] } })) };
+}
+
+/**
+ * A renamed row's wrapper (bash), written into the run's bin: its version line for the row's own probe (and for
+ * any call with no terminal, as probe:p346's stand-ins answer), else one line naming its agent and then
+ * build/p337/key-recorder.mjs under the renamed name, its log naming the agent and the folder it was started in.
+ */
+export function agentWrapperText({ id, probe, node, recorder, standinDir, p1, p2 }) {
+  const bin = agentBinOf(id);
+  const identity = typeof probe?.identitySubstring === 'string' && probe.identitySubstring !== '' ? probe.identitySubstring : `${bin} `;
+  const line = `${identity}0.0.0-p380 (p380 stand-in)`;
+  const q = (s) => `'${String(s).replace(/'/g, "'\\''")}'`;
+  const asked = [probe?.args, probe?.fallbackArgs].filter((a) => Array.isArray(a) && a.length > 0).map((a) => q(a.join(' ')));
+  return [
+    '#!/bin/bash',
+    `# probe:p378 (Phase 380). Not the ${id} agent: build/p337/key-recorder.mjs under the run's own name ${bin}.`,
+    `case "$*" in ${[...asked, '--version', '-v', '-V'].join('|')}) echo ${q(line)}; exit 0 ;; esac`,
+    'for a in "$@"; do case "$a" in --help|-h) exit 0 ;; esac; done',
+    `[ -t 1 ] || { echo ${q(line)}; exit 0; }`,
+    `case "$(/bin/pwd -P)" in ${q(p1)}|${q(p1)}/*) tag=p1 ;; ${q(p2)}|${q(p2)}/*) tag=p2 ;; *) tag=x ;; esac`,
+    `printf '%s\\r\\n' ${q(`p380 agent ${id} in `)}"$tag"`,
+    `exec -a ${bin} ${q(node)} ${q(recorder)} ${q(standinDir)}/agent-${id}-"$tag"-$$.jsonl paste --label=p380${id.replace(/[^A-Za-z0-9]/g, '')} --life=3600`,
+    ''
+  ].join('\n');
+}
+
+/**
+ * THE INSTALLS VERDICT (probe:p346's fence, copied: importing that probe runs it), over one checkout's own merge
+ * and resolver with this run's overlay: every compiled launchable row's create picks its stand-in under `bin`
+ * (`claude`, `codex`, or `p380-<id>`), and every copy of every candidate name along the walk the create makes is
+ * inside the run. A copy outside the run refuses the run. `{ ok, said }`.
+ */
+export function installsVerdict(out, { run, bin, ids }) {
+  if (out === null || typeof out !== 'object' || !Array.isArray(out.rows)) return { ok: false, said: 'the installs read printed nothing readable' };
+  const problems = [];
+  if (out.parseProblems !== 0 || out.mergeProblems !== 0) problems.push(`the overlay did not load whole (${String(out.parseProblems)} parse, ${String(out.mergeProblems)} merge problem(s))`);
+  for (const id of ids) if (!out.rows.some((r) => r.id === id)) problems.push(`${id} is not a compiled launchable row`);
+  for (const row of out.rows) {
+    const want = join(bin, P318_AGENTS.includes(row.id) ? row.id : agentBinOf(row.id));
+    const pick = (row.binaries ?? []).map((b) => (row.copies?.[b] ?? [])[0]).find((x) => typeof x === 'string') ?? null;
+    if (pick !== want) problems.push(`${row.id}: the create would run ${J(pick)}, not its stand-in ${want}`);
+    for (const name of row.binaries ?? []) for (const at of row.copies?.[name] ?? []) if (!(at === run || String(at).startsWith(`${run}/`))) problems.push(`${row.id}: ${name} resolves to ${at}, outside the run`);
+  }
+  return problems.length === 0 ? { ok: true, said: `all ${String(out.rows.length)} launchable rows resolve to this run's stand-ins and nothing else` } : { ok: false, said: problems.join('; ') };
+}
+
+/** The names of a world's P1 sessions an every-agent scope reaches: P1, and an agent in `launchable` (D5). */
+export function reachedNamesOf(world, launchable) {
+  if (world === null || typeof world !== 'object' || !Array.isArray(launchable)) return null;
+  return Object.entries(world)
+    .filter(([, w]) => w?.folder === 'p1' && launchable.includes(w.agent))
+    .map(([name]) => name)
+    .sort();
+}
+/** A mark's markup, compared as drawn. */
+const markOf = (html) => (typeof html === 'string' && html !== '' ? html : null);
 /** The id nobody has, and a question id of the right shape. */
 export const UNKNOWN = 'no-such-session-0';
 export const FIXTURE_W = '0123456789abcdef0123456789abcdef';
@@ -279,10 +442,14 @@ export const PRESENT_ALGORITHM = 'tortie-pocket-present-v1';
 
 const DAYS = Object.freeze(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
 const pad2 = (n) => String(n).padStart(2, '0');
-/** D3: the one hashed line the share sheet draws, in local time, 24-hour, with the day from a fixed English table. */
-export function shareLineOf(name, folder, end) {
+/**
+ * D3: the one hashed line the share sheet draws, in local time, 24-hour, with the day from a fixed English table.
+ * `every` is Phase 380's every-agent link (build/p380/SPEC.md D3): `agent sessions` where a Claude Code link says
+ * `Claude Code sessions`.
+ */
+export function shareLineOf(name, folder, end, every = false) {
   const d = new Date(end);
-  return `Lets the first Mac that opens your link before ${DAYS[d.getDay()]} ${pad2(d.getHours())}:${pad2(d.getMinutes())} read your Claude Code sessions of ${name} (${folder}).`;
+  return `Lets the first Mac that opens your link before ${DAYS[d.getDay()]} ${pad2(d.getHours())}:${pad2(d.getMinutes())} read your ${every ? 'agent' : 'Claude Code'} sessions of ${name} (${folder}).`;
 }
 /** HH:MM of an epoch, local time, as D40's mark draws it. */
 export const clockOf = (at) => {
@@ -444,8 +611,12 @@ export function counterAnchors(text) {
   });
   return found;
 }
-/** D9's one accepted shape, re-derived from the store before and after, with no secret in either. */
-export function fulfilShapeOf(before, after, link) {
+/**
+ * D9's one accepted shape, re-derived from the store before and after, with no secret in either. `agent` is the
+ * agent the invite named, which the join must copy (Phase 380, build/p380/SPEC.md D4): `'*'` for a link HEAD makes,
+ * `'claude'` for one 0.121.0 made; the default is Phase 378's.
+ */
+export function fulfilShapeOf(before, after, link, agent = 'claude') {
   const out = { inviteGone: false, oneDeviceAdded: false, scopeOk: false, pushEmpty: false, othersEqual: false };
   if (before === null || after === null || typeof before !== 'object' || typeof after !== 'object') return out;
   const invite = (before.invites ?? []).find((i) => i.end === link?.end && i.project === link?.folder) ?? null;
@@ -460,7 +631,8 @@ export function fulfilShapeOf(before, after, link) {
     invite !== null &&
     d.scope?.project === invite.project &&
     d.scope?.level === 'read' &&
-    d.scope?.agent === 'claude' &&
+    d.scope?.agent === agent &&
+    invite.agent === agent &&
     J(d.scope?.routes) === J(invite.routes) &&
     d.scope?.invite === invite.id &&
     J(Object.keys(d.scope ?? {}).sort()) === J(['agent', 'invite', 'level', 'project', 'routes']);
@@ -513,6 +685,15 @@ export const GRADERS = {
       ['the stand-ins said hello and the recorder its ready line', (r) => r.hellos?.std === true && r.hellos?.two === true && r.hellos?.rec === true]
     ]
   },
+  E0: {
+    title: '0.121.0 shares P1 and a 0.121.0 Mac joins: its line says Claude Code, its tab lists Claude Code alone',
+    clauses: [
+      ["0.121.0's share line is D3's Claude Code line, naming the folder and the minute", (r) => typeof r.expectLine === 'string' && r.expectLine.includes(' read your Claude Code sessions of ') && r.line === r.expectLine],
+      ["the 0.121.0 Mac joined, and its tab lists exactly P1's two Claude Code sessions", (r) => r.joined === true && J(r.names) === J([NAMES.rec, NAMES.std].sort()) && Object.values(r.agents ?? {}).length === 2 && Object.values(r.agents).every((a) => a === 'claude')],
+      ['none of the other twelve agents, no shell and nothing of P2', (r) => Array.isArray(r.notListed) && r.notListed.length === 16 && r.notListed.every((n) => !(r.names ?? []).includes(n))],
+      ['his door still reads confirmed after the join, its record moved', (r) => r.after?.confirmState === 'confirmed' && r.after?.state === 'listening' && typeof r.after?.hash === 'string' && r.after.hash !== r.before?.hash && r.recordMoved === true]
+    ]
+  },
   H0: {
     title: "HEAD on the parent's profile: confirmed with no press, and every answer to the phone the parent's",
     clauses: [
@@ -524,11 +705,30 @@ export const GRADERS = {
       ['no answer to the phone carries a level', (r) => Object.values(r.reads ?? {}).every((x) => !Object.prototype.hasOwnProperty.call(parsedOrNull(x.body) ?? {}, 'level'))]
     ]
   },
+  E1: {
+    title: "HEAD over the store holding 0.121.0's Mac: no press, its hash and lines 0.121.0's, that Mac still Claude Code's alone",
+    clauses: [
+      ['HEAD reads confirmed and listens with no press', (r) => r.presses === 0 && r.door?.confirmState === 'confirmed' && r.door?.state === 'listening'],
+      ["its hash and its lines are 0.121.0's last, byte for byte", (r) => typeof r.door?.hash === 'string' && r.door.hash === r.e0?.hash && Array.isArray(r.door?.lines) && J(r.door.lines) === J(r.e0?.lines)],
+      ["the 0.121.0 Mac still lists P1's two Claude Code sessions alone", (r) => J(r.names) === J([NAMES.rec, NAMES.std].sort())],
+      ['the door tells it each row is Claude Code', (r) => Array.isArray(r.doorRows) && r.doorRows.length === 2 && r.doorRows.every((x) => x.agent === 'claude') && J(r.doorRows.map((x) => x.name).sort()) === J([NAMES.rec, NAMES.std].sort())],
+      ["Settings draws its row with Claude Code's mark and no line at the top of the page", (r) => r.settings?.row === true && r.settings?.mark === true && r.settings?.topLines === 0],
+      // D11: `agent` rides a HELD device's sessions rows alone; the phone's sessions answers carry none (its blocked
+      // rows always carried one, and are not asked here).
+      ["no sessions answer to the phone carries an agent on a row", (r) => {
+        const lists = Object.entries(r.phoneReads ?? {}).filter(([k]) => k.startsWith('sessions'));
+        return lists.length === 3 && lists.every(([, x]) => x?.status === 200 && Array.isArray(parsedOrNull(x.body)?.rows) && !parsedOrNull(x.body).rows.some((row) => row !== null && typeof row === 'object' && Object.prototype.hasOwnProperty.call(row, 'agent')));
+      }]
+    ]
+  },
   SH: {
     title: 'Share Project… on P1: the sheet, Make link, the link, and the door still confirmed',
     clauses: [
       ['Share Project… is in the File menu and opens the sheet', (r) => r.menuItem === true && r.before?.title === true],
       ["the sheet draws D3's line, naming the folder and the minute the link stops", (r) => typeof r.expectLine === 'string' && r.before?.line === r.expectLine && r.after?.line === r.expectLine],
+      // PHASE 380 (build/p380/SPEC.md D3, D18): HEAD's Sessions link reaches every agent, its line says so, and no
+      // Claude Code mark stands before it (the mark follows only a line that names Claude Code).
+      ['the line says agent sessions, with no Claude Code mark before it, before the press and after', (r) => typeof r.before?.line === 'string' && r.before.line.includes(' read your agent sessions of ') && r.before?.marks === 0 && r.after?.marks === 0],
       ["before the press the sheet holds its words and no more than the brief's", (r) => r.before?.reachable === true && r.before?.makeLink === true && r.before?.cancel === true && r.before?.words > 0 && r.before.words <= WORDS.shareBefore],
       ['Make link is not the default: Return made no link', (r) => r.returnMadeLink === false],
       ["the field holds D18's link for this door, this port and this project", (r) => r.link?.ok === true && r.link.host === OWNER_NAME && r.link.port === PUBLIC_PORT && r.link.name === PROJECT_NAME && r.link.from === FROM && r.link.end === r.invites?.[0]?.end && r.link.fpIsDoor === true],
@@ -540,8 +740,10 @@ export const GRADERS = {
   LK: {
     title: 'the link at the joiner, cold and warm: the join sheet, and nothing sent, started or written before Join',
     clauses: [
-      ['the cold link, emitted before ready, fills the join sheet', (r) => r.cold?.emitted === true && r.cold.readyAtEmit === false && r.cold.prevented === true && r.cold.sheet?.project === true && r.cold.sheet?.from === true && r.cold.sheet?.youGet === true && r.cold.sheet?.claudeOnly === true],
-      ['the warm link, emitted with the window up, fills the join sheet', (r) => r.warm?.emitted === true && r.warm.prevented === true && r.warm.sheet?.project === true && r.warm.sheet?.from === true && r.warm.sheet?.youGet === true && r.warm.sheet?.claudeOnly === true],
+      // PHASE 380 (build/p380/SPEC.md D18): a Sessions link draws no glyph line, because before Join this Mac cannot
+      // know whether its owner reaches Claude Code's sessions alone (0.121.0) or every agent's (later).
+      ['the cold link, emitted before ready, fills the join sheet with no glyph line', (r) => r.cold?.emitted === true && r.cold.readyAtEmit === false && r.cold.prevented === true && r.cold.sheet?.project === true && r.cold.sheet?.from === true && r.cold.sheet?.youGet === true && r.cold.sheet?.claudeOnly === false],
+      ['the warm link, emitted with the window up, fills the join sheet with no glyph line', (r) => r.warm?.emitted === true && r.warm.prevented === true && r.warm.sheet?.project === true && r.warm.sheet?.from === true && r.warm.sheet?.youGet === true && r.warm.sheet?.claudeOnly === false],
       ['nothing was sent before Join: no connection, no DNS question, no request', (r) => r.relayConns === 0 && r.dnsQuestions === 0 && r.net?.toDoor === 0 && r.net?.tsLookups === 0 && r.net?.requests === 0],
       ['no project and no session', (r) => r.cold?.projects === 0 && r.cold?.sessions === 0 && r.warm?.projectsSame === true && r.warm?.sessionsSame === true],
       ["nothing written under the profile but the log, and the log names no part of the link", (r) => r.cold?.sharedStore === false && r.warm?.storesSame === true && r.logLeaks === 0],
@@ -551,11 +753,25 @@ export const GRADERS = {
     ]
   },
   JN: {
-    title: 'Join: one /pair allowed, the shared tab with his two Claude Code sessions, his notice, and D9 alone',
+    title: "Join: one /pair allowed, the shared tab with every agent's P1 sessions each as its own agent, his notice, and D9 alone",
     clauses: [
       ['one /pair, answered allowed', (r) => r.pairs?.requests === 1 && J(r.pairs?.answers) === J(['allowed'])],
-      ["the joiner's tab with no folder lists exactly P1's two Claude Code sessions", (r) => r.tab?.projects === 1 && r.tab?.machineShared === true && J(r.tab?.names) === J([NAMES.rec, NAMES.std].sort())],
-      ['each shared session carries the machine badge', (r) => r.tab?.badges === 2],
+      // PHASE 380 (build/p380/SPEC.md D5, §10 JN): every launchable row's P1 sessions (Claude Code's two among them),
+      // no shell, nothing of P2. The world and the registry's launchable list are read by the run, never written here.
+      ["the joiner's tab with no folder lists exactly P1's sessions of every launchable agent, no shell and nothing of P2", (r) => {
+        const want = reachedNamesOf(r.world, r.launchable);
+        return r.launchable?.length === 13 && want !== null && want.length === 14 && r.launchable.every((id) => want.some((n) => r.world[n].agent === id)) && r.tab?.projects === 1 && r.tab?.machineShared === true && J(r.tab?.names) === J(want);
+      }],
+      ['each shared session carries the machine badge', (r) => r.tab?.badges === (reachedNamesOf(r.world, r.launchable) ?? []).length && r.tab?.badges > 0],
+      ['each row is its own agent: its agent, the mark the owner draws for that session, and the agent the door sent', (r) => {
+        const want = reachedNamesOf(r.world, r.launchable) ?? [];
+        return (
+          want.length > 0 &&
+          want.every((n) => r.tab?.agents?.[n] === r.world[n].agent && r.doorAgents?.[n] === r.world[n].agent && markOf(r.tab?.marks?.[n]) !== null && r.tab.marks[n] === r.ownerMarks?.[n]) &&
+          new Set(want.map((n) => r.tab.marks[n])).size === new Set(want.map((n) => r.world[n].agent)).size
+        );
+      }],
+      ["Settings draws the every-agent Mac's row with no Claude Code mark", (r) => r.settings?.row === true && r.settings?.mark === false],
       ['his notice names the Mac and the project, with Remove', (r) => r.notice?.matches === true && r.notice?.remove === true],
       ["his store moved by D9's one shape alone", (r) => every(r.shape, (x) => x === true) && Object.keys(r.shape).length === 5],
       ['the door still reads confirmed', (r) => r.door?.confirmState === 'confirmed' && r.door?.state === 'listening']
@@ -569,7 +785,12 @@ export const GRADERS = {
       ['a page of its history scrolled back, row for row', (r) => r.scroll?.up >= r.scroll?.rows && r.scroll?.at >= 0 && r.scroll.at + r.scroll.rows <= r.scroll.history],
       ["the stand-in's prompt, row for row", (r) => rowsEqual(r.screens?.idle?.joiner, r.screens?.idle?.owner)],
       ["the stand-in's question, row for row", (r) => rowsEqual(r.screens?.ask?.joiner, r.screens?.ask?.owner)],
-      ['a full-screen program, row for row', (r) => r.screens?.alt?.alternate === true && rowsEqual(r.screens?.alt?.joiner, r.screens?.alt?.owner)]
+      ['a full-screen program, row for row', (r) => r.screens?.alt?.alternate === true && rowsEqual(r.screens?.alt?.joiner, r.screens?.alt?.owner)],
+      // PHASE 380 (§10 RD): the joiner opens each agent's session besides Claude Code's two, each row the owner's own.
+      ["every other agent's session, row for row", (r) => {
+        const want = (reachedNamesOf(r.world, r.launchable) ?? []).filter((n) => r.world[n].agent !== 'claude');
+        return want.length === 12 && J(Object.keys(r.agentScreens ?? {}).sort()) === J(want) && want.every((n) => rowsEqual(r.agentScreens[n]?.joiner, r.agentScreens[n]?.owner));
+      }]
     ]
   },
   R0: {
@@ -591,7 +812,14 @@ export const GRADERS = {
       ["say lands once at the stand-in's empty prompt", (r) => r.say?.submits === 1 && r.say?.text === true],
       ['a digit on its question is choose, pressed once, and no key', (r) => r.choose?.commits === 1 && r.choose?.chooseCalls === 1 && r.choose?.keysCalls === 0],
       ['his header names the Mac and the minute', (r) => r.header?.matches === true],
-      ["outside the scope each write is answered as an id nobody has, and nothing reads it", (r) => Array.isArray(r.outside) && r.outside.length === 3 * LEVEL_WRITES.length && r.outside.every((o) => o.same === true) && r.outsideBytes === 0 && r.shellPane === true]
+      // PHASE 380 (§10 LV): P2's Codex and Gemini join the P1 shell, P2's Claude Code and an id nobody has.
+      ["outside the scope each write is answered as an id nobody has, and nothing reads it", (r) => Array.isArray(r.outside) && r.outside.length === 5 * LEVEL_WRITES.length && J([...new Set(r.outside.map((o) => o.kind))].sort()) === J(['codex2', 'gemini2', 'nobody', 'shell', 'two']) && r.outside.every((o) => o.same === true) && r.outsideBytes === 0 && r.shellPane === true],
+      ["one key and one paste reach each of the thirteen agents, in that agent's own log and in no other", (r) =>
+        r.launchable?.length === 13 &&
+        J(Object.keys(r.matrix ?? {}).sort()) === J([...r.launchable].sort()) &&
+        Object.values(r.matrix).every((m) => m?.keyOwn === true && m?.pasteOwn === true && Array.isArray(m?.keyElsewhere) && m.keyElsewhere.length === 0 && Array.isArray(m?.pasteElsewhere) && m.pasteElsewhere.length === 0)],
+      ['Codex is offered a message, as Claude Code is', (r) => r.offers?.codex?.canSay === true],
+      ['Gemini is offered no press and no message: no line drawn, and a digit is one key and never choose', (r) => r.offers?.gemini?.canSay === false && Array.isArray(r.offers?.gemini?.pressable) && r.offers.gemini.pressable.length === 0 && r.gemini?.sayInput === false && r.gemini?.digit?.chooseCalls === 0 && r.gemini?.digit?.landed === true]
     ]
   },
   LW: {
@@ -631,6 +859,17 @@ export const GRADERS = {
       ['his door still reads confirmed, and the phone still reads', (r) => r.door?.confirmState === 'confirmed' && r.door?.state === 'listening' && r.phoneRead === 200]
     ]
   },
+  DG: {
+    title: "the downgrade: 0.121.0 over a store holding an every-agent Mac and link unpairs that Mac, asks one Allow, and is never wider",
+    clauses: [
+      ['HEAD held an every-agent Mac that read every agent, and an every-agent link open', (r) => r.head?.joined === 'allowed' && r.head?.read === 200 && r.head?.agents?.length === 14 && r.head?.everyMac === true && r.head?.everyLink === true],
+      ['0.121.0 reads changed and publishes nothing before his Allow', (r) => r.before?.confirmState === 'changed' && r.before?.listened === false && r.before?.phoneRead !== 200],
+      ['after one Allow the door listens and the phone reads', (r) => r.allowed === true && r.after?.confirmState === 'confirmed' && r.after?.state === 'listening' && r.after?.phoneRead === 200],
+      ['the every-agent Mac is refused at his door', (r) => Number.isInteger(r.refused?.status) && r.refused.status !== 200],
+      ["0.121.0's own reading holds no every-agent Mac and no every-agent link, and still the 0.121.0 Mac", (r) => r.parentReads?.everyMac === false && r.parentReads?.everyLink === false && r.parentReads?.joiner0 === true && r.parentReads?.linesNameEvery === false],
+      ["the 0.121.0 Mac still lists P1's two Claude Code sessions, as before", (r) => J(r.joiner0Names) === J([NAMES.rec, NAMES.std].sort())]
+    ]
+  },
   PH: {
     title: "the phone throughout: at every point its answers H0's but the clock",
     clauses: [
@@ -653,11 +892,14 @@ export const GRADERS = {
     clauses: [
       ['the stand-ins resolved and no hidden agent did', (r) => r.resolved === true && r.hiddenUnresolved === true],
       ['every launch held its agents to the stand-ins', (r) => r.agentsHeld.length >= 3 && r.agentsHeld.every((x) => x === true)],
+      // PHASE 380: the installs fence, through each checkout's own merge and resolver with the run's overlay.
+      ["every launchable row resolved to the run's own stand-in in every checkout, and nothing outside the run", (r) => Array.isArray(r.installs) && r.installs.length >= 2 && r.installs.every((x) => x === true) && r.underRun === true],
       ['no real Tailscale, nothing forbidden, the stand-ins preflighted', (r) => r.tailscalePreflights.length > 0 && r.tailscalePreflights.every((x) => x === true) && r.dnsPreflights.length > 0 && r.dnsPreflights.every((x) => x === true) && r.realTailscale === 0 && r.forbidden === 0],
       ["every manifest program is the run's", (r) => r.manifest?.outside?.length === 0],
       ['everything this run started ended', (r) => r.standinLeft === 0 && r.agentsLeft === 0 && r.runLeft === 0 && r.electronsLeft === 0],
-      ['both scratch sockets are gone', (r) => r.socketsGone === true],
-      ['his census read no change across the launches that name a socket', (r) => Array.isArray(r.census) && r.census.length === 2 && r.census.every((c) => c === 'no change')],
+      ['every scratch socket is gone', (r) => r.socketsGone === true],
+      // Each copy's LAST launch names its socket: two before Phase 380, three with its 0.121.0 joiner.
+      ['his census read no change across the launches that name a socket', (r) => Array.isArray(r.census) && Number.isInteger(r.censusWant) && r.censusWant >= 2 && r.census.length === r.censusWant && r.census.every((c) => c === 'no change')],
       ['his shell history did not move', (r) => ['unmoved', 'his terminal'].includes(historyHeld(r.history))],
       ['no tortie: registration: no protocol client call in either main and none in this run', (r) => r.protocolCalls === 0 && r.spawnLeaks === 0]
     ]
@@ -692,7 +934,7 @@ export const SEARCH_ROOTS = 4;
  * about the sockets and both mains' recorders were read (RUN).
  */
 export const UNREADABLE_WHEN = {
-  PA: (r) => (!worldWhole(r.ids) ? 'a session of the world is missing' : r.sharingBridge !== false ? 'this launch drew the sharing bridge (or was never asked), so it is not the parent' : r.screen?.capture === null || r.screen?.capture === undefined ? "this file's own capture-pane of the shell was not read" : r.keys?.capture === null ? "the shell's pane was not read after the keys write" : null),
+  PA: (r) => (!worldWhole(r.ids) ? 'a session of the world is missing' : r.addedReady === false ? "a session Phase 380 adds (Codex's hello or a key recorder's ready line) never came, so the world is not whole" : r.sharingBridge !== false ? 'this launch drew the sharing bridge (or was never asked), so it is not the parent' : r.screen?.capture === null || r.screen?.capture === undefined ? "this file's own capture-pane of the shell was not read" : r.keys?.capture === null ? "the shell's pane was not read after the keys write" : null),
   H0: (r) =>
     r.parent === null || r.parent === undefined || r.parent.reads === undefined
       ? "PA's answers were never recorded, so there is nothing to compare with"
@@ -709,9 +951,14 @@ export const UNREADABLE_WHEN = {
                 : r.atLaunch === null || r.atLaunch === undefined
                   ? 'the status was never read at launch'
                   : null,
+  // PHASE 380. E0's premise is 0.121.0 itself: the launch has the Orchestrator bridge (0.119.0 or later) and opened
+  // the store PA left with no press, or its numbers are not the released build's.
+  E0: (r) => (r.parentIsParent !== true ? 'the launch recorded as 0.121.0 has no Orchestrator bridge, or drew an every-agent line, so it is not 0.121.0' : r.before?.confirmState !== 'confirmed' || r.before?.state !== 'listening' ? "0.121.0 did not open the store PA left, confirmed and listening, with no press, so what it shares is not this run's baseline" : r.line === null || r.line === undefined ? "0.121.0's share line was never read" : !Array.isArray(r.names) ? 'the 0.121.0 Mac never listed its tab' : null),
+  E1: (r) => (r.e0 === null || r.e0 === undefined || typeof r.e0.hash !== 'string' ? "E0's hash and lines were never recorded, so there is nothing to hold HEAD's to" : !Array.isArray(r.names) ? 'the 0.121.0 Mac never listed its tab under HEAD' : r.doorRows === null || r.doorRows === undefined ? "the 0.121.0 Mac's preload recorded no sessions answer from his door, so what the door told it is not known" : r.settings === null || r.settings === undefined || r.settings.read !== true ? "Settings, Shared Projects was never read" : r.phoneReads === null || r.phoneReads === undefined ? "the phone's reads were not recorded" : null),
+  DG: (r) => (r.head === null || r.head === undefined ? 'HEAD never joined an every-agent Mac, so there is nothing to downgrade over' : r.before === null || r.before === undefined ? "0.121.0's door was never read before the Allow" : r.refused === null || r.refused === undefined ? 'the every-agent Mac never asked his door' : r.refused.reached !== true ? "the every-agent Mac's ask never reached his door's relay, so a refusal cannot be told from a path that broke" : r.parentReads === null || r.parentReads === undefined || r.parentReads.read !== true ? "0.121.0's own reading of the store was never read" : !Array.isArray(r.joiner0Names) ? 'the 0.121.0 Mac never listed its tab under the downgraded door' : null),
   SH: (r) => (r.link === null || r.link === undefined ? 'no link was read from the sheet' : !Array.isArray(r.invites) ? "sharing:status was never read" : r.door?.after === null || r.door?.after === undefined ? 'the door was not read after the press' : r.confirmCounterLive !== true ? "his confirmShare counter did not count the press that made the link, so its 0 after Return says nothing" : null),
   LK: (r) => (r.net === null || r.net === undefined ? "the joining Mac's preload recorded nothing, so what main sent is not known" : r.hooksLive !== true ? "the joining Mac's preload did not record its own control lookup, connection and request, so its zeros say nothing" : !isStatus(r.relayConns) ? "the relay's count was not read" : r.cold === null || r.cold === undefined ? 'the cold arrival was not read' : null),
-  JN: (r) => (r.pairs === null || r.pairs === undefined ? "his request counters were not installed, so the /pair count is not known" : r.shape === null || r.shape === undefined ? 'his store was not read before and after' : null),
+  JN: (r) => (r.pairs === null || r.pairs === undefined ? "his request counters were not installed, so the /pair count is not known" : r.shape === null || r.shape === undefined ? 'his store was not read before and after' : r.world === null || r.world === undefined || !Array.isArray(r.launchable) ? "the world or the registry's launchable rows were not recorded" : r.ownerMarks === null || r.ownerMarks === undefined ? "the owner's own marks were never read, so the joiner's have nothing to equal" : r.doorAgents === null || r.doorAgents === undefined ? "the joining Mac's preload recorded no sessions answer from his door" : r.settings === null || r.settings === undefined ? 'Settings, Shared Projects was never read' : null),
   RD: (r) =>
     r.screens === null || r.screens === undefined
       ? "the joining Mac's terminal was never found"
@@ -725,9 +972,13 @@ export const UNREADABLE_WHEN = {
               ? "the joining Mac's rows were never read while it scrolled"
               : r.scroll.via !== 'capture-pane' || !(r.scroll.history > 0)
                 ? "the owner's history was not read by tmux's own capture-pane, so where the page sits is not known"
-                : null,
+                : r.world === null || r.world === undefined || !Array.isArray(r.launchable)
+                  ? "the world or the registry's launchable rows were not recorded"
+                  : r.agentScreens === null || r.agentScreens === undefined || !Object.values(r.agentScreens).every((s) => Array.isArray(s?.owner) && s?.via === 'capture-pane')
+                    ? "an agent's screen was not read by tmux's own capture-pane of the owner's pane"
+                    : null,
   R0: (r) => (r.focused !== true ? 'the keys could not be sent to the read pane (its terminal never took the focus)' : r.owner?.live !== true ? "his request counter counted nothing, so its 0 says nothing" : r.joiner?.httpLive !== true ? "the joining Mac's preload recorded none of its own requests, not even its /pair, so its 0 write requests say nothing" : r.joiner?.ipcLive !== true ? "the joining Mac's invoke recorder did not count a read asked of it, so its 0 write calls say nothing" : r.recorderBytes === null || r.recorderBytes === undefined ? "the key recorder's log was not read" : null),
-  LV: (r) => (r.raise === null || r.raise === undefined ? 'the raise was never asked' : r.keys === null || r.keys === undefined ? "the key recorder's log was not read" : r.say?.offered !== true ? "the door was never seen offering a message at the stand-in's prompt, so whether the pane drew its line says nothing" : r.choose?.offered === false ? 'the door never offered the question, so its press could not be sent' : null),
+  LV: (r) => (r.raise === null || r.raise === undefined ? 'the raise was never asked' : r.keys === null || r.keys === undefined ? "the key recorder's log was not read" : r.say?.offered !== true ? "the door was never seen offering a message at the stand-in's prompt, so whether the pane drew its line says nothing" : r.choose?.offered === false ? 'the door never offered the question, so its press could not be sent' : r.matrix === null || r.matrix === undefined || !Array.isArray(r.launchable) ? "the agents' logs were never read" : r.offers === null || r.offers === undefined || r.gemini === null || r.gemini === undefined ? "the door's offers for Codex and Gemini were never read" : r.gemini.focused !== true ? "Gemini's terminal never took the focus, so its digit was never sent" : null),
   LW: (r) => (!(r.landedBefore > 0) ? 'no key landed before the lowering, so a refusal after it says nothing' : r.firstAfter === null || r.firstAfter === undefined ? 'no write was sent after the lowering' : null),
   J2: (r) => (r.same === null || r.same === undefined || r.forged === null || r.forged === undefined ? 'a presentation was never answered' : !answered(r.same) || !answered(r.forged) ? 'a presentation never reached his door (no HTTP answer and no handshake), so a refusal cannot be told from a path that broke' : r.before === null || r.before === undefined ? 'his record was not read before' : null),
   CX: (r) => (r.second === null || r.second === undefined || r.third === null || r.third === undefined ? 'a Share was never made' : !answered(r.second.presented) || !answered(r.third.presented) ? 'a presentation never reached his door (no HTTP answer and no handshake), so a refusal cannot be told from a path that broke' : null),
@@ -745,7 +996,7 @@ export const UNREADABLE_WHEN = {
             : !(r.secrets > 0)
               ? 'no secret was minted'
               : null,
-  RUN: (r) => (r.manifest?.read !== true ? `the manifest could not be read after the app was gone (${String(r.manifest?.why ?? 'no reading')})` : typeof r.history?.before !== 'string' || typeof r.history?.after !== 'string' || r.history.before.split('|').includes('none') || r.history.after.split('|').includes('none') ? `his shell history could not be read (${J(r.history ?? null)})` : historyHeld(r.history) === 'unread' ? 'his shell history moved and was not read again after the quiet wait' : !Array.isArray(r.census) ? 'the launches that name a socket never ran, so the census was not read' : r.socketsRead !== true ? 'tmux was not reached to ask whether the scratch servers are gone' : r.protocolRead !== true ? "a main's recorder was never read, so its count of protocol calls says nothing" : null)
+  RUN: (r) => (r.manifest?.read !== true ? `the manifest could not be read after the app was gone (${String(r.manifest?.why ?? 'no reading')})` : typeof r.history?.before !== 'string' || typeof r.history?.after !== 'string' || r.history.before.split('|').includes('none') || r.history.after.split('|').includes('none') ? `his shell history could not be read (${J(r.history ?? null)})` : historyHeld(r.history) === 'unread' ? 'his shell history moved and was not read again after the quiet wait' : !Array.isArray(r.census) ? 'the launches that name a socket never ran, so the census was not read' : !Number.isInteger(r.censusWant) ? 'the run never said how many launches name a socket' : !Array.isArray(r.installs) ? 'the installs fence was never read' : r.socketsRead !== true ? 'tmux was not reached to ask whether the scratch servers are gone' : r.protocolRead !== true ? "a main's recorder was never read, so its count of protocol calls says nothing" : null)
 };
 
 /** One arm's verdict, UNREADABLE asked first: `{ state: 'pass' | 'fail' | 'unreadable', failed, why }`. */
@@ -780,6 +1031,10 @@ export function grade(id, reading) {
 // --grader-self-test and --list-graders: start nothing
 // ---------------------------------------------------------------------------
 
+/** Phase 380's own arms (build/p380/SPEC.md §10). */
+export const ARMS_OF_P380 = Object.freeze(['E0', 'E1', 'DG']);
+/** The arms Phase 380 moved on purpose (§10: SH, LK, JN, RD, LV; RUN for the third copy's census and the fence). */
+export const MOVED_BY_P380 = Object.freeze(['SH', 'LK', 'JN', 'RD', 'LV', 'RUN']);
 export const GRADER_FIXTURES = join(ROOT, 'build', 'p378', 'fixtures', 'graders.json');
 /** The probe review's recorded readings and the cases written over them (the fourth app run's own readings). */
 export const REVIEW_FIXTURES = join(ROOT, 'build', 'p378', 'fixtures', 'review.json');
@@ -890,7 +1145,9 @@ function graderSelfTest() {
     for (const id of Object.keys(UNREADABLE_WHEN)) say(unreadableSeen.has(id), `${id}: a reading missing what its clauses need reads UNREADABLE, never a pass or a failure`);
   }
   // THE PROBE REVIEW'S RECORDED READINGS (build/p378/fixtures/review.json): the integrator's fourth app run
-  // of 2026-12-02, verbatim but for made-up paths, and the cases written over it, each graded here.
+  // of 2026-12-02, verbatim but for made-up paths, and the cases written over it, each graded here. PHASE 380
+  // moved six arms on purpose (MOVED_BY_P380): that run's whole reading of each must now NOT pass, which is the
+  // move shown, and the cases written over those six are 378's expectations and are retired, not graded.
   {
     let review = null;
     try {
@@ -902,11 +1159,17 @@ function graderSelfTest() {
       const list = Array.isArray(review.list) ? review.list : [];
       recordedCases = list.length;
       say(list.length === review.cases && list.length > 0, `the recorded cases are ${String(list.length)}, as their own count says (${String(review.cases)})`);
-      say(J(Object.keys(review.recorded ?? {}).sort()) === J(Object.keys(GRADERS).sort()), 'the recorded run holds one reading per grader');
-      const seen = new Map(Object.keys(GRADERS).map((id) => [id, new Set()]));
+      const of378 = Object.keys(GRADERS).filter((id) => !ARMS_OF_P380.includes(id));
+      say(J(Object.keys(review.recorded ?? {}).sort()) === J([...of378].sort()), "the recorded run holds one reading per grader of Phase 378's (Phase 380's own arms came after it)");
+      const seen = new Map(of378.filter((id) => !MOVED_BY_P380.includes(id)).map((id) => [id, new Set()]));
+      let retired = 0;
       for (const c of list) {
         if (GRADERS[c.arm] === undefined || review.recorded?.[c.arm] === undefined) {
           say(false, `the recorded case "${String(c.name)}" names ${J(c.arm)}, which is no arm with a recorded reading`);
+          continue;
+        }
+        if (MOVED_BY_P380.includes(c.arm)) {
+          retired += 1;
           continue;
         }
         const unknown = (c.mustFail ?? []).filter((name) => !GRADERS[c.arm].clauses.some(([cl]) => cl === name));
@@ -928,6 +1191,21 @@ function graderSelfTest() {
         if (right) seen.get(c.arm).add(c.expect);
       }
       for (const [id, states] of seen) say(states.has('pass') && (states.has('fail') || states.has('unreadable')), `${id} (recorded): a whole reading of the run passes, and a broken one does not`);
+      // The cases that read the recorded run as passing, each with its own ops (the run's reading made whole as the
+      // probe review wrote it): every one must now read otherwise, or the arm did not move.
+      for (const id of MOVED_BY_P380) {
+        const passing = list.filter((c) => c.arm === id && c.expect === 'pass');
+        const states = passing.map((c) => {
+          try {
+            return verdictOf(id, applyOps(structuredClone(review.recorded[id]), c.ops ?? []));
+          } catch (err) {
+            return { state: 'unreadable', failed: [], why: String(err?.message ?? err) };
+          }
+        });
+        say(passing.length > 0 && states.every((v) => v.state !== 'pass'), `${id} (recorded): Phase 378's passing reading no longer passes, because Phase 380 moved this arm on purpose (${states.map((v) => `${v.state}${v.state === 'fail' ? ` on ${J(v.failed)}` : `: ${String(v.why)}`}`).join('; ') || 'no passing case'})`);
+      }
+      say(retired > 0 && retired === list.filter((c) => MOVED_BY_P380.includes(c.arm)).length, `the ${String(retired)} recorded cases over the six moved arms are retired, every one`);
+      recordedCases -= retired;
     }
   }
   // The recording row P1 is held to.
@@ -996,6 +1274,47 @@ function graderSelfTest() {
     const sealedA = sealShare('AAECAwQFBgcICQoLDA0ODw', controlKeysFor('x'));
     const outer = JSON.parse(sealedA.toString('utf8'));
     say(J(Object.keys(outer)) === J(['ct', 'ek', 'iv', 'sig', 'tag']), "sealShare writes the presentation's five keys in order (this file's third reading, under the share infos)");
+    // PHASE 380's own readings.
+    say(shareLineOf('p1', '/Users/someone/p1', end, true) === 'Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).' && wordsOf(shareLineOf('p1', '/Users/someone/p1', end, true)) === 18, "shareLineOf reads Phase 380's every-agent line (D3): agent sessions, one word fewer");
+    const every = structuredClone(after);
+    every.scopedPhones[0].scope.agent = '*';
+    const everyBefore = structuredClone(before);
+    everyBefore.invites[0].agent = '*';
+    say(
+      Object.values(fulfilShapeOf(everyBefore, every, { end: 5, folder: '/p1' }, '*')).every((x) => x === true) &&
+        fulfilShapeOf(before, every, { end: 5, folder: '/p1' }, '*').scopeOk === false &&
+        fulfilShapeOf(everyBefore, after, { end: 5, folder: '/p1' }, '*').scopeOk === false &&
+        fulfilShapeOf(everyBefore, every, { end: 5, folder: '/p1' }).scopeOk === false,
+      "fulfilShapeOf holds the device's agent to the invite's and to the one asked (D4): '*' over '*', never '*' over 'claude', 'claude' over '*', or '*' read as Claude Code's"
+    );
+    const ov = agentOverlay(['gemini', 'omp']);
+    say(J(ov) === J({ schema: 1, agents: [{ id: 'gemini', binaries: ['p380-gemini'], launch: { argv: ['p380-gemini'] } }, { id: 'omp', binaries: ['p380-omp'], launch: { argv: ['p380-omp'] } }] }), "agentOverlay renames each row's binary and launch argv to the run's own name, Phase 331's shape");
+    let refusedId = false;
+    try {
+      agentOverlay(['Gemini; rm']);
+    } catch {
+      refusedId = true;
+    }
+    say(refusedId, 'agentOverlay refuses an id that is not a plain registry id');
+    const w = agentWrapperText({ id: 'gemini', probe: { args: ['--version'] }, node: '/n/node', recorder: '/r/key-recorder.mjs', standinDir: '/s', p1: '/w/p1', p2: '/w/p2' });
+    say(
+      w.startsWith('#!/bin/bash\n') && w.includes("echo 'p380-gemini 0.0.0-p380 (p380 stand-in)'") && w.includes('exec -a p380-gemini ') && w.includes("'/s'/agent-gemini-\"$tag\"-$$.jsonl") && w.includes("'/w/p1'|'/w/p1'/*) tag=p1") && !w.includes('exec -a gemini') && agentWrapperText({ id: 'claude2', probe: { args: ['-v'], identitySubstring: '(Claude Code)' }, node: 'n', recorder: 'r', standinDir: 's', p1: 'a', p2: 'b' }).includes("echo '(Claude Code)0.0.0-p380 (p380 stand-in)'"),
+      "agentWrapperText answers the row's own version probe, names the agent's log by its folder, and runs the recorder under the run's name, never the real one"
+    );
+    const out = (rows) => ({ parseProblems: 0, mergeProblems: 0, rows });
+    const row = (id, copies) => ({ id, binaries: Object.keys(copies), copies });
+    const ok = out([row('claude', { claude: ['/run/bin/claude'] }), row('gemini', { 'p380-gemini': ['/run/bin/p380-gemini'] })]);
+    say(
+      installsVerdict(ok, { run: '/run', bin: '/run/bin', ids: ['claude', 'gemini'] }).ok &&
+        !installsVerdict(out([row('claude', { claude: ['/run/bin/claude', '/opt/homebrew/bin/claude'] }), row('gemini', { 'p380-gemini': ['/run/bin/p380-gemini'] })]), { run: '/run', bin: '/run/bin', ids: ['claude', 'gemini'] }).ok &&
+        !installsVerdict(out([row('claude', { claude: ['/run/bin/claude'] }), row('gemini', { gemini: ['/usr/local/bin/gemini'] })]), { run: '/run', bin: '/run/bin', ids: ['claude', 'gemini'] }).ok &&
+        !installsVerdict(out([row('claude', { claude: ['/run/bin/claude'] })]), { run: '/run', bin: '/run/bin', ids: ['claude', 'gemini'] }).ok &&
+        !installsVerdict({ ...ok, mergeProblems: 1 }, { run: '/run', bin: '/run/bin', ids: ['claude', 'gemini'] }).ok &&
+        !installsVerdict(null, { run: '/run', bin: '/run/bin', ids: [] }).ok,
+      "installsVerdict passes the stand-ins alone, and refuses a shadowed copy, a real name the create would run, a missing row, a merge problem and nothing read"
+    );
+    const world = { a: { agent: 'claude', folder: 'p1' }, b: { agent: 'shell', folder: 'p1' }, c: { agent: 'codex', folder: 'p2' }, d: { agent: 'gemini', folder: 'p1' }, e: { agent: 'p380-overlay-only', folder: 'p1' } };
+    say(J(reachedNamesOf(world, ['claude', 'codex', 'gemini'])) === J(['a', 'd']) && reachedNamesOf(null, []) === null, "reachedNamesOf is D5's reach: P1, and an agent the registry launches; never a shell, another folder or an overlay-only id");
   }
   process.stdout.write(failures === 0 ? `[p378] grader self-test PASS: ${String(Object.keys(GRADERS).length)} graders, ${String(clauses)} clauses, each shown red on a broken reading of its own; ${String(recordedCases)} cases over the fourth app run's recorded readings, each answered as written.\n` : `[p378] grader self-test FAIL: ${String(failures)}.\n`);
   return failures === 0;
@@ -1064,9 +1383,27 @@ const SOURCES = [
   'src/main/index.ts',
   'src/renderer/sharing/SharedPane.tsx',
   'src/renderer/sharing/ShareSheet.tsx',
-  'src/renderer/sharing/JoinSheet.tsx'
+  'src/renderer/sharing/JoinSheet.tsx',
+  // Phase 380's.
+  'src/main/sharing/sessions.ts',
+  'src/renderer/sharing/sharing-copy.ts',
+  'src/renderer/settings/SharedProjectsSection.tsx'
 ];
 const PARENT = (process.env['P378_PARENT_CHECKOUT'] ?? '').trim();
+/** The second parent, 0.121.0 (Phase 380): E0, E1 and DG need it. */
+const PARENT380 = (process.env['P380_PARENT_CHECKOUT'] ?? '').trim();
+/** The arms asked, read here because the preflight needs to know whether the second parent is. */
+const ARMS_ASKED = new Set(((process.env['P378_ARMS'] ?? '').trim() || 'E0,E1,SH,LK,JN,RD,R0,LV,LW,J2,CX,RM,DG,PH,SEC').split(',').map((x) => x.trim()));
+// E1 and DG stand on E0's 0.121.0 Mac, so asking either asks E0.
+if (ARMS_ASKED.has('E1') || ARMS_ASKED.has('DG')) ARMS_ASKED.add('E0');
+/**
+ * A DEVELOPMENT RUN OF THE PARENTS ALONE (`P380_PARENTS_ONLY=1`): PA and E0, at 0.118.0 plus 377 and at 0.121.0, with
+ * no HEAD launch, so a builder can read the world and E0 before HEAD is built. It never passes: every HEAD arm reads
+ * UNREADABLE and the run exits 2, and E0's owner launch names the socket, so the scratch server is ended.
+ */
+const PARENTS_ONLY = (process.env['P380_PARENTS_ONLY'] ?? '') === '1';
+if (PARENTS_ONLY) ARMS_ASKED.add('E0');
+const NEEDS_380 = ARMS_OF_P380.some((id) => ARMS_ASKED.has(id));
 
 /** The bundle files HEAD's main is made of, for the counters' anchors. */
 function bundleFiles(checkout) {
@@ -1103,8 +1440,15 @@ function preflightProblems() {
   const p = [];
   if (PARENT === '') p.push(`P378_PARENT_CHECKOUT is not set. PA needs the parent (${SNAPSHOT}, built): HEAD must open a profile the parent paired`);
   else if (!existsSync(join(resolve(PARENT), 'out', 'main', 'index.js'))) p.push(`${resolve(PARENT)}/out/main/index.js is missing: build the parent checkout first`);
+  if (NEEDS_380) {
+    if (PARENT380 === '') p.push(`P380_PARENT_CHECKOUT is not set. E0, E1 and DG need 0.121.0 (${P380_SNAPSHOT}, built); leave all three out with P378_ARMS to run without it`);
+    else if (!existsSync(join(resolve(PARENT380), 'out', 'main', 'index.js'))) p.push(`${resolve(PARENT380)}/out/main/index.js is missing: build the 0.121.0 checkout first`);
+    else if (resolve(PARENT380) === ROOT || resolve(PARENT380) === resolve(PARENT || '/nonexistent')) p.push('P380_PARENT_CHECKOUT names HEAD or the 378 parent, not 0.121.0');
+  }
   const bundle = join(ROOT, 'out', 'main', 'index.js');
-  if (!existsSync(bundle)) p.push(`${bundle} is missing: npm run build first`);
+  if (PARENTS_ONLY) {
+    /* HEAD is not launched, so its bundle is not asked for */
+  } else if (!existsSync(bundle)) p.push(`${bundle} is missing: npm run build first`);
   else {
     const newer = SOURCES.filter((s) => existsSync(join(ROOT, s)) && statSync(join(ROOT, s)).mtimeMs > statSync(bundle).mtimeMs);
     if (newer.length > 0) p.push(`out/ is older than ${newer.join(', ')}: build first`);
@@ -1120,7 +1464,7 @@ function preflightProblems() {
 if (process.argv.includes('--preflight')) {
   const p = preflightProblems();
   for (const x of p) process.stderr.write(`[p378] REFUSED. ${x}\n`);
-  if (p.length === 0) process.stdout.write(`[p378] preflight PASS: the parent ${resolve(PARENT)} is built, out/ is current with both counters' anchors, the stand-ins and the recording are here\n`);
+  if (p.length === 0) process.stdout.write(`[p378] preflight PASS: the parent ${resolve(PARENT)}${NEEDS_380 ? ` and 0.121.0 ${resolve(PARENT380)} are` : ' is'} built, out/ is current with both counters' anchors, the stand-ins and the recording are here\n`);
   process.exit(p.length === 0 ? 0 : 2);
 }
 
@@ -1130,7 +1474,8 @@ if (process.argv.includes('--preflight')) {
 
 const { cdpEval, wsConnect } = await import('../cdp-client.mjs');
 const { pickRendererTarget } = await import('../cdp-target.mjs');
-const { AGENTS_LIST_EXPR, hiddenAgentBinaries, hiddenAgentsBesides, hiddenAgentsPrecheck, hiddenAgentsScanVerdict, standInsOnlyVerdict, writeHiddenAgents } = await import('../hidden-agents.mjs');
+const { AGENTS_LIST_EXPR, PROBED_AGENT_IDS, hiddenAgentsPrecheck, hiddenAgentsScanVerdict, standInsOnlyVerdict } = await import('../hidden-agents.mjs');
+const { tsxCli } = await import('../ts-runner.mjs');
 const phoneLib = await import('../p316/node-phone.mjs');
 const { DEFAULT_SCENARIO, endStandinProcesses, makeStandin, preflightStandin, proxyV2Tcp4, watchForRealTailscale } = await import('../p330/tailscale-standin.mjs');
 const { NAME_SERVERS_VAR, loopbackOnlyServers, makeDnsStandin } = await import('../p332/dns-standin.mjs');
@@ -1181,7 +1526,7 @@ const KEEP = (process.env['P378_KEEP'] ?? '') === '1';
  */
 const PS_CONTROL = `p378-ps-control-${randomBytes(12).toString('hex')}`;
 const FILE_CONTROL = secretForms(randomBytes(16).toString('base64url'));
-const ARMS = new Set(((process.env['P378_ARMS'] ?? '').trim() || 'SH,LK,JN,RD,R0,LV,LW,J2,CX,RM,PH,SEC').split(',').map((x) => x.trim()));
+const ARMS = ARMS_ASKED;
 const on = (id) => ARMS.has(id);
 
 // ---------------------------------------------------------------------------
@@ -1204,30 +1549,45 @@ const OUT = (process.env['P378_OUT_DIR'] ?? '').trim() || join(ROOT, 'out', 'p37
 const LOGIN_PATH = `${BIN}:/usr/bin:/bin:/usr/sbin:/sbin`;
 const APP_PATH = `${BIN}:${NODE_BIN}:/usr/bin:/bin:/usr/sbin:/sbin`;
 const SYSTEM_DIRS = APP_PATH.split(':').filter((d) => d.startsWith('/') && !within(RUN, d));
-const STAND_IN_IDS = Object.freeze(['claude', 'codex']);
-const HIDDEN_IDS = hiddenAgentsBesides(STAND_IN_IDS);
-const HIDDEN_BINS = hiddenAgentBinaries(HIDDEN_IDS);
+/**
+ * THE STAND-INS (Phase 380): every compiled launchable row, read from the checkout's own registry at the run's
+ * start (`readRegistry`), so they are set there; Claude Code and Codex under their own names, every other row
+ * under `p380-<id>` by the profile's overlay. No row is hidden, so the hidden lists are empty.
+ */
+let STAND_IN_IDS = Object.freeze([...P318_AGENTS]);
+let OVERLAID_IDS = Object.freeze([]);
+let HIDDEN_IDS = Object.freeze([]);
+/** Every compiled name of every renamed row, which must resolve nowhere in the scratch login shell. */
+let REAL_NAMES = Object.freeze([]);
+/** The names this run's stand-ins answer to, on its bin. */
+let STANDIN_BINS = Object.freeze([...P318_AGENTS]);
+let REG = null;
 const HIDDEN_PREFIX = 'p378';
-/** Each copy: its profile, HOME, short TMPDIR and TMUX_TMPDIR, socket, stand-ins. */
-function copyOf(role) {
-  const short = mkdtempSync(`/private/var/tmp/p378${role[0]}-`);
+/** Each copy: its profile, HOME, short TMPDIR and TMUX_TMPDIR, socket, stand-ins, and (a joining copy) its relay. */
+function copyOf(role, letter = role[0]) {
+  const short = mkdtempSync(`/private/var/tmp/p378${letter}-`);
   mkdirSync(join(short, 't'), { recursive: true });
   mkdirSync(join(short, 'x'), { recursive: true, mode: 0o700 });
   return {
     role,
+    joins: role.startsWith('joiner'),
     profile: join(RUN, `${role}-profile`),
     home: join(RUN, `${role}-home`),
     short,
     tmp: join(short, 't'),
     tmuxTmp: join(short, 'x'),
-    socket: SOCKET.replace(/^gmux-p378-/, `gmux-p378${role[0]}-`),
+    socket: SOCKET.replace(/^gmux-p378-/, `gmux-p378${letter}-`),
+    relay: null,
     ts: null,
     dns: null
   };
 }
 const OWNER = copyOf('owner');
 const JOINER = copyOf('joiner');
-if (OWNER.profile.startsWith(JOINER.profile) || JOINER.profile.startsWith(OWNER.profile)) refuse('one profile path is a prefix of the other');
+// Phase 380's third copy: the Mac that joins at 0.121.0 (socket gmux-p378k…).
+const JOINER0 = copyOf('joiner0', 'k');
+const COPIES = [OWNER, JOINER, JOINER0];
+for (const a of COPIES) for (const b of COPIES) if (a !== b && (a.profile.startsWith(b.profile) || a.home.startsWith(b.home))) refuse('one profile path is a prefix of another');
 
 const report = { checkout: ROOT, parent: resolve(PARENT), load: { start: load() }, arms: [], readings: {}, printed: {}, timings: {} };
 let failures = 0;
@@ -1350,6 +1710,10 @@ function makeRelay(source) {
 }
 const joinerRelay = makeRelay(JOINER_SOURCE);
 const secondRelay = makeRelay(SECOND_SOURCE);
+// Phase 380: the 0.121.0 Mac's own relay, from a source of its own.
+const joiner0Relay = makeRelay(JOINER0_SOURCE);
+JOINER.relay = joinerRelay;
+JOINER0.relay = joiner0Relay;
 
 // ---------------------------------------------------------------------------
 // The joining Mac's preload, written at run time (see the header)
@@ -1360,7 +1724,31 @@ const PRELOAD_TEXT = String.raw`'use strict';
 // NODE_OPTIONS before main's own code, it records what main does and emits this run's cold link. It changes
 // nothing Tortie decides; it replaces only the protocol-client calls (never run for real) and the clipboard.
 if (process.type === 'browser') {
-  const rec = (globalThis.__p378j = { t0: Date.now(), focus: [], dns: [], net: [], http: [], protocol: [], clip: [], errors: [], cold: null, ipc: { counts: {}, answers: [], writes: [], bytes: 0, over: false } });
+  const rec = (globalThis.__p378j = { t0: Date.now(), focus: [], dns: [], net: [], http: [], bodies: [], protocol: [], clip: [], errors: [], cold: null, ipc: { counts: {}, answers: [], writes: [], bytes: 0, over: false } });
+  // PHASE 380: the bytes of every /v1/sessions answer his door sent this Mac, read as they arrive (its emit wrapped,
+  // so the client's own reading is untouched), so a row's agent is read from the answer itself and not this Mac's
+  // drawing of it. At most 1 MiB an answer and the last 40 answers.
+  const tap = (req) => {
+    const path = String(req.path);
+    if (!path.startsWith('/v1/sessions')) return;
+    const emit0 = req.emit;
+    req.emit = function (ev, ...a) {
+      if (ev === 'response' && a[0]) {
+        const res = a[0];
+        const chunks = [];
+        let n = 0;
+        const remit = res.emit;
+        res.emit = function (e2, ...b) {
+          try {
+            if (e2 === 'data' && b[0] && n < 1048576) { chunks.push(Buffer.from(b[0])); n += b[0].length; }
+            if (e2 === 'end') { rec.bodies.push({ at: Date.now(), path, status: res.statusCode, text: Buffer.concat(chunks).toString('utf8') }); if (rec.bodies.length > 40) rec.bodies.shift(); }
+          } catch (x) { rec.errors.push('tap ' + String(x && x.message)); }
+          return remit.apply(this, [e2, ...b]);
+        };
+      }
+      return emit0.apply(this, [ev, ...a]);
+    };
+  };
   const now = () => Date.now();
   // A --require preload cannot require('electron') on its first turn (probe:p359's and probe:p362's note; the
   // first app run of this probe read "Cannot find module 'electron'"). So the electron half below is installed
@@ -1401,7 +1789,7 @@ if (process.type === 'browser') {
     };
     const http = require('node:http');
     const add0 = http.Agent.prototype.addRequest;
-    http.Agent.prototype.addRequest = function (req, options) { try { rec.http.push({ at: now(), method: String(req.method), path: String(req.path).split('?')[0], port: Number((options && options.port) || 0) }); } catch (e) { rec.errors.push('http ' + String(e && e.message)); } return add0.call(this, req, options); };
+    http.Agent.prototype.addRequest = function (req, options) { try { rec.http.push({ at: now(), method: String(req.method), path: String(req.path).split('?')[0], port: Number((options && options.port) || 0) }); tap(req); } catch (e) { rec.errors.push('http ' + String(e && e.message)); } return add0.call(this, req, options); };
     const handle0 = ipcMain.handle.bind(ipcMain);
     const WRITES = ['sharing:keys', 'sharing:paste', 'sharing:say', 'sharing:choose'];
     ipcMain.handle = (channel, fn) => handle0(channel, async (...a) => {
@@ -1577,7 +1965,9 @@ const KIT = String.raw`(() => {
     screenAt: (sid) => { const x = xtermFor(sid); const s = x ? x.querySelector('.xterm-screen') : null; if (!s) return null; const r = s.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; },
     paste: (sid, text) => { const x = xtermFor(sid); const ta = x ? x.querySelector('.xterm-helper-textarea') : null; if (!ta) return false; ta.dispatchEvent(new KeyboardEvent('keydown', { key: 'v', code: 'KeyV', metaKey: true, bubbles: true, cancelable: true })); const dt = new DataTransfer(); dt.setData('text/plain', text); ta.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })); return true; },
     stubClipboard: (text) => { try { if (navigator.clipboard) { navigator.clipboard.readText = async () => text; navigator.clipboard.read = async () => []; navigator.clipboard.writeText = async () => undefined; navigator.clipboard.write = async () => undefined; } return true; } catch (e) { return false; } },
-    modal: (title) => { const m = modal(title); if (!m) return null; return { text: m.innerText || '', inputs: [...m.querySelectorAll('input, textarea')].map((i) => ({ value: i.value, readOnly: i.readOnly })), buttons: [...m.querySelectorAll('button')].map((b) => ({ text: (b.innerText || '').trim(), disabled: b.disabled, submit: b.type === 'submit', autofocus: b.autofocus === true })) }; },
+    modal: (title) => { const m = modal(title); if (!m) return null; return { text: m.innerText || '', marks: m.querySelectorAll('.sharing-glyph').length, inputs: [...m.querySelectorAll('input, textarea')].map((i) => ({ value: i.value, readOnly: i.readOnly })), buttons: [...m.querySelectorAll('button')].map((b) => ({ text: (b.innerText || '').trim(), disabled: b.disabled, submit: b.type === 'submit', autofocus: b.autofocus === true })) }; },
+    // PHASE 380: each drawn session row's agent mark, as markup, by its session id (the dock's or the strip's).
+    marks: () => { const out = {}; for (const el of document.querySelectorAll('[data-session-id]')) { const id = el.getAttribute('data-session-id'); const i = el.querySelector('.srow-agent, .stab-agent'); if (i && !(id in out)) out[id] = i.innerHTML; } return out; },
     press: (title, label) => { const b = button(modal(title), label); if (!b || b.disabled) return false; b.click(); return true; },
     // The sheet itself takes the focus, never one of its buttons: Return on a focused button is that button's own
     // click, which says nothing about whether the sheet has a default.
@@ -1590,6 +1980,9 @@ const KIT = String.raw`(() => {
     activateTab: (projectId) => { const seen = (x) => x && x.getBoundingClientRect().width > 0; const all = [...document.querySelectorAll('[data-project-id]')].filter((x) => x.getAttribute('data-project-id') === projectId); const tab = all.map((w) => w.querySelector('.ptab')).find(seen); if (tab) { tab.click(); return true; } const row = all.find(seen); if (!row) return false; (row.querySelector('button') || row).click(); return true; },
     badges: () => new Set([...document.querySelectorAll('[data-session-id^="share:"] .machine-badge')].map((b) => b.closest('[data-session-id]').getAttribute('data-session-id'))).size,
     sayInput: (sid) => { const x = xtermFor(sid); let a = x; for (let i = 0; a && i < 8; i += 1, a = a.parentElement) { const inp = a.querySelector('input:not(.xterm-helper-textarea), textarea:not(.xterm-helper-textarea)'); if (inp && inp.getBoundingClientRect().width > 0) { inp.focus(); return true; } } return false; },
+    // PHASE 380 (the integrator): a pane takes keys once its terminal's input is on (Read and write) and it has
+    // drawn a picture; a key typed before that is dropped by the pane's own gates, as at the parent.
+    takesKeys: (sid) => { const t = termOf(sid); if (!t || t.options.disableStdin !== false) return false; for (let y = 0; y < t.rows; y += 1) { const l = view(t, y); if (l && l.translateToString(true).trim() !== '') return true; } return false; },
     strip: (from) => { const txt = document.body.innerText || ''; for (const s of ['Read only. ' + from + ' has not let this Mac write.', 'Read and write.', from + ' is not answering.']) if (txt.includes(s)) return s; return null; }
   };
   return true;
@@ -1705,17 +2098,10 @@ function logFrom(sessionId, from) {
   const s = standinOf(sessionId);
   return s === null ? null : readLog(STANDIN_DIR, s.pid).filter((l) => l.t >= BigInt(from));
 }
-/** The key recorder's reads, from its own log (one log, one recorder in this run). */
-function recorderReads(from = 0n) {
-  let names = [];
-  try {
-    names = readdirSync(STANDIN_DIR).filter((n) => /^rec-\d+\.jsonl$/.test(n));
-  } catch {
-    return null;
-  }
-  if (names.length !== 1) return null;
+/** One key recorder log under the stand-ins' folder: its reads (`{ hex, t }`) since `from`. */
+function hexLogSince(name, from) {
   const out = [];
-  for (const line of readFileSync(join(STANDIN_DIR, names[0]), 'utf8').split('\n')) {
+  for (const line of readFileSync(join(STANDIN_DIR, name), 'utf8').split('\n')) {
     try {
       const o = JSON.parse(line);
       if (typeof o.hex === 'string' && typeof o.t === 'string' && BigInt(o.t) >= BigInt(from)) out.push(o);
@@ -1724,6 +2110,16 @@ function recorderReads(from = 0n) {
     }
   }
   return out;
+}
+/** The key recorder's reads, from its own log (one log, one recorder in this run). */
+function recorderReads(from = 0n) {
+  let names = [];
+  try {
+    names = readdirSync(STANDIN_DIR).filter((n) => /^rec-\d+\.jsonl$/.test(n));
+  } catch {
+    return null;
+  }
+  return names.length === 1 ? hexLogSince(names[0], from) : null;
 }
 const recorderHex = (from) => (recorderReads(from) ?? []).map((o) => o.hex).join('');
 const recorderReady = () => {
@@ -1745,6 +2141,8 @@ const tailscalePreflights = [];
 const dnsPreflights = [];
 const agentsHeld = [];
 const censusRead = [];
+/** How many launches named their socket (each copy's last), which is how many census readings RUN wants. */
+let namedLaunches = 0;
 let resolvedOk = false;
 let hiddenUnresolved = false;
 let agentsRefused = false;
@@ -1773,8 +2171,83 @@ function shadowCopiesOf(dirs, names) {
   return { ok: copies.length === 0 && unreadableDirs.length === 0, copies, unreadable: unreadableDirs };
 }
 
+// ---------------------------------------------------------------------------
+// PHASE 380: the registry, the overlay and the installs fence, each read
+// through the pinned tsx and a checkout's OWN modules, before anything starts
+// ---------------------------------------------------------------------------
+
+/** Every compiled launchable row, registry order: `{ ids, rows: [{ id, binaries, argv0, probe }] }`, or null. */
+function readRegistry(checkout) {
+  const script = [
+    "import { AGENT_REGISTRY, LAUNCHABLE_AGENT_IDS } from './src/main/agents/registry.ts';",
+    'const ids = [...LAUNCHABLE_AGENT_IDS];',
+    'const rows = ids.map((id) => AGENT_REGISTRY.find((e) => e.id === id)).filter((e) => e !== undefined).map((e) => ({ id: e.id, binaries: [...e.binaries], argv0: e.launch?.argv?.[0] ?? null, probe: e.versionProbe }));',
+    'process.stdout.write(JSON.stringify({ ids, rows }));',
+    ''
+  ].join('\n');
+  const r = run(process.execPath, [tsxCli(), '--tsconfig', 'tsconfig.node.json', '-'], { cwd: checkout, input: script, timeout: 120_000, env: { ...process.env, HOME: OWNER.home, PATH: APP_PATH } });
+  try {
+    return JSON.parse(r.stdout);
+  } catch {
+    return null;
+  }
+}
+/** The run's overlay, written as a profile's `gmux/config/agents.json` (where build/hidden-agents.mjs writes one). */
+function writeAgentOverlay(profile) {
+  const dir = join(profile, 'gmux', 'config');
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  writeFileSync(join(dir, 'agents.json'), `${J(agentOverlay(OVERLAID_IDS), null, 1)}\n`, 'utf8');
+}
+/**
+ * THE INSTALLS READ (probe:p346's, with this run's overlay), through the pinned tsx and the checkout's OWN overlay
+ * merge, `expandDirs` and resolver: for every compiled launchable row as the app merges it, the walk a create makes
+ * (the login shell's PATH, the app's own, Tortie's install folders and the system baseline, then the row's own
+ * folders and the install folders again) and every copy of every candidate name along it. The rows' `$VAR`
+ * folders expand against an EMPTY environment, because the app is given none of those variables. Runs nothing.
+ */
+function readInstalls(checkout) {
+  const script = [
+    "import { parseAgentOverlay, mergeAgentOverlay } from './src/main/config/overlay.ts';",
+    "import { AGENT_REGISTRY, LAUNCHABLE_AGENT_IDS } from './src/main/agents/registry.ts';",
+    "import { expandDirs } from './src/main/agents/detection.ts';",
+    "import { extraBinDirsFor, mergePathDirs, resolveBinaryAllAgainst, SYSTEM_PATH_DIRS } from './src/main/tmux/resolve.ts';",
+    `const home = ${J(OWNER.home)};`,
+    `const userPath = mergePathDirs(${J(LOGIN_PATH)}.split(':'), ${J(APP_PATH)}.split(':'), extraBinDirsFor(home), SYSTEM_PATH_DIRS);`,
+    `const parsed = parseAgentOverlay(${J(J(agentOverlay(OVERLAID_IDS)))});`,
+    'const merged = mergeAgentOverlay(parsed.rows, AGENT_REGISTRY);',
+    'const rows = [];',
+    'for (const id of LAUNCHABLE_AGENT_IDS) {',
+    '  const e = merged.agents.find((a) => a.id === id);',
+    '  if (e === undefined) continue;',
+    '  const extras = [...expandDirs(e.extraProbeDirs, {}, home), ...extraBinDirsFor(home)];',
+    '  const copies = {};',
+    '  for (const b of e.binaries) copies[b] = resolveBinaryAllAgainst(b, userPath, extras);',
+    "  rows.push({ id, binaries: [...e.binaries], argv0: e.launch?.argv?.[0] ?? null, copies });",
+    '}',
+    'process.stdout.write(JSON.stringify({ parseProblems: parsed.problems.length, mergeProblems: merged.problems.length, rows }));',
+    ''
+  ].join('\n');
+  const r = run(process.execPath, [tsxCli(), '--tsconfig', 'tsconfig.node.json', '-'], { cwd: checkout, input: script, timeout: 120_000, env: { ...process.env, HOME: OWNER.home, PATH: APP_PATH } });
+  try {
+    return JSON.parse(r.stdout);
+  } catch {
+    return null;
+  }
+}
+/** `agents:list`'s answer: every stand-in that resolved did so on this run's bin, by its run name. `{ ok, said }`. */
+let underRunAll = true;
+function underBin(list) {
+  if (!Array.isArray(list)) return { ok: false, said: 'agents:list answered no list' };
+  const off = list.filter((a) => STAND_IN_IDS.includes(a?.id) && a.binPath !== null && a.binPath !== undefined && a.binPath !== join(BIN, P318_AGENTS.includes(a.id) ? a.id : agentBinOf(a.id)));
+  return off.length === 0 ? { ok: true, said: `every stand-in that resolved is on ${BIN}, by its run name` } : { ok: false, said: `resolved elsewhere: ${off.map((a) => `${String(a.id)} at ${String(a.binPath)}`).join(', ')}` };
+}
+/** How many of the launchable rows `agents:list` shows installed on this run's bin. */
+const installedOnBin = (list) => (Array.isArray(list) ? list.filter((a) => STAND_IN_IDS.includes(a?.id) && a.installed === true && a.binPath === join(BIN, P318_AGENTS.includes(a.id) ? a.id : agentBinOf(a.id))).length : 0);
+const installsRead = [];
+
 /** One launch of one copy through the helper, after the preflights, the shadow refusal and the hidden agents. */
 async function launch(copy, label, checkout, body, { namesSocket = false, cold = false } = {}) {
+  if (namesSocket) namedLaunches += 1;
   const pre = preflightStandin(copy.ts, copy.ts.binPath);
   tailscalePreflights.push(pre.ok);
   if (!pre.ok) throw new Error(`the Tailscale preflight refused the launch: ${pre.problems.join('; ')}`);
@@ -1789,7 +2262,7 @@ async function launch(copy, label, checkout, body, { namesSocket = false, cold =
       text = '';
     }
     const scan = absoluteScanDirsOf(text);
-    const s = scan === null ? { ok: false, copies: [], unreadable: ['(extraBinDirsFor not found in the checkout)'] } : shadowCopiesOf([...scan, ...SYSTEM_DIRS], STAND_IN_IDS);
+    const s = scan === null ? { ok: false, copies: [], unreadable: ['(extraBinDirsFor not found in the checkout)'] } : shadowCopiesOf([...scan, ...SYSTEM_DIRS], STANDIN_BINS);
     if (!s.ok) {
       agentsRefused = true;
       throw new Error(`a copy of a stand-in's name sits where the app's scan looks (${J(s)})`);
@@ -1801,7 +2274,9 @@ async function launch(copy, label, checkout, body, { namesSocket = false, cold =
     agentsRefused = true;
     throw new Error(`the hidden agents' precheck refused the launch: ${hiddenPre.said}`);
   }
-  writeHiddenAgents(copy.profile, HIDDEN_PREFIX, HIDDEN_IDS);
+  // PHASE 380: the profile's agents.json renames every row but Claude Code and Codex to the run's own name (no row
+  // is hidden; `writeHiddenAgents` over an empty list would write over this file).
+  writeAgentOverlay(copy.profile);
   const env = withoutDevRenderer({
     ...INHERITED,
     HOME: copy.home,
@@ -1821,7 +2296,7 @@ async function launch(copy, label, checkout, body, { namesSocket = false, cold =
     [NAME_SERVERS_VAR]: copy.dns.servers,
     P378_PASTE_TEXT: PASTE_TEXT,
     P378_PS_CONTROL: PS_CONTROL,
-    ...(copy.role === 'joiner' ? { GMUX_HARNESS_SHARE_DIAL: `127.0.0.1:${String(joinerRelay.port)}`, NODE_OPTIONS: `--require ${PRELOAD}` } : {}),
+    ...(copy.joins ? { GMUX_HARNESS_SHARE_DIAL: `127.0.0.1:${String(copy.relay.port)}`, NODE_OPTIONS: `--require ${PRELOAD}` } : {}),
     ...(cold ? { P378_COLD_LINK_FILE: COLD_LINK } : {})
   });
   const started = Date.now();
@@ -1842,7 +2317,7 @@ async function launch(copy, label, checkout, body, { namesSocket = false, cold =
         shims.add(handle.pid);
         const k = { copy, label, handle, cdp: null, main: null, appPid: 0 };
         try {
-          const ready = copy.role === 'joiner' ? "window.gmux !== undefined && window.gmux.sharing !== undefined && typeof window.__gmuxP95 === 'object'" : "window.gmux !== undefined && window.gmux.pocket !== undefined && typeof window.__p293 === 'object' && typeof window.__gmuxP95 === 'object'";
+          const ready = copy.joins ? "window.gmux !== undefined && window.gmux.sharing !== undefined && typeof window.__gmuxP95 === 'object'" : "window.gmux !== undefined && window.gmux.pocket !== undefined && typeof window.__p293 === 'object' && typeof window.__gmuxP95 === 'object'";
           k.cdp = await attachRenderer(copy, ready);
           k.appPid = handle.appPid();
           if (k.appPid > 0) apps.add(k.appPid);
@@ -1851,11 +2326,14 @@ async function launch(copy, label, checkout, body, { namesSocket = false, cold =
           const list = JSON.parse(await cdpEval(k.cdp, AGENTS_LIST_EXPR, 120_000));
           const held = hiddenAgentsScanVerdict(list, HIDDEN_IDS);
           const only = standInsOnlyVerdict(list, { standIns: STAND_IN_IDS, under: RUN });
-          (report.readings.agentScans ??= []).push({ label, held: held.said, only: only.said });
-          agentsHeld.push(held.ok && only.ok);
-          if (!held.ok || !only.ok) {
+          // PHASE 380: every stand-in that resolved did so on this run's own bin, by its run name.
+          const where = underBin(list);
+          (report.readings.agentScans ??= []).push({ label, held: held.said, only: only.said, underBin: where.said });
+          agentsHeld.push(held.ok && only.ok && where.ok);
+          if (!where.ok) underRunAll = false;
+          if (!held.ok || !only.ok || !where.ok) {
             agentsRefused = true;
-            throw new Error(`agents:list says an agent other than the stand-ins resolved: ${held.said}; ${only.said}`);
+            throw new Error(`agents:list says an agent other than the stand-ins resolved: ${held.said}; ${only.said}; ${where.said}`);
           }
           tmuxBins.delete(copy.role);
           return await body(k);
@@ -2034,33 +2512,168 @@ async function phoneAnswers(ids) {
 
 const ids = {};
 let folder = null;
-async function agentSession(k, name, cwd) {
-  const got = await rev(k, `window.gmux.sessions.create(${J({ name, projectPath: P1 === cwd || cwd.startsWith(`${P1}/`) ? P1 : P2, cwd, agent: 'claude' })}).then((s) => s.id)`);
+async function agentSession(k, name, cwd, agent = 'claude') {
+  const got = await rev(k, `window.gmux.sessions.create(${J({ name, projectPath: P1 === cwd || cwd.startsWith(`${P1}/`) ? P1 : P2, cwd, agent })}).then((s) => s.id)`);
   if (!got.ok || typeof got.value !== 'string') throw new Error(`${name} was not created: ${J(got)}`);
   return got.value;
 }
+/**
+ * PHASE 380: the world's every session by name: its agent and its folder. `world` is what JN, RD and LV are graded
+ * against, written once, at PA, from what was made.
+ */
+const world = {};
+/** The world's ids whose status is a key recorder's or Codex's stand-in's, idle or running at rest (as `rec` is). */
+const loose = new Set();
+/** A renamed agent's key recorder log, read from its own file (one per agent and folder): its reads since `from`, or null. */
+function agentReads(id, tag, from = 0n) {
+  let names = [];
+  try {
+    names = readdirSync(STANDIN_DIR).filter((n) => n.startsWith(`agent-${id}-${tag}-`) && /-\d+\.jsonl$/.test(n));
+  } catch {
+    return null;
+  }
+  return names.length === 1 ? hexLogSince(names[0], from) : null;
+}
+const agentReady = (id, tag) => {
+  try {
+    const names = readdirSync(STANDIN_DIR).filter((n) => n.startsWith(`agent-${id}-${tag}-`) && /-\d+\.jsonl$/.test(n));
+    return names.length === 1 && readFileSync(join(STANDIN_DIR, names[0]), 'utf8').includes('"ready":true');
+  } catch {
+    return false;
+  }
+};
 /**
  * Every session of the world listed and IDLE over two reads 1.5 s apart (as
  * probe:p377's), so an answer read at one build is not read at the other while
  * a pane is still printing; the key recorder, which no agent's own reader
  * speaks for, need only read the same status twice.
  */
-async function settled(k, list, ms = 90_000) {
+async function settled(k, list, ms = 90_000, like = null) {
   let last = null;
   const started = Date.now();
   while (Date.now() - started < ms) {
     const rows = (await sessions(k)).filter((s) => list.includes(s.id));
     const now = list.map((id) => rows.find((s) => s.id === id)?.status ?? 'missing');
-    const idle = list.every((id, i) => (id === ids.rec ? ['idle', 'running'].includes(now[i]) : now[i] === 'idle'));
+    // PHASE 380: a session whose rest is idle or running (a key recorder's, Codex's stand-in's) must, when `like` is
+    // given, read what it read at the point compared with, so an answer is never compared across a status it moved.
+    const idle = list.every((id, i) => (id === ids.rec || loose.has(id) ? ['idle', 'running'].includes(now[i]) && (like === null || like[id] === undefined || like[id] === now[i]) : now[i] === 'idle'));
     if (idle && last !== null && J(now) === J(last)) return true;
     last = idle ? now : null;
     await sleep(1_500);
   }
   return false;
 }
+/** Each world session's status now, by id (Phase 380: what a later point's settle is held to). */
+async function statusesOf(k) {
+  const rows = await sessions(k);
+  return Object.fromEntries(Object.values(ids).map((id) => [id, rows.find((s) => s.id === id)?.status ?? 'missing']));
+}
+let paStatuses = null;
+let h0Statuses = null;
 async function phonePoint(k, at) {
-  if (!(await settled(k, Object.values(ids)))) return null;
+  if (!(await settled(k, Object.values(ids), 90_000, h0Statuses))) return null;
   return { at, reads: await phoneReads(ids) };
+}
+
+// ---------------------------------------------------------------------------
+// PHASE 380: what a joining Mac lists, read three ways
+// ---------------------------------------------------------------------------
+
+/** The world as the graders read it: each name's agent and folder, nothing else. */
+const worldReading = () => Object.fromEntries(Object.entries(world).map(([n, w]) => [n, { agent: w.agent, folder: w.folder }]));
+/** The owner's session id of a world name, or null. */
+const ownerIdOf = (name) => {
+  const key = Object.entries(NAMES).find(([, n]) => n === name)?.[0] ?? world[name]?.key;
+  return key === undefined ? null : ids[key] ?? null;
+};
+/** The 0.121.0 Mac's device on his list, and which of its launches is its last (the one that names its socket). */
+let joiner0Device = null;
+let e0 = null;
+const joiner0Last = PARENTS_ONLY ? 'E0' : on('DG') ? 'DG' : on('E1') ? 'E1' : 'E0';
+/**
+ * A joining Mac's shared rows: which project and sessions are shared from its own app state, and each row's agent
+ * from its own `sessions.list()` (the app state names no agent): `{ projectId, rows: [{ id, name, agent }] }`, or null.
+ */
+async function sharedRowsOf(j) {
+  const st = await value(j, 'window.__gmuxP95.state()');
+  const listed = await sessions(j);
+  const agentOf = (id) => listed.find((s) => s.id === id)?.agent ?? null;
+  const shared = st.projects.filter((p) => String(p.machineId ?? '').startsWith('share:'));
+  const rows = st.sessions.filter((s) => String(s.machineId ?? '').startsWith('share:')).map((s) => ({ id: s.id, name: s.name, agent: agentOf(s.id) }));
+  return shared.length >= 1 ? { projectId: shared[0].id, rows } : null;
+}
+/**
+ * The rows of the newest `/v1/sessions` answer his door sent a joining Mac, read by its preload from the answer's
+ * own bytes: `[{ name, agent }]` (`agent` null when the row carries none), or null when none was recorded.
+ */
+async function doorRowsOf(j) {
+  const text = await mev(j, 'JSON.stringify(globalThis.__p378j ? globalThis.__p378j.bodies.filter((b) => b.status === 200).slice(-1) : null)').catch(() => 'null');
+  const last = JSON.parse(text)?.[0] ?? null;
+  const rows = last === null ? null : parsedOrNull(last.text)?.rows;
+  return Array.isArray(rows) ? rows.map((r) => ({ name: r?.name ?? null, agent: Object.prototype.hasOwnProperty.call(r ?? {}, 'agent') ? r.agent : null })) : null;
+}
+/**
+ * One launch of the 0.121.0 Mac (JOINER0) at `checkout`, while the owner runs: with `link`, the link arrives warm
+ * through its inspector and Join is pressed; with none, it is its join of before, listed again. Answers
+ * `{ joined, names, agents, doorRows }`; a part it could not read is null.
+ */
+async function joiner0Launch(label, checkout, { link = null, namesSocket = false, want = 2 } = {}) {
+  let out = { joined: false, names: null, agents: null, doorRows: null };
+  await launch(
+    JOINER0,
+    label,
+    checkout,
+    async (j) => {
+      if (link !== null) {
+        const joinTitle = 'Join a Shared Project';
+        await mev(j, `(() => { const { app } = ${LOAD}('electron'); const ev = { defaultPrevented: false, preventDefault() { ev.defaultPrevented = true; } }; app.emit('open-url', ev, ${J(link)}); return ev.defaultPrevented; })()`);
+        const sheet = await waitFor(async () => kv(j, `modal(${J(joinTitle)})`).catch(() => null), 30_000, 300);
+        if (sheet === null) throw new Error(`${label}: the join sheet never drew`);
+        await sleep(800);
+        if ((await kv(j, `press(${J(joinTitle)}, 'Join')`)) !== true) throw new Error(`${label}: the Join button could not be pressed`);
+      }
+      const listed = await waitFor(async () => {
+        const s = await sharedRowsOf(j).catch(() => null);
+        return s !== null && s.rows.length >= want ? s : null;
+      }, 120_000, 500);
+      await sleep(2_000);
+      const s = listed === null ? null : await sharedRowsOf(j).catch(() => null);
+      out = {
+        joined: s !== null,
+        names: s === null ? null : s.rows.map((r) => r.name).sort(),
+        agents: s === null ? null : Object.fromEntries(s.rows.map((r) => [r.name, r.agent])),
+        doorRows: await doorRowsOf(j)
+      };
+    },
+    { namesSocket }
+  );
+  return out;
+}
+/** The owner's Settings window on Shared Projects: `{ read, topLines, rows: { <device>: { row, mark } } }`. */
+async function settingsShared(k, devices) {
+  const targets = async () => {
+    const port = Number(readFileSync(join(k.copy.profile, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim());
+    return (await fetch(`http://127.0.0.1:${String(port)}/json/list`)).json();
+  };
+  await rev(k, "window.gmux.openSettings('shared-projects')");
+  const t = await waitFor(async () => (await targets().catch(() => [])).find((x) => x.type === 'page' && /\/renderer\/settings\/index\.html/.test(String(x.url)) && typeof x.webSocketDebuggerUrl === 'string') ?? null, 30_000, 300);
+  if (t === null) return { read: false };
+  const s = await wsConnect(t.webSocketDebuggerUrl);
+  try {
+    await s.call('Runtime.enable');
+    await cdpEval(s, "(() => { location.hash = 'shared-projects'; return true; })()");
+    const expr = `(() => { const sec = document.querySelector('section[data-settings-section=shared-projects]'); if (!sec) return null; const rows = {}; for (const d of ${J(devices)}) { const r = sec.querySelector('[data-shared-device="' + d + '"]'); const m = r ? r.querySelector('.set-shared-claude') : null; rows[d] = { row: r !== null, mark: m !== null && m.getAttribute('title') === 'Claude Code sessions only' && m.querySelector('.sharing-glyph') !== null }; } return JSON.stringify({ topLines: sec.querySelectorAll(':scope > p.sharing-glyph-line, :scope > p.set-shared-glyph').length, rows }); })()`;
+    const got = await waitFor(async () => {
+      const v = await cdpEval(s, expr, 10_000).catch(() => null);
+      const o = v === null ? null : JSON.parse(v);
+      return o !== null && devices.every((d) => o.rows[d]?.row === true) ? o : null;
+    }, 20_000, 400);
+    return got === null ? { read: false } : { read: true, ...got };
+  } finally {
+    s.close();
+    // Closed again in main, so nothing after this reads or types into a window over the main one.
+    await mev(k, `(() => { const { BrowserWindow } = ${LOAD}('electron'); const win = BrowserWindow.getAllWindows().find((x) => String(x.webContents.getURL()).includes('/renderer/settings/')); if (!win) return false; win.close(); return true; })()`).catch(() => false);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -2079,13 +2692,35 @@ let joinedLabel = null;
 let sharedIds = null;
 let sharedProjectId = null;
 const sec = { store: { beforeJoin: null, afterJoin: null }, confirmCalls: 0, joinerStore: null, ipc: { owner: null, joiner: null }, ps: null };
+// Phase 380's DG: the every-agent Mac (this file's node client) and link HEAD leaves for 0.121.0 to open.
+let dgClient = null;
+let dgDevice = null;
+let dgOpenEnd = null;
+let dgHead = null;
 let standinsEnded = { ended: [], left: [] };
 
 try {
   rmSync(RUN, { recursive: true, force: true });
   mkdirSync(RUN, { recursive: true });
-  for (const dir of [OWNER.home, JOINER.home, OWNER.profile, JOINER.profile, P1, P2, REC_DIR, BIN, NODE_BIN, STANDIN_DIR]) mkdirSync(dir, { recursive: true });
+  for (const dir of [...COPIES.flatMap((c) => [c.home, c.profile]), P1, P2, REC_DIR, BIN, NODE_BIN, STANDIN_DIR]) mkdirSync(dir, { recursive: true });
   symlinkSync(process.execPath, join(NODE_BIN, 'node'));
+  // PHASE 380: the checkout's own launchable rows, through the pinned tsx, and the run's names for them.
+  REG = readRegistry(ROOT);
+  if (REG === null || !Array.isArray(REG.ids) || !Array.isArray(REG.rows)) throw new Error('the registry could not be read through the pinned tsx: nothing is launched');
+  if (J([...REG.ids].sort()) !== J([...PROBED_AGENT_IDS].sort()) || !P318_AGENTS.every((id) => REG.ids.includes(id))) {
+    agentsRefused = true;
+    throw new Error(`the registry's launchable rows ${J(REG.ids)} are not build/hidden-agents.mjs's probed rows ${J(PROBED_AGENT_IDS)}: a row this run does not stand in for could run. Nothing is launched`);
+  }
+  STAND_IN_IDS = Object.freeze([...REG.ids]);
+  OVERLAID_IDS = Object.freeze(REG.ids.filter((id) => !P318_AGENTS.includes(id)));
+  REAL_NAMES = Object.freeze([...new Set(REG.rows.filter((r) => OVERLAID_IDS.includes(r.id)).flatMap((r) => r.binaries))]);
+  STANDIN_BINS = Object.freeze([...P318_AGENTS, ...OVERLAID_IDS.map(agentBinOf)]);
+  report.printed.registry = { ids: REG.ids, overlaid: OVERLAID_IDS };
+  for (const id of OVERLAID_IDS) {
+    const row = REG.rows.find((r) => r.id === id);
+    writeFileSync(join(BIN, agentBinOf(id)), agentWrapperText({ id, probe: row?.probe ?? null, node: process.execPath, recorder: join(ROOT, 'build', 'p337', 'key-recorder.mjs'), standinDir: STANDIN_DIR, p1: P1, p2: P2 }), 'utf8');
+    chmodSync(join(BIN, agentBinOf(id)), 0o755);
+  }
   writeFileSync(join(P1, 'README.md'), '# Phase 378, folder one\n');
   writeFileSync(join(P2, 'README.md'), '# Phase 378, folder two\n');
   writeFileSync(PRELOAD, PRELOAD_TEXT, { mode: 0o600 });
@@ -2122,7 +2757,7 @@ try {
     'utf8'
   );
   chmodSync(join(BIN, 'claude'), 0o755);
-  for (const copy of [OWNER, JOINER]) {
+  for (const copy of COPIES) {
     const profileLines = `export PATH="${LOGIN_PATH}"\nexport HISTFILE=/dev/null\nPS1='p378 $ '\n`;
     for (const f of ['.profile', '.zprofile', '.zshrc', '.bashrc']) writeFileSync(join(copy.home, f), profileLines, 'utf8');
     writeFileSync(join(copy.home, '.hushlogin'), '');
@@ -2134,25 +2769,45 @@ try {
       for (const name of Object.keys(INHERITED)) delete env[name];
       return (String(run('/bin/sh', ['-lc', `command -v ${bare} || true`], { env }).stdout ?? '').trim().split('\n').pop() ?? '');
     };
-    const resolved = { owner: askShell(OWNER, 'claude'), joiner: askShell(JOINER, 'claude'), codex: askShell(OWNER, 'codex') };
-    const hidden = Object.fromEntries(HIDDEN_BINS.map((b) => [b, askShell(OWNER, b)]));
+    const resolved = { owner: askShell(OWNER, 'claude'), joiner: askShell(JOINER, 'claude'), joiner0: askShell(JOINER0, 'claude'), codex: askShell(OWNER, 'codex') };
+    // PHASE 380: each renamed row's run name resolves to its wrapper, and none of its real names resolves at all.
+    const renamed = Object.fromEntries(OVERLAID_IDS.map((id) => [agentBinOf(id), askShell(OWNER, agentBinOf(id))]));
+    const hidden = Object.fromEntries(REAL_NAMES.map((b) => [b, askShell(OWNER, b)]));
     const runner = readFileSync(p318.runner, 'utf8');
-    resolvedOk = resolved.owner === join(BIN, 'claude') && resolved.joiner === join(BIN, 'claude') && resolved.codex === join(BIN, 'codex') && runner.includes(STANDIN_PATH);
+    resolvedOk = resolved.owner === join(BIN, 'claude') && resolved.joiner === join(BIN, 'claude') && resolved.joiner0 === join(BIN, 'claude') && resolved.codex === join(BIN, 'codex') && runner.includes(STANDIN_PATH) && Object.entries(renamed).every(([b, at]) => at === join(BIN, b));
     hiddenUnresolved = Object.values(hidden).every((where) => where === '');
+    resolved.renamed = renamed;
     report.readings.resolves = { resolved, hidden };
     if (!resolvedOk || !hiddenUnresolved) {
       agentsRefused = true;
       throw new Error(`the scratch login shells resolve ${J(resolved)} and the hidden ${J(hidden)}: nothing is launched`);
     }
   }
+  // PHASE 380, THE INSTALLS FENCE: every candidate name of every launchable row, along the walk each checkout's create
+  // makes, with this run's overlay merged by that checkout's own parser. A real program a create or the scan could
+  // reach REFUSES the run before anything starts.
+  for (const checkout of [ROOT, resolve(PARENT), ...(NEEDS_380 ? [resolve(PARENT380)] : [])]) {
+    const read = readInstalls(checkout);
+    const v = installsVerdict(read, { run: RUN, bin: BIN, ids: STAND_IN_IDS });
+    installsRead.push(v.ok);
+    (report.readings.installs ??= []).push({ checkout, ok: v.ok, said: v.said });
+    if (!v.ok) {
+      agentsRefused = true;
+      throw new Error(`the installs fence refused ${checkout}: ${v.said}. Nothing is launched`);
+    }
+    say(`installs (${checkout === ROOT ? 'HEAD' : checkout}): ${v.said}`);
+  }
   OWNER.ts = makeStandin({ dir: join(RUN, 'ts-owner'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${OWNER_NAME}.`, servedPorts: [8443] } });
   JOINER.ts = makeStandin({ dir: join(RUN, 'ts-joiner'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINER_NAME}.` } });
+  JOINER0.ts = makeStandin({ dir: join(RUN, 'ts-joiner0'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINER0_NAME}.` } });
   OWNER.dns = await makeDnsStandin({ name: OWNER_NAME, mode: 'record' });
   JOINER.dns = await makeDnsStandin({ name: JOINER_NAME, mode: 'record' });
+  JOINER0.dns = await makeDnsStandin({ name: JOINER0_NAME, mode: 'record' });
   await joinerRelay.listen();
   await secondRelay.listen();
+  await joiner0Relay.listen();
   watch = watchForRealTailscale({ roots: () => [...shims, ...apps].filter((p) => p > 0), everyMs: 1_000 });
-  say(`measuring ${ROOT} beside the parent ${resolve(PARENT)}; sockets ${OWNER.socket} and ${JOINER.socket}; load ${load()}`);
+  say(`measuring ${ROOT} beside the parent ${resolve(PARENT)}${NEEDS_380 ? ` and 0.121.0 ${resolve(PARENT380)}` : ''}; sockets ${COPIES.map((c) => c.socket).join(', ')}; load ${load()}`);
 
   // ======================================================================
   // PA: the parent as owner.
@@ -2167,17 +2822,56 @@ try {
     A = await pairPhone(k, LABEL_PHONE);
     if (!A.ok) throw new Error(`the phone did not pair with the parent: ${A.why}`);
     for (const p of [P1, P2]) await rev(k, `window.__p293.addProject(${J(p)})`);
+    // PHASE 380: the renamed rows are configured rows, so a person confirms each once before it may launch
+    // (refusal 8): pressed here through the window's own `config:confirm`, in the scratch profile, over the hash and
+    // lines main drew for each, and the scan asked again so every launchable row resolves on the run's bin.
+    {
+      const rows = await rev(k, 'window.gmux.config.rows()');
+      if (!rows.ok) throw new Error(`config:rows refused: ${rows.error}`);
+      for (const id of OVERLAID_IDS) {
+        const row = (rows.value?.rows ?? []).find((r) => r.id === id);
+        if (row === undefined) throw new Error(`the overlay's ${id} row is not in config:rows (${J((rows.value?.errors ?? []).filter((e) => e.id === id))})`);
+        if (row.state === 'confirmed') continue;
+        const c = await rev(k, `window.gmux.config.confirm(${J({ id, hashRead: row.hash, linesRead: row.lines })})`);
+        if (!c.ok || c.value?.state !== 'confirmed') throw new Error(`${id} was not confirmed: ${J(c.value?.state ?? c.error)}`);
+      }
+      await rev(k, 'window.gmux.agentsRescan()');
+      const list = JSON.parse(await cdpEval(k.cdp, AGENTS_LIST_EXPR, 120_000));
+      const where = underBin(list);
+      const installed = installedOnBin(list);
+      report.printed.paScan = { installed, of: STAND_IN_IDS.length, where: where.said };
+      agentsHeld.push(where.ok && installed === STAND_IN_IDS.length);
+      if (!where.ok || installed !== STAND_IN_IDS.length) throw new Error(`after the confirmations ${String(installed)} of ${String(STAND_IN_IDS.length)} rows resolved on the run's bin (${where.said})`);
+    }
     ids.std = await agentSession(k, NAMES.std, P1);
     ids.rec = await agentSession(k, NAMES.rec, REC_DIR);
     ids.two = await agentSession(k, NAMES.two, P2);
     const shell = await rev(k, `window.__p293.createSession(${J({ path: P1, name: NAMES.shell })})`);
     if (!shell.ok || typeof shell.value !== 'string') throw new Error(`the shell was not created: ${J(shell)}`);
     ids.shell = shell.value;
+    Object.assign(world, { [NAMES.std]: { agent: 'claude', folder: 'p1' }, [NAMES.rec]: { agent: 'claude', folder: 'p1' }, [NAMES.shell]: { agent: 'shell', folder: 'p1' }, [NAMES.two]: { agent: 'claude', folder: 'p2' } });
+    // PHASE 380: one session of every other launchable row in P1 (Codex as p318's stand-in, the rest renamed key
+    // recorders), and a Codex and a Gemini in P2.
+    for (const [id, folderTag] of [...STAND_IN_IDS.filter((x) => x !== 'claude').map((x) => [x, 'p1']), ['codex', 'p2'], ['gemini', 'p2']]) {
+      const name = agentSessionName(id, folderTag);
+      const key = agentKey(id, folderTag);
+      ids[key] = await agentSession(k, name, folderTag === 'p1' ? P1 : P2, id);
+      world[name] = { agent: id, folder: folderTag, key };
+      loose.add(ids[key]);
+    }
     const hellosRead = {
       std: (await waitFor(() => standinOf(ids.std), 60_000, 250)) !== null,
       two: (await waitFor(() => standinOf(ids.two), 60_000, 250)) !== null,
       rec: (await waitFor(() => (recorderReady() ? true : null), 60_000, 250)) === true
     };
+    // PHASE 380: every added session said its hello (Codex) or its ready line (a recorder), or the world is not whole.
+    let addedReady = true;
+    for (const [name, w] of Object.entries(world)) {
+      if (w.key === undefined) continue;
+      const ok = P318_AGENTS.includes(w.agent) ? (await waitFor(() => standinOf(ids[w.key]), 60_000, 250)) !== null : (await waitFor(() => (agentReady(w.agent, w.folder) ? true : null), 60_000, 250)) === true;
+      if (!ok) addedReady = false;
+      (report.printed.hellos ??= {})[name] = ok;
+    }
     folder = (await sessions(k)).find((s) => s.id === ids.std)?.projectPath ?? null;
     report.printed.world = { ...ids, folder };
     if (!(await settled(k, Object.values(ids)))) throw new Error('the sessions never settled');
@@ -2185,12 +2879,60 @@ try {
     // a P378_PARENT_CHECKOUT that is HEAD reads UNREADABLE here and at H0 rather than HEAD equal to itself.
     const bridge = await rev(k, 'window.gmux !== undefined && window.gmux.sharing !== undefined');
     paBridge = bridge.ok && typeof bridge.value === 'boolean' ? bridge.value : null;
+    paStatuses = await statusesOf(k);
     paReading = await phoneAnswers(ids);
-    arm('PA', { paired: A.ok, ids: { ...ids }, hellos: hellosRead, sharingBridge: paBridge, ...paReading });
+    arm('PA', { paired: A.ok, ids: { ...ids }, hellos: hellosRead, addedReady, sharingBridge: paBridge, ...paReading });
   });
 
   // ======================================================================
+  // PHASE 380, E0: the OWNER at 0.121.0 on the same profile shares P1, and
+  // the 0.121.0 Mac joins while it runs.
+  // ======================================================================
+  if (on('E0')) {
+    await armSafely('E0', async () => {
+      await launch(OWNER, 'p380-parent-e0', resolve(PARENT380), async (k) => {
+        const before = await waitStatus(k, (s) => s.confirmState === 'confirmed' && s.state === 'listening', 90_000);
+        const team = await rev(k, "window.gmux !== undefined && window.gmux.sharing !== undefined && typeof window.gmux.sharing.team === 'function'");
+        if (!(await settled(k, Object.values(ids)))) throw new Error('the sessions never settled at 0.121.0');
+        const recordBefore = recordSha();
+        const made = await sharing(k, 'proposeShare', folder);
+        const draft = made.ok ? made.value : null;
+        const res = draft === null || draft.refusal ? { ok: false } : await sharing(k, 'confirmShare', { draft: draft.draft, linesRead: [...(draft.details ?? []), draft.line], hashRead: draft.hash });
+        const l = res.ok && typeof res.value?.link === 'string' ? joinLinkOf(res.value.link) : null;
+        const st0 = await sharing(k, 'status');
+        const invite = (st0.value?.invites ?? [])[0] ?? null;
+        if (l === null || !l.ok) throw new Error(`0.121.0 made no link (${J(draft?.refusal ?? res.error ?? null)})`);
+        const joined = await joiner0Launch('p380-parent-joiner0-e0', resolve(PARENT380), { link: res.value.link, namesSocket: joiner0Last === 'E0' });
+        // Not graded at 0.121.0's own door (no row names an agent there): printed, so a reader sees the preload's tap work.
+        report.printed.e0DoorRows = joined.doorRows;
+        await sleep(1_000);
+        const after = await status(k);
+        const st1 = await sharing(k, 'status');
+        joiner0Device = (st1.value?.macs ?? [])[0]?.device ?? null;
+        // The lines carry the joining copy's label, which may be a computer's name, so a line is kept as its sha256
+        // (WHAT IT NEVER PRINTS): E1 holds HEAD's to these, one for one, and needs no line's words.
+        e0 = after === null ? null : { hash: after.confirmHash, lines: linesDigest(after.confirmLines) };
+        const notListed = Object.entries(world).filter(([n, w]) => !(w.folder === 'p1' && w.agent === 'claude')).map(([n]) => n);
+        arm('E0', {
+          parentIsParent: team.ok && team.value === true && typeof draft?.line === 'string' && !draft.line.includes(' read your agent sessions of '),
+          before: before.status === null ? null : { confirmState: before.status.confirmState, state: before.status.state, hash: before.status.confirmHash },
+          line: draft?.line ?? null,
+          expectLine: invite === null ? null : shareLineOf(PROJECT_NAME, folder, invite.end),
+          joined: joined.joined,
+          names: joined.names,
+          agents: joined.agents,
+          notListed,
+          after: after === null ? null : { confirmState: after.confirmState, state: after.state, hash: after.confirmHash },
+          recordMoved: recordBefore !== null && recordBefore !== recordSha()
+        });
+      }, { namesSocket: PARENTS_ONLY });
+    });
+  }
+  if (PARENTS_ONLY) throw new Error('P380_PARENTS_ONLY=1: a development run of PA and E0 alone; HEAD was not launched, so every arm after E0 is UNREADABLE');
+
+  // ======================================================================
   // HEAD as owner, and, while it runs, the joiner.
+  // (P380_PARENTS_ONLY: none of it runs.)
   // ======================================================================
   await launch(
     OWNER,
@@ -2201,13 +2943,31 @@ try {
       report.printed.ownerHooks = await mev(o, OWNER_HOOKS);
       const counted = await installCounters(o);
       report.printed.counters = counted;
-      if (!(await settled(o, Object.values(ids)))) throw new Error('the sessions never settled at HEAD');
+      // Phase 380: settled as PA's were where it can be, so H0's answers are compared over the statuses PA's were.
+      if (!(await settled(o, Object.values(ids), 60_000, paStatuses)) && !(await settled(o, Object.values(ids)))) throw new Error('the sessions never settled at HEAD');
+      h0Statuses = await statusesOf(o);
       const answers = await phoneAnswers(ids);
       h0Reads = answers.reads;
       const live = (await counters(o))?.req?.length ?? 0;
       report.printed.counterLiveAtH0 = live;
       arm('H0', { presses: 0, atLaunch: atLaunch.status === null ? null : { confirmState: atLaunch.status.confirmState, state: atLaunch.status.state }, ...answers, parent: paReading === null ? null : { sharingBridge: paBridge, reads: paReading.reads, unknown: paReading.unknown, keys: { body: paReading.keys.body, write: paReading.keys.write } } });
       const counterLive = live >= READ_KEYS.length;
+
+      // -------------------------------------------------------------- E1 (Phase 380)
+      await armSafely('E1', async () => {
+        const door = atLaunch.status;
+        const joined = joiner0Device === null ? { joined: false, names: null, doorRows: null } : await joiner0Launch('p380-parent-joiner0-e1', resolve(PARENT380), { namesSocket: joiner0Last === 'E1' });
+        const settings = joiner0Device === null ? null : await settingsShared(o, [joiner0Device]).catch(() => ({ read: false }));
+        arm('E1', {
+          presses: 0,
+          door: door === null ? null : { confirmState: door.confirmState, state: door.state, hash: door.confirmHash, lines: linesDigest(door.confirmLines) },
+          e0,
+          names: joined.names,
+          doorRows: joined.doorRows,
+          settings: settings === null ? null : { read: settings.read === true, topLines: settings.topLines ?? null, row: settings.rows?.[joiner0Device]?.row === true, mark: settings.rows?.[joiner0Device]?.mark === true },
+          phoneReads: h0Reads
+        });
+      });
 
       // -------------------------------------------------------------- SH
       let pressedAt = 0;
@@ -2253,8 +3013,9 @@ try {
         const invites = st.ok ? st.value.invites ?? [] : null;
         const store = await ownerStore(o, secrets.flatMap((s) => s.text));
         sec.store.beforeJoin = store.read ? store.holds : null;
-        const expectLine = Array.isArray(invites) && invites.length === 1 ? shareLineOf(PROJECT_NAME, folder, invites[0].end) : null;
-        const sheetFacts = (m) => (m === null ? null : { title: m.text.includes(sheetTitle), line: lineIn(m.text), words: wordsOf(m.text), reachable: m.text.includes('This Mac can be reached') && m.text.includes(OWNER_NAME), makeLink: m.buttons.some((b) => b.text === 'Make link' && !b.submit), cancel: m.buttons.some((b) => b.text === 'Cancel'), copy: m.buttons.some((b) => b.text === 'Copy'), cancelInvite: m.buttons.some((b) => b.text === 'Cancel invite'), done: m.buttons.some((b) => b.text === 'Done'), inviteLink: /invite link/i.test(m.text) });
+        // PHASE 380 (D3, D4): the Share HEAD makes is an every-agent link, so its line says agent sessions.
+        const expectLine = Array.isArray(invites) && invites.length === 1 ? shareLineOf(PROJECT_NAME, folder, invites[0].end, true) : null;
+        const sheetFacts = (m) => (m === null ? null : { title: m.text.includes(sheetTitle), line: lineIn(m.text), marks: m.marks, words: wordsOf(m.text), reachable: m.text.includes('This Mac can be reached') && m.text.includes(OWNER_NAME), makeLink: m.buttons.some((b) => b.text === 'Make link' && !b.submit), cancel: m.buttons.some((b) => b.text === 'Cancel'), copy: m.buttons.some((b) => b.text === 'Copy'), cancelInvite: m.buttons.some((b) => b.text === 'Cancel invite'), done: m.buttons.some((b) => b.text === 'Done'), inviteLink: /invite link/i.test(m.text) });
         // (`innerText` carries CSS's text-transform: the field's label is the
         // house `.field-label`, drawn upper case, so it is read case-blind;
         // the integrator's fix after the first app run read it absent.)
@@ -2417,11 +3178,13 @@ try {
             const wait = 650 - (Date.now() - sheetDrawnAt);
             if (wait > 0) await sleep(wait);
             if ((await kv(j, `press(${J(joinTitle)}, 'Join')`)) !== true) throw new Error('the Join button could not be pressed');
+            // PHASE 380: an every-agent link lists every launchable agent's P1 sessions, so the wait is for all of them.
+            const wantRows = (reachedNamesOf(worldReading(), STAND_IN_IDS) ?? []).length;
             const joined = await waitFor(async () => {
               const st = await appState();
               const shared = st.projects.filter((p) => String(p.machineId ?? '').startsWith('share:'));
               const rows = st.sessions.filter((s) => String(s.machineId ?? '').startsWith('share:'));
-              return shared.length >= 1 && rows.length >= 2 ? { st, shared, rows } : null;
+              return shared.length >= 1 && rows.length >= Math.max(2, wantRows) ? { st, shared, rows } : null;
             }, 120_000, 500);
             await sleep(1_500);
             sharedProjectId = joined?.shared?.[0]?.id ?? null;
@@ -2431,7 +3194,8 @@ try {
             }
             const c1 = await counters(o);
             const st = await sharing(o, 'status');
-            const mac = st.ok ? (st.value.macs ?? [])[0] ?? null : null;
+            // PHASE 380: the 0.121.0 Mac E0 joined is on his list too; the Mac that joined now is the other one.
+            const mac = st.ok ? (st.value.macs ?? []).find((m) => m.device !== joiner0Device) ?? null : null;
             joinedDevice = mac?.device ?? null;
             joinedLabel = mac?.label ?? null;
             const storeAfter = await ownerStore(o, secrets.flatMap((s) => s.text));
@@ -2442,11 +3206,42 @@ try {
             const door = await status(o);
             sharedIds = joined === null ? null : Object.fromEntries(joined.rows.map((s) => [s.name, s.id]));
             report.printed.joined = { label: joinedLabel === null ? null : { sha: sha(joinedLabel), length: joinedLabel.length }, machine: joined?.shared?.[0]?.machineId ?? null };
+            // PHASE 380: each row's agent three ways. The joiner's own row and its mark; the mark the OWNER draws for
+            // the same session (his P1 tab brought forward); and the agent his door sent, from the answer's bytes.
+            const joinerMarks = await kv(j, 'marks()').catch(() => ({}));
+            // Each row's agent from the joining Mac's own sessions.list() (its app state names none).
+            const joinerListed = await sessions(j);
+            const joinerAgentOf = (id) => joinerListed.find((s) => s.id === id)?.agent ?? null;
+            const ownerState = await value(o, 'window.__gmuxP95.state()').catch(() => null);
+            const ownerP1 = ownerState?.projects?.find((p) => p.path === folder && (p.machineId ?? 'local') === 'local')?.id ?? null;
+            if (ownerP1 !== null) {
+              await kv(o, `activateTab(${J(ownerP1)})`).catch(() => false);
+              await sleep(800);
+            }
+            const ownerMarksById = await kv(o, 'marks()').catch(() => ({}));
+            const doorRows = await doorRowsOf(j);
+            const settings = joinedDevice === null ? null : await settingsShared(o, [joinedDevice]).catch(() => ({ read: false }));
             arm('JN', {
               pairs: c0 === null || c1 === null ? null : { requests: c1.req.slice(c0.req.length).filter(([r]) => r === 'pair').length, answers: c1.pair.slice(c0.pair.length).map(([s]) => s) },
-              tab: joined === null ? { projects: 0 } : { projects: joined.shared.length, machineShared: joined.rows.every((s) => s.machineId === joined.shared[0].machineId), names: joined.rows.map((s) => s.name).sort(), badges: await kv(j, 'badges()').catch(() => 0) },
+              tab:
+                joined === null
+                  ? { projects: 0 }
+                  : {
+                      projects: joined.shared.length,
+                      machineShared: joined.rows.every((s) => s.machineId === joined.shared[0].machineId),
+                      names: joined.rows.map((s) => s.name).sort(),
+                      badges: await kv(j, 'badges()').catch(() => 0),
+                      agents: Object.fromEntries(joined.rows.map((s) => [s.name, joinerAgentOf(s.id)])),
+                      marks: Object.fromEntries(joined.rows.map((s) => [s.name, joinerMarks?.[s.id] ?? null]))
+                    },
+              world: worldReading(),
+              launchable: [...STAND_IN_IDS],
+              ownerMarks: Object.fromEntries(Object.keys(world).map((n) => [n, ownerMarksById?.[ownerIdOf(n)] ?? null])),
+              doorAgents: doorRows === null ? null : Object.fromEntries(doorRows.map((r) => [r.name, r.agent])),
+              settings: settings === null || settings.read !== true ? null : { row: settings.rows?.[joinedDevice]?.row === true, mark: settings.rows?.[joinedDevice]?.mark === true },
               notice: toast === null ? { matches: false } : { matches: true, remove: toast.actions.includes('Remove'), words: wordsOf(toast.text) },
-              shape: storeBefore.read && storeAfter.read ? fulfilShapeOf(storeBefore, storeAfter, { end: link1.end, folder }) : null,
+              // D4: the join copies the invite's agent, '*' for a link HEAD makes.
+              shape: storeBefore.read && storeAfter.read ? fulfilShapeOf(storeBefore, storeAfter, { end: link1.end, folder }, '*') : null,
               door: door === null ? null : { confirmState: door.confirmState, state: door.state }
             });
           });
@@ -2457,6 +3252,13 @@ try {
           }
           const sStd = sharedIds[NAMES.std];
           const sRec = sharedIds[NAMES.rec];
+          /**
+           * PHASE 380 (the integrator's reconciliation, build/p380/SPEC.md §As built): how long LV waits after a pane
+           * takes keys before it types. Measured: a key typed at once after the raise or after a pane opens was
+           * dropped by the pane's own gates in 3 of 3 runs at one pane or two and landed when typed 4 s later; those
+           * gates (SharedPane, key-map) are the parent's and this phase does not move them.
+           */
+          const PANE_SETTLE_MS = 1_500;
           const open = async (sid) => {
             if (sharedProjectId !== null) await kv(j, `activateTab(${J(sharedProjectId)})`).catch(() => false);
             await value(j, `window.__gmuxP95.select(${J(sid)})`);
@@ -2526,10 +3328,21 @@ try {
             // the line LV's `say` waits for. A short turn ends the question the agent's own way: `work` posts
             // `Stop` when it ends (hooks.ts: `idle`), then draws the idle prompt.
             await tell(ids.std, [{ op: 'alt', on: false, then: { op: 'work', ms: 300 } }]);
-            arm('RD', { screens, colours, scroll });
+            // PHASE 380: every other agent's session, opened at the joiner and held to the owner's capture-pane.
+            const agentScreens = {};
+            for (const name of (reachedNamesOf(worldReading(), STAND_IN_IDS) ?? []).filter((n) => world[n].agent !== 'claude')) {
+              const sid = sharedIds[name];
+              const owned = ownerIdOf(name);
+              if (sid === undefined || owned === null || (await open(sid)) === null) {
+                agentScreens[name] = { joiner: null, owner: captureOf(owned ?? ''), via: null };
+                continue;
+              }
+              agentScreens[name] = await compare(sid, owned);
+            }
+            arm('RD', { screens, colours, scroll, world: worldReading(), launchable: [...STAND_IN_IDS], agentScreens });
           });
 
-          // ------------------------------------------------------------ R0
+          // ------------------------------------------------------------ R0 (unmoved: the key recorder is Claude Code's)
           await armSafely('R0', async () => {
             if ((await open(sRec)) === null) throw new Error("the recorder's pane never mounted");
             await sleep(800);
@@ -2570,11 +3383,14 @@ try {
             const lines = proposed.ok && proposed.value !== null ? proposed.value.lines : null;
             const confirmed = lines === null ? { ok: false } : await sharing(o, 'confirmRaise', { device: joinedDevice, linesRead: lines, hashRead: proposed.value.hash });
             const door = await status(o);
-            out.raise = { linesReadWrite: Array.isArray(lines) && lines.some((l) => l.includes('read and write to the Claude Code sessions in')), allowed: confirmed.ok === true, confirmState: door?.confirmState ?? null };
+            // PHASE 380 (D3): the Mac joined by HEAD's link reaches every agent, so its raised line says agent sessions.
+            out.raise = { linesReadWrite: Array.isArray(lines) && lines.some((l) => l.includes('read and write to the agent sessions in')), allowed: confirmed.ok === true, confirmState: door?.confirmState ?? null };
             await open(sRec);
             out.strip = await waitFor(async () => ((await kv(j, `strip(${J(FROM)})`).catch(() => null)) === STRIP_RW ? STRIP_RW : null), 60_000, 500) ?? (await kv(j, `strip(${J(FROM)})`).catch(() => null));
             // keys
             {
+              out.keysReady = (await waitFor(async () => ((await kv(j, `takesKeys(${J(sRec)})`).catch(() => false)) === true ? true : null), 20_000, 250)) === true;
+              await sleep(PANE_SETTLE_MS);
               await kv(j, `focus(${J(sRec)})`).catch(() => false);
               const from = hr();
               const before = (await jrec())?.writes?.length ?? 0;
@@ -2647,13 +3463,82 @@ try {
               // no Stop, and an uncommitted question posts nothing): `work` ends in `Stop`, so PH can settle.
               await tell(ids.std, [{ op: 'work', ms: 300 }]);
             }
-            // outside the scope: the four writes at the P1 shell, the P2 Claude Code and an id nobody has
+            // PHASE 380: what the door offers Codex and Gemini, a digit on Gemini, then one key and one paste into each
+            // of the thirteen agents, every byte read off that agent's own log.
+            {
+              const replyOf = (s) => (s.ok ? s.value?.session?.reply ?? s.value?.reply ?? null : null);
+              const sCodex = sharedIds[agentSessionName('codex')];
+              const sGemini = sharedIds[agentSessionName('gemini')];
+              await tell(ids[agentKey('codex')], [{ op: 'idle' }]).catch(() => null);
+              const codexOffer = await waitFor(async () => {
+                const rp = replyOf(await sharing(j, 'session', sCodex));
+                return rp !== null && rp.canSay === true ? rp : null;
+              }, 30_000, 500);
+              const codexLast = codexOffer ?? replyOf(await sharing(j, 'session', sCodex));
+              const geminiReply = replyOf(await sharing(j, 'session', sGemini));
+              out.offers = {
+                codex: codexLast === null ? null : { canSay: codexLast.canSay === true, pressable: Array.isArray(codexLast.pressable) ? codexLast.pressable : null },
+                gemini: geminiReply === null ? null : { canSay: geminiReply.canSay === true, pressable: Array.isArray(geminiReply.pressable) ? geminiReply.pressable : null }
+              };
+              // Gemini: no message line drawn, and a digit is a key, never a choose.
+              await open(sGemini);
+              await sleep(1_500);
+              const sayInput = (await kv(j, `sayInput(${J(sGemini)})`).catch(() => false)) === true;
+              const focused = (await kv(j, `focus(${J(sGemini)})`).catch(() => false)) === true;
+              const before = (await jrec())?.counts ?? {};
+              const from = hr();
+              if (focused) await press(j, keyOf('1'));
+              const landed = await waitFor(() => ((agentReads('gemini', 'p1', from) ?? []).some((x) => Buffer.from(x.hex, 'hex').includes(0x31)) ? true : null), 10_000, 200);
+              await sleep(500);
+              const after = (await jrec())?.counts ?? {};
+              out.gemini = { focused, sayInput, digit: { landed: landed === true, chooseCalls: (after['sharing:choose'] ?? 0) - (before['sharing:choose'] ?? 0), keysCalls: (after['sharing:keys'] ?? 0) - (before['sharing:keys'] ?? 0) } };
+              // The matrix: each agent's own session (Claude Code's is the key recorder's), one token and one paste.
+              const targetOf = (id) => (id === 'claude' ? NAMES.rec : agentSessionName(id));
+              const logOf = (id, at) => (id === 'claude' ? recorderReads(at) : id === 'codex' ? (logFrom(ids[agentKey('codex')], at) ?? null)?.filter((l) => l.kind === 'read') ?? null : agentReads(id, 'p1', at));
+              const allLogs = (at) => {
+                const logs = { [`own:${'claude'}`]: recorderReads(at), std: (logFrom(ids.std, at) ?? []).filter((l) => l.kind === 'read'), two: (logFrom(ids.two, at) ?? []).filter((l) => l.kind === 'read'), codex2: (logFrom(ids[agentKey('codex', 'p2')], at) ?? []).filter((l) => l.kind === 'read'), gemini2: agentReads('gemini', 'p2', at) ?? [] };
+                for (const id of STAND_IN_IDS) if (id !== 'claude') logs[`own:${id}`] = logOf(id, at) ?? [];
+                return logs;
+              };
+              const start = hr();
+              const sent = {};
+              out.matrix = {};
+              for (const [i, id] of STAND_IN_IDS.entries()) {
+                const sid = sharedIds[targetOf(id)];
+                const token = matrixKeyOf(i);
+                const pasted = matrixPasteOf(id);
+                sent[id] = { key: Buffer.from(token).toString('hex'), paste: Buffer.from(`\u001b[200~${pasted}\u001b[201~`).toString('hex') };
+                if (sid === undefined || (await open(sid)) === null) {
+                  out.matrix[id] = { session: targetOf(id), keyOwn: false, pasteOwn: false, keyElsewhere: [], pasteElsewhere: [], opened: false };
+                  continue;
+                }
+                const ready = (await waitFor(async () => ((await kv(j, `takesKeys(${J(sid)})`).catch(() => false)) === true ? true : null), 20_000, 250)) === true;
+                await sleep(PANE_SETTLE_MS);
+                await kv(j, `focus(${J(sid)})`).catch(() => false);
+                const at = hr();
+                await typeText(j, token, 40);
+                await kv(j, `paste(${J(sid)}, ${J(pasted)})`).catch(() => false);
+                const own = () => (logOf(id, at) ?? []).map((x) => x.hex).join('');
+                await waitFor(() => (own().includes(sent[id].key) && own().includes(sent[id].paste) ? true : null), 15_000, 200);
+                out.matrix[id] = { session: targetOf(id), keyOwn: own().includes(sent[id].key), pasteOwn: own().includes(sent[id].paste), opened: true, ready };
+              }
+              await sleep(800);
+              const logs = allLogs(start);
+              for (const id of Object.keys(out.matrix)) {
+                const elsewhere = (hex) => Object.entries(logs).filter(([k, l]) => k !== `own:${id}` && !(id === 'claude' && k === 'own:claude') && (l ?? []).map((x) => x.hex).join('').includes(hex)).map(([k]) => k);
+                out.matrix[id].keyElsewhere = elsewhere(sent[id]?.key ?? 'ffffffff');
+                out.matrix[id].pasteElsewhere = elsewhere(sent[id]?.paste ?? 'ffffffff');
+              }
+              out.launchable = [...STAND_IN_IDS];
+            }
+            // outside the scope: the four writes at the P1 shell, the P2 Claude Code, P2's Codex and Gemini (Phase 380)
+            // and an id nobody has
             {
               const joinId = String(sStd).split(':')[1];
               const shellBefore = captureOf(ids.shell);
               const from = hr();
               out.outside = [];
-              for (const [kind, owned] of [['shell', ids.shell], ['two', ids.two], ['nobody', UNKNOWN]]) {
+              for (const [kind, owned] of [['shell', ids.shell], ['two', ids.two], ['codex2', ids[agentKey('codex', 'p2')]], ['gemini2', ids[agentKey('gemini', 'p2')]], ['nobody', UNKNOWN]]) {
                 const sid = `share:${joinId}:${owned}`;
                 for (const verb of LEVEL_WRITES) {
                   const arg = verb === 'keys' ? { sessionId: sid, keys: [{ t: 'x' }], turn: FIXTURE_Q, dialog: null } : verb === 'paste' ? { sessionId: sid, text: 'x', turn: FIXTURE_Q, dialog: null } : verb === 'say' ? { sessionId: sid, text: 'hello' } : { sessionId: sid, question: FIXTURE_Q, mark: 'abcdefabcdef', marker: '1' };
@@ -2664,7 +3549,8 @@ try {
               }
               await sleep(800);
               const two = logFrom(ids.two, from) ?? [];
-              out.outsideBytes = two.filter((l) => l.kind === 'read').length + (recorderReads(from) ?? []).length;
+              const codex2 = logFrom(ids[agentKey('codex', 'p2')], from) ?? [];
+              out.outsideBytes = two.filter((l) => l.kind === 'read').length + codex2.filter((l) => l.kind === 'read').length + (agentReads('gemini', 'p2', from) ?? []).length + (recorderReads(from) ?? []).length;
               out.shellPane = J(trimRows(shellBefore)) === J(trimRows(captureOf(ids.shell)));
             }
             arm('LV', out);
@@ -2803,7 +3689,8 @@ try {
             const strip = await waitFor(async () => ((await kv(j, `strip(${J(FROM)})`).catch(() => null)) === stripGone(FROM) ? stripGone(FROM) : null), 60_000, 500) ?? (await kv(j, `strip(${J(FROM)})`).catch(() => null));
             const door = await status(o);
             const phone = await ask(A, 'GET', '/v1/blocked', null);
-            arm('RM', { clicked, macsAfter: st.ok ? (st.value.macs ?? []).length : null, heldCut: cut === true && openBefore.length > 0, strip, door: door === null ? null : { confirmState: door.confirmState, state: door.state }, phoneRead: phone.status });
+            // Phase 380: the 0.121.0 Mac E0 joined stays on his list; the Mac this arm removes is the other one.
+            arm('RM', { clicked, macsAfter: st.ok ? (st.value.macs ?? []).filter((m) => m.device !== joiner0Device).length : null, heldCut: cut === true && openBefore.length > 0, strip, door: door === null ? null : { confirmState: door.confirmState, state: door.state }, phoneRead: phone.status });
           });
           if (on('PH')) {
             const p = await phonePoint(o, 'RM');
@@ -2826,7 +3713,7 @@ try {
             }
             // `ps -E` of this run's processes only: read the table, keep the pids that name this run or are the apps.
             const table = processTable();
-            const ours = [...table.values()].filter((r) => r.pid !== process.pid && (r.command.includes(RUN) || r.command.includes(OWNER.short) || r.command.includes(JOINER.short) || apps.has(r.pid) || shims.has(r.pid)));
+            const ours = [...table.values()].filter((r) => r.pid !== process.pid && (r.command.includes(RUN) || COPIES.some((c) => r.command.includes(c.short)) || apps.has(r.pid) || shims.has(r.pid)));
             let hits = 0;
             // The run's own control variable, which every launch carries: `ps -E` must show it in at least one
             // process, or a secret in an environment would not have been seen either (the probe review).
@@ -2845,6 +3732,49 @@ try {
         { namesSocket: true, cold: true }
       );
 
+      // ------------------------------------------------------------ DG's setup (Phase 380), at HEAD
+      // A fresh every-agent link joined by this file's own node client (as J2's control is, and kept), and a second
+      // one left open, so the store 0.121.0 opens next holds an every-agent Mac AND an every-agent link.
+      if (on('DG')) {
+        try {
+          const shareOnce = async () => {
+            const made = await sharing(o, 'proposeShare', folder);
+            const draft = made.ok ? made.value : null;
+            const res = draft === null || draft.refusal ? { ok: false } : await sharing(o, 'confirmShare', { draft: draft.draft, linesRead: [...(draft.details ?? []), draft.line], hashRead: draft.hash });
+            const l = res.ok && typeof res.value?.link === 'string' ? joinLinkOf(res.value.link) : null;
+            if (l?.ok) {
+              secrets.push(secretForms(l.ps));
+              sec.confirmCalls += 1;
+            }
+            return l?.ok ? l : null;
+          };
+          const l = await shareOnce();
+          if (l === null) throw new Error('HEAD made no link to join');
+          const phone = phoneLib.makePhone(LABEL_DG, l.dx);
+          const answer = await phoneLib.present({ port: secondRelay.port, name: l.host, publicPort: l.port, pin: l.fp }, sealShare(l.ps, keysOfPhone(phone)));
+          const word = phoneLib.pairAnswerOf(answer);
+          const adopted = word.state === 'allowed' ? phoneLib.adoptCertificate(phone, word.cert) : { ok: false };
+          dgClient = adopted.ok ? { phone, door: { port: secondRelay.port, name: l.host, publicPort: l.port, pin: l.fp } } : null;
+          const read = dgClient === null ? { status: 0, body: '' } : await ask(dgClient, 'GET', '/v1/sessions?show=all&group=project&sort=recent', null);
+          const open = await shareOnce();
+          const st = await sharing(o, 'status');
+          const dgMac = (st.value?.macs ?? []).find((m) => m.device === phone.id) ?? null;
+          dgOpenEnd = open?.end ?? null;
+          dgDevice = phone.id;
+          const rows = parsedOrNull(read.body)?.rows ?? [];
+          dgHead = {
+            joined: word.state ?? null,
+            read: read.status,
+            agents: rows.map((r) => r.agent ?? null),
+            names: rows.map((r) => r.name).sort(),
+            everyMac: dgMac?.everyAgent === true,
+            everyLink: (st.value?.invites ?? []).some((i) => i.end === dgOpenEnd && i.everyAgent === true)
+          };
+        } catch (err) {
+          report.printed.dgSetup = String(err?.message ?? err);
+        }
+      }
+
       // ------------------------------------------------------------ SEC, the owner's half
       try {
         const forms = secrets.flatMap((s) => s.text);
@@ -2853,8 +3783,78 @@ try {
         sec.ipc.owner = { whole: false };
       }
     },
-    { namesSocket: true }
+    // Phase 380: with DG asked, the owner's last launch is DG's, at 0.121.0, and that one names the socket.
+    { namesSocket: !on('DG') }
   );
+
+  // ======================================================================
+  // PHASE 380, DG: the OWNER downgraded to 0.121.0 over the store HEAD left,
+  // holding an every-agent Mac and an every-agent link.
+  // ======================================================================
+  if (on('DG')) {
+    await armSafely('DG', async () => {
+      await launch(
+        OWNER,
+        'p380-parent-dg',
+        resolve(PARENT380),
+        async (k) => {
+          // Before his Allow: 15 s of the door's own status, and the phone asking, publishing nothing.
+          let listened = false;
+          let beforeStatus = null;
+          let phoneBefore = null;
+          const started = Date.now();
+          while (Date.now() - started < 15_000) {
+            beforeStatus = (await status(k)) ?? beforeStatus;
+            if (beforeStatus?.state === 'listening') listened = true;
+            await sleep(1_000);
+          }
+          phoneBefore = (await ask(A, 'GET', '/v1/blocked', null)).status;
+          // His Allow, pressed through the window's own channel over the lines and hash main drew.
+          let ready = await waitStatus(k, (s) => s.confirmable === true && Array.isArray(s.confirmLines) && s.confirmLines.length > 0, 60_000);
+          // A door that waits for his switch before it draws its lines is turned on the way PA turned it on (a press of
+          // his own in Phone, never an Allow), and asked again.
+          let pressedOn = false;
+          if (!ready.ok) {
+            await pocket(k, 'setDoor', { on: true });
+            pressedOn = true;
+            ready = await waitStatus(k, (s) => s.confirmable === true && Array.isArray(s.confirmLines) && s.confirmLines.length > 0, 60_000);
+          }
+          report.printed.dgPressedOn = pressedOn;
+          const allowed = ready.ok ? await pocket(k, 'confirmDoor', { linesRead: ready.status.confirmLines, hashRead: ready.status.confirmHash }) : { ok: false };
+          const after = await waitStatus(k, (s) => s.confirmState === 'confirmed' && s.state === 'listening', 90_000);
+          const phoneAfter = (await ask(A, 'GET', '/v1/blocked', null)).status;
+          // The every-agent Mac asks his door: a reading, through a relay that counts the connection it made.
+          const conns0 = secondRelay.conns.length;
+          const refused = dgClient === null ? null : await ask(dgClient, 'GET', '/v1/sessions?show=all&group=project&sort=recent', null);
+          // A connection the relay refused (no door port to hand it to) reached nothing, so it is not counted.
+          const reached = secondRelay.conns.slice(conns0).some((c) => c.refused !== true);
+          // 0.121.0's own reading of the store, through its own channels.
+          const st = await sharing(k, 'status');
+          const lines = after.status?.confirmLines ?? [];
+          const parentReads = st.ok
+            ? {
+                read: true,
+                everyMac: (st.value.macs ?? []).some((m) => m.device === dgDevice),
+                everyLink: (st.value.invites ?? []).some((i) => i.end === dgOpenEnd),
+                joiner0: (st.value.macs ?? []).some((m) => m.device === joiner0Device),
+                linesNameEvery: lines.some((l) => l.includes(LABEL_DG) || l.includes(' agent sessions'))
+              }
+            : { read: false };
+          const joined = joiner0Device === null ? { names: null } : await joiner0Launch('p380-parent-joiner0-dg', resolve(PARENT380), { namesSocket: joiner0Last === 'DG' });
+          arm('DG', {
+            head: dgHead,
+            before: beforeStatus === null ? null : { confirmState: beforeStatus.confirmState, listened, phoneRead: phoneBefore },
+            allowed: allowed.ok === true,
+            after: after.status === null ? null : { confirmState: after.status.confirmState, state: after.status.state, phoneRead: phoneAfter },
+            refused: refused === null ? null : { status: refused.status, reached, error: refused.error ?? null },
+            parentReads,
+            joiner0Names: joined.names
+          });
+        },
+        { namesSocket: true }
+      );
+    });
+  }
 } catch (err) {
   unreadable += 1;
   report.error = String(err?.message ?? err);
@@ -2870,7 +3870,7 @@ try {
   };
   rmSync(COLD_LINK, { force: true });
   const leaked = watch === null ? [] : safely('the Tailscale watcher', () => watch.stop(), []);
-  for (const copy of [OWNER, JOINER]) {
+  for (const copy of COPIES) {
     if (copy.ts !== null) {
       const ended = safely(`the ${copy.role}'s Tailscale stand-in`, () => endStandinProcesses(copy.ts.dir, 1_500), { ended: [], left: ['unknown'] });
       standinsEnded = { ended: [...standinsEnded.ended, ...ended.ended], left: [...standinsEnded.left, ...ended.left] };
@@ -2879,12 +3879,13 @@ try {
   }
   await joinerRelay.close().catch(() => undefined);
   await secondRelay.close().catch(() => undefined);
+  await joiner0Relay.close().catch(() => undefined);
   // Every agent stand-in this run started, each read again before it is signalled; never by pattern.
   const helloPids = new Set(safely("the stand-ins' hellos", () => hellos(STANDIN_DIR), []).flatMap((h) => [Number(h.pid), Number(h.runnerPid)]).filter((p) => Number.isInteger(p) && p > 1));
   const ours = (rows, pid) => {
     const command = rows.get(pid)?.command ?? '';
     if (pid === process.pid || command === '') return false;
-    return command.includes(RUN) || command.includes(OWNER.short) || command.includes(JOINER.short) || (helloPids.has(pid) && command.includes(STANDIN_PATH));
+    return command.includes(RUN) || COPIES.some((c) => command.includes(c.short)) || (helloPids.has(pid) && command.includes(STANDIN_PATH));
   };
   const table = processTable();
   const pids = [...new Set([...helloPids, ...table.keys()])].filter((p) => Number.isInteger(p) && p > 1 && ours(table, p));
@@ -2910,11 +3911,11 @@ try {
   await sleep(300);
   const after = processTable();
   const agentsLeft = pids.filter((p) => alive(p) && ours(after, p)).length;
-  const runLeft = [...after.values()].filter((r) => r.pid !== process.pid && (r.command.includes(RUN) || r.command.includes(OWNER.short) || r.command.includes(JOINER.short))).length;
-  const electronsLeft = [...after.values()].filter((r) => r.command.includes(OWNER.profile) || r.command.includes(JOINER.profile) || ((shims.has(r.pid) || apps.has(r.pid)) && /[Ee]lectron|Tortie/.test(r.command))).length;
+  const runLeft = [...after.values()].filter((r) => r.pid !== process.pid && (r.command.includes(RUN) || COPIES.some((c) => r.command.includes(c.short)))).length;
+  const electronsLeft = [...after.values()].filter((r) => COPIES.some((c) => r.command.includes(c.profile)) || ((shims.has(r.pid) || apps.has(r.pid)) && /[Ee]lectron|Tortie/.test(r.command))).length;
   // A server gone answers with a status that is not 0; a tmux that never ran (no binary, a timeout) answers
   // nothing, which says nothing about the servers (the probe review: `null !== 0` read as gone).
-  const socketAsks = [OWNER, JOINER].map((copy) => run('tmux', ['-L', copy.socket, 'list-sessions'], { env: { ...process.env, TMUX_TMPDIR: copy.tmuxTmp }, timeout: 10_000 }));
+  const socketAsks = COPIES.map((copy) => run('tmux', ['-L', copy.socket, 'list-sessions'], { env: { ...process.env, TMUX_TMPDIR: copy.tmuxTmp }, timeout: 10_000 }));
   const socketsRead = socketAsks.every((r) => r.error === undefined && Number.isInteger(r.status));
   const socketsGone = socketsRead && socketAsks.every((r) => r.status !== 0);
   // SEC, the files: every file under both profiles and HOMEs, a planted control first.
@@ -2994,7 +3995,7 @@ try {
     hiddenUnresolved,
     manifest: { read: m.read, rows: m.rows.length, outside, why: m.why },
     realTailscale: leaked.length,
-    forbidden: [OWNER, JOINER].reduce((n, copy) => n + (copy.ts === null ? 0 : copy.ts.forbidden().length), 0),
+    forbidden: COPIES.reduce((n, copy) => n + (copy.ts === null ? 0 : copy.ts.forbidden().length), 0),
     standinLeft: standinsEnded.left.length,
     agentsLeft,
     runLeft,
@@ -3002,6 +4003,9 @@ try {
     socketsRead,
     socketsGone,
     census: censusRead.length === 0 ? null : censusRead,
+    censusWant: namedLaunches,
+    installs: [...installsRead],
+    underRun: underRunAll,
     history,
     // Both mains' recorders read whole, or their 0 protocol calls say nothing (the probe review).
     protocolRead: sec.ipc.owner?.whole === true && Number.isInteger(sec.ipc.owner?.protocol) && sec.ipc.joiner?.whole === true && Number.isInteger(sec.ipc.joiner?.protocol),
@@ -3019,7 +4023,7 @@ try {
     mkdirSync(OUT, { recursive: true });
     writeFileSync(join(OUT, 'probe-p378.json'), `${JSON.stringify(report, (_k, v) => (typeof v === 'bigint' ? String(v) : v), 2)}\n`, { mode: 0o600 });
   });
-  for (const copy of [OWNER, JOINER]) safely(`the ${copy.role}'s TMPDIR`, () => rmSync(copy.short, { recursive: true, force: true }));
+  for (const copy of COPIES) safely(`the ${copy.role}'s TMPDIR`, () => rmSync(copy.short, { recursive: true, force: true }));
   if (!KEEP) safely('the scratch world', () => rmSync(RUN, { recursive: true, force: true }));
   else say(`kept ${RUN} (P378_KEEP=1): the stand-ins' logs under ${STANDIN_DIR}; the report in ${OUT}`);
 }

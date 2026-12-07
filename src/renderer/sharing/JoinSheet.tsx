@@ -4,9 +4,17 @@
  * fills, and the one press that sends anything to the Mac it names.
  *
  * Title `Join a Shared Project`; the field `Invite link`; the rows `Project`,
- * `From` and `You get` (`Sessions, to read`); Claude Code's mark and `Claude
- * Code sessions only`; `Cancel` and `Join`. 21 words, the brief's count. A
- * link main refused draws its one sentence in place of the rows (D28).
+ * `From` and `You get` (`Sessions, to read`); `Cancel` and `Join`. 17 words
+ * since Phase 380 (21, the brief's count, before it). A link main refused
+ * draws its one sentence in place of the rows (D28).
+ *
+ * PHASE 380 (build/p380/SPEC.md D18): Claude Code's mark and `Claude Code
+ * sessions only` are drawn under the rows for an ORCHESTRATOR link alone,
+ * whose owner always shares Claude Code's sessions. A Sessions link cannot
+ * say which agents before Join, because its owner may be on 0.121.0 (Claude
+ * Code's alone) or later (every agent's), and `Sessions, to read` is true of
+ * both, so it draws no line, and neither does an empty sheet. An Orchestrator
+ * link main refused keeps the line, as every sheet drew it before.
  *
  * NOTHING IS SENT BEFORE JOIN (D21). The rows are main's reading of the link,
  * made by the parser with no lookup; this sheet holds an opaque handle and the
@@ -28,8 +36,8 @@
  * project to read, and the second person consents to that way back BEFORE
  * anything is sent (THE CAP; research 148 Q4, his yes); and `Into` with the
  * folder the code is cloned into, named before Join (main composes it). 30
- * words. A Sessions link draws Phase 378's three rows and its 21 words byte
- * for byte. Join's rules above hold for both, unchanged.
+ * words, the glyph line among them. A Sessions link draws Phase 378's three
+ * rows. Join's rules above hold for both, unchanged.
  *
  * PHASE 379.2 (build/p3792/SPEC.md D7, D10): when `~/<name>` already holds its
  * own `.git` folder (main's `intoExisting`), Into names both folders, that one
@@ -200,10 +208,13 @@ export function JoinSheetView({ arrival, onJoin, onCancel, onPasteText, fieldRef
             ))}
           </dl>
         ) : null}
-        <p className="sharing-glyph-line">
-          <AgentIcon agent="claude" size={14} className="sharing-glyph" />
-          <span>{CLAUDE_ONLY}</span>
-        </p>
+        {arrivalIsOrchestrator(arrival) ? (
+          // Phase 380 (D18): an Orchestrator link alone says Claude Code.
+          <p className="sharing-glyph-line">
+            <AgentIcon agent="claude" size={14} className="sharing-glyph" />
+            <span>{CLAUDE_ONLY}</span>
+          </p>
+        ) : null}
         <div className="modal-actions">
           <button type="button" className="btn btn-secondary" onClick={onCancel}>
             {BTN_CANCEL}

@@ -6,9 +6,14 @@
  * Title `Joining <name>`. `Finding <From>` with the time so far while the
  * first `/pair` is in flight, DNS included, and under it `The first time can
  * take a few minutes.`, because a public name took about eight minutes to
- * resolve the first time (research 147 §9.10). Then `Join` and, with Claude
- * Code's mark, `Claude Code sessions`: each `next` until it is reached, its
- * own time while it runs, and a check once done. `Stop` and `Hide`. 21 words.
+ * resolve the first time (research 147 §9.10). Then `Join` and `Sessions`:
+ * each `next` until it is reached, its own time while it runs, and a check
+ * once done. `Stop` and `Hide`. 19 words.
+ *
+ * PHASE 380 (build/p380/SPEC.md D18): the third row was Claude Code's mark and
+ * `Claude Code sessions`. A Sessions share made since reaches every agent's
+ * sessions, and before the owner answers this Mac cannot know which kind the
+ * link is, so the row names no agent and draws no mark, for every attempt.
  *
  * STOP ends the attempt and main writes nothing; HIDE closes the sheet and the
  * attempt runs on (the slice holds it, not this component), so a Join that
@@ -23,7 +28,7 @@
 
 import React, { useEffect, useState } from 'react';
 import type { SharedJoinStep } from '@shared/ipc';
-import { AgentIcon, Codicon } from '../icons';
+import { Codicon } from '../icons';
 import { sheetKeyDown } from './ShareSheet';
 import {
   dismissJoining,
@@ -48,11 +53,11 @@ import {
 import '../settings/phone-section.css';
 import './sharing.css';
 
-/** The three rows, in order, and the step each is the running one for. */
-const ROWS: readonly { step: Exclude<SharedJoinStep, 'done' | 'refused' | 'stopped'>; glyph: boolean }[] = [
-  { step: 'finding', glyph: false },
-  { step: 'join', glyph: false },
-  { step: 'sessions', glyph: true }
+/** The three rows, in order, and the step each is the running one for. None draws a mark (D18). */
+const ROWS: readonly { step: Exclude<SharedJoinStep, 'done' | 'refused' | 'stopped'> }[] = [
+  { step: 'finding' },
+  { step: 'join' },
+  { step: 'sessions' }
 ];
 
 /** A row's face at a step: done, running or next. Pure, for the test. */
@@ -118,10 +123,7 @@ export function JoiningSheetView({ attempt, now, onStop, onHide, onDone }: Joini
                         {String(i + 1)}
                       </span>
                     )}
-                    <span className="phone-step-title">
-                      {row.glyph ? <AgentIcon agent="claude" size={14} className="sharing-glyph" /> : null}
-                      {titles[i]}
-                    </span>
+                    <span className="phone-step-title">{titles[i]}</span>
                     {face === 'done' ? null : (
                       <span className="phone-step-state num">
                         {face === 'running' ? elapsedOf(now - progress.since) : STATE_NEXT}

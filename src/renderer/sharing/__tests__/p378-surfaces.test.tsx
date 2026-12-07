@@ -109,8 +109,10 @@ const BRIEF = { share: 37, join: 21, joining: 28, notice: 6, list: 7, header: 3,
 // Fixtures: every path and name invented
 // ---------------------------------------------------------------------------
 
+// MOVED BY PHASE 380 (build/p380/SPEC.md D3, D18): main's Sessions draft is an
+// every-agent one, and its line says agent sessions (one word fewer).
 const LINE =
-  'Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1).';
+  'Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).';
 
 const DRAFT: SharedShareDraft = {
   draft: 'd-1',
@@ -309,7 +311,8 @@ describe('S2: the join sheet', () => {
     expect(html).toContain(`<dt>${copy.ROW_PROJECT}</dt><dd>p1</dd>`);
     expect(html).toContain(`<dt>${copy.ROW_FROM}</dt><dd>mac</dd>`);
     expect(html).toContain(`<dt>${copy.ROW_YOU_GET}</dt><dd>${copy.YOU_GET_READ}</dd>`);
-    expect(html).toContain(copy.CLAUDE_ONLY);
+    // MOVED BY PHASE 380 (D18): a Sessions link draws no Claude Code line.
+    expect(html).not.toContain(copy.CLAUDE_ONLY);
     expect(html).toMatch(/<button type="button" class="btn btn-primary" data-sharing-press="join">Join<\/button>/);
     // Phase 379.5: the constant stands for the link, and nothing of the link
     // itself is in the markup.
@@ -460,25 +463,28 @@ describe('S2: the slot on this side (D20)', () => {
 // ---------------------------------------------------------------------------
 
 describe('S3: the words on each surface', () => {
-  it('S3: the share sheet reads 34 words before the press and 37 after, the brief’s 37', () => {
+  it('S3: the share sheet reads 33 words before the press and 36 after, under the brief’s 37', () => {
     // §5 counted 30 and 33 and left out D42's own `Details`; both are counted here. Phase 379's Mode row
     // (`Mode` `Sessions` `Orchestrator`, build/p379/SPEC.md §6) adds three to each: 37 is the brief's s1.
+    // MOVED BY PHASE 380 (D3): main's every-agent line is one word shorter, so 34 and 37 became 33 and 36.
     const before = wordsOf(shareView());
     const after = wordsOf(shareView({ made: { link: LINK, invite: 'i-1' } }));
-    expect(before).toHaveLength(34);
-    expect(after).toHaveLength(37);
+    expect(before).toHaveLength(33);
+    expect(after).toHaveLength(36);
     expect(after.length).toBeLessThanOrEqual(BRIEF.share);
   });
 
-  it('S3: the join sheet reads 21 words, the brief’s count', () => {
+  // MOVED BY PHASE 380 (D18): 21 less the four of `Claude Code sessions only`.
+  it('S3: the join sheet reads 17 words, under the brief’s 21', () => {
     const html = renderToStaticMarkup(
       <join.JoinSheetView arrival={ARRIVAL} onJoin={noop} onCancel={noop} onPasteText={noop} />
     );
-    expect(wordsOf(html)).toHaveLength(21);
+    expect(wordsOf(html)).toHaveLength(17);
     expect(wordsOf(html).length).toBeLessThanOrEqual(BRIEF.join);
   });
 
-  it('S3: the joining sheet reads 21 words, under the brief’s 28', () => {
+  // MOVED BY PHASE 380 (D18): the third row is `Sessions`, two words fewer.
+  it('S3: the joining sheet reads 19 words, under the brief’s 28', () => {
     const html = renderToStaticMarkup(
       <joining.JoiningSheetView
         attempt={{ handle: 'h1', project: 'p1', from: 'mac', progress: { handle: 'h1', step: 'finding', since: 0, refusal: null } }}
@@ -488,11 +494,13 @@ describe('S3: the words on each surface', () => {
         onDone={noop}
       />
     );
-    expect(wordsOf(html)).toHaveLength(21);
+    expect(wordsOf(html)).toHaveLength(19);
     expect(wordsOf(html).length).toBeLessThanOrEqual(BRIEF.joining);
   });
 
-  it('S3: the three sheets of Sessions read 79 words together, under the brief’s 86', () => {
+  // MOVED BY PHASE 380 (D18): 79 less the join sheet's 4, the joining sheet's 2
+  // and the share line's 1.
+  it('S3: the three sheets of Sessions read 72 words together, under the brief’s 86', () => {
     // Phase 379's Mode row adds three words to the share sheet (build/p379/SPEC.md §6).
     const total =
       wordsOf(shareView({ made: { link: LINK, invite: 'i-1' } })).length +
@@ -509,7 +517,7 @@ describe('S3: the words on each surface', () => {
           />
         )
       ).length;
-    expect(total).toBe(79);
+    expect(total).toBe(72);
     expect(total).toBeLessThanOrEqual(86);
   });
 
@@ -558,7 +566,9 @@ describe('S3: the words on each surface', () => {
     });
   });
 
-  it('S3: the Settings page reads 29 words with one Mac and one link, under §5’s 30 and the brief’s 36', () => {
+  // MOVED BY PHASE 380 (D17): 29 less the page's glyph line; the mark each
+  // Claude Code row carries says its words on hover, never on the face.
+  it('S3: the Settings page reads 25 words with one Mac and one link, under §5’s 30 and the brief’s 36', () => {
     const now = new Date(2026, 11, 2, 18, 0, 0).getTime();
     const joinedAt = new Date(2026, 11, 2, 16, 2, 0).getTime();
     const end = new Date(2026, 11, 3, 16, 2, 0).getTime();
@@ -583,7 +593,7 @@ describe('S3: the words on each surface', () => {
         onLeave={noop}
       />
     );
-    expect(wordsOf(html)).toHaveLength(29);
+    expect(wordsOf(html)).toHaveLength(25);
     expect(wordsOf(html).length).toBeLessThanOrEqual(30);
     expect(wordsOf(html).length).toBeLessThanOrEqual(BRIEF.page);
   });

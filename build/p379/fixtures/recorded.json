@@ -174,8 +174,8 @@
    }
   },
   "H0": {
-   "expect": "pass",
-   "why": "as the integrator graded it",
+   "expect": "fail",
+   "why": "as the integrator graded it, until Phase 380 moved this arm on purpose: a held device names each row's agent since then (build/p380/SPEC.md D11), and this run of 3e87955d (0.120.0's tree) named none, so it fails exactly that clause and every other clause still passes",
    "reading": {
     "presses": 0,
     "atLaunch": {
@@ -434,7 +434,10 @@
       ]
      }
     }
-   }
+   },
+   "mustFail": [
+    "the door names every row the Sessions joiner lists Claude Code's, where the parent named none (Phase 380, D11)"
+   ]
   },
   "OS": {
    "expect": "pass",

@@ -49,7 +49,7 @@
  *
  * SINCE PHASE 378 AN INVITE'S LINK IS A ONE-USE BEARER, HELD OFF THE WIRE
  * (D7; research 148 §3.4, §3.9). Whoever presents it first joins, at Read, for
- * the Claude Code sessions of one folder, and the link is spent. The secret it
+ * the agent sessions it names of one folder, and the link is spent. The secret it
  * carries never crosses the wire either: only a presentation sealed under it
  * and signed over a challenge derived from it does, so a captured `/pair` body
  * proves only that one presentation was made. Nothing in a path, header or
@@ -144,8 +144,9 @@
  * ## A device held to one project (Phase 377)
  *
  * A stored row may carry a SCOPE (`./device-scope.ts`, build/p377/SPEC.md D1):
- * the folder of one project on this Mac, a level, and the agent, always
- * Claude Code. A row with no scope is a phone, read, hashed, drawn and served
+ * the folder of one project on this Mac, a level, and the agent: Claude Code
+ * until Phase 380, and since then Claude Code or every launchable agent (see
+ * "Every agent" below). A row with no scope is a phone, read, hashed, drawn and served
  * exactly as before that phase. Four rules keep it so, and a later round must
  * not undo any of them:
  *
@@ -200,11 +201,12 @@
  *     after the device lines.
  *   - THE JOIN HAS ONE WRITER WITH NO PRESS (D9): {@link fulfilPocketDoor},
  *     which records only {@link isPocketFulfilment}'s one shape (the invite
- *     gone, one device added at Read for Claude Code in that folder with its
- *     id derived from its key, no alert address, nothing else moved) over the
- *     record that was on file, compare-and-swap. Twelve near widenings are
- *     refused. It is the first writer that widens the door with no press, and
- *     it is narrower than every press.
+ *     gone, one device added at Read for the invite's agent in that folder
+ *     with its id derived from its key, no alert address, nothing else moved)
+ *     over the record that was on file, compare-and-swap. Fifteen near
+ *     widenings are refused since Phase 380 (twelve before it). It is the
+ *     first writer that widens the door with no press, and it is narrower than
+ *     every press.
  *   - TWO MORE SUBTRACTIONS (D15): one invite gone, and one held device lowered
  *     from Read and write to Read with its routes narrowed. Cancel and expiry
  *     write back the record the Share replaced, byte for byte, when it names
@@ -240,6 +242,33 @@
  *     stored routes with the invite's whole, so a join writes exactly the
  *     routes his press agreed to, and a raise or a lowering keeps them
  *     (`raisedScopeOf`, `loweredScopeOf`), the lowering still a subtraction.
+ *
+ * ## Every agent (Phase 380, build/p380/SPEC.md D1 to D7, D19)
+ *
+ * A scope's and an invite's `agent` is one of two literals
+ * (`./device-scope.ts`): `'claude'`, Claude Code's sessions alone, which every
+ * scope and invite written before Phase 380 holds and every Orchestrator one
+ * holds always; or `'*'`, every launchable agent's, which only a Sessions link
+ * made by his press since Phase 380 carries. Four rules keep it, and a later
+ * round must not undo any of them:
+ *
+ *   - THE TUPLES DO NOT CHANGE SHAPE: `'*'` is hashed in the agent's place, so
+ *     a `'claude'` row or invite hashes byte for byte as it did at 0.121.0 and
+ *     no door asks again after the update; a door with neither still hashes as
+ *     it shipped.
+ *   - THE READERS REFUSE `'*'` BESIDE ANY PEER ROUTE ({@link pocketInviteOf},
+ *     the scope's reader, {@link isPocketFulfilment}), so Orchestrator stays
+ *     Claude Code's whatever a store says.
+ *   - THE JOIN COPIES THE INVITE'S AGENT ({@link joinedDeviceOf}) and the check
+ *     requires the device's to equal it, so a join writes exactly the reach his
+ *     press agreed to: a Claude Code link made before this phase joins as
+ *     Claude Code alone.
+ *   - THE LINES SAY WHICH ({@link agentWordsOf}, the one helper): a `'*'`
+ *     device's and invite's lines say `agent sessions`, a `'claude'` one's
+ *     theirs, byte for byte.
+ *
+ * 0.119.0 to 0.121.0 drop a `'*'` row and invite whole, so a downgrade reads
+ * `changed`, asks one Allow and unpairs that Mac: never wider (D7).
  *
  * ## What this module does not do
  *
@@ -277,6 +306,8 @@ import { openSealedText, sealText } from '../config/seal';
 import { allowedRoutesOf } from './allowed-routes';
 import {
   POCKET_DEVICE_AGENT,
+  POCKET_EVERY_AGENT,
+  holdsAnyOrchestratorRoute,
   holdsOrchestratorRoutes,
   isLowerHex,
   isOrchestratorScope,
@@ -284,6 +315,7 @@ import {
   loweredScopeOf,
   pocketDeviceScopeOf,
   pocketScopeRoutesOf,
+  type PocketDeviceAgent,
   type PocketDeviceScope
 } from './device-scope';
 import {
@@ -660,9 +692,20 @@ function clauseListOf(clauses: readonly string[]): string {
 const SHARED_FOLDER_CLAUSE = ' and use its shared folder';
 
 /**
+ * PHASE 380 (build/p380/SPEC.md D3, D19): the words a line names its agent
+ * with, the ONE helper both hashed lines ask: `Claude Code` for
+ * {@link POCKET_DEVICE_AGENT}, so every line drawn before this phase is drawn
+ * byte for byte, and `agent` for {@link POCKET_EVERY_AGENT}.
+ */
+export function agentWordsOf(agent: PocketDeviceAgent): string {
+  return agent === POCKET_EVERY_AGENT ? 'agent' : 'Claude Code';
+}
+
+/**
  * PHASE 377 (build/p377/SPEC.md §5, D6): the one line a scoped device draws,
- * its hashed facts in words. The agent is always Claude Code (D1), so its
- * name is the line's own; the level is the scope's, in his two words.
+ * its hashed facts in words. The agent's words are {@link agentWordsOf}'s
+ * (Claude Code's before Phase 380, and every Orchestrator device's); the level
+ * is the scope's, in his two words.
  *
  * PHASE 379 (build/p379/SPEC.md D13): a device whose stored scope holds the
  * four peer routes ({@link isOrchestratorScope}) adds that it may use the
@@ -674,7 +717,7 @@ function scopedDeviceLine(phone: PocketPhoneFields, scope: PocketDeviceScope): s
     phone.signingKey,
     phone.exchangeKey,
     phone.clientKey
-  )}, to ${reach} the Claude Code sessions in ${scope.project}${isOrchestratorScope(scope) ? SHARED_FOLDER_CLAUSE : ''}`;
+  )}, to ${reach} the ${agentWordsOf(scope.agent)} sessions in ${scope.project}${isOrchestratorScope(scope) ? SHARED_FOLDER_CLAUSE : ''}`;
 }
 
 /** The day a share line names, by `Date#getDay`, in English whatever the Mac's language (D3). */
@@ -692,6 +735,10 @@ const SHARE_LINE_DAYS = Object.freeze(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri',
  * PHASE 379 (build/p379/SPEC.md D13): an Orchestrator invite, the one whose
  * stored routes hold the four peer routes, adds `and use its shared folder`
  * before the full stop. A Sessions invite's line is the one it drew.
+ *
+ * PHASE 380 (build/p380/SPEC.md D3): the agent's words are {@link
+ * agentWordsOf}'s, so an every-agent invite reads `your agent sessions` and a
+ * Claude Code one its line byte for byte.
  */
 export function shareLineOf(invite: PocketInviteFields): string {
   const end = new Date(invite.end);
@@ -700,7 +747,7 @@ export function shareLineOf(invite: PocketInviteFields): string {
   const orchestrator = holdsOrchestratorRoutes(invite.routes);
   return (
     `Lets the first Mac that opens your link before ${day} ${two(end.getHours())}:${two(end.getMinutes())} ` +
-    `read your Claude Code sessions of ${invite.name} (${invite.project})${orchestrator ? SHARED_FOLDER_CLAUSE : ''}.`
+    `read your ${agentWordsOf(invite.agent)} sessions of ${invite.name} (${invite.project})${orchestrator ? SHARED_FOLDER_CLAUSE : ''}.`
   );
 }
 
@@ -1057,15 +1104,18 @@ function inviteTupleOf(invite: PocketInviteFields): unknown[] {
  *   - `device` is new to the door by its id and by its client key, its id the
  *     one its own signing key derives ({@link phoneIdOf}), so nothing chose it;
  *     it carries no alert address, and its scope, read whole, is exactly the
- *     invite's: its folder, Read, Claude Code, the invite's stored routes, and
- *     that invite's id;
+ *     invite's: its folder, Read, the invite's agent, the invite's stored
+ *     routes, and that invite's id;
  *   - `after` is `before` with that invite gone and that device added, compared
  *     by the hashed text ({@link canonicalPocketText}), so no other field moves.
  *
  * Twelve near widenings are refused, each a row of `p378-invite.test.ts` A12:
  * Read and write, another folder, another agent, no scope (a phone), an alert
  * address, two devices, alerts switched, a route added to the door, the invite
- * kept, a chosen id, a wider route list, another invite named. Pure.
+ * kept, a chosen id, a wider route list, another invite named. PHASE 380
+ * (build/p380/SPEC.md D4) adds three, rows 13 to 15: an every-agent device over
+ * a Claude Code invite, a Claude Code device over an every-agent invite, and an
+ * every-agent invite beside a peer route. Pure.
  */
 export function isPocketFulfilment(
   before: PocketExecutionFields,
@@ -1076,12 +1126,16 @@ export function isPocketFulfilment(
   const open = before.invites ?? [];
   const agreed = open.find((i) => i.id === invite.id);
   if (agreed === undefined || JSON.stringify(inviteTupleOf(agreed)) !== JSON.stringify(inviteTupleOf(invite))) return false;
-  if (invite.level !== 'read' || invite.agent !== POCKET_DEVICE_AGENT) return false;
+  if (invite.level !== 'read') return false;
+  // PHASE 380 (D4): one of the two literals, and never every agent beside a peer route.
+  if (invite.agent !== POCKET_DEVICE_AGENT && invite.agent !== POCKET_EVERY_AGENT) return false;
+  if (invite.agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(invite.routes)) return false;
   if (device.id !== phoneIdOf(device.signingKey)) return false;
   if (device.pushToken !== '' || device.pushEnvironment !== '') return false;
   const scope = device.scope === undefined ? null : pocketDeviceScopeOf(device.scope);
   if (scope === null) return false;
-  const want = [invite.project, 'read', POCKET_DEVICE_AGENT, [...invite.routes], invite.id];
+  // PHASE 380 (D4): the device's agent is the invite's, exactly.
+  const want = [invite.project, 'read', invite.agent, [...invite.routes], invite.id];
   const held = [scope.project, scope.level, scope.agent, [...scope.routes], scope.invite];
   if (JSON.stringify(held) !== JSON.stringify(want)) return false;
   if (before.phones.some((p) => p.id === device.id || p.clientKey === device.clientKey)) return false;
@@ -1720,8 +1774,9 @@ function keptRecordOf(raw: unknown): ConfirmRecord | null {
  * D1, D7: one stored invite, whole, or null. Exactly its nine keys; its secret
  * the base64url of 16 bytes and its id THE ONE THAT SECRET DERIVES
  * ({@link inviteIdOf}), so nothing chose it; a folder a scope may hold; a name
- * {@link isInviteName} accepts; Read, Claude Code, and a stored copy of routes
- * a scope may hold; a whole end minute; and the record its press replaced.
+ * {@link isInviteName} accepts; Read, Claude Code or (Phase 380, D2) every
+ * agent, never every agent beside a peer route, and a stored copy of routes a
+ * scope may hold; a whole end minute; and the record its press replaced.
  * Anything else is not an invite Tortie wrote.
  */
 export function pocketInviteOf(raw: unknown): PocketStoredInvite | null {
@@ -1733,14 +1788,18 @@ export function pocketInviteOf(raw: unknown): PocketStoredInvite | null {
   bytes.fill(0);
   if (id !== derived) return null;
   if (!isPocketScopeProject(project) || !isInviteName(name)) return null;
-  if (level !== 'read' || agent !== POCKET_DEVICE_AGENT) return null;
+  if (level !== 'read') return null;
+  if (agent !== POCKET_DEVICE_AGENT && agent !== POCKET_EVERY_AGENT) return null;
   const routes = pocketScopeRoutesOf(raw['routes']);
   if (routes === null || !isInviteEnd(end)) return null;
+  // PHASE 380 (D2): Orchestrator stays Claude Code's.
+  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;
   const beforeShare = keptRecordOf(raw['beforeShare']);
   if (beforeShare === null) return null;
   // In the order the press writes one (`./invites.ts`), so a store read back
   // and written again is sealed as the same bytes.
-  return { id: derived, project, name, level: 'read', routes, agent: POCKET_DEVICE_AGENT, end, secret, beforeShare };
+  // The literal read, never a re-derived one (Phase 380, D2).
+  return { id: derived, project, name, level: 'read', routes, agent, end, secret, beforeShare };
 }
 
 /**
@@ -1812,15 +1871,15 @@ function joinRowsOf(raw: unknown, held: readonly PocketPhoneFields[]): PocketJoi
  * PHASE 378 (D9): the device a join adds, from what the joining Mac presented
  * and the invite it spent: its id derived from its own signing key, its label
  * and keys as presented, no alert address, and a scope that is exactly the
- * invite's (its folder, Read, Claude Code, the invite's stored routes and that
- * invite's id). One of the two places a stored row is given a scope, beside
+ * invite's (its folder, Read, the invite's agent since Phase 380 (D4), the
+ * invite's stored routes and that invite's id). One of the two places a stored row is given a scope, beside
  * {@link devicesWithScope}. {@link isPocketFulfilment} holds what it makes.
  */
 export function joinedDeviceOf(presented: PocketPresentation, invite: PocketInviteFields): PocketPhoneFields {
   const scope: PocketDeviceScope = Object.freeze({
     project: invite.project,
     level: 'read',
-    agent: POCKET_DEVICE_AGENT,
+    agent: invite.agent,
     routes: Object.freeze([...invite.routes]),
     invite: invite.id
   });

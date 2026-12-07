@@ -8,8 +8,9 @@
  * A row with no `scope` is a phone and reaches everything the door serves,
  * exactly as before this phase: nothing here is asked for it, and
  * {@link servedForDevice} hands it back the very array the door served. A
- * row WITH a scope reaches the Claude Code sessions of one project on this
- * Mac, at one of two levels, and nothing else.
+ * row WITH a scope reaches the agent sessions its scope names (Claude Code's,
+ * or since Phase 380 every launchable agent's: see "The agent" below) of one
+ * project on this Mac, at one of two levels, and nothing else.
  *
  * ## The scope lives on this Mac, and the device never names it
  *
@@ -76,6 +77,38 @@
  * the tuple did not change; it serves it Read alone, its peer ids unknown
  * there and never served. A downgrade is never wider (D12).
  *
+ * ## The agent is one of two literals (Phase 380, build/p380/SPEC.md D1 to D7)
+ *
+ * The scope's `agent` key holds exactly one of two values, and nothing else
+ * parses:
+ *
+ *   - {@link POCKET_DEVICE_AGENT}, `'claude'`: Claude Code's sessions alone.
+ *     Every scope written before Phase 380 holds it, and keeps it byte for
+ *     byte, so its hash and his record do not move; every Orchestrator scope
+ *     holds it, always.
+ *   - {@link POCKET_EVERY_AGENT}, `'*'`: the sessions of every agent in the
+ *     compiled launchable list (`../agents/registry`'s `LAUNCHABLE_AGENT_IDS`,
+ *     which no configuration reaches), never a shell, an id an `agents.json`
+ *     overlay alone holds, or an IDE capture row (Phase 346's start rule, his
+ *     answer 7; refusal 5). Only a join through a Sessions invite made by his
+ *     press since Phase 380 writes one.
+ *
+ * `'*'` is a VALUE of the existing key, never a sixth key and never the key's
+ * absence, so a row that lost its key never reads wider. Three rules hold it,
+ * and a later round must not undo any of them:
+ *
+ *   - {@link pocketDeviceScopeOf} refuses `'*'` beside ANY peer route, so an
+ *     Orchestrator scope claiming every agent is dropped whole at every read.
+ *   - {@link sessionInScope}'s every-agent arm asks the compiled list and never
+ *     compares a session's agent with the scope's, so a session whose agent were
+ *     literally `'*'` is outside.
+ *   - {@link raisedScopeOf} and {@link loweredScopeOf} KEEP the stored agent: a
+ *     level press never moves it, and an agent change is never a subtraction.
+ *
+ * 0.119.0 to 0.121.0 compare the agent with `'claude'` and drop a `'*'` row
+ * whole, so a downgrade unpairs an every-agent Mac (its record reads `changed`
+ * and asks one Allow) and is never wider (D7).
+ *
  * ## What this module does not do
  *
  * It is PURE: no file, no Electron, no clock, no log. It decides; the door,
@@ -85,11 +118,19 @@
 import type { PocketRouteId } from '@shared/ipc/pocket';
 import type { SharedFlavor } from '@shared/shared-projects';
 import type { Session } from '@shared/types';
+import type { LaunchableAgentId } from '@shared/types';
 import { LOCAL_MACHINE_ID } from '@shared/workspace-target';
+import { LAUNCHABLE_AGENT_IDS } from '../agents/registry';
 import { POCKET_PEER_ROUTE_IDS, type PocketPeerRouteId } from './door/table';
 
-/** The one agent a scoped device reaches (D1): Claude Code's registry id. Never configurable. */
+/** Claude Code's registry id (D1): a scope's agent before Phase 380, and every Orchestrator scope's. Never configurable. */
 export const POCKET_DEVICE_AGENT = 'claude' as const;
+
+/** PHASE 380 (build/p380/SPEC.md D1): every launchable agent's sessions. A Sessions scope's or invite's alone. */
+export const POCKET_EVERY_AGENT = '*' as const;
+
+/** The two agent literals a scope or an invite may hold (Phase 380, D1); nothing else parses. */
+export type PocketDeviceAgent = typeof POCKET_DEVICE_AGENT | typeof POCKET_EVERY_AGENT;
 
 /** The two levels, in his words "Read" and "Read and write". */
 export type PocketDeviceLevel = 'read' | 'read-write';
@@ -99,7 +140,8 @@ export interface PocketDeviceScope {
   /** The folder on THIS Mac, as `Session.projectPath` records it. */
   readonly project: string;
   readonly level: PocketDeviceLevel;
-  readonly agent: typeof POCKET_DEVICE_AGENT;
+  /** {@link POCKET_DEVICE_AGENT} or, since Phase 380, {@link POCKET_EVERY_AGENT} (D1). */
+  readonly agent: PocketDeviceAgent;
   /**
    * PHASE 378 (build/p378/SPEC.md D2): the routes a person's press agreed to
    * for this device, sorted, at most {@link POCKET_SCOPE_ROUTES_MAX}: a copy of
@@ -202,11 +244,13 @@ export function pocketScopeRoutesOf(raw: unknown): readonly PocketRouteId[] | nu
 /**
  * D2: the scope, whole, or null. Only a plain object whose own keys are
  * exactly `agent`, `invite`, `level`, `project` and `routes`; `agent` exactly
- * {@link POCKET_DEVICE_AGENT}; `level` one of the two words; `project` a folder
- * {@link isPocketScopeProject} accepts; `routes` a stored copy
- * {@link pocketScopeRoutesOf} accepts; `invite` 32 lowercase hex. Anything
- * else is null, and the row that carried it is dropped whole by the store's
- * reader, never read as a phone. Phase 377's three-key scope is one of them.
+ * {@link POCKET_DEVICE_AGENT} or (Phase 380, D1, D2) {@link POCKET_EVERY_AGENT},
+ * the latter never beside a peer route; `level` one of the two words;
+ * `project` a folder {@link isPocketScopeProject} accepts; `routes` a stored
+ * copy {@link pocketScopeRoutesOf} accepts; `invite` 32 lowercase hex.
+ * Anything else is null, and the row that carried it is dropped whole by the
+ * store's reader, never read as a phone. Phase 377's three-key scope is one of
+ * them.
  */
 export function pocketDeviceScopeOf(raw: unknown): PocketDeviceScope | null {
   if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return null;
@@ -218,12 +262,17 @@ export function pocketDeviceScopeOf(raw: unknown): PocketDeviceScope | null {
   const project = r['project'];
   const routes = pocketScopeRoutesOf(r['routes']);
   const invite = r['invite'];
-  if (agent !== POCKET_DEVICE_AGENT) return null;
+  if (agent !== POCKET_DEVICE_AGENT && agent !== POCKET_EVERY_AGENT) return null;
   if (level !== 'read' && level !== 'read-write') return null;
   if (!isPocketScopeProject(project)) return null;
   if (routes === null) return null;
   if (!isLowerHex(invite, 32)) return null;
-  return Object.freeze({ project, level, agent: POCKET_DEVICE_AGENT, routes, invite });
+  // PHASE 380 (D2): Orchestrator stays Claude Code's. Every agent beside even
+  // one peer route is refused whole, so no store can make an Orchestrator
+  // scope that reaches every agent.
+  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;
+  // The literal read, never a re-derived one (D2).
+  return Object.freeze({ project, level, agent, routes, invite });
 }
 
 /**
@@ -267,6 +316,19 @@ function isOrchestratorRoute(id: string): boolean {
 }
 
 /**
+ * PHASE 380 (build/p380/SPEC.md D2): does this stored copy of routes hold ANY
+ * of the four peer routes? Asked beside {@link POCKET_EVERY_AGENT} by the
+ * scope's reader, the invite's reader and the join's check (`./pairing.ts`),
+ * each of which refuses every agent beside even one, so an Orchestrator scope
+ * or invite is Claude Code's whatever a store says. ANY rather than
+ * {@link holdsOrchestratorRoutes}'s EVERY, so a half-Orchestrator row cannot
+ * slip through either.
+ */
+export function holdsAnyOrchestratorRoute(routes: readonly string[]): boolean {
+  return routes.some((id) => isOrchestratorRoute(id));
+}
+
+/**
  * D12: a level's stored copy with the scope's own peer routes KEPT, sorted,
  * frozen. A scope that holds none is answered `levelRoutes` itself, so a
  * Sessions device's raise writes exactly the copy it wrote before this phase.
@@ -286,13 +348,17 @@ function withKeptPeerRoutes(levelRoutes: readonly PocketRouteId[], scope: Pocket
  * PHASE 379 (D12): the stored peer routes are KEPT, because a lowering takes
  * the four writes away and never the shared folder: Orchestrator ends only by
  * Remove. A scope with none narrows exactly as before.
+ *
+ * PHASE 380 (D6): the stored agent is KEPT. A lowering of an every-agent Mac
+ * stays every agent's, so it is still a subtraction; it never narrows to
+ * Claude Code with no word.
  */
 export function loweredScopeOf(scope: PocketDeviceScope): PocketDeviceScope {
   const read = POCKET_LEVEL_ROUTES.read;
   return Object.freeze({
     project: scope.project,
     level: 'read',
-    agent: POCKET_DEVICE_AGENT,
+    agent: scope.agent,
     routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id))),
     invite: scope.invite
   });
@@ -306,12 +372,15 @@ export function loweredScopeOf(scope: PocketDeviceScope): PocketDeviceScope {
  * PHASE 379 (D12): with its stored peer routes KEPT ({@link withKeptPeerRoutes}),
  * so a raise never ends Orchestrator; a scope with none is raised exactly as
  * before.
+ *
+ * PHASE 380 (D6): the stored agent is KEPT. A raise of a Claude Code Mac stays
+ * Claude Code's: no level press ever widens which agents a Mac reaches.
  */
 export function raisedScopeOf(scope: PocketDeviceScope): PocketDeviceScope {
   return Object.freeze({
     project: scope.project,
     level: 'read-write',
-    agent: POCKET_DEVICE_AGENT,
+    agent: scope.agent,
     routes: withKeptPeerRoutes(scopeRoutesFor('read-write'), scope),
     invite: scope.invite
   });
@@ -353,14 +422,20 @@ export function peerRoutesForDevice(scope: PocketDeviceScope | undefined): reado
 
 /**
  * D1: a listed session inside the scope. On this Mac (no `machine`, no
- * `machineGone`), its agent the scope's, its project the scope's folder by
- * `===`. A shell, another agent, another project or another machine is not.
+ * `machineGone`), its project the scope's folder by `===`, and its agent:
+ * for a Claude Code scope exactly {@link POCKET_DEVICE_AGENT}, as before; for
+ * an every-agent scope (Phase 380, D5) one of the compiled
+ * `LAUNCHABLE_AGENT_IDS`, never compared with the scope's own `'*'`. A shell,
+ * an overlay-only id, an IDE capture row, another project or another machine
+ * is not.
  */
 export function sessionInScope(session: Session, scope: PocketDeviceScope): boolean {
   return (
     session.machine === undefined &&
     session.machineGone === undefined &&
-    session.agent === scope.agent &&
+    (scope.agent === POCKET_EVERY_AGENT
+      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId)
+      : session.agent === POCKET_DEVICE_AGENT) &&
     session.projectPath === scope.project
   );
 }

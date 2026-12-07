@@ -6,6 +6,10 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ## Unreleased
 
+### Changed
+
+- A shared project's Sessions link now lets the other Mac see every agent's sessions in that project, not just Claude Code's, and type into them once you allow it. A Mac or link shared before this version keeps Claude Code's alone until you share again, and a Mac on an older version that joins a new link marks every session as Claude Code's.
+
 ### Fixed
 
 - Opening an invite link on the Mac that joins now shows the link in the Join sheet's Invite link box, with its secret hidden, so it no longer looks as if the link did not arrive ([`b1ba9efa`](https://github.com/gregce/tortie/commit/b1ba9efa))

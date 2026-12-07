@@ -10,8 +10,9 @@
  * there, and never spelled inside a component.
  *
  * WHAT IS NOT HERE, on purpose. The share line ("Lets the first Mac that opens
- * your link before … read your Claude Code sessions of … (…).") and the
- * raise line are MAIN'S: they are the hashed facts his press records, so the
+ * your link before … read your agent sessions of … (…).", Claude Code's for a
+ * link made before Phase 380 or an Orchestrator one) and the raise line are
+ * MAIN'S: they are the hashed facts his press records, so the
  * renderer draws main's bytes and composes neither (D3, D16). The five
  * sentences a bad link gets are main's too (D28), carried on the arrival's
  * `refusal`. A write's own refusal is main's `PocketWriteAnswer` sentence.
@@ -54,8 +55,19 @@
  * beside the share sheet's own Mode words, and the lead line, `Share a
  * Project…`, the foot line and the button's hover directly after `CLAUDE_ONLY`
  * in the Settings, Shared Projects block. `__tests__/p3793-empty-face.test.tsx`
- * (row E8) holds the face to 58 words exactly. `SHARE_NEEDS_LOCAL` is the File
- * menu's toast, a different sentence for a different surface.
+ * (row E8) holds the face to 57 words exactly since Phase 380. `SHARE_NEEDS_LOCAL`
+ * is the File menu's toast, a different sentence for a different surface.
+ *
+ * PHASE 380 (build/p380/SPEC.md D15 to D19): a Sessions share made from that
+ * phase on reaches every launchable agent's sessions of the folder, not Claude
+ * Code's alone, so the words stop saying Claude Code where it is no longer
+ * true and keep it where it is. `CLAUDE_ONLY` is no longer a line at the top
+ * of Settings, Shared Projects: it is the hover of Claude Code's mark on a row
+ * that still reaches Claude Code alone (a Mac or link shared before Phase 380,
+ * or an Orchestrator one), and the join sheet's line for an Orchestrator link.
+ * `STEP_SESSIONS` is `Sessions`, with no mark, and `FLAVOR_LINE.sessions` says
+ * agent sessions. The counts move with them: the join sheet 17 words, the
+ * joining sheet 19, the three Sessions sheets 72, the empty face 57.
  */
 
 import type { SharedFlavor, SharedLevel } from '@shared/shared-projects';
@@ -181,7 +193,12 @@ export const wroteMark = (label: string, at: number): string => `${label} wrote 
 // ---------------------------------------------------------------------------
 
 export const SHARED_PROJECTS_TITLE = 'Shared Projects';
-/** The glyph line (his "an icon say so"): Claude Code's mark stands before it. */
+/**
+ * His "an icon say so". Since Phase 380 (D17, D18) the hover and accessible
+ * name of Claude Code's mark on a Settings row that reaches Claude Code's
+ * sessions alone, and the join sheet's line, after the mark, for an
+ * Orchestrator link; never a line at the top of the page.
+ */
 export const CLAUDE_ONLY = 'Claude Code sessions only';
 /**
  * Phase 379.3 (build/p3793/SPEC.md D5): the page with nothing shared and
@@ -236,9 +253,13 @@ export const joiningTitle = (name: string): string => `Joining ${name}`;
 export const findingRow = (from: string): string => `Finding ${from}`;
 /** Under the first row while it runs: the public name can take minutes. */
 export const FIRST_TIME_NOTE = 'The first time can take a few minutes.';
-/** The second and third rows; the second is the press's own word. */
+/**
+ * The second and third rows; the second is the press's own word. The third
+ * names no agent and draws no mark since Phase 380 (D18): before the owner
+ * answers, this Mac cannot know which agents the link reaches.
+ */
 export const STEP_JOIN = BTN_JOIN;
-export const STEP_SESSIONS = 'Claude Code sessions';
+export const STEP_SESSIONS = 'Sessions';
 /** A row not reached yet. A row running shows its time, a row done its mark. */
 export const STATE_NEXT = 'next';
 export const BTN_STOP = 'Stop';
@@ -284,7 +305,8 @@ export const FLAVOR_LABEL: Readonly<Record<SharedFlavor, string>> = {
  * Mac do, one line each, under its label on the empty Shared Projects page.
  */
 export const FLAVOR_LINE: Readonly<Record<SharedFlavor, string>> = {
-  sessions: 'They see your Claude Code sessions, and type into them if you allow.',
+  // Phase 380 (D17): a Sessions share made now reaches every agent's sessions.
+  sessions: 'They see your agent sessions, and type into them if you allow.',
   orchestrator: 'Their Mac clones the project and runs its own orchestrator beside yours.'
 };
 /** The Orchestrator sheet's second step row: the project's shared folder (D2, D13). */

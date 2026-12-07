@@ -335,6 +335,13 @@ describe('A4', () => {
       { ...ok, agent: 'Claude' },
       { ...ok, agent: 'claude ' },
       { ...ok, agent: 'shell' },
+      // PHASE 380 (build/p380/SPEC.md D1, D2; moved on purpose): `'*'` is read
+      // (below), but never beside a peer route, and no other spelling of it is.
+      { ...ok, agent: '*', routes: scopeRoutesFor('read', 'orchestrator') },
+      { ...ok, agent: '*', routes: [...scopeRoutesFor('read'), 'pull'].sort() },
+      { ...ok, agent: ' *' },
+      { ...ok, agent: '**' },
+      { ...ok, agent: ['*'] },
       { ...ok, level: 'write' },
       { ...ok, level: 'read_write' },
       { ...ok, level: '' },
@@ -354,6 +361,9 @@ describe('A4', () => {
         const read = pocketDeviceScopeOf({ agent: 'claude', level, project, routes, invite: INVITE });
         expect(read).toEqual({ project, level, agent: 'claude', routes, invite: INVITE });
         expect(Object.isFrozen(read)).toBe(true);
+        // PHASE 380 (D1): an every-agent scope reads back with its literal.
+        const every = pocketDeviceScopeOf({ agent: '*', level, project, routes, invite: INVITE });
+        expect(every).toEqual({ project, level, agent: '*', routes, invite: INVITE });
       }
     }
   });
