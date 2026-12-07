@@ -46101,13 +46101,44 @@ Written on 2026-12-01 as the unqueued Orchestrator entry (G6 to G10) and edited 
 - Any change to the door, its routes, hash or lines, a phone's bytes, or Start (379.1).
 - The tortie.sh screenshots, which have predated the current Settings rail since 2026-08-27.
 
-## A second join after Leave refuses at Start until the first copy's shared folder is deleted (Phase 379.2's measure, 2026-12-04) NOT QUEUED
+## Phase 379.6 — "1. i" (his ruling of 2026-12-07 on the two cures below) — Shared Projects, Orchestrator: a second join after Leave clones a fresh copy rather than adopt one another share holds (Phase 379.2's measure, 2026-12-04) QUEUED 2026-12-07
 
 **What was measured.** Phase 379.2 reproduced it at `cec8c95e` and stated it (`build/p3792/SPEC.md` D12, §11.6, probe:p379's RJ arm). After Leave, a new Orchestrator join of the same project adopts the copy at `~/<name>` the first join used. That copy still holds the first join's `.tortie-shared` folder, whose marker names the first join's share, so the coordinator refuses the folder and Start answers `Tortie could not write the rules. Nothing was started.` on every press. Deleting that copy's `.tortie-shared` lets Start make the session. Only `~/<name>` is ever adopted, so a first join that cloned into `~/<name>-2` does not meet it. The join sheet's Into names that copy first since 379.2, so the sheet says where the code goes.
 
 **Stated for 0.120.0.** The tortie.sh page and the limits say: "After Leave, joining the same project again can use the copy at ~/app the first join used, which Into names first. That copy still holds the first join's .tortie-shared folder, so Start says “Tortie could not write the rules. Nothing was started.” Delete that folder, then press Start again."
 
 **Two cures, for his ruling.** (i) The adopt step passes over a clone whose marker names another share: a read of the marker that moves no removal path, and the code then goes into `~/<name>-2`, a second copy. (ii) The setup takes the old folder away through the shared folder's hardened removal path (the third fix round's rename into the trash), which 379.2 kept out of scope because that path is the one Phase 379's MAJOR was about.
+
+**His ruling, 2026-12-07: cure (i).** Shown the two cures as a table, he answered "1. i 2. reelease and include it": build (i), and ship it in the same release as Phase 380.1.
+
+**Subject.** `fix(sharing): a second join after Leave clones a fresh copy rather than adopt the first join's`
+
+**First body line.** `Phase 379.6: the setup passes over a clone whose shared folder names another share`
+
+**Semver.** Patch, one Fixed item under `## Unreleased`: joining the same project again after Leave no longer stops at Start; the code goes into a fresh copy beside the old one. The link is added by the follow-up. Released with 380.1, on his word.
+
+**Tier 2, with an attack.** It moves where the second Mac's setup puts the code and which existing folder it adopts; it removes nothing and spawns nothing new (the clone it already makes goes to another folder). He reported the need, so the parent (0.122.0) is measured: the gates, one app run (probe:p379's RJ, IN and IP arms beside 0.122.0), and an attack on the marker read (hostile `.tortie-shared` shapes).
+
+**The mechanism, as read from the tree.**
+
+1. `chooseFolder` in `src/main/sharing/setup.ts` adopts `plan.adopt` (`~/<name>`) or the recorded folder when `deps.isCloneOf(folder, remote)` holds. It gains one more condition on both adopt branches: the folder's `.tortie-shared` is absent, or its marker (`SHARED_MARKER`, `.tortie`) names THIS join's share. A folder whose marker names another share, or whose `.tortie-shared` cannot be read as a plain folder with a readable marker, is passed over and the code goes into the first free `~/<name>-<n>`.
+2. The marker is read through `src/main/sharing/disk.ts` and `folder.ts`'s own reader (`markerOf`, `readSmall`, no link followed, at most 64 bytes), exported as one pure question; nothing is written, renamed or removed in the passed-over copy (gate:sharedfolder holds the domain's file calls).
+3. The join sheet's Into (`intoOf`) names one folder rule with the setup (Phase 379.2, D6): the spec decides whether Into, which knows the invite's share before Join, names `~/<name>-<n>` alone when `~/<name>`'s marker names another share, so the sheet never names a folder the code does not go in.
+4. The tortie.sh limit sentence and README line written for 0.120.0 ("Delete that folder, then press Start again") are retired: the site change rides the release's site sync on his word.
+
+**The proof, run rather than read.**
+
+- probe:p379's RJ arm moved on purpose: after Leave, a fresh Orchestrator link, Into names the fresh folder, Start makes ONE session in `<home>/p1-2`, the first copy's files and its `.tortie-shared` byte for byte untouched; at 0.122.0 the parent's refusal reproduced. IN and IP read as before where no other share's marker is present.
+- Attack over the shipping reader: `.tortie-shared` as a link, a file, a FIFO, a folder holding a marker that is a link, empty, over 64 bytes, this share's id with a trailing byte, another share's id, unreadable; each either passed over or adopted exactly as the spec says, nothing in the copy moved.
+- Gates: `gate:sharedfolder`, `conformance:pocket`, `npm test`, the p379 vitest files.
+
+**Menus.** None move.
+
+**What is NOT in this phase.**
+
+- Cure (ii): removing or rewriting anything in the first copy.
+- Cleaning up old copies, or telling the person a second copy was made beyond the Code row's folder.
+- Any change to a Sessions join.
 
 ## Phase 379.3 — "I thought the settings page for sharing sessions was going to have more information on it? like there is no information or explanation at all?" — Shared Projects: the page explains itself and starts a share when nothing is shared (operator, 2026-12-06) QUEUED 2026-12-06, LANDED 2026-12-06 `f725c049`
 
@@ -47748,3 +47779,4 @@ cycle rather than only the evening it was written.
 - 2026-12-07, **0.122.0 PUBLISHED as Latest** (379.5, 380): release run 47754562533 green; sha512s match latest-mac.yml, codesign strict, stapled app and DMG, Notarized Developer ID, arm64, the `tortie` scheme; notes set to the CHANGELOG entry; tortie.sh `6403508` live. Phase 380.1 building.
 - 2026-12-07, **PHASE 380.1 LANDED, `914c4892` — Shared Projects, Sessions: shell sessions too** (Tier 3; `wf_cccbe6cb-25e` and `wf_feabfeb4-914`; one CHANGELOG item under Unreleased, Changed, linked). A Sessions link made now (`'*+shell'`) reaches the project's shell sessions on this Mac as well as every compiled agent's; a `'*'` share from 0.122.0 keeps agents alone; Orchestrator stays Claude Code. Matrix lens needs_work (38 words on the share sheet, one over his brief), fixed and reverified; the attack lens died on an API overload and was run again on its own: approved. probe:p378 20 of 20, probe:p3782 13 of 13 (its page reader fixed at landing), battery green. Unreleased; waits on his word.
 - 2026-12-07, **CI on `914c4892` red once, green on its rerun**: `p378-client` C4 read the door-side line peak at 4 (the client's own peak 3) on a loaded runner, the first time in this file's history; 6 of 6 locally at `ad6cd308`. 380.1 moved no line of `src/main/sharing/client.ts`. Read as the test door counting a line's close later than the client's grace (`SHARE_LINE_GRACE_MS`, Phase 378.3) when its one process is starved. WRITTEN DOWN, NOT QUEUED: if it recurs, a phase measures whether the real door can see a fourth line from one joining Mac, which would leave a phone behind the same address no free line for that moment.
+- 2026-12-07, **HIS RULINGS: the re-join cure (i), and release 380.1 with it** ("1. i 2. reelease and include it"). **PHASE 379.6 QUEUED — Shared Projects, Orchestrator: a second join after Leave clones a fresh copy rather than adopt the first join's** (Tier 2 with an attack), its written-down entry edited in place under his exception. Then 0.123.0 with 380.1 and 379.6.
