@@ -46326,6 +46326,43 @@ REMOTE ACCESS
 - A per-kind choice on the share sheet (agents alone, or agents and shells).
 - Any change to what a paired phone reaches or to a phone build.
 
+## Phase 381 — "when i join a shard project from another person, I should be able to see on my phone ... see projects shared w/ me that i've joined if I connect to tortie on my phone and then build that so I can get a new build to test flight" — Shared Projects on the phone: a joined project's sessions on the joining Mac's paired phone (operator, 2026-12-07) QUEUED 2026-12-07
+
+**Subject.** `feat(phone): a project shared with your Mac shows on your phone, as your Mac sees it`
+
+**First body line.** `Phase 381: the joining Mac's door lists and relays the sessions of the projects it joined`
+
+**Semver.** Minor, one Added item under `## Unreleased`: the phone paired with a Mac that joined a shared project lists that project's sessions under the Mac that shares it, and reads and types into them as that Mac may. Plus phone build 14 for TestFlight. Not released without his word.
+
+**Tier 3.** It carries another person's sessions to a device of the joining person's through a new path, it changes what a paired phone reaches, and it ships a phone build. The gates, a research step that attacks before the spec, a per-row matrix (local sessions, a Sessions join at Read and at Read and write, an Orchestrator join's other Mac, every agent and a shell), two independent methods one of which is an attack, the parent (0.123.0 and phone build 13) measured, and the Simulator.
+
+**Charter.** He asked on 2026-12-07, after 0.123.0: when his Mac joins a project another person shares, the phone paired with his Mac should show it. Today a phone reaches its own Mac's sessions only: `/v1/sessions` composes from `facts.sessions()` (`src/main/pocket/facts.ts`, the manifest's list), and a joined project's sessions live in the joining Mac's sharing client (`src/main/sharing/sessions.ts`, `sharedTargetOf`, `src/main/sharing/client.ts`), drawn by `src/renderer/sharing/SharedPane.tsx`. Research 148 and Phases 377 to 380.1 bound what the joining Mac may do with them (the level the owner set, Read or Read and write; the agents the scope reaches).
+
+**The mechanism, to be settled by the research and the spec.**
+
+1. The joining Mac's door lists, beside its own, the sessions of every join it holds, each row named as the owner's Mac and project, with the agent mark the owner's door names.
+2. A read or write the phone makes on such a row is relayed by the joining Mac through the client it already holds to the owner's door (screen, scrollback, keys, paste, and the press and message where the agent allows), so the phone never reaches more than the joining Mac: the owner's door holds the level and the scope as today; the joining Mac never widens it.
+3. A phone build older than 14 sees nothing new (gate:onlyadd: rows reach only a phone that asks for them), and no frozen set moves.
+4. The iPhone app (`ios/Tortie/**`): the shared rows in Sessions and Needs input under the sharing Mac's name with their marks, the Terminal for them, and no End, Remove, Rename or Start on them; phone build 14.
+
+**Defaults the build proceeds on, each his to change.**
+
+- The phone sees exactly what its Mac sees of a join, at the level the owner set; the owner's side is unchanged and not told separately (the share already reaches that person's Mac).
+- No End, Remove, Rename or Start on a shared row (the joining Mac offers none).
+- No phone alert for a shared session in this phase.
+- Every join kind: a Sessions join's sessions, and an Orchestrator join's other-Mac sessions the joining Mac lists.
+
+**The proof, run rather than read.** Research (the door, the client, the phone app) attacked before the spec; probe:p378 extended with a phone paired to the JOINING Mac (the node phone) listing, reading and typing into joined rows at Read and at Read and write, nothing wider than the Mac, a phone at build 13's wire seeing nothing new; probe:p316 (the Simulator) drawing and opening a shared row; test:ios; the gates (conformance:pocket, the hostile client, ablation:p313, gate:onlyadd, conformance:ios, conformance:phonecopy).
+
+**Menus.** None move on the Mac.
+
+**What is NOT in this phase.**
+
+- Sharing from the phone, or joining from the phone.
+- Alerts for shared sessions.
+- End, Remove, Rename or Start on a shared session from the phone.
+- Any change to what an owner's door allows a joining Mac.
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47782,3 +47819,4 @@ cycle rather than only the evening it was written.
 - 2026-12-07, **HIS RULINGS: the re-join cure (i), and release 380.1 with it** ("1. i 2. reelease and include it"). **PHASE 379.6 QUEUED — Shared Projects, Orchestrator: a second join after Leave clones a fresh copy rather than adopt the first join's** (Tier 2 with an attack), its written-down entry edited in place under his exception. Then 0.123.0 with 380.1 and 379.6.
 - 2026-12-07, **PHASE 379.6 STARTED — the re-join clones a fresh copy** (`wf_0fa96fd8-d33`, script keep/scripts/p3796.js; worktree wt-p3796 at `ae8f60e0`, parents wt-p3796-parent at 0.122.0 `3fed991f` and probe:p379's three, `3e87955d`, `3a493fcf`, `cec8c95e`). Spec, main and probe builders, integrate, attack and app lenses, fix once, reverify.
 - 2026-12-07, **PHASE 379.6 LANDED, `680531bd` — the re-join clones a fresh copy** (Tier 3; `wf_0fa96fd8-d33`, resumed after a usage limit refused its first verify round; one CHANGELOG item under Unreleased, Fixed, linked). After Leave a second Orchestrator join passes over a copy whose `.tortie-shared` names another share and clones `~/<name>-<n>`; a join stuck on 0.120.0 to 0.122.0 heals on update before Start; nothing in the old copy moves. Both lenses approved (nits); the main session's own attack and probe:p379 30 of 30 kept beside them. Battery green but for F15 and C4 under a load near 47, each 3 of 3 alone. Next: 0.123.0 (380.1, 379.6) on his word.
+\n- 2026-12-07, **PHASE 381 QUEUED — Shared Projects on the phone: a joined project's sessions on the joining Mac's paired phone** (Tier 3, research first, then phone build 14 for TestFlight), on his ask. 0.123.0 publishing beside it.\n
