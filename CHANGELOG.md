@@ -8,7 +8,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ### Changed
 
-- A shared project's Sessions link now also shows the other Mac the project's shell sessions on this Mac, and lets it type into them once you allow it. A Mac or link shared before this version keeps what it had until you share again, and a Mac on 0.121.0 or older shows those shells as Claude Code sessions.
+- A shared project's Sessions link now also shows the other Mac the project's shell sessions on this Mac, and lets it type into them once you allow it. A Mac or link shared before this version keeps what it had until you share again, and a Mac on 0.121.0 or older shows those shells as Claude Code sessions ([`914c4892`](https://github.com/gregce/tortie/commit/914c4892))
 
 ## 0.122.0 (2026-12-07)
 

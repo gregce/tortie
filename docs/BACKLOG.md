@@ -46259,7 +46259,7 @@ REMOTE ACCESS
 - Any change to what a paired phone reaches or to a phone build.
 - Widening a share made before this phase without his press.
 
-## Phase 380.1 — "we might as well also share shells like the phone why not?" — Shared Projects, Sessions: shell sessions too, as the phone reaches them (operator, 2026-12-07) QUEUED 2026-12-07
+## Phase 380.1 — "we might as well also share shells like the phone why not?" — Shared Projects, Sessions: shell sessions too, as the phone reaches them (operator, 2026-12-07) QUEUED 2026-12-07, LANDED 2026-12-07 `914c4892`
 
 **Subject.** `feat(sharing): a Sessions share reaches the project's shell sessions too, as the phone does`
 
@@ -47746,3 +47746,4 @@ cycle rather than only the evening it was written.
 - 2026-12-07, **PHASE 380.1 QUEUED — Shared Projects, Sessions: shell sessions too, as the phone reaches them** (Tier 3), on his answer to Phase 380's §15 question 1 ("we might as well also share shells like the phone why not?"). A new scope value; `'*'` shares made under 0.122.0 keep agents alone; Orchestrator stays Claude Code.
 - 2026-12-07, **PHASE 380.1 STARTED — Shared Projects, Sessions: shell sessions too** (`wf_cccbe6cb-25e`, script keep/scripts/p3801.js; worktree wt-p3801 at `fe612ba3`, parents wt-p3801-parent at 0.122.0 `3fed991f`, wt-p3801-p378parent at `aef94984` and wt-p3801-p380parent at 0.121.0 `0f6df6bc`). Spec, four builders, integrate, attack and per-row matrix verifiers, fix once, reverify.
 - 2026-12-07, **0.122.0 PUBLISHED as Latest** (379.5, 380): release run 47754562533 green; sha512s match latest-mac.yml, codesign strict, stapled app and DMG, Notarized Developer ID, arm64, the `tortie` scheme; notes set to the CHANGELOG entry; tortie.sh `6403508` live. Phase 380.1 building.
+- 2026-12-07, **PHASE 380.1 LANDED, `914c4892` — Shared Projects, Sessions: shell sessions too** (Tier 3; `wf_cccbe6cb-25e` and `wf_feabfeb4-914`; one CHANGELOG item under Unreleased, Changed, linked). A Sessions link made now (`'*+shell'`) reaches the project's shell sessions on this Mac as well as every compiled agent's; a `'*'` share from 0.122.0 keeps agents alone; Orchestrator stays Claude Code. Matrix lens needs_work (38 words on the share sheet, one over his brief), fixed and reverified; the attack lens died on an API overload and was run again on its own: approved. probe:p378 20 of 20, probe:p3782 13 of 13 (its page reader fixed at landing), battery green. Unreleased; waits on his word.
