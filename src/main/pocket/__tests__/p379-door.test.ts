@@ -583,8 +583,10 @@ describe('R5', () => {
       // PHASE 380 (D3, D4; moved on purpose): a Sessions link drafted now is every
       // agent's, so its device's line says so; a Claude Code invite's line (the
       // facts above, as 0.121.0 made them) is Phase 378's byte for byte.
-      expect(invite.agent).toBe('*');
-      expect(describePocketDoor(h.fields()).lines).toContain(`Allows "Studio", key ${fp}, to read the agent sessions in /Users/someone/p1`);
+      // PHASE 380.1 (build/p3801/SPEC.md D3, D4; moved on purpose): since then it
+      // reaches the folder's shells too, and its device's line names them.
+      expect(invite.agent).toBe('*+shell');
+      expect(describePocketDoor(h.fields()).lines).toContain(`Allows "Studio", key ${fp}, to read the agent and shell sessions in /Users/someone/p1`);
       // An Orchestrator invite of the same folder is a different agreement: its slot hashes apart.
       const orchFacts = { ...facts, routes: scopeRoutesFor('read', 'orchestrator') };
       expect(pocketExecutionHash(fieldsWithInvite(BASE, orchFacts))).not.toBe(pocketExecutionHash(fieldsWithInvite(BASE, facts)));

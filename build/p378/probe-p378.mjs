@@ -200,6 +200,62 @@
  *        parent's own reading holds neither every-agent row nor link, and the
  *        0.121.0 Mac lists Claude Code's two sessions as before: never wider
  *
+ * PHASE 380.1 (build/p3801/SPEC.md §10.1): A SESSIONS SHARE MADE NOW REACHES THE
+ * FOLDER'S SHELL SESSIONS TOO. A link HEAD makes carries the agent
+ * `'*+shell'`; a `'*'` share made at 0.122.0 keeps its meaning (agents, no
+ * shell) after the upgrade. The run gains a THIRD parent,
+ * `P3801_PARENT_CHECKOUT` (a BUILT 3fed991f, 0.122.0; exit 2 without it when
+ * S0, E1 or DS is asked, and refused when it names HEAD or either other
+ * parent), a FOURTH copy and a second shell:
+ *
+ *   JOINER1 `<run>/joiner1-profile`, socket `gmux-p378m…`, a Mac that joins
+ *           at 0.122.0 through a relay of its own (198.51.100.50).
+ *
+ *   THE WORLD gains `p378-shell2`, a shell in P2, made at PA beside P1's
+ *   `p378-shell`; both are the run's own login shell (SHELL=/bin/sh, the
+ *   scratch HOME and ZDOTDIR, HISTFILE=/dev/null). Nothing typed into a shell
+ *   is followed by Enter, nothing pasted into one holds a line break, and every
+ *   shell reading is this file's own `capture-pane -p` of that pane. Before RD
+ *   reads the P1 shell (the fix round), this file writes SHELL_PRINT to that
+ *   pane's own terminal device, as a program's output and never as typing, so
+ *   its screen holds coloured rows and wide characters to compare.
+ *
+ *   THE LAUNCHES now: PA, E0, then S0 (the OWNER at 0.122.0 with JOINER1
+ *   inside it), HEAD's owner (H0, E1 with JOINER0 and JOINER1 again, SH to RM,
+ *   and DG's setup), then DS (the OWNER at 0.122.0 with JOINER1 and JOINER0),
+ *   then DG. Each copy's LAST launch names its socket, so the census reads four.
+ *
+ *   S0   0.122.0, over the store E0 left, publishes with NO press, shares P1
+ *        (an every-agent link, its line saying agent sessions), and the
+ *        0.122.0 Mac lists P1's fourteen agent sessions, each as its own
+ *        agent, and NO shell, in P1 or in P2
+ *   E1   (moved) HEAD over the store holding the 0.121.0 and the 0.122.0 Mac:
+ *        no press, its hash and lines 0.122.0's last (S0's); the 0.121.0 Mac
+ *        lists Claude Code's alone and the 0.122.0 Mac every agent and still
+ *        no shell; Settings draws Claude Code's mark on the first, nothing on
+ *        the second, and the shell mark on neither
+ *   SH, JN, RD, LV (moved): HEAD's Share is an every-agent-and-shell link: its
+ *        line says agent and shell sessions with no mark; the joiner lists
+ *        P1's fourteen agent sessions AND `p378-shell` (drawn as a shell,
+ *        with the mark the owner draws), never `p378-shell2`; Settings draws
+ *        the Mac's row with the shell mark (hover `Shell sessions too`); the
+ *        joiner opens the shell and matches the owner's `capture-pane -p`;
+ *        after his raise (its line naming agent and shell sessions) one key
+ *        and one paste land on the shell's input line and in no agent's log,
+ *        no message line or digit is offered for it and no press or message
+ *        sent; `p378-shell2` answers as an id nobody has, its pane unmoved
+ *   DS   0.122.0 over the store HEAD left (DG's node client joined by an
+ *        every-agent-and-shell link, a second such link open, the 0.121.0 and
+ *        the 0.122.0 Mac): `changed`, nothing published until the Allow this
+ *        file presses through main; after it that client is refused at the
+ *        door, 0.122.0's own reading holds neither the new Mac nor the new
+ *        link, the 0.122.0 Mac lists P1's agent sessions and no shell, and the
+ *        0.121.0 Mac Claude Code's two: never wider. (The `'*+shell'` Mac
+ *        here is DG's node client: the HEAD joiner copy was removed at RM, so
+ *        there is no strip of its own to read.)
+ *   DG   (moved) as before, the every-agent-and-shell client having read the
+ *        P1 shell beside every agent at HEAD
+ *
  * WHAT IT NEVER PRINTS. The link, its secret, its keys, and the joining Mac's
  * label (which the joining copy chooses, and may be a computer's name): every
  * reading carries a sha256 or a boolean in their place.
@@ -217,15 +273,19 @@
  * home, and nothing else of it.
  *
  * HOW LONG. 135 to 404 s before Phase 380 (the 378 integrator's runs). Phase
- * 380's arms add four launches and fifteen sessions; the spec budgets 12 to 25
+ * 380's arms add four launches and fifteen sessions; 203 to 236 s measured with
+ * them. Phase 380.1 adds five launches and a session; the spec budgets 6 to 10
  * minutes; not yet measured with them.
  *
  * VERIFIERS ONLY: it starts Electrons. Take the orchestrator's lock.
  *
- *   npm run build && P378_PARENT_CHECKOUT=<a BUILT aef94984> P380_PARENT_CHECKOUT=<a BUILT 0f6df6bc> npm run -s probe:p378
- *   P378_ARMS=SH,LK,…   the arms to run (default all; PA, H0 and RUN are always read; E0 is run when E1 or DG is)
+ *   npm run build && P378_PARENT_CHECKOUT=<a BUILT aef94984> P380_PARENT_CHECKOUT=<a BUILT 0f6df6bc> \
+ *     P3801_PARENT_CHECKOUT=<a BUILT 3fed991f> npm run -s probe:p378
+ *   P378_ARMS=SH,LK,…   the arms to run (default all; PA, H0 and RUN are always read; E0 is run when S0, E1 or DG
+ *                       is, S0 when E1 or DS is)
  *   P378_KEEP=1         keep the scratch world for a re-derivation
- *   P380_PARENTS_ONLY=1 development only: PA and E0 at the two parents, no HEAD launch and no HEAD build asked
+ *   P380_PARENTS_ONLY=1 development only: PA, E0 and (with P3801_PARENT_CHECKOUT) S0 at the parents, no HEAD
+ *                       launch and no HEAD build asked
  *                       for; every later arm reads UNREADABLE and the run exits 2, never a pass
  *   P378_OUT_DIR=<dir>  where the report goes (default out/p378)
  *   node build/p378/probe-p378.mjs --grader-self-test   every grader on build/p378/fixtures/graders.json (made-up readings)
@@ -252,17 +312,21 @@ import {
 } from 'node:crypto';
 import {
   chmodSync,
+  closeSync,
+  constants as fsConstants,
   existsSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  openSync,
   readdirSync,
   realpathSync,
   rmSync,
   statSync,
   symlinkSync,
-  writeFileSync
+  writeFileSync,
+  writeSync
 } from 'node:fs';
 import { createServer as netServer, connect as netConnect } from 'node:net';
 import { loadavg, userInfo } from 'node:os';
@@ -297,7 +361,7 @@ export const JOINER_SOURCE = '198.51.100.20';
 export const SECOND_SOURCE = '198.51.100.30';
 /** The project's name as the link carries it and the notice says it: the folder's own name. */
 export const PROJECT_NAME = 'p1';
-export const NAMES = Object.freeze({ std: 'p378-std', rec: 'p378-rec', shell: 'p378-shell', two: 'p378-two' });
+export const NAMES = Object.freeze({ std: 'p378-std', rec: 'p378-rec', shell: 'p378-shell', two: 'p378-two', shell2: 'p378-shell2' });
 export const LABEL_PHONE = 'p378 phone';
 export const LABEL_CONTROL = 'p378 control';
 /** Phase 380's DG: this file's own node client, joined by an every-agent link HEAD made. */
@@ -316,7 +380,9 @@ export const DAY_MS = 24 * 60 * 60_000;
 export const CLOCK_SHIFT_MS = DAY_MS + 3 * 60_000;
 /**
  * The brief's ceilings (SPEC §5, "the brief's word counts are the ceiling"). The join sheet's moved with Phase
- * 380 (build/p380/SPEC.md D18): a Sessions link draws no glyph line, 17 words (21 before).
+ * 380 (build/p380/SPEC.md D18): a Sessions link draws no glyph line, 17 words (21 before). The share sheet's after
+ * the press is 37 again since Phase 380.1's fix round (build/p3801/SPEC.md D3, D14): main's hashed Sessions line says
+ * `read agent and shell sessions`, one word more than 0.122.0's `read your agent sessions`, within the brief's 37.
  */
 export const WORDS = Object.freeze({ shareBefore: 37, shareAfter: 37, join: 17, joining: 28, stripRead: 9, stripRw: 3, stripGone: 9, notice: 6, header: 3 });
 
@@ -330,6 +396,27 @@ export const P380_SNAPSHOT = '0f6df6bc';
 /** The third copy's PROXY v2 source, apart from the other two relays'. */
 export const JOINER0_SOURCE = '198.51.100.40';
 export const JOINER0_NAME = 'p380-joiner0.tail00000.ts.net';
+/**
+ * PHASE 380.1 (build/p3801/SPEC.md §10.1): the third parent (SPEC: 3fed991f, 0.122.0 as tagged), the fourth copy's
+ * source and name, and the agent a Sessions link HEAD makes carries, spelled here and never imported from the app.
+ */
+export const P3801_SNAPSHOT = '3fed991f';
+export const JOINER1_SOURCE = '198.51.100.50';
+export const JOINER1_NAME = 'p3801-joiner1.tail00000.ts.net';
+export const EVERY_AND_SHELL = '*+shell';
+/** What LV types and pastes into the P1 shell: no Enter, no line break, and no agent is sent either. */
+export const SHELL_KEY = 'p3801shk';
+export const SHELL_PASTE = 'p3801 shell paste';
+/**
+ * PHASE 380.1's fix round (the verify's nit: RD compared one row, the prompt): the rows RD prints into the P1 shell
+ * before it reads it, written to the pane's terminal device as OUTPUT (nothing typed, nothing run), each a colour or
+ * a wide character, and the plain text each row reads as in a capture.
+ */
+export const SHELL_PRINT = Object.freeze([
+  { sgr: '\u001b[31mp3801 shell red row\u001b[0m', text: 'p3801 shell red row' },
+  { sgr: 'p3801 shell \u6f22\u5b57 \u304b\u306a wide row', text: 'p3801 shell \u6f22\u5b57 \u304b\u306a wide row' },
+  { sgr: '\u001b[1;32mp3801 shell green\u001b[0m and \u001b[44mp3801 blue ground\u001b[0m', text: 'p3801 shell green and p3801 blue ground' }
+]);
 /** The two agents build/p318/stand-in.mjs stands in for, under their own names; every other row is renamed. */
 export const P318_AGENTS = Object.freeze(['claude', 'codex']);
 /** The only agents a press or a message reaches (src/main/reply/gate.ts, unmoved by Phase 380, D9). */
@@ -398,11 +485,14 @@ export function installsVerdict(out, { run, bin, ids }) {
   return problems.length === 0 ? { ok: true, said: `all ${String(out.rows.length)} launchable rows resolve to this run's stand-ins and nothing else` } : { ok: false, said: problems.join('; ') };
 }
 
-/** The names of a world's P1 sessions an every-agent scope reaches: P1, and an agent in `launchable` (D5). */
-export function reachedNamesOf(world, launchable) {
+/**
+ * The names of a world's P1 sessions an every-agent scope reaches: P1, and an agent in `launchable` (380 D5); with
+ * `shells`, an every-agent-and-shell scope's (380.1 D8): a session whose agent is exactly `'shell'` in P1 too.
+ */
+export function reachedNamesOf(world, launchable, shells = false) {
   if (world === null || typeof world !== 'object' || !Array.isArray(launchable)) return null;
   return Object.entries(world)
-    .filter(([, w]) => w?.folder === 'p1' && launchable.includes(w.agent))
+    .filter(([, w]) => w?.folder === 'p1' && (launchable.includes(w.agent) || (shells === true && w.agent === 'shell')))
     .map(([name]) => name)
     .sort();
 }
@@ -445,11 +535,12 @@ const pad2 = (n) => String(n).padStart(2, '0');
 /**
  * D3: the one hashed line the share sheet draws, in local time, 24-hour, with the day from a fixed English table.
  * `every` is Phase 380's every-agent link (build/p380/SPEC.md D3): `agent sessions` where a Claude Code link says
- * `Claude Code sessions`.
+ * `Claude Code sessions`; `'shell'` is Phase 380.1's every-agent-and-shell link (build/p3801/SPEC.md D3): `agent and
+ * shell sessions`.
  */
 export function shareLineOf(name, folder, end, every = false) {
   const d = new Date(end);
-  return `Lets the first Mac that opens your link before ${DAYS[d.getDay()]} ${pad2(d.getHours())}:${pad2(d.getMinutes())} read your ${every ? 'agent' : 'Claude Code'} sessions of ${name} (${folder}).`;
+  return `Lets the first Mac that opens your link before ${DAYS[d.getDay()]} ${pad2(d.getHours())}:${pad2(d.getMinutes())} read ${every === 'shell' ? 'agent and shell' : every ? 'your agent' : 'your Claude Code'} sessions of ${name} (${folder}).`;
 }
 /** HH:MM of an epoch, local time, as D40's mark draws it. */
 export const clockOf = (at) => {
@@ -660,6 +751,7 @@ export function fulfilShapeOf(before, after, link, agent = 'claude') {
 const every = (o, f) => o !== null && typeof o === 'object' && Object.keys(o).length > 0 && Object.values(o).every(f);
 const sameKeys = (a, b) => a !== null && b !== null && typeof a === 'object' && typeof b === 'object' && J(Object.keys(a).sort()) === J(Object.keys(b).sort());
 const isStatus = (x) => Number.isInteger(x) && x >= 0;
+// Phase 380.1's P2 shell is not asked here: the run stops at PA when it is not made, and PA's recorded 378 reading never held it.
 const WORLD = ['std', 'rec', 'shell', 'two'];
 const worldWhole = (ids) => ids !== null && typeof ids === 'object' && WORLD.every((k) => typeof ids[k] === 'string' && ids[k] !== '');
 /** The phone's reads and the parent's, key for key and equal but the clock. */
@@ -690,7 +782,25 @@ export const GRADERS = {
     clauses: [
       ["0.121.0's share line is D3's Claude Code line, naming the folder and the minute", (r) => typeof r.expectLine === 'string' && r.expectLine.includes(' read your Claude Code sessions of ') && r.line === r.expectLine],
       ["the 0.121.0 Mac joined, and its tab lists exactly P1's two Claude Code sessions", (r) => r.joined === true && J(r.names) === J([NAMES.rec, NAMES.std].sort()) && Object.values(r.agents ?? {}).length === 2 && Object.values(r.agents).every((a) => a === 'claude')],
-      ['none of the other twelve agents, no shell and nothing of P2', (r) => Array.isArray(r.notListed) && r.notListed.length === 16 && r.notListed.every((n) => !(r.names ?? []).includes(n))],
+      // Phase 380.1 adds a shell in P2 to the world, so seventeen are not listed (sixteen before it).
+      ['none of the other twelve agents, no shell and nothing of P2', (r) => Array.isArray(r.notListed) && r.notListed.length === 17 && r.notListed.every((n) => !(r.names ?? []).includes(n))],
+      ['his door still reads confirmed after the join, its record moved', (r) => r.after?.confirmState === 'confirmed' && r.after?.state === 'listening' && typeof r.after?.hash === 'string' && r.after.hash !== r.before?.hash && r.recordMoved === true]
+    ]
+  },
+  // PHASE 380.1 (build/p3801/SPEC.md §10.1): 0.122.0's every-agent link reaches no shell.
+  S0: {
+    title: '0.122.0 shares P1 and a 0.122.0 Mac joins: its line says agent sessions, its tab every agent and no shell',
+    clauses: [
+      ['0.122.0 opened the store E0 left, confirmed and listening, with no press', (r) => r.presses === 0 && r.before?.confirmState === 'confirmed' && r.before?.state === 'listening'],
+      ["0.122.0's share line is D3's every-agent line, naming the folder and the minute", (r) => typeof r.expectLine === 'string' && r.expectLine.includes(' read your agent sessions of ') && r.line === r.expectLine],
+      ["the 0.122.0 Mac joined, and its tab lists exactly P1's sessions of every launchable agent, each as its own", (r) => {
+        const want = reachedNamesOf(r.world, r.launchable);
+        return r.joined === true && r.launchable?.length === 13 && want !== null && want.length === 14 && J(r.names) === J(want) && want.every((n) => r.agents?.[n] === r.world[n].agent && r.doorAgents?.[n] === r.world[n].agent);
+      }],
+      ['no shell, in P1 or in P2, and nothing of P2: listed or sent by the door', (r) => {
+        const out = Object.entries(r.world ?? {}).filter(([, w]) => w.agent === 'shell' || w.folder !== 'p1').map(([n]) => n);
+        return out.length === 5 && Array.isArray(r.names) && out.every((n) => !r.names.includes(n) && !Object.prototype.hasOwnProperty.call(r.doorAgents ?? {}, n)) && Object.values(r.doorAgents ?? {}).every((a) => a !== 'shell');
+      }],
       ['his door still reads confirmed after the join, its record moved', (r) => r.after?.confirmState === 'confirmed' && r.after?.state === 'listening' && typeof r.after?.hash === 'string' && r.after.hash !== r.before?.hash && r.recordMoved === true]
     ]
   },
@@ -705,14 +815,24 @@ export const GRADERS = {
       ['no answer to the phone carries a level', (r) => Object.values(r.reads ?? {}).every((x) => !Object.prototype.hasOwnProperty.call(parsedOrNull(x.body) ?? {}, 'level'))]
     ]
   },
+  // PHASE 380.1 (build/p3801/SPEC.md §10.1, D6): moved. The store now also holds the 0.122.0 Mac S0 joined, so
+  // HEAD's hash and lines are 0.122.0's last (S0's), and that '*' Mac must reach no shell after the upgrade.
   E1: {
-    title: "HEAD over the store holding 0.121.0's Mac: no press, its hash and lines 0.121.0's, that Mac still Claude Code's alone",
+    title: "HEAD over the store holding the 0.121.0 and the 0.122.0 Mac: no press, its hash and lines 0.122.0's, neither Mac reaching a shell",
     clauses: [
       ['HEAD reads confirmed and listens with no press', (r) => r.presses === 0 && r.door?.confirmState === 'confirmed' && r.door?.state === 'listening'],
-      ["its hash and its lines are 0.121.0's last, byte for byte", (r) => typeof r.door?.hash === 'string' && r.door.hash === r.e0?.hash && Array.isArray(r.door?.lines) && J(r.door.lines) === J(r.e0?.lines)],
+      ["its hash and its lines are 0.122.0's last, byte for byte", (r) => typeof r.door?.hash === 'string' && r.door.hash === r.s0?.hash && Array.isArray(r.door?.lines) && J(r.door.lines) === J(r.s0?.lines)],
       ["the 0.121.0 Mac still lists P1's two Claude Code sessions alone", (r) => J(r.names) === J([NAMES.rec, NAMES.std].sort())],
       ['the door tells it each row is Claude Code', (r) => Array.isArray(r.doorRows) && r.doorRows.length === 2 && r.doorRows.every((x) => x.agent === 'claude') && J(r.doorRows.map((x) => x.name).sort()) === J([NAMES.rec, NAMES.std].sort())],
-      ["Settings draws its row with Claude Code's mark and no line at the top of the page", (r) => r.settings?.row === true && r.settings?.mark === true && r.settings?.topLines === 0],
+      ["the 0.122.0 Mac still lists P1's sessions of every launchable agent, each as its own", (r) => {
+        const want = reachedNamesOf(r.world, r.launchable);
+        return want !== null && want.length === 14 && J(r.names1) === J(want) && want.every((n) => r.agents1?.[n] === r.world[n].agent);
+      }],
+      ['the door sends the 0.122.0 Mac every agent as its own and no shell', (r) => {
+        const want = reachedNamesOf(r.world, r.launchable) ?? [];
+        return Array.isArray(r.doorRows1) && r.doorRows1.length === want.length && want.length > 0 && r.doorRows1.every((x) => want.includes(x.name) && x.agent === r.world[x.name].agent && x.agent !== 'shell');
+      }],
+      ["Settings draws the 0.121.0 Mac's row with Claude Code's mark, the 0.122.0 Mac's with none, the shell mark on neither, and no line at the top", (r) => r.settings?.j0?.row === true && r.settings.j0.mark === true && r.settings.j0.shells === false && r.settings?.j1?.row === true && r.settings.j1.mark === false && r.settings.j1.shells === false && r.settings?.topLines === 0],
       // D11: `agent` rides a HELD device's sessions rows alone; the phone's sessions answers carry none (its blocked
       // rows always carried one, and are not asked here).
       ["no sessions answer to the phone carries an agent on a row", (r) => {
@@ -728,7 +848,8 @@ export const GRADERS = {
       ["the sheet draws D3's line, naming the folder and the minute the link stops", (r) => typeof r.expectLine === 'string' && r.before?.line === r.expectLine && r.after?.line === r.expectLine],
       // PHASE 380 (build/p380/SPEC.md D3, D18): HEAD's Sessions link reaches every agent, its line says so, and no
       // Claude Code mark stands before it (the mark follows only a line that names Claude Code).
-      ['the line says agent sessions, with no Claude Code mark before it, before the press and after', (r) => typeof r.before?.line === 'string' && r.before.line.includes(' read your agent sessions of ') && r.before?.marks === 0 && r.after?.marks === 0],
+      // PHASE 380.1 (build/p3801/SPEC.md D3, D4, D14): HEAD's Sessions link reaches the folder's shells too.
+      ['the line says agent and shell sessions, with no Claude Code mark before it, before the press and after', (r) => typeof r.before?.line === 'string' && r.before.line.includes(' read agent and shell sessions of ') && r.before?.marks === 0 && r.after?.marks === 0],
       ["before the press the sheet holds its words and no more than the brief's", (r) => r.before?.reachable === true && r.before?.makeLink === true && r.before?.cancel === true && r.before?.words > 0 && r.before.words <= WORDS.shareBefore],
       ['Make link is not the default: Return made no link', (r) => r.returnMadeLink === false],
       ["the field holds D18's link for this door, this port and this project", (r) => r.link?.ok === true && r.link.host === OWNER_NAME && r.link.port === PUBLIC_PORT && r.link.name === PROJECT_NAME && r.link.from === FROM && r.link.end === r.invites?.[0]?.end && r.link.fpIsDoor === true],
@@ -753,25 +874,27 @@ export const GRADERS = {
     ]
   },
   JN: {
-    title: "Join: one /pair allowed, the shared tab with every agent's P1 sessions each as its own agent, his notice, and D9 alone",
+    title: "Join: one /pair allowed, the shared tab with every agent's P1 sessions and its shell, each as its own, his notice, and D9 alone",
     clauses: [
       ['one /pair, answered allowed', (r) => r.pairs?.requests === 1 && J(r.pairs?.answers) === J(['allowed'])],
       // PHASE 380 (build/p380/SPEC.md D5, §10 JN): every launchable row's P1 sessions (Claude Code's two among them),
-      // no shell, nothing of P2. The world and the registry's launchable list are read by the run, never written here.
-      ["the joiner's tab with no folder lists exactly P1's sessions of every launchable agent, no shell and nothing of P2", (r) => {
-        const want = reachedNamesOf(r.world, r.launchable);
-        return r.launchable?.length === 13 && want !== null && want.length === 14 && r.launchable.every((id) => want.some((n) => r.world[n].agent === id)) && r.tab?.projects === 1 && r.tab?.machineShared === true && J(r.tab?.names) === J(want);
+      // nothing of P2. PHASE 380.1 (build/p3801/SPEC.md D8, §10.1): and the P1 shell, never the P2 one. The world and the
+      // registry's launchable list are read by the run, never written here.
+      ["the joiner's tab with no folder lists exactly P1's sessions of every launchable agent and its shell, nothing of P2", (r) => {
+        const want = reachedNamesOf(r.world, r.launchable, true);
+        return r.launchable?.length === 13 && want !== null && want.length === 15 && r.launchable.every((id) => want.some((n) => r.world[n].agent === id)) && want.filter((n) => r.world[n].agent === 'shell').length === 1 && r.tab?.projects === 1 && r.tab?.machineShared === true && J(r.tab?.names) === J(want);
       }],
-      ['each shared session carries the machine badge', (r) => r.tab?.badges === (reachedNamesOf(r.world, r.launchable) ?? []).length && r.tab?.badges > 0],
+      ['each shared session carries the machine badge', (r) => r.tab?.badges === (reachedNamesOf(r.world, r.launchable, true) ?? []).length && r.tab?.badges > 0],
       ['each row is its own agent: its agent, the mark the owner draws for that session, and the agent the door sent', (r) => {
-        const want = reachedNamesOf(r.world, r.launchable) ?? [];
+        const want = reachedNamesOf(r.world, r.launchable, true) ?? [];
         return (
           want.length > 0 &&
           want.every((n) => r.tab?.agents?.[n] === r.world[n].agent && r.doorAgents?.[n] === r.world[n].agent && markOf(r.tab?.marks?.[n]) !== null && r.tab.marks[n] === r.ownerMarks?.[n]) &&
           new Set(want.map((n) => r.tab.marks[n])).size === new Set(want.map((n) => r.world[n].agent)).size
         );
       }],
-      ["Settings draws the every-agent Mac's row with no Claude Code mark", (r) => r.settings?.row === true && r.settings?.mark === false],
+      // PHASE 380.1 (D13): the Mac a HEAD link joined reaches shells, so its row carries the shell mark and its hover.
+      ["Settings draws the Mac's row with the shell mark and no Claude Code mark", (r) => r.settings?.row === true && r.settings?.mark === false && r.settings?.shells === true],
       ['his notice names the Mac and the project, with Remove', (r) => r.notice?.matches === true && r.notice?.remove === true],
       ["his store moved by D9's one shape alone", (r) => every(r.shape, (x) => x === true) && Object.keys(r.shape).length === 5],
       ['the door still reads confirmed', (r) => r.door?.confirmState === 'confirmed' && r.door?.state === 'listening']
@@ -787,9 +910,17 @@ export const GRADERS = {
       ["the stand-in's question, row for row", (r) => rowsEqual(r.screens?.ask?.joiner, r.screens?.ask?.owner)],
       ['a full-screen program, row for row', (r) => r.screens?.alt?.alternate === true && rowsEqual(r.screens?.alt?.joiner, r.screens?.alt?.owner)],
       // PHASE 380 (§10 RD): the joiner opens each agent's session besides Claude Code's two, each row the owner's own.
-      ["every other agent's session, row for row", (r) => {
-        const want = (reachedNamesOf(r.world, r.launchable) ?? []).filter((n) => r.world[n].agent !== 'claude');
-        return want.length === 12 && J(Object.keys(r.agentScreens ?? {}).sort()) === J(want) && want.every((n) => rowsEqual(r.agentScreens[n]?.joiner, r.agentScreens[n]?.owner));
+      // PHASE 380.1 (§10.1 RD): and the P1 shell.
+      ["every other agent's session and the P1 shell, row for row", (r) => {
+        const want = (reachedNamesOf(r.world, r.launchable, true) ?? []).filter((n) => r.world[n].agent !== 'claude');
+        return want.length === 13 && want.filter((n) => r.world[n].agent === 'shell').length === 1 && J(Object.keys(r.agentScreens ?? {}).sort()) === J(want) && want.every((n) => rowsEqual(r.agentScreens[n]?.joiner, r.agentScreens[n]?.owner));
+      }],
+      // PHASE 380.1's fix round: the shell's screen is more than its prompt: the rows printed into it, colour and
+      // wide characters among them, are on the owner's capture and the joiner's matching rows, drawn in colour.
+      ["the P1 shell's printed rows, colours and wide characters among them, row for row and in colour", (r) => {
+        const shell = (reachedNamesOf(r.world, r.launchable, true) ?? []).find((n) => r.world[n].agent === 'shell');
+        const sc = shell === undefined ? null : r.agentScreens?.[shell];
+        return r.shellPrint?.printed === true && r.shellPrint.ownerHas === true && r.shellPrint.ownerSgr === true && r.shellPrint.joinerColours === true && Array.isArray(sc?.joiner) && SHELL_PRINT.every((l) => sc.joiner.includes(l.text) && sc.owner.includes(l.text));
       }]
     ]
   },
@@ -812,8 +943,22 @@ export const GRADERS = {
       ["say lands once at the stand-in's empty prompt", (r) => r.say?.submits === 1 && r.say?.text === true],
       ['a digit on its question is choose, pressed once, and no key', (r) => r.choose?.commits === 1 && r.choose?.chooseCalls === 1 && r.choose?.keysCalls === 0],
       ['his header names the Mac and the minute', (r) => r.header?.matches === true],
-      // PHASE 380 (§10 LV): P2's Codex and Gemini join the P1 shell, P2's Claude Code and an id nobody has.
-      ["outside the scope each write is answered as an id nobody has, and nothing reads it", (r) => Array.isArray(r.outside) && r.outside.length === 5 * LEVEL_WRITES.length && J([...new Set(r.outside.map((o) => o.kind))].sort()) === J(['codex2', 'gemini2', 'nobody', 'shell', 'two']) && r.outside.every((o) => o.same === true) && r.outsideBytes === 0 && r.shellPane === true],
+      // PHASE 380 (§10 LV): P2's Codex and Gemini beside P2's Claude Code and an id nobody has. PHASE 380.1 (§10.1 LV):
+      // the P1 shell is inside the scope now, and the P2 shell outside it, its pane unmoved.
+      ["outside the scope each write is answered as an id nobody has, and nothing reads it", (r) => Array.isArray(r.outside) && r.outside.length === 5 * LEVEL_WRITES.length && J([...new Set(r.outside.map((o) => o.kind))].sort()) === J(['codex2', 'gemini2', 'nobody', 'shell2', 'two']) && r.outside.every((o) => o.same === true) && r.outsideBytes === 0 && r.shell2Pane === true],
+      ["one key and one paste land on the P1 shell's input line and in no agent's log, with no line, no digit, no press and no message for it", (r) =>
+        r.shell?.keyOwn === true &&
+        r.shell.pasteOwn === true &&
+        Array.isArray(r.shell.keyElsewhere) &&
+        r.shell.keyElsewhere.length === 0 &&
+        Array.isArray(r.shell.pasteElsewhere) &&
+        r.shell.pasteElsewhere.length === 0 &&
+        r.shell.canSay === false &&
+        Array.isArray(r.shell.pressable) &&
+        r.shell.pressable.length === 0 &&
+        r.shell.sayInput === false &&
+        r.shell.chooseCalls === 0 &&
+        r.shell.sayCalls === 0],
       ["one key and one paste reach each of the thirteen agents, in that agent's own log and in no other", (r) =>
         r.launchable?.length === 13 &&
         J(Object.keys(r.matrix ?? {}).sort()) === J([...r.launchable].sort()) &&
@@ -862,12 +1007,28 @@ export const GRADERS = {
   DG: {
     title: "the downgrade: 0.121.0 over a store holding an every-agent Mac and link unpairs that Mac, asks one Allow, and is never wider",
     clauses: [
-      ['HEAD held an every-agent Mac that read every agent, and an every-agent link open', (r) => r.head?.joined === 'allowed' && r.head?.read === 200 && r.head?.agents?.length === 14 && r.head?.everyMac === true && r.head?.everyLink === true],
+      // Phase 380.1: the Mac and link HEAD makes reach the P1 shell too, so the Mac read fourteen agents and one shell.
+      ['HEAD held an every-agent Mac that read every agent and the P1 shell, and an every-agent link open', (r) => r.head?.joined === 'allowed' && r.head?.read === 200 && r.head?.agents?.length === 15 && r.head.agents.filter((a) => a === 'shell').length === 1 && r.head?.everyMac === true && r.head?.everyLink === true],
       ['0.121.0 reads changed and publishes nothing before his Allow', (r) => r.before?.confirmState === 'changed' && r.before?.listened === false && r.before?.phoneRead !== 200],
       ['after one Allow the door listens and the phone reads', (r) => r.allowed === true && r.after?.confirmState === 'confirmed' && r.after?.state === 'listening' && r.after?.phoneRead === 200],
       ['the every-agent Mac is refused at his door', (r) => Number.isInteger(r.refused?.status) && r.refused.status !== 200],
       ["0.121.0's own reading holds no every-agent Mac and no every-agent link, and still the 0.121.0 Mac", (r) => r.parentReads?.everyMac === false && r.parentReads?.everyLink === false && r.parentReads?.joiner0 === true && r.parentReads?.linesNameEvery === false],
       ["the 0.121.0 Mac still lists P1's two Claude Code sessions, as before", (r) => J(r.joiner0Names) === J([NAMES.rec, NAMES.std].sort())]
+    ]
+  },
+  // PHASE 380.1 (build/p3801/SPEC.md D7, §10.1): the downgrade to 0.122.0 over the new value, before DG.
+  DS: {
+    title: 'the downgrade to 0.122.0: over a store holding an every-agent-and-shell Mac and link it asks one Allow, unpairs that Mac, and is never wider',
+    clauses: [
+      ["HEAD held an every-agent-and-shell Mac that read every agent and the P1 shell, and such a link open", (r) => r.head?.joined === 'allowed' && r.head?.read === 200 && r.head?.agents?.length === 15 && r.head.agents.filter((a) => a === 'shell').length === 1 && r.head?.shellsMac === true && r.head?.shellsLink === true],
+      ['0.122.0 reads changed and publishes nothing before his Allow', (r) => r.before?.confirmState === 'changed' && r.before?.listened === false && r.before?.phoneRead !== 200],
+      ['after one Allow the door listens and the phone reads', (r) => r.allowed === true && r.after?.confirmState === 'confirmed' && r.after?.state === 'listening' && r.after?.phoneRead === 200],
+      ['the every-agent-and-shell Mac is refused at his door', (r) => Number.isInteger(r.refused?.status) && r.refused.status !== 200],
+      ["0.122.0's own reading holds neither that Mac nor that link, its lines name no shell, and it still holds the 0.121.0 and 0.122.0 Macs", (r) => r.parentReads?.shellsMac === false && r.parentReads?.shellsLink === false && r.parentReads?.linesNameShells === false && r.parentReads?.joiner0 === true && r.parentReads?.joiner1 === true],
+      ["the 0.122.0 Mac still lists P1's agent sessions and no shell, and the 0.121.0 Mac Claude Code's two", (r) => {
+        const want = reachedNamesOf(r.world, r.launchable);
+        return want !== null && want.length === 14 && J(r.joiner1Names) === J(want) && J(r.joiner0Names) === J([NAMES.rec, NAMES.std].sort());
+      }]
     ]
   },
   PH: {
@@ -954,7 +1115,12 @@ export const UNREADABLE_WHEN = {
   // PHASE 380. E0's premise is 0.121.0 itself: the launch has the Orchestrator bridge (0.119.0 or later) and opened
   // the store PA left with no press, or its numbers are not the released build's.
   E0: (r) => (r.parentIsParent !== true ? 'the launch recorded as 0.121.0 has no Orchestrator bridge, or drew an every-agent line, so it is not 0.121.0' : r.before?.confirmState !== 'confirmed' || r.before?.state !== 'listening' ? "0.121.0 did not open the store PA left, confirmed and listening, with no press, so what it shares is not this run's baseline" : r.line === null || r.line === undefined ? "0.121.0's share line was never read" : !Array.isArray(r.names) ? 'the 0.121.0 Mac never listed its tab' : null),
-  E1: (r) => (r.e0 === null || r.e0 === undefined || typeof r.e0.hash !== 'string' ? "E0's hash and lines were never recorded, so there is nothing to hold HEAD's to" : !Array.isArray(r.names) ? 'the 0.121.0 Mac never listed its tab under HEAD' : r.doorRows === null || r.doorRows === undefined ? "the 0.121.0 Mac's preload recorded no sessions answer from his door, so what the door told it is not known" : r.settings === null || r.settings === undefined || r.settings.read !== true ? "Settings, Shared Projects was never read" : r.phoneReads === null || r.phoneReads === undefined ? "the phone's reads were not recorded" : null),
+  // PHASE 380.1: S0's premise is 0.122.0 itself: the Orchestrator bridge, and a Sessions draft saying agent sessions
+  // (0.121.0's says Claude Code's, HEAD's agent and shell sessions).
+  S0: (r) => (r.parentIsParent !== true ? "the launch recorded as 0.122.0 has no Orchestrator bridge, or its draft does not say 0.122.0's agent sessions, so it is not 0.122.0" : r.before === null || r.before === undefined ? "0.122.0's door was never read at launch" : r.line === null || r.line === undefined ? "0.122.0's share line was never read" : !Array.isArray(r.names) ? 'the 0.122.0 Mac never listed its tab' : r.doorAgents === null || r.doorAgents === undefined ? "the 0.122.0 Mac's preload recorded no sessions answer from his door" : r.world === null || r.world === undefined || !Array.isArray(r.launchable) ? "the world or the registry's launchable rows were not recorded" : null),
+  // PHASE 380.1: moved to S0's hash and lines, with the 0.122.0 Mac read beside the 0.121.0 one.
+  E1: (r) => (r.s0 === null || r.s0 === undefined || typeof r.s0.hash !== 'string' ? "S0's hash and lines were never recorded, so there is nothing to hold HEAD's to" : !Array.isArray(r.names) ? 'the 0.121.0 Mac never listed its tab under HEAD' : r.doorRows === null || r.doorRows === undefined ? "the 0.121.0 Mac's preload recorded no sessions answer from his door, so what the door told it is not known" : !Array.isArray(r.names1) ? 'the 0.122.0 Mac never listed its tab under HEAD' : r.doorRows1 === null || r.doorRows1 === undefined ? "the 0.122.0 Mac's preload recorded no sessions answer from his door" : r.world === null || r.world === undefined || !Array.isArray(r.launchable) ? "the world or the registry's launchable rows were not recorded" : r.settings === null || r.settings === undefined || r.settings.read !== true ? "Settings, Shared Projects was never read" : r.phoneReads === null || r.phoneReads === undefined ? "the phone's reads were not recorded" : null),
+  DS: (r) => (r.head === null || r.head === undefined ? 'HEAD never joined an every-agent-and-shell Mac, so there is nothing to downgrade over' : r.before === null || r.before === undefined ? "0.122.0's door was never read before the Allow" : r.refused === null || r.refused === undefined ? 'the every-agent-and-shell Mac never asked his door' : r.refused.reached !== true ? "the every-agent-and-shell Mac's ask never reached his door's relay, so a refusal cannot be told from a path that broke" : r.parentReads === null || r.parentReads === undefined || r.parentReads.read !== true ? "0.122.0's own reading of the store was never read" : !Array.isArray(r.joiner1Names) ? 'the 0.122.0 Mac never listed its tab under the downgraded door' : !Array.isArray(r.joiner0Names) ? 'the 0.121.0 Mac never listed its tab under the downgraded door' : r.world === null || r.world === undefined || !Array.isArray(r.launchable) ? "the world or the registry's launchable rows were not recorded" : null),
   DG: (r) => (r.head === null || r.head === undefined ? 'HEAD never joined an every-agent Mac, so there is nothing to downgrade over' : r.before === null || r.before === undefined ? "0.121.0's door was never read before the Allow" : r.refused === null || r.refused === undefined ? 'the every-agent Mac never asked his door' : r.refused.reached !== true ? "the every-agent Mac's ask never reached his door's relay, so a refusal cannot be told from a path that broke" : r.parentReads === null || r.parentReads === undefined || r.parentReads.read !== true ? "0.121.0's own reading of the store was never read" : !Array.isArray(r.joiner0Names) ? 'the 0.121.0 Mac never listed its tab under the downgraded door' : null),
   SH: (r) => (r.link === null || r.link === undefined ? 'no link was read from the sheet' : !Array.isArray(r.invites) ? "sharing:status was never read" : r.door?.after === null || r.door?.after === undefined ? 'the door was not read after the press' : r.confirmCounterLive !== true ? "his confirmShare counter did not count the press that made the link, so its 0 after Return says nothing" : null),
   LK: (r) => (r.net === null || r.net === undefined ? "the joining Mac's preload recorded nothing, so what main sent is not known" : r.hooksLive !== true ? "the joining Mac's preload did not record its own control lookup, connection and request, so its zeros say nothing" : !isStatus(r.relayConns) ? "the relay's count was not read" : r.cold === null || r.cold === undefined ? 'the cold arrival was not read' : null),
@@ -976,9 +1142,11 @@ export const UNREADABLE_WHEN = {
                   ? "the world or the registry's launchable rows were not recorded"
                   : r.agentScreens === null || r.agentScreens === undefined || !Object.values(r.agentScreens).every((s) => Array.isArray(s?.owner) && s?.via === 'capture-pane')
                     ? "an agent's screen was not read by tmux's own capture-pane of the owner's pane"
-                    : null,
+                    : r.shellPrint?.printed !== true
+                      ? "the rows were never printed into the P1 shell's terminal, so its screen is only its prompt (the fix round)"
+                      : null,
   R0: (r) => (r.focused !== true ? 'the keys could not be sent to the read pane (its terminal never took the focus)' : r.owner?.live !== true ? "his request counter counted nothing, so its 0 says nothing" : r.joiner?.httpLive !== true ? "the joining Mac's preload recorded none of its own requests, not even its /pair, so its 0 write requests say nothing" : r.joiner?.ipcLive !== true ? "the joining Mac's invoke recorder did not count a read asked of it, so its 0 write calls say nothing" : r.recorderBytes === null || r.recorderBytes === undefined ? "the key recorder's log was not read" : null),
-  LV: (r) => (r.raise === null || r.raise === undefined ? 'the raise was never asked' : r.keys === null || r.keys === undefined ? "the key recorder's log was not read" : r.say?.offered !== true ? "the door was never seen offering a message at the stand-in's prompt, so whether the pane drew its line says nothing" : r.choose?.offered === false ? 'the door never offered the question, so its press could not be sent' : r.matrix === null || r.matrix === undefined || !Array.isArray(r.launchable) ? "the agents' logs were never read" : r.offers === null || r.offers === undefined || r.gemini === null || r.gemini === undefined ? "the door's offers for Codex and Gemini were never read" : r.gemini.focused !== true ? "Gemini's terminal never took the focus, so its digit was never sent" : null),
+  LV: (r) => (r.shell === null || r.shell === undefined ? "the P1 shell's reading was never taken" : r.shell.focused !== true ? "the P1 shell's terminal never took the focus, so its key and paste were never sent" : r.shell.captured !== true ? "this file's own capture-pane of the P1 shell was not read" : r.raise === null || r.raise === undefined ? 'the raise was never asked' : r.keys === null || r.keys === undefined ? "the key recorder's log was not read" : r.say?.offered !== true ? "the door was never seen offering a message at the stand-in's prompt, so whether the pane drew its line says nothing" : r.choose?.offered === false ? 'the door never offered the question, so its press could not be sent' : r.matrix === null || r.matrix === undefined || !Array.isArray(r.launchable) ? "the agents' logs were never read" : r.offers === null || r.offers === undefined || r.gemini === null || r.gemini === undefined ? "the door's offers for Codex and Gemini were never read" : r.gemini.focused !== true ? "Gemini's terminal never took the focus, so its digit was never sent" : null),
   LW: (r) => (!(r.landedBefore > 0) ? 'no key landed before the lowering, so a refusal after it says nothing' : r.firstAfter === null || r.firstAfter === undefined ? 'no write was sent after the lowering' : null),
   J2: (r) => (r.same === null || r.same === undefined || r.forged === null || r.forged === undefined ? 'a presentation was never answered' : !answered(r.same) || !answered(r.forged) ? 'a presentation never reached his door (no HTTP answer and no handshake), so a refusal cannot be told from a path that broke' : r.before === null || r.before === undefined ? 'his record was not read before' : null),
   CX: (r) => (r.second === null || r.second === undefined || r.third === null || r.third === undefined ? 'a Share was never made' : !answered(r.second.presented) || !answered(r.third.presented) ? 'a presentation never reached his door (no HTTP answer and no handshake), so a refusal cannot be told from a path that broke' : null),
@@ -1035,6 +1203,14 @@ export function grade(id, reading) {
 export const ARMS_OF_P380 = Object.freeze(['E0', 'E1', 'DG']);
 /** The arms Phase 380 moved on purpose (§10: SH, LK, JN, RD, LV; RUN for the third copy's census and the fence). */
 export const MOVED_BY_P380 = Object.freeze(['SH', 'LK', 'JN', 'RD', 'LV', 'RUN']);
+/** Phase 380.1's own arms (build/p3801/SPEC.md §10.1). */
+export const ARMS_OF_P3801 = Object.freeze(['S0', 'DS']);
+/**
+ * The arms Phase 380.1 moved on purpose (§10.1): E1, SH, JN, RD, LV and DG, and E0's count, whose world gained the
+ * P2 shell. No run of Phase 380 is recorded in the tree, so what is shown moved is Phase 380's own honest reading of
+ * each, kept in the fixtures as `moved3801`: every one must now read otherwise.
+ */
+export const MOVED_BY_P3801 = Object.freeze(['E0', 'E1', 'SH', 'JN', 'RD', 'LV', 'DG']);
 export const GRADER_FIXTURES = join(ROOT, 'build', 'p378', 'fixtures', 'graders.json');
 /** The probe review's recorded readings and the cases written over them (the fourth app run's own readings). */
 export const REVIEW_FIXTURES = join(ROOT, 'build', 'p378', 'fixtures', 'review.json');
@@ -1159,7 +1335,7 @@ function graderSelfTest() {
       const list = Array.isArray(review.list) ? review.list : [];
       recordedCases = list.length;
       say(list.length === review.cases && list.length > 0, `the recorded cases are ${String(list.length)}, as their own count says (${String(review.cases)})`);
-      const of378 = Object.keys(GRADERS).filter((id) => !ARMS_OF_P380.includes(id));
+      const of378 = Object.keys(GRADERS).filter((id) => !ARMS_OF_P380.includes(id) && !ARMS_OF_P3801.includes(id));
       say(J(Object.keys(review.recorded ?? {}).sort()) === J([...of378].sort()), "the recorded run holds one reading per grader of Phase 378's (Phase 380's own arms came after it)");
       const seen = new Map(of378.filter((id) => !MOVED_BY_P380.includes(id)).map((id) => [id, new Set()]));
       let retired = 0;
@@ -1206,6 +1382,20 @@ function graderSelfTest() {
       }
       say(retired > 0 && retired === list.filter((c) => MOVED_BY_P380.includes(c.arm)).length, `the ${String(retired)} recorded cases over the six moved arms are retired, every one`);
       recordedCases -= retired;
+    }
+  }
+  // PHASE 380.1: Phase 380's own honest readings of the arms this phase moved, each of which must now NOT pass.
+  {
+    const moved = fixtures?.moved3801 ?? null;
+    say(moved !== null && typeof moved === 'object' && J(Object.keys(moved).sort()) === J([...MOVED_BY_P3801].sort()), `the fixtures hold Phase 380's honest reading of each arm Phase 380.1 moved (${J(Object.keys(moved ?? {}))})`);
+    for (const id of MOVED_BY_P3801) {
+      let v;
+      try {
+        v = verdictOf(id, resolveRefs(structuredClone(moved?.[id] ?? null), fixtures?.honest ?? {}));
+      } catch (err) {
+        v = { state: 'unreadable', failed: [], why: String(err?.message ?? err) };
+      }
+      say(moved?.[id] !== undefined && v.state !== 'pass', `${id} (Phase 380's reading): no longer passes, because Phase 380.1 moved this arm on purpose (${v.state}${v.state === 'fail' ? ` on ${J(v.failed)}` : `: ${String(v.why)}`})`);
     }
   }
   // The recording row P1 is held to.
@@ -1313,8 +1503,25 @@ function graderSelfTest() {
         !installsVerdict(null, { run: '/run', bin: '/run/bin', ids: [] }).ok,
       "installsVerdict passes the stand-ins alone, and refuses a shadowed copy, a real name the create would run, a missing row, a merge problem and nothing read"
     );
-    const world = { a: { agent: 'claude', folder: 'p1' }, b: { agent: 'shell', folder: 'p1' }, c: { agent: 'codex', folder: 'p2' }, d: { agent: 'gemini', folder: 'p1' }, e: { agent: 'p380-overlay-only', folder: 'p1' } };
+    const world = { a: { agent: 'claude', folder: 'p1' }, b: { agent: 'shell', folder: 'p1' }, c: { agent: 'codex', folder: 'p2' }, d: { agent: 'gemini', folder: 'p1' }, e: { agent: 'p380-overlay-only', folder: 'p1' }, f: { agent: 'shell', folder: 'p2' }, g: { agent: '*+shell', folder: 'p1' }, h: { agent: 'SHELL', folder: 'p1' } };
     say(J(reachedNamesOf(world, ['claude', 'codex', 'gemini'])) === J(['a', 'd']) && reachedNamesOf(null, []) === null, "reachedNamesOf is D5's reach: P1, and an agent the registry launches; never a shell, another folder or an overlay-only id");
+    // PHASE 380.1's own readings.
+    say(J(reachedNamesOf(world, ['claude', 'codex', 'gemini'], true)) === J(['a', 'b', 'd']), "reachedNamesOf with shells is 380.1 D8's reach: P1's agents and exactly 'shell' there; never a P2 shell, '*+shell', 'SHELL' or an overlay-only id");
+    say(shareLineOf('p1', '/Users/someone/p1', end, 'shell') === 'Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).' && wordsOf(shareLineOf('p1', '/Users/someone/p1', end, 'shell')) === 19, "shareLineOf reads Phase 380.1's every-agent-and-shell line (D3): agent and shell sessions with no your, one word more than 380's");
+    {
+      const shells = structuredClone(after);
+      shells.scopedPhones[0].scope.agent = EVERY_AND_SHELL;
+      const shellsBefore = structuredClone(before);
+      shellsBefore.invites[0].agent = EVERY_AND_SHELL;
+      const everyBefore380 = structuredClone(before);
+      everyBefore380.invites[0].agent = '*';
+      say(
+        Object.values(fulfilShapeOf(shellsBefore, shells, { end: 5, folder: '/p1' }, EVERY_AND_SHELL)).every((x) => x === true) &&
+          fulfilShapeOf(everyBefore380, shells, { end: 5, folder: '/p1' }, EVERY_AND_SHELL).scopeOk === false &&
+          fulfilShapeOf(shellsBefore, shells, { end: 5, folder: '/p1' }, '*').scopeOk === false,
+        "fulfilShapeOf holds a '*+shell' device to a '*+shell' invite (380.1 D4): never one over a '*' link 0.122.0 made, nor read as '*'"
+      );
+    }
   }
   process.stdout.write(failures === 0 ? `[p378] grader self-test PASS: ${String(Object.keys(GRADERS).length)} graders, ${String(clauses)} clauses, each shown red on a broken reading of its own; ${String(recordedCases)} cases over the fourth app run's recorded readings, each answered as written.\n` : `[p378] grader self-test FAIL: ${String(failures)}.\n`);
   return failures === 0;
@@ -1392,10 +1599,14 @@ const SOURCES = [
 const PARENT = (process.env['P378_PARENT_CHECKOUT'] ?? '').trim();
 /** The second parent, 0.121.0 (Phase 380): E0, E1 and DG need it. */
 const PARENT380 = (process.env['P380_PARENT_CHECKOUT'] ?? '').trim();
-/** The arms asked, read here because the preflight needs to know whether the second parent is. */
-const ARMS_ASKED = new Set(((process.env['P378_ARMS'] ?? '').trim() || 'E0,E1,SH,LK,JN,RD,R0,LV,LW,J2,CX,RM,DG,PH,SEC').split(',').map((x) => x.trim()));
-// E1 and DG stand on E0's 0.121.0 Mac, so asking either asks E0.
-if (ARMS_ASKED.has('E1') || ARMS_ASKED.has('DG')) ARMS_ASKED.add('E0');
+/** The third parent, 0.122.0 (Phase 380.1): S0, E1 and DS need it. */
+const PARENT3801 = (process.env['P3801_PARENT_CHECKOUT'] ?? '').trim();
+/** The arms asked, read here because the preflight needs to know whether the second and third parents are. */
+const ARMS_ASKED = new Set(((process.env['P378_ARMS'] ?? '').trim() || 'E0,S0,E1,SH,LK,JN,RD,R0,LV,LW,J2,CX,RM,DS,DG,PH,SEC').split(',').map((x) => x.trim()));
+// Phase 380.1: E1 and DS stand on S0's 0.122.0 Mac, so asking either asks S0.
+if (ARMS_ASKED.has('E1') || ARMS_ASKED.has('DS')) ARMS_ASKED.add('S0');
+// S0, E1 and DG stand on E0's 0.121.0 Mac, so asking any asks E0.
+if (ARMS_ASKED.has('S0') || ARMS_ASKED.has('E1') || ARMS_ASKED.has('DG')) ARMS_ASKED.add('E0');
 /**
  * A DEVELOPMENT RUN OF THE PARENTS ALONE (`P380_PARENTS_ONLY=1`): PA and E0, at 0.118.0 plus 377 and at 0.121.0, with
  * no HEAD launch, so a builder can read the world and E0 before HEAD is built. It never passes: every HEAD arm reads
@@ -1403,7 +1614,10 @@ if (ARMS_ASKED.has('E1') || ARMS_ASKED.has('DG')) ARMS_ASKED.add('E0');
  */
 const PARENTS_ONLY = (process.env['P380_PARENTS_ONLY'] ?? '') === '1';
 if (PARENTS_ONLY) ARMS_ASKED.add('E0');
+// Phase 380.1: with the third parent named, a parents-only run reads S0 too.
+if (PARENTS_ONLY && PARENT3801 !== '') ARMS_ASKED.add('S0');
 const NEEDS_380 = ARMS_OF_P380.some((id) => ARMS_ASKED.has(id));
+const NEEDS_3801 = ARMS_OF_P3801.some((id) => ARMS_ASKED.has(id));
 
 /** The bundle files HEAD's main is made of, for the counters' anchors. */
 function bundleFiles(checkout) {
@@ -1445,6 +1659,11 @@ function preflightProblems() {
     else if (!existsSync(join(resolve(PARENT380), 'out', 'main', 'index.js'))) p.push(`${resolve(PARENT380)}/out/main/index.js is missing: build the 0.121.0 checkout first`);
     else if (resolve(PARENT380) === ROOT || resolve(PARENT380) === resolve(PARENT || '/nonexistent')) p.push('P380_PARENT_CHECKOUT names HEAD or the 378 parent, not 0.121.0');
   }
+  if (NEEDS_3801) {
+    if (PARENT3801 === '') p.push(`P3801_PARENT_CHECKOUT is not set. S0, E1 and DS need 0.122.0 (${P3801_SNAPSHOT}, built); leave all three out with P378_ARMS to run without it`);
+    else if (!existsSync(join(resolve(PARENT3801), 'out', 'main', 'index.js'))) p.push(`${resolve(PARENT3801)}/out/main/index.js is missing: build the 0.122.0 checkout first`);
+    else if ([ROOT, resolve(PARENT || '/nonexistent'), resolve(PARENT380 || '/nonexistent')].includes(resolve(PARENT3801))) p.push('P3801_PARENT_CHECKOUT names HEAD, the 378 parent or 0.121.0, not 0.122.0');
+  }
   const bundle = join(ROOT, 'out', 'main', 'index.js');
   if (PARENTS_ONLY) {
     /* HEAD is not launched, so its bundle is not asked for */
@@ -1464,7 +1683,7 @@ function preflightProblems() {
 if (process.argv.includes('--preflight')) {
   const p = preflightProblems();
   for (const x of p) process.stderr.write(`[p378] REFUSED. ${x}\n`);
-  if (p.length === 0) process.stdout.write(`[p378] preflight PASS: the parent ${resolve(PARENT)}${NEEDS_380 ? ` and 0.121.0 ${resolve(PARENT380)} are` : ' is'} built, out/ is current with both counters' anchors, the stand-ins and the recording are here\n`);
+  if (p.length === 0) process.stdout.write(`[p378] preflight PASS: the parent ${resolve(PARENT)}${NEEDS_380 ? `, 0.121.0 ${resolve(PARENT380)}` : ''}${NEEDS_3801 ? `, 0.122.0 ${resolve(PARENT3801)}` : ''} built, out/ is current with both counters' anchors, the stand-ins and the recording are here\n`);
   process.exit(p.length === 0 ? 0 : 2);
 }
 
@@ -1586,7 +1805,9 @@ const OWNER = copyOf('owner');
 const JOINER = copyOf('joiner');
 // Phase 380's third copy: the Mac that joins at 0.121.0 (socket gmux-p378k…).
 const JOINER0 = copyOf('joiner0', 'k');
-const COPIES = [OWNER, JOINER, JOINER0];
+// Phase 380.1's fourth copy: the Mac that joins at 0.122.0 (socket gmux-p378m…).
+const JOINER1 = copyOf('joiner1', 'm');
+const COPIES = [OWNER, JOINER, JOINER0, JOINER1];
 for (const a of COPIES) for (const b of COPIES) if (a !== b && (a.profile.startsWith(b.profile) || a.home.startsWith(b.home))) refuse('one profile path is a prefix of another');
 
 const report = { checkout: ROOT, parent: resolve(PARENT), load: { start: load() }, arms: [], readings: {}, printed: {}, timings: {} };
@@ -1712,8 +1933,11 @@ const joinerRelay = makeRelay(JOINER_SOURCE);
 const secondRelay = makeRelay(SECOND_SOURCE);
 // Phase 380: the 0.121.0 Mac's own relay, from a source of its own.
 const joiner0Relay = makeRelay(JOINER0_SOURCE);
+// Phase 380.1: the 0.122.0 Mac's own relay, from a source of its own.
+const joiner1Relay = makeRelay(JOINER1_SOURCE);
 JOINER.relay = joinerRelay;
 JOINER0.relay = joiner0Relay;
+JOINER1.relay = joiner1Relay;
 
 // ---------------------------------------------------------------------------
 // The joining Mac's preload, written at run time (see the header)
@@ -2059,6 +2283,22 @@ function tmuxIdOf(copy, sessionId) {
   return null;
 }
 /** A pane's visible text as this file's own client reads it, or null. */
+/**
+ * PHASE 380.1's fix round: write SHELL_PRINT to a session's pane terminal device as a program's output, never as
+ * typing (no `send-keys`, nothing the shell reads), opened write-only with O_NOCTTY and closed in a `finally`.
+ */
+function printIntoShell(sessionId) {
+  const tty = paneFormat(sessionId, '#{pane_tty}');
+  if (typeof tty !== 'string' || !/^\/dev\/ttys[0-9]+$/.test(tty)) return { printed: false, tty: tty ?? null };
+  const fd = openSync(tty, fsConstants.O_WRONLY | fsConstants.O_NOCTTY);
+  try {
+    writeSync(fd, `\r\n${SHELL_PRINT.map((l) => l.sgr).join('\r\n')}\r\n`);
+  } finally {
+    closeSync(fd);
+  }
+  return { printed: true, tty: 'ttys' };
+}
+
 function captureOf(sessionId, extra = []) {
   const tid = tmuxIdOf(OWNER, sessionId);
   if (tid === null) return null;
@@ -2589,7 +2829,13 @@ const ownerIdOf = (name) => {
 /** The 0.121.0 Mac's device on his list, and which of its launches is its last (the one that names its socket). */
 let joiner0Device = null;
 let e0 = null;
-const joiner0Last = PARENTS_ONLY ? 'E0' : on('DG') ? 'DG' : on('E1') ? 'E1' : 'E0';
+const joiner0Last = PARENTS_ONLY ? 'E0' : on('DG') ? 'DG' : on('DS') ? 'DS' : on('E1') ? 'E1' : 'E0';
+/** Phase 380.1: the 0.122.0 Mac's device on his list, and which of its launches is its last. */
+let joiner1Device = null;
+let s0 = null;
+const joiner1Last = PARENTS_ONLY ? 'S0' : on('DS') ? 'DS' : on('E1') ? 'E1' : 'S0';
+/** Phase 380.1: the owner's last launch in a parents-only run, which names the socket. */
+const ownerParentsLast = on('S0') ? 'S0' : 'E0';
 /**
  * A joining Mac's shared rows: which project and sessions are shared from its own app state, and each row's agent
  * from its own `sessions.list()` (the app state names no agent): `{ projectId, rows: [{ id, name, agent }] }`, or null.
@@ -2613,14 +2859,15 @@ async function doorRowsOf(j) {
   return Array.isArray(rows) ? rows.map((r) => ({ name: r?.name ?? null, agent: Object.prototype.hasOwnProperty.call(r ?? {}, 'agent') ? r.agent : null })) : null;
 }
 /**
- * One launch of the 0.121.0 Mac (JOINER0) at `checkout`, while the owner runs: with `link`, the link arrives warm
- * through its inspector and Join is pressed; with none, it is its join of before, listed again. Answers
- * `{ joined, names, agents, doorRows }`; a part it could not read is null.
+ * One launch of a joining Mac at a parent (`copy`: JOINER0 at 0.121.0, or Phase 380.1's JOINER1 at 0.122.0) at
+ * `checkout`, while the owner runs: with `link`, the link arrives warm through its inspector and Join is pressed;
+ * with none, it is its join of before, listed again. Answers `{ joined, names, agents, doorRows }`; a part it could
+ * not read is null.
  */
-async function joiner0Launch(label, checkout, { link = null, namesSocket = false, want = 2 } = {}) {
+async function joinerCopyLaunch(copy, label, checkout, { link = null, namesSocket = false, want = 2 } = {}) {
   let out = { joined: false, names: null, agents: null, doorRows: null };
   await launch(
-    JOINER0,
+    copy,
     label,
     checkout,
     async (j) => {
@@ -2649,7 +2896,13 @@ async function joiner0Launch(label, checkout, { link = null, namesSocket = false
   );
   return out;
 }
-/** The owner's Settings window on Shared Projects: `{ read, topLines, rows: { <device>: { row, mark } } }`. */
+/** One launch of the 0.121.0 Mac (JOINER0): `joinerCopyLaunch` over that copy. */
+const joiner0Launch = (label, checkout, opts = {}) => joinerCopyLaunch(JOINER0, label, checkout, opts);
+/**
+ * The owner's Settings window on Shared Projects: `{ read, topLines, rows: { <device>: { row, mark, shells } } }`,
+ * `mark` Claude Code's (Phase 380) and `shells` the shell mark with its hover (Phase 380.1, D13), each read by its
+ * hover and the glyph it holds.
+ */
 async function settingsShared(k, devices) {
   const targets = async () => {
     const port = Number(readFileSync(join(k.copy.profile, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim());
@@ -2662,7 +2915,7 @@ async function settingsShared(k, devices) {
   try {
     await s.call('Runtime.enable');
     await cdpEval(s, "(() => { location.hash = 'shared-projects'; return true; })()");
-    const expr = `(() => { const sec = document.querySelector('section[data-settings-section=shared-projects]'); if (!sec) return null; const rows = {}; for (const d of ${J(devices)}) { const r = sec.querySelector('[data-shared-device="' + d + '"]'); const m = r ? r.querySelector('.set-shared-claude') : null; rows[d] = { row: r !== null, mark: m !== null && m.getAttribute('title') === 'Claude Code sessions only' && m.querySelector('.sharing-glyph') !== null }; } return JSON.stringify({ topLines: sec.querySelectorAll(':scope > p.sharing-glyph-line, :scope > p.set-shared-glyph').length, rows }); })()`;
+    const expr = `(() => { const sec = document.querySelector('section[data-settings-section=shared-projects]'); if (!sec) return null; const rows = {}; for (const d of ${J(devices)}) { const r = sec.querySelector('[data-shared-device="' + d + '"]'); const m = r ? r.querySelector('.set-shared-claude') : null; const sh = r ? [...r.querySelectorAll('[role=img]')].filter((x) => x.getAttribute('title') === 'Shell sessions too' && x.getAttribute('aria-label') === 'Shell sessions too' && x.querySelector('.sharing-glyph') !== null) : []; rows[d] = { row: r !== null, mark: m !== null && m.getAttribute('title') === 'Claude Code sessions only' && m.querySelector('.sharing-glyph') !== null, shells: sh.length === 1 }; } return JSON.stringify({ topLines: sec.querySelectorAll(':scope > p.sharing-glyph-line, :scope > p.set-shared-glyph').length, rows }); })()`;
     const got = await waitFor(async () => {
       const v = await cdpEval(s, expr, 10_000).catch(() => null);
       const o = v === null ? null : JSON.parse(v);
@@ -2769,12 +3022,12 @@ try {
       for (const name of Object.keys(INHERITED)) delete env[name];
       return (String(run('/bin/sh', ['-lc', `command -v ${bare} || true`], { env }).stdout ?? '').trim().split('\n').pop() ?? '');
     };
-    const resolved = { owner: askShell(OWNER, 'claude'), joiner: askShell(JOINER, 'claude'), joiner0: askShell(JOINER0, 'claude'), codex: askShell(OWNER, 'codex') };
+    const resolved = { owner: askShell(OWNER, 'claude'), joiner: askShell(JOINER, 'claude'), joiner0: askShell(JOINER0, 'claude'), joiner1: askShell(JOINER1, 'claude'), codex: askShell(OWNER, 'codex') };
     // PHASE 380: each renamed row's run name resolves to its wrapper, and none of its real names resolves at all.
     const renamed = Object.fromEntries(OVERLAID_IDS.map((id) => [agentBinOf(id), askShell(OWNER, agentBinOf(id))]));
     const hidden = Object.fromEntries(REAL_NAMES.map((b) => [b, askShell(OWNER, b)]));
     const runner = readFileSync(p318.runner, 'utf8');
-    resolvedOk = resolved.owner === join(BIN, 'claude') && resolved.joiner === join(BIN, 'claude') && resolved.joiner0 === join(BIN, 'claude') && resolved.codex === join(BIN, 'codex') && runner.includes(STANDIN_PATH) && Object.entries(renamed).every(([b, at]) => at === join(BIN, b));
+    resolvedOk = resolved.owner === join(BIN, 'claude') && resolved.joiner === join(BIN, 'claude') && resolved.joiner0 === join(BIN, 'claude') && resolved.joiner1 === join(BIN, 'claude') && resolved.codex === join(BIN, 'codex') && runner.includes(STANDIN_PATH) && Object.entries(renamed).every(([b, at]) => at === join(BIN, b));
     hiddenUnresolved = Object.values(hidden).every((where) => where === '');
     resolved.renamed = renamed;
     report.readings.resolves = { resolved, hidden };
@@ -2786,7 +3039,7 @@ try {
   // PHASE 380, THE INSTALLS FENCE: every candidate name of every launchable row, along the walk each checkout's create
   // makes, with this run's overlay merged by that checkout's own parser. A real program a create or the scan could
   // reach REFUSES the run before anything starts.
-  for (const checkout of [ROOT, resolve(PARENT), ...(NEEDS_380 ? [resolve(PARENT380)] : [])]) {
+  for (const checkout of [ROOT, resolve(PARENT), ...(NEEDS_380 ? [resolve(PARENT380)] : []), ...(NEEDS_3801 ? [resolve(PARENT3801)] : [])]) {
     const read = readInstalls(checkout);
     const v = installsVerdict(read, { run: RUN, bin: BIN, ids: STAND_IN_IDS });
     installsRead.push(v.ok);
@@ -2800,14 +3053,17 @@ try {
   OWNER.ts = makeStandin({ dir: join(RUN, 'ts-owner'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${OWNER_NAME}.`, servedPorts: [8443] } });
   JOINER.ts = makeStandin({ dir: join(RUN, 'ts-joiner'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINER_NAME}.` } });
   JOINER0.ts = makeStandin({ dir: join(RUN, 'ts-joiner0'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINER0_NAME}.` } });
+  JOINER1.ts = makeStandin({ dir: join(RUN, 'ts-joiner1'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINER1_NAME}.` } });
   OWNER.dns = await makeDnsStandin({ name: OWNER_NAME, mode: 'record' });
   JOINER.dns = await makeDnsStandin({ name: JOINER_NAME, mode: 'record' });
   JOINER0.dns = await makeDnsStandin({ name: JOINER0_NAME, mode: 'record' });
+  JOINER1.dns = await makeDnsStandin({ name: JOINER1_NAME, mode: 'record' });
   await joinerRelay.listen();
   await secondRelay.listen();
   await joiner0Relay.listen();
+  await joiner1Relay.listen();
   watch = watchForRealTailscale({ roots: () => [...shims, ...apps].filter((p) => p > 0), everyMs: 1_000 });
-  say(`measuring ${ROOT} beside the parent ${resolve(PARENT)}${NEEDS_380 ? ` and 0.121.0 ${resolve(PARENT380)}` : ''}; sockets ${COPIES.map((c) => c.socket).join(', ')}; load ${load()}`);
+  say(`measuring ${ROOT} beside the parent ${resolve(PARENT)}${NEEDS_380 ? ` and 0.121.0 ${resolve(PARENT380)}` : ''}${NEEDS_3801 ? ` and 0.122.0 ${resolve(PARENT3801)}` : ''}; sockets ${COPIES.map((c) => c.socket).join(', ')}; load ${load()}`);
 
   // ======================================================================
   // PA: the parent as owner.
@@ -2849,7 +3105,11 @@ try {
     const shell = await rev(k, `window.__p293.createSession(${J({ path: P1, name: NAMES.shell })})`);
     if (!shell.ok || typeof shell.value !== 'string') throw new Error(`the shell was not created: ${J(shell)}`);
     ids.shell = shell.value;
-    Object.assign(world, { [NAMES.std]: { agent: 'claude', folder: 'p1' }, [NAMES.rec]: { agent: 'claude', folder: 'p1' }, [NAMES.shell]: { agent: 'shell', folder: 'p1' }, [NAMES.two]: { agent: 'claude', folder: 'p2' } });
+    // PHASE 380.1: a second shell, in P2, which no share reaches.
+    const shell2 = await rev(k, `window.__p293.createSession(${J({ path: P2, name: NAMES.shell2 })})`);
+    if (!shell2.ok || typeof shell2.value !== 'string') throw new Error(`the P2 shell was not created: ${J(shell2)}`);
+    ids.shell2 = shell2.value;
+    Object.assign(world, { [NAMES.std]: { agent: 'claude', folder: 'p1' }, [NAMES.rec]: { agent: 'claude', folder: 'p1' }, [NAMES.shell]: { agent: 'shell', folder: 'p1' }, [NAMES.two]: { agent: 'claude', folder: 'p2' }, [NAMES.shell2]: { agent: 'shell', folder: 'p2' } });
     // PHASE 380: one session of every other launchable row in P1 (Codex as p318's stand-in, the rest renamed key
     // recorders), and a Codex and a Gemini in P2.
     for (const [id, folderTag] of [...STAND_IN_IDS.filter((x) => x !== 'claude').map((x) => [x, 'p1']), ['codex', 'p2'], ['gemini', 'p2']]) {
@@ -2925,10 +3185,56 @@ try {
           after: after === null ? null : { confirmState: after.confirmState, state: after.state, hash: after.confirmHash },
           recordMoved: recordBefore !== null && recordBefore !== recordSha()
         });
-      }, { namesSocket: PARENTS_ONLY });
+      }, { namesSocket: PARENTS_ONLY && ownerParentsLast === 'E0' });
     });
   }
-  if (PARENTS_ONLY) throw new Error('P380_PARENTS_ONLY=1: a development run of PA and E0 alone; HEAD was not launched, so every arm after E0 is UNREADABLE');
+
+  // ======================================================================
+  // PHASE 380.1, S0: the OWNER at 0.122.0 on the same profile shares P1 with
+  // 0.122.0's every-agent link, and the 0.122.0 Mac joins while it runs.
+  // ======================================================================
+  if (on('S0')) {
+    await armSafely('S0', async () => {
+      await launch(OWNER, 'p3801-parent-s0', resolve(PARENT3801), async (k) => {
+        const before = await waitStatus(k, (st) => st.confirmState === 'confirmed' && st.state === 'listening', 90_000);
+        const team = await rev(k, "window.gmux !== undefined && window.gmux.sharing !== undefined && typeof window.gmux.sharing.team === 'function'");
+        if (!(await settled(k, Object.values(ids)))) throw new Error('the sessions never settled at 0.122.0');
+        const recordBefore = recordSha();
+        const made = await sharing(k, 'proposeShare', folder);
+        const draft = made.ok ? made.value : null;
+        const res = draft === null || draft.refusal ? { ok: false } : await sharing(k, 'confirmShare', { draft: draft.draft, linesRead: [...(draft.details ?? []), draft.line], hashRead: draft.hash });
+        const l = res.ok && typeof res.value?.link === 'string' ? joinLinkOf(res.value.link) : null;
+        const st0 = await sharing(k, 'status');
+        const invite = (st0.value?.invites ?? [])[0] ?? null;
+        if (l === null || !l.ok) throw new Error(`0.122.0 made no link (${J(draft?.refusal ?? res.error ?? null)})`);
+        // As at E0, this parent's secret is not one of the run's searched ones: SEC holds HEAD's own confirmShare answers.
+        const want = reachedNamesOf(worldReading(), STAND_IN_IDS) ?? [];
+        const joined = await joinerCopyLaunch(JOINER1, 'p3801-parent-joiner1-s0', resolve(PARENT3801), { link: res.value.link, namesSocket: joiner1Last === 'S0', want: want.length });
+        await sleep(1_000);
+        const after = await status(k);
+        const st1 = await sharing(k, 'status');
+        joiner1Device = (st1.value?.macs ?? []).find((m) => m.device !== joiner0Device)?.device ?? null;
+        // As E0's: each line kept as its sha256, since a line carries the joining copy's label.
+        s0 = after === null ? null : { hash: after.confirmHash, lines: linesDigest(after.confirmLines) };
+        arm('S0', {
+          parentIsParent: team.ok && team.value === true && typeof draft?.line === 'string' && draft.line.includes(' read your agent sessions of '),
+          presses: 0,
+          before: before.status === null ? null : { confirmState: before.status.confirmState, state: before.status.state, hash: before.status.confirmHash },
+          line: draft?.line ?? null,
+          expectLine: invite === null ? null : shareLineOf(PROJECT_NAME, folder, invite.end, true),
+          joined: joined.joined,
+          names: joined.names,
+          agents: joined.agents,
+          doorAgents: joined.doorRows === null ? null : Object.fromEntries(joined.doorRows.map((r) => [r.name, r.agent])),
+          world: worldReading(),
+          launchable: [...STAND_IN_IDS],
+          after: after === null ? null : { confirmState: after.confirmState, state: after.state, hash: after.confirmHash },
+          recordMoved: recordBefore !== null && recordBefore !== recordSha()
+        });
+      }, { namesSocket: PARENTS_ONLY && ownerParentsLast === 'S0' });
+    });
+  }
+  if (PARENTS_ONLY) throw new Error('P380_PARENTS_ONLY=1: a development run of the parents alone (PA, E0 and, with the third parent, S0); HEAD was not launched, so every arm after them is UNREADABLE');
 
   // ======================================================================
   // HEAD as owner, and, while it runs, the joiner.
@@ -2957,14 +3263,25 @@ try {
       await armSafely('E1', async () => {
         const door = atLaunch.status;
         const joined = joiner0Device === null ? { joined: false, names: null, doorRows: null } : await joiner0Launch('p380-parent-joiner0-e1', resolve(PARENT380), { namesSocket: joiner0Last === 'E1' });
-        const settings = joiner0Device === null ? null : await settingsShared(o, [joiner0Device]).catch(() => ({ read: false }));
+        // PHASE 380.1: the 0.122.0 Mac S0 joined with a '*' link, listed again under HEAD.
+        const want = reachedNamesOf(worldReading(), STAND_IN_IDS) ?? [];
+        const joined1 = joiner1Device === null ? { joined: false, names: null, agents: null, doorRows: null } : await joinerCopyLaunch(JOINER1, 'p3801-parent-joiner1-e1', resolve(PARENT3801), { namesSocket: joiner1Last === 'E1', want: want.length });
+        const devices = [joiner0Device, joiner1Device].filter((d) => d !== null);
+        const settings = devices.length < 2 ? null : await settingsShared(o, devices).catch(() => ({ read: false }));
+        const rowOf = (d) => ({ row: settings?.rows?.[d]?.row === true, mark: settings?.rows?.[d]?.mark === true, shells: settings?.rows?.[d]?.shells === true });
         arm('E1', {
           presses: 0,
           door: door === null ? null : { confirmState: door.confirmState, state: door.state, hash: door.confirmHash, lines: linesDigest(door.confirmLines) },
           e0,
+          s0,
           names: joined.names,
           doorRows: joined.doorRows,
-          settings: settings === null ? null : { read: settings.read === true, topLines: settings.topLines ?? null, row: settings.rows?.[joiner0Device]?.row === true, mark: settings.rows?.[joiner0Device]?.mark === true },
+          names1: joined1.names,
+          agents1: joined1.agents,
+          doorRows1: joined1.doorRows,
+          world: worldReading(),
+          launchable: [...STAND_IN_IDS],
+          settings: settings === null ? null : { read: settings.read === true, topLines: settings.topLines ?? null, j0: rowOf(joiner0Device), j1: rowOf(joiner1Device) },
           phoneReads: h0Reads
         });
       });
@@ -3013,8 +3330,9 @@ try {
         const invites = st.ok ? st.value.invites ?? [] : null;
         const store = await ownerStore(o, secrets.flatMap((s) => s.text));
         sec.store.beforeJoin = store.read ? store.holds : null;
-        // PHASE 380 (D3, D4): the Share HEAD makes is an every-agent link, so its line says agent sessions.
-        const expectLine = Array.isArray(invites) && invites.length === 1 ? shareLineOf(PROJECT_NAME, folder, invites[0].end, true) : null;
+        // PHASE 380 (D3, D4): the Share HEAD makes is an every-agent link; PHASE 380.1 (D3, D4): and the folder's shells,
+        // so its line says agent and shell sessions.
+        const expectLine = Array.isArray(invites) && invites.length === 1 ? shareLineOf(PROJECT_NAME, folder, invites[0].end, 'shell') : null;
         const sheetFacts = (m) => (m === null ? null : { title: m.text.includes(sheetTitle), line: lineIn(m.text), marks: m.marks, words: wordsOf(m.text), reachable: m.text.includes('This Mac can be reached') && m.text.includes(OWNER_NAME), makeLink: m.buttons.some((b) => b.text === 'Make link' && !b.submit), cancel: m.buttons.some((b) => b.text === 'Cancel'), copy: m.buttons.some((b) => b.text === 'Copy'), cancelInvite: m.buttons.some((b) => b.text === 'Cancel invite'), done: m.buttons.some((b) => b.text === 'Done'), inviteLink: /invite link/i.test(m.text) });
         // (`innerText` carries CSS's text-transform: the field's label is the
         // house `.field-label`, drawn upper case, so it is read case-blind;
@@ -3178,8 +3496,9 @@ try {
             const wait = 650 - (Date.now() - sheetDrawnAt);
             if (wait > 0) await sleep(wait);
             if ((await kv(j, `press(${J(joinTitle)}, 'Join')`)) !== true) throw new Error('the Join button could not be pressed');
-            // PHASE 380: an every-agent link lists every launchable agent's P1 sessions, so the wait is for all of them.
-            const wantRows = (reachedNamesOf(worldReading(), STAND_IN_IDS) ?? []).length;
+            // PHASE 380: an every-agent link lists every launchable agent's P1 sessions, so the wait is for all of them;
+            // PHASE 380.1: and the P1 shell.
+            const wantRows = (reachedNamesOf(worldReading(), STAND_IN_IDS, true) ?? []).length;
             const joined = await waitFor(async () => {
               const st = await appState();
               const shared = st.projects.filter((p) => String(p.machineId ?? '').startsWith('share:'));
@@ -3195,7 +3514,9 @@ try {
             const c1 = await counters(o);
             const st = await sharing(o, 'status');
             // PHASE 380: the 0.121.0 Mac E0 joined is on his list too; the Mac that joined now is the other one.
-            const mac = st.ok ? (st.value.macs ?? []).find((m) => m.device !== joiner0Device) ?? null : null;
+            // PHASE 380.1 (the integrator): and so is the 0.122.0 Mac S0 joined, which the first run of this phase
+            // took for the HEAD joiner (JN read its row, LV raised it, RM counted it).
+            const mac = st.ok ? (st.value.macs ?? []).find((m) => m.device !== joiner0Device && m.device !== joiner1Device) ?? null : null;
             joinedDevice = mac?.device ?? null;
             joinedLabel = mac?.label ?? null;
             const storeAfter = await ownerStore(o, secrets.flatMap((s) => s.text));
@@ -3238,10 +3559,10 @@ try {
               launchable: [...STAND_IN_IDS],
               ownerMarks: Object.fromEntries(Object.keys(world).map((n) => [n, ownerMarksById?.[ownerIdOf(n)] ?? null])),
               doorAgents: doorRows === null ? null : Object.fromEntries(doorRows.map((r) => [r.name, r.agent])),
-              settings: settings === null || settings.read !== true ? null : { row: settings.rows?.[joinedDevice]?.row === true, mark: settings.rows?.[joinedDevice]?.mark === true },
+              settings: settings === null || settings.read !== true ? null : { row: settings.rows?.[joinedDevice]?.row === true, mark: settings.rows?.[joinedDevice]?.mark === true, shells: settings.rows?.[joinedDevice]?.shells === true },
               notice: toast === null ? { matches: false } : { matches: true, remove: toast.actions.includes('Remove'), words: wordsOf(toast.text) },
-              // D4: the join copies the invite's agent, '*' for a link HEAD makes.
-              shape: storeBefore.read && storeAfter.read ? fulfilShapeOf(storeBefore, storeAfter, { end: link1.end, folder }, '*') : null,
+              // D4: the join copies the invite's agent, '*+shell' for a link HEAD makes since Phase 380.1 (build/p3801/SPEC.md D4).
+              shape: storeBefore.read && storeAfter.read ? fulfilShapeOf(storeBefore, storeAfter, { end: link1.end, folder }, EVERY_AND_SHELL) : null,
               door: door === null ? null : { confirmState: door.confirmState, state: door.state }
             });
           });
@@ -3328,18 +3649,28 @@ try {
             // the line LV's `say` waits for. A short turn ends the question the agent's own way: `work` posts
             // `Stop` when it ends (hooks.ts: `idle`), then draws the idle prompt.
             await tell(ids.std, [{ op: 'alt', on: false, then: { op: 'work', ms: 300 } }]);
-            // PHASE 380: every other agent's session, opened at the joiner and held to the owner's capture-pane.
+            // PHASE 380: every other agent's session, opened at the joiner and held to the owner's capture-pane;
+            // PHASE 380.1: and the P1 shell.
             const agentScreens = {};
-            for (const name of (reachedNamesOf(worldReading(), STAND_IN_IDS) ?? []).filter((n) => world[n].agent !== 'claude')) {
+            let shellPrint = null;
+            for (const name of (reachedNamesOf(worldReading(), STAND_IN_IDS, true) ?? []).filter((n) => world[n].agent !== 'claude')) {
               const sid = sharedIds[name];
               const owned = ownerIdOf(name);
               if (sid === undefined || owned === null || (await open(sid)) === null) {
                 agentScreens[name] = { joiner: null, owner: captureOf(owned ?? ''), via: null };
                 continue;
               }
+              // PHASE 380.1's fix round: the shell's own screen holds coloured and wide rows before it is compared.
+              if (world[name].agent === 'shell') shellPrint = printIntoShell(owned);
               agentScreens[name] = await compare(sid, owned);
+              if (shellPrint !== null && world[name].agent === 'shell') {
+                const ownerRows = captureOf(owned) ?? [];
+                shellPrint.ownerHas = SHELL_PRINT.every((l) => ownerRows.includes(l.text));
+                shellPrint.ownerSgr = (captureOf(owned, ['-e']) ?? []).some((l) => /\u001b\[[0-9;]*(3[1-7]|4[0-7])/.test(l));
+                shellPrint.joinerColours = ((await kv(j, `colours(${J(sid)})`).catch(() => 0)) ?? 0) > 0;
+              }
             }
-            arm('RD', { screens, colours, scroll, world: worldReading(), launchable: [...STAND_IN_IDS], agentScreens });
+            arm('RD', { screens, colours, scroll, world: worldReading(), launchable: [...STAND_IN_IDS], agentScreens, shellPrint });
           });
 
           // ------------------------------------------------------------ R0 (unmoved: the key recorder is Claude Code's)
@@ -3379,12 +3710,15 @@ try {
           // ------------------------------------------------------------ LV
           await armSafely('LV', async () => {
             const out = {};
+            // Phase 380.1: the P2 shell's pane before anything is typed into the P1 shell.
+            let shell2Before = null;
             const proposed = await sharing(o, 'proposeRaise', joinedDevice);
             const lines = proposed.ok && proposed.value !== null ? proposed.value.lines : null;
             const confirmed = lines === null ? { ok: false } : await sharing(o, 'confirmRaise', { device: joinedDevice, linesRead: lines, hashRead: proposed.value.hash });
             const door = await status(o);
-            // PHASE 380 (D3): the Mac joined by HEAD's link reaches every agent, so its raised line says agent sessions.
-            out.raise = { linesReadWrite: Array.isArray(lines) && lines.some((l) => l.includes('read and write to the agent sessions in')), allowed: confirmed.ok === true, confirmState: door?.confirmState ?? null };
+            // PHASE 380 (D3): the Mac joined by HEAD's link reaches every agent; PHASE 380.1 (D3): and the folder's shells,
+            // so the raise he presses names them.
+            out.raise = { linesReadWrite: Array.isArray(lines) && lines.some((l) => l.includes('read and write to the agent and shell sessions in')), allowed: confirmed.ok === true, confirmState: door?.confirmState ?? null };
             await open(sRec);
             out.strip = await waitFor(async () => ((await kv(j, `strip(${J(FROM)})`).catch(() => null)) === STRIP_RW ? STRIP_RW : null), 60_000, 500) ?? (await kv(j, `strip(${J(FROM)})`).catch(() => null));
             // keys
@@ -3530,15 +3864,62 @@ try {
                 out.matrix[id].pasteElsewhere = elsewhere(sent[id]?.paste ?? 'ffffffff');
               }
               out.launchable = [...STAND_IN_IDS];
+              // PHASE 380.1 (§10.1 LV): one key and one paste into the P1 shell, read off its pane by this file's own
+              // capture-pane and searched for in every agent's log; no Enter, no line break; the door offers it no
+              // message and no press, and none is sent. The P2 shell's pane is read first, for the outside check.
+              shell2Before = captureOf(ids.shell2);
+              {
+                const sShell = sharedIds[NAMES.shell];
+                const hexOf = (t) => Buffer.from(t).toString('hex');
+                const shellReply = sShell === undefined ? null : replyOf(await sharing(j, 'session', sShell));
+                const opened = sShell !== undefined && (await open(sShell)) !== null;
+                if (opened) {
+                  await waitFor(async () => ((await kv(j, `takesKeys(${J(sShell)})`).catch(() => false)) === true ? true : null), 20_000, 250);
+                  await sleep(PANE_SETTLE_MS);
+                }
+                const sayInput = opened && (await kv(j, `sayInput(${J(sShell)})`).catch(() => false)) === true;
+                const focused = opened && (await kv(j, `focus(${J(sShell)})`).catch(() => false)) === true;
+                const capBefore = captureOf(ids.shell);
+                const counts0 = (await jrec())?.counts ?? {};
+                const at = hr();
+                if (focused) {
+                  await typeText(j, SHELL_KEY, 40);
+                  await kv(j, `paste(${J(sShell)}, ${J(SHELL_PASTE)})`).catch(() => false);
+                }
+                await waitFor(() => {
+                  const c = (captureOf(ids.shell) ?? []).join('\n');
+                  return c.includes(SHELL_KEY) && c.includes(SHELL_PASTE) ? true : null;
+                }, 15_000, 200);
+                await sleep(800);
+                const capAfter = captureOf(ids.shell);
+                const counts1 = (await jrec())?.counts ?? {};
+                const logs = allLogs(at);
+                const elsewhere = (hex) => Object.entries(logs).filter(([, l]) => (l ?? []).map((x) => x.hex).join('').includes(hex)).map(([k2]) => k2);
+                const was = (capBefore ?? []).join('\n');
+                const now = (capAfter ?? []).join('\n');
+                out.shell = {
+                  focused,
+                  captured: capBefore !== null && capAfter !== null,
+                  keyOwn: now.includes(SHELL_KEY) && !was.includes(SHELL_KEY),
+                  pasteOwn: now.includes(SHELL_PASTE) && !was.includes(SHELL_PASTE),
+                  keyElsewhere: elsewhere(hexOf(SHELL_KEY)),
+                  pasteElsewhere: elsewhere(hexOf(SHELL_PASTE)),
+                  canSay: shellReply?.canSay === true,
+                  pressable: Array.isArray(shellReply?.pressable) ? shellReply.pressable : [],
+                  sayInput,
+                  chooseCalls: (counts1['sharing:choose'] ?? 0) - (counts0['sharing:choose'] ?? 0),
+                  sayCalls: (counts1['sharing:say'] ?? 0) - (counts0['sharing:say'] ?? 0)
+                };
+              }
             }
-            // outside the scope: the four writes at the P1 shell, the P2 Claude Code, P2's Codex and Gemini (Phase 380)
-            // and an id nobody has
+            // outside the scope: the four writes at the P2 shell (Phase 380.1; the P1 shell before it), the P2 Claude Code,
+            // P2's Codex and Gemini (Phase 380) and an id nobody has
             {
               const joinId = String(sStd).split(':')[1];
-              const shellBefore = captureOf(ids.shell);
+              if (shell2Before === null) shell2Before = captureOf(ids.shell2);
               const from = hr();
               out.outside = [];
-              for (const [kind, owned] of [['shell', ids.shell], ['two', ids.two], ['codex2', ids[agentKey('codex', 'p2')]], ['gemini2', ids[agentKey('gemini', 'p2')]], ['nobody', UNKNOWN]]) {
+              for (const [kind, owned] of [['shell2', ids.shell2], ['two', ids.two], ['codex2', ids[agentKey('codex', 'p2')]], ['gemini2', ids[agentKey('gemini', 'p2')]], ['nobody', UNKNOWN]]) {
                 const sid = `share:${joinId}:${owned}`;
                 for (const verb of LEVEL_WRITES) {
                   const arg = verb === 'keys' ? { sessionId: sid, keys: [{ t: 'x' }], turn: FIXTURE_Q, dialog: null } : verb === 'paste' ? { sessionId: sid, text: 'x', turn: FIXTURE_Q, dialog: null } : verb === 'say' ? { sessionId: sid, text: 'hello' } : { sessionId: sid, question: FIXTURE_Q, mark: 'abcdefabcdef', marker: '1' };
@@ -3551,7 +3932,7 @@ try {
               const two = logFrom(ids.two, from) ?? [];
               const codex2 = logFrom(ids[agentKey('codex', 'p2')], from) ?? [];
               out.outsideBytes = two.filter((l) => l.kind === 'read').length + codex2.filter((l) => l.kind === 'read').length + (agentReads('gemini', 'p2', from) ?? []).length + (recorderReads(from) ?? []).length;
-              out.shellPane = J(trimRows(shellBefore)) === J(trimRows(captureOf(ids.shell)));
+              out.shell2Pane = shell2Before !== null && J(trimRows(shell2Before)) === J(trimRows(captureOf(ids.shell2)));
             }
             arm('LV', out);
           });
@@ -3690,7 +4071,7 @@ try {
             const door = await status(o);
             const phone = await ask(A, 'GET', '/v1/blocked', null);
             // Phase 380: the 0.121.0 Mac E0 joined stays on his list; the Mac this arm removes is the other one.
-            arm('RM', { clicked, macsAfter: st.ok ? (st.value.macs ?? []).filter((m) => m.device !== joiner0Device).length : null, heldCut: cut === true && openBefore.length > 0, strip, door: door === null ? null : { confirmState: door.confirmState, state: door.state }, phoneRead: phone.status });
+            arm('RM', { clicked, macsAfter: st.ok ? (st.value.macs ?? []).filter((m) => m.device !== joiner0Device && m.device !== joiner1Device).length : null, heldCut: cut === true && openBefore.length > 0, strip, door: door === null ? null : { confirmState: door.confirmState, state: door.state }, phoneRead: phone.status });
           });
           if (on('PH')) {
             const p = await phonePoint(o, 'RM');
@@ -3735,7 +4116,8 @@ try {
       // ------------------------------------------------------------ DG's setup (Phase 380), at HEAD
       // A fresh every-agent link joined by this file's own node client (as J2's control is, and kept), and a second
       // one left open, so the store 0.121.0 opens next holds an every-agent Mac AND an every-agent link.
-      if (on('DG')) {
+      // Phase 380.1: DS stands on the same Mac and link, so asking DS asks the setup too.
+      if (on('DG') || on('DS')) {
         try {
           const shareOnce = async () => {
             const made = await sharing(o, 'proposeShare', folder);
@@ -3768,7 +4150,10 @@ try {
             agents: rows.map((r) => r.agent ?? null),
             names: rows.map((r) => r.name).sort(),
             everyMac: dgMac?.everyAgent === true,
-            everyLink: (st.value?.invites ?? []).some((i) => i.end === dgOpenEnd && i.everyAgent === true)
+            everyLink: (st.value?.invites ?? []).some((i) => i.end === dgOpenEnd && i.everyAgent === true),
+            // Phase 380.1 (D12): the status's `shells` on the Mac and the link HEAD made.
+            shellsMac: dgMac?.shells === true,
+            shellsLink: (st.value?.invites ?? []).some((i) => i.end === dgOpenEnd && i.shells === true)
           };
         } catch (err) {
           report.printed.dgSetup = String(err?.message ?? err);
@@ -3783,9 +4168,83 @@ try {
         sec.ipc.owner = { whole: false };
       }
     },
-    // Phase 380: with DG asked, the owner's last launch is DG's, at 0.121.0, and that one names the socket.
-    { namesSocket: !on('DG') }
+    // Phase 380: with DG asked, the owner's last launch is DG's, at 0.121.0, and that one names the socket;
+    // Phase 380.1: with DS asked and DG not, DS's.
+    { namesSocket: !on('DG') && !on('DS') }
   );
+
+  // ======================================================================
+  // PHASE 380.1, DS: the OWNER downgraded to 0.122.0 over the store HEAD left,
+  // holding an every-agent-and-shell Mac and link, the 0.121.0 and the
+  // 0.122.0 Mac. (The '*+shell' Mac is DG's node client: RM removed the HEAD
+  // joiner copy, so no strip of its own can be read.)
+  // ======================================================================
+  if (on('DS')) {
+    await armSafely('DS', async () => {
+      await launch(
+        OWNER,
+        'p3801-parent-ds',
+        resolve(PARENT3801),
+        async (k) => {
+          let listened = false;
+          let beforeStatus = null;
+          const started = Date.now();
+          while (Date.now() - started < 15_000) {
+            beforeStatus = (await status(k)) ?? beforeStatus;
+            if (beforeStatus?.state === 'listening') listened = true;
+            await sleep(1_000);
+          }
+          const phoneBefore = (await ask(A, 'GET', '/v1/blocked', null)).status;
+          let ready = await waitStatus(k, (st) => st.confirmable === true && Array.isArray(st.confirmLines) && st.confirmLines.length > 0, 60_000);
+          let pressedOn = false;
+          if (!ready.ok) {
+            await pocket(k, 'setDoor', { on: true });
+            pressedOn = true;
+            ready = await waitStatus(k, (st) => st.confirmable === true && Array.isArray(st.confirmLines) && st.confirmLines.length > 0, 60_000);
+          }
+          report.printed.dsPressedOn = pressedOn;
+          const allowed = ready.ok ? await pocket(k, 'confirmDoor', { linesRead: ready.status.confirmLines, hashRead: ready.status.confirmHash }) : { ok: false };
+          const after = await waitStatus(k, (st) => st.confirmState === 'confirmed' && st.state === 'listening', 90_000);
+          const phoneAfter = (await ask(A, 'GET', '/v1/blocked', null)).status;
+          const conns0 = secondRelay.conns.length;
+          const refused = dgClient === null ? null : await ask(dgClient, 'GET', '/v1/sessions?show=all&group=project&sort=recent', null);
+          const reached = secondRelay.conns.slice(conns0).some((c) => c.refused !== true);
+          const st = await sharing(k, 'status');
+          const lines = after.status?.confirmLines ?? [];
+          // NOT GRADED: what is still on disk. 0.122.0 rewrites no store on read, so the dropped row stays sealed
+          // there for HEAD to read again (build/p3801/SPEC.md D7): printed by agent alone.
+          const raw = await ownerStore(k);
+          report.printed.dsStoreHolds = raw.read ? { scoped: (raw.scopedPhones ?? []).map((p) => p.scope?.agent ?? null), invites: (raw.invites ?? []).map((i) => i.agent) } : { read: false };
+          const parentReads = st.ok
+            ? {
+                read: true,
+                shellsMac: (st.value.macs ?? []).some((m) => m.device === dgDevice),
+                shellsLink: (st.value.invites ?? []).some((i) => i.end === dgOpenEnd),
+                joiner0: (st.value.macs ?? []).some((m) => m.device === joiner0Device),
+                joiner1: (st.value.macs ?? []).some((m) => m.device === joiner1Device),
+                linesNameShells: lines.some((l) => l.includes(LABEL_DG) || l.includes(' agent and shell sessions'))
+              }
+            : { read: false };
+          const want = reachedNamesOf(worldReading(), STAND_IN_IDS) ?? [];
+          const j1 = joiner1Device === null ? { names: null } : await joinerCopyLaunch(JOINER1, 'p3801-parent-joiner1-ds', resolve(PARENT3801), { namesSocket: joiner1Last === 'DS', want: want.length });
+          const j0 = joiner0Device === null ? { names: null } : await joiner0Launch('p3801-parent-joiner0-ds', resolve(PARENT380), { namesSocket: joiner0Last === 'DS' });
+          arm('DS', {
+            head: dgHead,
+            before: beforeStatus === null ? null : { confirmState: beforeStatus.confirmState, listened, phoneRead: phoneBefore },
+            allowed: allowed.ok === true,
+            after: after.status === null ? null : { confirmState: after.status.confirmState, state: after.status.state, phoneRead: phoneAfter },
+            refused: refused === null ? null : { status: refused.status, reached, error: refused.error ?? null },
+            parentReads,
+            joiner1Names: j1.names,
+            joiner0Names: j0.names,
+            world: worldReading(),
+            launchable: [...STAND_IN_IDS]
+          });
+        },
+        { namesSocket: !on('DG') }
+      );
+    });
+  }
 
   // ======================================================================
   // PHASE 380, DG: the OWNER downgraded to 0.121.0 over the store HEAD left,
@@ -3837,7 +4296,7 @@ try {
                 everyMac: (st.value.macs ?? []).some((m) => m.device === dgDevice),
                 everyLink: (st.value.invites ?? []).some((i) => i.end === dgOpenEnd),
                 joiner0: (st.value.macs ?? []).some((m) => m.device === joiner0Device),
-                linesNameEvery: lines.some((l) => l.includes(LABEL_DG) || l.includes(' agent sessions'))
+                linesNameEvery: lines.some((l) => l.includes(LABEL_DG) || l.includes(' agent sessions') || l.includes(' agent and shell sessions'))
               }
             : { read: false };
           const joined = joiner0Device === null ? { names: null } : await joiner0Launch('p380-parent-joiner0-dg', resolve(PARENT380), { namesSocket: joiner0Last === 'DG' });
@@ -3880,6 +4339,7 @@ try {
   await joinerRelay.close().catch(() => undefined);
   await secondRelay.close().catch(() => undefined);
   await joiner0Relay.close().catch(() => undefined);
+  await joiner1Relay.close().catch(() => undefined);
   // Every agent stand-in this run started, each read again before it is signalled; never by pattern.
   const helloPids = new Set(safely("the stand-ins' hellos", () => hellos(STANDIN_DIR), []).flatMap((h) => [Number(h.pid), Number(h.runnerPid)]).filter((p) => Number.isInteger(p) && p > 1));
   const ours = (rows, pid) => {

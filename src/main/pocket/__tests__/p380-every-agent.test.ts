@@ -17,6 +17,11 @@
  * every-agent twins included (the tuple did not change shape); only the
  * every-agent LINES differ, which the parent draws with Claude Code's words.
  *
+ * PHASE 380.1 (build/p3801/SPEC.md §8.5; moved on purpose): E4's Sessions
+ * draft is `'*+shell'` since that phase, and its join copies it. Every `'*'`
+ * row here holds as it was: `'*'` keeps 0.122.0's meaning. The new literal's
+ * rows are `./p3801-shells.test.ts`'s.
+ *
  * THE MOCKS ARE `./p377-scope-store.test.ts`'s: `electron` with a reversible
  * seal, and `../../log` as a recorder. Everything else is the shipping code.
  */
@@ -300,7 +305,8 @@ describe('E4: the draft and the join', () => {
     });
     const sessions = invites.draft(P1, 'p1');
     if (!('draft' in sessions)) throw new Error(sessions.refusal);
-    expect(sessions.invite.agent).toBe('*');
+    // PHASE 380.1 (D4; moved on purpose): a Sessions draft reaches the folder's shells too.
+    expect(sessions.invite.agent).toBe('*+shell');
     expect(sessions.invite.routes).toEqual(scopeRoutesFor('read'));
     const orch = invites.draft(P1, 'p1', 'orchestrator');
     if (!('draft' in orch)) throw new Error(orch.refusal);
@@ -310,7 +316,9 @@ describe('E4: the draft and the join', () => {
     const presented = keyedRow('Studio');
     const claudeInvite = { ...sessions.invite, agent: 'claude' as const };
     expect(pairing.joinedDeviceOf(presented, claudeInvite).scope?.agent).toBe('claude');
-    expect(pairing.joinedDeviceOf(presented, sessions.invite).scope?.agent).toBe('*');
+    expect(pairing.joinedDeviceOf(presented, sessions.invite).scope?.agent).toBe('*+shell');
+    // A stored `'*'` invite, made at 0.122.0, still joins as `'*'` (380.1 D6).
+    expect(pairing.joinedDeviceOf(presented, { ...sessions.invite, agent: '*' as const }).scope?.agent).toBe('*');
     expect(pairing.joinedDeviceOf(presented, orch.invite).scope?.agent).toBe('claude');
   });
 });

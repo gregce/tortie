@@ -1,6 +1,6 @@
 {
- "about": "probe:p3782 grader fixtures (build/p3782/probe-p3782.mjs --grader-self-test): one honest reading per arm, model readings from build/p3782/SPEC.md (§0.1's parent shapes, D2's rail, §5's words), rebased onto 0.120.0 by build/p3793/SPEC.md D12, and EF, EM, ES and EP from build/p3793/SPEC.md §5 and §8; broken readings each red on the clause it names alone, readings that must still pass, and readings missing what an arm needs, which read UNREADABLE. Every path, name and number is made up. Phase 379.4 (his answers of 2026-12-06): HEAD's RAIL reading is his new rail, Diagnostics above Remote Access, which holds Phone, Machines and Shared Projects and ends the rail; the parent's stays 0.120.0's.",
- "readings": 270,
+ "about": "probe:p3782 grader fixtures (build/p3782/probe-p3782.mjs --grader-self-test): one honest reading per arm, model readings from build/p3782/SPEC.md (§0.1's parent shapes, D2's rail, §5's words), rebased onto 0.120.0 by build/p3793/SPEC.md D12, and EF, EM, ES and EP from build/p3793/SPEC.md §5 and §8; broken readings each red on the clause it names alone, readings that must still pass, and readings missing what an arm needs, which read UNREADABLE. Every path, name and number is made up. Phase 379.4 (his answers of 2026-12-06): HEAD's RAIL reading is his new rail, Diagnostics above Remote Access, which holds Phone, Machines and Shared Projects and ends the rail; the parent's stays 0.120.0's. Phase 380.1 (build/p3801/SPEC.md D3, D13): the Sessions line says agent and shell sessions (59 words on the empty face), and HEAD's open link row carries the shell mark, which EP takes out of HEAD's page and requires once.",
+ "readings": 273,
  "honest": {
   "RAIL": {
    "parent": {
@@ -5385,7 +5385,7 @@
       "on": false
      }
     ],
-    "line": "Lets the first Mac that opens your link before Thu 16:09 read your agent sessions of p1 (<RUN>/p1).",
+    "line": "Lets the first Mac that opens your link before Thu 16:09 read agent and shell sessions of p1 (<RUN>/p1).",
     "reachable": {
      "title": "This Mac can be reached",
      "state": "p330-mac.tail00000.ts.net"
@@ -5451,7 +5451,7 @@
        "w": 418,
        "h": 40
       },
-      "t": "Lets the first Mac that opens your link before Thu 16:09 read your agent sessions of p1 (<RUN>/p1)."
+      "t": "Lets the first Mac that opens your link before Thu 16:09 read agent and shell sessions of p1 (<RUN>/p1)."
      },
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0": {
       "r": {
@@ -6339,6 +6339,8 @@
         "see",
         "your",
         "agent",
+        "and",
+        "shell",
         "sessions,",
         "and",
         "type",
@@ -6382,7 +6384,7 @@
         {
          "id": "sessions",
          "label": "Sessions",
-         "caption": "They see your agent sessions, and type into them if you allow."
+         "caption": "They see your agent and shell sessions, and type into them if you allow."
         },
         {
          "id": "orchestrator",
@@ -6460,6 +6462,8 @@
         "see",
         "your",
         "agent",
+        "and",
+        "shell",
         "sessions,",
         "and",
         "type",
@@ -6503,7 +6507,7 @@
         {
          "id": "sessions",
          "label": "Sessions",
-         "caption": "They see your agent sessions, and type into them if you allow."
+         "caption": "They see your agent and shell sessions, and type into them if you allow."
         },
         {
          "id": "orchestrator",
@@ -6578,6 +6582,8 @@
         "see",
         "your",
         "agent",
+        "and",
+        "shell",
         "sessions,",
         "and",
         "type",
@@ -6621,7 +6627,7 @@
         {
          "id": "sessions",
          "label": "Sessions",
-         "caption": "They see your agent sessions, and type into them if you allow."
+         "caption": "They see your agent and shell sessions, and type into them if you allow."
         },
         {
          "id": "orchestrator",
@@ -6694,6 +6700,8 @@
         "see",
         "your",
         "agent",
+        "and",
+        "shell",
         "sessions,",
         "and",
         "type",
@@ -6737,7 +6745,7 @@
         {
          "id": "sessions",
          "label": "Sessions",
-         "caption": "They see your agent sessions, and type into them if you allow."
+         "caption": "They see your agent and shell sessions, and type into them if you allow."
         },
         {
          "id": "orchestrator",
@@ -7294,6 +7302,33 @@
         "h": 18
        },
        "t": "Link open until Sun 12:43"
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-shell#0": {
+       "r": {
+        "x": 200.2,
+        "y": 109,
+        "w": 14,
+        "h": 14
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-shell#0 > span.gmux-icon.sharing-glyph#0": {
+       "r": {
+        "x": 200.2,
+        "y": 109,
+        "w": 14,
+        "h": 14
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-shell#0 > span.gmux-icon.sharing-glyph#0 > svg#0": {
+       "r": {
+        "x": 200.2,
+        "y": 109,
+        "w": 14,
+        "h": 14
+       },
+       "t": null
       },
       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#0": {
        "r": {
@@ -8556,7 +8591,7 @@
    "name": "Make link 5 px lower than the parent drew it",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute, and the line says agent sessions with no Claude Code mark"
+    "the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark"
    ],
    "ops": [
     {
@@ -8576,7 +8611,7 @@
    "name": "Make link cannot be pressed on the door-on face",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute, and the line says agent sessions with no Claude Code mark"
+    "the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark"
    ],
    "ops": [
     {
@@ -8590,7 +8625,7 @@
    "name": "the door-on face names another Mac",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute, and the line says agent sessions with no Claude Code mark"
+    "the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark"
    ],
    "ops": [
     {
@@ -10091,7 +10126,7 @@
    "name": "the lead's first word changed",
    "expect": "fail",
    "mustFail": [
-    "the face says his 57 words, in order"
+    "the face says his 59 words, in order"
    ],
    "ops": [
     {
@@ -10102,10 +10137,10 @@
   },
   {
    "arm": "EF",
-   "name": "the face reads 59 words",
+   "name": "the face reads 60 words",
    "expect": "fail",
    "mustFail": [
-    "the face says his 57 words, in order"
+    "the face says his 59 words, in order"
    ],
    "ops": [
     {
@@ -10910,7 +10945,7 @@
    "name": "the invite row 4 px lower at HEAD",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
    ],
    "ops": [
     {
@@ -10931,7 +10966,7 @@
    "name": "the link row's label reworded at HEAD",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
    ],
    "ops": [
     {
@@ -10951,7 +10986,7 @@
    "name": "the link row's label 3 px lower at HEAD",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
    ],
    "ops": [
     {
@@ -10972,7 +11007,7 @@
    "name": "an element HEAD alone draws",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
    ],
    "ops": [
     {
@@ -11415,7 +11450,7 @@
    "name": "Phase 380: HEAD's door-on face is 0.120.0's, a Claude Code line after the mark",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute, and the line says agent sessions with no Claude Code mark"
+    "the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark"
    ],
    "ops": [
     {
@@ -11613,7 +11648,7 @@
    "name": "Phase 380: the mark is drawn before HEAD's every-agent line",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute, and the line says agent sessions with no Claude Code mark"
+    "the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark"
    ],
    "ops": [
     {
@@ -11726,7 +11761,7 @@
    "name": "Phase 380: the face says 0.121.0's Claude Code line",
    "expect": "fail",
    "mustFail": [
-    "the face says his 57 words, in order",
+    "the face says his 59 words, in order",
     "the two modes, Sessions then Orchestrator, each its label over its line"
    ],
    "ops": [
@@ -11804,7 +11839,7 @@
    "name": "Phase 380: HEAD's page still draws the glyph line",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
    ],
    "ops": [
     {
@@ -11933,6 +11968,33 @@
         },
         "t": "Link open until Sun 12:43"
        },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-shell#0": {
+        "r": {
+         "x": 200.2,
+         "y": 145,
+         "w": 14,
+         "h": 14
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-shell#0 > span.gmux-icon.sharing-glyph#0": {
+        "r": {
+         "x": 200.2,
+         "y": 145,
+         "w": 14,
+         "h": 14
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-shell#0 > span.gmux-icon.sharing-glyph#0 > svg#0": {
+        "r": {
+         "x": 200.2,
+         "y": 145,
+         "w": 14,
+         "h": 14
+        },
+        "t": null
+       },
        "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#0": {
         "r": {
          "x": 330,
@@ -11994,7 +12056,7 @@
    "name": "Phase 380: the glyph line gone but nothing below it moved up",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
    ],
    "ops": [
     {
@@ -12101,6 +12163,33 @@
         },
         "t": "Link open until Sun 12:43"
        },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-shell#0": {
+        "r": {
+         "x": 200.2,
+         "y": 145,
+         "w": 14,
+         "h": 14
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-shell#0 > span.gmux-icon.sharing-glyph#0": {
+        "r": {
+         "x": 200.2,
+         "y": 145,
+         "w": 14,
+         "h": 14
+        },
+        "t": null
+       },
+       "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-shell#0 > span.gmux-icon.sharing-glyph#0 > svg#0": {
+        "r": {
+         "x": 200.2,
+         "y": 145,
+         "w": 14,
+         "h": 14
+        },
+        "t": null
+       },
        "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#0": {
         "r": {
          "x": 330,
@@ -12162,7 +12251,7 @@
    "name": "Phase 380: the card moved up by more than the rest",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
    ],
    "ops": [
     {
@@ -12175,6 +12264,115 @@
      ],
      "side": "y",
      "by": -6
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "Phase 380.1: no shell mark on the link row at HEAD",
+   "expect": "fail",
+   "mustFail": [
+    "Phase 380.1: HEAD draws the shell mark once, on the open link's row, with no words of its own, and the parent none"
+   ],
+   "ops": [
+    {
+     "delete": [
+      "head",
+      "page",
+      "els",
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-shell#0"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Phase 380.1: HEAD's line says 0.122.0's agent sessions",
+   "expect": "fail",
+   "mustFail": [
+    "the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark"
+   ],
+   "ops": [
+    {
+     "set": "on.line",
+     "value": "Lets the first Mac that opens your link before Thu 16:09 read your agent sessions of p1 (<RUN>/p1)."
+    }
+   ]
+  },
+  {
+   "arm": "EF",
+   "name": "Phase 380.1: the face says 0.122.0's agent sessions line",
+   "expect": "fail",
+   "mustFail": [
+    "the face says his 59 words, in order",
+    "the two modes, Sessions then Orchestrator, each its label over its line"
+   ],
+   "ops": [
+    {
+     "set": "head.on.at760.face.words",
+     "value": [
+      "Let",
+      "another",
+      "person's",
+      "Mac",
+      "work",
+      "on",
+      "one",
+      "of",
+      "your",
+      "projects.",
+      "Nothing",
+      "is",
+      "shared",
+      "yet.",
+      "Sessions",
+      "They",
+      "see",
+      "your",
+      "agent",
+      "sessions,",
+      "and",
+      "type",
+      "into",
+      "them",
+      "if",
+      "you",
+      "allow.",
+      "Orchestrator",
+      "Their",
+      "Mac",
+      "clones",
+      "the",
+      "project",
+      "and",
+      "runs",
+      "its",
+      "own",
+      "orchestrator",
+      "beside",
+      "yours.",
+      "Share",
+      "a",
+      "Project…",
+      "Got",
+      "a",
+      "link",
+      "from",
+      "someone?",
+      "Click",
+      "it",
+      "on",
+      "this",
+      "Mac",
+      "and",
+      "Tortie",
+      "opens",
+      "it."
+     ]
+    },
+    {
+     "set": "head.on.at760.face.modes.0.caption",
+     "value": "They see your agent sessions, and type into them if you allow."
     }
    ]
   }

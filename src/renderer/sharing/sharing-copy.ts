@@ -10,8 +10,9 @@
  * there, and never spelled inside a component.
  *
  * WHAT IS NOT HERE, on purpose. The share line ("Lets the first Mac that opens
- * your link before … read your agent sessions of … (…).", Claude Code's for a
- * link made before Phase 380 or an Orchestrator one) and the raise line are
+ * your link before … read agent and shell sessions of … (…).", agent
+ * sessions for a link made under Phase 380, Claude Code's for one made before
+ * it or an Orchestrator one) and the raise line are
  * MAIN'S: they are the hashed facts his press records, so the
  * renderer draws main's bytes and composes neither (D3, D16). The five
  * sentences a bad link gets are main's too (D28), carried on the arrival's
@@ -68,6 +69,20 @@
  * `STEP_SESSIONS` is `Sessions`, with no mark, and `FLAVOR_LINE.sessions` says
  * agent sessions. The counts move with them: the join sheet 17 words, the
  * joining sheet 19, the three Sessions sheets 72, the empty face 57.
+ *
+ * PHASE 380.1 (build/p3801/SPEC.md D13 to D15, his "we might as well also
+ * share shells like the phone"): a Sessions link made from that phase on also
+ * reaches the folder's shell sessions on this Mac, so `FLAVOR_LINE.sessions`
+ * says agent and shell sessions (the empty face reads 59 words, the page with
+ * nothing on it 61), and `SHELLS_TOO` is the hover and accessible name of the
+ * shell mark on a Settings row that reaches shells, beside `CLAUDE_ONLY`. A
+ * Mac or link shared before that phase keeps its reach and its row's mark
+ * (Claude Code's, or none). The share line saying `agent and shell sessions`
+ * is still MAIN'S, as above; the join sheet and the joining sheet do not move,
+ * because before Join this Mac cannot know what the owner's build reaches.
+ * Main's line drops its `your` for that reach (its fix round), so the share
+ * sheet reads 34 words before the press and 37 after it, his brief's 37, and
+ * the three Sessions sheets 73.
  */
 
 import type { SharedFlavor, SharedLevel } from '@shared/shared-projects';
@@ -201,6 +216,12 @@ export const SHARED_PROJECTS_TITLE = 'Shared Projects';
  */
 export const CLAUDE_ONLY = 'Claude Code sessions only';
 /**
+ * Phase 380.1 (build/p3801/SPEC.md D13): the hover and accessible name of the
+ * shell mark on a Settings row that also reaches the folder's shell sessions
+ * (a Sessions share made since that phase); never a line on the resting face.
+ */
+export const SHELLS_TOO = 'Shell sessions too';
+/**
  * Phase 379.3 (build/p3793/SPEC.md D5): the page with nothing shared and
  * nothing joined. His words, the face he chose; the two modes' lines sit
  * beside `FLAVOR_LABEL` below.
@@ -305,8 +326,9 @@ export const FLAVOR_LABEL: Readonly<Record<SharedFlavor, string>> = {
  * Mac do, one line each, under its label on the empty Shared Projects page.
  */
 export const FLAVOR_LINE: Readonly<Record<SharedFlavor, string>> = {
-  // Phase 380 (D17): a Sessions share made now reaches every agent's sessions.
-  sessions: 'They see your agent sessions, and type into them if you allow.',
+  // Phase 380 (D17): a Sessions share made now reaches every agent's sessions;
+  // Phase 380.1 (D13): and the folder's shell sessions on this Mac.
+  sessions: 'They see your agent and shell sessions, and type into them if you allow.',
   orchestrator: 'Their Mac clones the project and runs its own orchestrator beside yours.'
 };
 /** The Orchestrator sheet's second step row: the project's shared folder (D2, D13). */

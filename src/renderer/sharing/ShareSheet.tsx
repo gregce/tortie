@@ -3,8 +3,9 @@
  * build/p378/SPEC.md D3, D5, D16, D42): Share, and the raise to Read and write.
  *
  * SHARE (D42). Title `Share <name>`; main's share line ("Lets the first Mac
- * that opens your link before Thu 16:02 read your agent sessions of p1
- * (/Users/someone/p1).", the hashed fact his press records, D3), after Claude
+ * that opens your link before Thu 16:02 read agent and shell sessions of
+ * p1 (/Users/someone/p1).", the hashed fact his press records, D3; since Phase
+ * 380.1, build/p3801/SPEC.md D14, it names shells), after Claude
  * Code's mark only for an Orchestrator draft, whose line names Claude Code
  * (Phase 380, build/p380/SPEC.md D18: a Sessions draft made since reaches
  * every agent's sessions, and the renderer draws main's bytes); one step row, `This Mac can be reached` with the public name, drawn done
@@ -194,7 +195,9 @@ export function sheetKeyDown(
  * Main's one line, after Claude Code's mark when the line says Claude Code (his
  * ask that an icon say so). Since Phase 380 (D18) the mark stands only before
  * an Orchestrator draft's line: a Sessions draft made now reaches every agent's
- * sessions and its line says agent sessions, so it is drawn with no mark.
+ * sessions and its line says agent sessions, so it is drawn with no mark. Since
+ * Phase 380.1 (build/p3801/SPEC.md D14) that line says agent and shell
+ * sessions, and is still drawn with no mark: the shell mark is Settings' alone.
  */
 function GlyphLine({ text, mark }: { text: string; mark: boolean }): React.JSX.Element {
   return (

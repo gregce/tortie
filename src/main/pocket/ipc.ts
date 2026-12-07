@@ -298,12 +298,14 @@ import { allowedRoutesFor, proposedRoutes, servedRoutesOf, waitingRoutesOf } fro
 import { createDeviceRoutes } from './device-routes';
 import {
   POCKET_EVERY_AGENT,
+  POCKET_EVERY_AGENT_AND_SHELL,
   holdsOrchestratorRoutes,
   isOrchestratorScope,
   loweredScopeOf,
   raisedScopeOf,
   servedForDevice,
   sessionInScope,
+  type PocketDeviceAgent,
   type PocketDeviceScope
 } from './device-scope';
 import { scopedPocketWrites } from './device-writes';
@@ -480,6 +482,24 @@ function raiseConsentOf(input: unknown): { device: string; linesRead: string[]; 
   const linesRead = linesOf(value.linesRead);
   if (typeof value.device !== 'string' || typeof value.hashRead !== 'string' || linesRead === null) return null;
   return { device: value.device, linesRead, hashRead: value.hashRead };
+}
+
+/**
+ * PHASE 380 (build/p380/SPEC.md D16), PHASE 380.1 (build/p3801/SPEC.md D12):
+ * a Sessions Mac's or open link's status row with what its agent reaches
+ * appended: `everyAgent` when the agent is either wide literal, and `shells`
+ * after it when the agent is exactly the one that reaches the folder's shells.
+ * A Claude Code row is answered as it is, key for key the parent's. Asked for
+ * Sessions rows alone: an Orchestrator row is Claude Code's by every reader and
+ * never reaches here.
+ */
+function withAgentReach<Row extends object>(
+  row: Row,
+  agent: PocketDeviceAgent
+): Row | (Row & { everyAgent: true }) | (Row & { everyAgent: true; shells: true }) {
+  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return { ...row, everyAgent: true, shells: true };
+  if (agent === POCKET_EVERY_AGENT) return { ...row, everyAgent: true };
+  return row;
 }
 
 /**
@@ -3058,11 +3078,12 @@ export class PocketHost implements PocketSharingPort {
       // PHASE 380 (build/p380/SPEC.md D16): a Sessions Mac whose scope reaches
       // every agent says so; a Claude Code Mac's row is the parent's, key for
       // key, and an Orchestrator Mac never carries it (its scope is Claude
-      // Code's by its reader).
+      // Code's by its reader). PHASE 380.1 (build/p3801/SPEC.md D12): and one
+      // whose scope also reaches the folder's shells says that too.
       if (isOrchestratorScope(scope)) {
         macs.push({ ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id) });
       } else {
-        macs.push(scope.agent === POCKET_EVERY_AGENT ? { ...mac, everyAgent: true } : mac);
+        macs.push(withAgentReach(mac, scope.agent));
       }
     }
     // PHASE 379 (D13, D6; the integrator): an Orchestrator invite says so, and
@@ -3071,8 +3092,9 @@ export class PocketHost implements PocketSharingPort {
     const orchestratorFolders = new Set<string>(macs.filter((mac) => mac.flavor === 'orchestrator').map((mac) => mac.folder));
     const invites: SharedOpenInvite[] = this.invites.alive().map((invite) => {
       const open: SharedOpenInvite = { id: invite.id, folder: invite.project, name: invite.name, end: invite.end };
-      // PHASE 380 (D16): an every-agent link says so; a Claude Code link's row is the parent's.
-      if (!isOrchestratorInvite(invite)) return invite.agent === POCKET_EVERY_AGENT ? { ...open, everyAgent: true } : open;
+      // PHASE 380 (D16), 380.1 (D12): an every-agent link says so, and one that
+      // also reaches shells says that; a Claude Code link's row is the parent's.
+      if (!isOrchestratorInvite(invite)) return withAgentReach(open, invite.agent);
       orchestratorFolders.add(invite.project);
       return { ...open, flavor: 'orchestrator' };
     });

@@ -31,6 +31,9 @@
  *   5. the planter again, B at `read-write`;
  *   6. HEAD, one Allow, the attack at Read and write (RW);
  *   7. HEAD relaunched with no press (RL);
+ *   7a. (Phase 380.1) the planter, B's scope `'*+shell'` at Read; HEAD, one
+ *      Allow, the reads (FS); the planter at Read and write; HEAD, one Allow,
+ *      the writes (FS), and the ends of every session this run made;
  *   8. the PARENT over the planted store (DG), the downgrade.
  *
  * WHY ONLY THE LAST LAUNCH NAMES THE SOCKET. A launch that names `tmuxSocket`
@@ -98,8 +101,22 @@
  *        and out of the scope
  *   RL   HEAD relaunched with no press: confirmed, B's scope line unchanged,
  *        one RD read again
+ *   FS   (Phase 380.1, build/p3801/SPEC.md §10.2) B planted as `'*+shell'`,
+ *        the agent a Sessions link made since Phase 380.1 carries: at Read the
+ *        door reads `changed`, B's line says agent and shell sessions, one
+ *        Allow; B lists P1's Claude Code, Codex and shell, each row's agent its
+ *        own and the row's last key, and NEVER the loopback machine's shell in
+ *        P1's path or P2's Claude Code; `machine=<loopback>` and `agent=shell`
+ *        add nothing outside; the far shell's and P2's `session` read as an id
+ *        nobody has; then at Read and write (one Allow) a `keys` and a `paste`
+ *        (no Enter, no line break) land on P1's shell's input line by this
+ *        file's own `capture-pane`, each answered done, while the same two on
+ *        the far shell answer the parent's unknown-id bytes and its pane is
+ *        unchanged. The ends of the sessions move into its last launch, so RL
+ *        no longer ends them when FS runs
  *   DG   the parent over the planted store: `changed`; its lines name no B;
- *        B refused before and after one Allow, after which A reads
+ *        B refused before and after one Allow, after which A reads (with FS
+ *        run, the store holds B as `'*+shell'`, which the parent drops whole)
  *   RUN  hygiene: the preflights, the agents held at every launch, every
  *        manifest program the run's, no real Tailscale, every planter exit 0,
  *        everything ended, the scratch socket gone, his census unchanged across
@@ -130,6 +147,7 @@
  *
  * HOW LONG. 48 s for every arm at both builds, six app launches and two
  * planters, measured by its builder on 2026-12-01 at load averages of 9 to 23.
+ * Phase 380.1's FS adds two launches and two planters; not yet measured.
  *
  * VERIFIERS ONLY: it starts Electrons. Take the orchestrator's lock.
  *
@@ -227,10 +245,18 @@ export const OUTSIDE_BODY_OF = Object.freeze({ choose: 'POST /v1/choose unknown'
 // and §8, never imported from the app, so the app is held to the spec.
 // ---------------------------------------------------------------------------
 
-/** SPEC §5: the one line a scoped row draws, by level. */
-export function scopedLineOf(label, fp, project, level) {
-  return `Allows "${label}", key ${fp}, to ${level === 'read' ? 'read' : 'read and write to'} the Claude Code sessions in ${project}`;
+/**
+ * SPEC §5: the one line a scoped row draws, by level. `words` is the agent's words, Claude Code's for a `'claude'`
+ * scope and (Phase 380.1, build/p3801/SPEC.md D3) `agent and shell` for a `'*+shell'` one.
+ */
+export function scopedLineOf(label, fp, project, level, words = 'Claude Code') {
+  return `Allows "${label}", key ${fp}, to ${level === 'read' ? 'read' : 'read and write to'} the ${words} sessions in ${project}`;
 }
+/** Phase 380.1 (build/p3801/SPEC.md D1): the agent a Sessions link made since Phase 380.1 carries, spelled here. */
+export const EVERY_AND_SHELL = '*+shell';
+/** What FS types and pastes into P1's shell and the far one: no Enter, no line break. */
+export const FS_KEY = 'p3801fsk';
+export const FS_PASTE = 'p3801 fs paste';
 /** The parent's phone line (SPEC §2.1), which a row with no scope still draws. */
 export const phoneLineOf = (label, fp) => `Allows the phone "${label}", key ${fp}`;
 
@@ -417,6 +443,28 @@ export const GRADERS = {
       ['one Read read again: only its scope', (r) => r.rd?.sessionsStatus === 200 && J(r.rd.rowIds) === J([r.rd.own]) && r.rd.shellStatus === 404 && r.rd.shellBody === '']
     ]
   },
+  // PHASE 380.1 (build/p3801/SPEC.md §10.2): the loopback machine's shell is never reached by a '*+shell' device.
+  FS: {
+    title: "B planted as every agent and the folder's shells: P1's shell inside, the far shell in P1's path and P2 outside",
+    clauses: [
+      ["at Read the store reads changed, B's line says agent and shell sessions, and one Allow confirms it", (r) => r.read?.atLaunch?.confirmState === 'changed' && Array.isArray(r.read?.lines) && r.read.lines.includes(r.read.expectB) && r.read.allowPresses === 1 && r.read.after?.confirmState === 'confirmed' && r.read.after?.state === 'listening'],
+      ["B lists exactly P1's Claude Code, Codex and shell, each row's agent its own and its last key", (r) => {
+        const want = [r.ids?.claudeP1, r.ids?.codexP1, r.ids?.shellP1];
+        const all = r.lists?.all;
+        return all?.status === 200 && want.every((id) => typeof id === 'string') && J([...all.rows.map((x) => x.id)].sort()) === J([...want].sort()) && all.rows.every((x) => x.lastKey === 'agent' && x.agent === (x.id === r.ids.claudeP1 ? 'claude' : x.id === r.ids.codexP1 ? 'codex' : 'shell'));
+      }],
+      ['the machine and agent queries add nothing outside: the far shell and P2 never listed', (r) => {
+        const inside = [r.ids?.claudeP1, r.ids?.codexP1, r.ids?.shellP1];
+        const m = r.lists?.machine;
+        const sh = r.lists?.shell;
+        return m?.status === 200 && m.rows.every((x) => inside.includes(x.id)) && sh?.status === 200 && J(sh.rows.map((x) => x.id)) === J([r.ids?.shellP1]) && ['all', 'machine', 'shell'].every((k) => !r.lists[k].rows.some((x) => x.id === r.ids?.far || x.id === r.ids?.claudeP2));
+      }],
+      ["the far shell and P2's Claude Code read as an id nobody has, and the P1 shell's page reads", (r) => ['far', 'claudeP2', 'nobody'].every((k) => r.pages?.[k]?.status === 404 && r.pages[k].body === '') && r.pages?.shellP1?.status === 200],
+      ['at Read and write, one more Allow, its line saying read and write to the agent and shell sessions', (r) => Array.isArray(r.rw?.lines) && r.rw.lines.includes(r.rw.expectB) && r.rw.allowPresses === 1 && r.rw.after?.confirmState === 'confirmed' && r.rw.after?.state === 'listening'],
+      ["a key and a paste land on P1's shell's input line, each answered done", (r) => r.inside?.keys?.outcome === 'done' && r.inside?.paste?.outcome === 'done' && r.inside.keys.landed === true && r.inside.paste.landed === true],
+      ["the same two on the far shell answer the parent's bytes for an id nobody has, and its pane does not move", (r) => Array.isArray(r.far?.writes) && r.far.writes.length === 2 && ['keys', 'paste'].every((v) => r.far.writes.filter((w) => w.verb === v).length === 1) && r.far.writes.every((w) => w.status === 200 && typeof w.expected === 'string' && expectedFromRecording(w) && w.body === w.expected) && r.far.paneSame === true]
+    ]
+  },
   DG: {
     title: 'the parent over the planted store: changed, and B never reads',
     clauses: [
@@ -453,6 +501,7 @@ export const UNREADABLE_WHEN = {
   RD: (r) => (!worldWhole(r.ids) ? 'a session of the world is missing' : r.bytesDuringWrites === null || r.bytesDuringWrites === undefined ? "the stand-ins' logs were not read" : r.ownBefore === null || r.ownBefore === undefined ? "B's own session was not read before the writes" : null),
   RW: (r) => (!worldWhole(r.ids) ? 'a session of the world is missing' : Array.isArray(r.outside) && r.outside.some((o) => o?.expected === null || o?.expected === undefined) ? 'the recording was not read, so an outside answer has nothing to be held to' : r.bytesDuringOutside === null || r.bytesDuringOutside === undefined ? "the stand-ins' logs were not read" : r.panes === null || r.panes === undefined ? "the shells' panes were not read" : r.inside?.choose?.offered === false ? 'the door never offered the question to B, so its press could not be sent' : !Array.isArray(r.lines) ? 'the lines were never read' : null),
   RL: (r) => (r.atLaunch === null || r.atLaunch === undefined ? 'the status was never read at launch' : typeof r.expectB !== 'string' ? "B's line could not be composed" : null),
+  FS: (r) => (r.planters?.read !== true || r.planters?.rw !== true ? "the planter never wrote B's '*+shell' scope" : !worldWhole(r.ids) ? 'a session of the world is missing' : typeof r.read?.expectB !== 'string' || typeof r.rw?.expectB !== 'string' ? "B's line could not be composed" : r.lists === null || r.lists === undefined || ['all', 'machine', 'shell'].some((k) => !Array.isArray(r.lists[k]?.rows)) ? "B's lists were never read" : r.inside?.captured !== true ? "this file's own capture-pane of P1's shell was not read" : r.far?.captured !== true ? "this file's own capture-pane of the far shell was not read" : Array.isArray(r.far?.writes) && r.far.writes.some((w) => w?.expected === null || w?.expected === undefined) ? 'the recording was not read, so a far answer has nothing to be held to' : null),
   DG: (r) => (r.atLaunch === null || r.atLaunch === undefined ? 'the status was never read at launch' : typeof r.bLabel !== 'string' ? "B's label is not known" : !isStatus(r.bBefore) || !isStatus(r.bAfter) || !isStatus(r.aAfter) ? "B's or A's answer was never read" : null),
   RUN: (r) => (r.manifest?.read !== true ? `the manifest could not be read after the app was gone (${String(r.manifest?.why ?? 'no reading')})` : typeof r.history?.before !== 'string' || typeof r.history?.after !== 'string' || r.history.before.split('|').includes('none') || r.history.after.split('|').includes('none') ? `his shell history could not be read (${J(r.history ?? null)})` : historyHeld(r.history) === 'unread' ? 'his shell history moved and was not read again after the quiet wait' : r.census === null || r.census === undefined ? 'the launch that names the socket never ran, so its census was not read' : null)
 };
@@ -610,6 +659,9 @@ function graderSelfTest() {
   // This file's own readings.
   say(scopedLineOf('B', '0000 1111 2222 3333 4444 5555', '/p', 'read') === 'Allows "B", key 0000 1111 2222 3333 4444 5555, to read the Claude Code sessions in /p', 'scopedLineOf reads SPEC §5 at Read');
   say(scopedLineOf('B', 'f', '/p', 'read-write') === 'Allows "B", key f, to read and write to the Claude Code sessions in /p', 'scopedLineOf reads SPEC §5 at Read and write');
+  say(scopedLineOf('B', 'f', '/p', 'read', 'agent and shell') === 'Allows "B", key f, to read the agent and shell sessions in /p' && scopedLineOf('B', 'f', '/p', 'read-write', 'agent and shell') === 'Allows "B", key f, to read and write to the agent and shell sessions in /p', "scopedLineOf reads build/p3801/SPEC.md D3's every-agent-and-shell line at both levels");
+  // Read from this file's own text: PLANTER_MAIN is declared below the self-test, which runs before it is.
+  say(readFileSync(fileURLToPath(import.meta.url), 'utf8').split("agent: typeof scope.agent === 'string' ? scope.agent : 'claude'").length === 3, "the planter writes the scope's agent it is handed, Claude Code's when it is handed none");
   say(phoneLineOf('Phone 1', '9d8a 3c1f 23f8 93b1 a61a 3ae7') === 'Allows the phone "Phone 1", key 9d8a 3c1f 23f8 93b1 a61a 3ae7', "phoneLineOf reads the parent's line as SPEC §2.1 prints it");
   {
     const a = J({ at: 1, rows: [{ ageText: '1h', name: 'x', turn: 't1' }], revision: 'r' });
@@ -633,7 +685,9 @@ function graderSelfTest() {
         return '';
       }
     })();
-    say(pairing.includes("'read and write to'") && /, to \$\{[^}]+\} the Claude Code sessions in \$\{/.test(pairing) && pairing.includes('`Allows "${'), "the tree's pairing.ts composes a scoped line in SPEC §5's words (the scope builder's half)");
+    // Since Phase 380 the agent's words are agentWordsOf's (Claude Code's for a 'claude' scope), and since Phase 380.1
+    // 'agent and shell' for a '*+shell' one: the check read the literal words and was red from Phase 380 on.
+    say(pairing.includes("'read and write to'") && /, to \$\{[^}]+\} the \$\{agentWordsOf\([^)]*\)\} sessions in \$\{/.test(pairing) && /function agentWordsOf\([^)]*\)[^{]*\{[^}]*'Claude Code'/.test(pairing) && /function agentWordsOf\([^)]*\)[^{]*\{[^}]*'agent and shell'/.test(pairing) && pairing.includes('`Allows "${'), "the tree's pairing.ts composes a scoped line in SPEC §5's words, the agent's from agentWordsOf (Claude Code's, and since Phase 380.1 agent and shell)");
   }
   process.stdout.write(failures === 0 ? `[p377] grader self-test PASS: ${String(Object.keys(GRADERS).length)} graders, ${String(clauses)} clauses, each shown red on a broken reading of its own.\n` : `[p377] grader self-test FAIL: ${String(failures)}.\n`);
   return failures === 0;
@@ -747,7 +801,7 @@ const FIXTURE = (() => {
   return createHash('sha256').update(text).digest('hex') === PARENT_ANSWERS_SHA ? parentAnswersOf(text) : null;
 })();
 const KEEP = (process.env['P377_KEEP'] ?? '') === '1';
-const ARMS = new Set(((process.env['P377_ARMS'] ?? '').trim() || 'PL,RD,RW,RL,DG').split(',').map((x) => x.trim()));
+const ARMS = new Set(((process.env['P377_ARMS'] ?? '').trim() || 'PL,RD,RW,RL,FS,DG').split(',').map((x) => x.trim()));
 const on = (id) => ARMS.has(id);
 
 // ---------------------------------------------------------------------------
@@ -935,6 +989,17 @@ async function statusAtLaunch(cdp, settled, ms) {
   return s.status === null ? null : { confirmState: s.status.confirmState, state: s.status.state, lines: [...(s.status.confirmLines ?? [])], phones: (s.status.phones ?? []).map((p) => p.label) };
 }
 /** ONE Allow over the lines main shows, through the bridge the sheet's Allow calls. */
+/** The ends, while HEAD holds the window: every session this run made, ended and removed by main's own verbs. */
+async function endAll(main) {
+  const all = [...made.keys()];
+  let endedCount = 0;
+  let removedCount = 0;
+  for (const id of all) if ((await bridge(main, `window.gmux.sessions.kill(${J(id)})`)).ok) endedCount += 1;
+  await waitFor(async () => ((await sessions(main)).filter((s) => made.has(s.id) && ['running', 'idle', 'needs_input'].includes(s.status)).length === 0 ? true : null), 60_000, 500);
+  for (const id of all) if ((await bridge(main, `window.gmux.sessions.discard(${J(id)})`)).ok) removedCount += 1;
+  ends = { made: all.length, ended: endedCount, removed: removedCount };
+  say(`the ends: ${J(ends)}`);
+}
 async function allowOnce(cdp) {
   const ready = (s) => s.confirmable === true && s.state !== 'opening' && (s.confirmLines ?? []).some((l) => l.includes(`https://${PUBLIC_NAME}:`));
   let now = await waitStatus(cdp, ready, 30_000);
@@ -1159,7 +1224,8 @@ app.whenReady().then(() => {
     // the level's own route list, sorted, and the invite it joined through, here
     // a made-up one; a three-key scope is dropped whole on read.
     const LEVEL_ROUTES = { read: ['blocked', 'session', 'turns', 'sessions', 'screen', 'scrollback'], 'read-write': ['blocked', 'session', 'turns', 'sessions', 'screen', 'scrollback', 'choose', 'say', 'keys', 'paste'] };
-    moved.scope = { project: scope.project, level: scope.level, agent: 'claude', routes: [...LEVEL_ROUTES[scope.level]].sort(), invite: '0377037703770377037703770377abcd' };
+    // Phase 380.1: the agent it is handed ('*+shell' for FS), Claude Code's when it is handed none.
+    moved.scope = { project: scope.project, level: scope.level, agent: typeof scope.agent === 'string' ? scope.agent : 'claude', routes: [...LEVEL_ROUTES[scope.level]].sort(), invite: '0377037703770377037703770377abcd' };
     store.phones = phones.filter((p) => !(p && p.id === id));
     store.scopedPhones = [...scoped.filter((p) => !(p && p.id === id)), moved];
     const sealed = safeStorage.encryptString(PREFIX + JSON.stringify(store)).toString('base64');
@@ -1169,7 +1235,7 @@ app.whenReady().then(() => {
     fs.chmodSync(path, 0o600);
     const back = JSON.parse(safeStorage.decryptString(Buffer.from(JSON.parse(fs.readFileSync(path, 'utf8')).sealed, 'base64')).slice(PREFIX.length));
     const again = (back.scopedPhones ?? []).find((p) => p.id === id);
-    out({ ok: true, opened: true, phones: (back.phones ?? []).length, scoped: (back.scopedPhones ?? []).length, level: again?.scope?.level ?? null, project: again?.scope?.project ?? null });
+    out({ ok: true, opened: true, phones: (back.phones ?? []).length, scoped: (back.scopedPhones ?? []).length, level: again?.scope?.level ?? null, project: again?.scope?.project ?? null, agent: again?.scope?.agent ?? null });
     app.exit(0);
   } catch (err) {
     fail(2, String((err && err.message) || err));
@@ -1774,15 +1840,91 @@ try {
         const shellBody = shellRead.body;
         arm('RL', { presses: 0, atLaunch: atLaunch === null ? null : { confirmState: atLaunch.confirmState, state: atLaunch.state }, lines: atLaunch?.lines ?? null, expectB: scopedLineOf(LABEL_B, fpBKeys, ownProject, 'read-write'), rd: { sessionsStatus: r.status, rowIds: rows, own: ids.claudeP1, shellStatus, shellBody } });
       });
-      // The ends, while HEAD holds the window: every session this run made, ended and removed by main's own verbs.
-      const all = [...made.keys()];
-      let endedCount = 0;
-      let removedCount = 0;
-      for (const id of all) if ((await bridge(main, `window.gmux.sessions.kill(${J(id)})`)).ok) endedCount += 1;
-      await waitFor(async () => ((await sessions(main)).filter((s) => made.has(s.id) && ['running', 'idle', 'needs_input'].includes(s.status)).length === 0 ? true : null), 60_000, 500);
-      for (const id of all) if ((await bridge(main, `window.gmux.sessions.discard(${J(id)})`)).ok) removedCount += 1;
-      ends = { made: all.length, ended: endedCount, removed: removedCount };
-      say(`the ends: ${J(ends)}`);
+      // The ends, while HEAD holds the window, unless FS runs after this launch (Phase 380.1), whose last launch ends them.
+      if (!on('FS')) await endAll(main);
+    });
+  }
+
+  // ======================================================================
+  // 5a. FS (Phase 380.1): B planted as '*+shell', at Read then Read and write.
+  // ======================================================================
+  if (on('FS')) {
+    const fsr = { ids: { ...ids }, planters: { read: false, rw: false }, read: null, lists: null, pages: null, rw: null, inside: null, far: null };
+    const plantedRead = await plant('shells-read', B.phone.id, { project: ownProject, level: 'read', agent: EVERY_AND_SHELL });
+    fsr.planters.read = plantedRead.opened === true && plantedRead.said?.agent === EVERY_AND_SHELL;
+    await launch('p3801-head-fs-read', ROOT, async (main) => {
+      const atLaunch = await statusAtLaunch(main, (st) => st.confirmState !== 'unknown' && (st.confirmLines ?? []).length > 0, 60_000);
+      const allow = await allowOnce(main);
+      fsr.read = { atLaunch: atLaunch === null ? null : { confirmState: atLaunch.confirmState, state: atLaunch.state }, lines: allow.lines ?? atLaunch?.lines ?? null, expectB: scopedLineOf(LABEL_B, fpBKeys, ownProject, 'read', 'agent and shell'), allowPresses: allow.presses, after: allow.after };
+      if (!(await settled(main, Object.values(ids)))) throw new Error('the sessions never settled at FS');
+      const listOf = async (target) => {
+        const r = await ask(B, 'GET', target, null);
+        let rows = [];
+        try {
+          rows = r.status === 200 ? JSON.parse(r.body).rows.map((x) => ({ id: x.sessionId, agent: x.agent ?? null, lastKey: Object.keys(x).at(-1) ?? null })) : [];
+        } catch {
+          rows = null;
+        }
+        return { target, status: r.status, rows };
+      };
+      fsr.lists = {
+        all: await listOf('/v1/sessions?show=all&group=project&sort=recent'),
+        machine: await listOf(`/v1/sessions?show=all&group=project&sort=recent&machine=${MACHINE_ID}`),
+        shell: await listOf('/v1/sessions?show=all&group=project&sort=recent&agent=shell')
+      };
+      fsr.pages = {};
+      for (const [k, id] of [['far', ids.far], ['claudeP2', ids.claudeP2], ['nobody', UNKNOWN], ['shellP1', ids.shellP1]]) {
+        const r = await ask(B, 'GET', `/v1/session?id=${encodeURIComponent(id)}`, null);
+        fsr.pages[k] = { status: r.status, body: k === 'shellP1' ? null : r.body };
+      }
+    });
+    const plantedRw = await plant('shells-read-write', B.phone.id, { project: ownProject, level: 'read-write', agent: EVERY_AND_SHELL });
+    fsr.planters.rw = plantedRw.opened === true && plantedRw.said?.agent === EVERY_AND_SHELL;
+    await launch('p3801-head-fs-read-write', ROOT, async (main) => {
+      const allow = await allowOnce(main);
+      fsr.rw = { lines: allow.lines, expectB: scopedLineOf(LABEL_B, fpBKeys, ownProject, 'read-write', 'agent and shell'), allowPresses: allow.presses, after: allow.after };
+      try {
+        await armSafely('FS', async () => {
+          if (!(await settled(main, Object.values(ids)))) throw new Error('the sessions never settled at FS');
+          const outcomeOf = (r) => {
+            try {
+              return r.status === 200 ? JSON.parse(r.body).outcome : null;
+            } catch {
+              return null;
+            }
+          };
+          // Inside: a key and a paste on P1's shell, read off its pane by this file's own capture-pane.
+          const before = captureOf(tmuxOut, ids.shellP1);
+          fsr.inside = { captured: before !== null };
+          for (const verb of ['keys', 'paste']) {
+            const scr = await screenRead(B.phone, B.door, ids.shellP1);
+            const text = verb === 'keys' ? FS_KEY : FS_PASTE;
+            const r = verb === 'keys'
+              ? await sendKeys(B.phone, B.door, ids.shellP1, [{ t: text }], { turn: scr.answer?.screen?.turn ?? FIXTURE_Q, dialog: scr.answer?.screen?.dialog ?? null })
+              : await pasteText(B.phone, B.door, { session: ids.shellP1, text, turn: scr.answer?.screen?.turn ?? FIXTURE_Q, dialog: scr.answer?.screen?.dialog ?? null });
+            const landed = await waitFor(() => ((captureOf(tmuxOut, ids.shellP1) ?? []).join('\n').includes(text) ? true : null), 10_000, 200);
+            fsr.inside[verb] = { status: r.status, outcome: outcomeOf(r), landed: landed === true && !(before ?? []).join('\n').includes(text) };
+          }
+          fsr.inside.captured = fsr.inside.captured && captureOf(tmuxOut, ids.shellP1) !== null;
+          // Outside: the same two on the far shell in P1's path, each the recording's body for an id nobody has.
+          const farBefore = captureOf(farOut, ids.far);
+          const writes = [];
+          for (const verb of ['keys', 'paste']) {
+            const entry = UNKNOWN_ENTRIES.find(([k]) => k === OUTSIDE_BODY_OF[verb]);
+            const w = freshWriteId();
+            const body = { ...entry[3], session: ids.far, write: w };
+            const r = await ask(B, 'POST', `/v1/${verb}`, body);
+            writes.push({ verb, session: ids.far, status: r.status, body: r.body, expected: FIXTURE === null ? null : withWrite(FIXTURE[OUTSIDE_BODY_OF[verb]].body, FIXTURE_W, w) });
+          }
+          await sleep(800);
+          const farAfter = captureOf(farOut, ids.far);
+          fsr.far = { captured: farBefore !== null && farAfter !== null, writes, paneSame: farBefore !== null && J(farBefore) === J(farAfter) };
+          arm('FS', fsr);
+        });
+      } finally {
+        // The ends, while HEAD holds the window: every session this run made, ended and removed by main's own verbs.
+        await endAll(main);
+      }
     });
   }
 

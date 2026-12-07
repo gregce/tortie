@@ -111,8 +111,10 @@ const BRIEF = { share: 37, join: 21, joining: 28, notice: 6, list: 7, header: 3,
 
 // MOVED BY PHASE 380 (build/p380/SPEC.md D3, D18): main's Sessions draft is an
 // every-agent one, and its line says agent sessions (one word fewer).
+// MOVED BY PHASE 380.1 (build/p3801/SPEC.md D3, D14): it reaches shells too
+// and says agent and shell sessions with no `your` (one word more).
 const LINE =
-  'Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).';
+  'Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).';
 
 const DRAFT: SharedShareDraft = {
   draft: 'd-1',
@@ -463,14 +465,17 @@ describe('S2: the slot on this side (D20)', () => {
 // ---------------------------------------------------------------------------
 
 describe('S3: the words on each surface', () => {
-  it('S3: the share sheet reads 33 words before the press and 36 after, under the brief’s 37', () => {
+  it('S3: the share sheet reads 34 words before the press and 37 after, the brief’s 37', () => {
     // §5 counted 30 and 33 and left out D42's own `Details`; both are counted here. Phase 379's Mode row
     // (`Mode` `Sessions` `Orchestrator`, build/p379/SPEC.md §6) adds three to each: 37 is the brief's s1.
     // MOVED BY PHASE 380 (D3): main's every-agent line is one word shorter, so 34 and 37 became 33 and 36.
+    // MOVED BY PHASE 380.1 (build/p3801/SPEC.md D3, D14, its fix round): main's line says `read agent
+    // and shell sessions`, one word more than 0.122.0's `read your agent sessions`, so 34 and 37: the
+    // brief's 37 after the press, and no further word fits.
     const before = wordsOf(shareView());
     const after = wordsOf(shareView({ made: { link: LINK, invite: 'i-1' } }));
-    expect(before).toHaveLength(33);
-    expect(after).toHaveLength(36);
+    expect(before).toHaveLength(34);
+    expect(after).toHaveLength(37);
     expect(after.length).toBeLessThanOrEqual(BRIEF.share);
   });
 
@@ -500,7 +505,10 @@ describe('S3: the words on each surface', () => {
 
   // MOVED BY PHASE 380 (D18): 79 less the join sheet's 4, the joining sheet's 2
   // and the share line's 1.
-  it('S3: the three sheets of Sessions read 72 words together, under the brief’s 86', () => {
+  // MOVED BY PHASE 380.1 (build/p3801/SPEC.md D14, its fix round): main's share
+  // line gains `and shell` and drops `your`, so 73; the join and joining sheets
+  // do not move.
+  it('S3: the three sheets of Sessions read 73 words together, under the brief’s 86', () => {
     // Phase 379's Mode row adds three words to the share sheet (build/p379/SPEC.md §6).
     const total =
       wordsOf(shareView({ made: { link: LINK, invite: 'i-1' } })).length +
@@ -517,7 +525,7 @@ describe('S3: the words on each surface', () => {
           />
         )
       ).length;
-    expect(total).toBe(72);
+    expect(total).toBe(73);
     expect(total).toBeLessThanOrEqual(86);
   });
 

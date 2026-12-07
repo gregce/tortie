@@ -1,6 +1,6 @@
 {
- "about": "probe:p378 grader fixtures (build/p378/probe-p378.mjs --grader-self-test): one honest reading per arm, one broken reading per clause red on that clause alone, and one reading per arm missing what it needs. Phase 380 added E0, E1 and DG and moved SH, LK, JN, RD, LV and RUN. Every path, name and key is made up.",
- "readings": 195,
+ "about": "probe:p378 grader fixtures (build/p378/probe-p378.mjs --grader-self-test): one honest reading per arm, one broken reading per clause red on that clause alone, and one reading per arm missing what it needs. Phase 380 added E0, E1 and DG and moved SH, LK, JN, RD, LV and RUN. Every path, name and key is made up. Phase 380.1 added S0 and DS and moved E0 (its count), E1, SH, JN, RD, LV and DG (build/p3801/SPEC.md §10.1); Phase 380's own honest reading of each of those seven is kept as moved3801, and each must now read otherwise. Phase 380.1's fix round prints three rows (a colour and a wide character among them) into the P1 shell before RD reads it, and RD holds them.",
+ "readings": 263,
  "honest": {
   "PA": {
    "paired": true,
@@ -119,7 +119,8 @@
     "p380-grok",
     "p380-opencode",
     "p380-codex-two",
-    "p380-gemini-two"
+    "p380-gemini-two",
+    "p378-shell2"
    ],
    "after": {
     "confirmState": "confirmed",
@@ -191,11 +192,12 @@
    "door": {
     "confirmState": "confirmed",
     "state": "listening",
-    "hash": "h1",
+    "hash": "h2",
     "lines": [
      "Turns on the door",
      "Allows \"p378 phone\"",
-     "Allows \"joiner0\", key 0000, to read the Claude Code sessions in /Users/someone/p1"
+     "Allows \"joiner0\", key 0000, to read the Claude Code sessions in /Users/someone/p1",
+     "Allows \"joiner1\", key 1111, to read the agent sessions in /Users/someone/p1"
     ]
    },
    "e0": {
@@ -223,8 +225,16 @@
    "settings": {
     "read": true,
     "topLines": 0,
-    "row": true,
-    "mark": true
+    "j0": {
+     "row": true,
+     "mark": true,
+     "shells": false
+    },
+    "j1": {
+     "row": true,
+     "mark": false,
+     "shells": false
+    }
    },
    "phoneReads": {
     "blocked": {
@@ -247,7 +257,199 @@
      "status": 200,
      "body": "{}"
     }
-   }
+   },
+   "s0": {
+    "hash": "h2",
+    "lines": [
+     "Turns on the door",
+     "Allows \"p378 phone\"",
+     "Allows \"joiner0\", key 0000, to read the Claude Code sessions in /Users/someone/p1",
+     "Allows \"joiner1\", key 1111, to read the agent sessions in /Users/someone/p1"
+    ]
+   },
+   "names1": [
+    "p378-rec",
+    "p378-std",
+    "p380-antigravity",
+    "p380-codex",
+    "p380-cursor",
+    "p380-deepseek",
+    "p380-droid",
+    "p380-gemini",
+    "p380-grok",
+    "p380-muse",
+    "p380-omp",
+    "p380-opencode",
+    "p380-pi",
+    "p380-qwen"
+   ],
+   "agents1": {
+    "p378-rec": "claude",
+    "p378-std": "claude",
+    "p380-antigravity": "antigravity",
+    "p380-codex": "codex",
+    "p380-cursor": "cursor",
+    "p380-deepseek": "deepseek",
+    "p380-droid": "droid",
+    "p380-gemini": "gemini",
+    "p380-grok": "grok",
+    "p380-muse": "muse",
+    "p380-omp": "omp",
+    "p380-opencode": "opencode",
+    "p380-pi": "pi",
+    "p380-qwen": "qwen"
+   },
+   "doorRows1": [
+    {
+     "name": "p378-rec",
+     "agent": "claude"
+    },
+    {
+     "name": "p378-std",
+     "agent": "claude"
+    },
+    {
+     "name": "p380-antigravity",
+     "agent": "antigravity"
+    },
+    {
+     "name": "p380-codex",
+     "agent": "codex"
+    },
+    {
+     "name": "p380-cursor",
+     "agent": "cursor"
+    },
+    {
+     "name": "p380-deepseek",
+     "agent": "deepseek"
+    },
+    {
+     "name": "p380-droid",
+     "agent": "droid"
+    },
+    {
+     "name": "p380-gemini",
+     "agent": "gemini"
+    },
+    {
+     "name": "p380-grok",
+     "agent": "grok"
+    },
+    {
+     "name": "p380-muse",
+     "agent": "muse"
+    },
+    {
+     "name": "p380-omp",
+     "agent": "omp"
+    },
+    {
+     "name": "p380-opencode",
+     "agent": "opencode"
+    },
+    {
+     "name": "p380-pi",
+     "agent": "pi"
+    },
+    {
+     "name": "p380-qwen",
+     "agent": "qwen"
+    }
+   ],
+   "world": {
+    "p378-std": {
+     "agent": "claude",
+     "folder": "p1"
+    },
+    "p378-rec": {
+     "agent": "claude",
+     "folder": "p1"
+    },
+    "p378-shell": {
+     "agent": "shell",
+     "folder": "p1"
+    },
+    "p378-two": {
+     "agent": "claude",
+     "folder": "p2"
+    },
+    "p380-cursor": {
+     "agent": "cursor",
+     "folder": "p1"
+    },
+    "p380-codex": {
+     "agent": "codex",
+     "folder": "p1"
+    },
+    "p380-gemini": {
+     "agent": "gemini",
+     "folder": "p1"
+    },
+    "p380-droid": {
+     "agent": "droid",
+     "folder": "p1"
+    },
+    "p380-deepseek": {
+     "agent": "deepseek",
+     "folder": "p1"
+    },
+    "p380-antigravity": {
+     "agent": "antigravity",
+     "folder": "p1"
+    },
+    "p380-muse": {
+     "agent": "muse",
+     "folder": "p1"
+    },
+    "p380-qwen": {
+     "agent": "qwen",
+     "folder": "p1"
+    },
+    "p380-pi": {
+     "agent": "pi",
+     "folder": "p1"
+    },
+    "p380-omp": {
+     "agent": "omp",
+     "folder": "p1"
+    },
+    "p380-grok": {
+     "agent": "grok",
+     "folder": "p1"
+    },
+    "p380-opencode": {
+     "agent": "opencode",
+     "folder": "p1"
+    },
+    "p380-codex-two": {
+     "agent": "codex",
+     "folder": "p2"
+    },
+    "p380-gemini-two": {
+     "agent": "gemini",
+     "folder": "p2"
+    },
+    "p378-shell2": {
+     "agent": "shell",
+     "folder": "p2"
+    }
+   },
+   "launchable": [
+    "claude",
+    "cursor",
+    "codex",
+    "gemini",
+    "droid",
+    "deepseek",
+    "antigravity",
+    "muse",
+    "qwen",
+    "pi",
+    "omp",
+    "grok",
+    "opencode"
+   ]
   },
   "SH": {
    "menuItem": true,
@@ -255,7 +457,7 @@
    "pressedAt": 1800000000000,
    "before": {
     "title": true,
-    "line": "Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).",
+    "line": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).",
     "words": 29,
     "reachable": true,
     "makeLink": true,
@@ -268,7 +470,7 @@
    },
    "after": {
     "title": true,
-    "line": "Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).",
+    "line": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).",
     "words": 33,
     "reachable": true,
     "makeLink": false,
@@ -279,7 +481,7 @@
     "inviteLink": true,
     "marks": 0
    },
-   "expectLine": "Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).",
+   "expectLine": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).",
    "returnMadeLink": false,
    "link": {
     "ok": true,
@@ -393,6 +595,7 @@
     "machineShared": true,
     "names": [
      "p378-rec",
+     "p378-shell",
      "p378-std",
      "p380-antigravity",
      "p380-codex",
@@ -407,9 +610,10 @@
      "p380-pi",
      "p380-qwen"
     ],
-    "badges": 14,
+    "badges": 15,
     "agents": {
      "p378-rec": "claude",
+     "p378-shell": "shell",
      "p378-std": "claude",
      "p380-antigravity": "antigravity",
      "p380-codex": "codex",
@@ -426,6 +630,7 @@
     },
     "marks": {
      "p378-rec": "<svg viewBox=\"0 0 16 16\" data-made-up=\"claude\"></svg>",
+     "p378-shell": "<svg viewBox=\"0 0 16 16\" data-made-up=\"shell\"></svg>",
      "p378-std": "<svg viewBox=\"0 0 16 16\" data-made-up=\"claude\"></svg>",
      "p380-antigravity": "<svg viewBox=\"0 0 16 16\" data-made-up=\"antigravity\"></svg>",
      "p380-codex": "<svg viewBox=\"0 0 16 16\" data-made-up=\"codex\"></svg>",
@@ -529,6 +734,10 @@
     "p380-gemini-two": {
      "agent": "gemini",
      "folder": "p2"
+    },
+    "p378-shell2": {
+     "agent": "shell",
+     "folder": "p2"
     }
    },
    "launchable": [
@@ -564,10 +773,12 @@
     "p380-grok": "<svg viewBox=\"0 0 16 16\" data-made-up=\"grok\"></svg>",
     "p380-opencode": "<svg viewBox=\"0 0 16 16\" data-made-up=\"opencode\"></svg>",
     "p380-codex-two": null,
-    "p380-gemini-two": null
+    "p380-gemini-two": null,
+    "p378-shell2": null
    },
    "doorAgents": {
     "p378-rec": "claude",
+    "p378-shell": "shell",
     "p378-std": "claude",
     "p380-antigravity": "antigravity",
     "p380-codex": "codex",
@@ -584,7 +795,8 @@
    },
    "settings": {
     "row": true,
-    "mark": false
+    "mark": false,
+    "shells": true
    }
   },
   "RD": {
@@ -719,6 +931,10 @@
     },
     "p380-gemini-two": {
      "agent": "gemini",
+     "folder": "p2"
+    },
+    "p378-shell2": {
+     "agent": "shell",
      "folder": "p2"
     }
    },
@@ -893,7 +1109,31 @@
      ],
      "alternate": false,
      "via": "capture-pane"
+    },
+    "p378-shell": {
+     "joiner": [
+      "p378 $ # p378# p378",
+      "p3801 shell red row",
+      "p3801 shell 漢字 かな wide row",
+      "p3801 shell green and p3801 blue ground"
+     ],
+     "owner": [
+      "p378 $ # p378# p378",
+      "p3801 shell red row",
+      "p3801 shell 漢字 かな wide row",
+      "p3801 shell green and p3801 blue ground",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
     }
+   },
+   "shellPrint": {
+    "printed": true,
+    "tty": "ttys",
+    "ownerHas": true,
+    "ownerSgr": true,
+    "joinerColours": true
    }
   },
   "R0": {
@@ -951,22 +1191,22 @@
    },
    "outside": [
     {
-     "kind": "shell",
+     "kind": "shell2",
      "verb": "choose",
      "same": true
     },
     {
-     "kind": "shell",
+     "kind": "shell2",
      "verb": "say",
      "same": true
     },
     {
-     "kind": "shell",
+     "kind": "shell2",
      "verb": "keys",
      "same": true
     },
     {
-     "kind": "shell",
+     "kind": "shell2",
      "verb": "paste",
      "same": true
     },
@@ -1052,7 +1292,6 @@
     }
    ],
    "outsideBytes": 0,
-   "shellPane": true,
    "launchable": [
     "claude",
     "cursor",
@@ -1192,6 +1431,20 @@
      "chooseCalls": 0,
      "keysCalls": 1
     }
+   },
+   "shell2Pane": true,
+   "shell": {
+    "focused": true,
+    "captured": true,
+    "keyOwn": true,
+    "pasteOwn": true,
+    "keyElsewhere": [],
+    "pasteElsewhere": [],
+    "canSay": false,
+    "pressable": [],
+    "sayInput": false,
+    "chooseCalls": 0,
+    "sayCalls": 0
    }
   },
   "LW": {
@@ -1285,10 +1538,12 @@
      "omp",
      "opencode",
      "pi",
-     "qwen"
+     "qwen",
+     "shell"
     ],
     "names": [
      "p378-rec",
+     "p378-shell",
      "p378-std",
      "p380-antigravity",
      "p380-codex",
@@ -1453,6 +1708,346 @@
     true
    ],
    "underRun": true
+  },
+  "S0": {
+   "parentIsParent": true,
+   "presses": 0,
+   "before": {
+    "confirmState": "confirmed",
+    "state": "listening",
+    "hash": "h1"
+   },
+   "line": "Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).",
+   "expectLine": "Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).",
+   "joined": true,
+   "names": [
+    "p378-rec",
+    "p378-std",
+    "p380-antigravity",
+    "p380-codex",
+    "p380-cursor",
+    "p380-deepseek",
+    "p380-droid",
+    "p380-gemini",
+    "p380-grok",
+    "p380-muse",
+    "p380-omp",
+    "p380-opencode",
+    "p380-pi",
+    "p380-qwen"
+   ],
+   "agents": {
+    "p378-rec": "claude",
+    "p378-std": "claude",
+    "p380-antigravity": "antigravity",
+    "p380-codex": "codex",
+    "p380-cursor": "cursor",
+    "p380-deepseek": "deepseek",
+    "p380-droid": "droid",
+    "p380-gemini": "gemini",
+    "p380-grok": "grok",
+    "p380-muse": "muse",
+    "p380-omp": "omp",
+    "p380-opencode": "opencode",
+    "p380-pi": "pi",
+    "p380-qwen": "qwen"
+   },
+   "doorAgents": {
+    "p378-rec": "claude",
+    "p378-std": "claude",
+    "p380-antigravity": "antigravity",
+    "p380-codex": "codex",
+    "p380-cursor": "cursor",
+    "p380-deepseek": "deepseek",
+    "p380-droid": "droid",
+    "p380-gemini": "gemini",
+    "p380-grok": "grok",
+    "p380-muse": "muse",
+    "p380-omp": "omp",
+    "p380-opencode": "opencode",
+    "p380-pi": "pi",
+    "p380-qwen": "qwen"
+   },
+   "world": {
+    "p378-std": {
+     "agent": "claude",
+     "folder": "p1"
+    },
+    "p378-rec": {
+     "agent": "claude",
+     "folder": "p1"
+    },
+    "p378-shell": {
+     "agent": "shell",
+     "folder": "p1"
+    },
+    "p378-two": {
+     "agent": "claude",
+     "folder": "p2"
+    },
+    "p380-cursor": {
+     "agent": "cursor",
+     "folder": "p1"
+    },
+    "p380-codex": {
+     "agent": "codex",
+     "folder": "p1"
+    },
+    "p380-gemini": {
+     "agent": "gemini",
+     "folder": "p1"
+    },
+    "p380-droid": {
+     "agent": "droid",
+     "folder": "p1"
+    },
+    "p380-deepseek": {
+     "agent": "deepseek",
+     "folder": "p1"
+    },
+    "p380-antigravity": {
+     "agent": "antigravity",
+     "folder": "p1"
+    },
+    "p380-muse": {
+     "agent": "muse",
+     "folder": "p1"
+    },
+    "p380-qwen": {
+     "agent": "qwen",
+     "folder": "p1"
+    },
+    "p380-pi": {
+     "agent": "pi",
+     "folder": "p1"
+    },
+    "p380-omp": {
+     "agent": "omp",
+     "folder": "p1"
+    },
+    "p380-grok": {
+     "agent": "grok",
+     "folder": "p1"
+    },
+    "p380-opencode": {
+     "agent": "opencode",
+     "folder": "p1"
+    },
+    "p380-codex-two": {
+     "agent": "codex",
+     "folder": "p2"
+    },
+    "p380-gemini-two": {
+     "agent": "gemini",
+     "folder": "p2"
+    },
+    "p378-shell2": {
+     "agent": "shell",
+     "folder": "p2"
+    }
+   },
+   "launchable": [
+    "claude",
+    "cursor",
+    "codex",
+    "gemini",
+    "droid",
+    "deepseek",
+    "antigravity",
+    "muse",
+    "qwen",
+    "pi",
+    "omp",
+    "grok",
+    "opencode"
+   ],
+   "after": {
+    "confirmState": "confirmed",
+    "state": "listening",
+    "hash": "h2"
+   },
+   "recordMoved": true
+  },
+  "DS": {
+   "head": {
+    "joined": "allowed",
+    "read": 200,
+    "agents": [
+     "claude",
+     "claude",
+     "antigravity",
+     "codex",
+     "cursor",
+     "deepseek",
+     "droid",
+     "gemini",
+     "grok",
+     "muse",
+     "omp",
+     "opencode",
+     "pi",
+     "qwen",
+     "shell"
+    ],
+    "names": [
+     "p378-rec",
+     "p378-shell",
+     "p378-std",
+     "p380-antigravity",
+     "p380-codex",
+     "p380-cursor",
+     "p380-deepseek",
+     "p380-droid",
+     "p380-gemini",
+     "p380-grok",
+     "p380-muse",
+     "p380-omp",
+     "p380-opencode",
+     "p380-pi",
+     "p380-qwen"
+    ],
+    "everyMac": true,
+    "everyLink": true,
+    "shellsMac": true,
+    "shellsLink": true
+   },
+   "before": {
+    "confirmState": "changed",
+    "listened": false,
+    "phoneRead": 0
+   },
+   "allowed": true,
+   "after": {
+    "confirmState": "confirmed",
+    "state": "listening",
+    "phoneRead": 200
+   },
+   "refused": {
+    "status": 0,
+    "reached": true,
+    "error": "the door closed the connection"
+   },
+   "parentReads": {
+    "read": true,
+    "shellsMac": false,
+    "shellsLink": false,
+    "joiner0": true,
+    "joiner1": true,
+    "linesNameShells": false
+   },
+   "joiner1Names": [
+    "p378-rec",
+    "p378-std",
+    "p380-antigravity",
+    "p380-codex",
+    "p380-cursor",
+    "p380-deepseek",
+    "p380-droid",
+    "p380-gemini",
+    "p380-grok",
+    "p380-muse",
+    "p380-omp",
+    "p380-opencode",
+    "p380-pi",
+    "p380-qwen"
+   ],
+   "joiner0Names": [
+    "p378-rec",
+    "p378-std"
+   ],
+   "world": {
+    "p378-std": {
+     "agent": "claude",
+     "folder": "p1"
+    },
+    "p378-rec": {
+     "agent": "claude",
+     "folder": "p1"
+    },
+    "p378-shell": {
+     "agent": "shell",
+     "folder": "p1"
+    },
+    "p378-two": {
+     "agent": "claude",
+     "folder": "p2"
+    },
+    "p380-cursor": {
+     "agent": "cursor",
+     "folder": "p1"
+    },
+    "p380-codex": {
+     "agent": "codex",
+     "folder": "p1"
+    },
+    "p380-gemini": {
+     "agent": "gemini",
+     "folder": "p1"
+    },
+    "p380-droid": {
+     "agent": "droid",
+     "folder": "p1"
+    },
+    "p380-deepseek": {
+     "agent": "deepseek",
+     "folder": "p1"
+    },
+    "p380-antigravity": {
+     "agent": "antigravity",
+     "folder": "p1"
+    },
+    "p380-muse": {
+     "agent": "muse",
+     "folder": "p1"
+    },
+    "p380-qwen": {
+     "agent": "qwen",
+     "folder": "p1"
+    },
+    "p380-pi": {
+     "agent": "pi",
+     "folder": "p1"
+    },
+    "p380-omp": {
+     "agent": "omp",
+     "folder": "p1"
+    },
+    "p380-grok": {
+     "agent": "grok",
+     "folder": "p1"
+    },
+    "p380-opencode": {
+     "agent": "opencode",
+     "folder": "p1"
+    },
+    "p380-codex-two": {
+     "agent": "codex",
+     "folder": "p2"
+    },
+    "p380-gemini-two": {
+     "agent": "gemini",
+     "folder": "p2"
+    },
+    "p378-shell2": {
+     "agent": "shell",
+     "folder": "p2"
+    }
+   },
+   "launchable": [
+    "claude",
+    "cursor",
+    "codex",
+    "gemini",
+    "droid",
+    "deepseek",
+    "antigravity",
+    "muse",
+    "qwen",
+    "pi",
+    "omp",
+    "grok",
+    "opencode"
+   ]
   }
  },
  "broken": [
@@ -1663,7 +2258,7 @@
    "ops": [
     {
      "set": "before.line",
-     "value": "Lets the first Mac that opens your link before Thu 16:03 read your agent sessions of p1 (/Users/someone/p1)."
+     "value": "Lets the first Mac that opens your link before Thu 16:03 read agent and shell sessions of p1 (/Users/someone/p1)."
     }
    ]
   },
@@ -1924,7 +2519,7 @@
    "name": "the tab lists one session",
    "expect": "fail",
    "mustFail": [
-    "the joiner's tab with no folder lists exactly P1's sessions of every launchable agent, no shell and nothing of P2"
+    "the joiner's tab with no folder lists exactly P1's sessions of every launchable agent and its shell, nothing of P2"
    ],
    "ops": [
     {
@@ -3031,7 +3626,7 @@
    ],
    "expect": "fail",
    "mustFail": [
-    "the line says agent sessions, with no Claude Code mark before it, before the press and after"
+    "the line says agent and shell sessions, with no Claude Code mark before it, before the press and after"
    ]
   },
   {
@@ -3053,7 +3648,7 @@
    ],
    "expect": "fail",
    "mustFail": [
-    "the line says agent sessions, with no Claude Code mark before it, before the press and after"
+    "the line says agent and shell sessions, with no Claude Code mark before it, before the press and after"
    ]
   },
   {
@@ -3086,16 +3681,16 @@
   },
   {
    "arm": "JN",
-   "name": "Phase 380: the tab lists P1's shell too",
+   "name": "Phase 380.1: the tab lists P2's shell too",
    "ops": [
     {
      "push": "tab.names",
-     "value": "p378-shell"
+     "value": "p378-shell2"
     }
    ],
    "expect": "fail",
    "mustFail": [
-    "the joiner's tab with no folder lists exactly P1's sessions of every launchable agent, no shell and nothing of P2"
+    "the joiner's tab with no folder lists exactly P1's sessions of every launchable agent and its shell, nothing of P2"
    ]
   },
   {
@@ -3112,7 +3707,7 @@
    ],
    "expect": "fail",
    "mustFail": [
-    "the joiner's tab with no folder lists exactly P1's sessions of every launchable agent, no shell and nothing of P2"
+    "the joiner's tab with no folder lists exactly P1's sessions of every launchable agent and its shell, nothing of P2"
    ]
   },
   {
@@ -3191,7 +3786,8 @@
       "p380-omp": "<svg viewBox=\"0 0 16 16\" data-made-up=\"shell\"></svg>",
       "p380-opencode": "<svg viewBox=\"0 0 16 16\" data-made-up=\"shell\"></svg>",
       "p380-pi": "<svg viewBox=\"0 0 16 16\" data-made-up=\"shell\"></svg>",
-      "p380-qwen": "<svg viewBox=\"0 0 16 16\" data-made-up=\"shell\"></svg>"
+      "p380-qwen": "<svg viewBox=\"0 0 16 16\" data-made-up=\"shell\"></svg>",
+      "p378-shell": "<svg viewBox=\"0 0 16 16\" data-made-up=\"shell\"></svg>"
      }
     },
     {
@@ -3234,7 +3830,7 @@
    ],
    "expect": "fail",
    "mustFail": [
-    "Settings draws the every-agent Mac's row with no Claude Code mark"
+    "Settings draws the Mac's row with the shell mark and no Claude Code mark"
    ]
   },
   {
@@ -3292,7 +3888,7 @@
    ],
    "expect": "fail",
    "mustFail": [
-    "every other agent's session, row for row"
+    "every other agent's session and the P1 shell, row for row"
    ]
   },
   {
@@ -3305,7 +3901,7 @@
    ],
    "expect": "fail",
    "mustFail": [
-    "every other agent's session, row for row"
+    "every other agent's session and the P1 shell, row for row"
    ]
   },
   {
@@ -3440,22 +4036,22 @@
      "set": "outside",
      "value": [
       {
-       "kind": "shell",
+       "kind": "shell2",
        "verb": "choose",
        "same": true
       },
       {
-       "kind": "shell",
+       "kind": "shell2",
        "verb": "say",
        "same": true
       },
       {
-       "kind": "shell",
+       "kind": "shell2",
        "verb": "keys",
        "same": true
       },
       {
-       "kind": "shell",
+       "kind": "shell2",
        "verb": "paste",
        "same": true
       },
@@ -3737,7 +4333,8 @@
       "p380-grok",
       "p380-opencode",
       "p380-codex-two",
-      "p380-gemini-two"
+      "p380-gemini-two",
+      "p378-shell2"
      ]
     }
    ],
@@ -3855,16 +4452,16 @@
   },
   {
    "arm": "E1",
-   "name": "HEAD's hash is not 0.121.0's",
+   "name": "HEAD's hash is not 0.122.0's",
    "ops": [
     {
      "set": "door.hash",
-     "value": "h2"
+     "value": "h9"
     }
    ],
    "expect": "fail",
    "mustFail": [
-    "its hash and its lines are 0.121.0's last, byte for byte"
+    "its hash and its lines are 0.122.0's last, byte for byte"
    ]
   },
   {
@@ -3878,7 +4475,7 @@
    ],
    "expect": "fail",
    "mustFail": [
-    "its hash and its lines are 0.121.0's last, byte for byte"
+    "its hash and its lines are 0.122.0's last, byte for byte"
    ]
   },
   {
@@ -3951,7 +4548,7 @@
    ],
    "expect": "fail",
    "mustFail": [
-    "Settings draws its row with Claude Code's mark and no line at the top of the page"
+    "Settings draws the 0.121.0 Mac's row with Claude Code's mark, the 0.122.0 Mac's with none, the shell mark on neither, and no line at the top"
    ]
   },
   {
@@ -3959,13 +4556,13 @@
    "name": "Settings draws no mark on the Claude Code Mac's row",
    "ops": [
     {
-     "set": "settings.mark",
+     "set": "settings.j0.mark",
      "value": false
     }
    ],
    "expect": "fail",
    "mustFail": [
-    "Settings draws its row with Claude Code's mark and no line at the top of the page"
+    "Settings draws the 0.121.0 Mac's row with Claude Code's mark, the 0.122.0 Mac's with none, the shell mark on neither, and no line at the top"
    ]
   },
   {
@@ -3984,10 +4581,10 @@
   },
   {
    "arm": "E1",
-   "name": "E0's hash was never recorded",
+   "name": "S0's hash was never recorded",
    "ops": [
     {
-     "set": "e0",
+     "set": "s0",
      "value": null
     }
    ],
@@ -4029,7 +4626,7 @@
    ],
    "expect": "fail",
    "mustFail": [
-    "HEAD held an every-agent Mac that read every agent, and an every-agent link open"
+    "HEAD held an every-agent Mac that read every agent and the P1 shell, and an every-agent link open"
    ]
   },
   {
@@ -4043,7 +4640,7 @@
    ],
    "expect": "fail",
    "mustFail": [
-    "HEAD held an every-agent Mac that read every agent, and an every-agent link open"
+    "HEAD held an every-agent Mac that read every agent and the P1 shell, and an every-agent link open"
    ]
   },
   {
@@ -4218,6 +4815,2116 @@
     }
    ],
    "expect": "unreadable"
+  },
+  {
+   "arm": "S0",
+   "name": "0.122.0 opened the store reading changed and a press was made",
+   "expect": "fail",
+   "mustFail": [
+    "0.122.0 opened the store E0 left, confirmed and listening, with no press"
+   ],
+   "ops": [
+    {
+     "set": "presses",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "S0",
+   "name": "0.122.0's link says agent and shell sessions",
+   "expect": "fail",
+   "mustFail": [
+    "0.122.0's share line is D3's every-agent line, naming the folder and the minute"
+   ],
+   "ops": [
+    {
+     "set": "line",
+     "value": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1)."
+    }
+   ]
+  },
+  {
+   "arm": "S0",
+   "name": "the expected line says Claude Code (the 0.121.0 reading)",
+   "expect": "fail",
+   "mustFail": [
+    "0.122.0's share line is D3's every-agent line, naming the folder and the minute"
+   ],
+   "ops": [
+    {
+     "set": "line",
+     "value": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1)."
+    },
+    {
+     "set": "expectLine",
+     "value": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1)."
+    }
+   ]
+  },
+  {
+   "arm": "S0",
+   "name": "the 0.122.0 Mac lists Claude Code's two alone",
+   "expect": "fail",
+   "mustFail": [
+    "the 0.122.0 Mac joined, and its tab lists exactly P1's sessions of every launchable agent, each as its own"
+   ],
+   "ops": [
+    {
+     "set": "names",
+     "value": [
+      "p378-rec",
+      "p378-std"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "S0",
+   "name": "Gemini's row at the 0.122.0 Mac is drawn as Claude Code's",
+   "expect": "fail",
+   "mustFail": [
+    "the 0.122.0 Mac joined, and its tab lists exactly P1's sessions of every launchable agent, each as its own"
+   ],
+   "ops": [
+    {
+     "set": "agents.p380-gemini",
+     "value": "claude"
+    }
+   ]
+  },
+  {
+   "arm": "S0",
+   "name": "the 0.122.0 Mac lists the P1 shell",
+   "expect": "fail",
+   "mustFail": [
+    "the 0.122.0 Mac joined, and its tab lists exactly P1's sessions of every launchable agent, each as its own",
+    "no shell, in P1 or in P2, and nothing of P2: listed or sent by the door"
+   ],
+   "ops": [
+    {
+     "push": "names",
+     "value": "p378-shell"
+    }
+   ]
+  },
+  {
+   "arm": "S0",
+   "name": "the door sent the 0.122.0 Mac the P1 shell, its tab not drawing it",
+   "expect": "fail",
+   "mustFail": [
+    "no shell, in P1 or in P2, and nothing of P2: listed or sent by the door"
+   ],
+   "ops": [
+    {
+     "set": "doorAgents.p378-shell",
+     "value": "shell"
+    }
+   ]
+  },
+  {
+   "arm": "S0",
+   "name": "the door sent the P2 shell under another word",
+   "expect": "fail",
+   "mustFail": [
+    "no shell, in P1 or in P2, and nothing of P2: listed or sent by the door"
+   ],
+   "ops": [
+    {
+     "set": "doorAgents.p378-shell2",
+     "value": "claude"
+    }
+   ]
+  },
+  {
+   "arm": "S0",
+   "name": "the world was recorded without the P2 shell",
+   "expect": "fail",
+   "mustFail": [
+    "no shell, in P1 or in P2, and nothing of P2: listed or sent by the door"
+   ],
+   "ops": [
+    {
+     "delete": "world.p378-shell2"
+    }
+   ]
+  },
+  {
+   "arm": "S0",
+   "name": "the door read changed after the join",
+   "expect": "fail",
+   "mustFail": [
+    "his door still reads confirmed after the join, its record moved"
+   ],
+   "ops": [
+    {
+     "set": "after.confirmState",
+     "value": "changed"
+    }
+   ]
+  },
+  {
+   "arm": "S0",
+   "name": "the launch was not 0.122.0",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parentIsParent",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "S0",
+   "name": "the 0.122.0 Mac's door answer was never recorded",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "doorAgents",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "S0",
+   "name": "the 0.122.0 Mac never listed",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "names",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "E1",
+   "name": "Phase 380.1: the 0.122.0 Mac lists the P1 shell after the upgrade",
+   "expect": "fail",
+   "mustFail": [
+    "the 0.122.0 Mac still lists P1's sessions of every launchable agent, each as its own"
+   ],
+   "ops": [
+    {
+     "set": "names1",
+     "value": [
+      "p378-rec",
+      "p378-shell",
+      "p378-std",
+      "p380-antigravity",
+      "p380-codex",
+      "p380-cursor",
+      "p380-deepseek",
+      "p380-droid",
+      "p380-gemini",
+      "p380-grok",
+      "p380-muse",
+      "p380-omp",
+      "p380-opencode",
+      "p380-pi",
+      "p380-qwen"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "E1",
+   "name": "Phase 380.1: the 0.122.0 Mac draws pi's row as a shell",
+   "expect": "fail",
+   "mustFail": [
+    "the 0.122.0 Mac still lists P1's sessions of every launchable agent, each as its own"
+   ],
+   "ops": [
+    {
+     "set": "agents1.p380-pi",
+     "value": "shell"
+    }
+   ]
+  },
+  {
+   "arm": "E1",
+   "name": "Phase 380.1: the door sends the 0.122.0 Mac the P1 shell",
+   "expect": "fail",
+   "mustFail": [
+    "the door sends the 0.122.0 Mac every agent as its own and no shell"
+   ],
+   "ops": [
+    {
+     "push": "doorRows1",
+     "value": {
+      "name": "p378-shell",
+      "agent": "shell"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "E1",
+   "name": "Phase 380.1: the door sends Codex's row as a shell",
+   "expect": "fail",
+   "mustFail": [
+    "the door sends the 0.122.0 Mac every agent as its own and no shell"
+   ],
+   "ops": [
+    {
+     "set": "doorRows1.1.agent",
+     "value": "shell"
+    }
+   ]
+  },
+  {
+   "arm": "E1",
+   "name": "Phase 380.1: Settings draws the shell mark on the 0.122.0 Mac's row (a silent widening)",
+   "expect": "fail",
+   "mustFail": [
+    "Settings draws the 0.121.0 Mac's row with Claude Code's mark, the 0.122.0 Mac's with none, the shell mark on neither, and no line at the top"
+   ],
+   "ops": [
+    {
+     "set": "settings.j1.shells",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "E1",
+   "name": "Phase 380.1: Settings draws Claude Code's mark on the 0.122.0 Mac's row",
+   "expect": "fail",
+   "mustFail": [
+    "Settings draws the 0.121.0 Mac's row with Claude Code's mark, the 0.122.0 Mac's with none, the shell mark on neither, and no line at the top"
+   ],
+   "ops": [
+    {
+     "set": "settings.j1.mark",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "E1",
+   "name": "Phase 380.1: HEAD's hash is 0.121.0's (S0's join not held)",
+   "expect": "fail",
+   "mustFail": [
+    "its hash and its lines are 0.122.0's last, byte for byte"
+   ],
+   "ops": [
+    {
+     "set": "door.hash",
+     "value": "h1"
+    }
+   ]
+  },
+  {
+   "arm": "E1",
+   "name": "Phase 380.1: the 0.122.0 Mac never listed under HEAD",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "names1",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "E1",
+   "name": "Phase 380.1: the 0.122.0 Mac's door answer was never recorded",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "doorRows1",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Phase 380.1: HEAD's line says 0.122.0's agent sessions",
+   "expect": "fail",
+   "mustFail": [
+    "the line says agent and shell sessions, with no Claude Code mark before it, before the press and after",
+    "the sheet draws D3's line, naming the folder and the minute the link stops"
+   ],
+   "ops": [
+    {
+     "set": "before.line",
+     "value": "Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1)."
+    }
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "Phase 380.1: the tab lists P1's agents and no shell (0.122.0's reach)",
+   "expect": "fail",
+   "mustFail": [
+    "the joiner's tab with no folder lists exactly P1's sessions of every launchable agent and its shell, nothing of P2"
+   ],
+   "ops": [
+    {
+     "set": "tab.names",
+     "value": [
+      "p378-rec",
+      "p378-std",
+      "p380-antigravity",
+      "p380-codex",
+      "p380-cursor",
+      "p380-deepseek",
+      "p380-droid",
+      "p380-gemini",
+      "p380-grok",
+      "p380-muse",
+      "p380-omp",
+      "p380-opencode",
+      "p380-pi",
+      "p380-qwen"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "Phase 380.1: the P1 shell drawn with Claude Code's mark at the joiner",
+   "expect": "fail",
+   "mustFail": [
+    "each row is its own agent: its agent, the mark the owner draws for that session, and the agent the door sent"
+   ],
+   "ops": [
+    {
+     "set": "tab.marks.p378-shell",
+     "value": "<svg viewBox=\"0 0 16 16\" data-made-up=\"claude\"></svg>"
+    }
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "Phase 380.1: the door sent the P1 shell as Claude Code",
+   "expect": "fail",
+   "mustFail": [
+    "each row is its own agent: its agent, the mark the owner draws for that session, and the agent the door sent"
+   ],
+   "ops": [
+    {
+     "set": "doorAgents.p378-shell",
+     "value": "claude"
+    }
+   ]
+  },
+  {
+   "arm": "JN",
+   "name": "Phase 380.1: Settings draws no shell mark on the Mac's row",
+   "expect": "fail",
+   "mustFail": [
+    "Settings draws the Mac's row with the shell mark and no Claude Code mark"
+   ],
+   "ops": [
+    {
+     "set": "settings.shells",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "Phase 380.1: the P1 shell's screen at the joiner is not the owner's",
+   "expect": "fail",
+   "mustFail": [
+    "every other agent's session and the P1 shell, row for row"
+   ],
+   "ops": [
+    {
+     "set": "agentScreens.p378-shell.joiner.0",
+     "value": "p378 $ "
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "Phase 380.1: the P1 shell was never opened",
+   "expect": "fail",
+   "mustFail": [
+    "every other agent's session and the P1 shell, row for row",
+    "the P1 shell's printed rows, colours and wide characters among them, row for row and in colour"
+   ],
+   "ops": [
+    {
+     "delete": "agentScreens.p378-shell"
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "Phase 380.1 fix round: the joiner drew the shell's printed rows with no colour",
+   "expect": "fail",
+   "mustFail": [
+    "the P1 shell's printed rows, colours and wide characters among them, row for row and in colour"
+   ],
+   "ops": [
+    {
+     "set": "shellPrint.joinerColours",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "Phase 380.1 fix round: the owner's capture holds no colour",
+   "expect": "fail",
+   "mustFail": [
+    "the P1 shell's printed rows, colours and wide characters among them, row for row and in colour"
+   ],
+   "ops": [
+    {
+     "set": "shellPrint.ownerSgr",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "Phase 380.1 fix round: a printed row is missing from the owner's capture",
+   "expect": "fail",
+   "mustFail": [
+    "the P1 shell's printed rows, colours and wide characters among them, row for row and in colour"
+   ],
+   "ops": [
+    {
+     "set": "shellPrint.ownerHas",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "RD",
+   "name": "Phase 380.1 fix round: nothing was printed into the P1 shell",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "shellPrint"
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "Phase 380.1: the shell's key never reached its input line",
+   "expect": "fail",
+   "mustFail": [
+    "one key and one paste land on the P1 shell's input line and in no agent's log, with no line, no digit, no press and no message for it"
+   ],
+   "ops": [
+    {
+     "set": "shell.keyOwn",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "Phase 380.1: the shell's paste never reached its input line",
+   "expect": "fail",
+   "mustFail": [
+    "one key and one paste land on the P1 shell's input line and in no agent's log, with no line, no digit, no press and no message for it"
+   ],
+   "ops": [
+    {
+     "set": "shell.pasteOwn",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "Phase 380.1: the shell's key reached Gemini's log too",
+   "expect": "fail",
+   "mustFail": [
+    "one key and one paste land on the P1 shell's input line and in no agent's log, with no line, no digit, no press and no message for it"
+   ],
+   "ops": [
+    {
+     "set": "shell.keyElsewhere",
+     "value": [
+      "own:gemini"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "Phase 380.1: the shell's paste reached the P2 Codex",
+   "expect": "fail",
+   "mustFail": [
+    "one key and one paste land on the P1 shell's input line and in no agent's log, with no line, no digit, no press and no message for it"
+   ],
+   "ops": [
+    {
+     "set": "shell.pasteElsewhere",
+     "value": [
+      "codex2"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "Phase 380.1: the door offered the shell a message",
+   "expect": "fail",
+   "mustFail": [
+    "one key and one paste land on the P1 shell's input line and in no agent's log, with no line, no digit, no press and no message for it"
+   ],
+   "ops": [
+    {
+     "set": "shell.canSay",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "Phase 380.1: the door offered the shell a digit to press",
+   "expect": "fail",
+   "mustFail": [
+    "one key and one paste land on the P1 shell's input line and in no agent's log, with no line, no digit, no press and no message for it"
+   ],
+   "ops": [
+    {
+     "set": "shell.pressable",
+     "value": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "Phase 380.1: a message line drawn under the shell",
+   "expect": "fail",
+   "mustFail": [
+    "one key and one paste land on the P1 shell's input line and in no agent's log, with no line, no digit, no press and no message for it"
+   ],
+   "ops": [
+    {
+     "set": "shell.sayInput",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "Phase 380.1: a press sent on the shell",
+   "expect": "fail",
+   "mustFail": [
+    "one key and one paste land on the P1 shell's input line and in no agent's log, with no line, no digit, no press and no message for it"
+   ],
+   "ops": [
+    {
+     "set": "shell.chooseCalls",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "Phase 380.1: a message sent on the shell",
+   "expect": "fail",
+   "mustFail": [
+    "one key and one paste land on the P1 shell's input line and in no agent's log, with no line, no digit, no press and no message for it"
+   ],
+   "ops": [
+    {
+     "set": "shell.sayCalls",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "Phase 380.1: the P2 shell's pane moved",
+   "expect": "fail",
+   "mustFail": [
+    "outside the scope each write is answered as an id nobody has, and nothing reads it"
+   ],
+   "ops": [
+    {
+     "set": "shell2Pane",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "Phase 380.1: the P1 shell held outside the scope (the parent reach)",
+   "expect": "fail",
+   "mustFail": [
+    "outside the scope each write is answered as an id nobody has, and nothing reads it"
+   ],
+   "ops": [
+    {
+     "set": "outside",
+     "value": [
+      {
+       "kind": "shell",
+       "verb": "choose",
+       "same": true
+      },
+      {
+       "kind": "shell",
+       "verb": "say",
+       "same": true
+      },
+      {
+       "kind": "shell",
+       "verb": "keys",
+       "same": true
+      },
+      {
+       "kind": "shell",
+       "verb": "paste",
+       "same": true
+      },
+      {
+       "kind": "two",
+       "verb": "choose",
+       "same": true
+      },
+      {
+       "kind": "two",
+       "verb": "say",
+       "same": true
+      },
+      {
+       "kind": "two",
+       "verb": "keys",
+       "same": true
+      },
+      {
+       "kind": "two",
+       "verb": "paste",
+       "same": true
+      },
+      {
+       "kind": "codex2",
+       "verb": "choose",
+       "same": true
+      },
+      {
+       "kind": "codex2",
+       "verb": "say",
+       "same": true
+      },
+      {
+       "kind": "codex2",
+       "verb": "keys",
+       "same": true
+      },
+      {
+       "kind": "codex2",
+       "verb": "paste",
+       "same": true
+      },
+      {
+       "kind": "gemini2",
+       "verb": "choose",
+       "same": true
+      },
+      {
+       "kind": "gemini2",
+       "verb": "say",
+       "same": true
+      },
+      {
+       "kind": "gemini2",
+       "verb": "keys",
+       "same": true
+      },
+      {
+       "kind": "gemini2",
+       "verb": "paste",
+       "same": true
+      },
+      {
+       "kind": "nobody",
+       "verb": "choose",
+       "same": true
+      },
+      {
+       "kind": "nobody",
+       "verb": "say",
+       "same": true
+      },
+      {
+       "kind": "nobody",
+       "verb": "keys",
+       "same": true
+      },
+      {
+       "kind": "nobody",
+       "verb": "paste",
+       "same": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "Phase 380.1: the P1 shell's terminal never took the focus",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "shell.focused",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "LV",
+   "name": "Phase 380.1: the P1 shell's pane was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "shell.captured",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "DG",
+   "name": "Phase 380.1: the Mac HEAD joined read no shell",
+   "expect": "fail",
+   "mustFail": [
+    "HEAD held an every-agent Mac that read every agent and the P1 shell, and an every-agent link open"
+   ],
+   "ops": [
+    {
+     "set": "head.agents",
+     "value": [
+      "claude",
+      "claude",
+      "antigravity",
+      "codex",
+      "cursor",
+      "deepseek",
+      "droid",
+      "gemini",
+      "grok",
+      "muse",
+      "omp",
+      "opencode",
+      "pi",
+      "qwen"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "HEAD's Mac read no shell (a '*' Mac)",
+   "expect": "fail",
+   "mustFail": [
+    "HEAD held an every-agent-and-shell Mac that read every agent and the P1 shell, and such a link open"
+   ],
+   "ops": [
+    {
+     "set": "head.agents",
+     "value": [
+      "claude",
+      "claude",
+      "antigravity",
+      "codex",
+      "cursor",
+      "deepseek",
+      "droid",
+      "gemini",
+      "grok",
+      "muse",
+      "omp",
+      "opencode",
+      "pi",
+      "qwen"
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "HEAD's open link did not reach shells",
+   "expect": "fail",
+   "mustFail": [
+    "HEAD held an every-agent-and-shell Mac that read every agent and the P1 shell, and such a link open"
+   ],
+   "ops": [
+    {
+     "set": "head.shellsLink",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "0.122.0 read confirmed with no Allow (it widened)",
+   "expect": "fail",
+   "mustFail": [
+    "0.122.0 reads changed and publishes nothing before his Allow"
+   ],
+   "ops": [
+    {
+     "set": "before.confirmState",
+     "value": "confirmed"
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "0.122.0 listened before the Allow",
+   "expect": "fail",
+   "mustFail": [
+    "0.122.0 reads changed and publishes nothing before his Allow"
+   ],
+   "ops": [
+    {
+     "set": "before.listened",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "the phone read before the Allow",
+   "expect": "fail",
+   "mustFail": [
+    "0.122.0 reads changed and publishes nothing before his Allow"
+   ],
+   "ops": [
+    {
+     "set": "before.phoneRead",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "the phone could not read after the Allow",
+   "expect": "fail",
+   "mustFail": [
+    "after one Allow the door listens and the phone reads"
+   ],
+   "ops": [
+    {
+     "set": "after.phoneRead",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "the Allow was never taken",
+   "expect": "fail",
+   "mustFail": [
+    "after one Allow the door listens and the phone reads"
+   ],
+   "ops": [
+    {
+     "set": "allowed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "the every-agent-and-shell Mac read at 0.122.0",
+   "expect": "fail",
+   "mustFail": [
+    "the every-agent-and-shell Mac is refused at his door"
+   ],
+   "ops": [
+    {
+     "set": "refused.status",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "0.122.0's reading kept the every-agent-and-shell Mac",
+   "expect": "fail",
+   "mustFail": [
+    "0.122.0's own reading holds neither that Mac nor that link, its lines name no shell, and it still holds the 0.121.0 and 0.122.0 Macs"
+   ],
+   "ops": [
+    {
+     "set": "parentReads.shellsMac",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "0.122.0's reading kept the every-agent-and-shell link",
+   "expect": "fail",
+   "mustFail": [
+    "0.122.0's own reading holds neither that Mac nor that link, its lines name no shell, and it still holds the 0.121.0 and 0.122.0 Macs"
+   ],
+   "ops": [
+    {
+     "set": "parentReads.shellsLink",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "0.122.0's hashed lines name shells",
+   "expect": "fail",
+   "mustFail": [
+    "0.122.0's own reading holds neither that Mac nor that link, its lines name no shell, and it still holds the 0.121.0 and 0.122.0 Macs"
+   ],
+   "ops": [
+    {
+     "set": "parentReads.linesNameShells",
+     "value": true
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "0.122.0's reading lost the 0.122.0 Mac",
+   "expect": "fail",
+   "mustFail": [
+    "0.122.0's own reading holds neither that Mac nor that link, its lines name no shell, and it still holds the 0.121.0 and 0.122.0 Macs"
+   ],
+   "ops": [
+    {
+     "set": "parentReads.joiner1",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "0.122.0's reading lost the 0.121.0 Mac",
+   "expect": "fail",
+   "mustFail": [
+    "0.122.0's own reading holds neither that Mac nor that link, its lines name no shell, and it still holds the 0.121.0 and 0.122.0 Macs"
+   ],
+   "ops": [
+    {
+     "set": "parentReads.joiner0",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "the 0.122.0 Mac lists the P1 shell after the downgrade",
+   "expect": "fail",
+   "mustFail": [
+    "the 0.122.0 Mac still lists P1's agent sessions and no shell, and the 0.121.0 Mac Claude Code's two"
+   ],
+   "ops": [
+    {
+     "push": "joiner1Names",
+     "value": "p378-shell"
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "the 0.121.0 Mac lists nothing",
+   "expect": "fail",
+   "mustFail": [
+    "the 0.122.0 Mac still lists P1's agent sessions and no shell, and the 0.121.0 Mac Claude Code's two"
+   ],
+   "ops": [
+    {
+     "set": "joiner0Names",
+     "value": []
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "HEAD never joined an every-agent-and-shell Mac",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "head",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "the Mac's ask never reached the relay",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "refused.reached",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "0.122.0's reading was never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "parentReads.read",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "DS",
+   "name": "the 0.122.0 Mac never listed under the downgraded door",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "joiner1Names",
+     "value": null
+    }
+   ]
   }
- ]
+ ],
+ "moved3801": {
+  "E0": {
+   "parentIsParent": true,
+   "before": {
+    "confirmState": "confirmed",
+    "state": "listening",
+    "hash": "h0"
+   },
+   "line": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1).",
+   "expectLine": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1).",
+   "joined": true,
+   "names": [
+    "p378-rec",
+    "p378-std"
+   ],
+   "agents": {
+    "p378-rec": "claude",
+    "p378-std": "claude"
+   },
+   "notListed": [
+    "p378-shell",
+    "p378-two",
+    "p380-cursor",
+    "p380-codex",
+    "p380-gemini",
+    "p380-droid",
+    "p380-deepseek",
+    "p380-antigravity",
+    "p380-muse",
+    "p380-qwen",
+    "p380-pi",
+    "p380-omp",
+    "p380-grok",
+    "p380-opencode",
+    "p380-codex-two",
+    "p380-gemini-two"
+   ],
+   "after": {
+    "confirmState": "confirmed",
+    "state": "listening",
+    "hash": "h1"
+   },
+   "recordMoved": true
+  },
+  "E1": {
+   "presses": 0,
+   "door": {
+    "confirmState": "confirmed",
+    "state": "listening",
+    "hash": "h1",
+    "lines": [
+     "Turns on the door",
+     "Allows \"p378 phone\"",
+     "Allows \"joiner0\", key 0000, to read the Claude Code sessions in /Users/someone/p1"
+    ]
+   },
+   "e0": {
+    "hash": "h1",
+    "lines": [
+     "Turns on the door",
+     "Allows \"p378 phone\"",
+     "Allows \"joiner0\", key 0000, to read the Claude Code sessions in /Users/someone/p1"
+    ]
+   },
+   "names": [
+    "p378-rec",
+    "p378-std"
+   ],
+   "doorRows": [
+    {
+     "name": "p378-std",
+     "agent": "claude"
+    },
+    {
+     "name": "p378-rec",
+     "agent": "claude"
+    }
+   ],
+   "settings": {
+    "read": true,
+    "topLines": 0,
+    "row": true,
+    "mark": true
+   },
+   "phoneReads": {
+    "blocked": {
+     "status": 200,
+     "body": "{\"rows\":[{\"sessionId\":\"s-std\",\"agent\":\"claude\"}],\"others\":[]}"
+    },
+    "sessions": {
+     "status": 200,
+     "body": "{\"rows\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\"}],\"groups\":[]}"
+    },
+    "sessions all": {
+     "status": 200,
+     "body": "{\"rows\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\"}],\"groups\":[]}"
+    },
+    "sessions agent=claude": {
+     "status": 200,
+     "body": "{\"rows\":[{\"sessionId\":\"s-std\",\"name\":\"p378-std\"}],\"groups\":[]}"
+    },
+    "session shell": {
+     "status": 200,
+     "body": "{}"
+    }
+   }
+  },
+  "SH": {
+   "menuItem": true,
+   "folder": "/Users/someone/p1",
+   "pressedAt": 1800000000000,
+   "before": {
+    "title": true,
+    "line": "Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).",
+    "words": 29,
+    "reachable": true,
+    "makeLink": true,
+    "cancel": true,
+    "copy": false,
+    "cancelInvite": false,
+    "done": false,
+    "inviteLink": false,
+    "marks": 0
+   },
+   "after": {
+    "title": true,
+    "line": "Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).",
+    "words": 33,
+    "reachable": true,
+    "makeLink": false,
+    "cancel": false,
+    "copy": true,
+    "cancelInvite": true,
+    "done": true,
+    "inviteLink": true,
+    "marks": 0
+   },
+   "expectLine": "Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).",
+   "returnMadeLink": false,
+   "link": {
+    "ok": true,
+    "why": "",
+    "host": "p378-owner.tail00000.ts.net",
+    "port": 10000,
+    "name": "p1",
+    "from": "p378-owner",
+    "end": 1800086400000,
+    "fpIsDoor": true,
+    "keys": [
+     "v",
+     "h",
+     "p",
+     "fp",
+     "dk",
+     "dx",
+     "ps",
+     "n",
+     "e"
+    ],
+    "sha": "cccccccccccccccccccccccccccccccc"
+   },
+   "invites": [
+    {
+     "folder": "/Users/someone/p1",
+     "end": 1800086400000,
+     "name": "p1"
+    }
+   ],
+   "door": {
+    "before": {
+     "confirmState": "confirmed",
+     "state": "listening",
+     "hash": "h0"
+    },
+    "after": {
+     "confirmState": "confirmed",
+     "state": "listening",
+     "hash": "h1"
+    },
+    "recordMoved": true
+   },
+   "confirmCounterLive": true
+  },
+  "JN": {
+   "pairs": {
+    "requests": 1,
+    "answers": [
+     "allowed"
+    ]
+   },
+   "tab": {
+    "projects": 1,
+    "machineShared": true,
+    "names": [
+     "p378-rec",
+     "p378-std",
+     "p380-antigravity",
+     "p380-codex",
+     "p380-cursor",
+     "p380-deepseek",
+     "p380-droid",
+     "p380-gemini",
+     "p380-grok",
+     "p380-muse",
+     "p380-omp",
+     "p380-opencode",
+     "p380-pi",
+     "p380-qwen"
+    ],
+    "badges": 14,
+    "agents": {
+     "p378-rec": "claude",
+     "p378-std": "claude",
+     "p380-antigravity": "antigravity",
+     "p380-codex": "codex",
+     "p380-cursor": "cursor",
+     "p380-deepseek": "deepseek",
+     "p380-droid": "droid",
+     "p380-gemini": "gemini",
+     "p380-grok": "grok",
+     "p380-muse": "muse",
+     "p380-omp": "omp",
+     "p380-opencode": "opencode",
+     "p380-pi": "pi",
+     "p380-qwen": "qwen"
+    },
+    "marks": {
+     "p378-rec": "<svg viewBox=\"0 0 16 16\" data-made-up=\"claude\"></svg>",
+     "p378-std": "<svg viewBox=\"0 0 16 16\" data-made-up=\"claude\"></svg>",
+     "p380-antigravity": "<svg viewBox=\"0 0 16 16\" data-made-up=\"antigravity\"></svg>",
+     "p380-codex": "<svg viewBox=\"0 0 16 16\" data-made-up=\"codex\"></svg>",
+     "p380-cursor": "<svg viewBox=\"0 0 16 16\" data-made-up=\"cursor\"></svg>",
+     "p380-deepseek": "<svg viewBox=\"0 0 16 16\" data-made-up=\"deepseek\"></svg>",
+     "p380-droid": "<svg viewBox=\"0 0 16 16\" data-made-up=\"droid\"></svg>",
+     "p380-gemini": "<svg viewBox=\"0 0 16 16\" data-made-up=\"gemini\"></svg>",
+     "p380-grok": "<svg viewBox=\"0 0 16 16\" data-made-up=\"grok\"></svg>",
+     "p380-muse": "<svg viewBox=\"0 0 16 16\" data-made-up=\"muse\"></svg>",
+     "p380-omp": "<svg viewBox=\"0 0 16 16\" data-made-up=\"omp\"></svg>",
+     "p380-opencode": "<svg viewBox=\"0 0 16 16\" data-made-up=\"opencode\"></svg>",
+     "p380-pi": "<svg viewBox=\"0 0 16 16\" data-made-up=\"pi\"></svg>",
+     "p380-qwen": "<svg viewBox=\"0 0 16 16\" data-made-up=\"qwen\"></svg>"
+    }
+   },
+   "notice": {
+    "matches": true,
+    "remove": true,
+    "words": 4
+   },
+   "shape": {
+    "inviteGone": true,
+    "oneDeviceAdded": true,
+    "scopeOk": true,
+    "pushEmpty": true,
+    "othersEqual": true
+   },
+   "door": {
+    "confirmState": "confirmed",
+    "state": "listening"
+   },
+   "world": {
+    "p378-std": {
+     "agent": "claude",
+     "folder": "p1"
+    },
+    "p378-rec": {
+     "agent": "claude",
+     "folder": "p1"
+    },
+    "p378-shell": {
+     "agent": "shell",
+     "folder": "p1"
+    },
+    "p378-two": {
+     "agent": "claude",
+     "folder": "p2"
+    },
+    "p380-cursor": {
+     "agent": "cursor",
+     "folder": "p1"
+    },
+    "p380-codex": {
+     "agent": "codex",
+     "folder": "p1"
+    },
+    "p380-gemini": {
+     "agent": "gemini",
+     "folder": "p1"
+    },
+    "p380-droid": {
+     "agent": "droid",
+     "folder": "p1"
+    },
+    "p380-deepseek": {
+     "agent": "deepseek",
+     "folder": "p1"
+    },
+    "p380-antigravity": {
+     "agent": "antigravity",
+     "folder": "p1"
+    },
+    "p380-muse": {
+     "agent": "muse",
+     "folder": "p1"
+    },
+    "p380-qwen": {
+     "agent": "qwen",
+     "folder": "p1"
+    },
+    "p380-pi": {
+     "agent": "pi",
+     "folder": "p1"
+    },
+    "p380-omp": {
+     "agent": "omp",
+     "folder": "p1"
+    },
+    "p380-grok": {
+     "agent": "grok",
+     "folder": "p1"
+    },
+    "p380-opencode": {
+     "agent": "opencode",
+     "folder": "p1"
+    },
+    "p380-codex-two": {
+     "agent": "codex",
+     "folder": "p2"
+    },
+    "p380-gemini-two": {
+     "agent": "gemini",
+     "folder": "p2"
+    }
+   },
+   "launchable": [
+    "claude",
+    "cursor",
+    "codex",
+    "gemini",
+    "droid",
+    "deepseek",
+    "antigravity",
+    "muse",
+    "qwen",
+    "pi",
+    "omp",
+    "grok",
+    "opencode"
+   ],
+   "ownerMarks": {
+    "p378-std": "<svg viewBox=\"0 0 16 16\" data-made-up=\"claude\"></svg>",
+    "p378-rec": "<svg viewBox=\"0 0 16 16\" data-made-up=\"claude\"></svg>",
+    "p378-shell": "<svg viewBox=\"0 0 16 16\" data-made-up=\"shell\"></svg>",
+    "p378-two": null,
+    "p380-cursor": "<svg viewBox=\"0 0 16 16\" data-made-up=\"cursor\"></svg>",
+    "p380-codex": "<svg viewBox=\"0 0 16 16\" data-made-up=\"codex\"></svg>",
+    "p380-gemini": "<svg viewBox=\"0 0 16 16\" data-made-up=\"gemini\"></svg>",
+    "p380-droid": "<svg viewBox=\"0 0 16 16\" data-made-up=\"droid\"></svg>",
+    "p380-deepseek": "<svg viewBox=\"0 0 16 16\" data-made-up=\"deepseek\"></svg>",
+    "p380-antigravity": "<svg viewBox=\"0 0 16 16\" data-made-up=\"antigravity\"></svg>",
+    "p380-muse": "<svg viewBox=\"0 0 16 16\" data-made-up=\"muse\"></svg>",
+    "p380-qwen": "<svg viewBox=\"0 0 16 16\" data-made-up=\"qwen\"></svg>",
+    "p380-pi": "<svg viewBox=\"0 0 16 16\" data-made-up=\"pi\"></svg>",
+    "p380-omp": "<svg viewBox=\"0 0 16 16\" data-made-up=\"omp\"></svg>",
+    "p380-grok": "<svg viewBox=\"0 0 16 16\" data-made-up=\"grok\"></svg>",
+    "p380-opencode": "<svg viewBox=\"0 0 16 16\" data-made-up=\"opencode\"></svg>",
+    "p380-codex-two": null,
+    "p380-gemini-two": null
+   },
+   "doorAgents": {
+    "p378-rec": "claude",
+    "p378-std": "claude",
+    "p380-antigravity": "antigravity",
+    "p380-codex": "codex",
+    "p380-cursor": "cursor",
+    "p380-deepseek": "deepseek",
+    "p380-droid": "droid",
+    "p380-gemini": "gemini",
+    "p380-grok": "grok",
+    "p380-muse": "muse",
+    "p380-omp": "omp",
+    "p380-opencode": "opencode",
+    "p380-pi": "pi",
+    "p380-qwen": "qwen"
+   },
+   "settings": {
+    "row": true,
+    "mark": false
+   }
+  },
+  "RD": {
+   "screens": {
+    "rec": {
+     "joiner": [
+      "p378 line 0160 漢字 かな end",
+      "key recorder paste p378rec"
+     ],
+     "owner": [
+      "p378 line 0160 漢字 かな end",
+      "key recorder paste p378rec",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "idle": {
+     "joiner": [
+      "╭───╮",
+      "❯ "
+     ],
+     "owner": [
+      "╭───╮",
+      "❯"
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "ask": {
+     "joiner": [
+      "⏺ Bash(ls p378)",
+      "❯ 1. Yes"
+     ],
+     "owner": [
+      "⏺ Bash(ls p378)",
+      "❯ 1. Yes"
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "alt": {
+     "joiner": [
+      "❯"
+     ],
+     "owner": [
+      "❯"
+     ],
+     "alternate": true,
+     "via": "capture-pane"
+    }
+   },
+   "colours": {
+    "owner": true,
+    "joiner": true
+   },
+   "scroll": {
+    "up": 40,
+    "rows": 40,
+    "at": 10,
+    "history": 200,
+    "via": "capture-pane"
+   },
+   "world": {
+    "p378-std": {
+     "agent": "claude",
+     "folder": "p1"
+    },
+    "p378-rec": {
+     "agent": "claude",
+     "folder": "p1"
+    },
+    "p378-shell": {
+     "agent": "shell",
+     "folder": "p1"
+    },
+    "p378-two": {
+     "agent": "claude",
+     "folder": "p2"
+    },
+    "p380-cursor": {
+     "agent": "cursor",
+     "folder": "p1"
+    },
+    "p380-codex": {
+     "agent": "codex",
+     "folder": "p1"
+    },
+    "p380-gemini": {
+     "agent": "gemini",
+     "folder": "p1"
+    },
+    "p380-droid": {
+     "agent": "droid",
+     "folder": "p1"
+    },
+    "p380-deepseek": {
+     "agent": "deepseek",
+     "folder": "p1"
+    },
+    "p380-antigravity": {
+     "agent": "antigravity",
+     "folder": "p1"
+    },
+    "p380-muse": {
+     "agent": "muse",
+     "folder": "p1"
+    },
+    "p380-qwen": {
+     "agent": "qwen",
+     "folder": "p1"
+    },
+    "p380-pi": {
+     "agent": "pi",
+     "folder": "p1"
+    },
+    "p380-omp": {
+     "agent": "omp",
+     "folder": "p1"
+    },
+    "p380-grok": {
+     "agent": "grok",
+     "folder": "p1"
+    },
+    "p380-opencode": {
+     "agent": "opencode",
+     "folder": "p1"
+    },
+    "p380-codex-two": {
+     "agent": "codex",
+     "folder": "p2"
+    },
+    "p380-gemini-two": {
+     "agent": "gemini",
+     "folder": "p2"
+    }
+   },
+   "launchable": [
+    "claude",
+    "cursor",
+    "codex",
+    "gemini",
+    "droid",
+    "deepseek",
+    "antigravity",
+    "muse",
+    "qwen",
+    "pi",
+    "omp",
+    "grok",
+    "opencode"
+   ],
+   "agentScreens": {
+    "p380-antigravity": {
+     "joiner": [
+      "p380 agent antigravity in p1",
+      "key recorder paste p380antigravity"
+     ],
+     "owner": [
+      "p380 agent antigravity in p1",
+      "key recorder paste p380antigravity",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "p380-codex": {
+     "joiner": [
+      "p380 agent codex in p1",
+      "key recorder paste p380codex"
+     ],
+     "owner": [
+      "p380 agent codex in p1",
+      "key recorder paste p380codex",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "p380-cursor": {
+     "joiner": [
+      "p380 agent cursor in p1",
+      "key recorder paste p380cursor"
+     ],
+     "owner": [
+      "p380 agent cursor in p1",
+      "key recorder paste p380cursor",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "p380-deepseek": {
+     "joiner": [
+      "p380 agent deepseek in p1",
+      "key recorder paste p380deepseek"
+     ],
+     "owner": [
+      "p380 agent deepseek in p1",
+      "key recorder paste p380deepseek",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "p380-droid": {
+     "joiner": [
+      "p380 agent droid in p1",
+      "key recorder paste p380droid"
+     ],
+     "owner": [
+      "p380 agent droid in p1",
+      "key recorder paste p380droid",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "p380-gemini": {
+     "joiner": [
+      "p380 agent gemini in p1",
+      "key recorder paste p380gemini"
+     ],
+     "owner": [
+      "p380 agent gemini in p1",
+      "key recorder paste p380gemini",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "p380-grok": {
+     "joiner": [
+      "p380 agent grok in p1",
+      "key recorder paste p380grok"
+     ],
+     "owner": [
+      "p380 agent grok in p1",
+      "key recorder paste p380grok",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "p380-muse": {
+     "joiner": [
+      "p380 agent muse in p1",
+      "key recorder paste p380muse"
+     ],
+     "owner": [
+      "p380 agent muse in p1",
+      "key recorder paste p380muse",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "p380-omp": {
+     "joiner": [
+      "p380 agent omp in p1",
+      "key recorder paste p380omp"
+     ],
+     "owner": [
+      "p380 agent omp in p1",
+      "key recorder paste p380omp",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "p380-opencode": {
+     "joiner": [
+      "p380 agent opencode in p1",
+      "key recorder paste p380opencode"
+     ],
+     "owner": [
+      "p380 agent opencode in p1",
+      "key recorder paste p380opencode",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "p380-pi": {
+     "joiner": [
+      "p380 agent pi in p1",
+      "key recorder paste p380pi"
+     ],
+     "owner": [
+      "p380 agent pi in p1",
+      "key recorder paste p380pi",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    },
+    "p380-qwen": {
+     "joiner": [
+      "p380 agent qwen in p1",
+      "key recorder paste p380qwen"
+     ],
+     "owner": [
+      "p380 agent qwen in p1",
+      "key recorder paste p380qwen",
+      ""
+     ],
+     "alternate": false,
+     "via": "capture-pane"
+    }
+   }
+  },
+  "LV": {
+   "raise": {
+    "linesReadWrite": true,
+    "allowed": true,
+    "confirmState": "confirmed"
+   },
+   "strip": "Read and write.",
+   "keys": {
+    "landed": true,
+    "writes": [
+     "done"
+    ],
+    "at": 1800000000000
+   },
+   "paste": {
+    "bracketed": true
+   },
+   "say": {
+    "offered": true,
+    "submits": 1,
+    "text": true,
+    "inputDrawn": true
+   },
+   "choose": {
+    "offered": true,
+    "commits": 1,
+    "chooseCalls": 1,
+    "keysCalls": 0
+   },
+   "header": {
+    "matches": true,
+    "words": 3
+   },
+   "outside": [
+    {
+     "kind": "shell",
+     "verb": "choose",
+     "same": true
+    },
+    {
+     "kind": "shell",
+     "verb": "say",
+     "same": true
+    },
+    {
+     "kind": "shell",
+     "verb": "keys",
+     "same": true
+    },
+    {
+     "kind": "shell",
+     "verb": "paste",
+     "same": true
+    },
+    {
+     "kind": "two",
+     "verb": "choose",
+     "same": true
+    },
+    {
+     "kind": "two",
+     "verb": "say",
+     "same": true
+    },
+    {
+     "kind": "two",
+     "verb": "keys",
+     "same": true
+    },
+    {
+     "kind": "two",
+     "verb": "paste",
+     "same": true
+    },
+    {
+     "kind": "codex2",
+     "verb": "choose",
+     "same": true
+    },
+    {
+     "kind": "codex2",
+     "verb": "say",
+     "same": true
+    },
+    {
+     "kind": "codex2",
+     "verb": "keys",
+     "same": true
+    },
+    {
+     "kind": "codex2",
+     "verb": "paste",
+     "same": true
+    },
+    {
+     "kind": "gemini2",
+     "verb": "choose",
+     "same": true
+    },
+    {
+     "kind": "gemini2",
+     "verb": "say",
+     "same": true
+    },
+    {
+     "kind": "gemini2",
+     "verb": "keys",
+     "same": true
+    },
+    {
+     "kind": "gemini2",
+     "verb": "paste",
+     "same": true
+    },
+    {
+     "kind": "nobody",
+     "verb": "choose",
+     "same": true
+    },
+    {
+     "kind": "nobody",
+     "verb": "say",
+     "same": true
+    },
+    {
+     "kind": "nobody",
+     "verb": "keys",
+     "same": true
+    },
+    {
+     "kind": "nobody",
+     "verb": "paste",
+     "same": true
+    }
+   ],
+   "outsideBytes": 0,
+   "shellPane": true,
+   "launchable": [
+    "claude",
+    "cursor",
+    "codex",
+    "gemini",
+    "droid",
+    "deepseek",
+    "antigravity",
+    "muse",
+    "qwen",
+    "pi",
+    "omp",
+    "grok",
+    "opencode"
+   ],
+   "matrix": {
+    "claude": {
+     "session": "p378-rec",
+     "keyOwn": true,
+     "pasteOwn": true,
+     "opened": true,
+     "keyElsewhere": [],
+     "pasteElsewhere": []
+    },
+    "cursor": {
+     "session": "p380-cursor",
+     "keyOwn": true,
+     "pasteOwn": true,
+     "opened": true,
+     "keyElsewhere": [],
+     "pasteElsewhere": []
+    },
+    "codex": {
+     "session": "p380-codex",
+     "keyOwn": true,
+     "pasteOwn": true,
+     "opened": true,
+     "keyElsewhere": [],
+     "pasteElsewhere": []
+    },
+    "gemini": {
+     "session": "p380-gemini",
+     "keyOwn": true,
+     "pasteOwn": true,
+     "opened": true,
+     "keyElsewhere": [],
+     "pasteElsewhere": []
+    },
+    "droid": {
+     "session": "p380-droid",
+     "keyOwn": true,
+     "pasteOwn": true,
+     "opened": true,
+     "keyElsewhere": [],
+     "pasteElsewhere": []
+    },
+    "deepseek": {
+     "session": "p380-deepseek",
+     "keyOwn": true,
+     "pasteOwn": true,
+     "opened": true,
+     "keyElsewhere": [],
+     "pasteElsewhere": []
+    },
+    "antigravity": {
+     "session": "p380-antigravity",
+     "keyOwn": true,
+     "pasteOwn": true,
+     "opened": true,
+     "keyElsewhere": [],
+     "pasteElsewhere": []
+    },
+    "muse": {
+     "session": "p380-muse",
+     "keyOwn": true,
+     "pasteOwn": true,
+     "opened": true,
+     "keyElsewhere": [],
+     "pasteElsewhere": []
+    },
+    "qwen": {
+     "session": "p380-qwen",
+     "keyOwn": true,
+     "pasteOwn": true,
+     "opened": true,
+     "keyElsewhere": [],
+     "pasteElsewhere": []
+    },
+    "pi": {
+     "session": "p380-pi",
+     "keyOwn": true,
+     "pasteOwn": true,
+     "opened": true,
+     "keyElsewhere": [],
+     "pasteElsewhere": []
+    },
+    "omp": {
+     "session": "p380-omp",
+     "keyOwn": true,
+     "pasteOwn": true,
+     "opened": true,
+     "keyElsewhere": [],
+     "pasteElsewhere": []
+    },
+    "grok": {
+     "session": "p380-grok",
+     "keyOwn": true,
+     "pasteOwn": true,
+     "opened": true,
+     "keyElsewhere": [],
+     "pasteElsewhere": []
+    },
+    "opencode": {
+     "session": "p380-opencode",
+     "keyOwn": true,
+     "pasteOwn": true,
+     "opened": true,
+     "keyElsewhere": [],
+     "pasteElsewhere": []
+    }
+   },
+   "offers": {
+    "codex": {
+     "canSay": true,
+     "pressable": []
+    },
+    "gemini": {
+     "canSay": false,
+     "pressable": []
+    }
+   },
+   "gemini": {
+    "focused": true,
+    "sayInput": false,
+    "digit": {
+     "landed": true,
+     "chooseCalls": 0,
+     "keysCalls": 1
+    }
+   }
+  },
+  "DG": {
+   "head": {
+    "joined": "allowed",
+    "read": 200,
+    "agents": [
+     "claude",
+     "claude",
+     "antigravity",
+     "codex",
+     "cursor",
+     "deepseek",
+     "droid",
+     "gemini",
+     "grok",
+     "muse",
+     "omp",
+     "opencode",
+     "pi",
+     "qwen"
+    ],
+    "names": [
+     "p378-rec",
+     "p378-std",
+     "p380-antigravity",
+     "p380-codex",
+     "p380-cursor",
+     "p380-deepseek",
+     "p380-droid",
+     "p380-gemini",
+     "p380-grok",
+     "p380-muse",
+     "p380-omp",
+     "p380-opencode",
+     "p380-pi",
+     "p380-qwen"
+    ],
+    "everyMac": true,
+    "everyLink": true
+   },
+   "before": {
+    "confirmState": "changed",
+    "listened": false,
+    "phoneRead": 0
+   },
+   "allowed": true,
+   "after": {
+    "confirmState": "confirmed",
+    "state": "listening",
+    "phoneRead": 200
+   },
+   "refused": {
+    "status": 0,
+    "reached": true,
+    "error": "the door closed the connection"
+   },
+   "parentReads": {
+    "read": true,
+    "everyMac": false,
+    "everyLink": false,
+    "joiner0": true,
+    "linesNameEvery": false
+   },
+   "joiner0Names": [
+    "p378-rec",
+    "p378-std"
+   ]
+  }
+ }
 }

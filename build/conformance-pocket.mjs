@@ -481,6 +481,32 @@
  * src/main/skills/commands.ts, which must still match. No phone byte, route,
  * level or frozen set moves. Two hundred and thirty-seven rules in all.
  *
+ * PHASE 380.1 LETS A SESSIONS SHARE REACH THE FOLDER'S SHELL SESSIONS TOO
+ * (build/p3801/SPEC.md §8.1, D1 to D16), his words of 2026-12-07 ("we might as
+ * well also share shells like the phone why not?"). 0.122.0 shipped '*' as
+ * every compiled agent and NO shell, so '*' keeps that meaning; a THIRD
+ * literal, '*+shell' (POCKET_EVERY_AGENT_AND_SHELL), written only by a
+ * Sessions link made after this phase, reaches those agents AND a shell
+ * session in the project folder on this Mac. Orchestrator stays Claude Code's;
+ * an id only agents.json names stays out. Moved on purpose, each naming the
+ * phase: DS2 (the third literal declared once, ONE membership test
+ * isPocketDeviceAgent, sessionInScope's ONE agentInScope( and agentInScope's
+ * ONE includes(, D8's matrix under '*+shell'), DS4 and SP1 (the third literal
+ * hashed in the same slot and drawn "agent and shell"), SP2 (its join
+ * accepted, EIGHTEEN widenings refused), SP10 (shape (c), the shells taken
+ * away, a subtraction, never the reverse), PR6 (a press keeps it), PR7 (the
+ * draft writes it), EA1 (both literals spelled once, invites.ts naming '*' no
+ * more), EA2 (any agent but Claude Code refused beside a peer route), EA3 (the
+ * '*' arm names no shell; SHELL_SESSION_AGENT once, unexported, on the
+ * '*+shell' arm alone), EA4 (shellsTakenFrom the one narrowing) and EA6
+ * (shells beside everyAgent on a '*+shell' row alone). Three rules joined: SL1
+ * the subtraction's direction, SL2 the upgrade holds (the parent's four hashes
+ * and lines rebuilt from the committed recorder's seeds and read from its
+ * fixture) and SL3 the words in one place. Every clause moved or added has its
+ * OWN SELF-TEST (`p3801SelfTest`), red on its rule beside a control that
+ * stays green. No phone byte, route, level or frozen set moves. Two hundred and
+ * forty rules in all.
+ *
  * HOW IT READS. The source, parsed with the TypeScript compiler's own parser,
  * so a comment, a string and a call are each read as what they are. A rule
  * that could be satisfied by a word in a comment is not a rule, and three of
@@ -496,14 +522,14 @@
  * exist. So a missing module FAILS the rule that needed it, by name, and says
  * which module and which builder owns it.
  *
- *   node build/conformance-pocket.mjs            the gate, Phase 348's, 349's, 350's, 377's, 378's, 379's, 378.2's and 380's self-tests included
+ *   node build/conformance-pocket.mjs            the gate, Phase 348's, 349's, 350's, 377's, 378's, 379's, 378.2's, 380's and 380.1's self-tests included
  *   node build/conformance-pocket.mjs --list     the rules, and nothing run
  *   P313_NO_SELF_TEST=1 node build/conformance-pocket.mjs   the gate without
- *       Phase 348's, 349's, 350's, 377's, 378's, 379's, 378.2's and 380's self-tests
+ *       Phase 348's, 349's, 350's, 377's, 378's, 379's, 378.2's, 380's and 380.1's self-tests
  *       (ablation:p313's clone sets it, and the run says so)
  */
 
-import { createHash, generateKeyPairSync } from 'node:crypto';
+import { createECDH, createHash, createPrivateKey, createPublicKey, generateKeyPairSync } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -770,17 +796,17 @@ const RULES = [
   ['RN10', 'build/p349/SPEC.md §4.2 steps 5 and 6, §4.3 step 7, D14', 'THE OFFERS AND THE FAR LOG: rename: true is set exactly twice, by rowOf and the Sessions row composer, each as ...(facts.renameOffer?.(session) === true ? { rename: true } : {}); renames: true once, in the Sessions answer, right before start and never inside pocketStartOf; PocketFacts.renameOffer and .renames are optional; capabilities.ts asks pocketHost?.renameAllowed() === true before pocketWrites.renameOffer(; PocketHost.renameAllowed is return this.routeServed(\'rename\') alone; facts.ts passes both through; and remoteRename’s two warnings read a caught error as gmuxErrorPayloadOf(err)?.code and nothing else, no .message and no name'],
   // PHASE 377 (build/p377/SPEC.md §7.2): a paired device has its own limits.
   ['DS1', 'build/p377/SPEC.md D7; build/p378/SPEC.md D2, D16', 'THE LEVELS: POCKET_LEVEL_ROUTES is declared once under src/, in src/main/pocket/device-scope.ts, an Object.freeze of exactly the two keys read and read-write, each an Object.freeze of an array literal of string literals equal to D7’s lists in order (read: blocked, session, turns, sessions, screen, scrollback; read-write: those six then choose, say, keys, paste); no other production file keys a list of routes by a level’s word (since Phase 378 the word itself travels) or declares a route list of a level’s shape; servedForDevice is declared once and, DRIVEN, answers the door’s set itself for no scope and otherwise, since Phase 378, that set ∩ the level’s list ∩ the scope’s stored copy, in the door’s order, frozen, never wider'],
-  ['DS2', 'build/p377/SPEC.md D1, D2; build/p378/SPEC.md D2; build/p380/SPEC.md D1, D2, D5', 'BY === AND NOTHING ELSE: POCKET_DEVICE_AGENT is the literal \'claude\'; pocketDeviceScopeOf compares the agent it read with === or !== to POCKET_DEVICE_AGENT once and does nothing else with it; sessionInScope reads exactly machine, machineGone, agent and projectPath of the session and projectInScope exactly path and machineId, by === and undefined, calling nothing (no normalize, toLowerCase, realpath or resolve); and DRIVEN: since Phase 378 the five-key scope (agent, invite, level, project, routes) at both levels accepted and 377’s three keys, a sixth key, seventeen routes, a repeated route, a route not of lowercase letters and an invite not 32 lowercase hex refused; \'claude \', \'Claude\', \'claudex\' and \'codex\' refused, and a shell, a Codex session, another folder, another machine, a gone machine, a trailing slash, another case and a decomposed spelling each outside the scope. Since Phase 380 (D1, D2, D5): POCKET_EVERY_AGENT is the literal \'*\', declared once under src/, in device-scope.ts; the agent read is compared with === or !== to POCKET_DEVICE_AGENT (once) and POCKET_EVERY_AGENT and nothing else, and handed back only as the answer’s agent; sessionInScope calls nothing but ONE LAUNCHABLE_AGENT_IDS.includes(; DRIVEN, \'*\' accepted at both levels and read back as \'*\', any, all, **, padded stars, *claude, [\'*\'], null, true and the key absent refused, and D5’s matrix: every compiled launchable id in the folder on this Mac inside an every-agent scope, a shell, \'*\', an overlay id, the IDE rows, a decomposed or trailing-slash folder, another folder, another machine and a gone machine outside, a Claude Code scope keeping its parent’s answers'],
+  ['DS2', 'build/p377/SPEC.md D1, D2; build/p378/SPEC.md D2; build/p380/SPEC.md D1, D2, D5; build/p3801/SPEC.md D1, D8', 'BY === AND NOTHING ELSE: POCKET_DEVICE_AGENT is the literal \'claude\'; pocketDeviceScopeOf compares the agent it read with === or !== to POCKET_DEVICE_AGENT once and does nothing else with it; sessionInScope reads exactly machine, machineGone, agent and projectPath of the session and projectInScope exactly path and machineId, by === and undefined, calling nothing (no normalize, toLowerCase, realpath or resolve); and DRIVEN: since Phase 378 the five-key scope (agent, invite, level, project, routes) at both levels accepted and 377’s three keys, a sixth key, seventeen routes, a repeated route, a route not of lowercase letters and an invite not 32 lowercase hex refused; \'claude \', \'Claude\', \'claudex\' and \'codex\' refused, and a shell, a Codex session, another folder, another machine, a gone machine, a trailing slash, another case and a decomposed spelling each outside the scope. Since Phase 380 (D1, D2, D5): POCKET_EVERY_AGENT is the literal \'*\', declared once under src/, in device-scope.ts; the agent read is compared with === or !== to POCKET_DEVICE_AGENT (once) and POCKET_EVERY_AGENT and nothing else, and handed back only as the answer’s agent; sessionInScope calls nothing but ONE LAUNCHABLE_AGENT_IDS.includes(; DRIVEN, \'*\' accepted at both levels and read back as \'*\', any, all, **, padded stars, *claude, [\'*\'], null, true and the key absent refused, and D5’s matrix: every compiled launchable id in the folder on this Mac inside an every-agent scope, a shell, \'*\', an overlay id, the IDE rows, a decomposed or trailing-slash folder, another folder, another machine and a gone machine outside, a Claude Code scope keeping its parent’s answers Since Phase 380.1 (D1, D8): a third literal, POCKET_EVERY_AGENT_AND_SHELL, \'*+shell\', declared once under src/, in device-scope.ts; ONE membership test, isPocketDeviceAgent, declared there, one return of three === of its parameter, one to each literal, and nothing else; the agent read is handed to isPocketDeviceAgent( once, compared with POCKET_DEVICE_AGENT once (the peer rule) and with nothing else, and handed back; sessionInScope calls nothing but ONE agentInScope(<session>.agent, <scope>.agent), and agentInScope, declared once there, ONE LAUNCHABLE_AGENT_IDS.includes(<agent>) and nothing else, by === alone; DRIVEN, \'*+shell\' accepted at both levels and read back as \'*+shell\', \'*+SHELL\', padded, reordered, \'*shell\', \'+shell\', \'shell\', \'*+shells\', a NUL, an array and a 64 KB string refused, and D8\'s matrix: under \'*+shell\' every compiled launchable id and exactly \'shell\' in the folder on this Mac inside, a \'SHELL\', a session whose agent is \'*\' or \'*+shell\', the overlay and IDE rows and a shell in another folder, a trailing-slash or decomposed folder, on another machine or a gone machine outside, \'*\' and \'claude\' keeping 0.122.0\'s answers'],
   ['DS3', 'build/p377/SPEC.md D3, D4, D16; build/p378/SPEC.md D7, D9, D11, D16', 'THE STORE: phoneRowOf refuses a row with its own scope key FIRST, before any field of it is read; scopedPhones is named under src/ only in pairing.ts, inside what readPocketStore and writePocketStore reach (a type member aside); the reader hands that key’s rows to scopedPhoneRowOf and never to phoneRowOf or a spread; outside __tests__ no object literal under the domain, or naming PocketPhoneFields, holds a property named scope but scopedPhoneRowOf’s and, since Phase 378, the two composers that write one, joinedDeviceOf (the join’s device) and devicesWithScope (a level a person moves), each still declared; and DRIVEN over a seal that keeps the text and seals nothing: a store of phones alone seals JSON.stringify(store) byte for byte, a held device is sealed under scopedPhones, straight after phones, and never under phones, and since Phase 378 the invites and joins keys are written only when they hold a row'],
-  ['DS4', 'build/p377/SPEC.md D5, D6, §5; build/p378/SPEC.md D2, D4; build/p380/SPEC.md D3', 'THE HASH AND THE LINES: NORMALIZE.phones holds ONE conditional on <row>.scope === undefined (or its negation), a row with no scope the parent’s 7-tuple and a held row that tuple with exactly [scope.project, scope.level, scope.agent, scope.routes, scope.invite] appended (five since Phase 378), and reads .scope nowhere else; POCKET_EXECUTION_HASH_ALGORITHM is \'sha256-pocket-exec-v3\'; describePocketDoor’s phone loop opens with if (<row>.scope !== undefined) { lines.push(<the one line composer>(…)); continue; } and draws a row with no scope by the parent’s statements exactly; and DRIVEN: §2.1’s fixture fields hash to ad177978… and with no phone to 82727952…, draw the parent’s nine lines, a held twin hashes apart from the phone and from its other level, and draws §5’s one line for each level. Since Phase 380 (D3): an every-agent twin hashes apart from its Claude Code twin and from its other level, and draws \'to read [and write to] the agent sessions in <folder>\''],
+  ['DS4', 'build/p377/SPEC.md D5, D6, §5; build/p378/SPEC.md D2, D4; build/p380/SPEC.md D3; build/p3801/SPEC.md D3', 'THE HASH AND THE LINES: NORMALIZE.phones holds ONE conditional on <row>.scope === undefined (or its negation), a row with no scope the parent’s 7-tuple and a held row that tuple with exactly [scope.project, scope.level, scope.agent, scope.routes, scope.invite] appended (five since Phase 378), and reads .scope nowhere else; POCKET_EXECUTION_HASH_ALGORITHM is \'sha256-pocket-exec-v3\'; describePocketDoor’s phone loop opens with if (<row>.scope !== undefined) { lines.push(<the one line composer>(…)); continue; } and draws a row with no scope by the parent’s statements exactly; and DRIVEN: §2.1’s fixture fields hash to ad177978… and with no phone to 82727952…, draw the parent’s nine lines, a held twin hashes apart from the phone and from its other level, and draws §5’s one line for each level. Since Phase 380 (D3): an every-agent twin hashes apart from its Claude Code twin and from its other level, and draws \'to read [and write to] the agent sessions in <folder>\' Since Phase 380.1 (D3): an agent-and-shell twin hashes apart from its every-agent and Claude Code twins and from its other level, and draws \'to read [and write to] the agent and shell sessions in <folder>\'; ad177978… and the nine lines unchanged'],
   ['DS5', 'build/p377/SPEC.md D8, D9', 'SERVER.TS ASKS THE DEVICE: PocketHandlerDeps.deviceServes is required; deps.deviceServes( is asked exactly twice, as the statement right after const verifiedPhone and in refusal 7 as the statement right after !deps.routeServed(route.id), each if (!deps.deviceServes(verifiedPhone, route.id)) return refuse(\'route\'), with nothing awaited between the second and the answer’s return; and deps.answer( is handed verifiedPhone as its fourth and last argument'],
   ['DS6', 'build/p377/SPEC.md D8, D9, D11', 'EACH READ ANSWERED FOR ITS DEVICE: ipc.ts’s answer: arrow takes four parameters and hands the fourth LAST to each of its six routes.<id>( calls; routes is declared once, as createDeviceRoutes(, and ipc.ts calls no createPocketRoutes( itself; deviceOf, deviceRoutes, deviceServes and writeDevice are declared once each, deviceRoutes reading servedForDevice(this.servedRoutes(), …), deviceServes this.deviceRoutes( and writeDevice the row by this.deviceOf(, answering NO_WRITE_DEVICE, phoneWriteDevice( or scopedPocketWrites( and handing the host’s writes on through nothing else; createPocketHandler( is handed deviceServes and createPocketWriteHandler( device, each an arrow delegating to them; createDeviceRoutes calls createPocketRoutes( exactly twice, once at its top level over deps.facts and once over scopedPocketFacts(; and DRIVEN over a recording createPocketRoutes: the phone’s set made once, and every one of the six reads answering null for no id and an id no longer stored, through the phone’s set for a phone and through a set made per call for a held device'],
   ['DS7', 'build/p377/SPEC.md D10, D13, D15', 'A HELD DEVICE’S FACTS, MEMBER BY MEMBER: scopedPocketFacts builds ONE object literal naming exactly PocketFacts’s members, no spread; sessions and projects are arrows reading facts.sessions() and facts.projects() fresh on every call through sessionInScope( and projectInScope(; endOffer, replyOffer, start, removeConfirmOf, pasteAllowed, renameOffer and renames each stand behind served.includes( of their own route(s); every other member is facts.<that member> passed through and altered by nothing; and DRIVEN: only the scope’s sessions, read fresh, only the scope’s folder on this Mac, no offer a level does not serve, the reply and the paste offered at read-write'],
   ['DS8', 'build/p377/SPEC.md D8, D10, D11, D12, D15', 'THE WRITES: PocketWriteDeps has no writes and a REQUIRED device; the write path’s first statement is const device = deps.device(verifiedPhone); const seen = device.sees(session) once, before the in-flight check; the session’s claim, its .has(, .add( and .delete(, each under seen; device.serves( after deps.routeServed( in both stills and both last checks; device-writes.ts’s POCKET_NO_SESSION is \'\', scopedPocketWrites names it, hands seven sessionId fields and holds no string but its start’s answer, and its start reaches no .start of the writes; and DRIVEN over a recording writes: each verb handed the session it sees and \'\' for one it does not, sees asked once at entry, every other field copied as it came, every still wrapped to turn false once the session leaves the scope, and start failed reaching nothing'],
   ['DS9', 'build/p377/SPEC.md D14, D20', 'NO PUSH TO A HELD DEVICE, AND NOTHING OUTSIDE THE DOMAIN NAMES IT: pushDestinations’ loop’s first statement is if (<row>.scope !== undefined) continue;, and no production file outside src/main/pocket/ names device-scope, device-routes or device-writes'],
   // PHASE 378 (build/p378/SPEC.md §8.2): a Mac joins a shared project by a link.
-  ['SP1', 'build/p378/SPEC.md D3, D4; rows A1, A2; build/p380/SPEC.md D3', 'THE INVITE IN THE HASH, AND NEVER ITS SECRET: NORMALIZE has an invites member that names no secret; canonicalPocketText emits the invites row only when the list holds one, so a door with no invite hashes byte for byte as at aef94984; and DRIVEN: 377’s fixture fields with invites: [] hash to ad177978… and their text holds no invites row, an open invite moves the hash and its row is exactly D4’s [invite-v1, id, project, name, level, routes, agent, end], sorted by id, so two invites hash alike in either order, the secret is in no canonical text and no line, and describePocketDoor draws D3’s one line per invite after the device lines. Since Phase 380 (D3), DRIVEN: an every-agent invite’s slot holds \'*\' in its agent place, hashes apart from its Claude Code twin, and draws \'read your agent sessions of <name> (<folder>).\''],
-  ['SP2', 'build/p378/SPEC.md D9, D10; rows A12 to A14; build/p380/SPEC.md D4', 'THE JOIN’S ONE WRITER WITH NO PRESS: isPocketFulfilment is declared once, in pairing.ts, and called once, by fulfilPocketDoor; fulfilPocketDoor is called only from invites.ts’s present path; it asks isPocketFulfilment( and re-reads the record, comparing it with pocketExecutionHash(before), before writeConfirmRecords(; the present path writes the record before the store; nothing on /pair’s path from the window check to the store write awaits (server.ts’s pair arm, the host’s present and every function of invites.ts it reaches are synchronous); and DRIVEN: the honest join accepted and each of D9’s twelve widenings refused. Since Phase 380 (D4): an every-agent invite’s honest join accepted too, and D9’s widenings are FIFTEEN, (13) an every-agent device over a Claude Code invite, (14) a Claude Code device over an every-agent invite, (15) an every-agent invite beside the four peer routes'],
+  ['SP1', 'build/p378/SPEC.md D3, D4; rows A1, A2; build/p380/SPEC.md D3; build/p3801/SPEC.md D3', 'THE INVITE IN THE HASH, AND NEVER ITS SECRET: NORMALIZE has an invites member that names no secret; canonicalPocketText emits the invites row only when the list holds one, so a door with no invite hashes byte for byte as at aef94984; and DRIVEN: 377’s fixture fields with invites: [] hash to ad177978… and their text holds no invites row, an open invite moves the hash and its row is exactly D4’s [invite-v1, id, project, name, level, routes, agent, end], sorted by id, so two invites hash alike in either order, the secret is in no canonical text and no line, and describePocketDoor draws D3’s one line per invite after the device lines. Since Phase 380 (D3), DRIVEN: an every-agent invite’s slot holds \'*\' in its agent place, hashes apart from its Claude Code twin, and draws \'read your agent sessions of <name> (<folder>).\' Since Phase 380.1 (D3), DRIVEN: an agent-and-shell invite\'s slot holds \'*+shell\' in the same agent place, hashes apart from its every-agent and Claude Code twins, and draws \'read agent and shell sessions of <name> (<folder>).\'; a door with none still ad177978…'],
+  ['SP2', 'build/p378/SPEC.md D9, D10; rows A12 to A14; build/p380/SPEC.md D4; build/p3801/SPEC.md D4', 'THE JOIN’S ONE WRITER WITH NO PRESS: isPocketFulfilment is declared once, in pairing.ts, and called once, by fulfilPocketDoor; fulfilPocketDoor is called only from invites.ts’s present path; it asks isPocketFulfilment( and re-reads the record, comparing it with pocketExecutionHash(before), before writeConfirmRecords(; the present path writes the record before the store; nothing on /pair’s path from the window check to the store write awaits (server.ts’s pair arm, the host’s present and every function of invites.ts it reaches are synchronous); and DRIVEN: the honest join accepted and each of D9’s twelve widenings refused. Since Phase 380 (D4): an every-agent invite’s honest join accepted too, and D9’s widenings are FIFTEEN, (13) an every-agent device over a Claude Code invite, (14) a Claude Code device over an every-agent invite, (15) an every-agent invite beside the four peer routes Since Phase 380.1 (D4): the honest join of each of the three literals accepted, and the widenings are EIGHTEEN, (16) an agent-and-shell device over an every-agent invite (a 0.122.0 link replayed as the new value), (17) an every-agent device over an agent-and-shell invite, (18) an agent-and-shell invite beside the four peer routes, the drive\'s count read'],
   ['SP3', 'build/p378/SPEC.md D7, D20, D46; research 148 §3.4', 'THE SECRET STAYS SEALED: in invites.ts a .secret is read only by the seal, the challenge, the link composer and the store writer; no log call under src/main/pocket/ or src/main/sharing/ names secret, ps, link, url or text; and in the sharing contract sharing:confirmShare’s answer is the one answer whose type carries a link, and no type the renderer is answered holds ps, dk, dx, fp or secret'],
   ['SP4', 'build/p378/SPEC.md D7, D29; row A16', 'FOUR HKDF INFOS, NEVER CROSSED: tortie-pocket-pair-v1, tortie-pocket-challenge-v1, tortie-share-pair-v1 and tortie-share-challenge-v1 are four distinct string literals, each written once, in door-crypto.ts, and nowhere else under src/; the phone’s pairing window in pairing.ts names neither share info, and invites.ts and src/main/sharing/ name neither phone info'],
   ['SP5', 'build/p378/SPEC.md D12, D13; rows H2, L3', 'THE DOOR’S TIMER RE-ARMS, AND THE DOOR HOLDS ITS OWN DEADLINE: armWindowTimer is gone; armDoorTimer is declared once and its timer’s callback reaches this.armDoorTimer( with no return before it, so it never ends un-armed while a window, an invite or a re-serve is alive (the parent’s early return at ipc.ts:2260); every object literal in the domain that posts windowOpen with a value other than false posts windowUntil beside it; and the door process refuses a certificate-less handshake once Date.now() reaches windowUntil, whatever windowOpen last said'],
@@ -788,15 +814,15 @@ const RULES = [
   ['SP7', 'build/p378/SPEC.md D12; research 148 §5; rows L1, L2', 'ONE REQUEST A CERTIFICATE-LESS SOCKET, AND ITS BODY CUT AT THE CAP: in door/listener.ts a request on a socket whose state.channel === null is answered with Connection: close and the socket is destroyed once the answer is out; readCapped( is handed state.channel === null as its cut, exactly, and cuts only under it, so a paired phone’s over-cap body is drained and refused as today'],
   ['SP8', 'build/p378/SPEC.md D6, D10; row A17', 'ALLOW COUNTS THE INVITES: PocketPairing.allow()’s DOOR_PINS_MAX refusal counts the phones and the open invites together, so a 64th row allowed after a Share never leaves the join refused (case B1)'],
   ['SP9', 'build/p378/SPEC.md D31; rows H7, P1; build/p380/SPEC.md D11', 'THE LEVEL ON THE SCOPED PATH ONLY: device-routes.ts names level only after the phone’s path has returned, read from the device’s own stored scope; and DRIVEN over a recording createPocketRoutes: a phone’s sessions answer is the phone composer’s own object with no level, and a held device’s carries its scope’s level as its last key. Since Phase 380 (D11): each row’s agent rides the scoped path alone too, composed only after the statement that hands a phone’s answer back and from ONE facts.sessions() read; DRIVEN, a phone’s answer is the composer’s own object with no agent on any row, and a held device’s rows each carry their session’s registry id as the row’s LAST key, the answer’s last key still level'],
-  ['SP10', 'build/p378/SPEC.md D15; rows A9, A11; build/p380/SPEC.md D6', 'EVERY SUBTRACTION BY THE HASHED TEXT: every return of isPocketSubtraction that can answer true compares canonicalPocketText( with canonicalPocketText(; and DRIVEN: one phone gone, alerts off, one invite gone and one held device lowered from read-write to read with its routes narrowed to the read list are subtractions, and a raise, an invite added, a device added and a lowering that keeps its routes are not. Since Phase 380 (D6), DRIVEN: an every-agent device lowered to read is a subtraction; an every-agent device narrowed to Claude Code, a Claude Code device widened to every agent, and a lowering that also changes the agent are not'],
+  ['SP10', 'build/p378/SPEC.md D15; rows A9, A11; build/p380/SPEC.md D6; build/p3801/SPEC.md D5', 'EVERY SUBTRACTION BY THE HASHED TEXT: every return of isPocketSubtraction that can answer true compares canonicalPocketText( with canonicalPocketText(; and DRIVEN: one phone gone, alerts off, one invite gone and one held device lowered from read-write to read with its routes narrowed to the read list are subtractions, and a raise, an invite added, a device added and a lowering that keeps its routes are not. Since Phase 380 (D6), DRIVEN: an every-agent device lowered to read is a subtraction; an every-agent device narrowed to Claude Code, a Claude Code device widened to every agent, and a lowering that also changes the agent are not Since Phase 380.1 (D5), DRIVEN: shape (c), one agent-and-shell device\'s shells taken (its agent \'*+shell\' before and \'*\' after, every other field equal), is a subtraction at either level, and its reverse, \'*+shell\' to Claude Code, Claude Code to \'*+shell\', two Macs at once, and (c) with a rename, a lowering or another field moved are not; an agent-and-shell lowering keeping its shells is one'],
   // PHASE 379 (build/p379/SPEC.md §9.2): a Mac that joined as an orchestrator.
   ['PR1', 'build/p379/SPEC.md D11; row R1', 'THE PEER TABLE IS A TABLE OF ITS OWN: POCKET_PEER_ROUTES is exactly hold GET /v1/hold, pull GET /v1/pull, propose POST /v1/propose and answer POST /v1/answer, frozen, each row id, method and path alone, matched by equality (DRIVEN); and no peer id is in POCKET_ROUTES, the contract’s POCKET_ROUTE_IDS, the route ledger, pocketRouteIds(), an allowed set allowedRoutesOf accepts (DRIVEN) or a confirm line describePocketDoor draws over an Orchestrator invite and device (DRIVEN)'],
   ['PR2', 'build/p379/SPEC.md D12; rows R2, R3', 'A PHONE REACHES NO PEER ROUTE: peerRoutesForDevice is declared once, in device-scope.ts; DRIVEN, servedForDevice answers the door’s set itself for no scope and an Orchestrator device what it answers the same Sessions device, peerRoutesForDevice answers none for a phone and a Sessions scope and only ids of the four, ∩ the stored routes, for a scope, and isOrchestratorScope is all four'],
   ['PR3', 'build/p379/SPEC.md D11, D12; rows R6, R7', 'THE PEER HANDLER’S ORDER: createPeerHandler’s handler refuses the quit, then a route main did not post, then a signature that does not hold, then a device whose stored scope does not reach the route, before deps.peer, and after it refusal 7 (the quit, still paired, still posted, still the device’s) with nothing awaited from its first ask to the return; every refusal is { status: 404, body: null }; and DRIVEN over a recording deps: twelve cases each refused before anything later is asked, an answered peer POST marked acted and a read not, and (the fix round, lens B) a POST the port answered leaving BEFORE refusal 7, so a take decided while a Remove landed is answered as decided and never 404'],
   ['PR4', 'build/p379/SPEC.md D11; row O1', 'ONE DISPATCH: ipc.ts calls createPocketHandler(, createPocketWriteHandler( and createPeerHandler( once each; this.handler is assigned once, as isDoorPeerRequest(r) ? <the peer handler>(r, d) : <the phone handler>(r, d), each handler named nowhere else; startPocketDoor( is handed handle: this.handler; and DRIVEN, isDoorPeerRequest is true for the four peer routes and false for every phone route'],
   ['PR5', 'build/p379/SPEC.md D10, D11; rows L1 to L4, R8 to R10', 'THE DOOR PROCESS FORWARDS A PEER ROUTE ONLY WHILE ITS SET NAMES IT: listener.ts’s peerServed starts empty and is assigned only from message.peer, the served set is built from the allowed set and it alone, a peer row is signed, never window-only and a write for a POST, its body capped by POCKET_PEER_BODY_CAPS, and the late answer’s cut decided by !route.reads; and DRIVEN through the wire, the caps exactly propose 4,096 and answer 1 MiB, a body one byte over dropped, a POST with a query and a phone route refused, and a start with no peer set forwarding none'],
-  ['PR6', 'build/p379/SPEC.md D12; row R4; build/p380/SPEC.md D6', 'A RAISE AND A LOWERING KEEP THE PEER ROUTES: DRIVEN, raisedScopeOf and loweredScopeOf of an Orchestrator scope store the level’s list ∪ the four and of a Sessions scope exactly what they stored before; isPocketSubtraction’s lowering composes through devicesWithScope(…, loweredScopeOf), and DRIVEN a lowering that kept the peer routes is a subtraction and one that took them is not. Since Phase 380 (D6), DRIVEN: a raise and a lowering keep the agent of an every-agent, a Claude Code and an Orchestrator scope'],
-  ['PR7', 'build/p379/SPEC.md D13; rows R5, P3; build/p380/SPEC.md D3, D4', 'AN ORCHESTRATOR INVITE, AND A DOOR WITH NONE UNCHANGED: the draft’s routes are scopeRoutesFor(\'read\', <flavor>) and, DRIVEN, an Orchestrator invite’s are the read list ∪ the four and a Sessions invite’s the read list as before; the parent’s fixture fields hash to ad177978… and draw the parent’s nine lines; a Sessions invite’s share line is the parent’s and an Orchestrator one’s adds “and use its shared folder”; an Orchestrator invite hashes apart. Since Phase 380 (D3, D4): the draft’s agent is <flavor> === \'orchestrator\' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT, so a Sessions invite is every agent’s and an Orchestrator invite Claude Code\'s; a Claude Code Sessions invite’s line is the parent’s and an every-agent one’s says \'your agent sessions\''],
+  ['PR6', 'build/p379/SPEC.md D12; row R4; build/p380/SPEC.md D6; build/p3801/SPEC.md D6', 'A RAISE AND A LOWERING KEEP THE PEER ROUTES: DRIVEN, raisedScopeOf and loweredScopeOf of an Orchestrator scope store the level’s list ∪ the four and of a Sessions scope exactly what they stored before; isPocketSubtraction’s lowering composes through devicesWithScope(…, loweredScopeOf), and DRIVEN a lowering that kept the peer routes is a subtraction and one that took them is not. Since Phase 380 (D6), DRIVEN: a raise and a lowering keep the agent of an every-agent, a Claude Code and an Orchestrator scope Since Phase 380.1 (D6), DRIVEN: a raise and a lowering keep \'*+shell\''],
+  ['PR7', 'build/p379/SPEC.md D13; rows R5, P3; build/p380/SPEC.md D3, D4; build/p3801/SPEC.md D3, D4', 'AN ORCHESTRATOR INVITE, AND A DOOR WITH NONE UNCHANGED: the draft’s routes are scopeRoutesFor(\'read\', <flavor>) and, DRIVEN, an Orchestrator invite’s are the read list ∪ the four and a Sessions invite’s the read list as before; the parent’s fixture fields hash to ad177978… and draw the parent’s nine lines; a Sessions invite’s share line is the parent’s and an Orchestrator one’s adds “and use its shared folder”; an Orchestrator invite hashes apart. Since Phase 380 (D3, D4): the draft’s agent is <flavor> === \'orchestrator\' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT, so a Sessions invite is every agent’s and an Orchestrator invite Claude Code\'s; a Claude Code Sessions invite’s line is the parent’s and an every-agent one’s says \'your agent sessions\' MOVED BY PHASE 380.1 (D3, D4): the draft\'s agent is <flavor> === \'orchestrator\' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL, so a Sessions invite reaches every agent and the shells and an Orchestrator invite Claude Code alone; an agent-and-shell invite\'s line says \'your agent and shell sessions\', and the Claude Code and every-agent lines are 0.122.0\'s'],
   ['PR8', 'build/p379/SPEC.md D10, D32; row R11', 'THE HOLD IS BOUNDED BELOW THE DOOR’S ANSWER CLOCK: PEER_HOLD_MS and PEER_HOLD_MS + PEER_HOLD_GRACE_MS below ANSWER_TIMEOUT_MS; and DRIVEN, a hold whose port never answers ends within 900 ms of its door beginning to stop, and the closing() the port was handed turns true'],
   ['PR9', 'build/p379/SPEC.md D25', 'THE RELEASE REACHES THE DOOR ONLY AS THE PORT’S ANSWER: no file under src/main/pocket/ names the credentials domain, the builder keys, the keys’ environment or src/main/sharing/keys, nor releaseFor, dropRelease, receiveRelease, builderKeyStore, builderKeyStoreForApp, builderKeysEnvFor, sendKeys or forgetJoinKeys; and PocketPeerPort is exactly hold, pull, propose, answer and deviceRemoved, the four answering Promise<unknown | null>'],
   ['PR10', 'build/p379/SPEC.md D30, D31; row O5', 'THE WAY BACK IS SIGNED HERE AND NOWHERE ELSE: outside pairing.ts and door-crypto.ts, signPrivate is read and signRequest( called only inside PocketHost.signWayback, which signs once with the door identity’s signPrivate under ONE binding salted the REVERSE way, pairingBindingOf(<id>.exchangePrivate, <device>, <device>, <id>.exchangePublic), while the forward binding salts the door first; and DRIVEN over X25519 keys made here, the two directions differ and the reverse one is what the second Mac derives'],
@@ -813,12 +839,16 @@ const RULES = [
   ['RA2', 'build/p3782/SPEC.md D4, D5, D10', 'ONE CONFIRM BLOCK, PHONE’S STEPS: exactly one element under src/renderer carries data-phone-confirm and exactly one string there is confirm-door, both in PhoneSection.tsx; phone/Connection.tsx calls checklistOf( once, cut with .slice(0, 2), drops whats-this in a filter, draws <StepsCard> and <DoorStepPieces>, and names no nameCheck, nameProgress, pairable, beginPairing, allowPhone, confirmLines, confirmHash, confirmFace or routesWaiting; ShareSheet.tsx, SharedProjectsSection.tsx and lazy-modals.tsx name no pocket, confirmDoor, setDoor, recheck, confirmDoorRead, setDoorTo, useDoorReturn, confirmLines, confirmHash, confirmFace or data-phone-confirm, and the first two each draw <Connection> once, frame sheet and settings'],
   ['RA3', 'build/p3782/SPEC.md D9', 'THE WORDS: no string, template text or JSX text in sharing-copy.ts, ShareSheet.tsx, SharedProjectsSection.tsx or phone/Connection.tsx says phone (word-bounded, any case; a module’s name and a className name styles and are not read); NEEDS_DOOR and BTN_OPEN_PHONE are declared nowhere under src/; CONNECTION_SAME is declared once, in sharing-copy.ts, names iPhone once and is read at exactly one place, a JSX site in phone/Connection.tsx; main’s SHARE_NEEDS_DOOR (invites.ts) and NO_DOOR (sharing/ipc.ts) are strings equal to each other with no phone word'],
   // PHASE 380 (build/p380/SPEC.md §8.1): Sessions sharing reaches every agent.
-  ['EA1', 'build/p380/SPEC.md D1, D4', 'THE TWO LITERALS AND THEIR ONE WRITER: no production file under src/ spells \'*\' as an agent value (an agent member, a comparison with an agent, a const named for one, a case of a switch on one) but POCKET_EVERY_AGENT’s own declaration in device-scope.ts; POCKET_EVERY_AGENT is named only in device-scope.ts, pairing.ts, invites.ts and ipc.ts; invites.ts names it once outside its import, inside draftNow, under a test of the flavor; and joinedDeviceOf’s scope agent is exactly <invite>.agent'],
-  ['EA2', 'build/p380/SPEC.md D2, D4', 'NO ORCHESTRATOR EVERY AGENT: pocketDeviceScopeOf, pocketInviteOf and isPocketFulfilment each hold an if (<agent> === POCKET_EVERY_AGENT && <a peer route held>) returning null or false; and DRIVEN, an every-agent scope or invite with the four peer routes or one of them refused, a Claude Code Orchestrator scope and invite and an honest every-agent Sessions scope and invite accepted, each read back as the literal it read, and D4’s row 15 refused by the check itself'],
-  ['EA3', 'build/p380/SPEC.md D5', 'THE REACH: device-scope.ts imports LAUNCHABLE_AGENT_IDS from ../agents/registry and declares none of its own; sessionInScope asks LAUNCHABLE_AGENT_IDS.includes(<session>.agent) once, under a test of <scope>.agent === POCKET_EVERY_AGENT, never compares <session>.agent with <scope>.agent and names no shell; and DRIVEN under an every-agent scope, a session whose agent is \'*\', a shell, an overlay id and an IDE row outside, a Codex session in the folder inside and on another machine outside'],
-  ['EA4', 'build/p380/SPEC.md D6', 'NOTHING MOVES THE AGENT: raisedScopeOf and loweredScopeOf write no agent but <scope>.agent and devicesWithScope none; no object literal in src/main/pocket/ that holds agent, invite and level is composed outside pocketDeviceScopeOf, joinedDeviceOf, raisedScopeOf and loweredScopeOf; and DRIVEN, a raise and a lowering keep \'*\' and \'claude\''],
+  ['EA1', 'build/p380/SPEC.md D1, D4; build/p3801/SPEC.md D1, D4', 'THE LITERALS AND THEIR ONE WRITER: no production file under src/ spells \'*\' or, since Phase 380.1, \'*+shell\' as an agent value (an agent member, a comparison with an agent, a const named for one, a case of a switch on one) but POCKET_EVERY_AGENT\'s and POCKET_EVERY_AGENT_AND_SHELL\'s own declarations in device-scope.ts (the skills CLI\'s \'*\' its one named exception); POCKET_EVERY_AGENT is named only in device-scope.ts, pairing.ts and ipc.ts (invites.ts no more, since no path writes \'*\' after Phase 380.1) and POCKET_EVERY_AGENT_AND_SHELL only in those and invites.ts; invites.ts names the latter once outside its import, inside draftNow, under a test of the flavor; and joinedDeviceOf\'s scope agent is exactly <invite>.agent'],
+  ['EA2', 'build/p380/SPEC.md D2, D4; build/p3801/SPEC.md D1, D2', 'NO ORCHESTRATOR BEYOND CLAUDE CODE: pocketDeviceScopeOf, pocketInviteOf and isPocketFulfilment each hold an if (<agent> !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(<routes>)) returning null or false (moved by Phase 380.1 from Phase 380\'s === POCKET_EVERY_AGENT, so a later literal is refused there with no new line), each asks isPocketDeviceAgent( and none compares an agent with a wide literal; and DRIVEN, an every-agent and an agent-and-shell scope or invite with the four peer routes or one of them refused, a Claude Code Orchestrator scope and invite and an honest Sessions scope and invite of each wide literal accepted, each read back as the literal it read, \'shell\' and \'*+SHELL\' invites refused, and D4\'s rows 15 and 18 refused by the check itself'],
+  ['EA3', 'build/p380/SPEC.md D5; build/p3801/SPEC.md D6, D8', 'THE REACH: device-scope.ts imports LAUNCHABLE_AGENT_IDS from ../agents/registry and declares none of its own; since Phase 380.1 the agent test is agentInScope, which asks LAUNCHABLE_AGENT_IDS.includes( once; its ONE arm under a test of <scopeAgent> === POCKET_EVERY_AGENT answers the compiled list and names no shell (0.122.0\'s meaning, kept); SHELL_SESSION_AGENT is declared once under src/, in device-scope.ts, as the literal \'shell\', not exported, the file\'s one \'shell\', and named once, compared with the agent by ===, on the agent-and-shell arm alone (under a test of POCKET_EVERY_AGENT_AND_SHELL or after both other literals returned); neither agentInScope nor sessionInScope compares the session\'s agent with the scope\'s; and DRIVEN, D8\'s matrix under each of the three literals'],
+  ['EA4', 'build/p380/SPEC.md D6; build/p3801/SPEC.md D5, D6', 'NOTHING MOVES THE AGENT BUT ONE NARROWING: raisedScopeOf and loweredScopeOf write no agent but <scope>.agent and devicesWithScope none; since Phase 380.1 shellsTakenFrom writes one agent, POCKET_EVERY_AGENT, only under a test that its scope\'s agent is POCKET_EVERY_AGENT_AND_SHELL, and no object literal in src/main/pocket/ writes the agent POCKET_EVERY_AGENT_AND_SHELL but draftNow\'s; no object literal in src/main/pocket/ that holds agent, invite and level is composed outside pocketDeviceScopeOf, joinedDeviceOf, raisedScopeOf, loweredScopeOf and shellsTakenFrom; and DRIVEN, a raise and a lowering keep all three literals, shellsTakenFrom takes \'*+shell\' to \'*\' at both levels with every other key kept and hands \'*\' and \'claude\' back as they are'],
   ['EA5', 'build/p380/SPEC.md D12, D13', 'THE JOINER’S ONE RULE: sharedAgentOf is declared once under src/, in src/main/sharing/sessions.ts, and reads LAUNCHABLE_AGENT_IDS; heldRowsOf reads a row’s agent only as sharedAgentOf(’s argument and no other file under src/main/sharing/ names it; client.ts’s sessionsAnswerHolds and what it reaches name no agent; sharedSessions sets the session’s agent from the held row, never a literal; drawnOf’s change test reads it; wayback-client.ts and setup.ts still stamp agent: \'claude\'; and DRIVEN from its own text over D12’s shapes: absent is claude, a launchable id itself, and shell, \'*\', an unknown id, a cased id, an IDE row, null, a number, an object, an array and a 64 KB string each shell'],
-  ['EA6', 'build/p380/SPEC.md D16', 'THE STATUS: everyAgent is set, as the literal true, only in ipc.ts and only under a test of a scope’s or invite’s agent === POCKET_EVERY_AGENT, never beside a flavor or under an Orchestrator test'],
+  ['EA6', 'build/p380/SPEC.md D16; build/p3801/SPEC.md D12', 'THE STATUS: everyAgent is set, as the literal true, only in ipc.ts and only under a test that a scope\'s or invite\'s agent is one of the two wide literals (since Phase 380.1, POCKET_EVERY_AGENT or POCKET_EVERY_AGENT_AND_SHELL), and shells, as the literal true, only in ipc.ts, only under a test of === POCKET_EVERY_AGENT_AND_SHELL and only beside everyAgent: true; neither beside a flavor, under an Orchestrator test, or composed by a function called under one or handed a row that holds a flavor'],
+  // PHASE 380.1 (build/p3801/SPEC.md §8.1): Sessions sharing reaches the folder's shell sessions too.
+  ['SL1', 'build/p3801/SPEC.md D5; S6', 'THE SUBTRACTION\'S DIRECTION: isPocketSubtraction names shellsTakenFrom once, as devicesWithScope(<before>.phones, <the one device>, shellsTakenFrom)\'s composer; devicesWithScope is handed loweredScopeOf or shellsTakenFrom and nothing else; shellsTakenFrom is named under src/ by device-scope.ts and pairing.ts alone; shape (c)\'s candidate is tested POCKET_EVERY_AGENT over <after>.phones and POCKET_EVERY_AGENT_AND_SHELL over <before>.phones, so the shells are only ever taken away; and DRIVEN over S6\'s rows'],
+  ['SL2', 'build/p3801/SPEC.md D6, D16; §0.1 items 1, 3', 'THE UPGRADE HOLDS: DRIVEN over the committed recorder\'s fixed fields, rebuilt here from its seeds with Node\'s own crypto, a phone and a Claude Code Mac, those and a \'*\' Mac, an open \'*\' link and an open Claude Code link hash exactly as build/p3801/fixtures/parent-shell.jsonl recorded them at 0.122.0 (read from the fixture, never typed here); the Claude Code and \'*\' Macs\' lines and the two links\' lines (but their local day and time) are 0.122.0\'s byte for byte; and a \'*\' and a Claude Code scope over the recorder\'s eleven sessions answer exactly as 0.122.0 did, so a \'*\' Mac reaches no shell'],
+  ['SL3', 'build/p3801/SPEC.md D3, D15', 'THE WORDS IN ONE PLACE: agentWordsOf is declared once under src/, in pairing.ts; the held device\'s line composer and shareLineOf each ask it once and spell no agent\'s words of their own; no file under src/main/ spells \'agent and shell\' outside it; and DRIVEN, it answers exactly \'Claude Code\', \'agent\' and \'agent and shell\' for the three literals'],
 ];
 
 if (process.argv.includes('--list')) {
@@ -20700,25 +20730,37 @@ function dsLaunchableIds(id) {
  * Claude Code scope only for Claude Code), and outside both a shell, '*'
  * itself, an overlay-only id, the two IDE rows, a decomposed and a
  * trailing-slash folder, another folder, another machine and a gone machine.
+ * PHASE 380.1 (build/p3801/SPEC.md D8): a fifth column, under '*+shell',
+ * holds every launchable agent and EXACTLY 'shell' in the folder on this Mac
+ * inside, and everything else outside, a shell elsewhere among them.
  */
 function dsAgentMatrix(id) {
   const ids = dsLaunchableIds(id);
   if (ids === null) return null;
   const P1 = SP_P1;
   return [
-    ...ids.map((agent) => [`a ${agent} session in the folder, on this Mac`, dsSession(`in-${agent}`, agent, P1), true, agent === 'claude']),
-    ['a shell in the folder', dsSession('o-shell', 'shell', P1), false, false],
-    ['a SHELL in the folder', dsSession('o-SHELL', 'SHELL', P1), false, false],
-    ["a session whose agent is '*' itself", dsSession('o-star', '*', P1), false, false],
-    ['an overlay-only agent in the folder', dsSession('o-overlay', 'myagent', P1), false, false],
-    ['a Cursor IDE capture row', dsSession('o-cursoride', 'cursoride', P1), false, false],
-    ['a Copilot IDE capture row', dsSession('o-copilotide', 'copilotide', P1), false, false],
-    ['a Codex session in the folder decomposed', dsSession('o-nfd', 'codex', `${P1}é`), false, false],
-    ['a Codex session in the folder with a trailing slash', dsSession('o-slash', 'codex', `${P1}/`), false, false],
-    ['a Codex session in another folder', dsSession('o-other', 'codex', '/Users/someone/p2'), false, false],
-    ['a Codex session on another machine', dsSession('o-far', 'codex', P1, { machine: { id: 'm1', label: 'far' } }), false, false],
-    ['a Codex session whose machine is gone', dsSession('o-gone', 'codex', P1, { machineGone: true }), false, false],
-    ['a Claude Code session on another machine', dsSession('o-far-claude', 'claude', P1, { machine: { id: 'm1', label: 'far' } }), false, false]
+    ...ids.map((agent) => [`a ${agent} session in the folder, on this Mac`, dsSession(`in-${agent}`, agent, P1), true, agent === 'claude', true]),
+    ['a shell in the folder', dsSession('o-shell', 'shell', P1), false, false, true],
+    ['a second shell in the folder', dsSession('o-shell2', 'shell', P1), false, false, true],
+    ['a SHELL in the folder', dsSession('o-SHELL', 'SHELL', P1), false, false, false],
+    ["a session whose agent is '*' itself", dsSession('o-star', '*', P1), false, false, false],
+    ["a session whose agent is '*+shell' itself", dsSession('o-starshell', '*+shell', P1), false, false, false],
+    ['an overlay-only agent in the folder', dsSession('o-overlay', 'myagent', P1), false, false, false],
+    ['a Cursor IDE capture row', dsSession('o-cursoride', 'cursoride', P1), false, false, false],
+    ['a Copilot IDE capture row', dsSession('o-copilotide', 'copilotide', P1), false, false, false],
+    ['a Codex session in the folder decomposed', dsSession('o-nfd', 'codex', `${P1}é`), false, false, false],
+    ['a Codex session in the folder with a trailing slash', dsSession('o-slash', 'codex', `${P1}/`), false, false, false],
+    ['a Codex session in another folder', dsSession('o-other', 'codex', '/Users/someone/p2'), false, false, false],
+    ['a Codex session on another machine', dsSession('o-far', 'codex', P1, { machine: { id: 'm1', label: 'far' } }), false, false, false],
+    ['a Codex session whose machine is gone', dsSession('o-gone', 'codex', P1, { machineGone: true }), false, false, false],
+    ['a Claude Code session on another machine', dsSession('o-far-claude', 'claude', P1, { machine: { id: 'm1', label: 'far' } }), false, false, false],
+    // PHASE 380.1 (build/p3801/SPEC.md D8): a shell is inside a '*+shell' scope
+    // only in the folder, on this Mac, spelled exactly.
+    ['a shell in another folder', dsSession('o-shell-p2', 'shell', '/Users/someone/p2'), false, false, false],
+    ['a shell in the folder with a trailing slash', dsSession('o-shell-slash', 'shell', `${P1}/`), false, false, false],
+    ['a shell in the folder decomposed', dsSession('o-shell-nfd', 'shell', `${P1}é`), false, false, false],
+    ['a shell on another machine, in the folder’s path', dsSession('o-shell-far', 'shell', P1, { machine: { id: 'm1', label: 'far' } }), false, false, false],
+    ['a shell whose machine is gone', dsSession('o-shell-gone', 'shell', P1, { machineGone: true }), false, false, false]
   ];
 }
 
@@ -20859,10 +20901,49 @@ function ds2CompareRule() {
   checked(id, 2);
   if (everyDecls.length !== 1 || everyDecls[0].file !== scope) fail(id, `POCKET_EVERY_AGENT is declared ${everyDecls.length === 0 ? 'nowhere' : everyDecls.map((d) => where(d.file, d.n)).join(', ')}; it is declared ONCE, in ${rel(scope)} (build/p380/SPEC.md D1)`);
   else if (everyLit === undefined || !ts.isStringLiteralLike(everyLit) || everyLit.text !== '*') fail(id, `${where(scope, everyDecls[0].n)}: POCKET_EVERY_AGENT is ${everyLit === undefined ? 'not a literal' : J(everyLit.getText())}; it is the literal '*', which no registry id can equal (build/p380/SPEC.md D1)`);
-  // pocketDeviceScopeOf: the agent read compared with === or !== to the two
-  // constants, and nothing else done with it but handing the literal it read
-  // back as the answer's `agent` (Phase 380, D2: "never a re-derived one").
-  const AGENT_LITERALS = new Set(['POCKET_DEVICE_AGENT', 'POCKET_EVERY_AGENT']);
+  // MOVED BY PHASE 380.1 (build/p3801/SPEC.md D1): a THIRD literal, every
+  // launchable agent and the folder's shells, '*+shell', declared once under
+  // src/, in device-scope.ts; and ONE membership test, isPocketDeviceAgent,
+  // declared once there, whose body is one return of three === of its
+  // parameter, one to each literal, joined by || and nothing else.
+  const shellDecls = [];
+  for (const file of dsFilesNaming('POCKET_EVERY_AGENT_AND_SHELL')) {
+    for (const n of nodesOf(file)) if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === 'POCKET_EVERY_AGENT_AND_SHELL') shellDecls.push({ file, n });
+  }
+  const shellLit = shellDecls.length === 1 && shellDecls[0].n.initializer !== undefined ? bare(shellDecls[0].n.initializer) : undefined;
+  checked(id, 2);
+  if (shellDecls.length !== 1 || shellDecls[0].file !== scope) fail(id, `POCKET_EVERY_AGENT_AND_SHELL is declared ${shellDecls.length === 0 ? 'nowhere' : shellDecls.map((d) => where(d.file, d.n)).join(', ')}; it is declared ONCE, in ${rel(scope)} (build/p3801/SPEC.md D1)`);
+  else if (shellLit === undefined || !ts.isStringLiteralLike(shellLit) || shellLit.text !== '*+shell') fail(id, `${where(scope, shellDecls[0].n)}: POCKET_EVERY_AGENT_AND_SHELL is ${shellLit === undefined ? 'not a literal' : J(shellLit.getText())}; it is the literal '*+shell', which no registry id and no session's agent can equal (build/p3801/SPEC.md D1)`);
+  const memberDecls = [];
+  for (const file of productionSources()) {
+    if (!sourceOf(file).includes('isPocketDeviceAgent')) continue;
+    for (const fn of functionsNamed(file, 'isPocketDeviceAgent')) memberDecls.push({ file, fn });
+  }
+  checked(id, 2);
+  if (memberDecls.length !== 1 || memberDecls[0].file !== scope) fail(id, `isPocketDeviceAgent is declared ${memberDecls.length === 0 ? 'nowhere' : memberDecls.map((d) => where(d.file, d.fn)).join(', ')}; ONCE, in ${rel(scope)}, the one membership test every reader asks (build/p3801/SPEC.md D1)`);
+  else {
+    const fn = memberDecls[0].fn;
+    const param = fn.parameters.length === 1 && ts.isIdentifier(fn.parameters[0].name) ? fn.parameters[0].name.text : null;
+    const ret = fn.body === undefined ? undefined : ts.isBlock(fn.body) ? (fn.body.statements.length === 1 && ts.isReturnStatement(fn.body.statements[0]) ? bare(fn.body.statements[0].expression) : undefined) : bare(fn.body);
+    const sides = [];
+    const flat = (e) => {
+      const b = bare(e);
+      if (b !== undefined && ts.isBinaryExpression(b) && b.operatorToken.kind === ts.SyntaxKind.BarBarToken) {
+        flat(b.left);
+        flat(b.right);
+      } else sides.push(b);
+    };
+    if (ret !== undefined) flat(ret);
+    const consts = sides.map((e) => (e !== undefined && ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken && ts.isIdentifier(bare(e.left)) && bare(e.left).text === param && ts.isIdentifier(bare(e.right)) ? bare(e.right).text : null));
+    if (param === null || ret === undefined || consts.includes(null) || J([...consts].sort()) !== J(['POCKET_DEVICE_AGENT', 'POCKET_EVERY_AGENT', 'POCKET_EVERY_AGENT_AND_SHELL'])) fail(id, `${where(scope, fn)}: isPocketDeviceAgent is ${J(squash(fn.getText()).slice(0, 160))}; its body is ONE return of <value> === POCKET_DEVICE_AGENT || <value> === POCKET_EVERY_AGENT || <value> === POCKET_EVERY_AGENT_AND_SHELL, three ===, one to each literal, and nothing else, so no fold, trim or prefix test can let a cousin of a literal through (build/p3801/SPEC.md D1)`);
+    if (descendantsOf(fn).some((n) => ts.isCallExpression(n))) fail(id, `${where(scope, fn)}: isPocketDeviceAgent calls something; it compares with === and nothing else (build/p3801/SPEC.md D1)`);
+  }
+  // pocketDeviceScopeOf: MOVED BY PHASE 380.1 (D1, D2). The agent read is
+  // handed ONCE to isPocketDeviceAgent( (the membership test), compared with
+  // === or !== to POCKET_DEVICE_AGENT once (the peer rule) and to nothing
+  // else, and handed back as the answer's `agent` (Phase 380, D2: "never a
+  // re-derived one").
+  const AGENT_LITERALS = new Set(['POCKET_DEVICE_AGENT']);
   const parse = oneFunction(scope, 'pocketDeviceScopeOf');
   checked(id);
   if (parse === null) fail(id, `${rel(scope)} declares no single pocketDeviceScopeOf (D2)`);
@@ -20874,14 +20955,14 @@ function ds2CompareRule() {
       [n.left, n.right].some((s) => ts.isIdentifier(bare(s)) && agentNames.has(bare(s).text));
     const compared = descendantsOf(parse).filter(isAgentCompare);
     const toClaude = compared.filter((c) => [c.left, c.right].some((s) => ts.isIdentifier(bare(s)) && bare(s).text === 'POCKET_DEVICE_AGENT'));
-    const toEvery = compared.filter((c) => [c.left, c.right].some((s) => ts.isIdentifier(bare(s)) && bare(s).text === 'POCKET_EVERY_AGENT'));
+    const member = descendantsOf(parse).filter((n) => ts.isCallExpression(n) && calleeName(n) === 'isPocketDeviceAgent' && n.arguments.length === 1 && ts.isIdentifier(bare(n.arguments[0])) && agentNames.has(bare(n.arguments[0]).text));
     checked(id, 3);
-    if (toClaude.length !== 1) fail(id, `${where(scope, parse)}: pocketDeviceScopeOf compares the agent it read with POCKET_DEVICE_AGENT ${String(toClaude.length)} time(s); once, by === or !== (D1, D2)`);
-    if (toEvery.length === 0) fail(id, `${where(scope, parse)}: pocketDeviceScopeOf never compares the agent it read with POCKET_EVERY_AGENT, so every-agent is never read as a value of the key it lives in (build/p380/SPEC.md D1, D2)`);
+    if (toClaude.length !== 1) fail(id, `${where(scope, parse)}: pocketDeviceScopeOf compares the agent it read with POCKET_DEVICE_AGENT ${String(toClaude.length)} time(s); once, by === or !==, the peer rule (D1, D2; build/p3801/SPEC.md D2)`);
+    if (member.length !== 1) fail(id, `${where(scope, parse)}: pocketDeviceScopeOf hands the agent it read to isPocketDeviceAgent( ${String(member.length)} time(s); once, the one membership test, so the scope's reader and the invite's never disagree on what parses (build/p3801/SPEC.md D1)`);
     for (const c of compared) {
       const other = [c.left, c.right].map((s) => bare(s)).find((s) => !(ts.isIdentifier(s) && agentNames.has(s.text)));
       checked(id);
-      if (other === undefined || !ts.isIdentifier(other) || !AGENT_LITERALS.has(other.text)) fail(id, `${where(scope, c)}: pocketDeviceScopeOf compares the agent it read with ${J(other === undefined ? c.getText() : other.getText())}; it is compared with === or !== to POCKET_DEVICE_AGENT or POCKET_EVERY_AGENT and to nothing else (D1, D2; build/p380/SPEC.md D1)`);
+      if (other === undefined || !ts.isIdentifier(other) || !AGENT_LITERALS.has(other.text)) fail(id, `${where(scope, c)}: pocketDeviceScopeOf compares the agent it read with ${J(other === undefined ? c.getText() : other.getText())}; it is compared with === or !== to POCKET_DEVICE_AGENT alone (the peer rule) and asked of isPocketDeviceAgent( for the rest (D1, D2; build/p380/SPEC.md D1; build/p3801/SPEC.md D1, D2)`);
     }
     /** The `agent` member of an object literal the function returns (inside Object.freeze or not): the literal read, handed back. */
     const handedBack = (n) => {
@@ -20897,14 +20978,17 @@ function ds2CompareRule() {
       // A property's own name (`agent: POCKET_DEVICE_AGENT`) is not a read of the agent.
       if ((ts.isPropertyAssignment(n.parent) || ts.isPropertyAccessExpression(n.parent)) && n.parent.name === n) continue;
       const cmp = compared.find((c) => [c.left, c.right].some((s) => bare(s) === n));
+      const asked = member.some((c) => bare(c.arguments[0]) === n);
       checked(id);
-      if (cmp === undefined && !handedBack(n)) fail(id, `${where(scope, n)}: the agent a scope carries is read as ${J(n.parent.getText().slice(0, 60))}; it is compared with === or !== to POCKET_DEVICE_AGENT or POCKET_EVERY_AGENT and handed back as the answer's agent, and nothing else is done with it, so 'claude ', 'Claude' and 'claudex' are not Claude Code (D1, D2; build/p380/SPEC.md D2)`);
+      if (cmp === undefined && !asked && !handedBack(n)) fail(id, `${where(scope, n)}: the agent a scope carries is read as ${J(n.parent.getText().slice(0, 60))}; it is handed to isPocketDeviceAgent(, compared with === or !== to POCKET_DEVICE_AGENT and handed back as the answer's agent, and nothing else is done with it, so 'claude ', 'Claude' and 'claudex' are not Claude Code (D1, D2; build/p380/SPEC.md D2; build/p3801/SPEC.md D1)`);
     }
   }
   // sessionInScope and projectInScope: exactly their four and two facts, by
-  // === and undefined. projectInScope calls nothing; sessionInScope, since
-  // Phase 380 (D5), ONE LAUNCHABLE_AGENT_IDS.includes( on its every-agent arm
-  // and nothing else.
+  // === and undefined. projectInScope calls nothing; sessionInScope, MOVED BY
+  // PHASE 380.1 (build/p3801/SPEC.md D8), ONE agentInScope(<session>.agent,
+  // <scope>.agent) and nothing else, and agentInScope ONE
+  // LAUNCHABLE_AGENT_IDS.includes( and nothing else (Phase 380's one call,
+  // moved into the helper both wide literals share).
   for (const [name, fields] of [['sessionInScope', ['agent', 'machine', 'machineGone', 'projectPath']], ['projectInScope', ['machineId', 'path']]]) {
     const fn = oneFunction(scope, name);
     checked(id);
@@ -20916,17 +21000,44 @@ function ds2CompareRule() {
     const read = [...new Set(descendantsOf(fn).filter((n) => ts.isPropertyAccessExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === subject).map((n) => n.name.text))].sort();
     if (J(read) !== J(fields)) fail(id, `${where(scope, fn)}: ${name} reads ${J(read)} of its subject; it reads exactly ${J(fields)} (D1)`);
     const calls = descendantsOf(fn).filter((n) => ts.isCallExpression(n));
-    const allowed = name === 'sessionInScope' ? calls.filter((c) => squash(c.expression.getText()) === 'LAUNCHABLE_AGENT_IDS.includes') : [];
+    const scopeParam = fn.parameters[1] !== undefined && ts.isIdentifier(fn.parameters[1].name) ? fn.parameters[1].name.text : null;
+    const allowed = name === 'sessionInScope' ? calls.filter((c) => ts.isIdentifier(c.expression) && c.expression.text === 'agentInScope' && J(c.arguments.map((a) => squash(bare(a).getText()))) === J([`${subject}.agent`, `${scopeParam}.agent`])) : [];
     checked(id);
-    if (allowed.length > 1) fail(id, `${where(scope, fn)}: ${name} calls LAUNCHABLE_AGENT_IDS.includes( ${String(allowed.length)} times; once, on its every-agent arm (build/p380/SPEC.md D5)`);
+    if (name === 'sessionInScope' && allowed.length !== 1) fail(id, `${where(scope, fn)}: sessionInScope calls agentInScope(${subject}.agent, ${String(scopeParam)}.agent) ${String(allowed.length)} time(s); ONCE, the one agent test (build/p3801/SPEC.md D8)`);
     for (const c of calls) {
       if (allowed[0] === c) continue;
       checked(id);
-      fail(id, `${where(scope, c)}: ${name} calls ${String(calleeName(c))}(; a scope's folder and agent are compared by === and nothing else, never folded, normalized or resolved, and the every-agent arm asks the compiled list once (D1; conformance:samefolder rule 23's principle; build/p380/SPEC.md D5)`);
+      fail(id, `${where(scope, c)}: ${name} calls ${String(calleeName(c))}(; a scope's folder and agent are compared by === and nothing else, never folded, normalized or resolved, and the agent is asked of agentInScope( once (D1; conformance:samefolder rule 23's principle; build/p380/SPEC.md D5; build/p3801/SPEC.md D8)`);
     }
     for (const n of descendantsOf(fn).filter((m) => ts.isBinaryExpression(m) && [ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken].includes(m.operatorToken.kind))) {
       checked(id);
       fail(id, `${where(scope, n)}: ${name} compares with ${n.operatorToken.getText()}; it compares with === alone (D1)`);
+    }
+  }
+  // PHASE 380.1 (D8): agentInScope, declared once, in device-scope.ts: ONE
+  // LAUNCHABLE_AGENT_IDS.includes(<agent>) and no other call, and === alone.
+  const agentFns = [];
+  for (const file of productionSources()) {
+    if (!sourceOf(file).includes('agentInScope')) continue;
+    for (const fn of functionsNamed(file, 'agentInScope')) agentFns.push({ file, fn });
+  }
+  checked(id);
+  if (agentFns.length !== 1 || agentFns[0].file !== scope) fail(id, `agentInScope is declared ${agentFns.length === 0 ? 'nowhere' : agentFns.map((d) => where(d.file, d.fn)).join(', ')}; ONCE, in ${rel(scope)} (build/p3801/SPEC.md D8)`);
+  else {
+    const fn = agentFns[0].fn;
+    const agentParam = fn.parameters[0] !== undefined && ts.isIdentifier(fn.parameters[0].name) ? fn.parameters[0].name.text : null;
+    const calls = descendantsOf(fn).filter((n) => ts.isCallExpression(n));
+    const asks = calls.filter((c) => squash(c.expression.getText()) === 'LAUNCHABLE_AGENT_IDS.includes');
+    checked(id, 2);
+    if (asks.length !== 1 || asks[0].arguments.length !== 1 || squash(bare(asks[0].arguments[0]).getText()) !== agentParam) fail(id, `${where(scope, fn)}: agentInScope asks LAUNCHABLE_AGENT_IDS.includes( ${String(asks.length)} time(s)${asks.length === 1 ? ` of ${J(squash(bare(asks[0].arguments[0] ?? asks[0]).getText()))}` : ''}; ONCE, of its agent, the compiled list both wide literals share (build/p380/SPEC.md D5; build/p3801/SPEC.md D8)`);
+    for (const c of calls) {
+      if (asks.includes(c)) continue;
+      checked(id);
+      fail(id, `${where(scope, c)}: agentInScope calls ${String(calleeName(c))}(; an agent is compared by === and asked of the compiled list once, never folded or matched (build/p3801/SPEC.md D8)`);
+    }
+    for (const n of descendantsOf(fn).filter((m) => ts.isBinaryExpression(m) && [ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken].includes(m.operatorToken.kind))) {
+      checked(id);
+      fail(id, `${where(scope, n)}: agentInScope compares with ${n.operatorToken.getText()}; it compares with === alone (D1)`);
     }
   }
   // DRIVEN.
@@ -20963,7 +21074,19 @@ function ds2CompareRule() {
     if (mod.pocketDeviceScopeOf({ ...honest, agent: '*', level: 'read-write', routes: [...DS_LEVELS['read-write']].sort() }) === null) fail(id, 'pocketDeviceScopeOf refuses an honest every-agent scope at read and write (build/p380/SPEC.md D1)');
     for (const [what, agent] of [['any', 'any'], ['all', 'all'], ['**', '**'], [' *', ' *'], ['* ', '* '], ['*claude', '*claude'], ['claude*', 'claude*'], ['["*"]', ['*']], ['null', null], ['true', true]]) {
       checked(id);
-      if (mod.pocketDeviceScopeOf({ ...honest, agent }) !== null) fail(id, `pocketDeviceScopeOf accepts the agent ${what}; only 'claude' and '*' exactly parse (build/p380/SPEC.md D1)`);
+      if (mod.pocketDeviceScopeOf({ ...honest, agent }) !== null) fail(id, `pocketDeviceScopeOf accepts the agent ${what}; only 'claude', '*' and '*+shell' exactly parse (build/p380/SPEC.md D1; build/p3801/SPEC.md D1)`);
+    }
+    // PHASE 380.1 (build/p3801/SPEC.md D1): '*+shell' is every launchable
+    // agent and the folder's shells, read back as the literal it read at both
+    // levels; every cousin of it, and 'shell' alone, refused whole.
+    checked(id, 2);
+    const shells = mod.pocketDeviceScopeOf({ ...honest, agent: '*+shell' });
+    if (shells === null || shells.agent !== '*+shell' || shells.project !== P1 || shells.level !== 'read') fail(id, `pocketDeviceScopeOf answers an honest agent-and-shell scope ${J(shells)}; it accepts the agent '*+shell' and answers it as read, never re-derived (build/p3801/SPEC.md D1)`);
+    const shellsRw = mod.pocketDeviceScopeOf({ ...honest, agent: '*+shell', level: 'read-write', routes: [...DS_LEVELS['read-write']].sort() });
+    if (shellsRw === null || shellsRw.agent !== '*+shell') fail(id, `pocketDeviceScopeOf answers an honest agent-and-shell scope at read and write ${J(shellsRw)}; it accepts it and reads it back as '*+shell' (build/p3801/SPEC.md D1)`);
+    for (const [what, agent] of [["'*+SHELL'", '*+SHELL'], ["'* +shell'", '* +shell'], ["'*+shell '", '*+shell '], ["' *+shell'", ' *+shell'], ["'shell+*'", 'shell+*'], ["'*shell'", '*shell'], ["'+shell'", '+shell'], ["'shell'", 'shell'], ["'*+shells'", '*+shells'], ["'*+shell' with a NUL", '*+shell\u0000'], ["['*+shell']", ['*+shell']], ['a 64 KB string', '*+shell'.repeat(8192)]]) {
+      checked(id);
+      if (mod.pocketDeviceScopeOf({ ...honest, agent }) !== null) fail(id, `pocketDeviceScopeOf accepts the agent ${what}; only 'claude', '*' and '*+shell' exactly parse, so no cousin of the new value reads as it (build/p3801/SPEC.md D1)`);
     }
     checked(id);
     if (mod.pocketDeviceScopeOf((({ agent: _a, ...rest }) => rest)(honest)) !== null) fail(id, 'pocketDeviceScopeOf accepts a scope with no agent key; an absent key is never read as every agent, so a row that lost a key never reads wider (build/p380/SPEC.md D1)');
@@ -21003,10 +21126,13 @@ function ds2CompareRule() {
     const matrix = dsAgentMatrix(id);
     if (matrix !== null) {
       const everyScope = spScope('read', { agent: '*' });
-      for (const [what, s, wantEvery, wantClaude] of matrix) {
-        checked(id, 2);
-        if (mod.sessionInScope(s, everyScope) !== wantEvery) fail(id, `sessionInScope answers ${String(!wantEvery)} for ${what} under an every-agent scope; it answers ${String(wantEvery)}: a compiled launchable agent in the folder on this Mac, never a shell, an overlay id, an IDE row, '*' itself, another folder or another machine (build/p380/SPEC.md D5)`);
+      const shellScope = spScope('read', { agent: '*+shell' });
+      for (const [what, s, wantEvery, wantClaude, wantShell] of matrix) {
+        checked(id, 3);
+        if (mod.sessionInScope(s, everyScope) !== wantEvery) fail(id, `sessionInScope answers ${String(!wantEvery)} for ${what} under an every-agent scope; it answers ${String(wantEvery)}: a compiled launchable agent in the folder on this Mac, never a shell, an overlay id, an IDE row, '*' itself, another folder or another machine (build/p380/SPEC.md D5; '*' keeps 0.122.0's meaning, build/p3801/SPEC.md D6)`);
         if (mod.sessionInScope(s, scope1) !== wantClaude) fail(id, `sessionInScope answers ${String(!wantClaude)} for ${what} under a Claude Code scope; it keeps its parent's answer, ${String(wantClaude)} (build/p380/SPEC.md D5, D6)`);
+        // PHASE 380.1 (build/p3801/SPEC.md D8): '*+shell' is '*' and exactly 'shell', in the folder, on this Mac.
+        if (mod.sessionInScope(s, shellScope) !== wantShell) fail(id, `sessionInScope answers ${String(!wantShell)} for ${what} under an agent-and-shell scope; it answers ${String(wantShell)}: a compiled launchable agent or exactly 'shell', in the folder on this Mac, and nothing else (build/p3801/SPEC.md D8)`);
       }
     }
     for (const [what, p, want] of [
@@ -21356,6 +21482,22 @@ function ds4HashRule() {
     const everyWrite = mod.describePocketDoor(heldEvery('read-write')).lines;
     const wantEveryWrite = 'Allows "Phone 1", key 9d8a 3c1f 23f8 93b1 a61a 3ae7, to read and write to the agent sessions in /Users/someone/p1';
     if (everyWrite[6] !== wantEveryWrite) fail(id, `an every-agent held device at read and write is drawn as ${J(everyWrite[6] ?? null)}; it is ${J(wantEveryWrite)} (build/p380/SPEC.md D3, §5)`);
+    // PHASE 380.1 (build/p3801/SPEC.md D3): '*+shell' is hashed in the same
+    // agent slot, so its twin hashes apart from the '*' twin, the Claude Code
+    // twin and its own other level, and draws 'agent and shell'; the '*' and
+    // 'claude' twins above draw their 0.122.0 lines byte for byte.
+    const heldShell = (level) => ({ ...fields, phones: [{ ...fields.phones[0], scope: spScope(level, { agent: '*+shell' }) }, { ...fields.phones[1], pushToken: '', pushEnvironment: '' }] });
+    const shellTwin = mod.pocketExecutionHash(heldShell('read'));
+    checked(id, 5);
+    if (shellTwin === everyTwin) fail(id, 'an agent-and-shell held device hashes as its every-agent twin; the third literal is a hashed fact, so a Mac that reaches shells reads changed until a person allows lines that say so (build/p3801/SPEC.md D3)');
+    if (shellTwin === twin) fail(id, 'an agent-and-shell held device hashes as its Claude Code twin (build/p3801/SPEC.md D3)');
+    if (shellTwin === mod.pocketExecutionHash(heldShell('read-write'))) fail(id, 'an agent-and-shell held device at read hashes as the same device at read and write (build/p3801/SPEC.md D3)');
+    const shellRead = mod.describePocketDoor(heldShell('read')).lines;
+    const wantShellRead = 'Allows "Phone 1", key 9d8a 3c1f 23f8 93b1 a61a 3ae7, to read the agent and shell sessions in /Users/someone/p1';
+    if (shellRead[6] !== wantShellRead || shellRead.length !== 8) fail(id, `an agent-and-shell held device at read is drawn as ${J(shellRead.slice(6))}; it is ONE line, ${J(wantShellRead)} (build/p3801/SPEC.md D3, §5)`);
+    const shellWrite = mod.describePocketDoor(heldShell('read-write')).lines;
+    const wantShellWrite = 'Allows "Phone 1", key 9d8a 3c1f 23f8 93b1 a61a 3ae7, to read and write to the agent and shell sessions in /Users/someone/p1';
+    if (shellWrite[6] !== wantShellWrite) fail(id, `an agent-and-shell held device at read and write is drawn as ${J(shellWrite[6] ?? null)}; it is ${J(wantShellWrite)}, the raise line he presses naming shells (build/p3801/SPEC.md D3, §5)`);
   } catch (err) {
     fail(id, `the hash or the lines threw when driven: ${err instanceof Error ? err.message : String(err)}`);
   }
@@ -21909,8 +22051,9 @@ const P377_SELF_TESTS = [
   { rule: 'DS1', control: true, what: 'a comment above the levels', file: DS_SCOPE, from: 'export const POCKET_LEVEL_ROUTES', to: '// a control comment the self-test plants\nexport const POCKET_LEVEL_ROUTES' },
   // MOVED BY PHASE 380 (build/p380/SPEC.md D1, D2): the agent's one test now
   // names both literals, so the plant breaks its Claude Code half.
-  { rule: 'DS2', what: 'the agent compared with startsWith', file: DS_SCOPE, from: '  if (agent !== POCKET_DEVICE_AGENT && agent !== POCKET_EVERY_AGENT) return null;', to: '  if (!String(agent).startsWith(POCKET_DEVICE_AGENT) && agent !== POCKET_EVERY_AGENT) return null;' },
-  { rule: 'DS2', what: 'every agent written as the key’s absence (Phase 380)', file: DS_SCOPE, from: '  if (agent !== POCKET_DEVICE_AGENT && agent !== POCKET_EVERY_AGENT) return null;', to: '  if (agent !== POCKET_DEVICE_AGENT && agent !== POCKET_EVERY_AGENT && agent !== undefined) return null;' },
+  // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md D1): the reader's agent test is the one membership test now.
+  { rule: 'DS2', what: 'the agent compared with startsWith', file: DS_SCOPE, from: '  if (!isPocketDeviceAgent(agent)) return null;\n  if (level', to: '  if (!isPocketDeviceAgent(agent) && !String(agent).startsWith(POCKET_DEVICE_AGENT)) return null;\n  if (level' },
+  { rule: 'DS2', what: 'every agent written as the key’s absence (Phase 380)', file: DS_SCOPE, from: '  if (!isPocketDeviceAgent(agent)) return null;\n  if (level', to: '  if (!isPocketDeviceAgent(agent) && agent !== undefined) return null;\n  if (level' },
   { rule: 'DS2', what: 'a second call in sessionInScope (Phase 380)', file: DS_SCOPE, from: '    session.projectPath === scope.project\n  );\n}', to: '    session.projectPath.normalize() === scope.project\n  );\n}' },
   { rule: 'DS2', what: 'the folder compared case-folded', file: DS_SCOPE, from: '    session.projectPath === scope.project', to: '    session.projectPath.toLowerCase() === scope.project.toLowerCase()' },
   { rule: 'DS2', control: true, what: 'a comment inside sessionInScope', file: DS_SCOPE, from: '    session.projectPath === scope.project', to: '    // a control comment\n    session.projectPath === scope.project' },
@@ -22111,8 +22254,10 @@ function spShareLine(invite) {
   const d = new Date(invite.end);
   const pad = (n) => String(n).padStart(2, '0');
   const ddd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
-  const words = invite.agent === '*' ? 'agent' : 'Claude Code';
-  return `Lets the first Mac that opens your link before ${ddd} ${pad(d.getHours())}:${pad(d.getMinutes())} read your ${words} sessions of ${invite.name} (${invite.project}).`;
+  // PHASE 380.1 (build/p3801/SPEC.md D3): the third literal names shells too.
+  // Its fix round: that line alone drops `your`, so the share sheet stays within his brief's 37 words.
+  const words = invite.agent === '*+shell' ? 'agent and shell' : invite.agent === '*' ? 'your agent' : 'your Claude Code';
+  return `Lets the first Mac that opens your link before ${ddd} ${pad(d.getHours())}:${pad(d.getMinutes())} read ${words} sessions of ${invite.name} (${invite.project}).`;
 }
 
 /** Does any node of a subtree name a secret: an identifier `secret`, `.secret`, or a string holding the word? */
@@ -22198,6 +22343,20 @@ function sp1HashRule() {
     if (mod.pocketExecutionHash(withEvery) === mod.pocketExecutionHash(withOne)) fail(id, 'an every-agent invite hashes as its Claude Code twin; the agent is a hashed fact (build/p380/SPEC.md D3)');
     const shareE = spShareLine(everyInvite);
     if (!mod.describePocketDoor(withEvery).lines.includes(shareE)) fail(id, `describePocketDoor draws an every-agent invite as ${J(mod.describePocketDoor(withEvery).lines.slice(-1))}; it draws ${J(shareE)} (build/p380/SPEC.md D3, §5)`);
+    // PHASE 380.1 (build/p3801/SPEC.md D3): a '*+shell' invite's slot holds
+    // '*+shell' in the same agent place, hashes apart from both its twins, and
+    // draws 'read agent and shell sessions of <name> (<folder>).'
+    const shellInvite = spInvite({ agent: '*+shell' });
+    const withShell = { ...fields, invites: [shellInvite] };
+    const rowsS = spRowsOf(mod.canonicalPocketText(withShell));
+    const rowS = Array.isArray(rowsS) ? rowsS.find((r) => Array.isArray(r) && r[0] === 'invites') : undefined;
+    const wantS = [['invite-v1', shellInvite.id, shellInvite.project, shellInvite.name, shellInvite.level, shellInvite.routes, '*+shell', shellInvite.end]];
+    checked(id, 4);
+    if (rowS === undefined || J(rowS[1]) !== J(wantS)) fail(id, `an agent-and-shell invite is emitted as ${J(rowS === undefined ? null : rowS[1]).slice(0, 200)}; it is D4's tuple with '*+shell' in the agent place, ${J(wantS).slice(0, 200)} (build/p3801/SPEC.md D3)`);
+    if (mod.pocketExecutionHash(withShell) === mod.pocketExecutionHash(withEvery)) fail(id, 'an agent-and-shell invite hashes as its every-agent twin; the third literal is a hashed fact (build/p3801/SPEC.md D3)');
+    if (mod.pocketExecutionHash(withShell) === mod.pocketExecutionHash(withOne)) fail(id, 'an agent-and-shell invite hashes as its Claude Code twin (build/p3801/SPEC.md D3)');
+    const shareS = spShareLine(shellInvite);
+    if (!mod.describePocketDoor(withShell).lines.includes(shareS)) fail(id, `describePocketDoor draws an agent-and-shell invite as ${J(mod.describePocketDoor(withShell).lines.slice(-1))}; it draws ${J(shareS)} (build/p3801/SPEC.md D3, §5)`);
   } catch (err) {
     fail(id, `the hash or the lines threw when driven with an invite: ${err instanceof Error ? err.message : String(err)}`);
   }
@@ -22352,7 +22511,8 @@ function sp2FulfilRule() {
     }
   }
   // DRIVEN: the accepted shapes, and each of D9's widenings refused, fifteen
-  // since Phase 380 (build/p380/SPEC.md D4).
+  // since Phase 380 (build/p380/SPEC.md D4) and EIGHTEEN since Phase 380.1
+  // (build/p3801/SPEC.md D4).
   const mod = spLoad(pairing, id);
   if (mod === null) return;
   checked(id);
@@ -22361,10 +22521,13 @@ function sp2FulfilRule() {
     return;
   }
   try {
-    for (const [what, before, after, invite, device, want] of spFulfilCases(mod.phoneIdOf)) {
+    const cases = spFulfilCases(mod.phoneIdOf);
+    checked(id);
+    if (cases.filter(([, , , , , want]) => want === false).length !== 18) fail(id, `the drive holds ${String(cases.filter(([, , , , , want]) => want === false).length)} widenings; D9's twelve, Phase 380's three and Phase 380.1's three, EIGHTEEN (build/p3801/SPEC.md D4)`);
+    for (const [what, before, after, invite, device, want] of cases) {
       checked(id);
       const got = mod.isPocketFulfilment(before, after, invite, device);
-      if (got !== want) fail(id, `isPocketFulfilment answers ${String(got)} for ${what}; ${want ? 'an honest join is the shape it accepts' : 'it refuses this widening: a join is one invite spent by one device at Read for the invite’s own agent (Claude Code, or since Phase 380 every agent, never beside a peer route) in that folder, its id its key’s, no alert address and nothing else moved'} (build/p378/SPEC.md D9, row A12; build/p380/SPEC.md D4)`);
+      if (got !== want) fail(id, `isPocketFulfilment answers ${String(got)} for ${what}; ${want ? 'an honest join is the shape it accepts' : 'it refuses this widening: a join is one invite spent by one device at Read for the invite’s own agent (Claude Code, since Phase 380 every agent, since Phase 380.1 every agent and the shells, never beside a peer route) in that folder, its id its key’s, no alert address and nothing else moved'} (build/p378/SPEC.md D9, row A12; build/p380/SPEC.md D4; build/p3801/SPEC.md D4)`);
     }
   } catch (err) {
     fail(id, `isPocketFulfilment threw when driven: ${err instanceof Error ? err.message : String(err)}`);
@@ -22428,7 +22591,33 @@ function spEveryFulfilCases(phoneIdOf, before, deviceOf, afterWith, scope, invit
     ['the honest join of an every-agent invite', everyBefore, everyAfter(everyDevice), everyFields, everyDevice, true],
     ['(13) an every-agent device over a Claude Code invite', before, afterWith(everyDevice), inviteFields, everyDevice, false],
     ['(14) a Claude Code device over an every-agent invite', everyBefore, everyAfter(claudeOverEvery), everyFields, claudeOverEvery, false],
-    ['(15) an every-agent invite carrying the four peer routes', orchBefore, { ...orchBefore, invites: [], phones: [...before.phones, orchDevice] }, orchEvery, orchDevice, false]
+    ['(15) an every-agent invite carrying the four peer routes', orchBefore, { ...orchBefore, invites: [], phones: [...before.phones, orchDevice] }, orchEvery, orchDevice, false],
+    // PHASE 380.1 (build/p3801/SPEC.md D4): an agent-and-shell invite's
+    // honest join is the third accepted shape, and three more widenings are
+    // refused: (16) an agent-and-shell device over an every-agent invite (a
+    // 0.122.0 link replayed as the new value), (17) an every-agent device
+    // over an agent-and-shell invite, (18) an agent-and-shell invite carrying
+    // the four peer routes.
+    ...spShellFulfilCases(before, deviceOf, scope, invite, inviteFields, everyFields, everyBefore, everyAfter, everyDevice)
+  ];
+}
+
+/** PHASE 380.1 (build/p3801/SPEC.md D4): the third literal's join and its widenings, rows 16 to 18. */
+function spShellFulfilCases(before, deviceOf, scope, invite, inviteFields, everyFields, everyBefore, everyAfter, everyDevice) {
+  const shellFields = { ...inviteFields, agent: '*+shell' };
+  const shellBefore = { ...before, invites: [shellFields] };
+  const shellScope = { ...scope, agent: '*+shell' };
+  const shellDevice = { ...deviceOf('p3801-sign'), scope: shellScope };
+  const shellAfter = (device) => ({ ...shellBefore, invites: [], phones: [...before.phones, device] });
+  const orchRoutes = [...invite.routes, 'answer', 'hold', 'propose', 'pull'].sort();
+  const orchShell = { ...shellFields, routes: orchRoutes };
+  const orchBefore = { ...before, invites: [orchShell] };
+  const orchDevice = { ...deviceOf('p3801-sign-orch'), scope: { ...shellScope, routes: orchRoutes } };
+  return [
+    ['the honest join of an agent-and-shell invite', shellBefore, shellAfter(shellDevice), shellFields, shellDevice, true],
+    ['(16) an agent-and-shell device over an every-agent invite', everyBefore, everyAfter(shellDevice), everyFields, shellDevice, false],
+    ['(17) an every-agent device over an agent-and-shell invite', shellBefore, shellAfter(everyDevice), shellFields, everyDevice, false],
+    ['(18) an agent-and-shell invite carrying the four peer routes', orchBefore, { ...orchBefore, invites: [], phones: [...before.phones, orchDevice] }, orchShell, orchDevice, false]
   ];
 }
 
@@ -23074,6 +23263,33 @@ const spBaseFacts = new Proxy({}, { get: (_t, k) => (k === 'emptyLine' ? '' : ty
 
 // ---- SP10, every subtraction by the hashed text ---------------------------------------------
 
+/**
+ * PHASE 380.1 (build/p3801/SPEC.md D5, S6): shape (c) and what it is not, each
+ * `[what, before, after, want]`, shared by SP10 and SL1.
+ */
+function sp10ShellCases(at, phoneA, heldOf) {
+  const shellRw = heldOf(spScope('read-write', { agent: '*+shell' }));
+  const shellRead = heldOf(spScope('read', { agent: '*+shell' }));
+  const everyRw = heldOf(spScope('read-write', { agent: '*' }));
+  const everyRead = heldOf(spScope('read', { agent: '*' }));
+  const claudeRead = heldOf(spScope('read'));
+  const second = (scope) => ({ ...phoneA, scope, pushToken: '', pushEnvironment: '' });
+  const twoShells = [second(spScope('read', { agent: '*+shell', invite: 'e'.repeat(32) })), shellRead];
+  const twoEvery = [second(spScope('read', { agent: '*', invite: 'e'.repeat(32) })), everyRead];
+  return [
+    ["an agent-and-shell device's shells taken away, (c)", at([phoneA, shellRead], []), at([phoneA, everyRead], []), true],
+    ["an agent-and-shell device's shells taken away at read and write, (c)", at([phoneA, shellRw], []), at([phoneA, everyRw], []), true],
+    ['an every-agent device given the shells, the reverse of (c)', at([phoneA, everyRead], []), at([phoneA, shellRead], []), false],
+    ['an agent-and-shell device narrowed to Claude Code', at([phoneA, shellRead], []), at([phoneA, claudeRead], []), false],
+    ['a Claude Code device given the shells', at([phoneA, claudeRead], []), at([phoneA, shellRead], []), false],
+    ['two agent-and-shell devices lose their shells at once', at(twoShells, []), at(twoEvery, []), false],
+    ['shells taken away and the device renamed', at([phoneA, shellRead], []), at([phoneA, { ...everyRead, label: 'Renamed' }], []), false],
+    ['shells taken away and the device lowered at once', at([phoneA, shellRw], []), at([phoneA, everyRead], []), false],
+    ['shells taken away and another field moved', at([phoneA, shellRead], []), at([phoneA, everyRead], [], { bindAtLaunch: false }), false],
+    ['an agent-and-shell device lowered to read, its shells kept', at([phoneA, shellRw], []), at([phoneA, shellRead], []), true]
+  ];
+}
+
 function sp10SubtractionRule() {
   const id = 'SP10';
   const pairing = spFile(AR_PAIRING, id, SP_OWNER.invite);
@@ -23129,7 +23345,11 @@ function sp10SubtractionRule() {
     ['an every-agent device lowered to read', at([phoneA, heldOf(spScope('read-write', { agent: '*' }))], []), at([phoneA, heldOf(spScope('read', { agent: '*' }))], []), true],
     ['an every-agent device narrowed to Claude Code', at([phoneA, heldOf(spScope('read', { agent: '*' }))], []), at([phoneA, lowered], []), false],
     ['a Claude Code device widened to every agent', at([phoneA, lowered], []), at([phoneA, heldOf(spScope('read', { agent: '*' }))], []), false],
-    ['an every-agent device lowered and narrowed to Claude Code at once', at([phoneA, heldOf(spScope('read-write', { agent: '*' }))], []), at([phoneA, lowered], []), false]
+    ['an every-agent device lowered and narrowed to Claude Code at once', at([phoneA, heldOf(spScope('read-write', { agent: '*' }))], []), at([phoneA, lowered], []), false],
+    // PHASE 380.1 (build/p3801/SPEC.md D5): shape (c), an agent-and-shell
+    // device with its shells taken away, is a subtraction; never the reverse,
+    // never to Claude Code, never with any other field moved, never two at once.
+    ...sp10ShellCases(at, phoneA, heldOf)
   ];
   for (const [what, before, after, want] of cases) {
     checked(id);
@@ -23830,6 +24050,9 @@ function pr6KeepRule() {
     for (const [what, s, fn] of [
       ['raisedScopeOf an every-agent scope', spScope('read', { agent: '*' }), mod.raisedScopeOf],
       ['loweredScopeOf an every-agent scope', spScope('read-write', { agent: '*' }), mod.loweredScopeOf],
+      // PHASE 380.1 (build/p3801/SPEC.md D6): a level press keeps the shells too.
+      ['raisedScopeOf an agent-and-shell scope', spScope('read', { agent: '*+shell' }), mod.raisedScopeOf],
+      ['loweredScopeOf an agent-and-shell scope', spScope('read-write', { agent: '*+shell' }), mod.loweredScopeOf],
       ['raisedScopeOf a Claude Code scope', spScope('read'), mod.raisedScopeOf],
       ['loweredScopeOf a Claude Code scope', spScope('read-write'), mod.loweredScopeOf],
       ['raisedScopeOf an Orchestrator scope', prScope('read'), mod.raisedScopeOf],
@@ -23879,9 +24102,11 @@ function pr7InviteRule() {
     const agentProp = draft === null ? undefined : descendantsOf(draft).find((n) => ts.isPropertyAssignment(n) && memberName(n) === 'agent');
     const agentText = agentProp === undefined ? '' : squash(codeOfNode(invites, agentProp.initializer));
     const flavorWord = routesProp === undefined ? null : /^scopeRoutesFor\('read',(\w+)\)$/.exec(squash(routesProp.initializer.getText()))?.[1] ?? null;
-    const shapes = flavorWord === null ? [] : [`${flavorWord}==='orchestrator'?POCKET_DEVICE_AGENT:POCKET_EVERY_AGENT`, `${flavorWord}!=='orchestrator'?POCKET_EVERY_AGENT:POCKET_DEVICE_AGENT`];
+    // MOVED BY PHASE 380.1 (build/p3801/SPEC.md D4): a Sessions draft is every
+    // agent's AND the shells', the third literal; an Orchestrator draft Claude Code's.
+    const shapes = flavorWord === null ? [] : [`${flavorWord}==='orchestrator'?POCKET_DEVICE_AGENT:POCKET_EVERY_AGENT_AND_SHELL`, `${flavorWord}!=='orchestrator'?POCKET_EVERY_AGENT_AND_SHELL:POCKET_DEVICE_AGENT`];
     checked(id);
-    if (!shapes.includes(agentText)) fail(id, `${agentProp === undefined ? (draft === null ? rel(invites) : where(invites, draft)) : where(invites, agentProp)}: the draft's agent is ${agentText === '' ? 'not written' : J(agentText)}; it is <the flavor> === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT, so a Sessions link made by his press reaches every agent and an Orchestrator link Claude Code alone (build/p380/SPEC.md D4)`);
+    if (!shapes.includes(agentText)) fail(id, `${agentProp === undefined ? (draft === null ? rel(invites) : where(invites, draft)) : where(invites, agentProp)}: the draft's agent is ${agentText === '' ? 'not written' : J(agentText)}; it is <the flavor> === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL, so a Sessions link made by his press reaches every agent and the folder's shells and an Orchestrator link Claude Code alone (build/p380/SPEC.md D4; build/p3801/SPEC.md D4)`);
   }
   const scopeFile = existsSync(DS_SCOPE) ? DS_SCOPE : null;
   const scope = scopeFile === null ? null : p379Load(scopeFile, id);
@@ -23911,6 +24136,11 @@ function pr7InviteRule() {
       const everyInvite = spInvite({ agent: '*' });
       checked(id);
       if (pairing.shareLineOf(everyInvite) !== spShareLine(everyInvite)) fail(id, `an every-agent Sessions invite's share line is ${J(pairing.shareLineOf(everyInvite))}; it is ${J(spShareLine(everyInvite))} (build/p380/SPEC.md D3)`);
+      // PHASE 380.1 (build/p3801/SPEC.md D3): an agent-and-shell Sessions
+      // invite's line names the shells; the two above are 0.122.0's.
+      const shellInvite = spInvite({ agent: '*+shell' });
+      checked(id);
+      if (pairing.shareLineOf(shellInvite) !== spShareLine(shellInvite)) fail(id, `an agent-and-shell Sessions invite's share line is ${J(pairing.shareLineOf(shellInvite))}; it is ${J(spShareLine(shellInvite))} (build/p3801/SPEC.md D3)`);
     }
     const withSessions = pairing.pocketExecutionHash({ ...fields, invites: [sessionsInvite] });
     const withOrch = pairing.pocketExecutionHash({ ...fields, invites: [orchInvite] });
@@ -24945,8 +25175,15 @@ const EA_SETUP = join(ROOT, 'src', 'main', 'sharing', 'setup.ts');
  * no scope, invite or session reads (Phase 239's skills install).
  */
 const EA_STAR_EXCEPTIONS = new Map([[join(ROOT, 'src', 'main', 'skills', 'commands.ts'), 'the skills CLI’s own wildcard agent, an argument of that program and never a scope']]);
-/** EA1: the only production files under src/ that may name POCKET_EVERY_AGENT (D1, D4, D16). */
-const EA_EVERY_NAMERS = new Set([DS_SCOPE, AR_PAIRING, SP_INVITES, AR_IPC]);
+/**
+ * EA1: the only production files under src/ that may name POCKET_EVERY_AGENT
+ * (D1, D16). MOVED BY PHASE 380.1 (build/p3801/SPEC.md D4): invites.ts names
+ * it no more, because the draft writes the third literal and no path writes
+ * '*' after this phase.
+ */
+const EA_EVERY_NAMERS = new Set([DS_SCOPE, AR_PAIRING, AR_IPC]);
+/** EA1, PHASE 380.1 (build/p3801/SPEC.md D1, D4, D12): the only production files that may name POCKET_EVERY_AGENT_AND_SHELL. */
+const EA_SHELL_NAMERS = new Set([DS_SCOPE, AR_PAIRING, SP_INVITES, AR_IPC]);
 
 /** A file a Phase 380 rule needs, or null with the rule failed by name and its owner. */
 function eaFile(path, id, owner = EA_OWNER.main) {
@@ -24994,7 +25231,14 @@ function eaStarAsAgent(n) {
   return null;
 }
 
-// ---- EA1, the two literals and their one writer ----------------------------------------------
+// ---- EA1, the literals and their one writer ----------------------------------------------
+// MOVED BY PHASE 380.1 (build/p3801/SPEC.md D1, D4): a third literal, '*+shell'
+// (POCKET_EVERY_AGENT_AND_SHELL), spelled once as its own declaration; the draft
+// now writes IT for a Sessions link, so invites.ts names POCKET_EVERY_AGENT no
+// more and no path writes '*' after this phase.
+
+/** EA1's literals, each its constant's name and its one spelling (Phase 380 D1; Phase 380.1 D1). */
+const EA_LITERALS = new Map([['*', 'POCKET_EVERY_AGENT'], ['*+shell', 'POCKET_EVERY_AGENT_AND_SHELL']]);
 
 function ea1LiteralsRule() {
   const id = 'EA1';
@@ -25002,51 +25246,71 @@ function ea1LiteralsRule() {
   const invites = eaFile(SP_INVITES, id);
   const pairing = eaFile(AR_PAIRING, id);
   if (scope === null) return;
-  // (a) '*' as an agent value, under src/, only as POCKET_EVERY_AGENT's own
-  // literal, but for EA_STAR_EXCEPTIONS, each of which must still match.
+  // (a) '*' and '*+shell' as an agent value, under src/, only as their own
+  // constants' literals, but for EA_STAR_EXCEPTIONS ('*' alone), each of
+  // which must still match.
   const starExceptionsSeen = new Set();
-  const declared = constNamed(scope, 'POCKET_EVERY_AGENT');
-  const declaredLit = declared === null ? undefined : bare(declared.initializer);
-  checked(id);
-  if (declaredLit === undefined || !ts.isStringLiteralLike(declaredLit) || declaredLit.text !== '*') fail(id, `${rel(scope)}: POCKET_EVERY_AGENT is not the literal '*' (build/p380/SPEC.md D1)`);
+  const declaredLits = new Map();
+  for (const [text, name] of EA_LITERALS) {
+    const declared = constNamed(scope, name);
+    const lit = declared === null ? undefined : bare(declared.initializer);
+    checked(id);
+    if (lit === undefined || !ts.isStringLiteralLike(lit) || lit.text !== text) fail(id, `${rel(scope)}: ${name} is not the literal ${J(text)} (build/p380/SPEC.md D1; build/p3801/SPEC.md D1)`);
+    else declaredLits.set(text, lit);
+  }
   for (const file of productionSources()) {
     if (!sourceOf(file).includes('*')) continue;
     for (const n of nodesOf(file)) {
-      if (!ts.isStringLiteralLike(n) || n.text !== '*' || eaInType(n)) continue;
+      if (!ts.isStringLiteralLike(n) || !EA_LITERALS.has(n.text) || eaInType(n)) continue;
       const why = eaStarAsAgent(n);
       if (why === null) continue;
       checked(id);
-      if (file === scope && declaredLit !== undefined && n === declaredLit) continue;
-      if (EA_STAR_EXCEPTIONS.has(file)) {
+      if (file === scope && n === declaredLits.get(n.text)) continue;
+      if (n.text === '*' && EA_STAR_EXCEPTIONS.has(file)) {
         starExceptionsSeen.add(file);
         continue;
       }
-      fail(id, `${where(file, n)}: '*' is spelled as an agent value (${why}); it is spelled once, as POCKET_EVERY_AGENT in ${rel(scope)}, and every other file names the constant, so no second spelling can drift (build/p380/SPEC.md D1)`);
+      fail(id, `${where(file, n)}: ${J(n.text)} is spelled as an agent value (${why}); it is spelled once, as ${EA_LITERALS.get(n.text)} in ${rel(scope)}, and every other file names the constant, so no second spelling can drift (build/p380/SPEC.md D1; build/p3801/SPEC.md D1)`);
     }
   }
   for (const [file, why] of EA_STAR_EXCEPTIONS) {
     checked(id);
     if (!starExceptionsSeen.has(file)) fail(id, `${rel(file)} is named as an exception (${why}) and no longer spells '*' beside an agent; take it off EA_STAR_EXCEPTIONS so the list holds only what is still there`);
   }
-  // (b) POCKET_EVERY_AGENT named, as code, only by its four files.
-  for (const file of dsFilesNaming('POCKET_EVERY_AGENT')) {
-    checked(id);
-    if (!EA_EVERY_NAMERS.has(file)) fail(id, `${rel(file)} names POCKET_EVERY_AGENT; it is named only in device-scope.ts, pairing.ts, invites.ts and ipc.ts (the scope, the hash and the join, the draft, and the status), so nothing else can make or read an every-agent scope (build/p380/SPEC.md D1, D4, D16)`);
+  // (b) each constant named, as code, only by its files.
+  for (const [name, namers, list] of [
+    ['POCKET_EVERY_AGENT', EA_EVERY_NAMERS, 'device-scope.ts, pairing.ts and ipc.ts (the scope, the hash and the words, and the status); invites.ts no more, since no path writes it after Phase 380.1'],
+    ['POCKET_EVERY_AGENT_AND_SHELL', EA_SHELL_NAMERS, 'device-scope.ts, pairing.ts, invites.ts and ipc.ts (the scope, the hash and the words, the draft, and the status)']
+  ]) {
+    for (const file of dsFilesNaming(name)) {
+      checked(id);
+      if (!namers.has(file)) fail(id, `${rel(file)} names ${name}; it is named only in ${list}, so nothing else can make or read a scope that holds it (build/p380/SPEC.md D1, D4, D16; build/p3801/SPEC.md D1, D4, D12)`);
+    }
   }
-  // (c) invites.ts names it ONCE, inside draftNow, under a test of the flavor.
+  // (c) invites.ts names POCKET_EVERY_AGENT_AND_SHELL ONCE outside its
+  // import, inside draftNow, under a test of the flavor.
   if (invites !== null) {
     const draft = oneFunction(invites, 'draftNow');
-    const uses = nodesOf(invites).filter((n) => ts.isIdentifier(n) && n.text === 'POCKET_EVERY_AGENT' && !eaInImport(n));
+    const uses = nodesOf(invites).filter((n) => ts.isIdentifier(n) && n.text === 'POCKET_EVERY_AGENT_AND_SHELL' && !eaInImport(n));
     checked(id, 2);
-    if (uses.length !== 1) fail(id, `${rel(invites)} names POCKET_EVERY_AGENT ${String(uses.length)} time(s) outside its import; ONCE, in draftNow, the one place a Sessions invite is drafted (build/p380/SPEC.md D4)`);
+    if (uses.length !== 1) fail(id, `${rel(invites)} names POCKET_EVERY_AGENT_AND_SHELL ${String(uses.length)} time(s) outside its import; ONCE, in draftNow, the one place a Sessions invite is drafted (build/p3801/SPEC.md D4)`);
     for (const u of uses) {
       checked(id);
       const guards = draft === null ? [] : guardsOf(invites, u, draft);
       let cond = null;
       for (let p = u.parent; p !== undefined && p !== draft; p = p.parent) if (ts.isConditionalExpression(p) && (p.whenTrue === u || p.whenFalse === u || inside(u, p.whenTrue) || inside(u, p.whenFalse))) { cond = p; break; }
       const condText = cond === null ? '' : squash(codeOfNode(invites, cond.condition));
-      if (draft === null || !inside(u, draft)) fail(id, `${where(invites, u)}: POCKET_EVERY_AGENT is named outside draftNow; only his press's draft writes an every-agent invite (build/p380/SPEC.md D4)`);
-      else if (!/flavor/.test(condText) && !guards.some((g) => /flavor/.test(g))) fail(id, `${where(invites, u)}: POCKET_EVERY_AGENT is written in draftNow under no test of the flavor; a Sessions draft is every agent's and an Orchestrator draft never is (build/p380/SPEC.md D4)`);
+      if (draft === null || !inside(u, draft)) fail(id, `${where(invites, u)}: POCKET_EVERY_AGENT_AND_SHELL is named outside draftNow; only his press's draft writes an agent-and-shell invite (build/p3801/SPEC.md D4)`);
+      else if (!/flavor/.test(condText) && !guards.some((g) => /flavor/.test(g))) fail(id, `${where(invites, u)}: POCKET_EVERY_AGENT_AND_SHELL is written in draftNow under no test of the flavor; a Sessions draft reaches the shells and an Orchestrator draft never does (build/p3801/SPEC.md D2, D4)`);
+      else {
+        // On the SESSIONS side of that test: the false arm of <flavor> === 'orchestrator', or the true arm of !==.
+        const sessionsSide =
+          cond !== null &&
+          ((/^[\w.]+==='orchestrator'$/.test(condText) && (cond.whenFalse === u || inside(u, cond.whenFalse))) ||
+            (/^[\w.]+!=='orchestrator'$/.test(condText) && (cond.whenTrue === u || inside(u, cond.whenTrue))));
+        const guardedSide = guards.some((g) => /^!\([\w.]+==='orchestrator'\)$|^[\w.]+!=='orchestrator'$/.test(g));
+        if (!sessionsSide && !guardedSide) fail(id, `${where(invites, u)}: POCKET_EVERY_AGENT_AND_SHELL is written on the Orchestrator side of the flavor's test (${J(condText)}); it is the Sessions draft's, and an Orchestrator draft is Claude Code's (build/p3801/SPEC.md D2, D4)`);
+      }
     }
   }
   // (d) joinedDeviceOf's scope agent is the invite's agent.
@@ -25058,14 +25322,20 @@ function ea1LiteralsRule() {
       const inviteParam = joined.parameters[1] !== undefined && ts.isIdentifier(joined.parameters[1].name) ? joined.parameters[1].name.text : 'invite';
       const agents = descendantsOf(joined).filter((n) => (ts.isPropertyAssignment(n) || ts.isShorthandPropertyAssignment(n)) && memberName(n) === 'agent' && ts.isObjectLiteralExpression(n.parent));
       checked(id);
-      if (agents.length !== 1 || !ts.isPropertyAssignment(agents[0]) || squash(agents[0].initializer.getText()) !== `${inviteParam}.agent`) fail(id, `${where(pairing, joined)}: joinedDeviceOf writes the scope's agent as ${J(agents.map((a) => squash(a.getText())))}; it writes exactly ${inviteParam}.agent, so a join writes the reach his press agreed to and a Claude Code link joins as Claude Code (build/p380/SPEC.md D4)`);
+      if (agents.length !== 1 || !ts.isPropertyAssignment(agents[0]) || squash(agents[0].initializer.getText()) !== `${inviteParam}.agent`) fail(id, `${where(pairing, joined)}: joinedDeviceOf writes the scope's agent as ${J(agents.map((a) => squash(a.getText())))}; it writes exactly ${inviteParam}.agent, so a join writes the reach his press agreed to, a 0.122.0 '*' link joins as '*' and a Claude Code link as Claude Code (build/p380/SPEC.md D4; build/p3801/SPEC.md D4, D6)`);
     }
   }
 }
 
-// ---- EA2, no Orchestrator every agent ----------------------------------------------------
+// ---- EA2, no Orchestrator beyond Claude Code -------------------------------------------------
 
-/** Does a function refuse POCKET_EVERY_AGENT beside a peer route: an if testing both, returning null or false? */
+/**
+ * MOVED BY PHASE 380.1 (build/p3801/SPEC.md D2): does a function refuse ANY
+ * agent but POCKET_DEVICE_AGENT beside a peer route, an `if (<agent> !==
+ * POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(<routes>))` returning null
+ * or false? Phase 380's `=== POCKET_EVERY_AGENT` named one literal, and a
+ * literal a later round adds would have passed beside the peer routes.
+ */
 function eaRefusesEveryBesidePeer(file, fn) {
   return descendantsOf(fn).some((n) => {
     if (!ts.isIfStatement(n)) return false;
@@ -25073,7 +25343,7 @@ function eaRefusesEveryBesidePeer(file, fn) {
     const then = n.thenStatement;
     const ret = ts.isReturnStatement(then) ? then : ts.isBlock(then) && then.statements.length === 1 && ts.isReturnStatement(then.statements[0]) ? then.statements[0] : null;
     const answer = ret?.expression === undefined ? '' : bare(ret.expression).getText();
-    return /===POCKET_EVERY_AGENT/.test(t) && /&&/.test(t) && /Orchestrator/.test(t) && (answer === 'null' || answer === 'false');
+    return /^(?:[\w.]+!==POCKET_DEVICE_AGENT|POCKET_DEVICE_AGENT!==[\w.]+)&&holdsAnyOrchestratorRoute\([\w.]+\)$/.test(t) && (answer === 'null' || answer === 'false');
   });
 }
 
@@ -25084,9 +25354,22 @@ function ea2OrchestratorRule() {
   if (scope === null || pairing === null) return;
   for (const [file, name] of [[scope, 'pocketDeviceScopeOf'], [pairing, 'pocketInviteOf'], [pairing, 'isPocketFulfilment']]) {
     const fn = oneFunction(file, name);
-    checked(id);
-    if (fn === null) fail(id, `${rel(file)} declares no single ${name} (build/p380/SPEC.md D2, D4)`);
-    else if (!eaRefusesEveryBesidePeer(file, fn)) fail(id, `${where(file, fn)}: ${name} has no if (<agent> === POCKET_EVERY_AGENT && <a peer route held>) return ${name === 'isPocketFulfilment' ? 'false' : 'null'};, so an Orchestrator scope or invite could claim every agent (build/p380/SPEC.md D2, D4)`);
+    checked(id, 3);
+    if (fn === null) {
+      fail(id, `${rel(file)} declares no single ${name} (build/p380/SPEC.md D2, D4)`);
+      continue;
+    }
+    if (!eaRefusesEveryBesidePeer(file, fn)) fail(id, `${where(file, fn)}: ${name} has no if (<agent> !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(<routes>)) return ${name === 'isPocketFulfilment' ? 'false' : 'null'};, so an Orchestrator scope or invite could claim more than Claude Code (build/p380/SPEC.md D2, D4; build/p3801/SPEC.md D2)`);
+    // PHASE 380.1 (D1): the reader asks the ONE membership test, and compares
+    // the agent with no wide literal of its own.
+    if (!descendantsOf(fn).some((n) => ts.isCallExpression(n) && calleeName(n) === 'isPocketDeviceAgent')) fail(id, `${where(file, fn)}: ${name} does not ask isPocketDeviceAgent(; the scope's reader, the invite's reader and the join's check ask the one membership test, so they never disagree on what parses (build/p3801/SPEC.md D1)`);
+    for (const n of descendantsOf(fn)) {
+      if (!(ts.isBinaryExpression(n) && [ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken].includes(n.operatorToken.kind))) continue;
+      const lit = [n.left, n.right].map((x) => bare(x)).find((x) => ts.isIdentifier(x) && (x.text === 'POCKET_EVERY_AGENT' || x.text === 'POCKET_EVERY_AGENT_AND_SHELL'));
+      if (lit === undefined) continue;
+      checked(id);
+      fail(id, `${where(file, n)}: ${name} compares an agent with ${lit.text}; a reader asks isPocketDeviceAgent( for membership and refuses anything but POCKET_DEVICE_AGENT beside a peer route, so no reader keys a rule on one wide literal another may slip past (build/p3801/SPEC.md D1, D2)`);
+    }
   }
   // DRIVEN.
   const s = dsLoad(scope, id);
@@ -25100,16 +25383,20 @@ function ea2OrchestratorRule() {
   try {
     const orch = [...DS_LEVELS.read, ...PR_ORCHESTRATOR].sort();
     const onePeer = [...DS_LEVELS.read, 'hold'].sort();
-    for (const [what, raw, want] of [
-      ["an every-agent scope with the four peer routes", spScope('read', { agent: '*', routes: orch }), false],
-      ["an every-agent scope with one peer route", spScope('read', { agent: '*', routes: onePeer }), false],
-      ["an every-agent scope at read and write with the four", spScope('read-write', { agent: '*', routes: [...DS_LEVELS['read-write'], ...PR_ORCHESTRATOR].sort() }), false],
-      ['a Claude Code Orchestrator scope', spScope('read', { routes: orch }), true],
-      ['an honest every-agent Sessions scope', spScope('read', { agent: '*' }), true]
-    ]) {
+    const scopeRows = [];
+    for (const [word, agent] of [['every-agent', '*'], ['agent-and-shell', '*+shell']]) {
+      scopeRows.push(
+        [`an ${word} scope with the four peer routes`, spScope('read', { agent, routes: orch }), false],
+        [`an ${word} scope with one peer route`, spScope('read', { agent, routes: onePeer }), false],
+        [`an ${word} scope at read and write with the four`, spScope('read-write', { agent, routes: [...DS_LEVELS['read-write'], ...PR_ORCHESTRATOR].sort() }), false],
+        [`an honest ${word} Sessions scope`, spScope('read', { agent }), true]
+      );
+    }
+    scopeRows.push(['a Claude Code Orchestrator scope', spScope('read', { routes: orch }), true]);
+    for (const [what, raw, want] of scopeRows) {
       checked(id);
       const got = s.pocketDeviceScopeOf(raw) !== null;
-      if (got !== want) fail(id, `pocketDeviceScopeOf ${got ? 'accepts' : 'refuses'} ${what}; it ${want ? 'accepts it' : 'refuses it whole, because Orchestrator stays Claude Code’s'} (build/p380/SPEC.md D2)`);
+      if (got !== want) fail(id, `pocketDeviceScopeOf ${got ? 'accepts' : 'refuses'} ${what}; it ${want ? 'accepts it' : 'refuses it whole, because Orchestrator stays Claude Code’s'} (build/p380/SPEC.md D2; build/p3801/SPEC.md D2)`);
     }
     // A stored invite, whole: its nine keys, its id the one its secret derives.
     const kept = { id: 'gmux.pocket.door', hash: 'a'.repeat(64), algorithm: DS_ALGORITHM, at: 1, lines: ['a line'] };
@@ -25118,33 +25405,41 @@ function ea2OrchestratorRule() {
     checked(id);
     if (p.pocketInviteOf(stored({})) === null) fail(id, `pocketInviteOf refuses the drive's honest stored Claude Code invite${recordKey === null ? ' (pairing.ts exports no POCKET_CONFIRM_RECORD_KEY, so the drive guessed its record id)' : ''}; the drive cannot tell its refusals apart (build/p378/SPEC.md D7)`);
     else {
-      for (const [what, raw, want] of [
-        ['an every-agent invite with the four peer routes', stored({ agent: '*', routes: orch }), false],
-        ['an every-agent invite with one peer route', stored({ agent: '*', routes: onePeer }), false],
+      const inviteRows = [];
+      for (const [word, agent] of [['every-agent', '*'], ['agent-and-shell', '*+shell']]) {
+        inviteRows.push(
+          [`an ${word} invite with the four peer routes`, stored({ agent, routes: orch }), false],
+          [`an ${word} invite with one peer route`, stored({ agent, routes: onePeer }), false],
+          [`an honest ${word} Sessions invite`, stored({ agent }), true]
+        );
+      }
+      inviteRows.push(
         ['a Claude Code Orchestrator invite', stored({ routes: orch }), true],
-        ['an honest every-agent Sessions invite', stored({ agent: '*' }), true],
         ['an invite of another agent', stored({ agent: 'codex' }), false],
-        ['an invite of the agent "all"', stored({ agent: 'all' }), false]
-      ]) {
+        ['an invite of the agent "all"', stored({ agent: 'all' }), false],
+        ["an invite of the agent 'shell'", stored({ agent: 'shell' }), false],
+        ["an invite of the agent '*+SHELL'", stored({ agent: '*+SHELL' }), false]
+      );
+      for (const [what, raw, want] of inviteRows) {
         checked(id);
         const read = p.pocketInviteOf(raw);
         const got = read !== null;
-        if (got !== want) fail(id, `pocketInviteOf ${got ? 'accepts' : 'refuses'} ${what}; it ${want ? 'accepts it' : 'refuses it whole'} (build/p380/SPEC.md D2)`);
+        if (got !== want) fail(id, `pocketInviteOf ${got ? 'accepts' : 'refuses'} ${what}; it ${want ? 'accepts it' : 'refuses it whole'} (build/p380/SPEC.md D2; build/p3801/SPEC.md D1, D2)`);
         else if (got && read.agent !== raw.agent) fail(id, `pocketInviteOf reads ${what} back with the agent ${J(read.agent)}; it answers the literal it read, ${J(raw.agent)}, never a re-derived one (build/p380/SPEC.md D2)`);
       }
     }
-    // Row 15, and the invite's own refusal standing alone: a device scope that
-    // would parse (Claude Code) over an every-agent invite with peer routes.
-    const cases = spFulfilCases(p.phoneIdOf).filter(([what]) => /^\(15\)/.test(what));
+    // Rows 15 and 18, and the invite's own refusal standing alone: a device
+    // scope that would parse (Claude Code) over a wide invite with peer routes.
+    const cases = spFulfilCases(p.phoneIdOf).filter(([what]) => /^\((?:15|18)\)/.test(what));
     checked(id);
-    if (cases.length !== 1) fail(id, 'SP2’s cases hold no row (15); the every-agent invite beside the peer routes has nothing to refuse it (build/p380/SPEC.md D4)');
+    if (cases.length !== 2) fail(id, 'SP2’s cases hold no rows (15) and (18); a wide invite beside the peer routes has nothing to refuse it (build/p380/SPEC.md D4; build/p3801/SPEC.md D4)');
     for (const [what, before, after, invite, device, want] of cases) {
       checked(id);
-      if (p.isPocketFulfilment(before, after, invite, device) !== want) fail(id, `isPocketFulfilment accepts ${what}; it refuses it (build/p380/SPEC.md D4, row 15)`);
+      if (p.isPocketFulfilment(before, after, invite, device) !== want) fail(id, `isPocketFulfilment accepts ${what}; it refuses it (build/p380/SPEC.md D4, row 15; build/p3801/SPEC.md D4, row 18)`);
       const asClaude = { ...device, scope: { ...device.scope, agent: 'claude' } };
       const afterClaude = { ...after, phones: after.phones.map((d) => (d.id === device.id ? asClaude : d)) };
       checked(id);
-      if (p.isPocketFulfilment(before, afterClaude, invite, asClaude) !== false) fail(id, 'isPocketFulfilment accepts a Claude Code Orchestrator device over an every-agent invite that carries the four peer routes; an every-agent invite beside a peer route is refused by the check itself (build/p380/SPEC.md D4, row 15)');
+      if (p.isPocketFulfilment(before, afterClaude, invite, asClaude) !== false) fail(id, `isPocketFulfilment accepts a Claude Code Orchestrator device over ${what.replace(/^\(\d+\) /, '')}; a wide invite beside a peer route is refused by the check itself (build/p380/SPEC.md D4; build/p3801/SPEC.md D2, D4)`);
     }
   } catch (err) {
     fail(id, `the readers threw when driven: ${err instanceof Error ? err.message : String(err)}`);
@@ -25152,6 +25447,28 @@ function ea2OrchestratorRule() {
 }
 
 // ---- EA3, the reach --------------------------------------------------------------------
+// MOVED BY PHASE 380.1 (build/p3801/SPEC.md D8): the agent test is
+// agentInScope(<agent>, <scopeAgent>), sessionInScope's one call. Its '*' arm
+// asks the compiled list and names no shell, exactly as 0.122.0; its '*+shell'
+// arm is that || <agent> === SHELL_SESSION_AGENT, declared once, here, as the
+// literal 'shell', and not exported.
+
+/**
+ * Is `node` (inside `fn`) reached only when `<sa>` is POCKET_EVERY_AGENT_AND_SHELL?
+ * Under a test of `<sa> === POCKET_EVERY_AGENT_AND_SHELL` (an if, a ternary, an
+ * &&), or after BOTH early returns `if (<sa> === POCKET_DEVICE_AGENT) return …;`
+ * and `if (<sa> === POCKET_EVERY_AGENT) return …;` in the function's own body
+ * (the scope's agent is one of the three literals by its type and its reader).
+ */
+function eaOnShellArm(file, fn, node, sa) {
+  const want = `${sa}===POCKET_EVERY_AGENT_AND_SHELL`;
+  if (guardsOf(file, node, fn).some((g) => g === want || g === `POCKET_EVERY_AGENT_AND_SHELL===${sa}` || g === `!(${sa}!==POCKET_EVERY_AGENT_AND_SHELL)`)) return true;
+  if (fn.body === undefined || !ts.isBlock(fn.body)) return false;
+  const top = fn.body.statements.find((st) => inside(node, st) || st === node);
+  if (top === undefined) return false;
+  const conds = fn.body.statements.filter((st) => st.getStart() < top.getStart()).map((st) => earlyReturnCond(file, st)).filter((c) => c !== null);
+  return conds.includes(`${sa}===POCKET_DEVICE_AGENT`) && conds.includes(`${sa}===POCKET_EVERY_AGENT`);
+}
 
 function ea3ReachRule() {
   const id = 'EA3';
@@ -25161,70 +25478,114 @@ function ea3ReachRule() {
   const imports = specifiersOf(scope).map(({ text }) => text);
   const importsRegistry = nodesOf(scope).some((n) => ts.isImportDeclaration(n) && ts.isStringLiteral(n.moduleSpecifier) && n.moduleSpecifier.text === '../agents/registry' && n.importClause?.namedBindings !== undefined && ts.isNamedImports(n.importClause.namedBindings) && n.importClause.namedBindings.elements.some((e) => e.name.text === 'LAUNCHABLE_AGENT_IDS' && (e.propertyName === undefined || e.propertyName.text === 'LAUNCHABLE_AGENT_IDS')));
   checked(id);
-  if (!importsRegistry) fail(id, `${rel(scope)} does not import LAUNCHABLE_AGENT_IDS from '../agents/registry' (it imports ${J(imports)}); the every-agent reach is the COMPILED launchable list, which no configuration reaches (build/p380/SPEC.md D5; refusal 5)`);
+  if (!importsRegistry) fail(id, `${rel(scope)} does not import LAUNCHABLE_AGENT_IDS from '../agents/registry' (it imports ${J(imports)}); the reach is the COMPILED launchable list, which no configuration reaches (build/p380/SPEC.md D5; refusal 5)`);
   const local = nodesOf(scope).filter((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === 'LAUNCHABLE_AGENT_IDS');
   checked(id);
   if (local.length > 0) fail(id, `${where(scope, local[0])}: device-scope.ts declares its own LAUNCHABLE_AGENT_IDS; it reads the registry's (build/p380/SPEC.md D5)`);
-  const fn = oneFunction(scope, 'sessionInScope');
-  checked(id);
+  // SHELL_SESSION_AGENT: declared ONCE under src/, in device-scope.ts, as the literal 'shell', and not exported.
+  const shellDecls = [];
+  for (const file of productionSources()) {
+    if (!sourceOf(file).includes('SHELL_SESSION_AGENT')) continue;
+    for (const n of nodesOf(file)) if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === 'SHELL_SESSION_AGENT') shellDecls.push({ file, n });
+  }
+  checked(id, 3);
+  if (shellDecls.length !== 1 || shellDecls[0].file !== scope) fail(id, `SHELL_SESSION_AGENT is declared ${shellDecls.length === 0 ? 'nowhere' : shellDecls.map((d) => where(d.file, d.n)).join(', ')}; ONCE, in ${rel(scope)}, so the one word a shell is reached by is spelled in one place (build/p3801/SPEC.md D8)`);
+  else {
+    const d = shellDecls[0].n;
+    const lit = d.initializer === undefined ? undefined : bare(d.initializer);
+    if (lit === undefined || !ts.isStringLiteralLike(lit) || lit.text !== 'shell') fail(id, `${where(scope, d)}: SHELL_SESSION_AGENT is ${lit === undefined ? 'not a literal' : J(lit.getText())}; it is the literal 'shell', the agent AgentKind gives a shell session, exactly (build/p3801/SPEC.md D8)`);
+    const stmt = d.parent?.parent;
+    const exported = (stmt !== undefined && ts.isVariableStatement(stmt) && (stmt.modifiers ?? []).some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) || nodesOf(scope).some((n) => ts.isExportSpecifier(n) && (n.propertyName ?? n.name).text === 'SHELL_SESSION_AGENT') || nodesOf(scope).some((n) => ts.isExportAssignment(n));
+    if (exported) fail(id, `${where(scope, d)}: SHELL_SESSION_AGENT is exported; it is device-scope.ts's own, named only by agentInScope's agent-and-shell arm, so no other file can reach a shell by it (build/p3801/SPEC.md D8)`);
+  }
+  // No other 'shell' spelled in device-scope.ts (as a value: the constant's own
+  // type, Extract<AgentKind, 'shell'>, names the word a type holds and reaches nothing).
+  for (const n of nodesOf(scope)) {
+    if (!ts.isStringLiteralLike(n) || !/^shell$/i.test(n.text) || eaInType(n)) continue;
+    if (shellDecls.length === 1 && shellDecls[0].file === scope && shellDecls[0].n.initializer !== undefined && bare(shellDecls[0].n.initializer) === n) continue;
+    checked(id);
+    fail(id, `${where(scope, n)}: device-scope.ts spells ${J(n.text)} beside SHELL_SESSION_AGENT; the shell is reached by that one constant and nothing else (build/p3801/SPEC.md D8)`);
+  }
+  const ss = oneFunction(scope, 'sessionInScope');
+  const fn = oneFunction(scope, 'agentInScope');
+  checked(id, 2);
+  if (ss === null) fail(id, `${rel(scope)} declares no single sessionInScope (D1)`);
   if (fn === null) {
-    fail(id, `${rel(scope)} declares no single sessionInScope (D1)`);
+    fail(id, `${rel(scope)} declares no single agentInScope; sessionInScope's agent test is that ONE function (build/p3801/SPEC.md D8)`);
     return;
   }
-  const session = fn.parameters[0] !== undefined && ts.isIdentifier(fn.parameters[0].name) ? fn.parameters[0].name.text : 'session';
-  const scopeName = fn.parameters[1] !== undefined && ts.isIdentifier(fn.parameters[1].name) ? fn.parameters[1].name.text : 'scope';
-  // The every-agent arm: one LAUNCHABLE_AGENT_IDS.includes(<session>.agent) under a test of <scope>.agent === POCKET_EVERY_AGENT.
+  const agent = fn.parameters[0] !== undefined && ts.isIdentifier(fn.parameters[0].name) ? fn.parameters[0].name.text : 'agent';
+  const sa = fn.parameters[1] !== undefined && ts.isIdentifier(fn.parameters[1].name) ? fn.parameters[1].name.text : 'scopeAgent';
+  // ONE LAUNCHABLE_AGENT_IDS.includes(<agent>), never under a Claude Code test alone.
   const asks = descendantsOf(fn).filter((n) => ts.isCallExpression(n) && squash(n.expression.getText()) === 'LAUNCHABLE_AGENT_IDS.includes');
   checked(id);
-  if (asks.length !== 1) fail(id, `${where(scope, fn)}: sessionInScope asks LAUNCHABLE_AGENT_IDS.includes( ${String(asks.length)} time(s); once, on its every-agent arm (build/p380/SPEC.md D5)`);
-  for (const a of asks) {
-    checked(id, 2);
-    const arg = a.arguments[0] === undefined ? '' : squash(bare(a.arguments[0]).getText());
-    if (arg !== `${session}.agent`) fail(id, `${where(scope, a)}: the every-agent arm asks the list about ${J(arg)}; it asks about ${session}.agent (build/p380/SPEC.md D5)`);
-    let arm = false;
-    for (let p = a.parent; p !== undefined && p !== fn; p = p.parent) {
-      if (ts.isConditionalExpression(p)) {
-        const c = squash(codeOfNode(scope, p.condition));
-        if ((inside(a, p.whenTrue) && c === `${scopeName}.agent===POCKET_EVERY_AGENT`) || (inside(a, p.whenFalse) && c === `${scopeName}.agent!==POCKET_EVERY_AGENT`)) arm = true;
-      }
-    }
-    if (!arm && guardsOf(scope, a, fn).includes(`${scopeName}.agent===POCKET_EVERY_AGENT`)) arm = true;
-    if (!arm) fail(id, `${where(scope, a)}: the compiled list is asked under no test of ${scopeName}.agent === POCKET_EVERY_AGENT; it is the every-agent arm's alone, and a Claude Code scope reaches Claude Code exactly as before (build/p380/SPEC.md D5)`);
-  }
-  // Never <session>.agent compared with <scope>.agent (a session whose agent were literally '*' would match), and no 'shell'.
+  if (asks.length !== 1) fail(id, `${where(scope, fn)}: agentInScope asks LAUNCHABLE_AGENT_IDS.includes( ${String(asks.length)} time(s); once, the compiled list both wide literals share (build/p380/SPEC.md D5; build/p3801/SPEC.md D8)`);
+  // The '*' arm: the expression an `if (<sa> === POCKET_EVERY_AGENT) return <x>;` or a ternary's true arm answers names no shell.
+  const everyArms = [];
   for (const n of descendantsOf(fn)) {
-    if (ts.isBinaryExpression(n) && [ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken].includes(n.operatorToken.kind)) {
+    if (ts.isIfStatement(n) && squash(codeOfNode(scope, n.expression)) === `${sa}===POCKET_EVERY_AGENT`) everyArms.push(n.thenStatement);
+    if (ts.isConditionalExpression(n) && squash(codeOfNode(scope, n.condition)) === `${sa}===POCKET_EVERY_AGENT`) everyArms.push(n.whenTrue);
+  }
+  checked(id);
+  if (everyArms.length !== 1) fail(id, `${where(scope, fn)}: agentInScope has ${String(everyArms.length)} arm(s) under a test of ${sa} === POCKET_EVERY_AGENT; ONE, the every-agent arm 0.122.0 shipped (build/p3801/SPEC.md D6, D8)`);
+  // Every name the '*' arm reads: through a const it names, to what that const holds.
+  const armText = (arm) => {
+    let text = squash(codeOfNode(scope, arm));
+    for (const id2 of descendantsOf(arm).filter((x) => ts.isIdentifier(x))) {
+      const decl = descendantsOf(fn).find((x) => ts.isVariableDeclaration(x) && ts.isIdentifier(x.name) && x.name.text === id2.text && x.initializer !== undefined);
+      if (decl !== undefined) text += squash(codeOfNode(scope, decl.initializer));
+    }
+    return text;
+  };
+  for (const arm of everyArms) {
+    checked(id);
+    if (/SHELL_SESSION_AGENT|'shell'|"shell"/i.test(armText(arm))) fail(id, `${where(scope, arm)}: agentInScope's every-agent arm names a shell; '*' keeps the meaning 0.122.0 shipped, agents alone, so no Mac or link made before Phase 380.1 reaches a shell without a press (build/p3801/SPEC.md D6, D8)`);
+    else if (!/LAUNCHABLE_AGENT_IDS\.includes/.test(armText(arm))) fail(id, `${where(scope, arm)}: agentInScope's every-agent arm does not answer the compiled list (build/p380/SPEC.md D5)`);
+  }
+  // SHELL_SESSION_AGENT named in agentInScope ONCE, as a side of === with <agent>, on the agent-and-shell arm alone; and nowhere else in the file but its declaration.
+  const shellUses = nodesOf(scope).filter((n) => ts.isIdentifier(n) && n.text === 'SHELL_SESSION_AGENT' && !(ts.isVariableDeclaration(n.parent) && n.parent.name === n));
+  checked(id);
+  if (shellUses.length !== 1 || !inside(shellUses[0], fn)) fail(id, `${rel(scope)}: SHELL_SESSION_AGENT is named ${String(shellUses.length)} time(s) outside its declaration${shellUses.length === 1 ? ', outside agentInScope' : ''}; ONCE, in agentInScope's agent-and-shell arm (build/p3801/SPEC.md D8)`);
+  for (const u of shellUses) {
+    if (!inside(u, fn)) continue;
+    const cmp = u.parent;
+    const ok = ts.isBinaryExpression(cmp) && cmp.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken && [cmp.left, cmp.right].some((x) => ts.isIdentifier(bare(x)) && bare(x).text === agent);
+    checked(id, 2);
+    if (!ok) fail(id, `${where(scope, u)}: SHELL_SESSION_AGENT is read as ${J(squash(cmp.getText()).slice(0, 60))}; it is compared with ${agent} by === and nothing else (build/p3801/SPEC.md D8)`);
+    if (!eaOnShellArm(scope, fn, u, sa)) fail(id, `${where(scope, u)}: the shell test is reached under no test that ${sa} is POCKET_EVERY_AGENT_AND_SHELL; only that arm adds a shell, so a '*' or Claude Code scope never reaches one (build/p3801/SPEC.md D6, D8)`);
+  }
+  // Never <agent> compared with <scopeAgent>, in agentInScope or sessionInScope.
+  for (const [f, a, b] of [[fn, agent, sa], ...(ss === null ? [] : [[ss, `${ss.parameters[0]?.name?.getText() ?? 'session'}.agent`, `${ss.parameters[1]?.name?.getText() ?? 'scope'}.agent`]])]) {
+    for (const n of descendantsOf(f)) {
+      if (!(ts.isBinaryExpression(n) && [ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken].includes(n.operatorToken.kind))) continue;
       const sides = [squash(bare(n.left).getText()), squash(bare(n.right).getText())].sort();
       checked(id);
-      if (J(sides) === J([`${scopeName}.agent`, `${session}.agent`].sort())) fail(id, `${where(scope, n)}: sessionInScope compares ${session}.agent with ${scopeName}.agent; never, because under an every-agent scope a session whose agent is literally '*' would be inside (build/p380/SPEC.md D5)`);
-    }
-    if (ts.isStringLiteralLike(n) && /^shell$/i.test(n.text)) {
-      checked(id);
-      fail(id, `${where(scope, n)}: sessionInScope names 'shell'; the reach is the compiled launchable list and nothing added beside it, so a shell is outside because the list does not hold it (build/p380/SPEC.md D5)`);
+      if (J(sides) === J([a, b].sort())) fail(id, `${where(scope, n)}: the agent test compares ${a} with ${b}; never, because a session whose agent is literally '*' or '*+shell' would be inside (build/p380/SPEC.md D5; build/p3801/SPEC.md D8)`);
     }
   }
-  // DRIVEN, the attack's rows.
+  // DRIVEN, D8's matrix under each literal.
   const mod = dsLoad(scope, id);
   if (mod === null || typeof mod.sessionInScope !== 'function') return;
-  const every = spScope('read', { agent: '*' });
+  const matrix = dsAgentMatrix(id);
+  if (matrix === null) return;
   try {
-    for (const [what, s, want] of [
-      ["a session whose agent is '*' itself", dsSession('x-star', '*', SP_P1), false],
-      ['a shell', dsSession('x-shell', 'shell', SP_P1), false],
-      ['an overlay-only id', dsSession('x-overlay', 'myagent', SP_P1), false],
-      ['the Cursor IDE capture row', dsSession('x-cursoride', 'cursoride', SP_P1), false],
-      ['a Codex session in the folder', dsSession('x-codex', 'codex', SP_P1), true],
-      ['a Codex session on another machine', dsSession('x-far', 'codex', SP_P1, { machine: { id: 'm1', label: 'far' } }), false]
-    ]) {
-      checked(id);
-      if (mod.sessionInScope(s, every) !== want) fail(id, `sessionInScope answers ${String(!want)} for ${what} under an every-agent scope; it answers ${String(want)} (build/p380/SPEC.md D5)`);
+    for (const [word, agent2, col] of [['Claude Code', 'claude', 3], ['every-agent', '*', 2], ['agent-and-shell', '*+shell', 4]]) {
+      const sc = spScope('read', { agent: agent2 });
+      for (const row of matrix) {
+        checked(id);
+        const want = row[col];
+        if (mod.sessionInScope(row[1], sc) !== want) fail(id, `sessionInScope answers ${String(!want)} for ${row[0]} under a ${word} scope; it answers ${String(want)} (build/p380/SPEC.md D5; build/p3801/SPEC.md D8)`);
+      }
     }
   } catch (err) {
     fail(id, `sessionInScope threw when driven: ${err instanceof Error ? err.message : String(err)}`);
   }
 }
 
-// ---- EA4, nothing moves the agent --------------------------------------------------------
+// ---- EA4, nothing moves the agent but one narrowing ---------------------------------------
+// MOVED BY PHASE 380.1 (build/p3801/SPEC.md D5, D6): shellsTakenFrom is the
+// one composer that writes an agent other than its scope's own, and it writes
+// POCKET_EVERY_AGENT only on a scope whose agent is POCKET_EVERY_AGENT_AND_SHELL.
 
 function ea4KeepRule() {
   const id = 'EA4';
@@ -25244,12 +25605,44 @@ function ea4KeepRule() {
       if (!((ts.isPropertyAssignment(n) || ts.isShorthandPropertyAssignment(n)) && memberName(n) === 'agent' && ts.isObjectLiteralExpression(n.parent))) continue;
       checked(id);
       const value = ts.isPropertyAssignment(n) ? squash(bare(n.initializer).getText()) : 'agent';
-      if (name === 'devicesWithScope' || param === null || value !== `${param}.agent`) fail(id, `${where(file, n)}: ${name} writes the agent ${J(value)}; ${name === 'devicesWithScope' ? 'it writes no agent of its own, it hands each row the scope the press composed' : `it keeps ${String(param)}.agent`}, so a level press never moves which agents a Mac reaches (build/p380/SPEC.md D6)`);
+      if (name === 'devicesWithScope' || param === null || value !== `${param}.agent`) fail(id, `${where(file, n)}: ${name} writes the agent ${J(value)}; ${name === 'devicesWithScope' ? 'it writes no agent of its own, it hands each row the scope the press composed' : `it keeps ${String(param)}.agent`}, so a level press never moves which sessions a Mac reaches (build/p380/SPEC.md D6; build/p3801/SPEC.md D6)`);
     }
   }
-  // No object literal in the domain writes a scope's agent (a literal with agent and invite) but the four that may.
+  // shellsTakenFrom: its one agent write is POCKET_EVERY_AGENT, under a test that its scope's agent is POCKET_EVERY_AGENT_AND_SHELL.
+  const taken = oneFunction(scope, 'shellsTakenFrom');
+  checked(id);
+  if (taken === null) fail(id, `${rel(scope)} declares no single shellsTakenFrom, the one composer of the one narrowing (build/p3801/SPEC.md D5)`);
+  else {
+    const p0 = taken.parameters[0] !== undefined && ts.isIdentifier(taken.parameters[0].name) ? taken.parameters[0].name.text : 'scope';
+    const writes = descendantsOf(taken).filter((n) => (ts.isPropertyAssignment(n) || ts.isShorthandPropertyAssignment(n)) && memberName(n) === 'agent' && ts.isObjectLiteralExpression(n.parent));
+    checked(id);
+    if (writes.length !== 1) fail(id, `${where(scope, taken)}: shellsTakenFrom writes an agent ${String(writes.length)} time(s); once, POCKET_EVERY_AGENT (build/p3801/SPEC.md D5)`);
+    for (const w of writes) {
+      const value = ts.isPropertyAssignment(w) ? squash(bare(w.initializer).getText()) : 'agent';
+      checked(id, 2);
+      if (value !== 'POCKET_EVERY_AGENT') fail(id, `${where(scope, w)}: shellsTakenFrom writes the agent ${J(value)}; it writes POCKET_EVERY_AGENT alone, the narrowing's one direction (build/p3801/SPEC.md D5)`);
+      const guards = guardsOf(scope, w, taken);
+      const top = taken.body !== undefined && ts.isBlock(taken.body) ? taken.body.statements.find((st) => inside(w, st)) : undefined;
+      const early = top === undefined || !ts.isBlock(taken.body) ? [] : taken.body.statements.filter((st) => st.getStart() < top.getStart()).map((st) => earlyReturnCond(scope, st)).filter((c) => c !== null);
+      const guarded = guards.includes(`${p0}.agent===POCKET_EVERY_AGENT_AND_SHELL`) || early.includes(`${p0}.agent!==POCKET_EVERY_AGENT_AND_SHELL`);
+      if (!guarded) fail(id, `${where(scope, w)}: shellsTakenFrom writes POCKET_EVERY_AGENT under ${J([...guards, ...early])}; only under a test that ${p0}.agent === POCKET_EVERY_AGENT_AND_SHELL, so it never narrows a Claude Code scope to every agent (build/p3801/SPEC.md D5)`);
+    }
+    // No composer anywhere writes the third literal: a widening has no composer.
+    for (const file of domainFilesNow()) {
+      if (!sourceOf(file).includes('POCKET_EVERY_AGENT_AND_SHELL')) continue;
+      for (const n of nodesOf(file)) {
+        if (!((ts.isPropertyAssignment(n)) && memberName(n) === 'agent' && ts.isObjectLiteralExpression(n.parent))) continue;
+        if (!/POCKET_EVERY_AGENT_AND_SHELL/.test(squash(n.initializer.getText()))) continue;
+        const draft = file === SP_INVITES ? oneFunction(file, 'draftNow') : null;
+        checked(id);
+        if (draft !== null && inside(n, draft)) continue;
+        fail(id, `${where(file, n)}: an object literal writes the agent POCKET_EVERY_AGENT_AND_SHELL; only draftNow, his press on Make link, writes it, so no path widens a Mac or a link to shells without a new link (build/p3801/SPEC.md D4, D6)`);
+      }
+    }
+  }
+  // No object literal in the domain writes a scope's agent (a literal with agent, invite and level) but the five that may.
   const allowed = [
-    [scope, 'pocketDeviceScopeOf'], [scope, 'raisedScopeOf'], [scope, 'loweredScopeOf'], [pairing, 'joinedDeviceOf']
+    [scope, 'pocketDeviceScopeOf'], [scope, 'raisedScopeOf'], [scope, 'loweredScopeOf'], [scope, 'shellsTakenFrom'], [pairing, 'joinedDeviceOf']
   ].map(([file, name]) => (file === null ? null : { file, fn: oneFunction(file, name) })).filter((x) => x !== null && x.fn !== null);
   for (const file of domainFilesNow()) {
     if (!sourceOf(file).includes('agent')) continue;
@@ -25259,17 +25652,32 @@ function ea4KeepRule() {
       if (!names.includes('agent') || !names.includes('invite') || !names.includes('level')) continue;
       checked(id);
       if (allowed.some((a) => a.file === file && inside(n, a.fn))) continue;
-      fail(id, `${where(file, n)}: an object literal writes a scope's agent (it holds agent, invite and level); only pocketDeviceScopeOf's read, joinedDeviceOf's join and the raise and the lowering compose one, so no other path can move a Mac's agent (build/p380/SPEC.md D6)`);
+      fail(id, `${where(file, n)}: an object literal writes a scope's agent (it holds agent, invite and level); only pocketDeviceScopeOf's read, joinedDeviceOf's join, the raise, the lowering and shellsTakenFrom compose one, so no other path can move a Mac's agent (build/p380/SPEC.md D6; build/p3801/SPEC.md D5)`);
     }
   }
-  // DRIVEN: a level press keeps the agent.
+  // DRIVEN: a level press keeps each literal; shellsTakenFrom narrows one way.
   const mod = dsLoad(scope, id);
   if (mod === null || typeof mod.raisedScopeOf !== 'function' || typeof mod.loweredScopeOf !== 'function') return;
   try {
-    for (const agent of ['*', 'claude']) {
+    for (const agent of ['*+shell', '*', 'claude']) {
       checked(id, 2);
-      if (mod.raisedScopeOf(spScope('read', { agent })).agent !== agent) fail(id, `raisedScopeOf moves the agent ${J(agent)}; it keeps it (build/p380/SPEC.md D6)`);
-      if (mod.loweredScopeOf(spScope('read-write', { agent })).agent !== agent) fail(id, `loweredScopeOf moves the agent ${J(agent)}; it keeps it, so the lowering of an every-agent Mac is still a subtraction (build/p380/SPEC.md D6)`);
+      if (mod.raisedScopeOf(spScope('read', { agent })).agent !== agent) fail(id, `raisedScopeOf moves the agent ${J(agent)}; it keeps it (build/p380/SPEC.md D6; build/p3801/SPEC.md D6)`);
+      if (mod.loweredScopeOf(spScope('read-write', { agent })).agent !== agent) fail(id, `loweredScopeOf moves the agent ${J(agent)}; it keeps it, so the lowering of a wide Mac is still a subtraction (build/p380/SPEC.md D6; build/p3801/SPEC.md D6)`);
+    }
+    checked(id);
+    if (typeof mod.shellsTakenFrom !== 'function') fail(id, `${rel(scope)} exports no shellsTakenFrom to drive (build/p3801/SPEC.md §6)`);
+    else {
+      for (const level of ['read', 'read-write']) {
+        const from = spScope(level, { agent: '*+shell' });
+        const got = mod.shellsTakenFrom(from);
+        checked(id);
+        if (J(got) !== J({ ...from, agent: '*' })) fail(id, `shellsTakenFrom of an agent-and-shell scope at ${level} answers ${J(got)}; it answers the same scope with the agent '*' and every other key as it was (build/p3801/SPEC.md D5)`);
+      }
+      for (const agent of ['*', 'claude']) {
+        const from = spScope('read', { agent });
+        checked(id);
+        if (J(mod.shellsTakenFrom(from)) !== J(from)) fail(id, `shellsTakenFrom of a ${agent === '*' ? 'every-agent' : 'Claude Code'} scope answers ${J(mod.shellsTakenFrom(from))}; it answers the scope as it is, never '*+shell' and never a narrowing of its own (build/p3801/SPEC.md D5)`);
+      }
     }
   } catch (err) {
     fail(id, `the scope composers threw when driven: ${err instanceof Error ? err.message : String(err)}`);
@@ -25410,35 +25818,367 @@ function ea5JoinerRule() {
 }
 
 // ---- EA6, the status ---------------------------------------------------------------------
+// MOVED BY PHASE 380.1 (build/p3801/SPEC.md D12): everyAgent is set for either
+// wide literal, and shells beside it for the third alone.
+
+/** A guard that tests an agent against one of the given wide literals (either order), squashed. */
+function eaTestsLiteral(g, names) {
+  const one = (t) => names.some((n) => new RegExp(`^(?:[\\w.]*\\bagent===${n}|${n}===[\\w.]*\\bagent)$`).test(t));
+  return one(g) || (/\|\|/.test(g) && g.split('||').every((t) => one(t)));
+}
 
 function ea6StatusRule() {
   const id = 'EA6';
   const ipc = eaFile(AR_IPC, id);
   if (ipc === null) return;
-  const props = nodesOf(ipc).filter((n) => (ts.isPropertyAssignment(n) || ts.isShorthandPropertyAssignment(n)) && memberName(n) === 'everyAgent' && ts.isObjectLiteralExpression(n.parent) && !eaInType(n));
-  checked(id);
-  if (props.length === 0) fail(id, `${rel(ipc)} sets everyAgent nowhere, so the window cannot tell a Mac or link that reaches every agent from one that reaches Claude Code (build/p380/SPEC.md D16)`);
-  for (const p of props) {
-    checked(id, 3);
-    const value = ts.isPropertyAssignment(p) ? bare(p.initializer) : undefined;
-    if (value === undefined || value.kind !== ts.SyntaxKind.TrueKeyword) fail(id, `${where(ipc, p)}: everyAgent is set to ${value === undefined ? 'a name' : J(value.getText())}; it is the literal true, or absent (build/p380/SPEC.md D16)`);
-    let fn = p.parent;
-    while (fn !== undefined && !ts.isFunctionLike(fn)) fn = fn.parent;
-    const guards = guardsOf(ipc, p, fn ?? null);
-    if (!guards.some((g) => /^[\w.]+\.agent===POCKET_EVERY_AGENT$/.test(g))) fail(id, `${where(ipc, p)}: everyAgent is set under ${J(guards)}; only under a test of a scope's or invite's agent === POCKET_EVERY_AGENT, so a status never says every agent of a share that does not reach it (build/p380/SPEC.md D16)`);
-    const orchestrator = guards.find((g) => /^(?:isOrchestrator\w*\(|[\w.]*flavor==='orchestrator')/.test(g));
-    const holder = p.parent;
-    const flavorHere = holder.properties.some((m) => memberName(m) === 'flavor');
-    if (orchestrator !== undefined || flavorHere) fail(id, `${where(ipc, p)}: everyAgent is set ${flavorHere ? 'beside a flavor' : `under ${J(orchestrator)}`}; never on an Orchestrator row, which is Claude Code's by its reader (build/p380/SPEC.md D16)`);
+  for (const [prop, names, what] of [
+    ['everyAgent', ['POCKET_EVERY_AGENT', 'POCKET_EVERY_AGENT_AND_SHELL'], "one of the two wide literals, POCKET_EVERY_AGENT or POCKET_EVERY_AGENT_AND_SHELL"],
+    ['shells', ['POCKET_EVERY_AGENT_AND_SHELL'], 'POCKET_EVERY_AGENT_AND_SHELL alone']
+  ]) {
+    const props = nodesOf(ipc).filter((n) => (ts.isPropertyAssignment(n) || ts.isShorthandPropertyAssignment(n)) && memberName(n) === prop && ts.isObjectLiteralExpression(n.parent) && !eaInType(n));
+    checked(id);
+    if (props.length === 0) fail(id, `${rel(ipc)} sets ${prop} nowhere, so the window cannot tell a Mac or link that reaches ${prop === 'shells' ? 'the shells' : 'every agent'} from one that reaches less (build/p380/SPEC.md D16; build/p3801/SPEC.md D12)`);
+    for (const p of props) {
+      checked(id, 3);
+      const value = ts.isPropertyAssignment(p) ? bare(p.initializer) : undefined;
+      if (value === undefined || value.kind !== ts.SyntaxKind.TrueKeyword) fail(id, `${where(ipc, p)}: ${prop} is set to ${value === undefined ? 'a name' : J(value.getText())}; it is the literal true, or absent (build/p380/SPEC.md D16; build/p3801/SPEC.md D12)`);
+      let fn = p.parent;
+      while (fn !== undefined && !ts.isFunctionLike(fn)) fn = fn.parent;
+      const guards = guardsOf(ipc, p, fn ?? null);
+      // A guard read as an if around it, or an early return before it in its function's own body.
+      const top = fn?.body !== undefined && ts.isBlock(fn.body) ? fn.body.statements.find((st) => inside(p, st)) : undefined;
+      const early = top === undefined ? [] : fn.body.statements.filter((st) => st.getStart() < top.getStart()).map((st) => earlyReturnCond(ipc, st)).filter((c) => c !== null);
+      const tested = guards.some((g) => eaTestsLiteral(g, names));
+      if (!tested) fail(id, `${where(ipc, p)}: ${prop} is set under ${J(guards)}${early.length > 0 ? ` after the early returns ${J(early)}` : ''}; only under a test that a scope's or invite's agent is ${what}, so a status never says a share reaches what it does not (build/p380/SPEC.md D16; build/p3801/SPEC.md D12)`);
+      const orchestrator = guards.find((g) => /^(?:isOrchestrator\w*\(|[\w.]*flavor==='orchestrator')/.test(g));
+      const holder = p.parent;
+      const flavorHere = holder.properties.some((m) => memberName(m) === 'flavor');
+      if (orchestrator !== undefined || flavorHere) fail(id, `${where(ipc, p)}: ${prop} is set ${flavorHere ? 'beside a flavor' : `under ${J(orchestrator)}`}; never on an Orchestrator row, which is Claude Code's by its reader (build/p380/SPEC.md D16; build/p3801/SPEC.md D12)`);
+      // D12: a row that says shells says everyAgent too.
+      if (prop === 'shells' && !holder.properties.some((m) => memberName(m) === 'everyAgent' && ts.isPropertyAssignment(m) && bare(m.initializer).kind === ts.SyntaxKind.TrueKeyword)) fail(id, `${where(ipc, p)}: shells is set on a row that does not say everyAgent: true; a row that reaches the shells reaches every agent too, so the window's Claude-alone test keeps reading everyAgent (build/p3801/SPEC.md D12)`);
+      // A named composer's callers: never under an Orchestrator test, never handed a row with a flavor.
+      const composer = fn !== undefined && ts.isFunctionDeclaration(fn) && fn.name !== undefined ? fn.name.text : null;
+      if (composer === null) continue;
+      for (const c of callsOf(ipc).filter((c2) => ts.isIdentifier(c2.expression) && c2.expression.text === composer)) {
+        checked(id);
+        const cg = guardsOf(ipc, c);
+        const orch = cg.find((g) => /^(?:isOrchestrator\w*\(|[\w.]*flavor==='orchestrator')/.test(g));
+        const row = c.arguments[0] === undefined ? undefined : bare(c.arguments[0]);
+        const flavored = row !== undefined && ts.isObjectLiteralExpression(row) && row.properties.some((m) => memberName(m) === 'flavor');
+        if (orch !== undefined || flavored) fail(id, `${where(ipc, c)}: ${composer}( is called ${flavored ? 'with a row that holds a flavor' : `under ${J(orch)}`}; ${prop} is never composed onto an Orchestrator row (build/p380/SPEC.md D16; build/p3801/SPEC.md D12)`);
+      }
+    }
+    // No other production file under src/main/ sets it.
+    for (const file of productionSources()) {
+      if (file === ipc || !file.startsWith(join(ROOT, 'src', 'main'))) continue;
+      if (!sourceOf(file).includes(prop)) continue;
+      for (const n of nodesOf(file)) {
+        if (!((ts.isPropertyAssignment(n) || ts.isShorthandPropertyAssignment(n)) && memberName(n) === prop) || eaInType(n)) continue;
+        if (prop === 'shells' && !(ts.isPropertyAssignment(n) && bare(n.initializer).kind === ts.SyntaxKind.TrueKeyword)) continue;
+        checked(id);
+        fail(id, `${where(file, n)} sets ${prop}${prop === 'shells' ? ': true' : ''}; the sharing status in ${rel(ipc)} is its one writer (build/p380/SPEC.md D16; build/p3801/SPEC.md D12)`);
+      }
+    }
   }
-  // No other production file under src/main/ sets it.
-  for (const file of productionSources()) {
-    if (file === ipc || !file.startsWith(join(ROOT, 'src', 'main'))) continue;
-    if (!sourceOf(file).includes('everyAgent')) continue;
-    for (const n of nodesOf(file)) {
-      if (!((ts.isPropertyAssignment(n) || ts.isShorthandPropertyAssignment(n)) && memberName(n) === 'everyAgent') || eaInType(n)) continue;
+}
+
+// ---------------------------------------------------------------------------
+// PHASE 380.1 — Sessions sharing reaches the folder's shell sessions too
+// (build/p3801/SPEC.md §8.1, D1 to D16). SL1 the subtraction's direction, SL2
+// the upgrade holds (the parent's four hashes and lines, reproduced from the
+// committed recorder's fixture and never typed here), SL3 the words in one
+// place. Each with its own self-test (`p3801SelfTest`), beside the moved rules'.
+// ---------------------------------------------------------------------------
+
+const SL_RULE_IDS = ['SL1', 'SL2', 'SL3'];
+const SL_OWNER = {
+  main: "Phase 380.1 builder main's",
+  probe: "Phase 380.1 builder probe's"
+};
+/** D16: the committed recorder's reading of 0.122.0, the parent's values SL2 reproduces. */
+const SL_PARENT_SHELL = join(ROOT, 'build', 'p3801', 'fixtures', 'parent-shell.jsonl');
+
+/** A file a Phase 380.1 rule needs, or null with the rule failed by name and its owner. */
+function slFile(path, id, owner = SL_OWNER.main) {
+  if (existsSync(path)) return path;
+  fail(id, `${rel(path)} does not exist, so this rule read nothing. It is ${owner} (build/p3801/SPEC.md §12.1). A gate that passed here would go green on the day a Mac reaches his shells with no press.`);
+  return null;
+}
+
+// ---- SL1, the subtraction's direction ----------------------------------------------------
+
+function sl1DirectionRule() {
+  const id = 'SL1';
+  const pairing = slFile(AR_PAIRING, id);
+  const scope = slFile(DS_SCOPE, id);
+  if (pairing === null || scope === null) return;
+  const fn = oneFunction(pairing, 'isPocketSubtraction');
+  checked(id);
+  if (fn === null) {
+    fail(id, `${rel(pairing)} declares no single isPocketSubtraction (build/p378/SPEC.md D15)`);
+    return;
+  }
+  const beforeP = fn.parameters[0] !== undefined && ts.isIdentifier(fn.parameters[0].name) ? fn.parameters[0].name.text : 'before';
+  const afterP = fn.parameters[1] !== undefined && ts.isIdentifier(fn.parameters[1].name) ? fn.parameters[1].name.text : 'after';
+  // (a) shellsTakenFrom named in isPocketSubtraction ONCE, as devicesWithScope(<before>.phones, <id>, shellsTakenFrom)'s composer.
+  const uses = descendantsOf(fn).filter((n) => ts.isIdentifier(n) && n.text === 'shellsTakenFrom');
+  checked(id, 2);
+  if (uses.length !== 1) fail(id, `${where(pairing, fn)}: isPocketSubtraction names shellsTakenFrom ${String(uses.length)} time(s); ONCE, the composer shape (c) is checked against (build/p3801/SPEC.md D5)`);
+  for (const u of uses) {
+    const call = u.parent;
+    const ok = ts.isCallExpression(call) && ts.isIdentifier(call.expression) && call.expression.text === 'devicesWithScope' && call.arguments.length === 3 && call.arguments[2] === u && squash(bare(call.arguments[0]).getText()) === `${beforeP}.phones`;
+    if (!ok) fail(id, `${where(pairing, u)}: shellsTakenFrom is used as ${J(squash(u.parent.getText()).slice(0, 80))}; it is handed to devicesWithScope(${beforeP}.phones, <the one device>, shellsTakenFrom) and nowhere else, so (c) is "the device before, its shells taken" and never the reverse (build/p3801/SPEC.md D5)`);
+  }
+  // No other composer of (c): no other function of pairing.ts is handed to devicesWithScope beside loweredScopeOf and shellsTakenFrom.
+  for (const c of callsOf(pairing).filter((c2) => ts.isIdentifier(c2.expression) && c2.expression.text === 'devicesWithScope')) {
+    const composer = c.arguments[2] === undefined ? '' : squash(bare(c.arguments[2]).getText());
+    checked(id);
+    if (!['loweredScopeOf', 'shellsTakenFrom'].includes(composer)) fail(id, `${where(pairing, c)}: devicesWithScope is handed ${J(composer)}; a subtraction composes through loweredScopeOf (a level) or shellsTakenFrom (the shells) and nothing else (build/p3801/SPEC.md D5)`);
+  }
+  // shellsTakenFrom named under src/ only by device-scope.ts and pairing.ts.
+  for (const file of dsFilesNaming('shellsTakenFrom')) {
+    checked(id);
+    if (file !== scope && file !== pairing) fail(id, `${rel(file)} names shellsTakenFrom; it is device-scope.ts's composer and isPocketSubtraction's alone, and no press calls it in Phase 380.1 (build/p3801/SPEC.md D5, §14)`);
+  }
+  // (b) the candidate: its after agent tested === POCKET_EVERY_AGENT over <after>.phones, its before agent === POCKET_EVERY_AGENT_AND_SHELL over <before>.phones.
+  const literalCompares = (name) => descendantsOf(fn).filter((n) => ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken && [n.left, n.right].some((x) => ts.isIdentifier(bare(x)) && bare(x).text === name));
+  /** The receiver of the callback a node sits in, squashed (`after.phones` of `after.phones.filter((p) => …)`), or null. */
+  const overOf = (n) => {
+    let found = null;
+    for (let p = n.parent; p !== undefined && p !== fn; p = p.parent) {
+      // The INNERMOST callback: `before.phones.some(…)` inside `after.phones.filter(…)` is over before.phones.
+      if ((ts.isArrowFunction(p) || ts.isFunctionExpression(p)) && ts.isCallExpression(p.parent) && ts.isPropertyAccessExpression(p.parent.expression)) {
+        found = squash(p.parent.expression.expression.getText());
+        break;
+      }
+    }
+    return found;
+  };
+  const afterTests = literalCompares('POCKET_EVERY_AGENT');
+  const beforeTests = literalCompares('POCKET_EVERY_AGENT_AND_SHELL');
+  checked(id, 2);
+  if (afterTests.length === 0 || afterTests.some((n) => overOf(n) !== `${afterP}.phones`)) fail(id, `${where(pairing, fn)}: isPocketSubtraction tests POCKET_EVERY_AGENT ${afterTests.length === 0 ? 'nowhere' : `over ${J(afterTests.map((n) => overOf(n)))}`}; (c)'s candidate is a device whose AFTER agent is '*', tested over ${afterP}.phones (build/p3801/SPEC.md D5)`);
+  if (beforeTests.length === 0 || beforeTests.some((n) => overOf(n) !== `${beforeP}.phones`)) fail(id, `${where(pairing, fn)}: isPocketSubtraction tests POCKET_EVERY_AGENT_AND_SHELL ${beforeTests.length === 0 ? 'nowhere' : `over ${J(beforeTests.map((n) => overOf(n)))}`}; (c)'s candidate is a device whose BEFORE agent is '*+shell', tested over ${beforeP}.phones, so the shells are only ever taken away (build/p3801/SPEC.md D5)`);
+  // DRIVEN over S6's rows.
+  const mod = dsLoad(pairing, id);
+  if (mod === null || typeof mod.isPocketSubtraction !== 'function') return;
+  const base = JSON.parse(J(DS_FIELDS));
+  const phoneA = base.phones[0];
+  const heldOf = (sc) => ({ ...base.phones[1], pushToken: '', pushEnvironment: '', scope: sc });
+  const at = (phones, invites, extra = {}) => ({ ...base, phones, invites, ...extra });
+  for (const [what, before, after, want] of sp10ShellCases(at, phoneA, heldOf)) {
+    checked(id);
+    try {
+      const got = mod.isPocketSubtraction(before, after);
+      if (got !== want) fail(id, `isPocketSubtraction answers ${String(got)} for ${what}; it answers ${String(want)}: the shells taken from one Mac with every other hashed fact equal is a subtraction, and giving them, narrowing to Claude Code, two Macs at once or anything else moved is not (build/p3801/SPEC.md D5, S6)`);
+    } catch (err) {
+      fail(id, `isPocketSubtraction threw for ${what}: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+}
+
+// ---- SL2, the upgrade holds ----------------------------------------------------------------
+
+/** The recorder's fixed-seed public keys (build/p3801/shell-at, after build/p380/scope-at), rebuilt here with Node's own crypto. */
+function slKeyOf(type, seedByte) {
+  const seed = Buffer.alloc(32, seedByte);
+  if (type === 'p256') {
+    const ecdh = createECDH('prime256v1');
+    ecdh.setPrivateKey(Buffer.concat([Buffer.from([1]), seed.subarray(1)]));
+    const der = Buffer.concat([Buffer.from('3059301306072a8648ce3d020106082a8648ce3d030107034200', 'hex'), ecdh.getPublicKey()]);
+    return createPublicKey({ key: der, format: 'der', type: 'spki' }).export({ type: 'spki', format: 'der' }).toString('base64url');
+  }
+  const prefix = type === 'ed25519' ? '302e020100300506032b657004220420' : '302e020100300506032b656e04220420';
+  const priv = createPrivateKey({ key: Buffer.concat([Buffer.from(prefix, 'hex'), seed]), format: 'der', type: 'pkcs8' });
+  return createPublicKey(priv).export({ type: 'spki', format: 'der' }).toString('base64url');
+}
+
+/** The committed fixture's steps by name, each its JSON object, or null with the rule failed. */
+function slParentSteps(id) {
+  const file = slFile(SL_PARENT_SHELL, id, SL_OWNER.probe);
+  if (file === null) return null;
+  const steps = new Map();
+  try {
+    for (const line of readFileSync(file, 'utf8').split('\n')) {
+      const t = line.trim().replace(/^P3801\|/, '');
+      if (t === '') continue;
+      const o = JSON.parse(t);
+      if (typeof o.step === 'string') steps.set(o.step.replace(/^(\d+).*$/, '$1'), o);
+    }
+  } catch (err) {
+    fail(id, `${rel(file)} could not be read: ${err instanceof Error ? err.message : String(err)}`);
+    return null;
+  }
+  return steps;
+}
+
+/** A share line with its local day and time taken out, so a line is compared whatever the zone (the fixture was recorded under TZ=UTC). */
+const slLineNoClock = (line) => (typeof line === 'string' ? line.replace(/ before [A-Z][a-z]{2} \d\d:\d\d /, ' before <end> ') : line);
+
+function sl2UpgradeRule() {
+  const id = 'SL2';
+  const steps = slParentSteps(id);
+  const pairingFile = slFile(AR_PAIRING, id);
+  const scopeFile = slFile(DS_SCOPE, id);
+  if (steps === null || pairingFile === null || scopeFile === null) return;
+  const hash = steps.get('5');
+  const inv = steps.get('6');
+  const reach = steps.get('2');
+  checked(id);
+  if (hash === undefined || inv === undefined || reach === undefined) {
+    fail(id, `${rel(SL_PARENT_SHELL)} holds no step ${hash === undefined ? '5 (the hash)' : inv === undefined ? '6 (the invites)' : '2 (the reach)'}; it is the committed recorder's reading of 0.122.0, eight steps (build/p3801/SPEC.md D16)`);
+    return;
+  }
+  const want = { claudeOnly: hash.claudeOnly, withEvery: hash.withEvery, every: inv.hashWithOpenEveryInvite, claude: inv.hashWithOpenClaudeInvite };
+  checked(id);
+  if (Object.values(want).some((h) => typeof h !== 'string' || !/^[0-9a-f]{64}$/.test(h))) {
+    fail(id, `${rel(SL_PARENT_SHELL)} records the parent's hashes as ${J(want)}; four sha256 values (build/p3801/SPEC.md D6, D16)`);
+    return;
+  }
+  const pairing = dsLoad(pairingFile, id);
+  const scopeMod = dsLoad(scopeFile, id);
+  const crypto = dsLoad(join(DOMAIN, 'door-crypto.ts'), id);
+  const shared = dsLoad(join(ROOT, 'src', 'shared', 'ipc', 'pocket.ts'), id);
+  if (pairing === null || scopeMod === null || crypto === null || shared === null) return;
+  try {
+    // The recorder's fields, rebuilt: the same seeds, routes, clock and order.
+    const NOW = 1_800_000_000_000;
+    const P1 = SP_P1;
+    const INVITE = 'a'.repeat(32);
+    const readRoutes = [...scopeMod.scopeRoutesFor('read')];
+    const scopeOf = (agent, extra = {}) => ({ agent, invite: INVITE, level: 'read', project: P1, routes: readRoutes, ...extra });
+    let seed = 1;
+    const row = (label, scopeRaw) => {
+      const s2 = seed;
+      seed += 3;
+      const signingKey = slKeyOf('ed25519', s2);
+      const fields = { id: pairing.phoneIdOf(signingKey), label, signingKey, exchangeKey: slKeyOf('x25519', s2 + 1), clientKey: slKeyOf('p256', s2 + 2), pushToken: '', pushEnvironment: '' };
+      return scopeRaw === undefined ? fields : { ...fields, scope: scopeRaw };
+    };
+    const phoneRow = row('phone');
+    const claudeRow = row('mac-claude', scopeOf('claude'));
+    const everyRow = row('mac-every', scopeOf('*', { invite: 'b'.repeat(32) }));
+    const base = { ...pairing.EMPTY_POCKET_FIELDS, routes: [...shared.POCKET_ROUTE_IDS], phones: [phoneRow, claudeRow] };
+    const withEvery = { ...base, phones: [phoneRow, claudeRow, everyRow] };
+    const end = Math.floor((NOW + 24 * 3_600_000) / 60_000) * 60_000;
+    const inviteId = crypto.inviteIdOf(Buffer.alloc(16, 7));
+    const inviteOf = (agent) => ({ id: inviteId, project: P1, name: 'p1', level: 'read', routes: readRoutes, agent, end });
+    const got = {
+      claudeOnly: pairing.pocketExecutionHash(base),
+      withEvery: pairing.pocketExecutionHash(withEvery),
+      every: pairing.pocketExecutionHash({ ...base, invites: [inviteOf('*')] }),
+      claude: pairing.pocketExecutionHash({ ...base, invites: [inviteOf('claude')] })
+    };
+    for (const [k, what] of [['claudeOnly', 'a phone and a Claude Code Mac'], ['withEvery', "a phone, a Claude Code Mac and a '*' Mac"], ['every', "an open '*' link"], ['claude', 'an open Claude Code link']]) {
       checked(id);
-      fail(id, `${where(file, n)} sets everyAgent; the sharing status in ${rel(ipc)} is its one writer (build/p380/SPEC.md D16)`);
+      if (got[k] !== want[k]) fail(id, `the recorder's fields with ${what} hash to ${got[k]}; at 0.122.0 they hashed to ${want[k]} (${rel(SL_PARENT_SHELL)}), so his record over a store made before Phase 380.1 would read changed and his door ask again for nothing (build/p3801/SPEC.md D6)`);
+    }
+    // The 'claude' and '*' lines, 0.122.0's byte for byte.
+    const lines = pairing.describePocketDoor(withEvery).lines;
+    for (const [k, needle] of [['claudeLine', 'mac-claude'], ['everyLine', 'mac-every']]) {
+      checked(id);
+      const line = lines.find((l) => l.includes(needle)) ?? null;
+      if (line !== hash[k]) fail(id, `a ${needle === 'mac-claude' ? 'Claude Code' : "'*'"} Mac is drawn ${J(line)}; at 0.122.0 it was ${J(hash[k])}, byte for byte (build/p3801/SPEC.md D6)`);
+    }
+    for (const agent of ['claude', '*']) {
+      checked(id);
+      const line = slLineNoClock(pairing.shareLineOf(inviteOf(agent)));
+      if (line !== slLineNoClock(inv.shareLine?.[agent])) fail(id, `an open ${agent === '*' ? "'*'" : 'Claude Code'} link's line is ${J(line)}; at 0.122.0 it was ${J(inv.shareLine?.[agent])}, byte for byte but its local day and time (build/p3801/SPEC.md D6)`);
+    }
+    // A '*' scope over the recorder's sessions reaches what 0.122.0's did, and no shell.
+    const sessionOf = (sid, agent, projectPath, extra = {}) => ({ id: sid, name: `name-${sid}`, tmuxName: `t-${sid}`, projectPath, cwd: projectPath, agent, status: 'idle', createdAt: NOW - 3_600_000, ...extra });
+    const P2 = '/Users/someone/p2';
+    const sessions = {
+      's-claude-p1': sessionOf('s-claude-p1', 'claude', P1),
+      's-codex-p1': sessionOf('s-codex-p1', 'codex', P1),
+      's-gemini-p1': sessionOf('s-gemini-p1', 'gemini', P1),
+      's-shell-p1': sessionOf('s-shell-p1', 'shell', P1),
+      's-shell2-p1': sessionOf('s-shell2-p1', 'shell', P1),
+      's-shell-p2': sessionOf('s-shell-p2', 'shell', P2),
+      's-shell-far': sessionOf('s-shell-far', 'shell', P1, { machine: { id: 'm-far', label: 'far' } }),
+      's-shell-gone': sessionOf('s-shell-gone', 'shell', P1, { machineGone: true }),
+      's-overlay-p1': sessionOf('s-overlay-p1', 'p3801-overlay-only', P1),
+      's-ide-p1': sessionOf('s-ide-p1', 'cursoride', P1),
+      's-newlit-p1': sessionOf('s-newlit-p1', '*+shell', P1)
+    };
+    for (const [agent, key] of [['*', 'every'], ['claude', 'claude']]) {
+      const sc = scopeMod.pocketDeviceScopeOf(scopeOf(agent));
+      for (const [sid, s2] of Object.entries(sessions)) {
+        checked(id);
+        const wantIn = reach[key]?.[sid];
+        const gotIn = sc === null ? null : scopeMod.sessionInScope(s2, sc);
+        if (typeof wantIn !== 'boolean' || gotIn !== wantIn) fail(id, `sessionInScope answers ${J(gotIn)} for ${sid} under a ${agent === '*' ? "'*'" : 'Claude Code'} scope; at 0.122.0 it answered ${J(wantIn)}, and a '*' Mac never reaches a shell (build/p3801/SPEC.md D6)`);
+      }
+    }
+  } catch (err) {
+    fail(id, `the recorder's fields could not be rebuilt and driven: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+// ---- SL3, the words in one place -------------------------------------------------------------
+
+function sl3WordsRule() {
+  const id = 'SL3';
+  const pairing = slFile(AR_PAIRING, id);
+  if (pairing === null) return;
+  const decls = [];
+  for (const file of productionSources()) {
+    if (!sourceOf(file).includes('agentWordsOf')) continue;
+    for (const f2 of functionsNamed(file, 'agentWordsOf')) decls.push({ file, f: f2 });
+  }
+  checked(id);
+  if (decls.length !== 1 || decls[0].file !== pairing) {
+    fail(id, `agentWordsOf is declared ${decls.length === 0 ? 'nowhere' : decls.map((d) => where(d.file, d.f)).join(', ')}; ONCE, in ${rel(pairing)}, the one composer of an agent's words for both hashed lines (build/p3801/SPEC.md D3, D15)`);
+    return;
+  }
+  // Both hashed lines ask it: the held device's line and the share line.
+  const describe = oneFunction(pairing, 'describePocketDoor');
+  const loop = describe === null ? undefined : descendantsOf(describe).find((n) => ts.isForOfStatement(n) && /fields\.phones/.test(n.expression.getText()));
+  const composerCall = loop === undefined ? undefined : descendantsOf(loop).find((n) => ts.isCallExpression(n) && squash(n.expression.getText()) === 'lines.push' && n.arguments.length === 1 && ts.isCallExpression(bare(n.arguments[0])) && ts.isIdentifier(bare(n.arguments[0]).expression) && /scope/i.test(squash(n.getText())));
+  const deviceLine = composerCall === undefined ? null : oneFunction(pairing, bare(composerCall.arguments[0]).expression.text);
+  const shareLine = oneFunction(pairing, 'shareLineOf');
+  for (const [name, f2] of [['the held device’s line composer', deviceLine], ['shareLineOf', shareLine]]) {
+    checked(id, 2);
+    if (f2 === null) {
+      fail(id, `${rel(pairing)}: ${name} could not be found to read (build/p3801/SPEC.md D3)`);
+      continue;
+    }
+    const asks = descendantsOf(f2).filter((n) => ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'agentWordsOf');
+    if (asks.length !== 1) fail(id, `${where(pairing, f2)}: ${name} asks agentWordsOf( ${String(asks.length)} time(s); once, so both hashed lines name an agent by one composer (build/p3801/SPEC.md D3)`);
+    for (const n of descendantsOf(f2)) {
+      const text = ts.isStringLiteralLike(n) || ts.isTemplateHead(n) || ts.isTemplateMiddle(n) || ts.isTemplateTail(n) ? n.text : null;
+      if (text === null || !/Claude Code|\bagent and shell\b|\bagent sessions\b/.test(text)) continue;
+      checked(id);
+      fail(id, `${where(pairing, n)}: ${name} spells ${J(text.slice(0, 60))}; an agent's words are agentWordsOf's alone (build/p3801/SPEC.md D3, D15)`);
+    }
+  }
+  // No file under src/main/ spells 'agent and shell' but agentWordsOf.
+  const words = decls[0].f;
+  for (const file of productionSources()) {
+    if (!file.startsWith(join(ROOT, 'src', 'main')) || !sourceOf(file).includes('agent and shell')) continue;
+    for (const n of nodesOf(file)) {
+      const text = ts.isStringLiteralLike(n) || ts.isTemplateHead(n) || ts.isTemplateMiddle(n) || ts.isTemplateTail(n) ? n.text : null;
+      if (text === null || !/\bagent and shell\b/.test(text)) continue;
+      checked(id);
+      if (file === pairing && inside(n, words)) continue;
+      fail(id, `${where(file, n)} spells 'agent and shell'; agentWordsOf in ${rel(pairing)} is the one place main says it (build/p3801/SPEC.md D15)`);
+    }
+  }
+  // DRIVEN: exactly three answers.
+  const mod = dsLoad(pairing, id);
+  if (mod === null) return;
+  checked(id);
+  if (typeof mod.agentWordsOf !== 'function') {
+    fail(id, `${rel(pairing)} exports no agentWordsOf to drive (build/p3801/SPEC.md D3)`);
+    return;
+  }
+  for (const [agent, want] of [['claude', 'Claude Code'], ['*', 'agent'], ['*+shell', 'agent and shell']]) {
+    checked(id);
+    try {
+      const got = mod.agentWordsOf(agent);
+      if (got !== want) fail(id, `agentWordsOf(${J(agent)}) answers ${J(got)}; it answers ${J(want)}, so ${agent === '*+shell' ? 'the line he presses names the shells' : "a share made before Phase 380.1 draws 0.122.0's words"} (build/p3801/SPEC.md D3, D6)`);
+    } catch (err) {
+      fail(id, `agentWordsOf threw for ${J(agent)}: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
 }
@@ -25447,6 +26187,21 @@ function ea6StatusRule() {
 const P380_RULE_RUNS = [
   ['EA1', ea1LiteralsRule], ['EA2', ea2OrchestratorRule], ['EA3', ea3ReachRule], ['EA4', ea4KeepRule], ['EA5', ea5JoinerRule], ['EA6', ea6StatusRule]
 ];
+
+/** PHASE 380.1: SL1 to SL3, each the one function that reads it. */
+const P3801_RULE_RUNS = [['SL1', sl1DirectionRule], ['SL2', sl2UpgradeRule], ['SL3', sl3WordsRule]];
+
+/** SL1 to SL3, then a red for any rule that checked nothing. */
+async function p3801Rules() {
+  for (const [id, run] of P3801_RULE_RUNS) {
+    try {
+      await run();
+    } catch (err) {
+      fail(id, `the rule could not be read: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+  for (const id of SL_RULE_IDS) if (checks.get(id) === 0 && failures.get(id).length === 0) fail(id, 'the rule checked nothing, so it proves nothing (build/p3801/SPEC.md §8.1)');
+}
 
 /** EA1 to EA6, then a red for any rule that checked nothing. */
 async function p380Rules() {
@@ -25472,22 +26227,24 @@ async function p380Rules() {
  */
 const P380_SELF_TESTS = [
   // EA1
-  { rule: 'EA1', what: "'*' spelled a second time, in invites.ts", file: SP_INVITES, from: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT,", to: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : '*'," },
-  { rule: 'EA1', what: 'an every-agent invite drafted for an Orchestrator link too', file: SP_INVITES, from: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT,", to: 'agent: POCKET_EVERY_AGENT,' },
-  { rule: 'EA1', what: "'*' spelled beside the Mac’s status, the constant still named elsewhere", file: AR_IPC, from: 'macs.push(scope.agent === POCKET_EVERY_AGENT ? { ...mac, everyAgent: true } : mac);', to: "macs.push(scope.agent === '*' ? { ...mac, everyAgent: true } : mac);" },
+  // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md D4, D12): the draft names '*' no more and the status is one composer.
+  { rule: 'EA1', what: "'*' spelled a second time, in invites.ts", file: SP_INVITES, from: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,", to: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : '*'," },
+  { rule: 'EA1', what: "'*' spelled beside the Mac’s status, the constant still named elsewhere", file: AR_IPC, from: '  if (agent === POCKET_EVERY_AGENT) return { ...row, everyAgent: true };', to: "  if (agent === '*') return { ...row, everyAgent: true };" },
   { rule: 'EA1', what: 'joinedDeviceOf writing Claude Code whatever the invite said', file: AR_PAIRING, from: "    level: 'read',\n    agent: invite.agent,\n    routes: Object.freeze([...invite.routes]),", to: "    level: 'read',\n    agent: POCKET_DEVICE_AGENT,\n    routes: Object.freeze([...invite.routes])," },
   { rule: 'EA1', what: 'POCKET_EVERY_AGENT named in the device writes', file: DS_WRITES, from: "import type { PocketStillAllowed, PocketWrites } from './routes';", to: "import type { PocketStillAllowed, PocketWrites } from './routes';\nimport { POCKET_EVERY_AGENT } from './device-scope';\nvoid POCKET_EVERY_AGENT;" },
-  { rule: 'EA1', control: true, what: 'a comment above the draft’s agent', file: SP_INVITES, from: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT,", to: "// a control comment\n      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT," },
+  { rule: 'EA1', control: true, what: 'a comment above the draft’s agent', file: SP_INVITES, from: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,", to: "// a control comment\n      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL," },
   // EA2
-  { rule: 'EA2', what: 'the scope reader accepting every agent beside a peer route', file: DS_SCOPE, from: '  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n', to: '' },
-  { rule: 'EA2', what: 'the invite reader accepting every agent beside a peer route', file: AR_PAIRING, from: '  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n', to: '' },
-  { rule: 'EA2', what: 'the join check accepting every agent beside a peer route', file: AR_PAIRING, from: '  if (invite.agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(invite.routes)) return false;\n', to: '' },
-  { rule: 'EA2', control: true, what: 'a comment above the scope reader’s peer refusal', file: DS_SCOPE, from: '  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n', to: '  // a control comment\n  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n' },
+  // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md D2): the peer refusal is keyed on any agent but Claude Code now.
+  { rule: 'EA2', what: 'the scope reader accepting every agent beside a peer route', file: DS_SCOPE, from: '  if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n', to: '' },
+  { rule: 'EA2', what: 'the invite reader accepting every agent beside a peer route', file: AR_PAIRING, from: '  if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n', to: '' },
+  { rule: 'EA2', what: 'the join check accepting every agent beside a peer route', file: AR_PAIRING, from: '  if (invite.agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(invite.routes)) return false;\n', to: '' },
+  { rule: 'EA2', control: true, what: 'a comment above the scope reader’s peer refusal', file: DS_SCOPE, from: '  if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n', to: '  // a control comment\n  if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n' },
   // EA3
-  { rule: 'EA3', what: 'the every-agent arm comparing the session’s agent with the scope’s', file: DS_SCOPE, from: '      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId)', to: '      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId) || session.agent === scope.agent' },
-  { rule: 'EA3', what: 'a shell added to the reach', file: DS_SCOPE, from: '      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId)', to: "      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId) || session.agent === 'shell'" },
-  { rule: 'EA3', what: 'the compiled list asked under no test of the scope’s agent', file: DS_SCOPE, from: '    (scope.agent === POCKET_EVERY_AGENT\n      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId)\n      : session.agent === POCKET_DEVICE_AGENT) &&', to: '    (LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId) || session.agent === POCKET_DEVICE_AGENT) &&' },
-  { rule: 'EA3', control: true, what: 'a comment inside the every-agent arm', file: DS_SCOPE, from: '      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId)', to: '      ? // a control comment\n        LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId)' },
+  // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md D8): the every-agent arm lives in agentInScope now.
+  { rule: 'EA3', what: 'the every-agent arm comparing the session’s agent with the scope’s', file: DS_SCOPE, from: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;', to: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable || agent === scopeAgent;' },
+  { rule: 'EA3', what: 'a shell added to the reach', file: DS_SCOPE, from: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;', to: "  if (scopeAgent === POCKET_EVERY_AGENT) return launchable || agent === 'shell';" },
+  { rule: 'EA3', what: 'the compiled list asked under no test of the scope’s agent', file: DS_SCOPE, from: '  if (scopeAgent === POCKET_DEVICE_AGENT) return agent === POCKET_DEVICE_AGENT;', to: '  if (scopeAgent === POCKET_DEVICE_AGENT) return agent === POCKET_DEVICE_AGENT || LAUNCHABLE_AGENT_IDS.includes(agent as LaunchableAgentId);' },
+  { rule: 'EA3', control: true, what: 'a comment inside the every-agent arm', file: DS_SCOPE, from: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;', to: '  // a control comment\n  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;' },
   // EA4
   { rule: 'EA4', what: 'loweredScopeOf writing Claude Code', file: DS_SCOPE, from: "    level: 'read',\n    agent: scope.agent,", to: "    level: 'read',\n    agent: POCKET_DEVICE_AGENT," },
   { rule: 'EA4', what: 'raisedScopeOf writing every agent', file: DS_SCOPE, from: "    level: 'read-write',\n    agent: scope.agent,", to: "    level: 'read-write',\n    agent: POCKET_EVERY_AGENT," },
@@ -25499,9 +26256,10 @@ const P380_SELF_TESTS = [
   { rule: 'EA5', what: 'every shared session stamped Claude Code again', file: EA_SESSIONS, from: '        agent: row.agent as AgentKind,', to: "        agent: 'claude'," },
   { rule: 'EA5', control: true, what: 'a comment in sharedAgentOf', file: EA_SESSIONS, from: "  if (raw === undefined) return 'claude';\n", to: "  // a control comment\n  if (raw === undefined) return 'claude';\n" },
   // EA6
-  { rule: 'EA6', what: 'everyAgent set for every Sessions Mac', file: AR_IPC, from: 'macs.push(scope.agent === POCKET_EVERY_AGENT ? { ...mac, everyAgent: true } : mac);', to: 'macs.push({ ...mac, everyAgent: true });' },
+  // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md D12): the status is one composer, withAgentReach.
+  { rule: 'EA6', what: 'everyAgent set for every Sessions Mac', file: AR_IPC, from: '  if (agent === POCKET_EVERY_AGENT) return { ...row, everyAgent: true };\n  return row;', to: '  if (agent === POCKET_EVERY_AGENT) return { ...row, everyAgent: true };\n  return { ...row, everyAgent: true };' },
   { rule: 'EA6', what: 'everyAgent set for an Orchestrator Mac', file: AR_IPC, from: "macs.push({ ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id) });", to: "macs.push({ ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id), everyAgent: true });" },
-  { rule: 'EA6', control: true, what: 'a comment beside the Mac’s status', file: AR_IPC, from: 'macs.push(scope.agent === POCKET_EVERY_AGENT ? { ...mac, everyAgent: true } : mac);', to: '// a control comment\n        macs.push(scope.agent === POCKET_EVERY_AGENT ? { ...mac, everyAgent: true } : mac);' }
+  { rule: 'EA6', control: true, what: 'a comment beside the Mac’s status', file: AR_IPC, from: '  if (agent === POCKET_EVERY_AGENT) return { ...row, everyAgent: true };\n  return row;', to: '  if (agent === POCKET_EVERY_AGENT) return { ...row, everyAgent: true };\n  // a control comment\n  return row;' }
 ];
 
 /** What the Phase 380 self-test proved, printed above the rule table. */
@@ -25559,6 +26317,156 @@ async function p380SelfTest() {
   for (const id of EA_RULE_IDS) {
     if (!covered.has(id)) fail(id, `the Phase 380 self-test plants nothing under ${id}; every EA rule is shown red on its own clause (build/p380/SPEC.md §8.1)`);
     if (!controlled.has(id)) fail(id, `the Phase 380 self-test plants no control under ${id}; every EA rule is shown green beside an unedited control (build/p380/SPEC.md §8.1)`);
+  }
+}
+
+
+/**
+ * EVERY CLAUSE PHASE 380.1 MOVED OR ADDED, ITS OWN SELF-TEST (build/p3801/
+ * SPEC.md §8.1: "Each new or moved clause gets an in-memory self-test that
+ * turns it red beside a control that stays green"). Phase 380's shape: each
+ * plant breaks one clause through {@link OVERLAY}, the rule runs again over
+ * the broken source, and it must go red on a finding of its own; a plant
+ * whose text is not in its file exactly once is red under its rule. Beside
+ * them, each rule's CONTROL plants a comment in a file the rule reads and must
+ * stay GREEN. The moved rules (DS2, DS4, SP1, SP2, SP10, PR6, PR7, EA1 to EA4,
+ * EA6) are planted on their Phase 380.1 clause; their earlier phases' plants
+ * still run in those phases' self-tests. ablation:p313 breaks the same
+ * clauses on disk and sets P313_NO_SELF_TEST=1 there.
+ */
+const P3801_SELF_TESTS = [
+  // DS2, the membership test and the agent test (D1, D8)
+  { rule: 'DS2', what: 'the membership test folding the case of the third literal', file: DS_SCOPE, from: '  return value === POCKET_DEVICE_AGENT || value === POCKET_EVERY_AGENT || value === POCKET_EVERY_AGENT_AND_SHELL;', to: '  return value === POCKET_DEVICE_AGENT || value === POCKET_EVERY_AGENT || String(value).toLowerCase() === POCKET_EVERY_AGENT_AND_SHELL;' },
+  { rule: 'DS2', what: 'the membership test dropping the third literal', file: DS_SCOPE, from: '  return value === POCKET_DEVICE_AGENT || value === POCKET_EVERY_AGENT || value === POCKET_EVERY_AGENT_AND_SHELL;', to: '  return value === POCKET_DEVICE_AGENT || value === POCKET_EVERY_AGENT;' },
+  { rule: 'DS2', what: 'sessionInScope handing agentInScope a trimmed agent', file: DS_SCOPE, from: '    agentInScope(session.agent, scope.agent) &&', to: '    agentInScope(session.agent.trim(), scope.agent) &&' },
+  { rule: 'DS2', what: 'agentInScope asking the compiled list twice', file: DS_SCOPE, from: '  const launchable = LAUNCHABLE_AGENT_IDS.includes(agent as LaunchableAgentId);', to: '  const launchable = LAUNCHABLE_AGENT_IDS.includes(agent as LaunchableAgentId) || LAUNCHABLE_AGENT_IDS.includes(agent.toLowerCase() as LaunchableAgentId);' },
+  { rule: 'DS2', control: true, what: 'a comment above the scope reader’s membership test', file: DS_SCOPE, from: '  if (!isPocketDeviceAgent(agent)) return null;\n  if (level', to: '  // a control comment\n  if (!isPocketDeviceAgent(agent)) return null;\n  if (level' },
+  // DS4, the third literal hashed in the agent's slot (D3)
+  { rule: 'DS4', what: 'the third literal hashed as every agent', file: AR_PAIRING, from: '[p.scope.project, p.scope.level, p.scope.agent, [...p.scope.routes], p.scope.invite]', to: "[p.scope.project, p.scope.level, p.scope.agent === '*+shell' ? '*' : p.scope.agent, [...p.scope.routes], p.scope.invite]" },
+  { rule: 'DS4', what: 'the third literal drawn as Claude Code', file: AR_PAIRING, from: "  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return 'agent and shell';\n", to: '' },
+  { rule: 'DS4', control: true, what: 'a comment above the words', file: AR_PAIRING, from: "  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return 'agent and shell';\n", to: "  // a control comment\n  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return 'agent and shell';\n" },
+  // SP1, the invite's slot (D3)
+  { rule: 'SP1', what: 'the third literal hashed in an invite as every agent', file: AR_PAIRING, from: "  return ['invite-v1', invite.id, invite.project, invite.name, invite.level, [...invite.routes], invite.agent, invite.end];", to: "  return ['invite-v1', invite.id, invite.project, invite.name, invite.level, [...invite.routes], invite.agent === POCKET_EVERY_AGENT_AND_SHELL ? POCKET_EVERY_AGENT : invite.agent, invite.end];" },
+  { rule: 'SP1', control: true, what: 'a comment above the invite’s tuple', file: AR_PAIRING, from: "  return ['invite-v1', invite.id, invite.project, invite.name, invite.level, [...invite.routes], invite.agent, invite.end];", to: "  // a control comment\n  return ['invite-v1', invite.id, invite.project, invite.name, invite.level, [...invite.routes], invite.agent, invite.end];" },
+  // SP2, the third literal's join (D4)
+  { rule: 'SP2', what: 'the join check refusing the third literal', file: AR_PAIRING, from: '  if (!isPocketDeviceAgent(invite.agent)) return false;', to: '  if (invite.agent !== POCKET_DEVICE_AGENT && invite.agent !== POCKET_EVERY_AGENT) return false;' },
+  { rule: 'SP2', what: 'the join taking the device’s agent when it reaches more (row 16)', file: AR_PAIRING, from: "  const want = [invite.project, 'read', invite.agent, [...invite.routes], invite.id];", to: "  const want = [invite.project, 'read', scope.agent === POCKET_EVERY_AGENT_AND_SHELL ? scope.agent : invite.agent, [...invite.routes], invite.id];" },
+  { rule: 'SP2', control: true, what: 'a comment above the join’s membership test', file: AR_PAIRING, from: '  if (!isPocketDeviceAgent(invite.agent)) return false;', to: '  // a control comment\n  if (!isPocketDeviceAgent(invite.agent)) return false;' },
+  // SP10, shape (c) (D5)
+  { rule: 'SP10', what: 'shape (c) no longer a subtraction', file: AR_PAIRING, from: '  if (narrowed.length === 1 && after.phones.length === before.phones.length) {', to: '  if (narrowed.length === 1 && after.phones.length === before.phones.length && false) {' },
+  { rule: 'SP10', control: true, what: 'a comment above shape (c)', file: AR_PAIRING, from: '  if (narrowed.length === 1 && after.phones.length === before.phones.length) {', to: '  // a control comment\n  if (narrowed.length === 1 && after.phones.length === before.phones.length) {' },
+  // PR6, a press keeps the shells (D6)
+  { rule: 'PR6', what: 'the lowering taking the shells away', file: DS_SCOPE, from: "    level: 'read',\n    agent: scope.agent,", to: "    level: 'read',\n    agent: scope.agent === POCKET_EVERY_AGENT_AND_SHELL ? POCKET_EVERY_AGENT : scope.agent," },
+  { rule: 'PR6', control: true, what: 'a comment in the lowering', file: DS_SCOPE, from: "    level: 'read',\n    agent: scope.agent,", to: "    level: 'read',\n    // a control comment\n    agent: scope.agent," },
+  // PR7, the draft's agent (D4)
+  { rule: 'PR7', what: 'a Sessions draft written as every agent, no shell', file: SP_INVITES, from: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,", to: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT," },
+  { rule: 'PR7', control: true, what: 'a comment above the draft’s agent', file: SP_INVITES, from: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,", to: "// a control comment\n      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL," },
+  // EA1, the literals and their one writer (D1, D4)
+  { rule: 'EA1', what: "'*+shell' spelled a second time, in invites.ts", file: SP_INVITES, from: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,", to: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : '*+shell'," },
+  { rule: 'EA1', what: 'an agent-and-shell invite drafted for an Orchestrator link too', file: SP_INVITES, from: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,", to: 'agent: POCKET_EVERY_AGENT_AND_SHELL,' },
+  { rule: 'EA1', what: 'the wide literal on the Orchestrator side of the flavor’s test', file: SP_INVITES, from: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,", to: "agent: flavor !== 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL," },
+  { rule: 'EA1', what: "the draft writing '*' again", file: SP_INVITES, from: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,", to: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT," },
+  { rule: 'EA1', what: 'joinedDeviceOf writing the third literal', file: AR_PAIRING, from: "    level: 'read',\n    agent: invite.agent,\n    routes: Object.freeze([...invite.routes]),", to: "    level: 'read',\n    agent: POCKET_EVERY_AGENT_AND_SHELL,\n    routes: Object.freeze([...invite.routes])," },
+  { rule: 'EA1', what: "'*+shell' spelled beside the status", file: AR_IPC, from: '  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return { ...row, everyAgent: true, shells: true };', to: "  if (agent === '*+shell') return { ...row, everyAgent: true, shells: true };" },
+  { rule: 'EA1', control: true, what: 'a comment above the draft’s agent', file: SP_INVITES, from: "agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,", to: "// a control comment\n      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL," },
+  // EA2, Orchestrator stays Claude Code's (D2)
+  { rule: 'EA2', what: 'the scope reader accepting the third literal beside a peer route', file: DS_SCOPE, from: '  if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;', to: '  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;' },
+  { rule: 'EA2', what: 'the invite reader accepting the third literal beside a peer route', file: AR_PAIRING, from: '  if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;', to: '  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;' },
+  { rule: 'EA2', what: 'the join check accepting any agent beside a peer route', file: AR_PAIRING, from: '  if (invite.agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(invite.routes)) return false;\n', to: '' },
+  { rule: 'EA2', what: 'the invite reader’s membership spelled past isPocketDeviceAgent', file: AR_PAIRING, from: '  if (!isPocketDeviceAgent(agent)) return null;', to: '  if (agent !== POCKET_DEVICE_AGENT && agent !== POCKET_EVERY_AGENT && agent !== POCKET_EVERY_AGENT_AND_SHELL) return null;' },
+  { rule: 'EA2', control: true, what: 'a comment above the scope reader’s peer refusal', file: DS_SCOPE, from: '  if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;', to: '  // a control comment\n  if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;' },
+  // EA3, the reach (D8)
+  { rule: 'EA3', what: "the '*' arm adding the shell", file: DS_SCOPE, from: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;', to: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable || agent === SHELL_SESSION_AGENT;' },
+  { rule: 'EA3', what: "the '*+shell' arm dropping the shell", file: DS_SCOPE, from: '  return launchable || agent === SHELL_SESSION_AGENT;', to: '  return launchable;' },
+  { rule: 'EA3', what: 'the shell arm comparing the session’s agent with the scope’s', file: DS_SCOPE, from: '  return launchable || agent === SHELL_SESSION_AGENT;', to: '  return launchable || agent === SHELL_SESSION_AGENT || agent === scopeAgent;' },
+  { rule: 'EA3', what: 'SHELL_SESSION_AGENT exported', file: DS_SCOPE, from: "const SHELL_SESSION_AGENT: Extract<AgentKind, 'shell'> = 'shell';", to: "export const SHELL_SESSION_AGENT: Extract<AgentKind, 'shell'> = 'shell';" },
+  { rule: 'EA3', what: "'shell' spelled a second time", file: DS_SCOPE, from: '  return launchable || agent === SHELL_SESSION_AGENT;', to: "  return launchable || agent === 'shell';" },
+  { rule: 'EA3', what: 'the shell test reached under every scope', file: DS_SCOPE, from: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;\n  return launchable || agent === SHELL_SESSION_AGENT;', to: '  if (agent === SHELL_SESSION_AGENT) return scopeAgent !== POCKET_DEVICE_AGENT;\n  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;\n  return launchable;' },
+  { rule: 'EA3', control: true, what: 'a comment above the every-agent arm', file: DS_SCOPE, from: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;', to: '  // a control comment\n  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;' },
+  // EA4, one narrowing (D5, D6)
+  { rule: 'EA4', what: 'shellsTakenFrom writing the third literal', file: DS_SCOPE, from: '    agent: POCKET_EVERY_AGENT,\n', to: '    agent: POCKET_EVERY_AGENT_AND_SHELL,\n' },
+  { rule: 'EA4', what: 'shellsTakenFrom narrowing any scope', file: DS_SCOPE, from: '  if (scope.agent !== POCKET_EVERY_AGENT_AND_SHELL) return scope;\n', to: '' },
+  { rule: 'EA4', what: 'raisedScopeOf writing the third literal', file: DS_SCOPE, from: "    level: 'read-write',\n    agent: scope.agent,", to: "    level: 'read-write',\n    agent: POCKET_EVERY_AGENT_AND_SHELL," },
+  { rule: 'EA4', control: true, what: 'a comment in shellsTakenFrom', file: DS_SCOPE, from: '    agent: POCKET_EVERY_AGENT,\n', to: '    // a control comment\n    agent: POCKET_EVERY_AGENT,\n' },
+  // EA6, the status (D12)
+  { rule: 'EA6', what: "shells set for a '*' row", file: AR_IPC, from: '  if (agent === POCKET_EVERY_AGENT) return { ...row, everyAgent: true };', to: '  if (agent === POCKET_EVERY_AGENT) return { ...row, everyAgent: true, shells: true };' },
+  { rule: 'EA6', what: 'shells set for an Orchestrator row', file: AR_IPC, from: "macs.push({ ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id) });", to: "macs.push({ ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id), everyAgent: true, shells: true });" },
+  { rule: 'EA6', what: 'everyAgent set for every Sessions Mac', file: AR_IPC, from: 'macs.push(withAgentReach(mac, scope.agent));', to: 'macs.push({ ...withAgentReach(mac, scope.agent), everyAgent: true });' },
+  { rule: 'EA6', what: 'shells set with no everyAgent beside it', file: AR_IPC, from: '  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return { ...row, everyAgent: true, shells: true };', to: '  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return { ...row, shells: true };' },
+  { rule: 'EA6', control: true, what: 'a comment beside the Mac’s status', file: AR_IPC, from: 'macs.push(withAgentReach(mac, scope.agent));', to: '// a control comment\n        macs.push(withAgentReach(mac, scope.agent));' },
+  // SL1, the subtraction's direction (D5)
+  { rule: 'SL1', what: 'shellsTakenFrom used for the reverse direction', file: AR_PAIRING, from: '      p.scope?.agent === POCKET_EVERY_AGENT &&\n      before.phones.some((b) => b.id === p.id && b.scope?.agent === POCKET_EVERY_AGENT_AND_SHELL)', to: '      p.scope?.agent === POCKET_EVERY_AGENT_AND_SHELL &&\n      before.phones.some((b) => b.id === p.id && b.scope?.agent === POCKET_EVERY_AGENT)' },
+  { rule: 'SL1', what: "shape (c) accepting '*' to '*+shell'", file: AR_PAIRING, from: 'devicesWithScope(before.phones, narrowId, shellsTakenFrom)', to: "devicesWithScope(before.phones, narrowId, (sc) => ({ ...sc, agent: after.phones.find((p) => p.id === narrowId)?.scope?.agent ?? sc.agent }))" },
+  { rule: 'SL1', control: true, what: 'a comment above shape (c)', file: AR_PAIRING, from: '  const narrowed = after.phones.filter(', to: '  // a control comment\n  const narrowed = after.phones.filter(' },
+  // SL2, the upgrade holds (D6)
+  { rule: 'SL2', what: "a '*' scope reaching the shells", file: DS_SCOPE, from: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;', to: "  if (scopeAgent === POCKET_EVERY_AGENT) return launchable || agent === 'shell';" },
+  { rule: 'SL2', what: "'*' worded as the third literal", file: AR_PAIRING, from: "  return agent === POCKET_EVERY_AGENT ? 'agent' : 'Claude Code';", to: "  return agent === POCKET_EVERY_AGENT ? 'agent and shell' : 'Claude Code';" },
+  { rule: 'SL2', what: "every held row hashed one key wider", file: AR_PAIRING, from: '[p.scope.project, p.scope.level, p.scope.agent, [...p.scope.routes], p.scope.invite]', to: '[p.scope.project, p.scope.level, p.scope.agent, [...p.scope.routes], p.scope.invite, false]' },
+  { rule: 'SL2', control: true, what: 'a comment above the every-agent words', file: AR_PAIRING, from: "  return agent === POCKET_EVERY_AGENT ? 'agent' : 'Claude Code';", to: "  // a control comment\n  return agent === POCKET_EVERY_AGENT ? 'agent' : 'Claude Code';" },
+  // SL3, the words in one place (D3, D15)
+  { rule: 'SL3', what: 'agentWordsOf answering agent for the new literal', file: AR_PAIRING, from: "  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return 'agent and shell';", to: "  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return 'agent';" },
+  { rule: 'SL3', what: 'the share line spelling its own words', file: AR_PAIRING, from: '`read ${whose}${agentWordsOf(invite.agent)} sessions of', to: "`read ${whose}${invite.agent === POCKET_EVERY_AGENT_AND_SHELL ? 'agent and shell' : agentWordsOf(invite.agent)} sessions of" },
+  { rule: 'SL3', control: true, what: 'a comment above the third literal’s words', file: AR_PAIRING, from: "  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return 'agent and shell';", to: "  // a control comment\n  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return 'agent and shell';" }
+];
+
+/** The rules Phase 380.1 moved or added, each the function that reads it, for its self-test. */
+const P3801_SELF_TEST_RULES = ['DS2', 'DS4', 'SP1', 'SP2', 'SP10', 'PR6', 'PR7', 'EA1', 'EA2', 'EA3', 'EA4', 'EA6', 'SL1', 'SL2', 'SL3'];
+
+/** What the Phase 380.1 self-test proved, printed above the rule table. */
+const p3801SelfTestLines = [];
+
+async function p3801SelfTest() {
+  if (process.env['P313_NO_SELF_TEST'] === '1') {
+    p3801SelfTestLines.push('self-test skipped: P313_NO_SELF_TEST=1, which ablation:p313 sets for the read gate inside its clone');
+    return;
+  }
+  const runs = new Map([...P377_RULE_RUNS, ...P378_RULE_RUNS, ...P379_RULE_RUNS, ...P380_RULE_RUNS, ...P3801_RULE_RUNS]);
+  const covered = new Set();
+  const controlled = new Set();
+  for (const plant of P3801_SELF_TESTS) {
+    const run = runs.get(plant.rule);
+    checked(plant.rule);
+    const text = existsSync(plant.file) ? readFileSync(plant.file, 'utf8') : null;
+    const count = text === null ? 0 : text.split(plant.from).length - 1;
+    if (run === undefined || count !== 1) {
+      fail(plant.rule, `the self-test's ${plant.control === true ? 'control' : 'plant'} "${plant.what}" found its text ${String(count)} time(s) in ${rel(plant.file)}; it names it exactly once. Re-point it at the clause it reads, or ${plant.rule}'s Phase 380.1 self-test proves nothing (build/p3801/SPEC.md §8.1)`);
+      continue;
+    }
+    const keptFailures = new Map([...failures].map(([k, v]) => [k, [...v]]));
+    const keptChecks = new Map(checks);
+    OVERLAY.set(plant.file, text.replace(plant.from, () => plant.to));
+    overlayParsed.clear();
+    let threw = null;
+    try {
+      await run();
+    } catch (err) {
+      threw = err instanceof Error ? err.message : String(err);
+    }
+    const own = failures.get(plant.rule).slice(keptFailures.get(plant.rule).length);
+    const counted = own.filter((f) => !P348_NOT_A_FINDING.test(f));
+    OVERLAY.clear();
+    overlayParsed.clear();
+    for (const [k, v] of keptFailures) failures.set(k, v);
+    for (const [k, v] of keptChecks) checks.set(k, v);
+    checked(plant.rule);
+    if (plant.control === true) {
+      controlled.add(plant.rule);
+      if (threw !== null || own.length > 0) fail(plant.rule, `the self-test's control planted ${plant.what} in ${rel(plant.file)}, which breaks no clause, and ${plant.rule} went red (${(threw ?? own[0]).slice(0, 120)}); a rule reads its clause, never the bytes around it (build/p3801/SPEC.md §8.1)`);
+      else p3801SelfTestLines.push(`self-test ${plant.rule}: control, ${plant.what} → green, as it must be`);
+      continue;
+    }
+    covered.add(plant.rule);
+    if (threw !== null) {
+      fail(plant.rule, `the self-test planted ${plant.what} in ${rel(plant.file)} and ${plant.rule} threw (${threw.slice(0, 120)}) rather than reading it; a rule answers a broken source with a finding (build/p3801/SPEC.md §8.1)`);
+    } else if (counted.length === 0) {
+      fail(plant.rule, `the self-test planted ${plant.what} in ${rel(plant.file)} and ${plant.rule} stayed green, so it cannot see the clause it exists for (build/p3801/SPEC.md §8.1)`);
+    } else {
+      p3801SelfTestLines.push(`self-test ${plant.rule}: ${plant.what} → red, as it must be (${counted[0].slice(0, 90)}${counted[0].length > 90 ? '…' : ''})`);
+    }
+  }
+  for (const id of P3801_SELF_TEST_RULES) {
+    if (!covered.has(id)) fail(id, `the Phase 380.1 self-test plants nothing under ${id}; every clause this phase moved or added is shown red on its own break (build/p3801/SPEC.md §8.1)`);
+    if (!controlled.has(id)) fail(id, `the Phase 380.1 self-test plants no control under ${id}; every such rule is shown green beside an unedited control (build/p3801/SPEC.md §8.1)`);
   }
 }
 
@@ -25677,7 +26585,13 @@ const PHASES = [
   // Three of its rules drive functions in memory, so it is awaited.
   ['Sessions sharing reaches every agent', p380Rules, 'EA1'],
   // Then each EA rule is shown red on its own clause, beside a control.
-  ['the Phase 380 self-test', p380SelfTest, 'EA1']
+  ['the Phase 380 self-test', p380SelfTest, 'EA1'],
+  // PHASE 380.1, Sessions sharing reaches the folder's shell sessions too
+  // (build/p3801/SPEC.md §8.1). Its rules drive functions in memory.
+  ['Sessions sharing reaches the shells too', p3801Rules, 'SL1'],
+  // Then every clause this phase moved or added is shown red on its own break,
+  // beside a control that stays green.
+  ['the Phase 380.1 self-test', p3801SelfTest, 'SL1']
 ];
 
 for (const [name, run, onError] of PHASES) {
@@ -25688,7 +26602,7 @@ for (const [name, run, onError] of PHASES) {
   }
 }
 
-for (const line of [...p348SelfTestLines, ...p349SelfTestLines, ...p350SelfTestLines, ...p377SelfTestLines, ...p378SelfTestLines, ...p379SelfTestLines, ...p3782SelfTestLines, ...p380SelfTestLines]) process.stdout.write(`  ${line}\n`);
+for (const line of [...p348SelfTestLines, ...p349SelfTestLines, ...p350SelfTestLines, ...p377SelfTestLines, ...p378SelfTestLines, ...p379SelfTestLines, ...p3782SelfTestLines, ...p380SelfTestLines, ...p3801SelfTestLines]) process.stdout.write(`  ${line}\n`);
 let red = 0;
 let total = 0;
 for (const [id, owner, title] of RULES) {

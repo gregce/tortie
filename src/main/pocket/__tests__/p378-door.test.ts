@@ -32,6 +32,13 @@
  *   H7  The sessions answer carries `level` for a held device and never for a
  *       phone.
  *
+ * PHASE 380.1 (build/p3801/SPEC.md §8.5; moved on purpose): a Sessions link
+ * made since that phase reaches the folder's shells too (`'*+shell'`), so H1
+ * reads that literal, H5's raise line names shells, H6's session outside the
+ * scope is one in another folder (P1's shell is inside now), H7 lists P1's
+ * shell beside Claude Code with `agent: 'shell'`, and E11 and §6.3 read the
+ * status's `shells` beside `everyAgent`.
+ *
  * The host rows use `./p377-host.test.ts`'s in-memory stand-ins for the door
  * process and Tailscale; nothing here binds, forks or spawns.
  */
@@ -738,8 +745,9 @@ describe('H1: the phone is asked first, and an invite stays open beside it', () 
     const mac = keysFor('Studio');
     const id = await joinAsMac(one, link, mac);
     // PHASE 380 (build/p380/SPEC.md D4; moved on purpose): a Sessions link made
-    // since Phase 380 joins as every agent's.
-    expect(rowOf(id).scope).toMatchObject({ project: P1, level: 'read', agent: '*' });
+    // since Phase 380 joins as every agent's; PHASE 380.1 (build/p3801/SPEC.md
+    // D4; moved on purpose) since Phase 380.1 as every agent's and the shells'.
+    expect(rowOf(id).scope).toMatchObject({ project: P1, level: 'read', agent: '*+shell' });
     expect(one.pairing.view().state).toBe('waiting');
     // A PHONE presentation made over the link's secret is refused: the derivations never cross.
     const ps = new URL(link).searchParams.get('ps') ?? '';
@@ -919,7 +927,10 @@ describe('H5: a level is lowered with no press, and raised only over a fresh has
     expect(deviceServes(one, id, 'keys')).toBe(false);
     const raise = one.proposeRaise(id);
     // PHASE 380 (D3, D6; moved on purpose): the joined Mac is every agent's, and the raise keeps it so.
-    expect(raise?.lines).toEqual([expect.stringMatching(/^Allows "Studio", key [0-9a-f ]+, to read and write to the agent sessions in \/Users\/someone\/p1$/)]);
+    // PHASE 380.1 (D3; moved on purpose): and its shells', which the line he presses names.
+    expect(raise?.lines).toEqual([
+      expect.stringMatching(/^Allows "Studio", key [0-9a-f ]+, to read and write to the agent and shell sessions in \/Users\/someone\/p1$/)
+    ]);
     // A stale hash: the door as it reads now, not raised.
     expect(() => one.confirmRaise({ device: id, linesRead: raise?.lines ?? [], hashRead: pairing.pocketExecutionHash(one.fields()) })).toThrow();
     expect(rowOf(id).scope?.level).toBe('read');
@@ -960,11 +971,13 @@ describe('H6: a held device’s landed write marks his session; nothing else doe
     // The same write again: answered from the ledger, no act, no mark.
     expect((await one.handler(signed(one, mac, 'keys', 'POST', '/v1/keys', keysBody('s-claude-p1', write)), OPEN)).status).toBe(200);
     // A session outside its scope: refused as an id nobody has, no mark.
-    const outside = await one.handler(signed(one, mac, 'keys', 'POST', '/v1/keys', keysBody('s-shell-p1')), OPEN);
+    // PHASE 380.1 (D8; moved on purpose): P1's shell is inside a link made
+    // now, so the session outside is P2's.
+    const outside = await one.handler(signed(one, mac, 'keys', 'POST', '/v1/keys', keysBody('s-claude-p2')), OPEN);
     expect(JSON.parse(outside.body ?? '{}')).toMatchObject({ outcome: 'refused', reason: 'gone' });
     // A phone's landed write marks nothing.
-    expect((await one.handler(signed(one, phone, 'keys', 'POST', '/v1/keys', keysBody('s-shell-p1')), OPEN)).status).toBe(200);
-    expect(acted).toEqual(['keys s-claude-p1', 'keys s-shell-p1']);
+    expect((await one.handler(signed(one, phone, 'keys', 'POST', '/v1/keys', keysBody('s-claude-p2')), OPEN)).status).toBe(200);
+    expect(acted).toEqual(['keys s-claude-p1', 'keys s-claude-p2']);
     expect(marks).toHaveLength(1);
   });
 
@@ -1028,11 +1041,13 @@ describe('H7: the sessions answer tells a held device its level, and never a pho
     const asMac = JSON.parse((await one.handler(signed(one, mac, 'sessions', 'GET', target), OPEN)).body ?? '{}') as Record<string, unknown>;
     expect(Object.keys(asMac).at(-1)).toBe('level');
     expect(asMac['level']).toBe('read');
-    expect((asMac['rows'] as { sessionId: string }[]).map((r) => r.sessionId)).toEqual(['s-claude-p1']);
+    // PHASE 380.1 (build/p3801/SPEC.md D8, D9; moved on purpose): P1's shell
+    // is listed beside Claude Code; P2's Claude Code is not.
+    expect((asMac['rows'] as { sessionId: string }[]).map((r) => r.sessionId).sort()).toEqual(['s-claude-p1', 's-shell-p1']);
     // PHASE 380 (build/p380/SPEC.md D11; moved on purpose): each held row's agent, last.
     for (const row of asMac['rows'] as Record<string, unknown>[]) {
       expect(Object.keys(row).at(-1)).toBe('agent');
-      expect(row['agent']).toBe('claude');
+      expect(row['agent']).toBe(row['sessionId'] === 's-shell-p1' ? 'shell' : 'claude');
     }
     const raise = one.proposeRaise(id);
     one.confirmRaise({ device: id, linesRead: raise?.lines ?? [], hashRead: raise?.hash ?? '' });
@@ -1449,34 +1464,58 @@ describe('E11 (Phase 380, build/p380/SPEC.md D16): the sharing status says each 
       ({ id: phoneIdOf(who.presented.signingKey), ...who.presented, pushToken: '', pushEnvironment: '', scope }) as unknown as PocketPhoneFields;
     const claudeMac = keysFor('Claude');
     const orchMac = keysFor('Orch');
+    // PHASE 380.1 (build/p3801/SPEC.md D12, S10): and a `'*'` Mac and link as
+    // 0.122.0 wrote them, which reach every agent and no shell.
+    const starMac = keysFor('Star');
     const secret = randomBytes(16);
     const claudeLink = crypto.inviteIdOf(secret);
+    const starSecret = randomBytes(16);
+    const starLink = crypto.inviteIdOf(starSecret);
     expect(
       pairing.writePocketStore({
         ...held,
         phones: [
           ...held.phones,
           rowFor(claudeMac, { project: P1, level: 'read', agent: 'claude', routes: scopeRoutesFor('read'), invite: 'a'.repeat(32) }),
-          rowFor(orchMac, { project: P2, level: 'read', agent: 'claude', routes: scopeRoutesFor('read', 'orchestrator'), invite: 'b'.repeat(32) })
+          rowFor(orchMac, { project: P2, level: 'read', agent: 'claude', routes: scopeRoutesFor('read', 'orchestrator'), invite: 'b'.repeat(32) }),
+          rowFor(starMac, { project: P1, level: 'read', agent: '*', routes: scopeRoutesFor('read'), invite: 'c'.repeat(32) })
         ],
-        invites: [...(held.invites ?? []), { ...open, id: claudeLink, secret: secret.toString('base64url'), agent: 'claude' }]
+        invites: [
+          ...(held.invites ?? []),
+          { ...open, id: claudeLink, secret: secret.toString('base64url'), agent: 'claude' },
+          { ...open, id: starLink, secret: starSecret.toString('base64url'), agent: '*' }
+        ]
       })
     ).toBe(true);
     // The host holds the store it last wrote; a relaunch reads the planted one.
     const status = relaunch().sharingStatus();
     const macOf = (label: string) => status.macs.find((m) => m.label === label);
     expect(macOf('Every')?.everyAgent).toBe(true);
-    expect(Object.keys(macOf('Every') ?? {}).at(-1)).toBe('everyAgent');
+    // PHASE 380.1 (build/p3801/SPEC.md D12; moved on purpose): a link made now
+    // also reaches shells, and says so after `everyAgent`.
+    expect(Object.keys(macOf('Every') ?? {}).slice(-2)).toEqual(['everyAgent', 'shells']);
+    expect(macOf('Every')?.shells).toBe(true);
+    expect('shells' in (macOf('Claude') ?? {})).toBe(false);
+    expect('shells' in (macOf('Orch') ?? {})).toBe(false);
     expect(macOf('Every')?.device).toBe(every);
     expect(macOf('Claude') === undefined ? 'absent' : 'everyAgent' in (macOf('Claude') ?? {})).toBe(false);
     expect(macOf('Orch')?.flavor).toBe('orchestrator');
     expect('everyAgent' in (macOf('Orch') ?? {})).toBe(false);
     const linkOf = (id: string) => status.invites.find((i) => i.id === id);
     expect(linkOf(everyLink)?.everyAgent).toBe(true);
+    expect(linkOf(everyLink)?.shells).toBe(true);
     expect(linkOf(claudeLink)).toBeDefined();
     expect('everyAgent' in (linkOf(claudeLink) ?? {})).toBe(false);
-    expect(status.macs.filter((m) => m.everyAgent === true).map((m) => m.label)).toEqual(['Every']);
-    expect(status.invites.filter((i) => i.everyAgent === true).map((i) => i.id)).toEqual([everyLink]);
+    expect('shells' in (linkOf(claudeLink) ?? {})).toBe(false);
+    // PHASE 380.1 (S10): a `'*'` Mac and link say every agent and never shells.
+    expect(macOf('Star')?.everyAgent).toBe(true);
+    expect(Object.keys(macOf('Star') ?? {}).at(-1)).toBe('everyAgent');
+    expect(linkOf(starLink)?.everyAgent).toBe(true);
+    expect('shells' in (linkOf(starLink) ?? {})).toBe(false);
+    expect(status.macs.filter((m) => m.everyAgent === true).map((m) => m.label)).toEqual(['Every', 'Star']);
+    expect(status.invites.filter((i) => i.everyAgent === true).map((i) => i.id).sort()).toEqual([everyLink, starLink].sort());
+    expect(status.macs.filter((m) => m.shells === true).map((m) => m.label)).toEqual(['Every']);
+    expect(status.invites.filter((i) => i.shells === true).map((i) => i.id)).toEqual([everyLink]);
   });
 });
 
@@ -1493,8 +1532,11 @@ describe('§6.3: what Settings, Shared Projects draws', () => {
     expect(status.doorOn).toBe(true);
     expect(status.reachable).toBe(NAME);
     // PHASE 380 (D16; moved on purpose): an every-agent Mac and link say so, appended last.
-    expect(status.macs).toEqual([{ device: id, label: 'Studio', folder: P1, name: 'p1', level: 'read', joinedAt, everyAgent: true }]);
-    expect(status.invites.map((i) => [i.id, i.folder, i.name, i.everyAgent])).toEqual([[open, P1, 'p1', true]]);
+    // PHASE 380.1 (D12; moved on purpose): and that they reach shells, after it.
+    expect(status.macs).toEqual([
+      { device: id, label: 'Studio', folder: P1, name: 'p1', level: 'read', joinedAt, everyAgent: true, shells: true }
+    ]);
+    expect(status.invites.map((i) => [i.id, i.folder, i.name, i.everyAgent, i.shells])).toEqual([[open, P1, 'p1', true, true]]);
     expect(status.invites.map((i) => i.id)).not.toContain(invite);
     const ps = new URL(link).searchParams.get('ps') ?? '';
     expect(JSON.stringify(status)).not.toContain(ps);

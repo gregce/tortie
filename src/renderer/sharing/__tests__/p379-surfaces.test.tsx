@@ -125,8 +125,10 @@ const BRIEF = { shareSessions: 37, shareOrchestrator: 45, page: 36 } as const;
 const FOLDER = '/Users/someone/p1';
 // MOVED BY PHASE 380 (build/p380/SPEC.md D3): main's Sessions draft is an
 // every-agent one; the Orchestrator line below does not move.
+// MOVED BY PHASE 380.1 (build/p3801/SPEC.md D3, D14): it reaches the folder's
+// shells too, and its line says so.
 const SESSIONS_LINE =
-  'Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).';
+  'Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).';
 const ORCHESTRATOR_LINE =
   'Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1) and use its shared folder.';
 const DETAILS = ['Publishes this Mac at mac.tail00000.ts.net:10000', 'Allows "phone", key AAAA, to reach every session'];
@@ -335,9 +337,11 @@ describe('U1: the share sheet', () => {
   });
 
   // MOVED BY PHASE 380 (D3): main's every-agent line is one word shorter.
-  it('U1: the Sessions sheet reads 36 words after the press, under the brief’s count (s1)', () => {
+  // MOVED BY PHASE 380.1 (build/p3801/SPEC.md D3, D14, its fix round): main's line says
+  // `read agent and shell sessions`, one word more than 0.122.0's, so 37: the brief's count.
+  it('U1: the Sessions sheet reads 37 words after the press, the brief’s count (s1)', () => {
     const words = wordsOf(shareView({ made: MADE }));
-    expect(words).toHaveLength(36);
+    expect(words).toHaveLength(37);
     expect(words.length).toBeLessThanOrEqual(BRIEF.shareSessions);
   });
 

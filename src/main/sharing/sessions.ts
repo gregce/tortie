@@ -69,6 +69,13 @@
  * on a session's agent skips a shared id (`isSharedSessionId`), as it skipped
  * a shared Claude Code row before.
  *
+ * Since Phase 380.1 (build/p3801/SPEC.md D11) an owner's `'shell'` names a real
+ * shell session, in a share made by a link that reaches the folder's shells,
+ * and it is drawn as one: `'shell'` is no launchable id, so {@link
+ * sharedAgentOf} already answered `shell` for it, and no code here moved. A
+ * shell is offered keys and paste once he raises this Mac, and never a press or
+ * a message: the owner's door sends no reply offer for one.
+ *
  * ## Join (D21, D34): the one place anything is sent
  *
  * `sharing:join` claims the link from the slot (`./arrival.ts`, the one way its

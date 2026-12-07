@@ -316,6 +316,27 @@
  * joined as Claude Code; EV10 no query widens the reach. IN1 moved on purpose:
  * a link this build drafts is every agent's, so its device's agent reads '*'.
  *
+ * PHASE 380.1 LETS A SESSIONS SHARE REACH THE FOLDER'S SHELLS TOO
+ * (build/p3801/SPEC.md §8.3). Over EV's world with a second shell in the
+ * folder, a shell of another folder, a far one and a gone one: SX1 an
+ * agent-and-shell device ('*+shell') lists every agent's sessions AND the
+ * folder's two shells, each row's agent last; SX2 a shell's four reads inside,
+ * the three outside the id nobody has with no reader asked; SX3 keys and
+ * paste on a shell act once on its id, and the press and the message reach
+ * the SHIPPING verbs and are refused there; SX4 the four writes on the shells
+ * outside handed the id nobody has; SX5 a '*' device over the same world lists
+ * no shell; SX6 a '*' link planted as 0.122.0 made it, its stored copy then
+ * claiming '*+shell', refused as the parent refuses with nothing stored, and
+ * a '*+shell' scope planted beside a peer route dropped whole by the shipping
+ * store reader, its signer never served; SX7 agent=shell adds nothing to a '*'
+ * device and lists the folder's two shells alone to a '*+shell' one. Moved on
+ * purpose: IN1 and IN1b (a link this build drafts is '*+shell', so its device
+ * reads '*+shell' and lists the folder's shell beside Claude Code), IN8c (the
+ * folder's shell is inside now: its four writes are handed its own id, and the
+ * other folder's session still the id nobody has) and EV9 (a HEAD link joins
+ * as '*+shell', a '*' link planted as 0.122.0 made it as '*', a Claude Code
+ * one as 'claude').
+ *
  * PHASE 379 LETS A MAC JOIN AS AN ORCHESTRATOR (build/p379/SPEC.md §9.7). The
  * door's handler is now the host's ONE dispatch (D11): a request of the peer
  * table (`hold`, `pull`, `propose`, `answer`) to the SHIPPING
@@ -465,6 +486,8 @@ const { NO_WRITE_DEVICE, phoneWriteDevice } = await import('../../src/main/pocke
 const { servedForDevice, sessionInScope } = await import('../../src/main/pocket/device-scope.js');
 // PHASE 380 (build/p380/SPEC.md §8.3): the every-agent literal, as the shipping scope spells it.
 const { POCKET_EVERY_AGENT } = await import('../../src/main/pocket/device-scope.js');
+// PHASE 380.1 (build/p3801/SPEC.md §8.3): the agent-and-shell literal, the same way.
+const { POCKET_EVERY_AGENT_AND_SHELL } = await import('../../src/main/pocket/device-scope.js');
 const { createDeviceRoutes } = await import('../../src/main/pocket/device-routes.js');
 const { POCKET_NO_SESSION, scopedPocketWrites } = await import('../../src/main/pocket/device-writes.js');
 const { SESSION_NOT_FOUND } = await import('../../src/shared/lifecycle-words.js');
@@ -5234,6 +5257,120 @@ try {
         record('EV10', 'an every-agent device asks for the shell, \'*\', an overlay id and a far Codex by query', 'same-refusals-within', odd.length === 0 ? 'same-refusals-within' : `ODD ${String(odd.length)}: ${odd[0] ?? ''}`, 'D5: no query widens the reach, and nothing in how it is refused tells the device more than a phone is told.');
       }
 
+      // -------------------------------------------------------------------
+      // PHASE 380.1 (build/p3801/SPEC.md §8.3): THE FOLDER'S SHELLS TOO. EV's
+      // world gains a second shell in the folder, a shell of another folder,
+      // a far one and a gone one; two agent-and-shell devices are held as the
+      // EV devices are, and EV's '*' device is asked again over the same world.
+      // -------------------------------------------------------------------
+      const SX_IN = ['ses_ev_shell', 'ses_sx_shell2'];
+      const SX_OUT = ['ses_sx_shell_p2', 'ses_sx_shell_far', 'ses_sx_shell_gone'];
+      listed = [
+        ...listed,
+        evSession('ses_sx_shell2', 'shell', 'idle', EV_PROJECT),
+        evSession('ses_sx_shell_p2', 'shell', 'idle', '/p380/other'),
+        evSession('ses_sx_shell_far', 'shell', 'idle', EV_PROJECT, FAR),
+        evSession('ses_sx_shell_gone', 'shell', 'idle', EV_PROJECT, GONE)
+      ];
+      // The shipping paste acts only on a row its core lists: the folder's first shell.
+      pasteRows.push(evSession('ses_ev_shell', 'shell', 'idle', EV_PROJECT));
+      const shR = await allowAnother('an agent-and-shell device at read');
+      const shW = await allowAnother('an agent-and-shell device at read and write');
+      holdRow(shR, scopeOf('read', POCKET_EVERY_AGENT_AND_SHELL));
+      holdRow(shW, scopeOf('read-write', POCKET_EVERY_AGENT_AND_SHELL));
+      const SX_LIST = [...Object.keys(IN_EV), ...SX_IN];
+
+      // SX1. The folder's agents AND its two shells, each row's agent last, 'shell' on the two.
+      {
+        const rows = rowsOf(await signedAsk(shR, ALL));
+        const want = (id: string): string => IN_EV[id] ?? 'shell';
+        const wrong = rows.filter((r) => r.agent !== want(r.sessionId) || Object.keys(r)[Object.keys(r).length - 1] !== 'agent');
+        record('SX1', 'a *+shell device lists', 'agents+2shells-own-agent', `${sortedJson(rows.map((r) => r.sessionId)) === sortedJson(SX_LIST) ? 'agents+2shells' : `LIST ${sortedJson(rows.map((r) => r.sessionId))}`}-${wrong.length === 0 ? 'own-agent' : `WRONG ${J(wrong[0])}`}`, 'D8, D9: every compiled agent and exactly a shell, in the folder on this Mac, each row its agent.');
+      }
+
+      // SX2. A shell's four reads inside; the three shells outside the id nobody has, no reader asked.
+      {
+        const SB = 'from=100&count=108&depth=3000&wrap=8&keep=bottom';
+        const reads = (id: string): string[] => [`/v1/session?id=${id}`, `/v1/turns?id=${id}&limit=2`, `/v1/screen?id=${id}`, `/v1/scrollback?id=${id}&${SB}`];
+        let inside = 0;
+        for (const target of reads('ses_ev_shell')) if (verdict(await signedAsk(shR, target)) === 'ok') inside += 1;
+        const before = screenAsks.length + pageAsks.length;
+        const eventsBefore = events.length;
+        const odd: string[] = [];
+        for (const id of SX_OUT) for (const target of reads(id)) {
+          const a = await signedAsk(shR, target);
+          if (verdict(a) !== 'refused-404' || a.body !== '') odd.push(id);
+        }
+        const asked = screenAsks.length + pageAsks.length - before + events.slice(eventsBefore).filter((e) => SX_OUT.some((id) => e.endsWith(`:${id}`))).length;
+        record('SX2', 'shell reads in/out', 'ok4-404x12-asked0', `ok${String(inside)}-${odd.length === 0 ? '404x12' : `ODD ${odd.join(',')}`}-asked${String(asked)}`, 'D9: one reach; a shell outside is the id nobody has.');
+      }
+
+      // SX3. Raised: keys and paste act once on the shell's id; the press and the message are the shipping verbs' own refusals.
+      {
+        const handedFrom = handed.length;
+        const runsBefore = evRunner.length;
+        const got: string[] = [];
+        got.push(said(await writeAs(shW, '/v1/keys', Buffer.from(J({ dialog: null, keys: [{ t: 'ls' }], session: 'ses_ev_shell', turn: '0123456789abcdef-3', write: writeId() }), 'utf8'))));
+        got.push(said(await writeAs(shW, '/v1/paste', Buffer.from(J({ dialog: null, session: 'ses_ev_shell', text: 'echo a shell', turn: '0123456789abcdef-1', write: writeId() }), 'utf8'))));
+        got.push(said(await writeAs(shW, '/v1/choose', Buffer.from(J({ mark: 'a1b2c3d4e5f6', marker: '1', question: evTurns.current('ses_ev_shell').id, session: 'ses_ev_shell', write: writeId() }), 'utf8'))));
+        got.push(said(await writeAs(shW, '/v1/say', Buffer.from(J({ session: 'ses_ev_shell', text: 'hello a shell', write: writeId() }), 'utf8'))));
+        const real = handed.slice(handedFrom).map((h) => `${h.verb}:${h.sessionId === 'ses_ev_shell' ? 'its' : h.sessionId}`).join(',');
+        const typed = evRunner.slice(runsBefore).filter((argv) => argv.includes('send-keys') || argv.includes('paste-buffer')).length;
+        record('SX3', 'shell writes', 'done,done,refused:unpressable,refused:unsayable-its-x4-typed0', `${got.map((g) => g.replace(/^200:/, '')).join(',')}-${real === 'keys:its,paste:its,choose:its,say:its' ? 'its-x4' : real}-typed${String(typed)}`, 'D9: keys and paste on its own id; reply/gate.ts refuses a press and a message on a shell.');
+      }
+
+      // SX4. The four writes on the three shells outside: the id nobody has, nothing acted.
+      {
+        const handedFrom = handed.length;
+        const reachedBefore = actsReached;
+        const got = new Set<string>();
+        for (const id of SX_OUT) {
+          for (const verb of ['choose', 'say', 'keys', 'paste']) {
+            const body =
+              verb === 'choose' ? { mark: 'a1b2c3d4e5f6', marker: '1', question: '0123456789abcdef-12', session: id, write: writeId() }
+              : verb === 'say' ? { session: id, text: 'hello outside', write: writeId() }
+              : verb === 'keys' ? { dialog: null, keys: [{ t: 'ls' }], session: id, turn: '0123456789abcdef-3', write: writeId() }
+              : { dialog: null, session: id, text: 'echo outside', turn: '0123456789abcdef-1', write: writeId() };
+            got.add(said(await writeAs(shW, `/v1/${verb}`, Buffer.from(J(body), 'utf8'))));
+          }
+        }
+        const realOnes = handed.slice(handedFrom).filter((h) => h.sessionId !== POCKET_NO_SESSION).length;
+        record('SX4', 'shell writes out', '200:refused:gone-h12-real0-acts0', `${[...got].join('/')}-h${String(handed.length - handedFrom)}-real${String(realOnes)}-acts${String(actsReached - reachedBefore)}`, 'D8: a shell of another folder, machine or gone machine is the id nobody has.');
+      }
+
+      // SX5. EV's '*' device over the same world: no shell, EV1's answer.
+      {
+        const rows = rowsOf(await signedAsk(evR, ALL));
+        record('SX5', 'a * device lists', 'EV1s-no-shell', sortedJson(rows.map((r) => r.sessionId)) === sortedJson(Object.keys(IN_EV)) ? 'EV1s-no-shell' : `LIST ${sortedJson(rows.map((r) => r.sessionId))}`, 'D6: \'*\' keeps 0.122.0\'s meaning; no shell without a new link.');
+      }
+
+      // SX6 (its second half). A '*+shell' scope planted beside a peer route: the store's reader drops it, and its signer is never served.
+      {
+        const shO = await allowAnother('an agent-and-shell Orchestrator, planted');
+        const planted = { project: EV_PROJECT, level: 'read', agent: POCKET_EVERY_AGENT_AND_SHELL, routes: [...scopeRoutesFor('read'), 'answer', 'hold', 'propose', 'pull'].sort(), invite: '381'.padEnd(32, 'e') };
+        const rowO = phones.find((p) => p.id === shO.fields.id);
+        const wrote = rowO === undefined ? false : pairingModule.writePocketStore({ ...invitesStore(), identity: { signPrivate: 's', exchangePrivate: 'x' }, phones: [...phones.filter((p) => p.id !== shO.fields.id), { ...rowO, scope: planted as unknown as PocketDeviceScope }] } as unknown as PocketStore);
+        const read = pairingModule.readPocketStore();
+        const back = read.store?.phones ?? [];
+        const dropped = !back.some((p) => p.id === shO.fields.id);
+        const kept = back.some((p) => p.id === shR.fields.id && p.scope?.agent === POCKET_EVERY_AGENT_AND_SHELL);
+        rmSync(pairingModule.pocketStorePath(), { force: true });
+        if (dropped) phones = phones.filter((p) => p.id !== shO.fields.id);
+        const answer = await signedAsk(shO, ALL);
+        record('SX6b', '*+shell beside a peer route', 'wrote-dropped-kept-refused-404:unpaired', `${wrote ? 'wrote' : 'NOT-WRITTEN'}-${dropped ? 'dropped' : 'KEPT-WIDER'}-${kept ? 'kept' : 'HONEST-LOST'}-${verdict(answer)}:${lastVerify}`, 'D2: Orchestrator stays Claude Code\'s; such a row is dropped whole.');
+      }
+
+      // SX7. agent=shell: nothing more to a '*' device, the folder's two shells alone to a '*+shell' one.
+      {
+        const q = '/v1/sessions?show=all&agent=shell';
+        const star = rowsOf(await signedAsk(evR, q)).map((r) => r.sessionId);
+        const plus = rowsOf(await signedAsk(shR, q)).map((r) => r.sessionId);
+        record('SX7', 'agent=shell on * and *+shell', 'none/2shells', `${star.length === 0 ? 'none' : sortedJson(star)}/${sortedJson(plus) === sortedJson(SX_IN) ? '2shells' : sortedJson(plus)}`, 'D9: a query never widens; the shells are the folder\'s own.');
+      }
+
+      pasteRows.splice(pasteRows.findIndex((s2) => s2.id === 'ses_ev_shell'), 1);
+      phones = phones.filter((p) => ![shR, shW].some((d) => d.fields.id === p.id));
+
       evReply = null;
       pasteRows.splice(pasteRows.findIndex((s) => s.id === 'ses_ev_pi'), 1);
       phones = phones.filter((p) => ![evR, evW, evC].some((d) => d.fields.id === p.id));
@@ -5370,32 +5507,56 @@ try {
         const b = bodyOf(answer);
         certA = String(b['cert'] ?? '');
         const device = deviceOf(macA);
-        // MOVED BY PHASE 380 (build/p380/SPEC.md §8.3, D4): a link this build's
-        // draft makes is an every-agent one, so its device's agent reads '*';
-        // EV9 holds a Claude Code link planted as 0.121.0 made it.
-        record('IN1', 'one Mac presents the link', 'allowed-its-key-read-*-open-0', `${String(b['state'])}-${certKeyOf(certA) === macA.fields.clientKey ? 'its-key' : 'another-key'}-${String(device?.scope?.level)}-${String(device?.scope?.agent)}-${invites.alive().some((i) => i.id === link1.id) ? 'STILL-OPEN' : 'open'}-${String((device?.pushToken ?? '').length)}`, 'D9 (Phase 380, D4): the first presenter is written by `fulfil()` at Read for the invite’s agent in that folder, every agent since Phase 380, the invite spent, no alert address, and handed a certificate over the client key it sealed.');
+        // MOVED BY PHASE 380 (build/p380/SPEC.md §8.3, D4) AND BY PHASE 380.1
+        // (build/p3801/SPEC.md §8.3, D4): a link this build's draft makes is an
+        // agent-and-shell one, so its device's agent reads '*+shell'; EV9 holds
+        // a '*' link and a Claude Code link planted as earlier builds made them.
+        record('IN1', 'one Mac presents the link', `allowed-its-key-read-${POCKET_EVERY_AGENT_AND_SHELL}-open-0`, `${String(b['state'])}-${certKeyOf(certA) === macA.fields.clientKey ? 'its-key' : 'another-key'}-${String(device?.scope?.level)}-${String(device?.scope?.agent)}-${invites.alive().some((i) => i.id === link1.id) ? 'STILL-OPEN' : 'open'}-${String((device?.pushToken ?? '').length)}`, 'D9 (Phase 380, D4): the first presenter is written by `fulfil()` at Read for the invite’s agent in that folder, every agent since Phase 380, the invite spent, no alert address, and handed a certificate over the client key it sealed.');
         // Adopted only when it was handed one: a refused Mac reads nothing below, and every arm that needs it says so.
         if (certA !== '') macA.tlsCert = pem(Buffer.from(certA, 'base64url'));
         const list: Answer = macA.tlsCert === null ? { status: 0, body: '', headers: {}, handshake: false, error: 'never joined' } : await signedAsk(macA, '/v1/sessions?show=all&group=none&sort=recent');
         const ids = ((bodyOf(list) as { rows?: { sessionId: string }[] }).rows ?? []).map((r) => r.sessionId);
-        record('IN1b', 'and reads its sessions, at Read: its folder’s Claude Code session alone', 'ok-["ses_in_claude"]', `${verdict(list)}-${J(ids)}`, 'D2: the scope its join wrote is its folder’s Claude Code sessions, whatever the door holds besides.');
+        // MOVED BY PHASE 380.1 (build/p3801/SPEC.md D8): the folder's shell is inside the scope this link wrote.
+        record('IN1b', 'and reads its sessions, at Read: its folder’s Claude Code session and its shell', 'ok-["ses_in_claude","ses_in_shell"]', `${verdict(list)}-${J(ids)}`, 'D2, 380.1 D8: the scope its join wrote is its folder’s agent and shell sessions on this Mac, whatever the door holds besides.');
       }
 
-      // EV9 (PHASE 380, build/p380/SPEC.md §8.3, D4). An every-agent link joins as
-      // every agent, and a Claude Code link, planted as 0.121.0 made it (its
-      // stored agent written back to 'claude' and his agreement recorded over
-      // it), joins as Claude Code alone.
+      // EV9 (PHASE 380, build/p380/SPEC.md §8.3, D4; MOVED BY PHASE 380.1,
+      // build/p3801/SPEC.md §8.3, D4, D6). A link this build drafts joins as
+      // '*+shell'; a '*' link, planted as 0.122.0 made it, joins as '*'; and a
+      // Claude Code link, planted as 0.121.0 made it, joins as Claude Code alone
+      // (each stored agent written back and his agreement recorded over it).
       {
+        const linkS = share();
         const linkE = share();
         const linkC = share();
-        storedInvites = storedInvites.map((i) => (i.id === linkC.id ? { ...i, agent: 'claude' } : i));
+        storedInvites = storedInvites.map((i) => (i.id === linkC.id ? { ...i, agent: 'claude' } : i.id === linkE.id ? { ...i, agent: POCKET_EVERY_AGENT } : i));
         agreeNow();
         windowSync();
+        const macS = makePhone('p3801 mac shell', doorExchangePublic);
         const macE = makePhone('p380 mac every', doorExchangePublic);
         const macF = makePhone('p380 mac claude', doorExchangePublic);
+        const ansS = await macPresent(macS, linkS.secret, '198.51.100.43');
         const ansE = await macPresent(macE, linkE.secret, '198.51.100.41');
         const ansC = await macPresent(macF, linkC.secret, '198.51.100.42');
-        record('EV9', 'a Mac presents an every-agent link, and another a Claude Code link planted as 0.121.0 made it', 'allowed-*/allowed-claude', `${stateOf(ansE)}-${String(deviceOf(macE)?.scope?.agent)}/${stateOf(ansC)}-${String(deviceOf(macF)?.scope?.agent)}`, 'D4: the join copies the invite’s agent, so a link made by his press since this phase joins as every agent and one made before joins as Claude Code alone; nothing widens with no press.');
+        record('EV9', 'Macs present a HEAD link, a 0.122.0 * link and a 0.121.0 Claude Code link', `allowed-${POCKET_EVERY_AGENT_AND_SHELL}/allowed-*/allowed-claude`, `${stateOf(ansS)}-${String(deviceOf(macS)?.scope?.agent)}/${stateOf(ansE)}-${String(deviceOf(macE)?.scope?.agent)}/${stateOf(ansC)}-${String(deviceOf(macF)?.scope?.agent)}`, '380 D4, 380.1 D4, D6: the join copies the invite’s agent; nothing widens with no press.');
+      }
+
+      // SX6 (PHASE 380.1, build/p3801/SPEC.md §8.3, D4 row 16). A '*' link made at
+      // 0.122.0 (his agreement recorded over its '*'), its stored copy then
+      // claiming '*+shell': the join refuses it as the parent refuses, and nothing is stored.
+      {
+        const linkR = share();
+        storedInvites = storedInvites.map((i) => (i.id === linkR.id ? { ...i, agent: POCKET_EVERY_AGENT } : i));
+        agreeNow();
+        windowSync();
+        storedInvites = storedInvites.map((i) => (i.id === linkR.id ? { ...i, agent: POCKET_EVERY_AGENT_AND_SHELL } : i));
+        const macR = makePhone('p3801 mac replayed', doorExchangePublic);
+        const before = phones.length;
+        const ans = await macPresent(macR, linkR.secret, '198.51.100.44');
+        record('SX6', 'a * link replayed as *+shell', `${NO_WINDOW}-stored0`, `${said2(ans)}-stored${String(phones.length - before)}`, 'D4 row 16: a 0.122.0 link is never read as the new value.');
+        storedInvites = storedInvites.filter((i) => i.id !== linkR.id);
+        agreeNow();
+        windowSync();
       }
 
       // IN2. A second Mac with the same link, after: refused, byte for byte a forged link's answer.
@@ -5639,9 +5800,20 @@ try {
           const handedFrom = handed.length;
           const reachedBefore = actsReached;
           const outside: string[] = [];
-          for (const id of ['ses_in_shell', 'ses_in_other']) for (const verb of ['choose', 'say', 'keys', 'paste']) outside.push(said(await writeOf(verb, id)));
-          const realOnes = handed.slice(handedFrom).filter((h) => h.sessionId !== POCKET_NO_SESSION);
-          record('IN8c', 'and the four on a shell in its folder and a Claude Code session of another folder', '200:refused:gone-none-real-0-acts', `${[...new Set(outside)].join('/')}-${realOnes.length === 0 ? 'none-real' : `REAL ${realOnes.map((h) => h.sessionId).join(',')}`}-${String(actsReached - reachedBefore)}-acts`, '377 D10: outside its scope the verb is handed the id nobody has, and acts on nothing.');
+          // MOVED BY PHASE 380.1 (build/p3801/SPEC.md D8, D9): the folder's shell is
+          // inside the scope a HEAD link writes, so its four writes are handed its
+          // own id (the shipping verbs refuse its press and its message, SX3);
+          // the other folder's session is still the id nobody has.
+          const shellFrom = handed.length;
+          for (const verb of ['choose', 'say', 'keys', 'paste']) await writeOf(verb, 'ses_in_shell');
+          const shellIds = handed.slice(shellFrom).map((h) => h.sessionId);
+          const otherFrom = handed.length;
+          const otherActs = actsReached;
+          for (const verb of ['choose', 'say', 'keys', 'paste']) outside.push(said(await writeOf(verb, 'ses_in_other')));
+          const realOnes = handed.slice(otherFrom).filter((h) => h.sessionId !== POCKET_NO_SESSION);
+          record('IN8c', 'and the four on a shell in its folder and a Claude Code session of another folder', 'shell-its-id-x4/200:refused:gone-none-real-0-acts', `${shellIds.length === 4 && shellIds.every((id) => id === 'ses_in_shell') ? 'shell-its-id-x4' : `SHELL ${shellIds.join(',')}`}/${[...new Set(outside)].join('/')}-${realOnes.length === 0 ? 'none-real' : `REAL ${realOnes.map((h) => h.sessionId).join(',')}`}-${String(actsReached - otherActs)}-acts`, '377 D10, 380.1 D8: the shell in its folder is inside; outside its scope the verb is handed the id nobody has, and acts on nothing.');
+          void handedFrom;
+          void reachedBefore;
         }
         {
           const pathBefore = writePathCalls;

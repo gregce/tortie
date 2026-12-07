@@ -1,0 +1,9 @@
+Phase 380.1's shell recorder (build/p3801/SPEC.md D16). From this checkout's root, under the history block, with TZ=UTC:
+
+  TZ=UTC P3801_TREE=<a checkout> node node_modules/vitest/vitest.mjs run --config build/p3801/shell-at/vitest.config.mts | sed -n 's/^P3801|//p'
+
+P3801_TREE is the tree whose src/ is measured: this checkout, the parent at 3fed991f (0.122.0) or 0f6df6bc (0.121.0). The ten lines it prints at 0.122.0 are build/p3801/fixtures/parent-shell.jsonl byte for byte (sha256 3898b35d...), and at 0.121.0 build/p3801/fixtures/parent-shell-0121.jsonl (sha256 7103e709...), each recorded twice by this file and byte-equal. They are the spec step's scratch outputs (c660c594... and f230164c...) but for three lines this file asks that the spec step's harness did not: step 2's reach of the new value ('refused by the reader' at a parent), step 3b's reads of a held device of it, and step 7b's subtraction to and from it.
+
+At HEAD only the lines D1 to D5, D8 and D12 move may differ: the scope reader taking '*+shell' (and step 1's export list), the new value's reach (step 2's "shells", step 3b), the store keeping the '*+shell' row and its hash (steps 4, 5), the invite reader and the join of the new value (step 6), and the new value lowered to '*' a subtraction and never the reverse (step 7b). A '*' scope's reach and reads (steps 2's "every", 3), the 'claude' and '*' hashes and lines, the open-invite hashes, step 7 and step 8 must not move.
+
+The downgrade (D7, S7): at HEAD, P3801_STORE_OUT=<file> also prints step 9 and leaves the sealed pocket.json HEAD wrote at <file>; at a parent, P3801_STORE_IN=<file> prints step 10, what that tree reads back from it. Step 10's readsBack must equal step 9's withoutNew and never its written. It starts nothing, and is in no battery.

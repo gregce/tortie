@@ -325,8 +325,11 @@
 
 /* Phase 380 (build/p380/SPEC.md D17): the page's glyph line is gone. Claude
    Code's mark sits after the label of a row that reaches Claude Code's
-   sessions alone, its words on hover. */
-.set-shared-claude {
+   sessions alone, its words on hover. Phase 380.1 (build/p3801/SPEC.md D13):
+   the shell mark sits in the same place, the same way, on a row that also
+   reaches shell sessions; a row carries one of the two, never both. */
+.set-shared-claude,
+.set-shared-shell {
   display: inline-flex;
   vertical-align: middle;
   margin-left: var(--space-2);

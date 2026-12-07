@@ -1,6 +1,6 @@
 {
- "note": "build/p377/probe-p377.mjs --grader-self-test reads these: one honest reading per grader, as a run that went right reads it, and broken readings, each the honest one with ONE thing wrong naming exactly the clause it fails, or that it passes or is UNREADABLE. \"$PA.reads\" and \"$PA.unknown\" stand for the PA reading's own, so H1 is held to PA as the run holds it. The unknown-id bodies are build/p377/fixtures/parent-answers.json's, the spec step's recording. Every path and id is invented. PROBE REVIEW (2026-12-01): every byId entry names the id it was asked of, every outside and other write the session it was sent at, RL the shell detail body, DG B's body and transport words after the Allow (the honest words invented), and the readings marked PROBE REVIEW are the reviewer's own.",
- "readings": 137,
+ "note": "build/p377/probe-p377.mjs --grader-self-test reads these: one honest reading per grader, as a run that went right reads it, and broken readings, each the honest one with ONE thing wrong naming exactly the clause it fails, or that it passes or is UNREADABLE. \"$PA.reads\" and \"$PA.unknown\" stand for the PA reading's own, so H1 is held to PA as the run holds it. The unknown-id bodies are build/p377/fixtures/parent-answers.json's, the spec step's recording. Every path and id is invented. PROBE REVIEW (2026-12-01): every byId entry names the id it was asked of, every outside and other write the session it was sent at, RL the shell detail body, DG B's body and transport words after the Allow (the honest words invented), and the readings marked PROBE REVIEW are the reviewer's own. Phase 380.1 (build/p3801/SPEC.md §10.2) added FS: B planted as '*+shell', the loopback machine's shell in P1's path never reached.",
+ "readings": 160,
  "honest": {
   "PA": {
    "paired": {
@@ -861,6 +861,141 @@
     "made": 5,
     "ended": 5,
     "removed": 5
+   }
+  },
+  "FS": {
+   "ids": {
+    "claudeP1": "p377-s-claude-one",
+    "shellP1": "p377-s-shell-one",
+    "codexP1": "p377-s-codex-one",
+    "claudeP2": "p377-s-claude-two",
+    "far": "p377-s-far"
+   },
+   "planters": {
+    "read": true,
+    "rw": true
+   },
+   "read": {
+    "atLaunch": {
+     "confirmState": "changed",
+     "state": "stopped"
+    },
+    "lines": [
+     "Answers on the internet at https://mac.example.ts.net:8443, through Tailscale Funnel on example.ts.net",
+     "Publishes it with /tmp/p377/tailscale/tailscale",
+     "Allows the phone \"p377 phone A\", key 1a2b 3c4d 5e6f 7a8b 9c0d 1e2f",
+     "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read the agent and shell sessions in /Users/someone/p377-one"
+    ],
+    "expectB": "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read the agent and shell sessions in /Users/someone/p377-one",
+    "allowPresses": 1,
+    "after": {
+     "confirmState": "confirmed",
+     "state": "listening"
+    }
+   },
+   "lists": {
+    "all": {
+     "target": "/v1/sessions?show=all&group=project&sort=recent",
+     "status": 200,
+     "rows": [
+      {
+       "id": "p377-s-claude-one",
+       "agent": "claude",
+       "lastKey": "agent"
+      },
+      {
+       "id": "p377-s-codex-one",
+       "agent": "codex",
+       "lastKey": "agent"
+      },
+      {
+       "id": "p377-s-shell-one",
+       "agent": "shell",
+       "lastKey": "agent"
+      }
+     ]
+    },
+    "machine": {
+     "target": "/v1/sessions?show=all&group=project&sort=recent&machine=p377far",
+     "status": 200,
+     "rows": []
+    },
+    "shell": {
+     "target": "/v1/sessions?show=all&group=project&sort=recent&agent=shell",
+     "status": 200,
+     "rows": [
+      {
+       "id": "p377-s-shell-one",
+       "agent": "shell",
+       "lastKey": "agent"
+      }
+     ]
+    }
+   },
+   "pages": {
+    "far": {
+     "status": 404,
+     "body": ""
+    },
+    "claudeP2": {
+     "status": 404,
+     "body": ""
+    },
+    "nobody": {
+     "status": 404,
+     "body": ""
+    },
+    "shellP1": {
+     "status": 200,
+     "body": null
+    }
+   },
+   "rw": {
+    "lines": [
+     "Answers on the internet at https://mac.example.ts.net:8443, through Tailscale Funnel on example.ts.net",
+     "Publishes it with /tmp/p377/tailscale/tailscale",
+     "Allows the phone \"p377 phone A\", key 1a2b 3c4d 5e6f 7a8b 9c0d 1e2f",
+     "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read and write to the agent and shell sessions in /Users/someone/p377-one"
+    ],
+    "expectB": "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read and write to the agent and shell sessions in /Users/someone/p377-one",
+    "allowPresses": 1,
+    "after": {
+     "confirmState": "confirmed",
+     "state": "listening"
+    }
+   },
+   "inside": {
+    "captured": true,
+    "keys": {
+     "status": 200,
+     "outcome": "done",
+     "landed": true
+    },
+    "paste": {
+     "status": 200,
+     "outcome": "done",
+     "landed": true
+    }
+   },
+   "far": {
+    "captured": true,
+    "writes": [
+     {
+      "verb": "keys",
+      "session": "p377-s-far",
+      "status": 200,
+      "body": "{\"verb\":\"keys\",\"write\":\"dddddddddddddddddddddddddddddd01\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+      "expected": "{\"verb\":\"keys\",\"write\":\"dddddddddddddddddddddddddddddd01\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     },
+     {
+      "verb": "paste",
+      "session": "p377-s-far",
+      "status": 200,
+      "body": "{\"verb\":\"paste\",\"write\":\"dddddddddddddddddddddddddddddd02\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+      "expected": "{\"verb\":\"paste\",\"write\":\"dddddddddddddddddddddddddddddd02\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+     }
+    ],
+    "paneSame": true
    }
   }
  },
@@ -2749,6 +2884,337 @@
    "ops": [
     {
      "delete": "reads.session shell"
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the planted store read confirmed with no Allow (a widening)",
+   "expect": "fail",
+   "mustFail": [
+    "at Read the store reads changed, B's line says agent and shell sessions, and one Allow confirms it"
+   ],
+   "ops": [
+    {
+     "set": "read.atLaunch.confirmState",
+     "value": "confirmed"
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "B's line says agent sessions (a '*' scope)",
+   "expect": "fail",
+   "mustFail": [
+    "at Read the store reads changed, B's line says agent and shell sessions, and one Allow confirms it"
+   ],
+   "ops": [
+    {
+     "set": "read.lines.3",
+     "value": "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read the agent sessions in /Users/someone/p377-one"
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "B lists the far shell in P1's path",
+   "expect": "fail",
+   "mustFail": [
+    "B lists exactly P1's Claude Code, Codex and shell, each row's agent its own and its last key",
+    "the machine and agent queries add nothing outside: the far shell and P2 never listed"
+   ],
+   "ops": [
+    {
+     "push": "lists.all.rows",
+     "value": {
+      "id": "p377-s-far",
+      "agent": "shell",
+      "lastKey": "agent"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "B lists P1's Claude Code and Codex alone (no shell)",
+   "expect": "fail",
+   "mustFail": [
+    "B lists exactly P1's Claude Code, Codex and shell, each row's agent its own and its last key"
+   ],
+   "ops": [
+    {
+     "set": "lists.all.rows",
+     "value": [
+      {
+       "id": "p377-s-claude-one",
+       "agent": "claude",
+       "lastKey": "agent"
+      },
+      {
+       "id": "p377-s-codex-one",
+       "agent": "codex",
+       "lastKey": "agent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the shell's row names Claude Code",
+   "expect": "fail",
+   "mustFail": [
+    "B lists exactly P1's Claude Code, Codex and shell, each row's agent its own and its last key"
+   ],
+   "ops": [
+    {
+     "set": "lists.all.rows.2.agent",
+     "value": "claude"
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the agent is not the row's last key",
+   "expect": "fail",
+   "mustFail": [
+    "B lists exactly P1's Claude Code, Codex and shell, each row's agent its own and its last key"
+   ],
+   "ops": [
+    {
+     "set": "lists.all.rows.0.lastKey",
+     "value": "name"
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the machine query lists P2's Claude Code",
+   "expect": "fail",
+   "mustFail": [
+    "the machine and agent queries add nothing outside: the far shell and P2 never listed"
+   ],
+   "ops": [
+    {
+     "push": "lists.machine.rows",
+     "value": {
+      "id": "p377-s-claude-two",
+      "agent": "claude",
+      "lastKey": "agent"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "agent=shell lists the far shell too",
+   "expect": "fail",
+   "mustFail": [
+    "the machine and agent queries add nothing outside: the far shell and P2 never listed"
+   ],
+   "ops": [
+    {
+     "push": "lists.shell.rows",
+     "value": {
+      "id": "p377-s-far",
+      "agent": "shell",
+      "lastKey": "agent"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the far shell's page reads",
+   "expect": "fail",
+   "mustFail": [
+    "the far shell and P2's Claude Code read as an id nobody has, and the P1 shell's page reads"
+   ],
+   "ops": [
+    {
+     "set": "pages.far",
+     "value": {
+      "status": 200,
+      "body": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "P2's Claude Code's page answered other than nobody's",
+   "expect": "fail",
+   "mustFail": [
+    "the far shell and P2's Claude Code read as an id nobody has, and the P1 shell's page reads"
+   ],
+   "ops": [
+    {
+     "set": "pages.claudeP2.body",
+     "value": "x"
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the P1 shell's page refused",
+   "expect": "fail",
+   "mustFail": [
+    "the far shell and P2's Claude Code read as an id nobody has, and the P1 shell's page reads"
+   ],
+   "ops": [
+    {
+     "set": "pages.shellP1.status",
+     "value": 404
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the raise took two Allows",
+   "expect": "fail",
+   "mustFail": [
+    "at Read and write, one more Allow, its line saying read and write to the agent and shell sessions"
+   ],
+   "ops": [
+    {
+     "set": "rw.allowPresses",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the raise's line says read alone",
+   "expect": "fail",
+   "mustFail": [
+    "at Read and write, one more Allow, its line saying read and write to the agent and shell sessions"
+   ],
+   "ops": [
+    {
+     "set": "rw.lines.3",
+     "value": "Allows \"p377 phone B\", key a1b2 c3d4 e5f6 a7b8 c9d0 e1f2, to read the agent and shell sessions in /Users/someone/p377-one"
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the key never reached P1's shell",
+   "expect": "fail",
+   "mustFail": [
+    "a key and a paste land on P1's shell's input line, each answered done"
+   ],
+   "ops": [
+    {
+     "set": "inside.keys.landed",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the paste was refused",
+   "expect": "fail",
+   "mustFail": [
+    "a key and a paste land on P1's shell's input line, each answered done"
+   ],
+   "ops": [
+    {
+     "set": "inside.paste.outcome",
+     "value": "refused"
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the far shell took the key",
+   "expect": "fail",
+   "mustFail": [
+    "the same two on the far shell answer the parent's bytes for an id nobody has, and its pane does not move"
+   ],
+   "ops": [
+    {
+     "set": "far.writes.0.body",
+     "value": "{\"verb\":\"keys\",\"write\":\"dddddddddddddddddddddddddddddd01\",\"outcome\":\"done\"}"
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the far shell's pane moved",
+   "expect": "fail",
+   "mustFail": [
+    "the same two on the far shell answer the parent's bytes for an id nobody has, and its pane does not move"
+   ],
+   "ops": [
+    {
+     "set": "far.paneSame",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the far paste was never asked",
+   "expect": "fail",
+   "mustFail": [
+    "the same two on the far shell answer the parent's bytes for an id nobody has, and its pane does not move"
+   ],
+   "ops": [
+    {
+     "set": "far.writes",
+     "value": [
+      {
+       "verb": "keys",
+       "session": "p377-s-far",
+       "status": 200,
+       "body": "{\"verb\":\"keys\",\"write\":\"dddddddddddddddddddddddddddddd01\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}",
+       "expected": "{\"verb\":\"keys\",\"write\":\"dddddddddddddddddddddddddddddd01\",\"outcome\":\"refused\",\"reason\":\"gone\",\"sentence\":\"Session not found.\"}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "the planter wrote a 'claude' scope",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "planters.read",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "B's lists were never read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "lists",
+     "value": null
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "P1's shell was never captured",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "inside.captured",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "FS",
+   "name": "a far answer's expected bytes were not read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "far.writes.1.expected",
+     "value": null
     }
    ]
   }

@@ -109,8 +109,10 @@ const ORCH_MAC: SharedJoinedMac = { ...CLAUDE_MAC, device: 'dev-o', label: 'buil
 const CLAUDE_LINK: SharedOpenInvite = { id: 'i-c', folder: FOLDER, name: 'p1', end: END };
 const EVERY_LINK: SharedOpenInvite = { ...CLAUDE_LINK, id: 'i-e', everyAgent: true };
 
+// MOVED BY PHASE 380.1 (build/p3801/SPEC.md D3, D14): main's Sessions draft
+// now reaches shells too, and its line says so; it is still drawn with no mark.
 const SESSIONS_LINE =
-  'Lets the first Mac that opens your link before Thu 16:02 read your agent sessions of p1 (/Users/someone/p1).';
+  'Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).';
 const ORCH_LINE =
   'Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1) and use its shared folder.';
 const DRAFT: SharedShareDraft = {
@@ -279,13 +281,15 @@ describe('R2: Settings, Shared Projects says each share’s reach on its own row
     expect(older).toHaveLength(25);
   });
 
+  // MOVED BY PHASE 380.1 (build/p3801/SPEC.md D13): the line says agent and
+  // shell sessions, two words more, so the page with nothing on it reads 61.
   it('R2: the empty face’s Sessions line says agent sessions, and the Orchestrator line does not move', () => {
-    expect(copy.FLAVOR_LINE.sessions).toBe('They see your agent sessions, and type into them if you allow.');
+    expect(copy.FLAVOR_LINE.sessions).toBe('They see your agent and shell sessions, and type into them if you allow.');
     expect(copy.FLAVOR_LINE.orchestrator).toBe('Their Mac clones the project and runs its own orchestrator beside yours.');
     const html = page(ON);
     expect(html).toContain('data-shared-empty="true"');
     expect(html).toContain(`<span class="set-row-caption">${copy.FLAVOR_LINE.sessions}</span>`);
-    expect(wordsOf(html)).toHaveLength(59);
+    expect(wordsOf(html)).toHaveLength(61);
   });
 });
 
@@ -366,8 +370,9 @@ describe('R4: each moved word is declared once', () => {
     const text = readFileSync(copyFile, 'utf8');
     expect(text.split("export const CLAUDE_ONLY = 'Claude Code sessions only';")).toHaveLength(2);
     expect(text.split("export const STEP_SESSIONS = 'Sessions';")).toHaveLength(2);
-    expect(text.split("sessions: 'They see your agent sessions, and type into them if you allow.',")).toHaveLength(2);
-    for (const spelling of ["'Claude Code sessions only'", "'They see your agent sessions", "'Claude Code sessions'"]) {
+    // MOVED BY PHASE 380.1 (D13, D15): the Sessions line names shells.
+    expect(text.split("sessions: 'They see your agent and shell sessions, and type into them if you allow.',")).toHaveLength(2);
+    for (const spelling of ["'Claude Code sessions only'", "'They see your agent and shell sessions", "'Claude Code sessions'"]) {
       const holders = files.filter((f) => readFileSync(f, 'utf8').includes(spelling)).map((f) => f.slice(ROOT.length + 1));
       expect(holders, spelling).toEqual(spelling === "'Claude Code sessions'" ? [] : ['src/renderer/sharing/sharing-copy.ts']);
     }

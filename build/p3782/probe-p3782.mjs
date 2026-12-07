@@ -31,6 +31,16 @@
  * everything that lay below the line moved up by one same amount, read from
  * HEAD and required to be up, and nothing else moved or reworded.
  *
+ * PHASE 380.1 MOVED THREE OF THOSE WORDS AND ADDED ONE MARK (build/p3801/SPEC.md
+ * D3, D13, §10.3): a Sessions link made now also reaches the folder's shell
+ * sessions. The empty face's Sessions line says agent and shell sessions (59
+ * words), the share sheet's line says agent and shell sessions with no mark
+ * before it, and an open link's row carries the shell mark (hover `Shell
+ * sessions too`) after its label. SH, EF and EP hold HEAD to the parent's
+ * reading with exactly that put in (`everyAgentLine` swaps in the new words;
+ * `withoutShellMark` takes the one mark out of HEAD's page, which EP requires
+ * drawn once, on the link's row). Its app run is the verifier's.
+ *
  * THE PARENT IS 0.120.0 (`dbafe912`). Phase 378.2's own parent (9ed740f7) is
  * gone, so the arms that graded 378.2's change (RAIL, SH, DL) now hold HEAD
  * equal to 0.120.0, which draws that change already, and their parent guards
@@ -116,7 +126,8 @@
  *   SH     pa, ha: the door-off sheet, 0.120.0's; Return; Turn on; the confirm
  *          block in the sheet; one Allow; one Funnel start and one door
  *          process; the re-ask; the parent's door-on face, its line saying
- *          agent sessions with no mark since Phase 380; Cancel
+ *          agent and shell sessions with no mark since Phase 380.1;
+ *          Cancel
  *   REC    pa, ha, hb: the hash, lines and record file after each Allow, equal
  *          across the parent's Phone path, HEAD's share path and HEAD's Phone path
  *   SP     pa, hc: the page's connection, its switch, its Allow, Tailscale's
@@ -133,7 +144,7 @@
  *          parent's ends at the glyph line or the connection; HEAD's title
  *          where the parent drew it, no glyph line (Phase 380) and the
  *          connection as the parent drew it but higher, then exactly one face,
- *          his 57 words in order, the two modes, inside the section,
+ *          his 59 words in order (Phase 380.1), the two modes, inside the section,
  *          its lines in --text-secondary, and the button on with no hover
  *   EM     hd (none) and ha (three projects, two named alike): the list read
  *          once at the press and never before, the menu's rows the local
@@ -149,7 +160,8 @@
  *   EP     pa, ha: a share present (Make link pressed once, Done): the page
  *          every element, rectangle and word the parent's, the link's minute
  *          masked, but the glyph line, below which everything is one same
- *          amount higher at HEAD (Phase 380), and no face at either build
+ *          amount higher at HEAD (Phase 380), and the shell mark on the link's
+ *          row at HEAD alone (Phase 380.1), and no face at either build
  *   RUN    all: the preflights, no real Tailscale, UDP to 127.0.0.1 alone, the
  *          DNS questions, the agents held, every manifest program a shell,
  *          nothing left, the socket gone, the census, his history, the
@@ -258,12 +270,15 @@ export const WORDS = Object.freeze({
   done: 'Done',
   // Phase 379.3 (build/p3793/SPEC.md §5): his face, spelled here as the charter spells them.
   emptyLead: "Let another person's Mac work on one of your projects. Nothing is shared yet.",
-  // PHASE 380 (build/p380/SPEC.md D17): a Sessions share made now reaches every agent's sessions.
-  sessionsLine: 'They see your agent sessions, and type into them if you allow.',
+  // PHASE 380.1 (build/p3801/SPEC.md D13): a Sessions share made now reaches every agent's sessions and the folder's shells.
+  sessionsLine: 'They see your agent and shell sessions, and type into them if you allow.',
   // PHASE 380 (D17, D18): the parent's words HEAD no longer draws at the top of Shared Projects, and the share line's.
   claudeOnly: 'Claude Code sessions only',
   claudeLineWords: 'read your Claude Code sessions of',
-  everyLineWords: 'read your agent sessions of',
+  // PHASE 380.1 (D3): HEAD's Sessions draft reaches shells too, so its line says agent and shell sessions.
+  everyLineWords: 'read agent and shell sessions of',
+  // PHASE 380.1 (D13): the hover of the mark on a row that reaches shells.
+  shellsToo: 'Shell sessions too',
   orchestratorLine: 'Their Mac clones the project and runs its own orchestrator beside yours.',
   shareAProject: 'Share a Project…',
   emptyFoot: 'Got a link from someone? Click it on this Mac and Tortie opens it.',
@@ -277,8 +292,8 @@ export const WORD_CEILING = Object.freeze({ sheet: 19, page: 26 });
 export const FACE_WORDS = Object.freeze(
   [WORDS.emptyLead, WORDS.sessions, WORDS.sessionsLine, WORDS.orchestrator, WORDS.orchestratorLine, WORDS.shareAProject, WORDS.emptyFoot].join(' ').split(/\s+/)
 );
-/** D13: the face reads exactly this many words; 57 since Phase 380 (build/p380/SPEC.md D17), whose Sessions line is a word shorter. */
-export const FACE_WORD_COUNT = 57;
+/** D13: the face reads exactly this many words; 57 since Phase 380 (build/p380/SPEC.md D17), 59 since Phase 380.1 (build/p3801/SPEC.md D13), whose Sessions line says agent and shell sessions. */
+export const FACE_WORD_COUNT = 59;
 /** The two mode rows, in order: their hook, label and line. */
 export const FACE_MODES = Object.freeze([
   { id: 'sessions', label: WORDS.sessions, line: WORDS.sessionsLine },
@@ -707,6 +722,17 @@ export function comparePresent(p, h) {
 // parent's reading with exactly that taken out, and to nothing looser.
 // ---------------------------------------------------------------------------
 
+/** PHASE 380.1 (D13): the key of the shell mark after a row's label (`span.set-shared-shell`), or one inside it. Pure. */
+export const isShellMarkKey = (k) => String(k).split(' > ').some((seg) => /^span\.set-shared-shell(?:\.|\[|#|$)/.test(seg));
+/** The keys of the shell marks themselves (not what they hold), in a reading. Pure. */
+export const shellMarksOf = (map) => Object.keys(map?.els ?? {}).filter((k) => /^span\.set-shared-shell(?:\.|\[|#|$)/.test(k.split(' > ').at(-1)));
+/** How many words the shell marks and what they hold draw (none: the mark's words are its hover). Pure. */
+export const shellMarkWords = (map) => Object.entries(map?.els ?? {}).filter(([k]) => isShellMarkKey(k)).reduce((n, [, e]) => n + (typeof e?.t === 'string' ? e.t.split(/\s+/).filter((w) => w !== '').length : 0), 0);
+/** HEAD's reading with every shell mark and what it holds taken out (EP, Phase 380.1); the words are left, the mark has none. Pure. */
+export function withoutShellMark(map) {
+  if (map === null || map === undefined || typeof map !== 'object' || map.els === null || typeof map.els !== 'object') return map;
+  return { ...map, els: Object.fromEntries(Object.entries(map.els).filter(([k]) => !isShellMarkKey(k))) };
+}
 /** The key of the parent's glyph line at the top of Shared Projects, or one inside it. Pure. */
 export const isTopGlyphKey = (k) => String(k).split(' > ').some((seg) => /^p\.set-shared-glyph(?:\.|\[|#)/.test(seg));
 /** The parent's reading with its top glyph line taken out: the line's elements, and its four words. Pure. */
@@ -752,7 +778,8 @@ export function shiftedWithoutTopGlyph(p, h) {
 }
 /**
  * The parent's door-on share sheet as HEAD must draw a Sessions draft (SH): the mark inside the line taken out, and
- * the line's words `read your agent sessions of` where the parent's say Claude Code's. Pure.
+ * the line's words `read agent and shell sessions of` (Phase 380.1; `agent sessions` at Phase 380) where the
+ * parent's say Claude Code's. Pure.
  */
 export function everyAgentLine(p) {
   if (p === null || p === undefined || typeof p !== 'object' || p.els === null || typeof p.els !== 'object') return p;
@@ -908,8 +935,8 @@ export const GRADERS = {
       }],
       ['published: one Funnel start and one door process', (r) => r.published.listening === true && r.published.funnelStarts === 1 && r.published.doorForks === 1],
       ['the sheet asked main for its draft once more, with the folder alone', (r) => r.reask.calls.length === 1 && r.reask.calls[0].from === 'main' && J(trimmedArgs(r.reask.calls[0].args)) === J([r.folder])],
-      // PHASE 380 (D3, D18): HEAD's Sessions draft reaches every agent, so its line says agent sessions with no mark before it.
-      ["the door-on face is the parent's but the line's minute, and the line says agent sessions with no Claude Code mark", (r) => doorOnFaceDrawn(r.on, r) && typeof r.on.line === 'string' && r.on.line.includes(WORDS.everyLineWords) && compareDoorOn(everyAgentLine(r.parentOn), r.on).ok],
+      // PHASE 380 (D3, D18) and 380.1 (D3, D14): HEAD's Sessions draft reaches every agent and the folder's shells, so its line says agent and shell sessions with no mark before it.
+      ["the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark", (r) => doorOnFaceDrawn(r.on, r) && typeof r.on.line === 'string' && r.on.line.includes(WORDS.everyLineWords) && compareDoorOn(everyAgentLine(r.parentOn), r.on).ok],
       ['Cancel closed the sheet with no link made', (r) => r.cancel.closed === true && r.cancel.confirmShare === 0],
       ['the Settings window turned nothing on and confirmed nothing', (r) => r.settings.setDoor === 0 && r.settings.confirmDoor === 0]
     ]
@@ -985,7 +1012,7 @@ export const GRADERS = {
         const x = r.head[door][w];
         return x.faces === 1 && x.face !== null && x.face.r.y >= x.anchorBottom - 0.5 && Array.isArray(x.after) && x.after.length === 0;
       })],
-      ['the face says his 57 words, in order', (r) => EF_READS.every(([door, w]) => {
+      ['the face says his 59 words, in order', (r) => EF_READS.every(([door, w]) => {
         const words = r.head[door][w].face.words;
         return words.length === FACE_WORD_COUNT && J(words) === J(FACE_WORDS);
       })],
@@ -1062,10 +1089,13 @@ export const GRADERS = {
     clauses: [
       ['Make link pressed once from the main window, Done closed the sheet, and the pasteboard untouched at both builds', (r) => r.head.made.confirmShare === 1 && r.head.made.from === 'main' && r.head.made.closed === true && r.head.made.clip === 0 && r.parent.made.clip === 0],
       // PHASE 380 (D17): the parent's page with its top glyph line taken out and everything below it moved up by one amount.
-      ["the page with a share: every element, rectangle and word the parent's but the glyph line, the link's minute masked", (r) => {
-        const s = shiftedWithoutTopGlyph(r.parent.page, r.head.page);
-        return s.ok && comparePresent(s.expected, r.head.page).ok;
+      // PHASE 380.1 (D13): HEAD's link reaches shells, so its row carries the shell mark, taken out of HEAD's page here.
+      ["the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked", (r) => {
+        const h = withoutShellMark(r.head.page);
+        const s = shiftedWithoutTopGlyph(r.parent.page, h);
+        return s.ok && comparePresent(s.expected, h).ok;
       }],
+      ["Phase 380.1: HEAD draws the shell mark once, on the open link's row, with no words of its own, and the parent none", (r) => shellMarksOf(r.head.page).length === 1 && /\[data-shared-invite=/.test(shellMarksOf(r.head.page)[0]) && shellMarkWords(r.head.page) === 0 && shellMarksOf(r.parent.page).length === 0],
       ['no empty face with a share present, at either build', (r) => r.parent.page.face === 0 && r.head.page.face === 0]
     ]
   },
@@ -1424,8 +1454,9 @@ async function graderSelfTest() {
     say(shareTitle(PROJECT) === 'Share p1' && WORDS.same.split(/\s+/).length === 6, "the share title and the one sentence's six words");
     // PHASE 379.3's own readers (build/p3793/SPEC.md §5, D7, D8, §0.1 item 4).
     const counts = [WORDS.emptyLead, `${WORDS.sessions} ${WORDS.sessionsLine}`, `${WORDS.orchestrator} ${WORDS.orchestratorLine}`, WORDS.shareAProject, WORDS.emptyFoot].map((s) => s.split(/\s+/).length);
-    // Phase 380 (build/p380/SPEC.md D17): the Sessions mode's line is a word shorter, so 13 and 57 in all.
-    say(FACE_WORDS.length === FACE_WORD_COUNT && FACE_WORD_COUNT === 57 && J(counts) === J([14, 13, 13, 3, 14]) && WORDS.shareAProject.endsWith('…') && WORDS.emptyLead.includes("person's"), `the face's words are §5's as Phase 380 moved them: 14, 13, 13, 3 and 14, 57 in all (${J(counts)})`);
+    // Phase 380 (build/p380/SPEC.md D17): the Sessions mode's line was a word shorter, 13 and 57 in all; Phase 380.1
+    // (build/p3801/SPEC.md D13) says agent and shell sessions, two words more: 15 and 59.
+    say(FACE_WORDS.length === FACE_WORD_COUNT && FACE_WORD_COUNT === 59 && J(counts) === J([14, 15, 13, 3, 14]) && WORDS.shareAProject.endsWith('…') && WORDS.emptyLead.includes("person's"), `the face's words are §5's as Phase 380.1 moved them: 14, 15, 13, 3 and 14, 59 in all (${J(counts)})`);
     // Phase 380's own readers: the parent's top glyph line taken out, the share line made every agent's.
     {
       const sec = 'section[data-settings-section=shared-projects]#0';
@@ -1440,7 +1471,13 @@ async function graderSelfTest() {
       const lineK = `${sheet} > p.sharing-glyph-line#0`;
       const pOn = { line: 'Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/f).', els: { [lineK]: { r: { x: 0, y: 0, w: 400, h: 40 }, t: null }, [`${lineK} > span.gmux-icon.sharing-glyph#0`]: { r: { x: 0, y: 0, w: 14, h: 14 }, t: null }, [`${lineK} > span.gmux-icon.sharing-glyph#0 > svg#0`]: { r: { x: 0, y: 0, w: 14, h: 14 }, t: null }, [`${lineK} > span#0`]: { r: { x: 20, y: 0, w: 380, h: 40 }, t: 'Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/f).' } } };
       const e = everyAgentLine(pOn);
-      say(J(Object.keys(e.els)) === J([lineK, `${lineK} > span#0`]) && e.line.includes(' read your agent sessions of ') && e.els[`${lineK} > span#0`].t.includes(' read your agent sessions of ') && !e.line.includes('Claude Code') && everyAgentLine(null) === null, "everyAgentLine takes the mark and everything inside it out of the line, and says agent sessions where the parent's line said Claude Code's");
+      say(J(Object.keys(e.els)) === J([lineK, `${lineK} > span#0`]) && e.line.includes(' read agent and shell sessions of ') && e.els[`${lineK} > span#0`].t.includes(' read agent and shell sessions of ') && !e.line.includes('Claude Code') && everyAgentLine(null) === null, "everyAgentLine takes the mark and everything inside it out of the line, and says agent and shell sessions (Phase 380.1) where the parent's line said Claude Code's");
+      // PHASE 380.1's own reader: the shell mark on a link's row taken out of HEAD's page, and found where it is.
+      const rowK = `${sec} > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0`;
+      const markK = `${rowK} > span.set-shared-shell#0`;
+      const withMark = { els: { [rowK]: { r: { x: 0, y: 0, w: 220, h: 18 }, t: 'Link open until Thu 16:02' }, [markK]: { r: { x: 200, y: 2, w: 14, h: 14 }, t: null }, [`${markK} > span.gmux-icon.sharing-glyph#0`]: { r: { x: 200, y: 2, w: 14, h: 14 }, t: null } }, wordList: ['Link', 'open', 'until', 'Thu', '16:02'] };
+      const taken = withoutShellMark(withMark);
+      say(J(Object.keys(taken.els)) === J([rowK]) && J(shellMarksOf(withMark)) === J([markK]) && shellMarkWords(withMark) === 0 && shellMarksOf({ els: { [`${sec} > span.set-shared-claude#0`]: { r: {}, t: null } } }).length === 0 && shellMarkWords({ els: { [markK]: { r: {}, t: 'Shell sessions too' } } }) === 3 && withoutShellMark(null) === null, 'withoutShellMark takes the shell mark and what it holds out of a page and nothing else; shellMarksOf finds the mark itself and never the Claude Code mark; shellMarkWords counts any word drawn inside it');
     }
     say(shareableByProbe({ machineId: undefined }) && shareableByProbe({ machineId: 'local' }) && shareableByProbe({}) && !shareableByProbe({ machineId: 'studio' }) && !shareableByProbe({ machineId: 'share:0123' }) && !shareableByProbe({ machineId: 'SHARE:x' }), "shareableByProbe keeps this Mac's projects and refuses another machine's and a joined one");
     const list = [
@@ -1975,7 +2012,10 @@ function kitSource() {
     for (const e of [root, ...root.querySelectorAll('*')]) {
       if (skips.some((s) => s !== e && s.contains(e))) continue;
       if (drops.some((s) => s.contains(e))) continue;
-      const row = { r: rel(e), t: e.childElementCount === 0 ? (e.textContent || '').trim() : null };
+      // A leaf, its text read; since Phase 380.1 a label whose only child elements are shell marks (D13, which draw no
+      // text of their own) is still read as a leaf, so its words compare with the parent's label, which holds none.
+      const leaf = [...e.children].every((c) => c.classList.contains('set-shared-shell'));
+      const row = { r: rel(e), t: leaf ? (e.textContent || '').trim() : null };
       if (e.tagName === 'BUTTON') row.b = { checked: e.getAttribute('aria-checked'), label: e.getAttribute('aria-label'), disabled: e.disabled };
       if (e.tagName === 'INPUT' || e.tagName === 'TEXTAREA' || e.tagName === 'SELECT') row.v = String(e.value);
       if (e.tagName === 'DETAILS') row.o = e.open;

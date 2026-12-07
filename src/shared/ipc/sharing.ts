@@ -89,6 +89,13 @@ export interface SharedJoinedMac {
    * Never on an Orchestrator row.
    */
   everyAgent?: true;
+  /**
+   * APPENDED (Phase 380.1, build/p3801/SPEC.md D12). True when this Mac or link
+   * also reaches the folder's shell sessions; absent means it does not, so a
+   * status a build before this one composed reads narrower, never wider. Never
+   * on an Orchestrator row.
+   */
+  shells?: true;
 }
 
 /** An invite he made and nobody has used yet. Never its secret (D7). */
@@ -111,6 +118,13 @@ export interface SharedOpenInvite {
    * Never on an Orchestrator row.
    */
   everyAgent?: true;
+  /**
+   * APPENDED (Phase 380.1, build/p3801/SPEC.md D12). True when this Mac or link
+   * also reaches the folder's shell sessions; absent means it does not, so a
+   * status a build before this one composed reads narrower, never wider. Never
+   * on an Orchestrator row.
+   */
+  shells?: true;
 }
 
 /**

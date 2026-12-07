@@ -18,7 +18,7 @@
  *   page is the parent's byte for byte, and with it, the page with the face
  *   taken out is.
  * - E8, THE WORDS: §5's words exactly, spelled here and not read from the copy,
- *   57 of them since Phase 380 (58 before it).
+ *   59 of them since Phase 380.1 (57 under Phase 380, 58 before it).
  * - PHASE 380 (build/p380/SPEC.md D17): the page's glyph line is gone and each
  *   Mac or link row reaching Claude Code alone carries the mark; E1 to E7 hold
  *   the page to the parent's fixture with exactly those moves applied (at380),
@@ -302,7 +302,8 @@ const SPELLED = [
   "Let another person's Mac work on one of your projects. Nothing is shared yet.",
   'Sessions',
   // MOVED BY PHASE 380 (D17): a Sessions share made now reaches every agent's sessions.
-  'They see your agent sessions, and type into them if you allow.',
+  // MOVED BY PHASE 380.1 (build/p3801/SPEC.md D13): and the folder's shell sessions.
+  'They see your agent and shell sessions, and type into them if you allow.',
   'Orchestrator',
   'Their Mac clones the project and runs its own orchestrator beside yours.',
   'Share a Project…',
@@ -312,16 +313,18 @@ const SPELLED = [
 describe('E8 to E10: the face as drawn', () => {
   const face = faceOf(DRAWN['nothing'] ?? '') ?? '';
 
-  it('E8: reads §5’s words exactly, in order, 57 of them, and no word phone', () => {
+  it('E8: reads §5’s words exactly, in order, 59 of them, and no word phone', () => {
     expect(wordsOf(face)).toEqual(SPELLED.join(' ').split(' '));
-    expect(wordsOf(face)).toHaveLength(57);
+    // MOVED BY PHASE 380.1 (D13): `and shell` adds two to Phase 380's 57.
+    expect(wordsOf(face)).toHaveLength(59);
     expect(Object.keys(copy.FLAVOR_LINE).sort()).toEqual(['orchestrator', 'sessions']);
     expect(wordsOf(face).join(' ')).not.toMatch(/\bphone\b/i);
     // The hover is the button's alone and drawn only after a press found none.
     expect(copy.SHARE_OPEN_FIRST).toBe('Open a project on this Mac first.');
-    // The page with the door on and nothing shared: the title's 2 and the face's 57 (Phase 380:
-    // the parent's 6 lost the glyph line's 4, and the face its Claude Code).
-    expect(wordsOf(DRAWN['nothing'] ?? '')).toHaveLength(59);
+    // The page with the door on and nothing shared: the title's 2 and the face's 59 (Phase 380:
+    // the parent's 6 lost the glyph line's 4, and the face its Claude Code; Phase 380.1: the
+    // face's Sessions line gained `and shell`).
+    expect(wordsOf(DRAWN['nothing'] ?? '')).toHaveLength(61);
   });
 
   it('E9: the structure is the page’s existing classes, and the one new rule is tokens only', () => {

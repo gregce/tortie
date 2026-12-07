@@ -482,6 +482,42 @@
  * answer is handed back by its own statement) and `A12a`, `A12b`, `A12c`,
  * `A12k`, `A12l` (the join's shape takes `invite.agent`).
  *
+ * PHASE 380.1 ADDED TWENTY-SEVEN (build/p3801/SPEC.md §8.2), 985 entries in
+ * all, at the end of the table, for a Sessions share that reaches the
+ * folder's shell sessions too: `EA2s` and `EA2t` (each reader keyed on one
+ * wide literal beside a peer route), `EA3s` to `EA3w` (the '*' arm adding the
+ * shell, the '*+shell' arm dropping it or comparing the session's agent with
+ * the scope's, SHELL_SESSION_AGENT exported or spelled twice), `PR7s` and
+ * `EA1s` (the draft writing '*' for Sessions, the wide literal for an
+ * Orchestrator draft), `EA1t` (the join writing the third literal over any
+ * link), `SP2s` and `SP2t` (the join's shape dropping the agent, row 16, and
+ * the check refusing the third literal), `DS2s`, `DS2t`, `DS4s` and `SP1s`
+ * (the membership test dropping or folding it, and it hashed as '*' in a row
+ * and an invite), `SL1s`, `SL1t`, `SL2s`, `SL3s` and `SL3t` (shape (c)
+ * reversed or copying the after side, '*' worded as the third literal, the
+ * third worded 'agent', the share line spelling its own words), `SP10s`,
+ * `PR6s`, `EA4s` (shape (c) gone, the lowering taking the shells, the narrowing
+ * unguarded), `EA6s` and `EA6t` (shells on a '*' row and on an Orchestrator
+ * Mac) and `SH1s` (the Settings mark drawn on a '*' row, owned by the renderer
+ * vitest `p3801-surfaces.test.tsx`). One more driven check joined, `shells`,
+ * the phase's three vitest files and the moved `p378-invite.test.ts` rows.
+ * Every `alsoRed` was MEASURED on 2026-12-07 (the 38 new and re-anchored arms
+ * in 960.4 s, load average 3 to 6, and EA1s again after EA1 learned which side
+ * of the flavor's test the wide literal sits on): every new arm reddens its own
+ * rule, twenty redden `shells` (SH1s its owner) and six the live `hostile` client; `EA3v`,
+ * `EA3w`, `SL1t`, `SL3t`, `EA6s`, `EA6t` and `SL2s` are read by the gate
+ * alone, because no vitest row reaches an export, a second spelling, a
+ * composer's shape or the status's guard. The base was red that day on
+ * `orchestrator` alone (p379-door.test.ts R5 and p379-host.test.ts O3 still
+ * expect a Sessions draft of '*', a file no builder of this phase owns), so
+ * the run took P313_ALLOW_RED_BASE=1 and every reading is a delta against it.
+ * Eleven arms were RE-ANCHORED on lines the phase rewrote, each keeping its
+ * intent and its rule: `DS2a` and `DS2p` (the one membership test), `EA1a`
+ * and `PR7p` (a Sessions draft writes the third literal), `EA1b` and `EA6b`
+ * (the status is one composer), `EA2a` to `EA2c` (the refusal keyed on any
+ * agent but Claude Code) and `EA3a`, `EA3b` (the '*' arm lives in
+ * agentInScope).
+ *
  * An ablation that leaves the check green is a hole in the check. An ablation
  * that reddens only rules OTHER than its own is a finding about the check
  * rather than about the build, and it is printed as one.
@@ -556,6 +592,8 @@
  *   P313_ONLY=A3,AR8i,AR10a,AR10b,AR10c,L5s node build/ablation-p313.mjs  the six Phase 378 re-anchored
  *   P313_ONLY=PR1a,PR1b,PR2a,PR3a,PR3b,PR4a,PR5a,PR5b,PR6a,PR7a,PR8a,PR9a,PR10a,WB1a,WB2a,WB3a,WB4a,WB4b,WB5a,WB6a,DS3m,DS6m,DS9m,D4e node build/ablation-p313.mjs  Phase 379's twenty-three and the one it re-anchored
  *   P313_ONLY=EA1a,EA1b,EA1c,EA2a,EA2b,EA2c,EA3a,EA3b,EA3c,EA4a,EA4b,EA5a,EA5b,EA5c,EA6a,EA6b,DS2p,DS4p,SP1p,SP2p,SP9p,SP9q,PR7p node build/ablation-p313.mjs  Phase 380's twenty-three
+ *   P313_ONLY=EA2s,EA2t,EA3s,EA3t,EA3u,EA3v,EA3w,PR7s,EA1s,EA1t,SP2s,SP2t,DS2s,DS2t,DS4s,SP1s,SL3s,SL3t,SL1s,SL1t,SP10s,PR6s,EA4s,EA6s,EA6t,SL2s,SH1s node build/ablation-p313.mjs  Phase 380.1's new arms
+ *   P313_ONLY=DS2a,DS2p,EA1a,EA1b,EA2a,EA2b,EA2c,EA3a,EA3b,EA6b,PR7p node build/ablation-p313.mjs  the eleven Phase 380.1 re-anchored
  *   P313_ONLY=SU07,SU08,SU21 node build/ablation-p313.mjs  the return's two arms and the confirm call's, read where Phase 378.2 moved them (SU21 re-pointed)
  *   P313_ALLOW_RED_BASE=1 node build/ablation-p313.mjs
  *   P313_SCRATCH=/private/var/tmp/<dir> node build/ablation-p313.mjs  the clone under that directory
@@ -670,6 +708,8 @@ const WAYBACK_DOOR = 'src/main/sharing/wayback-door.ts';
 const WAYBACK_CLIENT = 'src/main/sharing/wayback-client.ts';
 // PHASE 380: the joining Mac's sessions, where a shared row's agent is held.
 const SHARING_SESSIONS = 'src/main/sharing/sessions.ts';
+// PHASE 380.1: Settings, Shared Projects, where a row that reaches shells draws its mark.
+const SHARED_PROJECTS_SECTION = 'src/renderer/settings/SharedProjectsSection.tsx';
 
 /**
  * The checks this harness runs inside the clone, in order. Each prints its
@@ -742,7 +782,14 @@ const CHECKS = [
   // rows and p378-door.test.ts, where E11 (the status's everyAgent) and the
   // moved H7 live, DRIVEN in the clone. `[p313 agents]` is this harness's own tag, as
   // `unit` is.
-  ['agents', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p380-every-agent.test.ts', 'src/main/sharing/__tests__/p380-joiner-agents.test.ts', 'src/main/pocket/__tests__/p378-invite.test.ts', 'src/main/pocket/__tests__/p378-door.test.ts'], { tag: 'agents', relative: true }]
+  ['agents', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p380-every-agent.test.ts', 'src/main/sharing/__tests__/p380-joiner-agents.test.ts', 'src/main/pocket/__tests__/p378-invite.test.ts', 'src/main/pocket/__tests__/p378-door.test.ts'], { tag: 'agents', relative: true }],
+  // PHASE 380.1 (build/p3801/SPEC.md §8.2, §8.5): the phase's three vitest
+  // files (S1 to S10 over the scope, the reach, the hash, the join, the
+  // subtraction and the status; J1 over the joining Mac's shell rows; R1 to R3
+  // over the Settings mark and the words) and the moved p378-invite.test.ts
+  // rows (A12's widenings 16 to 18), DRIVEN in the clone. `[p313 shells]` is
+  // this harness's own tag, as `unit` is.
+  ['shells', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/pocket/__tests__/p3801-shells.test.ts', 'src/main/sharing/__tests__/p3801-joiner-shells.test.ts', 'src/main/pocket/__tests__/p378-invite.test.ts', 'src/renderer/sharing/__tests__/p3801-surfaces.test.tsx'], { tag: 'shells', relative: true }]
 ];
 
 /**
@@ -9574,8 +9621,9 @@ const ABLATIONS = [
     why: 'D1, his "only work for claude code sessions": the agent is the literal claude by ===, and a scope that says claudex or "claude " is not Claude Code (row A4).',
     file: DEVICE_SCOPE,
     // RE-ANCHORED BY PHASE 380 (build/p380/SPEC.md D1, D2): the one test names both literals now.
-    from: '  if (agent !== POCKET_DEVICE_AGENT && agent !== POCKET_EVERY_AGENT) return null;',
-    to: '  if (!String(agent).startsWith(POCKET_DEVICE_AGENT) && agent !== POCKET_EVERY_AGENT) return null;',
+    // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md §8.2): the reader's agent test is the one membership test (D1).
+    from: '  if (!isPocketDeviceAgent(agent)) return null;',
+    to: '  if (!isPocketDeviceAgent(agent) && !String(agent).startsWith(POCKET_DEVICE_AGENT)) return null;',
     needs: ['gate', 'devices']
   },
   {
@@ -10653,8 +10701,9 @@ const ABLATIONS = [
     name: 'an every-agent invite drafted for an Orchestrator link too',
     why: 'D4, and the main session’s default: Orchestrator stays Claude Code only; an Orchestrator link that reached every agent would hand the second person every session and the shared folder on one press.',
     file: INVITES,
-    from: "      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT,",
-    to: '      agent: POCKET_EVERY_AGENT,',
+    // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md §8.2): a Sessions draft writes the third literal now (D4), and the arm writes it for both flavors.
+    from: "      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,",
+    to: '      agent: POCKET_EVERY_AGENT_AND_SHELL,',
     needs: ['gate', 'agents']
   },
   {
@@ -10664,8 +10713,9 @@ const ABLATIONS = [
     name: "'*' spelled a second time, beside the Mac's status",
     why: 'D1: the literal is spelled once, as POCKET_EVERY_AGENT; a second spelling is one a later round changes in one place and not the other.',
     file: IPC,
-    from: 'macs.push(scope.agent === POCKET_EVERY_AGENT ? { ...mac, everyAgent: true } : mac);',
-    to: "macs.push(scope.agent === '*' ? { ...mac, everyAgent: true } : mac);",
+    // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md §8.2): the status is one composer, withAgentReach (D12).
+    from: '  if (agent === POCKET_EVERY_AGENT) return { ...row, everyAgent: true };',
+    to: "  if (agent === '*') return { ...row, everyAgent: true };",
     needs: ['gate']
   },
   {
@@ -10686,7 +10736,8 @@ const ABLATIONS = [
     name: 'the scope reader accepting every agent beside a peer route',
     why: 'D2: an Orchestrator scope claiming every agent is refused whole at every read, so no planted store can make one.',
     file: DEVICE_SCOPE,
-    from: '  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n',
+    // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md §8.2): the refusal is keyed on any agent but Claude Code now (D2).
+    from: '  if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n',
     to: '',
     needs: ['gate', 'agents', 'hostile']
   },
@@ -10697,7 +10748,8 @@ const ABLATIONS = [
     name: 'the invite reader accepting every agent beside a peer route',
     why: 'D2: an Orchestrator invite claiming every agent is refused whole as the store is read.',
     file: PAIRING,
-    from: '  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n',
+    // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md §8.2): the refusal is keyed on any agent but Claude Code now (D2).
+    from: '  if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;\n',
     to: '',
     needs: ['gate', 'agents']
   },
@@ -10707,7 +10759,8 @@ const ABLATIONS = [
     name: 'the join check accepting an every-agent invite beside a peer route',
     why: 'D4, row 15: the join’s one check refuses an every-agent invite that carries the peer routes on its own, whatever a device’s scope says.',
     file: PAIRING,
-    from: '  if (invite.agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(invite.routes)) return false;\n',
+    // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md §8.2): the refusal is keyed on any agent but Claude Code now (D2).
+    from: '  if (invite.agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(invite.routes)) return false;\n',
     to: '',
     needs: ['gate', 'agents']
   },
@@ -10718,8 +10771,9 @@ const ABLATIONS = [
     name: 'the every-agent arm comparing the session’s agent with the scope’s',
     why: 'D5: under an every-agent scope a session whose agent is literally \'*\' would be inside; the arm asks the compiled list and nothing else.',
     file: DEVICE_SCOPE,
-    from: '      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId)',
-    to: '      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId) || session.agent === scope.agent',
+    // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md §8.2): the every-agent arm lives in agentInScope now (D8).
+    from: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;',
+    to: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable || agent === scopeAgent;',
     needs: ['gate', 'agents']
   },
   {
@@ -10729,8 +10783,9 @@ const ABLATIONS = [
     name: 'a shell added to the reach',
     why: 'D5 and Phase 346’s answer 7: a shell is his own login shell, outside every share; the reach is the compiled launchable list.',
     file: DEVICE_SCOPE,
-    from: '      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId)',
-    to: "      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId) || session.agent === 'shell'",
+    // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md §8.2): the every-agent arm lives in agentInScope now (D8); a shell added to it is the '*' widening 380.1 refuses (D6).
+    from: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;',
+    to: "  if (scopeAgent === POCKET_EVERY_AGENT) return launchable || agent === 'shell';",
     needs: ['gate', 'agents', 'hostile']
   },
   {
@@ -10816,8 +10871,9 @@ const ABLATIONS = [
     name: 'everyAgent set for every Sessions link',
     why: 'D16: a Claude Code link made before this phase reaches Claude Code alone, and Settings draws Claude’s mark on its row from this fact.',
     file: IPC,
-    from: 'if (!isOrchestratorInvite(invite)) return invite.agent === POCKET_EVERY_AGENT ? { ...open, everyAgent: true } : open;',
-    to: 'if (!isOrchestratorInvite(invite)) return { ...open, everyAgent: true };',
+    // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md §8.2): the status is one composer, withAgentReach (D12).
+    from: 'if (!isOrchestratorInvite(invite)) return withAgentReach(open, invite.agent);',
+    to: 'if (!isOrchestratorInvite(invite)) return { ...withAgentReach(open, invite.agent), everyAgent: true };',
     alsoRed: ['agents'],
     needs: ['gate', 'agents']
   },
@@ -10827,8 +10883,9 @@ const ABLATIONS = [
     name: 'an absent agent key accepted by the scope reader’s test',
     why: 'D1: every agent is a VALUE of the key, never its absence, so a row that lost a key never reads wider.',
     file: DEVICE_SCOPE,
-    from: '  if (agent !== POCKET_DEVICE_AGENT && agent !== POCKET_EVERY_AGENT) return null;',
-    to: '  if (agent !== POCKET_DEVICE_AGENT && agent !== POCKET_EVERY_AGENT && agent !== undefined) return null;',
+    // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md §8.2): the reader's agent test is the one membership test (D1).
+    from: '  if (!isPocketDeviceAgent(agent)) return null;',
+    to: '  if (!isPocketDeviceAgent(agent) && agent !== undefined) return null;',
     needs: ['gate']
   },
   {
@@ -10892,9 +10949,307 @@ const ABLATIONS = [
     name: 'the draft’s agent decided by something other than its flavor',
     why: 'D4: only the flavor decides, Sessions every agent and Orchestrator Claude Code; a Sessions draft written Claude Code’s is a link that does not reach what this phase promises.',
     file: INVITES,
-    from: "      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT,",
+    // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md §8.2): a Sessions draft writes the third literal now (D4).
+    from: "      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,",
     to: '      agent: POCKET_DEVICE_AGENT,',
     needs: ['gate', 'agents', 'hostile']
+  },
+  // ---------------------------------------------------------------------------
+  // PHASE 380.1 (build/p3801/SPEC.md §8.2): a Sessions share reaches the
+  // folder's shell sessions too. One arm or more per new clause (SL1 to SL3)
+  // and per clause the phase moved (DS2, DS4, SP1, SP2, SP10, PR6, PR7, EA1 to
+  // EA4, EA6), each red on the rule that owns it; `alsoRed` names the checks
+  // each was MEASURED reddening beside it, `shells` the phase's vitest files.
+  // ---------------------------------------------------------------------------
+  {
+    n: 'EA2s',
+    rule: 'EA2',
+    alsoRed: ['DS2', 'hostile', 'shells'],
+    name: "the scope reader accepting '*+shell' beside a peer route",
+    why: 'D2: Orchestrator stays Claude Code’s; keyed on one wide literal, the reader lets the next one beside the peer routes, and an Orchestrator Mac reaches his shells.',
+    file: DEVICE_SCOPE,
+    from: '  if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;',
+    to: '  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;',
+    needs: ['gate', 'shells', 'hostile']
+  },
+  {
+    n: 'EA2t',
+    rule: 'EA2',
+    alsoRed: ['shells'],
+    name: "the invite reader accepting '*+shell' beside a peer route",
+    why: 'D2: an Orchestrator invite claiming the shells is refused whole as the store is read.',
+    file: PAIRING,
+    from: '  if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;',
+    to: '  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;',
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'EA3s',
+    rule: 'EA3',
+    alsoRed: ['DS2', 'SL2', 'hostile', 'shells'],
+    name: "agentInScope's '*' arm adding the shell",
+    why: 'D6, NO SILENT WIDENING: 0.122.0 shipped \'*\' as agents alone, so a Mac or link made under it never reaches his shells without a new link and his press.',
+    file: DEVICE_SCOPE,
+    from: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;',
+    to: '  if (scopeAgent === POCKET_EVERY_AGENT) return launchable || agent === SHELL_SESSION_AGENT;',
+    needs: ['gate', 'shells', 'hostile']
+  },
+  {
+    n: 'EA3t',
+    rule: 'EA3',
+    alsoRed: ['DS2', 'hostile', 'shells'],
+    name: "the '*+shell' arm dropping the shell",
+    why: 'D8, his words: a share made now reaches the folder’s shells, as the phone does; without the arm the link he made says shells and reaches none.',
+    file: DEVICE_SCOPE,
+    from: '  return launchable || agent === SHELL_SESSION_AGENT;',
+    to: '  return launchable;',
+    needs: ['gate', 'shells', 'hostile']
+  },
+  {
+    n: 'EA3u',
+    rule: 'EA3',
+    alsoRed: ['DS2', 'shells'],
+    name: 'the shell arm comparing the session’s agent with the scope’s',
+    why: 'D8: a session whose agent is literally \'*+shell\' would be inside; the reach is the compiled list and exactly \'shell\', never the scope\'s own literal.',
+    file: DEVICE_SCOPE,
+    from: '  return launchable || agent === SHELL_SESSION_AGENT;',
+    to: '  return launchable || agent === SHELL_SESSION_AGENT || agent === scopeAgent;',
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'EA3v',
+    rule: 'EA3',
+    name: 'SHELL_SESSION_AGENT exported',
+    why: 'D8: the one word a shell is reached by is device-scope.ts\'s own; exported, another file can widen a reach by it unseen.',
+    file: DEVICE_SCOPE,
+    from: "const SHELL_SESSION_AGENT: Extract<AgentKind, 'shell'> = 'shell';",
+    to: "export const SHELL_SESSION_AGENT: Extract<AgentKind, 'shell'> = 'shell';",
+    needs: ['gate']
+  },
+  {
+    n: 'EA3w',
+    rule: 'EA3',
+    name: "'shell' spelled a second time in the reach",
+    why: 'D8: spelled once, as SHELL_SESSION_AGENT; a second spelling is one a later round changes in one place and not the other.',
+    file: DEVICE_SCOPE,
+    from: '  return launchable || agent === SHELL_SESSION_AGENT;',
+    to: "  return launchable || agent === 'shell';",
+    needs: ['gate']
+  },
+  {
+    n: 'PR7s',
+    rule: 'PR7',
+    alsoRed: ['EA1', 'hostile', 'shells'],
+    name: "the Sessions draft writing '*', no shell",
+    why: 'D4: a link made by his press from this phase on reaches the folder’s shells; a draft that writes \'*\' is a link that does not do what the share line he reads says.',
+    file: INVITES,
+    from: "      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,",
+    to: "      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT,",
+    needs: ['gate', 'shells', 'hostile']
+  },
+  {
+    n: 'EA1s',
+    rule: 'EA1',
+    alsoRed: ['PR7', 'shells'],
+    name: "the Orchestrator draft writing '*+shell' and the Sessions one Claude Code",
+    why: 'D2, D4: only the flavor decides, and the wide literal is the Sessions draft’s; reversed, an Orchestrator link reaches his shells and the shared folder on one press.',
+    file: INVITES,
+    from: "      agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,",
+    to: "      agent: flavor !== 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,",
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'EA1t',
+    rule: 'EA1',
+    alsoRed: ['EA4', 'hostile', 'shells'],
+    name: 'joinedDeviceOf writing the third literal whatever the link said',
+    why: 'D4, D6: a join writes exactly the reach his press agreed to; one that writes \'*+shell\' widens a \'*\' or Claude Code link made before this phase with no press.',
+    file: PAIRING,
+    from: "    level: 'read',\n    agent: invite.agent,\n    routes: Object.freeze([...invite.routes]),",
+    to: "    level: 'read',\n    agent: POCKET_EVERY_AGENT_AND_SHELL,\n    routes: Object.freeze([...invite.routes]),",
+    needs: ['gate', 'shells', 'hostile']
+  },
+  {
+    n: 'SP2s',
+    rule: 'SP2',
+    alsoRed: ['shells'],
+    name: 'the join’s shape dropping the agent (row 16)',
+    why: 'D4, row 16: the device’s agent must equal the invite’s; with the agent out of the shape a \'*\' link made at 0.122.0 is joined by a device that reaches his shells.',
+    file: PAIRING,
+    from: "  const want = [invite.project, 'read', invite.agent, [...invite.routes], invite.id];\n  const held = [scope.project, scope.level, scope.agent, [...scope.routes], scope.invite];",
+    to: "  const want = [invite.project, 'read', [...invite.routes], invite.id];\n  const held = [scope.project, scope.level, [...scope.routes], scope.invite];",
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'SP2t',
+    rule: 'SP2',
+    alsoRed: ['EA2', 'hostile', 'shells'],
+    name: 'the join check refusing the third literal',
+    why: 'D4: a link made by his press from this phase on is \'*+shell\'; a check that knows two literals refuses every new join.',
+    file: PAIRING,
+    from: '  if (!isPocketDeviceAgent(invite.agent)) return false;',
+    to: '  if (invite.agent !== POCKET_DEVICE_AGENT && invite.agent !== POCKET_EVERY_AGENT) return false;',
+    needs: ['gate', 'shells', 'hostile']
+  },
+  {
+    n: 'DS2s',
+    rule: 'DS2',
+    alsoRed: ['SP2', 'EA2', 'shells'],
+    name: 'the membership test dropping the third literal',
+    why: 'D1: the third literal is a value of the key, read as itself; dropped, every Mac a link made now joined is dropped from the store at the next read.',
+    file: DEVICE_SCOPE,
+    from: '  return value === POCKET_DEVICE_AGENT || value === POCKET_EVERY_AGENT || value === POCKET_EVERY_AGENT_AND_SHELL;',
+    to: '  return value === POCKET_DEVICE_AGENT || value === POCKET_EVERY_AGENT;',
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'DS2t',
+    rule: 'DS2',
+    alsoRed: ['EA2', 'shells'],
+    name: 'the membership test folding the case',
+    why: 'D1: three ===, and nothing else; a fold reads \'*+SHELL\' as the new value.',
+    file: DEVICE_SCOPE,
+    from: '  return value === POCKET_DEVICE_AGENT || value === POCKET_EVERY_AGENT || value === POCKET_EVERY_AGENT_AND_SHELL;',
+    to: "  return value === POCKET_DEVICE_AGENT || value === POCKET_EVERY_AGENT || (typeof value === 'string' && value.toLowerCase() === POCKET_EVERY_AGENT_AND_SHELL);",
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'DS4s',
+    rule: 'DS4',
+    alsoRed: ['SP10', 'EA1', 'SL1', 'shells'],
+    name: "the third literal hashed in a held row as '*'",
+    why: 'D3: the agent is a hashed fact; hashed as \'*\', a Mac that reaches his shells hashes as one that does not, and his record never says it.',
+    file: PAIRING,
+    from: '[p.scope.project, p.scope.level, p.scope.agent, [...p.scope.routes], p.scope.invite]',
+    to: "[p.scope.project, p.scope.level, p.scope.agent === '*+shell' ? '*' : p.scope.agent, [...p.scope.routes], p.scope.invite]",
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'SP1s',
+    rule: 'SP1',
+    alsoRed: ['shells'],
+    name: "the third literal hashed in an invite as '*'",
+    why: 'D3: an agent-and-shell link is a fact his record holds; hashed as \'*\', the line he presses could say shells while the hash says agents.',
+    file: PAIRING,
+    from: "  return ['invite-v1', invite.id, invite.project, invite.name, invite.level, [...invite.routes], invite.agent, invite.end];",
+    to: "  return ['invite-v1', invite.id, invite.project, invite.name, invite.level, [...invite.routes], invite.agent === POCKET_EVERY_AGENT_AND_SHELL ? POCKET_EVERY_AGENT : invite.agent, invite.end];",
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'SL3s',
+    rule: 'SL3',
+    alsoRed: ['DS4', 'SP1', 'PR7', 'shells'],
+    name: "agentWordsOf answering 'agent' for the new literal",
+    why: 'D3: the raise line he presses is what lets the second person type into his shells, so it names them; drawn \'agent\', his consent is to less than it gives.',
+    file: PAIRING,
+    from: "  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return 'agent and shell';",
+    to: "  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return 'agent';",
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'SL3t',
+    rule: 'SL3',
+    name: 'the share line spelling its own words',
+    why: 'D15: an agent’s words have one composer, so the two hashed lines never say two things of one reach.',
+    file: PAIRING,
+    from: '`read ${whose}${agentWordsOf(invite.agent)} sessions of',
+    to: "`read ${whose}${invite.agent === POCKET_EVERY_AGENT_AND_SHELL ? 'agent and shell' : agentWordsOf(invite.agent)} sessions of",
+    needs: ['gate']
+  },
+  {
+    n: 'SL1s',
+    rule: 'SL1',
+    alsoRed: ['SP10', 'shells'],
+    name: 'shellsTakenFrom used for the reverse direction',
+    why: 'D5: taking the shells away needs no second press, and giving them always does; reversed, the door would read a widening as a narrowing.',
+    file: PAIRING,
+    from: '      p.scope?.agent === POCKET_EVERY_AGENT &&\n      before.phones.some((b) => b.id === p.id && b.scope?.agent === POCKET_EVERY_AGENT_AND_SHELL)',
+    to: '      p.scope?.agent === POCKET_EVERY_AGENT_AND_SHELL &&\n      before.phones.some((b) => b.id === p.id && b.scope?.agent === POCKET_EVERY_AGENT)',
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'SL1t',
+    rule: 'SL1',
+    name: "shape (c) accepting '*' to '*+shell'",
+    why: 'D5: one direction alone; a composer that copies the after side\'s agent lets a press-free change hand a Mac his shells.',
+    file: PAIRING,
+    from: 'devicesWithScope(before.phones, narrowId, shellsTakenFrom)',
+    to: 'devicesWithScope(before.phones, narrowId, (sc) => ({ ...sc, agent: after.phones.find((p) => p.id === narrowId)?.scope?.agent ?? sc.agent }))',
+    needs: ['gate']
+  },
+  {
+    n: 'SP10s',
+    rule: 'SP10',
+    alsoRed: ['SL1', 'shells'],
+    name: 'shape (c) no longer a subtraction',
+    why: 'D5: the shells taken from one Mac is a narrowing his door keeps without a second Allow, so a later round that offers it needs no new consent rule.',
+    file: PAIRING,
+    from: '  if (narrowed.length === 1 && after.phones.length === before.phones.length) {',
+    to: '  if (narrowed.length === 1 && after.phones.length === before.phones.length && false) {',
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'PR6s',
+    rule: 'PR6',
+    alsoRed: ['SP10', 'EA4', 'SL1', 'shells'],
+    name: 'the lowering taking the shells away',
+    why: 'D6: a level press never moves the agent; a lowering that also takes the shells is a second change hidden in the first.',
+    file: DEVICE_SCOPE,
+    from: "    level: 'read',\n    agent: scope.agent,",
+    to: "    level: 'read',\n    agent: scope.agent === POCKET_EVERY_AGENT_AND_SHELL ? POCKET_EVERY_AGENT : scope.agent,",
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'EA4s',
+    rule: 'EA4',
+    alsoRed: ['shells'],
+    name: 'shellsTakenFrom narrowing any scope',
+    why: 'D5: it writes \'*\' only over \'*+shell\'; unguarded, it would narrow a Claude Code scope to every agent and call it a subtraction.',
+    file: DEVICE_SCOPE,
+    from: '  if (scope.agent !== POCKET_EVERY_AGENT_AND_SHELL) return scope;\n',
+    to: '',
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'EA6s',
+    rule: 'EA6',
+    name: "shells set for a '*' row",
+    why: 'D12: the window draws the shell mark from this fact; set on a \'*\' Mac made at 0.122.0, it tells him a share reaches what it does not.',
+    file: IPC,
+    from: '  if (agent === POCKET_EVERY_AGENT) return { ...row, everyAgent: true };',
+    to: '  if (agent === POCKET_EVERY_AGENT) return { ...row, everyAgent: true, shells: true };',
+    needs: ['gate', 'shells']
+  },
+  {
+    n: 'EA6t',
+    rule: 'EA6',
+    name: 'shells set for an Orchestrator Mac',
+    why: 'D12: an Orchestrator Mac is Claude Code’s by its reader; a status saying shells for it draws a row that is false.',
+    file: IPC,
+    from: "macs.push({ ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id) });",
+    to: "macs.push({ ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id), everyAgent: true, shells: true });",
+    needs: ['gate']
+  },
+  {
+    n: 'SL2s',
+    rule: 'SL2',
+    alsoRed: ['DS4', 'SP1', 'PR7', 'SL3'],
+    name: "'*' worded as the third literal",
+    why: 'D6: a \'*\' Mac made at 0.122.0 is drawn by its 0.122.0 line byte for byte; a moved line moves his record, and his door asks again for nothing.',
+    file: PAIRING,
+    from: "  return agent === POCKET_EVERY_AGENT ? 'agent' : 'Claude Code';",
+    to: "  return agent === POCKET_EVERY_AGENT ? 'agent and shell' : 'Claude Code';",
+    needs: ['gate']
+  },
+  {
+    n: 'SH1s',
+    rule: 'shells',
+    name: "the shell mark drawn on a '*' row",
+    why: 'D13: the mark is drawn on the row it is true of; on a \'*\' Mac made at 0.122.0 it says shells of a share that reaches none.',
+    file: SHARED_PROJECTS_SECTION,
+    from: '  return row.everyAgent === true && row.shells === true;',
+    to: '  return row.everyAgent === true;',
+    needs: ['shells']
   }
 ];
 

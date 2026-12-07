@@ -433,16 +433,18 @@ describe('p378 — the client of another Mac\'s door', () => {
     expect(joins[0]?.answering).toBe(true);
     expect(joins[0]?.level).toBe('read');
     const listed = sessions.sharedSessions();
-    expect(listed.map((s) => s.id)).toEqual([`${joinedId}:s-claude-p1`]);
-    expect(listed[0]?.agent).toBe('claude');
-    // A screen read through the client: the shared session answers, another
-    // folder's Claude Code session and a shell are answered as an id nobody has.
+    // PHASE 380.1 (build/p3801/SPEC.md D8, D11; moved on purpose): a link made
+    // since that phase reaches the folder's shell too, drawn as a shell.
+    expect(listed.map((s) => s.id)).toEqual([`${joinedId}:s-claude-p1`, `${joinedId}:s-shell-p1`]);
+    expect(listed.map((s) => s.agent)).toEqual(['claude', 'shell']);
+    // A screen read through the client: the shared sessions answer, another
+    // folder's Claude Code session is answered as an id nobody has.
     const target = sessions.sharedTargetOf(`${joinedId}:s-claude-p1`);
     expect(target).not.toBeNull();
     const screen = await target!.client.screen('s-claude-p1', null);
     expect(screen?.screen?.lines[0]?.[0]?.text).toBe('hello 漢字');
     expect(await target!.client.screen('s-claude-p2', null)).toBeNull();
-    expect(await target!.client.screen('s-shell-p1', null)).toBeNull();
+    expect((await target!.client.screen('s-shell-p1', null))?.screen?.lines[0]?.[0]?.text).toBe('hello 漢字');
     // At Read, a write is refused by the owner's door and reaches no verb.
     const answer = await target!.client.keys('s-claude-p1', { keys: [{ t: 'x' }], turn: SCREEN.turn, dialog: null });
     expect(answer.outcome).toBe('refused');
@@ -493,7 +495,8 @@ describe('p378 — the client of another Mac\'s door', () => {
     expect(host.listSessions()).toEqual([]);
     expect(sessions.sharedJoins()[0]?.open).toBe(false);
     sessions.openSharedProject(joinedId);
-    await vi.waitFor(() => expect(sessions.sharedSessions()).toHaveLength(1), { timeout: 10_000 });
+    // PHASE 380.1 (D8; moved on purpose): Claude Code and the folder's shell.
+    await vi.waitFor(() => expect(sessions.sharedSessions()).toHaveLength(2), { timeout: 10_000 });
   }, 30_000);
 
   it('C9 an attach of a shared session is refused before any spawn or list', async () => {

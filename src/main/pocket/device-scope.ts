@@ -8,8 +8,9 @@
  * A row with no `scope` is a phone and reaches everything the door serves,
  * exactly as before this phase: nothing here is asked for it, and
  * {@link servedForDevice} hands it back the very array the door served. A
- * row WITH a scope reaches the agent sessions its scope names (Claude Code's,
- * or since Phase 380 every launchable agent's: see "The agent" below) of one
+ * row WITH a scope reaches the sessions its scope names (Claude Code's, since
+ * Phase 380 every launchable agent's, and since Phase 380.1 every launchable
+ * agent's and the folder's shell sessions: see "The agent" below) of one
  * project on this Mac, at one of two levels, and nothing else.
  *
  * ## The scope lives on this Mac, and the device never names it
@@ -77,9 +78,11 @@
  * the tuple did not change; it serves it Read alone, its peer ids unknown
  * there and never served. A downgrade is never wider (D12).
  *
- * ## The agent is one of two literals (Phase 380, build/p380/SPEC.md D1 to D7)
+ * ## The agent is one of three literals (Phase 380, build/p380/SPEC.md D1 to
+ * D7; Phase 380.1, build/p3801/SPEC.md D1 to D8)
  *
- * The scope's `agent` key holds exactly one of two values, and nothing else
+ * The scope's `agent` key holds exactly one of three values, asked by ONE
+ * membership test ({@link isPocketDeviceAgent}, three `===`), and nothing else
  * parses:
  *
  *   - {@link POCKET_DEVICE_AGENT}, `'claude'`: Claude Code's sessions alone.
@@ -90,24 +93,48 @@
  *     compiled launchable list (`../agents/registry`'s `LAUNCHABLE_AGENT_IDS`,
  *     which no configuration reaches), never a shell, an id an `agents.json`
  *     overlay alone holds, or an IDE capture row (Phase 346's start rule, his
- *     answer 7; refusal 5). Only a join through a Sessions invite made by his
- *     press since Phase 380 writes one.
+ *     answer 7; refusal 5). 0.122.0 SHIPPED it with exactly that meaning, so
+ *     links and Macs made under it exist, and it KEEPS that meaning: no shell,
+ *     ever, whatever a later build adds (no silent widening, 380.1 D6). Only a
+ *     join through a Sessions invite made by his press in 0.122.0 wrote one.
+ *   - {@link POCKET_EVERY_AGENT_AND_SHELL}, `'*+shell'` (Phase 380.1, D1, D8):
+ *     every agent `'*'` reaches AND a shell session (the agent `'shell'`,
+ *     exactly) in the scope's folder on this Mac, as a paired phone reaches
+ *     shells. Only a join through a Sessions invite made by his press since
+ *     Phase 380.1 writes one (`./invites.ts`'s `draftNow`); nothing turns a
+ *     `'claude'` or `'*'` Mac or open link into one: he removes it and shares
+ *     again.
  *
- * `'*'` is a VALUE of the existing key, never a sixth key and never the key's
- * absence, so a row that lost its key never reads wider. Three rules hold it,
- * and a later round must not undo any of them:
+ * Each is a VALUE of the existing key, never a sixth key and never the key's
+ * absence, so a row that lost its key never reads wider, and no two stored
+ * facts can contradict each other about one reach. Four rules hold them, and a
+ * later round must not undo any of them:
  *
- *   - {@link pocketDeviceScopeOf} refuses `'*'` beside ANY peer route, so an
- *     Orchestrator scope claiming every agent is dropped whole at every read.
- *   - {@link sessionInScope}'s every-agent arm asks the compiled list and never
- *     compares a session's agent with the scope's, so a session whose agent were
- *     literally `'*'` is outside.
+ *   - {@link pocketDeviceScopeOf} refuses ANY agent but {@link
+ *     POCKET_DEVICE_AGENT} beside ANY peer route, so an Orchestrator scope
+ *     claiming more than Claude Code is dropped whole at every read, and a
+ *     literal a later round adds is refused there with no new line.
+ *   - {@link sessionInScope}'s agent test ({@link agentInScope}) asks the
+ *     compiled list and never compares a session's agent with the scope's, so a
+ *     session whose agent were literally `'*'` or `'*+shell'` is outside; its
+ *     `'*'` arm names no shell, and only its `'*+shell'` arm adds exactly
+ *     `'shell'`.
  *   - {@link raisedScopeOf} and {@link loweredScopeOf} KEEP the stored agent: a
- *     level press never moves it, and an agent change is never a subtraction.
+ *     level press never moves it.
+ *   - ONE agent change is a subtraction, in ONE direction: `'*+shell'` lowered
+ *     to `'*'` ({@link shellsTakenFrom}, which `./pairing.ts`'s
+ *     `isPocketSubtraction` composes through). Never `'*'` to `'*+shell'`, never
+ *     to or from `'claude'`. No press offers it yet: it is the door's statement
+ *     that taking shells away needs no second Allow.
  *
  * 0.119.0 to 0.121.0 compare the agent with `'claude'` and drop a `'*'` row
  * whole, so a downgrade unpairs an every-agent Mac (its record reads `changed`
- * and asks one Allow) and is never wider (D7).
+ * and asks one Allow) and is never wider (380 D7). 0.119.0 to 0.122.0 compare
+ * it with fixed literals too and drop a `'*+shell'` row and invite whole, so a
+ * downgrade to any of them unpairs a Mac that reached shells, the same way: its
+ * record reads `changed`, the door publishes nothing until his Allow, and after
+ * it that Mac is refused at the handshake (380.1 D7, measured at 0.122.0 and
+ * 0.121.0 by build/p3801/shell-at).
  *
  * ## What this module does not do
  *
@@ -117,8 +144,7 @@
 
 import type { PocketRouteId } from '@shared/ipc/pocket';
 import type { SharedFlavor } from '@shared/shared-projects';
-import type { Session } from '@shared/types';
-import type { LaunchableAgentId } from '@shared/types';
+import type { AgentKind, LaunchableAgentId, Session } from '@shared/types';
 import { LOCAL_MACHINE_ID } from '@shared/workspace-target';
 import { LAUNCHABLE_AGENT_IDS } from '../agents/registry';
 import { POCKET_PEER_ROUTE_IDS, type PocketPeerRouteId } from './door/table';
@@ -129,8 +155,30 @@ export const POCKET_DEVICE_AGENT = 'claude' as const;
 /** PHASE 380 (build/p380/SPEC.md D1): every launchable agent's sessions. A Sessions scope's or invite's alone. */
 export const POCKET_EVERY_AGENT = '*' as const;
 
-/** The two agent literals a scope or an invite may hold (Phase 380, D1); nothing else parses. */
-export type PocketDeviceAgent = typeof POCKET_DEVICE_AGENT | typeof POCKET_EVERY_AGENT;
+/**
+ * PHASE 380.1 (build/p3801/SPEC.md D1): every launchable agent's sessions AND the
+ * folder's shell sessions. A Sessions scope's or invite's alone.
+ */
+export const POCKET_EVERY_AGENT_AND_SHELL = '*+shell' as const;
+
+/** The three agent literals a scope or an invite may hold (Phase 380, D1; 380.1 D1); nothing else parses. */
+export type PocketDeviceAgent = typeof POCKET_DEVICE_AGENT | typeof POCKET_EVERY_AGENT | typeof POCKET_EVERY_AGENT_AND_SHELL;
+
+/**
+ * PHASE 380.1 (D1): one of the three literals, by `===`, and nothing else. The
+ * ONE membership test the scope's reader, the invite's reader and the join's
+ * check (`./pairing.ts`) ask, so the three can never disagree on what parses.
+ */
+export function isPocketDeviceAgent(value: unknown): value is PocketDeviceAgent {
+  return value === POCKET_DEVICE_AGENT || value === POCKET_EVERY_AGENT || value === POCKET_EVERY_AGENT_AND_SHELL;
+}
+
+/**
+ * PHASE 380.1 (D8): a shell session's agent, the literal `AgentKind` gives it.
+ * Declared ONCE, here, and not exported: only {@link agentInScope}'s
+ * `'*+shell'` arm names it.
+ */
+const SHELL_SESSION_AGENT: Extract<AgentKind, 'shell'> = 'shell';
 
 /** The two levels, in his words "Read" and "Read and write". */
 export type PocketDeviceLevel = 'read' | 'read-write';
@@ -140,7 +188,10 @@ export interface PocketDeviceScope {
   /** The folder on THIS Mac, as `Session.projectPath` records it. */
   readonly project: string;
   readonly level: PocketDeviceLevel;
-  /** {@link POCKET_DEVICE_AGENT} or, since Phase 380, {@link POCKET_EVERY_AGENT} (D1). */
+  /**
+   * {@link POCKET_DEVICE_AGENT}, since Phase 380 {@link POCKET_EVERY_AGENT}, or
+   * since Phase 380.1 {@link POCKET_EVERY_AGENT_AND_SHELL} (D1).
+   */
   readonly agent: PocketDeviceAgent;
   /**
    * PHASE 378 (build/p378/SPEC.md D2): the routes a person's press agreed to
@@ -243,9 +294,10 @@ export function pocketScopeRoutesOf(raw: unknown): readonly PocketRouteId[] | nu
 
 /**
  * D2: the scope, whole, or null. Only a plain object whose own keys are
- * exactly `agent`, `invite`, `level`, `project` and `routes`; `agent` exactly
- * {@link POCKET_DEVICE_AGENT} or (Phase 380, D1, D2) {@link POCKET_EVERY_AGENT},
- * the latter never beside a peer route; `level` one of the two words;
+ * exactly `agent`, `invite`, `level`, `project` and `routes`; `agent` one of
+ * the three literals {@link isPocketDeviceAgent} accepts (Phase 380, D1;
+ * Phase 380.1, D1), and anything but {@link POCKET_DEVICE_AGENT} never beside a
+ * peer route (380 D2, 380.1 D2); `level` one of the two words;
  * `project` a folder {@link isPocketScopeProject} accepts; `routes` a stored
  * copy {@link pocketScopeRoutesOf} accepts; `invite` 32 lowercase hex.
  * Anything else is null, and the row that carried it is dropped whole by the
@@ -262,15 +314,16 @@ export function pocketDeviceScopeOf(raw: unknown): PocketDeviceScope | null {
   const project = r['project'];
   const routes = pocketScopeRoutesOf(r['routes']);
   const invite = r['invite'];
-  if (agent !== POCKET_DEVICE_AGENT && agent !== POCKET_EVERY_AGENT) return null;
+  if (!isPocketDeviceAgent(agent)) return null;
   if (level !== 'read' && level !== 'read-write') return null;
   if (!isPocketScopeProject(project)) return null;
   if (routes === null) return null;
   if (!isLowerHex(invite, 32)) return null;
-  // PHASE 380 (D2): Orchestrator stays Claude Code's. Every agent beside even
-  // one peer route is refused whole, so no store can make an Orchestrator
-  // scope that reaches every agent.
-  if (agent === POCKET_EVERY_AGENT && holdsAnyOrchestratorRoute(routes)) return null;
+  // PHASE 380 (D2), 380.1 (D2): Orchestrator stays Claude Code's. ANY agent
+  // but Claude Code beside even one peer route is refused whole, so no store
+  // can make an Orchestrator scope that reaches more, and a later literal is
+  // refused here with no new line.
+  if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;
   // The literal read, never a re-derived one (D2).
   return Object.freeze({ project, level, agent, routes, invite });
 }
@@ -317,10 +370,11 @@ function isOrchestratorRoute(id: string): boolean {
 
 /**
  * PHASE 380 (build/p380/SPEC.md D2): does this stored copy of routes hold ANY
- * of the four peer routes? Asked beside {@link POCKET_EVERY_AGENT} by the
- * scope's reader, the invite's reader and the join's check (`./pairing.ts`),
- * each of which refuses every agent beside even one, so an Orchestrator scope
- * or invite is Claude Code's whatever a store says. ANY rather than
+ * of the four peer routes? Asked beside any agent but {@link
+ * POCKET_DEVICE_AGENT} (380.1 D2) by the scope's reader, the invite's reader
+ * and the join's check (`./pairing.ts`), each of which refuses that agent beside
+ * even one, so an Orchestrator scope or invite is Claude Code's whatever a
+ * store says. ANY rather than
  * {@link holdsOrchestratorRoutes}'s EVERY, so a half-Orchestrator row cannot
  * slip through either.
  */
@@ -351,7 +405,8 @@ function withKeptPeerRoutes(levelRoutes: readonly PocketRouteId[], scope: Pocket
  *
  * PHASE 380 (D6): the stored agent is KEPT. A lowering of an every-agent Mac
  * stays every agent's, so it is still a subtraction; it never narrows to
- * Claude Code with no word.
+ * Claude Code with no word. A `'*+shell'` Mac lowered keeps its shells (380.1
+ * D6): taking them away is {@link shellsTakenFrom}'s, never a level's.
  */
 export function loweredScopeOf(scope: PocketDeviceScope): PocketDeviceScope {
   const read = POCKET_LEVEL_ROUTES.read;
@@ -382,6 +437,25 @@ export function raisedScopeOf(scope: PocketDeviceScope): PocketDeviceScope {
     level: 'read-write',
     agent: scope.agent,
     routes: withKeptPeerRoutes(scopeRoutesFor('read-write'), scope),
+    invite: scope.invite
+  });
+}
+
+/**
+ * PHASE 380.1 (build/p3801/SPEC.md D5): the scope with its shells taken away,
+ * `'*+shell'` lowered to `'*'`, every other key the same; any other scope is
+ * answered as it is. The ONE composer of the one agent change that is a
+ * subtraction (`./pairing.ts`'s `isPocketSubtraction`, shape (c), composes its
+ * expectation through it), and only in that direction: nothing here, or
+ * anywhere, composes `'*'` to `'*+shell'`. No press calls it in Phase 380.1.
+ */
+export function shellsTakenFrom(scope: PocketDeviceScope): PocketDeviceScope {
+  if (scope.agent !== POCKET_EVERY_AGENT_AND_SHELL) return scope;
+  return Object.freeze({
+    project: scope.project,
+    level: scope.level,
+    agent: POCKET_EVERY_AGENT,
+    routes: scope.routes,
     invite: scope.invite
   });
 }
@@ -421,21 +495,35 @@ export function peerRoutesForDevice(scope: PocketDeviceScope | undefined): reado
 }
 
 /**
+ * PHASE 380.1 (build/p3801/SPEC.md D8): is a session's agent inside a scope's
+ * agent? For {@link POCKET_DEVICE_AGENT} exactly Claude Code, as before Phase
+ * 380; for {@link POCKET_EVERY_AGENT} one of the compiled `LAUNCHABLE_AGENT_IDS`
+ * and NEVER a shell, exactly as 0.122.0 answered it; for {@link
+ * POCKET_EVERY_AGENT_AND_SHELL} that, or exactly {@link SHELL_SESSION_AGENT}.
+ * ONE `LAUNCHABLE_AGENT_IDS.includes(` call, and no arm compares the session's
+ * agent with the scope's own literal.
+ */
+function agentInScope(agent: string, scopeAgent: PocketDeviceAgent): boolean {
+  if (scopeAgent === POCKET_DEVICE_AGENT) return agent === POCKET_DEVICE_AGENT;
+  const launchable = LAUNCHABLE_AGENT_IDS.includes(agent as LaunchableAgentId);
+  if (scopeAgent === POCKET_EVERY_AGENT) return launchable;
+  return launchable || agent === SHELL_SESSION_AGENT;
+}
+
+/**
  * D1: a listed session inside the scope. On this Mac (no `machine`, no
- * `machineGone`), its project the scope's folder by `===`, and its agent:
- * for a Claude Code scope exactly {@link POCKET_DEVICE_AGENT}, as before; for
- * an every-agent scope (Phase 380, D5) one of the compiled
- * `LAUNCHABLE_AGENT_IDS`, never compared with the scope's own `'*'`. A shell,
- * an overlay-only id, an IDE capture row, another project or another machine
- * is not.
+ * `machineGone`), its project the scope's folder by `===`, and its agent
+ * inside the scope's agent ({@link agentInScope}): Claude Code alone, every
+ * compiled launchable agent (Phase 380, D5), or those and a shell session
+ * (Phase 380.1, D8). An overlay-only id, an IDE capture row, a session whose
+ * agent is one of the scope's own literals, another project or another machine
+ * (a shell there included) is not.
  */
 export function sessionInScope(session: Session, scope: PocketDeviceScope): boolean {
   return (
     session.machine === undefined &&
     session.machineGone === undefined &&
-    (scope.agent === POCKET_EVERY_AGENT
-      ? LAUNCHABLE_AGENT_IDS.includes(session.agent as LaunchableAgentId)
-      : session.agent === POCKET_DEVICE_AGENT) &&
+    agentInScope(session.agent, scope.agent) &&
     session.projectPath === scope.project
   );
 }

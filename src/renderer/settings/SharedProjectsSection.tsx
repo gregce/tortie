@@ -114,6 +114,20 @@
  * sessions only` as its hover and accessible name; an every-agent row draws
  * nothing more. The empty face's Sessions line says agent sessions. The page
  * with nothing on it reads 59 words (it read 64).
+ *
+ * PHASE 380.1, SHELLS TOO (build/p3801/SPEC.md D12, D13). A Sessions share
+ * made since Phase 380.1 also reaches the folder's shell sessions on this Mac,
+ * which run what is typed into them as him once he raises the Mac to Read and
+ * write, so the row it is true of says so: a joined Mac's row and an open
+ * link's row for which main sends `shells` (beside `everyAgent`) draw the shell
+ * mark after the label, with `Shell sessions too` as its hover and accessible
+ * name. ONE ROW, ONE MARK (`reachMarkOf`): Claude Code's on a row main did not
+ * call every agent's, the shell's on an every-agent row main also called
+ * shells', nothing on an every-agent row without shells (a share made under
+ * Phase 380, `'*'`, which keeps its reach). A `shells` main sent on a row it
+ * did not call every agent's is read as Claude Code's alone: narrower, never
+ * wider. The empty face's Sessions line says agent and shell sessions; the page
+ * with nothing on it reads 61 words.
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -157,6 +171,7 @@ import {
   SHARED_EMPTY_FOOT,
   SHARED_EMPTY_LEAD,
   SHARED_PROJECTS_TITLE,
+  SHELLS_TOO,
   STEP_SHARED_FOLDER,
   builderKeysLine,
   joinedAtLine,
@@ -231,6 +246,49 @@ function ClaudeOnlyMark(): React.JSX.Element {
       <AgentIcon agent="claude" size={14} className="sharing-glyph" />
     </span>
   );
+}
+
+/**
+ * Phase 380.1 (build/p3801/SPEC.md D12, D13): whether a joined Mac or an open
+ * link also reaches the folder's shell sessions. True only when main says both
+ * `everyAgent` and `shells` of it, which it says of a Sessions share made since
+ * Phase 380.1 and of nothing else; absent, from a main before it, on a share
+ * made before it or on an Orchestrator one, reads as no shells: narrower, never
+ * wider. A `shells` main sent without `everyAgent` is not believed.
+ */
+export function reachesShells(row: Pick<SharedJoinedMac | SharedOpenInvite, 'everyAgent' | 'shells'>): boolean {
+  return row.everyAgent === true && row.shells === true;
+}
+
+/**
+ * The one mark a row carries after its label, or none (D13: never two). Claude
+ * Code's on a row that reaches Claude Code alone, the shell's on a row that
+ * reaches shells too, nothing on an every-agent row that reaches no shell.
+ */
+export function reachMarkOf(row: Pick<SharedJoinedMac | SharedOpenInvite, 'everyAgent' | 'shells'>): 'claude' | 'shell' | null {
+  if (reachesClaudeAlone(row)) return 'claude';
+  return reachesShells(row) ? 'shell' : null;
+}
+
+/**
+ * The shell mark after such a row's label (D13, his "an icon say so"): the
+ * terminal glyph AgentIcon draws for a shell, its words its hover and its
+ * accessible name, never words on the resting face.
+ */
+function ShellsTooMark(): React.JSX.Element {
+  return (
+    <span className="set-shared-shell" role="img" title={SHELLS_TOO} aria-label={SHELLS_TOO}>
+      <AgentIcon agent="shell" size={14} className="sharing-glyph" />
+    </span>
+  );
+}
+
+/** The mark `reachMarkOf` chose, drawn; nothing when it chose none. */
+function ReachMark({ row }: { row: Pick<SharedJoinedMac | SharedOpenInvite, 'everyAgent' | 'shells'> }): React.JSX.Element | null {
+  const mark = reachMarkOf(row);
+  if (mark === 'claude') return <ClaudeOnlyMark />;
+  if (mark === 'shell') return <ShellsTooMark />;
+  return null;
 }
 
 /** The send button's word: `Send keys` before the first send, `Send again` after it (D28, Q13). */
@@ -524,7 +582,7 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
                 <div className="set-row-text">
                   <span className="set-row-label">
                     {mac.label}
-                    {reachesClaudeAlone(mac) ? <ClaudeOnlyMark /> : null}
+                    <ReachMark row={mac} />
                   </span>
                   <span className="set-row-caption">{joinedAtLine(mac.joinedAt, now)}</span>
                 </div>
@@ -557,7 +615,7 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
                 <div className="set-row-text">
                   <span className="set-row-label">
                     {linkOpenUntil(invite.end)}
-                    {reachesClaudeAlone(invite) ? <ClaudeOnlyMark /> : null}
+                    <ReachMark row={invite} />
                   </span>
                 </div>
                 <div className="set-shared-actions">
