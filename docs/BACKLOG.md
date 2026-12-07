@@ -46259,6 +46259,42 @@ REMOTE ACCESS
 - Any change to what a paired phone reaches or to a phone build.
 - Widening a share made before this phase without his press.
 
+## Phase 380.1 — "we might as well also share shells like the phone why not?" — Shared Projects, Sessions: shell sessions too, as the phone reaches them (operator, 2026-12-07) QUEUED 2026-12-07
+
+**Subject.** `feat(sharing): a Sessions share reaches the project's shell sessions too, as the phone does`
+
+**First body line.** `Phase 380.1: Sessions sharing reaches shell sessions, not agents alone`
+
+**Semver.** Minor, one item under `## Unreleased`, Changed: a Sessions link made now also shows the other Mac the project's plain shell sessions, and lets it type into them once allowed. The link is added by the follow-up. Not released without his word.
+
+**Tier 3.** It widens what another person's Mac reaches through the door on the public internet, to a shell that runs what is typed into it as him, and it adds a stored, hashed scope value. The gates, the per-agent matrix of Phase 380 with a shell row added, two independent methods one of which is an attack, and the parent (0.122.0) measured.
+
+**Charter.** Phase 380 (build/p380/SPEC.md §15 question 1) made a Sessions scope reach every compiled launchable agent (`POCKET_EVERY_AGENT`, `'*'`, through `LAUNCHABLE_AGENT_IDS` in `sessionInScope`, `src/main/pocket/device-scope.ts`) and left plain shell sessions out on the default "no". A paired phone reaches shells. He answered the question on 2026-12-07: share shells like the phone. **Orchestrator is not in this phase** and stays Claude Code only. Agents named only by `agents.json` (§15 question 2) stay out.
+
+**The mechanism, as read from the tree (the spec settles each D-item first).**
+
+1. The scope's agent. 0.122.0 shipped `'*'` meaning compiled agents and no shell, so links made under 0.122.0 exist: `'*'` keeps that meaning (NO SILENT WIDENING). A new value (D-item: a literal such as `'*+shell'`, or a separate hashed key) means every agent and a shell; `sessionInScope` admits `session.agent === 'shell'` only under it, still on this Mac and in the project folder alone. The invite (`src/main/pocket/invites.ts`), the fulfilment check in `pairing.ts`, the hash tuple and `isPocketSubtraction` carry it. An Orchestrator scope or invite can never carry it.
+2. Older readers. 0.119.0 to 0.122.0 drop a scope row whose `agent` they do not know whole (`pocketDeviceScopeOf`'s refusal at device-scope.ts:265 in 0.122.0), so a downgrade unpairs that Mac rather than widening it; the spec measures it at 0.122.0.
+3. The joiner. `sharedAgentOf` in `src/main/sharing/sessions.ts` already reads an agent id outside `LAUNCHABLE_AGENT_IDS` as `'shell'`, so a 0.122.0 joiner draws a shell row as a shell; the spec measures it. The shared pane draws a shell's screen as any other; keys and paste are agent-agnostic on the door; the press and the message keep `reply/gate.ts`'s two agents.
+4. The words. The Sessions mode line and the share surfaces' every-agent line (`src/renderer/sharing/sharing-copy.ts`, the share sheet, the join sheet, Settings, Shared Projects) name shells for a link of the new kind and keep 380's words for a `'*'` share; just enough words.
+
+**The proof, run rather than read.**
+
+- probe:p378's per-agent matrix with a shell row in P1 and another in P2: a joiner of a new link lists, reads (equal to the owner's `capture-pane -p`) and types into P1's shell, a key landing in that shell alone; P2's shell and a shell on the loopback machine reached by none; a 0.122.0 `'*'` share still reaching no shell after the upgrade; at 0.122.0 the same joiner sees no shell.
+- Attack: hostile scopes and invites (the new value on an Orchestrator scope, a `'*'` scope replayed as the new value, a shell session in another folder or another machine) refused whole; a `'*'` share's stored bytes and hash unchanged by the upgrade.
+- A downgrade to 0.122.0 over a store holding the new value: that Mac unpaired, never wider.
+- Gates: `conformance:pocket` (the EA rules and the DS and SP rules that move on purpose), `conformance:pocket:hostile`, `ablation:p313`, `gate:onlyadd` (no phone wire moves), `conformance:phonecopy`, `npm test`; `probe:p378`, `probe:p377` and `probe:p3782` beside 0.122.0.
+
+**Menus.** None move.
+
+**What is NOT in this phase.**
+
+- Orchestrator for anything but Claude Code.
+- Agents named only by `agents.json`.
+- Widening a share made before this phase, a `'*'` share among them, without a new link.
+- A per-kind choice on the share sheet (agents alone, or agents and shells).
+- Any change to what a paired phone reaches or to a phone build.
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47706,3 +47742,5 @@ cycle rather than only the evening it was written.
 - 2026-12-06, **PHASE 379.5 LANDED, `b1ba9efa` — Shared Projects: the join sheet's link field says a link arrived** (Tier 2; one CHANGELOG item under Unreleased, Fixed, linked). A clicked or pasted link fills the field with `tortie://join · secret hidden`, nothing of the link in the window. probe:p378 LK beside 0.121.0's code: the parent's empty field reproduced, HEAD's mark, 0 of 6 link parts in the DOM. Verify needs_work on one minor (the colour rule lost to `.input`), fixed and reverified live. Next: Phase 380, Sessions sharing for every agent.
 - 2026-12-06, **PHASE 380 STARTED — Shared Projects, Sessions: every agent Tortie runs** (`wf_d54e3876-707`, script keep/scripts/p380.js; worktree wt-p380 at `e105317a`, parents wt-p380-parent at 0.121.0 `0f6df6bc` and wt-p380-p378parent at `aef94984`). Spec, four builders (main, renderer, gates, probe), integrate, two Tier 3 verifiers (attack, per-agent matrix), fix once, reverify. No silent widening: a share made before it stays Claude Code only.
 - 2026-12-06, **PHASE 380 LANDED, `a115f26e` — Shared Projects, Sessions: every agent Tortie runs** (Tier 3; `wf_d54e3876-707`; one CHANGELOG item under Unreleased, Changed, linked). A Sessions link made now reaches every compiled agent's sessions in the folder (agent `'*'`); a share made before keeps Claude Code alone; Orchestrator stays Claude Code; shells and agents.json-only rows are not reached (his to change). Attack lens needs_work on one major (EV7's 1 ms race), fixed, reverified; matrix lens approved. probe:p378 18 of 18, probe:p377 8 of 8 (its first run's H1 a stand-in ordering race), probe:p3782 13 of 13 with the version masked. Unreleased; waits on his word.
+- 2026-12-07, **0.122.0 TAGGED, `3fed991f` — 379.5 and 380** on his word ("cut the release so i can test the new session thing"); the skills pin held under a fresh install, packaged unsigned. Release run 47754562533.
+- 2026-12-07, **PHASE 380.1 QUEUED — Shared Projects, Sessions: shell sessions too, as the phone reaches them** (Tier 3), on his answer to Phase 380's §15 question 1 ("we might as well also share shells like the phone why not?"). A new scope value; `'*'` shares made under 0.122.0 keep agents alone; Orchestrator stays Claude Code.
