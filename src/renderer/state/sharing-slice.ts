@@ -72,6 +72,12 @@
  * coordinator answers null otherwise), so a folder an Orchestrator Mac joined
  * on THIS Mac's door is his; any other folder with a team is the second
  * Mac's. Before the owner's status is read nothing is said.
+ *
+ * PHASE 382 (build/p382/SPEC.md D19, D24, D28). A join main lists may carry
+ * `files` (its owner shared the files and history, learned when its tab
+ * opened) and `filesRevision` (moved by main's live read). Both ride on the
+ * join as main sent them, in memory; every move of the joins is handed to
+ * ../sharing/place.ts, which the remote face asks for a `share:` id.
  */
 
 import { create } from 'zustand';
@@ -92,6 +98,7 @@ import type { Project, Session, SessionMachine } from '@shared/types';
 import { isLocalTarget, targetOfProject } from '@shared/workspace-target';
 import { gmuxBridge } from '../bridge';
 import { JOINED_SESSIONS_ONLY, keepsKeysNotice, stripNotAnswering } from '../sharing/sharing-copy';
+import { notePlaces } from '../sharing/place';
 import { errorText } from './errors';
 import { useApp } from './store';
 
@@ -141,6 +148,19 @@ export const useSharing = create<SharingState>(() => ({
   attempt: null,
   teams: {}
 }));
+
+/**
+ * PHASE 382 (build/p382/SPEC.md D28). Every move of the joins is handed to
+ * ../sharing/place.ts, which the remote face's three machine questions ask for
+ * a `share:` id (its label, whether it answers, whether its files were shared).
+ * Handed rather than read there, because the machines slice is part of the app
+ * store and this store imports the app store: a read the other way would close
+ * a runtime import cycle. `files` and `filesRevision` ride on each join as main
+ * sends them (D19, D24); nothing here writes them anywhere.
+ */
+useSharing.subscribe((s, prev) => {
+  if (s.joins !== prev.joins) notePlaces(s.joins);
+});
 
 /** How often the joining sheet asks main where a Join stands. Main's memory, not a dial. */
 export const JOIN_STEP_POLL_MS = 500;

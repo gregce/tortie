@@ -529,6 +529,31 @@
  * control that stays green. No phone byte, route, hash line or frozen set
  * moves. Two hundred and fifty-three rules in all.
  *
+ * PHASE 382 LETS A SESSIONS SHARE SHOW THE PROJECT'S FILES AND HISTORY
+ * (build/p382/SPEC.md §8.2, D1 to D29), his rulings of 2026-12-07: the owner
+ * ticks Files and history on the share sheet, and the joining Mac sees what
+ * git shows, read only, through five signed GETs of the PEER table (`tree`,
+ * `file`, `changes`, `log`, `commit`), never a phone route. Moved on purpose:
+ * PR1 (the peer table is nine rows, the four then the five), PR7 (the draft's
+ * routes may take its own files parameter third) and SP2 (twenty-two
+ * widenings, the four of the five files routes among them), and the plants of
+ * PR1, PR2, PR6, PR7, PR9, EA6, SL3 and JS14 that sat on lines the phase
+ * rewrote. Sixteen rules joined: FD1 the five rows, a list of their own; FD2
+ * what a device reaches (the five only when all five are stored); FD3 the
+ * posted set, one composer; FD4 the readers, the raise and the lowering; FD5
+ * written only by a draft made with the box; FD6 the words, one composer; FD7
+ * the peer handler's one order for the five; FD8 git with nothing to run; FD9
+ * the folder held and proved after every step; FD10 what git shows, one
+ * grammar; FD11 the history rule on both sides; FD12 the caps imported; FD13
+ * quiet; FD14 one seam in main; FD15 a line rule of its own; FD16 nothing
+ * stored. Each has its OWN SELF-TEST (`p382SelfTest`), a plant per clause red
+ * on its rule beside a control that stays green. No phone byte, route, hash
+ * line or frozen set moves. Two hundred and seventy rules in all. Its THIRD
+ * ROUND (his ruling of 2026-12-08, "Redesign: own line") gave files reads a
+ * connection of their own: FD15 is rewritten as the joining Mac's files line
+ * and one rule joined, FD17, the door's side of it; FD8 drives the empty-named
+ * driver. Two hundred and seventy-one.
+ *
  * HOW IT READS. The source, parsed with the TypeScript compiler's own parser,
  * so a comment, a string and a call are each read as what they are. A rule
  * that could be satisfied by a word in a comment is not a rule, and three of
@@ -544,10 +569,10 @@
  * exist. So a missing module FAILS the rule that needed it, by name, and says
  * which module and which builder owns it.
  *
- *   node build/conformance-pocket.mjs            the gate, Phase 348's, 349's, 350's, 377's, 378's, 379's, 378.2's, 380's, 380.1's and 381's self-tests included
+ *   node build/conformance-pocket.mjs            the gate, Phase 348's, 349's, 350's, 377's, 378's, 379's, 378.2's, 380's, 380.1's, 381's and 382's self-tests included
  *   node build/conformance-pocket.mjs --list     the rules, and nothing run
  *   P313_NO_SELF_TEST=1 node build/conformance-pocket.mjs   the gate without
- *       Phase 348's, 349's, 350's, 377's, 378's, 379's, 378.2's, 380's, 380.1's and 381's self-tests
+ *       Phase 348's, 349's, 350's, 377's, 378's, 379's, 378.2's, 380's, 380.1's, 381's and 382's self-tests
  *       (ablation:p313's clone sets it, and the run says so)
  */
 
@@ -828,7 +853,7 @@ const RULES = [
   ['DS9', 'build/p377/SPEC.md D14, D20', 'NO PUSH TO A HELD DEVICE, AND NOTHING OUTSIDE THE DOMAIN NAMES IT: pushDestinations’ loop’s first statement is if (<row>.scope !== undefined) continue;, and no production file outside src/main/pocket/ names device-scope, device-routes or device-writes'],
   // PHASE 378 (build/p378/SPEC.md §8.2): a Mac joins a shared project by a link.
   ['SP1', 'build/p378/SPEC.md D3, D4; rows A1, A2; build/p380/SPEC.md D3; build/p3801/SPEC.md D3', 'THE INVITE IN THE HASH, AND NEVER ITS SECRET: NORMALIZE has an invites member that names no secret; canonicalPocketText emits the invites row only when the list holds one, so a door with no invite hashes byte for byte as at aef94984; and DRIVEN: 377’s fixture fields with invites: [] hash to ad177978… and their text holds no invites row, an open invite moves the hash and its row is exactly D4’s [invite-v1, id, project, name, level, routes, agent, end], sorted by id, so two invites hash alike in either order, the secret is in no canonical text and no line, and describePocketDoor draws D3’s one line per invite after the device lines. Since Phase 380 (D3), DRIVEN: an every-agent invite’s slot holds \'*\' in its agent place, hashes apart from its Claude Code twin, and draws \'read your agent sessions of <name> (<folder>).\' Since Phase 380.1 (D3), DRIVEN: an agent-and-shell invite\'s slot holds \'*+shell\' in the same agent place, hashes apart from its every-agent and Claude Code twins, and draws \'read agent and shell sessions of <name> (<folder>).\'; a door with none still ad177978…'],
-  ['SP2', 'build/p378/SPEC.md D9, D10; rows A12 to A14; build/p380/SPEC.md D4; build/p3801/SPEC.md D4', 'THE JOIN’S ONE WRITER WITH NO PRESS: isPocketFulfilment is declared once, in pairing.ts, and called once, by fulfilPocketDoor; fulfilPocketDoor is called only from invites.ts’s present path; it asks isPocketFulfilment( and re-reads the record, comparing it with pocketExecutionHash(before), before writeConfirmRecords(; the present path writes the record before the store; nothing on /pair’s path from the window check to the store write awaits (server.ts’s pair arm, the host’s present and every function of invites.ts it reaches are synchronous); and DRIVEN: the honest join accepted and each of D9’s twelve widenings refused. Since Phase 380 (D4): an every-agent invite’s honest join accepted too, and D9’s widenings are FIFTEEN, (13) an every-agent device over a Claude Code invite, (14) a Claude Code device over an every-agent invite, (15) an every-agent invite beside the four peer routes Since Phase 380.1 (D4): the honest join of each of the three literals accepted, and the widenings are EIGHTEEN, (16) an agent-and-shell device over an every-agent invite (a 0.122.0 link replayed as the new value), (17) an every-agent device over an agent-and-shell invite, (18) an agent-and-shell invite beside the four peer routes, the drive\'s count read'],
+  ['SP2', 'build/p378/SPEC.md D9, D10; rows A12 to A14; build/p380/SPEC.md D4; build/p3801/SPEC.md D4', 'THE JOIN’S ONE WRITER WITH NO PRESS: isPocketFulfilment is declared once, in pairing.ts, and called once, by fulfilPocketDoor; fulfilPocketDoor is called only from invites.ts’s present path; it asks isPocketFulfilment( and re-reads the record, comparing it with pocketExecutionHash(before), before writeConfirmRecords(; the present path writes the record before the store; nothing on /pair’s path from the window check to the store write awaits (server.ts’s pair arm, the host’s present and every function of invites.ts it reaches are synchronous); and DRIVEN: the honest join accepted and each of D9’s twelve widenings refused. Since Phase 380 (D4): an every-agent invite’s honest join accepted too, and D9’s widenings are FIFTEEN, (13) an every-agent device over a Claude Code invite, (14) a Claude Code device over an every-agent invite, (15) an every-agent invite beside the four peer routes Since Phase 380.1 (D4): the honest join of each of the three literals accepted, and the widenings are EIGHTEEN, (16) an agent-and-shell device over an every-agent invite (a 0.122.0 link replayed as the new value), (17) an every-agent device over an agent-and-shell invite, (18) an agent-and-shell invite beside the four peer routes, the drive\'s count read Since Phase 382 (D2, D3): the honest join of an invite made with the box accepted, and the widenings are TWENTY-TWO, (19) a device holding the five files routes over an invite without them, (20) a device without them over an invite holding them, (21) an invite holding four of the five, (22) the five beside the four peer routes'],
   ['SP3', 'build/p378/SPEC.md D7, D20, D46; research 148 §3.4', 'THE SECRET STAYS SEALED: in invites.ts a .secret is read only by the seal, the challenge, the link composer and the store writer; no log call under src/main/pocket/ or src/main/sharing/ names secret, ps, link, url or text; and in the sharing contract sharing:confirmShare’s answer is the one answer whose type carries a link, and no type the renderer is answered holds ps, dk, dx, fp or secret'],
   ['SP4', 'build/p378/SPEC.md D7, D29; row A16', 'FOUR HKDF INFOS, NEVER CROSSED: tortie-pocket-pair-v1, tortie-pocket-challenge-v1, tortie-share-pair-v1 and tortie-share-challenge-v1 are four distinct string literals, each written once, in door-crypto.ts, and nowhere else under src/; the phone’s pairing window in pairing.ts names neither share info, and invites.ts and src/main/sharing/ name neither phone info'],
   ['SP5', 'build/p378/SPEC.md D12, D13; rows H2, L3', 'THE DOOR’S TIMER RE-ARMS, AND THE DOOR HOLDS ITS OWN DEADLINE: armWindowTimer is gone; armDoorTimer is declared once and its timer’s callback reaches this.armDoorTimer( with no return before it, so it never ends un-armed while a window, an invite or a re-serve is alive (the parent’s early return at ipc.ts:2260); every object literal in the domain that posts windowOpen with a value other than false posts windowUntil beside it; and the door process refuses a certificate-less handshake once Date.now() reaches windowUntil, whatever windowOpen last said'],
@@ -838,13 +863,13 @@ const RULES = [
   ['SP9', 'build/p378/SPEC.md D31; rows H7, P1; build/p380/SPEC.md D11', 'THE LEVEL ON THE SCOPED PATH ONLY: device-routes.ts names level only after the phone’s path has returned, read from the device’s own stored scope; and DRIVEN over a recording createPocketRoutes: a phone’s sessions answer is the phone composer’s own object with no level, and a held device’s carries its scope’s level as its last key. Since Phase 380 (D11): each row’s agent rides the scoped path alone too, composed only after the statement that hands a phone’s answer back and from ONE facts.sessions() read; DRIVEN, a phone’s answer is the composer’s own object with no agent on any row, and a held device’s rows each carry their session’s registry id as the row’s LAST key, the answer’s last key still level'],
   ['SP10', 'build/p378/SPEC.md D15; rows A9, A11; build/p380/SPEC.md D6; build/p3801/SPEC.md D5', 'EVERY SUBTRACTION BY THE HASHED TEXT: every return of isPocketSubtraction that can answer true compares canonicalPocketText( with canonicalPocketText(; and DRIVEN: one phone gone, alerts off, one invite gone and one held device lowered from read-write to read with its routes narrowed to the read list are subtractions, and a raise, an invite added, a device added and a lowering that keeps its routes are not. Since Phase 380 (D6), DRIVEN: an every-agent device lowered to read is a subtraction; an every-agent device narrowed to Claude Code, a Claude Code device widened to every agent, and a lowering that also changes the agent are not Since Phase 380.1 (D5), DRIVEN: shape (c), one agent-and-shell device\'s shells taken (its agent \'*+shell\' before and \'*\' after, every other field equal), is a subtraction at either level, and its reverse, \'*+shell\' to Claude Code, Claude Code to \'*+shell\', two Macs at once, and (c) with a rename, a lowering or another field moved are not; an agent-and-shell lowering keeping its shells is one'],
   // PHASE 379 (build/p379/SPEC.md §9.2): a Mac that joined as an orchestrator.
-  ['PR1', 'build/p379/SPEC.md D11; row R1', 'THE PEER TABLE IS A TABLE OF ITS OWN: POCKET_PEER_ROUTES is exactly hold GET /v1/hold, pull GET /v1/pull, propose POST /v1/propose and answer POST /v1/answer, frozen, each row id, method and path alone, matched by equality (DRIVEN); and no peer id is in POCKET_ROUTES, the contract’s POCKET_ROUTE_IDS, the route ledger, pocketRouteIds(), an allowed set allowedRoutesOf accepts (DRIVEN) or a confirm line describePocketDoor draws over an Orchestrator invite and device (DRIVEN)'],
+  ['PR1', 'build/p379/SPEC.md D11; row R1', 'THE PEER TABLE IS A TABLE OF ITS OWN: POCKET_PEER_ROUTES is exactly hold GET /v1/hold, pull GET /v1/pull, propose POST /v1/propose and answer POST /v1/answer, frozen, each row id, method and path alone, matched by equality (DRIVEN); and no peer id is in POCKET_ROUTES, the contract’s POCKET_ROUTE_IDS, the route ledger, pocketRouteIds(), an allowed set allowedRoutesOf accepts (DRIVEN) or a confirm line describePocketDoor draws over an Orchestrator invite and device (DRIVEN) Since Phase 382 (D1): POCKET_PEER_ROUTES is the four rows and then the five files rows, tree, file, changes, log and commit, each a GET, and matchPocketPeerRoute answers each of the nine'],
   ['PR2', 'build/p379/SPEC.md D12; rows R2, R3', 'A PHONE REACHES NO PEER ROUTE: peerRoutesForDevice is declared once, in device-scope.ts; DRIVEN, servedForDevice answers the door’s set itself for no scope and an Orchestrator device what it answers the same Sessions device, peerRoutesForDevice answers none for a phone and a Sessions scope and only ids of the four, ∩ the stored routes, for a scope, and isOrchestratorScope is all four'],
   ['PR3', 'build/p379/SPEC.md D11, D12; rows R6, R7', 'THE PEER HANDLER’S ORDER: createPeerHandler’s handler refuses the quit, then a route main did not post, then a signature that does not hold, then a device whose stored scope does not reach the route, before deps.peer, and after it refusal 7 (the quit, still paired, still posted, still the device’s) with nothing awaited from its first ask to the return; every refusal is { status: 404, body: null }; and DRIVEN over a recording deps: twelve cases each refused before anything later is asked, an answered peer POST marked acted and a read not, and (the fix round, lens B) a POST the port answered leaving BEFORE refusal 7, so a take decided while a Remove landed is answered as decided and never 404'],
   ['PR4', 'build/p379/SPEC.md D11; row O1', 'ONE DISPATCH: ipc.ts calls createPocketHandler(, createPocketWriteHandler( and createPeerHandler( once each; this.handler is assigned once, as isDoorPeerRequest(r) ? <the peer handler>(r, d) : <the phone handler>(r, d), each handler named nowhere else; startPocketDoor( is handed handle: this.handler; and DRIVEN, isDoorPeerRequest is true for the four peer routes and false for every phone route'],
   ['PR5', 'build/p379/SPEC.md D10, D11; rows L1 to L4, R8 to R10', 'THE DOOR PROCESS FORWARDS A PEER ROUTE ONLY WHILE ITS SET NAMES IT: listener.ts’s peerServed starts empty and is assigned only from message.peer, the served set is built from the allowed set and it alone, a peer row is signed, never window-only and a write for a POST, its body capped by POCKET_PEER_BODY_CAPS, and the late answer’s cut decided by !route.reads; and DRIVEN through the wire, the caps exactly propose 4,096 and answer 1 MiB, a body one byte over dropped, a POST with a query and a phone route refused, and a start with no peer set forwarding none'],
   ['PR6', 'build/p379/SPEC.md D12; row R4; build/p380/SPEC.md D6; build/p3801/SPEC.md D6', 'A RAISE AND A LOWERING KEEP THE PEER ROUTES: DRIVEN, raisedScopeOf and loweredScopeOf of an Orchestrator scope store the level’s list ∪ the four and of a Sessions scope exactly what they stored before; isPocketSubtraction’s lowering composes through devicesWithScope(…, loweredScopeOf), and DRIVEN a lowering that kept the peer routes is a subtraction and one that took them is not. Since Phase 380 (D6), DRIVEN: a raise and a lowering keep the agent of an every-agent, a Claude Code and an Orchestrator scope Since Phase 380.1 (D6), DRIVEN: a raise and a lowering keep \'*+shell\''],
-  ['PR7', 'build/p379/SPEC.md D13; rows R5, P3; build/p380/SPEC.md D3, D4; build/p3801/SPEC.md D3, D4', 'AN ORCHESTRATOR INVITE, AND A DOOR WITH NONE UNCHANGED: the draft’s routes are scopeRoutesFor(\'read\', <flavor>) and, DRIVEN, an Orchestrator invite’s are the read list ∪ the four and a Sessions invite’s the read list as before; the parent’s fixture fields hash to ad177978… and draw the parent’s nine lines; a Sessions invite’s share line is the parent’s and an Orchestrator one’s adds “and use its shared folder”; an Orchestrator invite hashes apart. Since Phase 380 (D3, D4): the draft’s agent is <flavor> === \'orchestrator\' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT, so a Sessions invite is every agent’s and an Orchestrator invite Claude Code\'s; a Claude Code Sessions invite’s line is the parent’s and an every-agent one’s says \'your agent sessions\' MOVED BY PHASE 380.1 (D3, D4): the draft\'s agent is <flavor> === \'orchestrator\' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL, so a Sessions invite reaches every agent and the shells and an Orchestrator invite Claude Code alone; an agent-and-shell invite\'s line says \'your agent and shell sessions\', and the Claude Code and every-agent lines are 0.122.0\'s'],
+  ['PR7', 'build/p379/SPEC.md D13; rows R5, P3; build/p380/SPEC.md D3, D4; build/p3801/SPEC.md D3, D4', 'AN ORCHESTRATOR INVITE, AND A DOOR WITH NONE UNCHANGED: the draft’s routes are scopeRoutesFor(\'read\', <flavor>) and, DRIVEN, an Orchestrator invite’s are the read list ∪ the four and a Sessions invite’s the read list as before; the parent’s fixture fields hash to ad177978… and draw the parent’s nine lines; a Sessions invite’s share line is the parent’s and an Orchestrator one’s adds “and use its shared folder”; an Orchestrator invite hashes apart. Since Phase 380 (D3, D4): the draft’s agent is <flavor> === \'orchestrator\' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT, so a Sessions invite is every agent’s and an Orchestrator invite Claude Code\'s; a Claude Code Sessions invite’s line is the parent’s and an every-agent one’s says \'your agent sessions\' MOVED BY PHASE 380.1 (D3, D4): the draft\'s agent is <flavor> === \'orchestrator\' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL, so a Sessions invite reaches every agent and the shells and an Orchestrator invite Claude Code alone; an agent-and-shell invite\'s line says \'your agent and shell sessions\', and the Claude Code and every-agent lines are 0.122.0\'s Since Phase 382 (D3): the draft’s routes may be scopeRoutesFor(\'read\', <the flavor>, <the draft’s own files parameter>), which FD5 holds'],
   ['PR8', 'build/p379/SPEC.md D10, D32; row R11', 'THE HOLD IS BOUNDED BELOW THE DOOR’S ANSWER CLOCK: PEER_HOLD_MS and PEER_HOLD_MS + PEER_HOLD_GRACE_MS below ANSWER_TIMEOUT_MS; and DRIVEN, a hold whose port never answers ends within 900 ms of its door beginning to stop, and the closing() the port was handed turns true'],
   ['PR9', 'build/p379/SPEC.md D25', 'THE RELEASE REACHES THE DOOR ONLY AS THE PORT’S ANSWER: no file under src/main/pocket/ names the credentials domain, the builder keys, the keys’ environment or src/main/sharing/keys, nor releaseFor, dropRelease, receiveRelease, builderKeyStore, builderKeyStoreForApp, builderKeysEnvFor, sendKeys or forgetJoinKeys; and PocketPeerPort is exactly hold, pull, propose, answer and deviceRemoved, the four answering Promise<unknown | null>'],
   ['PR10', 'build/p379/SPEC.md D30, D31; row O5', 'THE WAY BACK IS SIGNED HERE AND NOWHERE ELSE: outside pairing.ts and door-crypto.ts, signPrivate is read and signRequest( called only inside PocketHost.signWayback, which signs once with the door identity’s signPrivate under ONE binding salted the REVERSE way, pairingBindingOf(<id>.exchangePrivate, <device>, <device>, <id>.exchangePublic), while the forward binding salts the door first; and DRIVEN over X25519 keys made here, the two directions differ and the reverse one is what the second Mac derives'],
@@ -886,6 +911,24 @@ const RULES = [
   ['JS12', 'build/p381/SPEC.md D6; row J13', 'A ROW THE PHONE CAN NAME: the id grammar is one function, declared once in phone-shares.ts or imported from writes.ts; and DRIVEN, the phone\'s shared facts list this Mac\'s own sessions and a joined row only when its id is 1 to 128 of [A-Za-z0-9._:-], so a 129-character id and one holding a space or a slash are left out and a 128-character, a UUID owner\'s and a plain one are listed'],
   ['JS13', 'build/p381/SPEC.md D19', 'NOTHING LOGGED OF WHAT CROSSES: no log call in phone-shares.ts names name, screen, text, keys, sentence, question or page'],
   ['JS14', 'build/p381/SPEC.md §As built, the fix round', 'THE WINDOW\'S LAST LINE: a read of his phone never holds the line the window\'s list and writes need: DoorLines.roomForPhone answers exactly this.flying <= SHARE_LINES_MAX - 2; DoorLines.begin cuts one of this.phoneFlights when a window request makes this.flying pass SHARE_LINES_MAX; exchange( begins every request on agent.doorLines, a phone\'s with the way it is cut; ShareClient.phoneRead asks roomForPhone( before its exchange, names no this.read(, and hands exchange( true as its last argument; screenNow, session and scrollback reach phoneRead; PhoneShareClient requires the relay on session, screenNow and scrollback; and phone-shares.ts hands the relay as the last argument of every client session(, screenNow( and scrollback( call'],
+  // PHASE 382, a Sessions share can show the project's files and git history (build/p382/SPEC.md §8.2).
+  ['FD1', 'build/p382/SPEC.md D1; §0.1 item 8', 'THE FIVE ROWS, A LIST OF THEIR OWN: POCKET_PEER_ROUTES is the four rows and then exactly tree GET /v1/tree, file GET /v1/file, changes GET /v1/changes, log GET /v1/log and commit GET /v1/commit, frozen; POCKET_FILES_ROUTE_IDS exactly the five; POCKET_PEER_ROUTE_IDS still the four; and DRIVEN: isDoorPeerRequest true for the nine and false for every phone route, no files id in POCKET_ROUTES, the contract\'s POCKET_ROUTE_IDS, the route ledger or an allowed set allowedRoutesOf accepts, POCKET_FILES_ROUTES the five sorted, servedForDevice answering a files device what it answers the same device without the box, and no confirm line spelling a files path or listing a files id'],
+  ['FD2', 'build/p382/SPEC.md D5', 'WHAT A DEVICE REACHES: DRIVEN over eight scopes, peerRoutesForDevice answers the four ∩ stored then the five ∩ stored in the peer table\'s order, frozen, none for a phone; holdsAnyOrchestratorRoute, holdsOrchestratorRoutes and isOrchestratorScope read the four alone, and holdsAnyOrchestratorRoute names no files route'],
+  ['FD3', 'build/p382/SPEC.md D5; row P2', 'THE POSTED SET, ONE COMPOSER: postedPeerRoutesOf is declared once under src/main, in device-scope.ts; PocketHost.peerRoutes()\'s whole body is return postedPeerRoutesOf(this.fields(), { peer: this.deps.peer !== undefined, files: this.deps.files !== undefined }); and DRIVEN over nine cases: the four while an Orchestrator device or invite exists and a peer port was composed, the five while a device or invite holds all five and a files port was composed, in the table\'s order, nothing otherwise'],
+  ['FD4', 'build/p382/SPEC.md D2, D3; rows P3, P4', 'THE READERS: DRIVEN, pocketDeviceScopeOf and pocketInviteOf read a files copy of each of the three agents whole (11 at Read, 15 at Read and write) and refuse whole a copy missing any one of the five, holding one alone, or holding the five beside a peer route; raisedScopeOf and loweredScopeOf keep the five and the agent and never add them to a scope that lacked them; and a lowering keeping them is a subtraction while one that took them is not'],
+  ['FD5', 'build/p382/SPEC.md D3; row P7; his ruling 1', 'WRITTEN ONLY BY A DRAFT MADE WITH THE BOX: PocketInvites.draft hands draftNow exactly <files> === true && <flavor> === \'sessions\'; every scopeRoutesFor( with a third argument under src/main is draftNow\'s, over its own files parameter; POCKET_FILES_ROUTES is named in device-scope.ts alone; PocketHost.proposeShare calls the draft with files once, handed \'sessions\' and true, under a test that is <files> === true && <flavor> !== \'orchestrator\'; the registrar\'s handler hands proposeShare a third argument only as <x> === true; and DRIVEN, scopeRoutesFor adds the five for a Sessions copy and exactly true alone'],
+  ['FD6', 'build/p382/SPEC.md D4; row P5; §5', 'THE WORDS, ONE COMPOSER: filesWordsOf is declared once, in pairing.ts; scopedDeviceLine and shareLineOf each ask it once, directly or through one helper of pairing.ts; no string under src/main spells \'files and history\' outside it; and DRIVEN over six invites and six devices: a line without the five is byte for byte the parent\'s, a share line with them reads …sessions, files and history of…, a device\'s line alone moves, by \', and read its files and history\', and a files invite hashes apart'],
+  ['FD7', 'build/p382/SPEC.md D6; row P1', 'THE PEER HANDLER\'S ONE ORDER FOR THE FIVE: the files port\'s read( is asked after the device\'s own stored routes and before refusal 7, nothing awaited after refusal 7, and the host drops a removed device\'s reads through this.deps.files?.deviceRemoved(; and DRIVEN over a recording port: a Mac joined with the box answered 200 with the port\'s object as JSON, never acted, the port handed the verified device, the route, the request\'s query and closing(); a Mac without the box, a phone, an Orchestrator Mac, a files Mac asking pull, no port, a null answer and a thrown one, each 404 with no body and the port never asked where it must not be; and removed, lowered or unposted while it read, 404'],
+  ['FD8', 'build/p382/SPEC.md D9; research 150 O8 to O11', 'GIT WITH NOTHING TO RUN: every runGit( of the files domain is filesGit\'s one call, handed FILES_GIT_HEAD first and env exactly FILES_GIT_ENV, { GIT_NO_LAZY_FETCH: \'1\' }; FILES_GIT_HEAD is exactly D9\'s frozen literals; the emptied drivers are composed from every config key (--name-only --list, never a regexp) with clean, smudge and process emptied and required false, a filter key read only as exact UTF-8 by one fatal decoder (exactText) and never by a lossy toString, so a driver whose name is not UTF-8 refuses the read (the second fix round, the reverify\'s R1); no git argument of the files domain is diff with no revision, diff-files, show, hash-object, -p, --output or a %G format; every verb that takes them carries --no-ext-diff and --no-textconv; and --end-of-options stands before every revision argument; and since the fix round every status carries --ignore-submodules=all (a submodule\'s own filter ran on the attack lens\'s A1), every ls-files that names --others names --exclude-standard, and shownExactly lists exactly ls-files -z --cached --others --exclude-standard -- and the literal pathspec'],
+  ['FD9', 'build/p382/SPEC.md D7, D10, D8; research 150 O4, O5', 'THE FOLDER HELD: in files-door.ts every read holds the folder (holdFolder() before its first git call and its release() in a finally), asks sameFolder( after its last read and before its answer, compares the toplevel with the place\'s real path, asks shownExactly( before every readShownAt( of a working file; and the files domain imports no fs and nothing of ../fs/paths'],
+  ['FD10', 'build/p382/SPEC.md D8; his ruling 2', 'WHAT GIT SHOWS, ONE GRAMMAR: sharedPathSegments is declared once, in files-git.ts, and asked before every git call that names a path; .git and SHARED_FOLDER_NAME compared case-insensitively; the root the one value \'.\'; and DRIVEN over hostile paths: every refused shape null, an honest one its segments'],
+  ['FD11', 'build/p382/SPEC.md D15; research 150 O17', 'THE HISTORY RULE, BOTH SIDES: historyShows is declared once, in files-git.ts, and asked of both sides of every rename and copy a commit lists or reads, before any is listed or read'],
+  ['FD12', 'build/p382/SPEC.md D10, D11, D13, D14, D17, D18', 'THE CAPS IMPORTED: REMOTE_FILE_MAX_BYTES, REMOTE_TREE_MAX_ENTRIES, REMOTE_HISTORY_PAGE, REMOTE_HISTORY_MAX_COMMITS, DOOR_ANSWER_MAX_BYTES, SHARE_LIST_EVERY_MS and ANSWER_TIMEOUT_MS are imported by the files domain and never spelled again as numbers; and DRIVEN as numbers, SHARED_FILES_READ_MS and SHARED_FILES_GIT_MS below ANSWER_TIMEOUT_MS, SHARED_FILES_WAITING_MAX 4'],
+  ['FD13', 'build/p382/SPEC.md D17', 'QUIET: no log call in files-door.ts, files-git.ts or files.ts names path, name, sha, body, b64, entries, message or text'],
+  ['FD14', 'build/p382/SPEC.md D20; row J9', 'ONE SEAM IN MAIN: in machines/ipc.ts the seven reads ask isSharedMachineId( as their first statement and hand a shared input to files.ts\'s reader of the same name; every other handler taking a machine id refuses a shared one as its first statement; and SHARED_FILES_CHANNELS is the seven, frozen'],
+  ['FD15', 'build/p382/SPEC.md D23 (the third round)', 'A LINE OF ITS OWN (his ruling of 2026-12-08, "Redesign: own line"): ShareClient.filesRead hands exchange( this.filesAgent and nothing else, asks this.lines.filesLine first and opens nothing while it is not true, and never names the window\'s or his phone\'s path; the files agent is made once, its gate new DoorLines(1) and its protocol SHARE_FILES_ALPN, and the window\'s agent and /pair name SHARE_WINDOW_ALPN; connectPinned names its target\'s protocol, notes the door\'s answer on a window line and refuses a files line the door did not answer as one; DoorLines keeps none of the two rounds\' rationing (no roomForFiles, panesBetweenPolls, filesFlying, panes, SHARE_PANE_GAP_MS or filesRoom, begin with one parameter); files.ts reaches the owner through filesRead( alone. Before it: A LINE RULE OF ITS OWN: files.ts reaches the owner only through filesRead( (and asks filesRoom( before a tick\'s read); ShareClient.filesRead begins only behind roomForFiles() and names none of heldPolls, polls, pollQueue or holdQueue; and since the second fix round (his ruling of 2026-12-08: a files read never takes the line a window request needs, and a window request never waits on a files read\'s line closing) roomForFiles is exactly one files read a door and one line free beside every line in flight and every open pane between two polls (this.filesFlying === 0 && this.flying + this.panesBetweenPolls() + 2 <= SHARE_LINES_MAX), a pane between two polls counted for SHARE_PANE_GAP_MS, filesRead hands exchange( no cut (false) and the files flag (true), DoorLines.begin never cuts a files read (no clock, no yield), a held poll names its pane, and no typing clock, yield or after-cut clock is left'],
+  ['FD16', 'build/p382/SPEC.md D19, D25', 'NOTHING STORED: nothing in the files domain writes the joins store, and files and filesRevision are set only through sessions.ts\'s one setter'],
+  ['FD17', 'build/p382/SPEC.md D23, D34 (the third round)', 'THE FILES LINE AT THE DOOR (his ruling of 2026-12-08): the protocols and the spare are exactly tortie-files/1, tortie-share/1, [files, window, http/1.1] frozen and 1 (DRIVEN); the source limiter keeps the parent\'s four and adds one spare that takes a place only while one is free and is woken when a line in its handshake proves a files line (DRIVEN); the door\'s TLS server answers DOOR_ALPN_PROTOCOLS; at secureConnection a connection that named the files protocol is a files line only for a key in filesKeys whose device holds none (ticket.toFiles() before its hand-over), every other one takes a place by ticket.settle() or is refused; a files line carries the five files routes alone and a files route rides nothing else (refused route after the served check); a pin update rebuilds filesKeys and cuts a files line no longer granted; the wire keeps a pin\'s files exactly true (DRIVEN); and main\'s pins are doorPinsOf alone, files exactly when all five are stored (DRIVEN)']
 ];
 
 if (process.argv.includes('--list')) {
@@ -22567,7 +22610,8 @@ function sp2FulfilRule() {
   try {
     const cases = spFulfilCases(mod.phoneIdOf);
     checked(id);
-    if (cases.filter(([, , , , , want]) => want === false).length !== 18) fail(id, `the drive holds ${String(cases.filter(([, , , , , want]) => want === false).length)} widenings; D9's twelve, Phase 380's three and Phase 380.1's three, EIGHTEEN (build/p3801/SPEC.md D4)`);
+    // MOVED BY PHASE 382 (build/p382/SPEC.md D2, D3): four more, rows 19 to 22.
+    if (cases.filter(([, , , , , want]) => want === false).length !== 22) fail(id, `the drive holds ${String(cases.filter(([, , , , , want]) => want === false).length)} widenings; D9's twelve, Phase 380's three, Phase 380.1's three and Phase 382's four, TWENTY-TWO (build/p382/SPEC.md D2, D3)`);
     for (const [what, before, after, invite, device, want] of cases) {
       checked(id);
       const got = mod.isPocketFulfilment(before, after, invite, device);
@@ -22661,7 +22705,40 @@ function spShellFulfilCases(before, deviceOf, scope, invite, inviteFields, every
     ['the honest join of an agent-and-shell invite', shellBefore, shellAfter(shellDevice), shellFields, shellDevice, true],
     ['(16) an agent-and-shell device over an every-agent invite', everyBefore, everyAfter(shellDevice), everyFields, shellDevice, false],
     ['(17) an every-agent device over an agent-and-shell invite', shellBefore, shellAfter(everyDevice), shellFields, everyDevice, false],
-    ['(18) an agent-and-shell invite carrying the four peer routes', orchBefore, { ...orchBefore, invites: [], phones: [...before.phones, orchDevice] }, orchShell, orchDevice, false]
+    ['(18) an agent-and-shell invite carrying the four peer routes', orchBefore, { ...orchBefore, invites: [], phones: [...before.phones, orchDevice] }, orchShell, orchDevice, false],
+    // PHASE 382 (build/p382/SPEC.md D2, D3): a join copies an invite made with
+    // the box, the five files routes and all, and four more widenings are
+    // refused: (19) a device holding the five over an invite without them,
+    // (20) a device without them over an invite holding them, (21) an invite
+    // holding four of the five, (22) the five beside the four peer routes.
+    ...spFilesFulfilCases(before, deviceOf, shellFields, shellScope)
+  ];
+}
+
+/** PHASE 382 (build/p382/SPEC.md D2, D3): the join of an invite made with the box, and its widenings, rows 19 to 22. */
+function spFilesFulfilCases(before, deviceOf, shellFields, shellScope) {
+  const withFiles = (routes) => [...routes, 'changes', 'commit', 'file', 'log', 'tree'].sort();
+  const filesFields = { ...shellFields, routes: withFiles(shellFields.routes) };
+  const filesBefore = { ...before, invites: [filesFields] };
+  const filesScope = { ...shellScope, routes: withFiles(shellScope.routes) };
+  const filesDevice = { ...deviceOf('p382-sign'), scope: filesScope };
+  const filesAfter = (device, b = filesBefore) => ({ ...b, invites: [], phones: [...before.phones, device] });
+  const plainBefore = { ...before, invites: [shellFields] };
+  const plainDevice = { ...deviceOf('p382-sign-plain'), scope: shellScope };
+  const fourRoutes = shellFields.routes.concat(['commit', 'file', 'log', 'tree']).sort();
+  const fourFields = { ...shellFields, routes: fourRoutes };
+  const fourBefore = { ...before, invites: [fourFields] };
+  const fourDevice = { ...deviceOf('p382-sign-four'), scope: { ...shellScope, routes: fourRoutes } };
+  const peerRoutes = [...withFiles(shellFields.routes), 'answer', 'hold', 'propose', 'pull'].sort();
+  const peerFields = { ...shellFields, agent: 'claude', routes: peerRoutes };
+  const peerBefore = { ...before, invites: [peerFields] };
+  const peerDevice = { ...deviceOf('p382-sign-peer'), scope: { ...shellScope, agent: 'claude', routes: peerRoutes } };
+  return [
+    ['the honest join of an invite made with the box', filesBefore, filesAfter(filesDevice), filesFields, filesDevice, true],
+    ['(19) a device holding the five over an invite without them', plainBefore, filesAfter(filesDevice, plainBefore), shellFields, filesDevice, false],
+    ['(20) a device without the five over an invite holding them', filesBefore, filesAfter(plainDevice), filesFields, plainDevice, false],
+    ['(21) an invite holding four of the five', fourBefore, filesAfter(fourDevice, fourBefore), fourFields, fourDevice, false],
+    ['(22) the five beside the four peer routes', peerBefore, filesAfter(peerDevice, peerBefore), peerFields, peerDevice, false]
   ];
 }
 
@@ -23666,7 +23743,8 @@ function pr1TableRule() {
   if (!Array.isArray(rows) || !Object.isFrozen(rows)) fail(id, `${rel(table)}: POCKET_PEER_ROUTES is ${Array.isArray(rows) ? 'not frozen' : 'not exported as an array'}; a closed table nothing can push a row onto (D11)`);
   else {
     const shape = rows.map((r) => [r?.id, r?.method, r?.path]);
-    if (J(shape) !== J(PR_PEER_ROWS)) fail(id, `${rel(table)}: POCKET_PEER_ROUTES holds ${J(shape)}; it holds exactly ${J(PR_PEER_ROWS)}, never push, which names Apple's push in this tree (D11)`);
+    // MOVED BY PHASE 382 (build/p382/SPEC.md D1, §8.2): the four, then the five files rows, in that order.
+    if (J(shape) !== J([...PR_PEER_ROWS, ...FD_FILES_ROWS])) fail(id, `${rel(table)}: POCKET_PEER_ROUTES holds ${J(shape)}; it holds exactly ${J([...PR_PEER_ROWS, ...FD_FILES_ROWS])}, the four and then Phase 382's five files rows, never push, which names Apple's push in this tree (D11; build/p382/SPEC.md D1)`);
     for (const r of rows) if (J(Object.keys(r ?? {}).sort()) !== J(['id', 'method', 'path'])) fail(id, `${rel(table)}: the peer row ${J(r)} carries keys beyond id, method and path; a peer row is read by those three alone (§7.2)`);
   }
   if (J(mod.POCKET_PEER_ROUTE_IDS) !== J(PR_PEER_IDS)) fail(id, `${rel(table)}: POCKET_PEER_ROUTE_IDS is ${J(mod.POCKET_PEER_ROUTE_IDS)}; it is exactly ${J(PR_PEER_IDS)} (§7.2)`);
@@ -23674,7 +23752,7 @@ function pr1TableRule() {
   checked(id);
   if (typeof mod.matchPocketPeerRoute !== 'function') fail(id, `${rel(table)} exports no matchPocketPeerRoute to drive (§7.2)`);
   else {
-    for (const [rid, method, path] of PR_PEER_ROWS) {
+    for (const [rid, method, path] of [...PR_PEER_ROWS, ...FD_FILES_ROWS]) {
       checked(id);
       if (mod.matchPocketPeerRoute(method, path)?.id !== rid) fail(id, `matchPocketPeerRoute(${method}, ${path}) does not answer the ${rid} row (D11)`);
       const other = method === 'GET' ? 'POST' : 'GET';
@@ -24140,13 +24218,17 @@ function pr7InviteRule() {
   if (invites !== null) {
     const draft = oneFunction(invites, 'draftNow');
     const routesProp = draft === null ? undefined : descendantsOf(draft).find((n) => ts.isPropertyAssignment(n) && memberName(n) === 'routes');
+    // MOVED BY PHASE 382 (build/p382/SPEC.md D3): a third argument, the draft's own files parameter, may follow
+    // the flavor; FD5 holds what that parameter may be.
+    const routesShape = routesProp === undefined ? null : /^scopeRoutesFor\('read',(\w+)(?:,(\w+))?\)$/.exec(squash(routesProp.initializer.getText()));
+    const filesParam = draft?.parameters?.[3]?.name?.getText() ?? null;
     checked(id);
-    if (routesProp === undefined || !/^scopeRoutesFor\('read',\w+\)$/.test(squash(routesProp.initializer.getText()))) fail(id, `${draft === null ? rel(invites) : where(invites, draft)}: the draft's routes are ${routesProp === undefined ? 'not read' : J(squash(routesProp.initializer.getText()))}; they are scopeRoutesFor('read', <the flavor>), the one composer of an invite's stored copy (D13)`);
+    if (routesShape === null || (routesShape[2] !== undefined && routesShape[2] !== filesParam)) fail(id, `${draft === null ? rel(invites) : where(invites, draft)}: the draft's routes are ${routesProp === undefined ? 'not read' : J(squash(routesProp.initializer.getText()))}; they are scopeRoutesFor('read', <the flavor>) or, since Phase 382, scopeRoutesFor('read', <the flavor>, <the draft's own files parameter>), the one composer of an invite's stored copy (D13; build/p382/SPEC.md D3)`);
     // PHASE 380 (build/p380/SPEC.md D4): a Sessions draft is every agent's and
     // an Orchestrator draft Claude Code's, decided by the draft's own flavor.
     const agentProp = draft === null ? undefined : descendantsOf(draft).find((n) => ts.isPropertyAssignment(n) && memberName(n) === 'agent');
     const agentText = agentProp === undefined ? '' : squash(codeOfNode(invites, agentProp.initializer));
-    const flavorWord = routesProp === undefined ? null : /^scopeRoutesFor\('read',(\w+)\)$/.exec(squash(routesProp.initializer.getText()))?.[1] ?? null;
+    const flavorWord = routesShape?.[1] ?? null;
     // MOVED BY PHASE 380.1 (build/p3801/SPEC.md D4): a Sessions draft is every
     // agent's AND the shells', the third literal; an Orchestrator draft Claude Code's.
     const shapes = flavorWord === null ? [] : [`${flavorWord}==='orchestrator'?POCKET_DEVICE_AGENT:POCKET_EVERY_AGENT_AND_SHELL`, `${flavorWord}!=='orchestrator'?POCKET_EVERY_AGENT_AND_SHELL:POCKET_DEVICE_AGENT`];
@@ -24692,11 +24774,11 @@ async function p379Rules() {
  * clauses on disk and sets P313_NO_SELF_TEST=1 there.
  */
 const P379_SELF_TESTS = [
-  { rule: 'PR1', what: 'a fifth peer route, push', file: NS_TABLE, from: "  { id: 'answer', method: 'POST', path: '/v1/answer' }\n]);", to: "  { id: 'answer', method: 'POST', path: '/v1/answer' },\n  { id: 'push' as never, method: 'POST', path: '/v1/push' }\n]);" },
+  { rule: 'PR1', what: 'a fifth peer route, push', file: NS_TABLE, from: "  { id: 'commit', method: 'GET', path: '/v1/commit' }\n]);", to: "  { id: 'commit', method: 'GET', path: '/v1/commit' },\n  { id: 'push' as never, method: 'POST', path: '/v1/push' }\n]);" },
   { rule: 'PR1', what: 'the peer match by prefix', file: NS_TABLE, from: '  for (const route of POCKET_PEER_ROUTES) {\n    if (route.method === method && route.path === pathname) return route;', to: '  for (const route of POCKET_PEER_ROUTES) {\n    if (route.method === method && pathname.startsWith(route.path)) return route;' },
   { rule: 'PR1', control: true, what: 'a comment above the peer table', file: NS_TABLE, from: 'export const POCKET_PEER_ROUTES: readonly PocketPeerRoute[] = Object.freeze([', to: '// a control comment\nexport const POCKET_PEER_ROUTES: readonly PocketPeerRoute[] = Object.freeze([' },
   { rule: 'PR2', what: 'a phone given the peer routes', file: DS_SCOPE, from: '  if (scope === undefined) return NO_PEER_ROUTES;', to: '  if (scope === undefined) return POCKET_PEER_ROUTE_IDS;' },
-  { rule: 'PR2', what: 'a scope reaching every peer route whatever it stores', file: DS_SCOPE, from: '  return Object.freeze(POCKET_PEER_ROUTE_IDS.filter((id) => isOrchestratorRoute(id) && stored.includes(id)));', to: '  return stored.length > 0 ? POCKET_PEER_ROUTE_IDS : NO_PEER_ROUTES;' },
+  { rule: 'PR2', what: 'a scope reaching every peer route whatever it stores', file: DS_SCOPE, from: '    ...POCKET_PEER_ROUTE_IDS.filter((id) => isOrchestratorRoute(id) && stored.includes(id)),', to: '    ...(stored.length > 0 ? POCKET_PEER_ROUTE_IDS : NO_PEER_ROUTES),' },
   { rule: 'PR2', control: true, what: 'a comment in peerRoutesForDevice', file: DS_SCOPE, from: '  if (scope === undefined) return NO_PEER_ROUTES;', to: '  // a control comment\n  if (scope === undefined) return NO_PEER_ROUTES;' },
   { rule: 'PR3', what: 'the device’s peer routes not asked before the port', file: PR_PEER_SERVER, from: "    if (!reaches(device, request.route)) return refuse('route');\n", to: '' },
   { rule: 'PR3', what: 'an await before the answer’s return', file: PR_PEER_SERVER, from: "    if (closing()) return refuse('shutdown');\n    // Nothing to answer", to: "    if (closing()) return refuse('shutdown');\n    await Promise.resolve();\n    // Nothing to answer" },
@@ -24710,18 +24792,18 @@ const P379_SELF_TESTS = [
   { rule: 'PR5', what: 'a peer POST capped as a read', file: AR_LISTENER, from: '    return route.reads ? POCKET_READ_BODY_CAP_BYTES : POCKET_PEER_BODY_CAPS[route.id as keyof typeof POCKET_PEER_BODY_CAPS];', to: '    return POCKET_READ_BODY_CAP_BYTES;' },
   { rule: 'PR5', what: 'a peer POST read as a read, so never cut', file: AR_LISTENER, from: "reads: peer.method === 'GET', windowOnly: false, signed: true", to: 'reads: true, windowOnly: false, signed: true' },
   { rule: 'PR5', control: true, what: 'a comment above the peer row', file: AR_LISTENER, from: "  return { peer, id: peer.id, method: peer.method, path: peer.path, reads: peer.method === 'GET', windowOnly: false, signed: true };", to: "  // a control comment\n  return { peer, id: peer.id, method: peer.method, path: peer.path, reads: peer.method === 'GET', windowOnly: false, signed: true };" },
-  { rule: 'PR6', what: 'a lowering that drops the peer routes', file: DS_SCOPE, from: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id))),', to: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id))),' },
+  { rule: 'PR6', what: 'a lowering that drops the peer routes', file: DS_SCOPE, from: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id) || isFilesRoute(id))),', to: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isFilesRoute(id))),' },
   { rule: 'PR6', what: 'a raise that drops the peer routes', file: DS_SCOPE, from: "    routes: withKeptPeerRoutes(scopeRoutesFor('read-write'), scope),", to: "    routes: scopeRoutesFor('read-write')," },
-  { rule: 'PR6', control: true, what: 'a comment in loweredScopeOf', file: DS_SCOPE, from: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id))),', to: '    // a control comment\n    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id))),' },
-  { rule: 'PR7', what: 'an Orchestrator invite with the read list alone', file: DS_SCOPE, from: "    flavor === 'orchestrator' ? [...POCKET_LEVEL_ROUTES[level], ...POCKET_ORCHESTRATOR_ROUTES] : POCKET_LEVEL_ROUTES[level];", to: '    POCKET_LEVEL_ROUTES[level];' },
-  { rule: 'PR7', what: 'the draft composing its routes past the one composer', file: SP_INVITES, from: "      routes: scopeRoutesFor('read', flavor),", to: "      routes: flavor === 'orchestrator' ? [...scopeRoutesFor('read'), 'answer', 'hold', 'propose', 'pull'].sort() as never : scopeRoutesFor('read')," },
-  { rule: 'PR7', control: true, what: 'a comment in the draft', file: SP_INVITES, from: "      routes: scopeRoutesFor('read', flavor),", to: "      // a control comment\n      routes: scopeRoutesFor('read', flavor)," },
+  { rule: 'PR6', control: true, what: 'a comment in loweredScopeOf', file: DS_SCOPE, from: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id) || isFilesRoute(id))),', to: '    // a control comment\n    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id) || isFilesRoute(id))),' },
+  { rule: 'PR7', what: 'an Orchestrator invite with the read list alone', file: DS_SCOPE, from: "      ? [...POCKET_LEVEL_ROUTES[level], ...POCKET_ORCHESTRATOR_ROUTES]\n", to: '      ? POCKET_LEVEL_ROUTES[level]\n' },
+  { rule: 'PR7', what: 'the draft composing its routes past the one composer', file: SP_INVITES, from: "      routes: scopeRoutesFor('read', flavor, files),", to: "      routes: flavor === 'orchestrator' ? [...scopeRoutesFor('read'), 'answer', 'hold', 'propose', 'pull'].sort() as never : scopeRoutesFor('read', undefined, files)," },
+  { rule: 'PR7', control: true, what: 'a comment in the draft', file: SP_INVITES, from: "      routes: scopeRoutesFor('read', flavor, files),", to: "      // a control comment\n      routes: scopeRoutesFor('read', flavor, files)," },
   { rule: 'PR8', what: 'a hold of 16 s', file: PR_LIMITS, from: 'export const PEER_HOLD_MS = 12_000;', to: 'export const PEER_HOLD_MS = 16_000;' },
   { rule: 'PR8', what: 'a hold that never ends on closing', file: PR_PEER_SERVER, from: '      if (closing()) {\n        resolve(null);\n        return;\n      }\n', to: '' },
   { rule: 'PR8', control: true, what: 'a comment above the hold', file: PR_LIMITS, from: 'export const PEER_HOLD_MS = 12_000;', to: '// a control comment\nexport const PEER_HOLD_MS = 12_000;' },
   { rule: 'PR9', what: 'the door importing the keys module', file: PR_PEER_SERVER, from: "import { PEER_HOLD_MS } from './door/limits';", to: "import { PEER_HOLD_MS } from './door/limits';\nimport { releaseFor } from '../sharing/keys';\nvoid releaseFor;" },
   { rule: 'PR9', what: 'the port typed with a key', file: PR_PEER_SERVER, from: '  hold(device: PocketPhoneFields, query: URLSearchParams, closing: () => boolean): Promise<unknown | null>;', to: '  hold(device: PocketPhoneFields, query: URLSearchParams, closing: () => boolean): Promise<{ keys: { values: Record<string, string> } } | null>;' },
-  { rule: 'PR9', control: true, what: 'a comment in the port', file: PR_PEER_SERVER, from: '  deviceRemoved(deviceId: string): void;\n}', to: '  // a control comment\n  deviceRemoved(deviceId: string): void;\n}' },
+  { rule: 'PR9', control: true, what: 'a comment in the port', file: PR_PEER_SERVER, from: '  answer(device: PocketPhoneFields, body: Buffer): Promise<unknown | null>;\n  deviceRemoved(deviceId: string): void;\n}', to: '  answer(device: PocketPhoneFields, body: Buffer): Promise<unknown | null>;\n  // a control comment\n  deviceRemoved(deviceId: string): void;\n}' },
   { rule: 'PR10', what: 'the forward binding on the way back', file: AR_IPC, from: 'binding: pairingBindingOf(identity.exchangePrivate, row.exchangeKey, row.exchangeKey, identity.exchangePublic)', to: 'binding: pairingBindingOf(identity.exchangePrivate, row.exchangeKey, identity.exchangePublic, row.exchangeKey)' },
   { rule: 'PR10', what: 'a second reader of the door’s signing key', file: AR_IPC, from: '  doorExchangeKey(): string | null {', to: '  doorSignKeyForTests(): unknown {\n    return this.identity?.signPrivate ?? null;\n  }\n\n  doorExchangeKey(): string | null {' },
   { rule: 'PR10', control: true, what: 'a comment in signWayback', file: AR_IPC, from: '        // THE REVERSE BINDING: the device\'s exchange key first in the salt.\n', to: '        // a control comment\n        // THE REVERSE BINDING: the device\'s exchange key first in the salt.\n' },
@@ -26445,9 +26527,9 @@ const P3801_SELF_TESTS = [
   // EA6, the status (D12)
   { rule: 'EA6', what: "shells set for a '*' row", file: AR_IPC, from: '  if (agent === POCKET_EVERY_AGENT) return { ...row, everyAgent: true };', to: '  if (agent === POCKET_EVERY_AGENT) return { ...row, everyAgent: true, shells: true };' },
   { rule: 'EA6', what: 'shells set for an Orchestrator row', file: AR_IPC, from: "macs.push({ ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id) });", to: "macs.push({ ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id), everyAgent: true, shells: true });" },
-  { rule: 'EA6', what: 'everyAgent set for every Sessions Mac', file: AR_IPC, from: 'macs.push(withAgentReach(mac, scope.agent));', to: 'macs.push({ ...withAgentReach(mac, scope.agent), everyAgent: true });' },
+  { rule: 'EA6', what: 'everyAgent set for every Sessions Mac', file: AR_IPC, from: 'macs.push(withFilesMark(withAgentReach(mac, scope.agent), scope.routes));', to: 'macs.push({ ...withFilesMark(withAgentReach(mac, scope.agent), scope.routes), everyAgent: true });' },
   { rule: 'EA6', what: 'shells set with no everyAgent beside it', file: AR_IPC, from: '  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return { ...row, everyAgent: true, shells: true };', to: '  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return { ...row, shells: true };' },
-  { rule: 'EA6', control: true, what: 'a comment beside the Mac’s status', file: AR_IPC, from: 'macs.push(withAgentReach(mac, scope.agent));', to: '// a control comment\n        macs.push(withAgentReach(mac, scope.agent));' },
+  { rule: 'EA6', control: true, what: 'a comment beside the Mac’s status', file: AR_IPC, from: 'macs.push(withFilesMark(withAgentReach(mac, scope.agent), scope.routes));', to: '// a control comment\n        macs.push(withFilesMark(withAgentReach(mac, scope.agent), scope.routes));' },
   // SL1, the subtraction's direction (D5)
   { rule: 'SL1', what: 'shellsTakenFrom used for the reverse direction', file: AR_PAIRING, from: '      p.scope?.agent === POCKET_EVERY_AGENT &&\n      before.phones.some((b) => b.id === p.id && b.scope?.agent === POCKET_EVERY_AGENT_AND_SHELL)', to: '      p.scope?.agent === POCKET_EVERY_AGENT_AND_SHELL &&\n      before.phones.some((b) => b.id === p.id && b.scope?.agent === POCKET_EVERY_AGENT)' },
   { rule: 'SL1', what: "shape (c) accepting '*' to '*+shell'", file: AR_PAIRING, from: 'devicesWithScope(before.phones, narrowId, shellsTakenFrom)', to: "devicesWithScope(before.phones, narrowId, (sc) => ({ ...sc, agent: after.phones.find((p) => p.id === narrowId)?.scope?.agent ?? sc.agent }))" },
@@ -26459,7 +26541,7 @@ const P3801_SELF_TESTS = [
   { rule: 'SL2', control: true, what: 'a comment above the every-agent words', file: AR_PAIRING, from: "  return agent === POCKET_EVERY_AGENT ? 'agent' : 'Claude Code';", to: "  // a control comment\n  return agent === POCKET_EVERY_AGENT ? 'agent' : 'Claude Code';" },
   // SL3, the words in one place (D3, D15)
   { rule: 'SL3', what: 'agentWordsOf answering agent for the new literal', file: AR_PAIRING, from: "  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return 'agent and shell';", to: "  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return 'agent';" },
-  { rule: 'SL3', what: 'the share line spelling its own words', file: AR_PAIRING, from: '`read ${whose}${agentWordsOf(invite.agent)} sessions of', to: "`read ${whose}${invite.agent === POCKET_EVERY_AGENT_AND_SHELL ? 'agent and shell' : agentWordsOf(invite.agent)} sessions of" },
+  { rule: 'SL3', what: 'the share line spelling its own words', file: AR_PAIRING, from: '`read ${whose}${agentWordsOf(invite.agent)} sessions${', to: "`read ${whose}${invite.agent === POCKET_EVERY_AGENT_AND_SHELL ? 'agent and shell' : agentWordsOf(invite.agent)} sessions${" },
   { rule: 'SL3', control: true, what: 'a comment above the third literal’s words', file: AR_PAIRING, from: "  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return 'agent and shell';", to: "  // a control comment\n  if (agent === POCKET_EVERY_AGENT_AND_SHELL) return 'agent and shell';" }
 ];
 
@@ -27613,7 +27695,8 @@ const P381_SELF_TESTS = [
   { rule: 'JS13', control: true, what: 'a log line naming the verb and the outcome word alone', file: JS_PHONE_SHARES, from: '  const base = deps.facts;', to: "  const base = deps.facts;\n  const relayLog = { info: (..._a: unknown[]) => undefined };\n  relayLog.info('relayed', 'say', 'done');" },
   // JS14, the window's last line (the fix round)
   { rule: 'JS14', what: 'his phone free to take the last line', file: JS_CLIENT, from: '    return this.flying <= SHARE_LINES_MAX - 2;', to: '    return true;' },
-  { rule: 'JS14', what: 'his phone’s read never cut for the window', file: JS_CLIENT, from: 'null, Math.min(SHARE_REQUEST_MS, left), true);', to: 'null, Math.min(SHARE_REQUEST_MS, left), false);' },
+  // RE-ANCHORED BY PHASE 382 (build/p382/SPEC.md §8.2): filesRead ends on the same exchange, so phoneRead's own room ask names it.
+  { rule: 'JS14', what: 'his phone’s read never cut for the window', file: JS_CLIENT, from: '      if (!lines.roomForPhone()) {\n        await lines.roomChanged(Math.min(left, SHARE_PHONE_ROOM_SLICE_MS));\n        continue;\n      }\n      const answer = await exchange(this.agent, this.dial, \'GET\', target, { ...this.signed(\'GET\', target, Buffer.alloc(0)) }, null, Math.min(SHARE_REQUEST_MS, left), true);', to: '      if (!lines.roomForPhone()) {\n        await lines.roomChanged(Math.min(left, SHARE_PHONE_ROOM_SLICE_MS));\n        continue;\n      }\n      const answer = await exchange(this.agent, this.dial, \'GET\', target, { ...this.signed(\'GET\', target, Buffer.alloc(0)) }, null, Math.min(SHARE_REQUEST_MS, left), false);' },
   { rule: 'JS14', what: 'the page relayed on the window’s read path', file: JS_PHONE_SHARES, from: 't.client.session(t.ownerId, relay)', to: 't.client.session(t.ownerId)' },
   { rule: 'JS14', control: true, what: 'a comment in roomForPhone', file: JS_CLIENT, from: '    return this.flying <= SHARE_LINES_MAX - 2;', to: '    // a control comment\n    return this.flying <= SHARE_LINES_MAX - 2;' },
   // DS6, moved: the shared object made once beside the phone's
@@ -27692,6 +27775,1683 @@ async function p381Rules() {
     }
   }
   for (const id of JS_RULE_IDS) if (checks.get(id) === 0 && failures.get(id).length === 0) fail(id, 'the rule checked nothing, so it proves nothing (build/p381/SPEC.md §8.2)');
+}
+
+// ---------------------------------------------------------------------------
+// PHASE 382 — a Sessions share can show the project's files and git history,
+// read only, on the joining Mac (build/p382/SPEC.md §8.2, D1 to D29). FD1 to
+// FD16, each read with the TypeScript parser, comments blanked, and each with
+// its own self-test (`p382SelfTest`), a plant per clause red on its rule
+// beside a control that stays green. Moved on purpose, each named in its own
+// place: PR1 (nine rows), PR7 (the draft's third argument), SP2 (twenty-two
+// widenings), and the plants of PR1, PR2, PR6, PR7, PR9, EA6 and SL3 that sat
+// on lines §4 rewrote.
+// ---------------------------------------------------------------------------
+
+const FD_RULE_IDS = ['FD1', 'FD2', 'FD3', 'FD4', 'FD5', 'FD6', 'FD7', 'FD8', 'FD9', 'FD10', 'FD11', 'FD12', 'FD13', 'FD14', 'FD15', 'FD16', 'FD17'];
+const FD_OWNER = "Phase 382 builder main's";
+/** D1: the five files rows, exactly, after the four, in the table's order. */
+const FD_FILES_ROWS = Object.freeze([
+  ['tree', 'GET', '/v1/tree'],
+  ['file', 'GET', '/v1/file'],
+  ['changes', 'GET', '/v1/changes'],
+  ['log', 'GET', '/v1/log'],
+  ['commit', 'GET', '/v1/commit']
+]);
+const FD_FILES_IDS = Object.freeze(FD_FILES_ROWS.map(([id]) => id));
+/** D2: the five as a stored copy holds them, sorted. */
+const FD_FILES_SORTED = Object.freeze([...FD_FILES_IDS].sort());
+const FD_SHARING = join(ROOT, 'src', 'main', 'sharing');
+const FD_FILES_DOOR = join(FD_SHARING, 'files-door.ts');
+const FD_FILES_GIT = join(FD_SHARING, 'files-git.ts');
+const FD_FILES = join(FD_SHARING, 'files.ts');
+const FD_DISK = join(FD_SHARING, 'disk.ts');
+const FD_CLIENT = join(FD_SHARING, 'client.ts');
+const FD_SESSIONS = join(FD_SHARING, 'sessions.ts');
+const FD_SHARING_IPC = join(FD_SHARING, 'ipc.ts');
+const FD_MACHINES_IPC = join(ROOT, 'src', 'main', 'machines', 'ipc.ts');
+const FD_GIT_EXEC = join(ROOT, 'src', 'main', 'git', 'exec.ts');
+const FD_SHARED_FILES = join(ROOT, 'src', 'shared', 'ipc', 'shared-files.ts');
+/** THE THIRD ROUND: the door's side of the files line. */
+const FD_LIMITS = join(ROOT, 'src', 'main', 'pocket', 'door', 'limits.ts');
+const FD_LISTENER = join(ROOT, 'src', 'main', 'pocket', 'door', 'listener.ts');
+const FD_WIRE = join(ROOT, 'src', 'main', 'pocket', 'door', 'wire.ts');
+/** The files of the files domain FD8, FD9, FD13, FD15 and FD16 read. */
+const FD_DOMAIN_FILES = Object.freeze([FD_FILES_DOOR, FD_FILES_GIT, FD_FILES]);
+
+/** A file a Phase 382 rule needs, or null with the rule failed by name and its owner. */
+function fdFile(path, id) {
+  if (existsSync(path)) return path;
+  fail(id, `${rel(path)} does not exist, so this rule read nothing. It is ${FD_OWNER} (build/p382/SPEC.md §12.1). A gate that passed here would go green on the day another person's Mac reads this disk by a path nobody read.`);
+  return null;
+}
+
+/** A module loaded in memory for a Phase 382 rule, or null with the rule failed by name. */
+function fdLoad(path, id, stubs = AR_STUBS) {
+  try {
+    return zLoad(path, stubs);
+  } catch (err) {
+    fail(id, `${rel(path)} could not be loaded in memory to be driven: ${err instanceof Error ? err.message : String(err)}`);
+    return null;
+  }
+}
+
+/** A Sessions scope made with the box (D2): its level's list and the five, sorted, every agent and the shells by default. */
+function fdScope(level, overrides = {}) {
+  const list = level === 'read' ? DS_LEVELS.read : DS_LEVELS['read-write'];
+  return spScope(level, { agent: '*+shell', routes: [...list, ...FD_FILES_SORTED].sort(), ...overrides });
+}
+
+/**
+ * D5, re-derived here: the four ∩ stored, then the five, in the peer table's
+ * order, and the five only when ALL five are stored (a scope holding some never
+ * parses, and is never served one either: narrower than D5's five ∩ stored,
+ * never wider); none for a phone.
+ */
+function fdReachOf(scope) {
+  if (scope === undefined) return [];
+  const all = FD_FILES_IDS.every((r) => scope.routes.includes(r));
+  return [...PR_PEER_IDS.filter((r) => scope.routes.includes(r)), ...(all ? FD_FILES_IDS : [])];
+}
+
+/** A log call: `<x>.info|warn|error|debug|log|trace(` on anything but a built-in namespace. */
+function fdLogCalls(file) {
+  return callsOf(file).filter((c) => ts.isPropertyAccessExpression(c.expression) && ['info', 'warn', 'error', 'debug', 'log', 'trace'].includes(c.expression.name.text) && !/^(?:Math|JSON|Object|Promise|Number|String|Array|Reflect)$/.test(c.expression.expression.getText()));
+}
+
+// ---- FD1, the five rows, a table of their own -------------------------------------------
+
+function fd1TableRule() {
+  const id = 'FD1';
+  const table = fdFile(NS_TABLE, id);
+  if (table === null) return;
+  const mod = fdLoad(table, id);
+  if (mod === null) return;
+  checked(id, 3);
+  const rows = Array.isArray(mod.POCKET_PEER_ROUTES) ? mod.POCKET_PEER_ROUTES.map((r) => [r?.id, r?.method, r?.path]) : null;
+  if (rows === null || !Object.isFrozen(mod.POCKET_PEER_ROUTES) || J(rows.slice(0, 4)) !== J(PR_PEER_ROWS) || J(rows.slice(4)) !== J(FD_FILES_ROWS)) fail(id, `${rel(table)}: POCKET_PEER_ROUTES holds ${J(rows)}; the four rows do not move and the five files rows follow them exactly, ${J(FD_FILES_ROWS)}, a GET each, frozen (D1)`);
+  if (J(mod.POCKET_FILES_ROUTE_IDS) !== J(FD_FILES_IDS)) fail(id, `${rel(table)}: POCKET_FILES_ROUTE_IDS is ${J(mod.POCKET_FILES_ROUTE_IDS)}; it is exactly ${J(FD_FILES_IDS)}, a list of their own (D1)`);
+  if (J(mod.POCKET_PEER_ROUTE_IDS) !== J(PR_PEER_IDS)) fail(id, `${rel(table)}: POCKET_PEER_ROUTE_IDS is ${J(mod.POCKET_PEER_ROUTE_IDS)}; it STAYS the Orchestrator's four, because a files id among them would make every Sessions Mac with the box an Orchestrator to every reader that asks the four (D1; research 150 O18)`);
+  // The door's one question, DRIVEN: the nine are peer requests, no phone route is.
+  const wire = existsSync(AR_WIRE) ? fdLoad(AR_WIRE, id) : null;
+  checked(id);
+  if (wire === null || typeof wire.isDoorPeerRequest !== 'function') fail(id, `${rel(AR_WIRE)} exports no isDoorPeerRequest to drive (D1, §4.1)`);
+  else {
+    for (const route of [...PR_PEER_IDS, ...FD_FILES_IDS]) {
+      checked(id);
+      if (wire.isDoorPeerRequest({ route, method: 'GET', target: `/v1/${route}`, headers: {}, body: new Uint8Array(0), channel: 'x' }) !== true) fail(id, `isDoorPeerRequest answers false for ${route}; the host's one dispatch hands each of the nine to the peer handler (D1, D6)`);
+    }
+    for (const route of DS_ROUTE_IDS) {
+      checked(id);
+      if (wire.isDoorPeerRequest({ route, method: 'GET', target: `/v1/${route}`, headers: {}, body: new Uint8Array(0), channel: 'x' }) !== false) fail(id, `isDoorPeerRequest answers true for the phone route ${route}; a phone's request reaches the phone's handler unchanged (D1)`);
+    }
+  }
+  // No files id is a phone route, anywhere a phone's routes are kept.
+  const phoneIds = Array.isArray(mod.POCKET_ROUTES) ? mod.POCKET_ROUTES.map((r) => r.id) : null;
+  checked(id);
+  if (phoneIds === null || phoneIds.some((r) => FD_FILES_IDS.includes(r))) fail(id, `${rel(table)}: POCKET_ROUTES ${phoneIds === null ? 'could not be read' : `holds ${J(phoneIds.filter((r) => FD_FILES_IDS.includes(r)))}`}; no files id is a row of the phone's table, so no phone route, byte or pin moves (D1; §0.1 item 8)`);
+  const contract = existsSync(AR_CONTRACT) ? fdLoad(AR_CONTRACT, id) : null;
+  checked(id);
+  if (contract === null || !Array.isArray(contract.POCKET_ROUTE_IDS) || contract.POCKET_ROUTE_IDS.some((r) => FD_FILES_IDS.includes(r))) fail(id, `${rel(AR_CONTRACT)}: POCKET_ROUTE_IDS ${contract === null ? 'could not be read' : 'names a files route'}; the five are never the contract's route ids, so no phone's wire or frozen set moves (D1)`);
+  const ledger = existsSync(AR_LEDGER) ? fdLoad(AR_LEDGER, id) : null;
+  checked(id);
+  const ledgerIds = Array.isArray(ledger?.POCKET_ROUTE_LEDGER) ? ledger.POCKET_ROUTE_LEDGER.map((r) => r.id) : null;
+  if (ledgerIds === null || ledgerIds.some((r) => FD_FILES_IDS.includes(r)) || (Array.isArray(ledger?.POCKET_LEDGER_IDS) && ledger.POCKET_LEDGER_IDS.some((r) => FD_FILES_IDS.includes(r)))) fail(id, `${rel(AR_LEDGER)}: the route ledger ${ledgerIds === null ? 'could not be read' : 'holds a files route'}; the ledger is the phone's routes alone (D1)`);
+  const allowed = existsSync(AR_ALLOWED) ? fdLoad(AR_ALLOWED, id) : null;
+  checked(id);
+  if (allowed === null || typeof allowed.allowedRoutesOf !== 'function') fail(id, `${rel(AR_ALLOWED)} exports no allowedRoutesOf to drive (D1)`);
+  else {
+    for (const fid of FD_FILES_IDS) {
+      checked(id);
+      if (allowed.allowedRoutesOf([...DS_ELEVEN, fid]) !== null) fail(id, `allowedRoutesOf accepts a stored allowed set holding ${fid}; a files route is never an allowed route, so no Allow serves it to a phone (D1)`);
+    }
+  }
+  // The scope's own copy of the five, and the served set a files device is handed.
+  const scope = existsSync(DS_SCOPE) ? fdLoad(DS_SCOPE, id) : null;
+  checked(id, 2);
+  if (scope === null || J(scope.POCKET_FILES_ROUTES) !== J(FD_FILES_SORTED) || !Object.isFrozen(scope.POCKET_FILES_ROUTES)) fail(id, `${rel(DS_SCOPE)}: POCKET_FILES_ROUTES is ${J(scope?.POCKET_FILES_ROUTES)}; it is the five, sorted as a stored copy holds them, frozen (D2)`);
+  else if (typeof scope.servedForDevice === 'function') {
+    const door = Object.freeze(['pair', 'blocked', 'session', 'turns', 'sessions', 'screen', 'scrollback', 'choose', 'say', 'keys', 'paste', 'end']);
+    for (const level of ['read', 'read-write']) {
+      checked(id);
+      const withFiles = scope.servedForDevice(door, fdScope(level));
+      const without = scope.servedForDevice(door, spScope(level, { agent: '*+shell' }));
+      if (J(withFiles) !== J(without) || withFiles.some((r) => FD_FILES_IDS.includes(r))) fail(id, `servedForDevice answers a files device at ${level} ${J(withFiles)} where the same device without the box is answered ${J(without)}; its phone reads are exactly as before and never a files route (D2)`);
+    }
+  }
+  // The lines: a files invite and a files device are drawn, and no line spells a files path or lists a files id.
+  const pairing = existsSync(AR_PAIRING) ? dsLoad(AR_PAIRING, id) : null;
+  if (pairing !== null && typeof pairing.describePocketDoor === 'function') {
+    try {
+      const fields = { ...JSON.parse(J(DS_FIELDS)), invites: [spInvite({ agent: '*+shell', routes: [...DS_LEVELS.read, ...FD_FILES_SORTED].sort() })] };
+      fields.phones = [fields.phones[0], { ...fields.phones[1], pushToken: '', pushEnvironment: '', scope: fdScope('read') }];
+      const lines = pairing.describePocketDoor(fields).lines;
+      checked(id, 2);
+      const spelled = lines.filter((l) => FD_FILES_ROWS.some(([, , path]) => l.includes(path)));
+      if (spelled.length > 0) fail(id, `describePocketDoor spells a files route's path in ${J(spelled.map((l) => l.slice(0, 80)))}; the confirm lines name the phone's routes alone, and a share with files says it in words (D1, D4)`);
+      const served = lines.find((l) => l.startsWith('Answers these and nothing else:'));
+      const listed = served === undefined ? [] : served.slice('Answers these and nothing else:'.length).split(',').map((w) => w.trim());
+      if (served === undefined || listed.some((w) => FD_FILES_IDS.includes(w))) fail(id, `describePocketDoor's served line ${served === undefined ? 'is missing' : `lists ${J(listed.filter((w) => FD_FILES_IDS.includes(w)))}`}; it lists the routes a person allowed of the phone's table and never a files route (D1)`);
+    } catch (err) {
+      fail(id, `describePocketDoor threw over a files invite and device: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+}
+
+// ---- FD2, what a device reaches -----------------------------------------------------------
+
+function fd2ReachRule() {
+  const id = 'FD2';
+  const scopeFile = fdFile(DS_SCOPE, id);
+  if (scopeFile === null) return;
+  const mod = fdLoad(scopeFile, id);
+  if (mod === null) return;
+  checked(id);
+  if (typeof mod.peerRoutesForDevice !== 'function' || typeof mod.holdsAnyOrchestratorRoute !== 'function' || typeof mod.holdsOrchestratorRoutes !== 'function' || typeof mod.isOrchestratorScope !== 'function') {
+    fail(id, `${rel(scopeFile)} exports no peerRoutesForDevice, holdsAnyOrchestratorRoute, holdsOrchestratorRoutes or isOrchestratorScope to drive (D5)`);
+    return;
+  }
+  try {
+    const read = [...DS_LEVELS.read];
+    const scopes = [
+      ['a phone', undefined],
+      ['a Sessions scope at Read', spScope('read', { agent: '*+shell' })],
+      ['a Sessions scope at Read and write', spScope('read-write', { agent: '*+shell' })],
+      ['a files scope at Read', fdScope('read')],
+      ['a files scope at Read and write', fdScope('read-write')],
+      ['an Orchestrator scope', prScope('read')],
+      ['a scope storing tree alone', spScope('read', { routes: [...read, 'tree'].sort() })],
+      ['a scope storing hold, tree and a made-up id', spScope('read', { routes: [...read, 'hold', 'tree', 'zzzz'].sort() })]
+    ];
+    for (const [what, s] of scopes) {
+      checked(id);
+      const got = mod.peerRoutesForDevice(s);
+      if (J(got) !== J(fdReachOf(s))) fail(id, `peerRoutesForDevice over ${what} answers ${J(got)}; it answers the four ∩ the stored routes, then the five when all five are stored, in the peer table's order, ${J(fdReachOf(s))}, and none for a phone (D5)`);
+      if (!Object.isFrozen(got)) fail(id, `peerRoutesForDevice over ${what} answers an array that is not frozen (D5)`);
+    }
+    checked(id, 3);
+    if (mod.holdsAnyOrchestratorRoute(FD_FILES_SORTED) !== false || mod.holdsAnyOrchestratorRoute([...read, ...FD_FILES_SORTED]) !== false) fail(id, 'holdsAnyOrchestratorRoute answers true for the five files routes; it reads the Orchestrator’s four alone, so a files share is never read as an Orchestrator share (D2, §8.2 FD2)');
+    if (mod.holdsOrchestratorRoutes([...read, ...FD_FILES_SORTED].sort()) !== false) fail(id, 'holdsOrchestratorRoutes answers true for a files copy; it reads the four alone (D2)');
+    if (mod.isOrchestratorScope(fdScope('read')) !== false) fail(id, 'isOrchestratorScope answers true for a files scope; a files share is a Sessions share (D2)');
+  } catch (err) {
+    fail(id, `the device scope threw when driven: ${err instanceof Error ? err.message : String(err)}`);
+  }
+  const anyFn = oneFunction(scopeFile, 'holdsAnyOrchestratorRoute');
+  checked(id);
+  if (anyFn !== null && descendantsOf(anyFn).some((n) => ts.isIdentifier(n) && /^(?:POCKET_FILES_ROUTES|POCKET_FILES_ROUTE_IDS|isFilesRoute|holdsFilesRoutes|holdsAnyFilesRoute)$/.test(n.text))) fail(id, `${where(scopeFile, anyFn)}: holdsAnyOrchestratorRoute names the files routes; it reads the four alone (§8.2 FD2)`);
+}
+
+// ---- FD3, the posted set, one composer ------------------------------------------------------
+
+function fd3PostedRule() {
+  const id = 'FD3';
+  const scopeFile = fdFile(DS_SCOPE, id);
+  const ipc = fdFile(AR_IPC, id);
+  if (scopeFile === null || ipc === null) return;
+  const declared = [];
+  for (const file of sourcesUnder(join(ROOT, 'src', 'main'))) {
+    if (!/postedPeerRoutesOf/.test(sourceOf(file))) continue;
+    for (const fn of functionsNamed(file, 'postedPeerRoutesOf')) declared.push(where(file, fn));
+  }
+  checked(id);
+  if (declared.length !== 1 || !declared[0].startsWith(`${rel(scopeFile)}:`)) fail(id, `postedPeerRoutesOf is declared at ${J(declared)}; ONCE, in ${rel(scopeFile)}, the one composer of what the door process may forward (D5)`);
+  // peerRoutes()'s whole body asks it.
+  const method = methodOf(ipc, 'PocketHost', 'peerRoutes');
+  checked(id);
+  const body = method === null ? null : method.body.statements;
+  const only = body !== null && body.length === 1 && ts.isReturnStatement(body[0]) ? squash(codeOfNode(ipc, body[0])) : null;
+  if (only !== 'returnpostedPeerRoutesOf(this.fields(),{peer:this.deps.peer!==undefined,files:this.deps.files!==undefined});') fail(id, `${method === null ? rel(ipc) : where(ipc, method)}: PocketHost.peerRoutes() is ${only === null ? 'not one return' : J(only)}; its whole body is return postedPeerRoutesOf(this.fields(), { peer: this.deps.peer !== undefined, files: this.deps.files !== undefined }), so the posted set has one composer and asks which ports were composed (D5)`);
+  // DRIVEN over the four cases of row P2 and their edges.
+  const mod = fdLoad(scopeFile, id);
+  if (mod === null) return;
+  checked(id);
+  if (typeof mod.postedPeerRoutesOf !== 'function') {
+    fail(id, `${rel(scopeFile)} exports no postedPeerRoutesOf to drive (D5)`);
+    return;
+  }
+  const phone = { id: 'p' };
+  const filesInvite = { routes: [...DS_LEVELS.read, ...FD_FILES_SORTED].sort() };
+  const fourOfFive = { routes: [...DS_LEVELS.read, ...FD_FILES_SORTED.slice(1)].sort() };
+  const orchInvite = { routes: [...DS_LEVELS.read, ...PR_ORCHESTRATOR].sort() };
+  const sessionsInvite = { routes: [...DS_LEVELS.read] };
+  const both = { peer: true, files: true };
+  const cases = [
+    ['nothing shared', { phones: [phone], invites: [] }, both, []],
+    ['a Sessions link without the box', { phones: [phone], invites: [sessionsInvite] }, both, []],
+    ['a Sessions link with the box', { phones: [phone], invites: [filesInvite] }, both, FD_FILES_IDS],
+    ['a Mac joined with the box', { phones: [phone, { scope: fdScope('read') }] }, both, FD_FILES_IDS],
+    ['a link with the box and an Orchestrator Mac', { phones: [phone, { scope: prScope('read') }], invites: [filesInvite] }, both, [...PR_PEER_IDS, ...FD_FILES_IDS]],
+    ['an Orchestrator link with no files port', { phones: [phone], invites: [orchInvite] }, { peer: true, files: false }, PR_PEER_IDS],
+    ['a link with the box and no files port', { phones: [phone], invites: [filesInvite] }, { peer: true, files: false }, []],
+    ['an Orchestrator link and no peer port', { phones: [phone], invites: [orchInvite] }, { peer: false, files: true }, []],
+    ['a hand-made copy holding four of the five', { phones: [phone], invites: [fourOfFive] }, both, []]
+  ];
+  try {
+    for (const [what, fields, ports, want] of cases) {
+      checked(id);
+      const got = mod.postedPeerRoutesOf(fields, ports);
+      if (J(got) !== J(want)) fail(id, `postedPeerRoutesOf for ${what} answers ${J(got)}; it posts ${J(want)}: the four while an Orchestrator device or invite exists and a peer port was composed, the five while a device or invite holds all five and a files port was composed, in the table's order (D5, row P2)`);
+    }
+  } catch (err) {
+    fail(id, `postedPeerRoutesOf threw when driven: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+// ---- FD4, the readers, the raise and the lowering ---------------------------------------------
+
+function fd4ReadersRule() {
+  const id = 'FD4';
+  const scopeFile = fdFile(DS_SCOPE, id);
+  const pairingFile = fdFile(AR_PAIRING, id);
+  if (scopeFile === null || pairingFile === null) return;
+  const s = fdLoad(scopeFile, id);
+  const p = dsLoad(pairingFile, id);
+  if (s === null || p === null) return;
+  checked(id);
+  if (typeof s.pocketDeviceScopeOf !== 'function' || typeof s.raisedScopeOf !== 'function' || typeof s.loweredScopeOf !== 'function' || typeof p.pocketInviteOf !== 'function' || typeof p.isPocketSubtraction !== 'function') {
+    fail(id, `${rel(scopeFile)} or ${rel(pairingFile)} exports no pocketDeviceScopeOf, raisedScopeOf, loweredScopeOf, pocketInviteOf or isPocketSubtraction to drive (D2)`);
+    return;
+  }
+  const read = [...DS_LEVELS.read];
+  const missingOne = FD_FILES_SORTED.map((drop) => [`a copy missing ${drop}`, [...read, ...FD_FILES_SORTED.filter((r) => r !== drop)].sort()]);
+  const refusedCopies = [
+    ...missingOne,
+    ['a copy holding tree alone', [...read, 'tree'].sort()],
+    ['the five beside hold', [...read, ...FD_FILES_SORTED, 'hold'].sort()],
+    ['the five beside the four', [...read, ...FD_FILES_SORTED, ...PR_ORCHESTRATOR].sort()]
+  ];
+  try {
+    // The scope's reader.
+    for (const agent of ['claude', '*', '*+shell']) {
+      for (const level of ['read', 'read-write']) {
+        checked(id);
+        const got = s.pocketDeviceScopeOf(fdScope(level, { agent }));
+        const want = level === 'read' ? 11 : 15;
+        if (got === null || got.routes.length !== want || J(got.routes) !== J(fdScope(level, { agent }).routes)) fail(id, `pocketDeviceScopeOf ${got === null ? 'refuses' : `reads ${J(got.routes)} from`} a ${agent} files scope at ${level}; it reads it whole, ${String(want)} routes, inside the 16 (D2)`);
+      }
+    }
+    for (const [what, routes] of refusedCopies) {
+      checked(id);
+      if (s.pocketDeviceScopeOf(spScope('read', { agent: what.includes('four') ? 'claude' : '*+shell', routes })) !== null) fail(id, `pocketDeviceScopeOf reads a scope with ${what}; ANY of the five without all five, or beside any Orchestrator route, is refused whole (D2)`);
+    }
+    // The invite's reader.
+    const kept = { id: typeof p.POCKET_CONFIRM_RECORD_KEY === 'string' ? p.POCKET_CONFIRM_RECORD_KEY : 'gmux.pocket.door', hash: 'a'.repeat(64), algorithm: DS_ALGORITHM, at: 1, lines: ['a line'] };
+    const stored = (overrides) => ({ ...spInvite({ agent: '*+shell' }), beforeShare: kept, ...overrides });
+    checked(id);
+    if (p.pocketInviteOf(stored({ routes: [...read, ...FD_FILES_SORTED].sort() })) === null) fail(id, 'pocketInviteOf refuses an honest stored Sessions invite made with the box; it reads it whole (D2)');
+    for (const [what, routes] of refusedCopies) {
+      checked(id);
+      if (p.pocketInviteOf(stored({ agent: what.includes('four') ? 'claude' : '*+shell', routes })) !== null) fail(id, `pocketInviteOf reads an invite with ${what}; it is refused whole (D2)`);
+    }
+    // The raise and the lowering keep the five; neither adds them.
+    for (const agent of ['claude', '*', '*+shell']) {
+      checked(id, 4);
+      const raised = s.raisedScopeOf(fdScope('read', { agent }));
+      if (J(raised.routes) !== J(fdScope('read-write', { agent }).routes) || raised.agent !== agent) fail(id, `raisedScopeOf a ${agent} files scope stores ${J(raised.routes)}; it keeps the five beside the read-write list, 15, and the agent (D2)`);
+      const lowered = s.loweredScopeOf(fdScope('read-write', { agent }));
+      if (J(lowered.routes) !== J(fdScope('read', { agent }).routes) || lowered.agent !== agent) fail(id, `loweredScopeOf a ${agent} files scope stores ${J(lowered.routes)}; it keeps the five beside the read list, 11, and the agent (D2)`);
+      if (s.raisedScopeOf(spScope('read', { agent })).routes.some((r) => FD_FILES_IDS.includes(r))) fail(id, `raisedScopeOf a ${agent} scope without the five adds them; no press adds files to a scope that lacked them (D3, his ruling 1)`);
+      if (s.loweredScopeOf(spScope('read-write', { agent })).routes.some((r) => FD_FILES_IDS.includes(r))) fail(id, `loweredScopeOf a ${agent} scope without the five adds them; no press adds files to a scope that lacked them (D3, his ruling 1)`);
+    }
+    // A lowering keeping them is still a subtraction; one that also took them is not that lowering.
+    const fields = { ...JSON.parse(J(DS_FIELDS)), invites: [] };
+    const device = { ...fields.phones[1], pushToken: '', pushEnvironment: '' };
+    const before = { ...fields, phones: [fields.phones[0], { ...device, scope: fdScope('read-write') }] };
+    const kept2 = { ...fields, phones: [fields.phones[0], { ...device, scope: s.loweredScopeOf(fdScope('read-write')) }] };
+    const dropped = { ...fields, phones: [fields.phones[0], { ...device, scope: spScope('read', { agent: '*+shell' }) }] };
+    checked(id, 2);
+    if (p.isPocketSubtraction(before, kept2) !== true) fail(id, 'isPocketSubtraction refuses a files Mac lowered to Read with its five kept; a lowering only takes away (D2, row P4)');
+    if (p.isPocketSubtraction(before, dropped) !== false) fail(id, 'isPocketSubtraction admits a lowering that also took the files routes; that is not loweredScopeOf of the scope, so it is not the press his lowering made (D2)');
+  } catch (err) {
+    fail(id, `the readers threw when driven: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+// ---- FD5, written only by a draft made with the box -------------------------------------------
+
+function fd5WriterRule() {
+  const id = 'FD5';
+  const invites = fdFile(SP_INVITES, id);
+  const ipc = fdFile(AR_IPC, id);
+  const scopeFile = fdFile(DS_SCOPE, id);
+  if (invites === null || ipc === null || scopeFile === null) return;
+  // The draft hands draftNow `files === true && flavor === 'sessions'`, and draftNow composes through its own parameter.
+  const draft = methodOf(invites, 'PocketInvites', 'draft');
+  const nowCalls = draft === null ? [] : descendantsOf(draft).filter((n) => ts.isCallExpression(n) && calleeName(n) === 'draftNow');
+  const fourth = nowCalls.length === 1 && nowCalls[0].arguments.length === 4 ? squash(codeOfNode(invites, nowCalls[0].arguments[3])) : null;
+  const filesName = draft?.parameters?.[3]?.name?.getText() ?? null;
+  const flavorName = draft?.parameters?.[2]?.name?.getText() ?? null;
+  checked(id);
+  const shapes = filesName === null || flavorName === null ? [] : [`${filesName}===true&&${flavorName}==='sessions'`, `${flavorName}==='sessions'&&${filesName}===true`];
+  if (!shapes.includes(fourth ?? '')) fail(id, `${draft === null ? rel(invites) : where(invites, draft)}: PocketInvites.draft hands draftNow ${fourth === null ? 'no fourth argument' : J(fourth)}; it hands exactly ${filesName ?? '<files>'} === true && ${flavorName ?? '<flavor>'} === 'sessions', so a draft writes the five only when its caller sent exactly true for a Sessions share (D3)`);
+  // Every scopeRoutesFor( with a third argument is draftNow's, over its own files parameter.
+  const draftNow = oneFunction(invites, 'draftNow');
+  const nowFiles = draftNow?.parameters?.[3]?.name?.getText() ?? null;
+  for (const file of sourcesUnder(join(ROOT, 'src', 'main'))) {
+    if (!/scopeRoutesFor\(/.test(sourceOf(file))) continue;
+    for (const c of callsOf(file).filter((n) => calleeName(n) === 'scopeRoutesFor')) {
+      if (c.arguments.length < 3) continue;
+      checked(id);
+      const inDraft = file === invites && draftNow !== null && c.getStart() >= draftNow.getStart() && c.getEnd() <= draftNow.getEnd();
+      if (!inDraft || bare(c.arguments[2]).getText() !== nowFiles) fail(id, `${where(file, c)}: scopeRoutesFor( is handed a third argument ${J(c.arguments[2].getText())} outside the draft's own composition; only a draft made with the box composes the five, and no press, raise, lowering or boot pass does (D3, his ruling 1)`);
+    }
+  }
+  // The sorted list itself is named in device-scope.ts alone.
+  for (const file of sourcesUnder(join(ROOT, 'src'))) {
+    if (file === scopeFile || !/\bPOCKET_FILES_ROUTES\b/.test(sourceOf(file))) continue;
+    for (const n of nodesOf(file)) {
+      if (!ts.isIdentifier(n) || n.text !== 'POCKET_FILES_ROUTES') continue;
+      checked(id);
+      fail(id, `${where(file, n)}: names POCKET_FILES_ROUTES; the five are composed into a copy by scopeRoutesFor alone, in ${rel(scopeFile)}, and read elsewhere only through holdsFilesRoutes (D3)`);
+    }
+  }
+  // proposeShare passes files only under === true, never for an Orchestrator share.
+  const propose = methodOf(ipc, 'PocketHost', 'proposeShare');
+  checked(id);
+  if (propose === null) fail(id, `${rel(ipc)} declares no PocketHost.proposeShare (D3)`);
+  else {
+    const filesParam = propose.parameters[2]?.name?.getText() ?? null;
+    const flavorParam = propose.parameters[1]?.name?.getText() ?? null;
+    const drafts = descendantsOf(propose).filter((n) => ts.isCallExpression(n) && calleeName(n) === 'draft' && /invites$/.test(squash(n.expression.expression?.getText() ?? '')));
+    const withFour = drafts.filter((c) => c.arguments.length >= 4);
+    checked(id);
+    if (withFour.length !== 1) fail(id, `${where(ipc, propose)}: proposeShare calls this.invites.draft( with a files argument ${String(withFour.length)} time(s); once, under the one test (D3)`);
+    for (const c of withFour) {
+      checked(id);
+      const arg = bare(c.arguments[3]);
+      const flav = bare(c.arguments[2]);
+      if (arg.kind !== ts.SyntaxKind.TrueKeyword || !ts.isStringLiteralLike(flav) || flav.text !== 'sessions') fail(id, `${where(ipc, c)}: the draft with files is handed ${J(c.arguments.slice(2).map((a) => a.getText()))}; it is handed 'sessions' and the literal true (D3)`);
+      // Under a test naming a const whose initializer is <files> === true && <flavor> !== 'orchestrator'.
+      let guard = null;
+      for (let n = c.parent; n !== undefined && n !== propose; n = n.parent) {
+        if (ts.isConditionalExpression(n) && (n.whenTrue === c || descendantsOf(n.whenTrue).includes(c))) {
+          guard = bare(n.condition);
+          break;
+        }
+        if (ts.isIfStatement(n) && descendantsOf(n.thenStatement).includes(c)) {
+          guard = bare(n.expression);
+          break;
+        }
+      }
+      const guardText = guard === null ? '' : squash(guard.getText());
+      const decl = guard !== null && ts.isIdentifier(guard) ? descendantsOf(propose).find((d) => ts.isVariableDeclaration(d) && ts.isIdentifier(d.name) && d.name.text === guard.text) : undefined;
+      const test = decl?.initializer !== undefined ? squash(codeOfNode(ipc, decl.initializer)) : guardText;
+      const ok = filesParam !== null && flavorParam !== null && [`${filesParam}===true&&${flavorParam}!=='orchestrator'`, `${flavorParam}!=='orchestrator'&&${filesParam}===true`].includes(test);
+      checked(id);
+      if (!ok) fail(id, `${where(ipc, c)}: the draft with files is chosen under ${J(test || 'nothing')}; it is chosen under ${filesParam ?? '<files>'} === true && ${flavorParam ?? '<flavor>'} !== 'orchestrator' and nothing looser, so a renderer's 'yes' or 1 is the parent's draft (D3, row P7)`);
+    }
+  }
+  // The registrar's handler hands a third argument only under === true.
+  const sharingIpc = fdFile(FD_SHARING_IPC, id);
+  if (sharingIpc !== null) {
+    const calls = callsOf(sharingIpc).filter((c) => calleeName(c) === 'proposeShare');
+    checked(id);
+    if (calls.length === 0) fail(id, `${rel(sharingIpc)} calls proposeShare( nowhere; the handler of sharing:proposeShare is the one way a draft is asked (D3)`);
+    for (const c of calls) {
+      checked(id);
+      if (c.arguments.length < 3) continue;
+      // The handler's own files parameter, its fourth (after the event, the folder and the flavor).
+      let handler = c.parent;
+      while (handler !== undefined && !(ts.isArrowFunction(handler) || ts.isFunctionExpression(handler))) handler = handler.parent;
+      const filesName = handler?.parameters?.[3]?.name?.getText() ?? null;
+      const third = squash(codeOfNode(sharingIpc, c.arguments[2]));
+      let guarded = false;
+      for (let n = c.parent; n !== undefined && n !== handler; n = n.parent) {
+        if (ts.isIfStatement(n) && descendantsOf(n.thenStatement).includes(c) && squash(n.expression.getText()) === `${filesName}===true`) guarded = true;
+      }
+      const ok = filesName !== null && (third === `${filesName}===true` || (third === 'true' && guarded));
+      if (!ok) fail(id, `${where(sharingIpc, c)}: sharing:proposeShare's handler hands proposeShare ${J(third)} as files${guarded ? '' : ' under no if (<files> === true)'}; it hands <its files argument> === true, or true under exactly that test, so only exactly true from the renderer asks for files (D3)`);
+    }
+  }
+  // DRIVEN: the one composer.
+  const mod = fdLoad(scopeFile, id);
+  if (mod === null || typeof mod.scopeRoutesFor !== 'function') return;
+  const sorted = (xs) => [...xs].sort();
+  const cases = [
+    ["('read', 'sessions', true)", ['read', 'sessions', true], sorted([...DS_LEVELS.read, ...FD_FILES_SORTED])],
+    ["('read', undefined, true)", ['read', undefined, true], sorted([...DS_LEVELS.read, ...FD_FILES_SORTED])],
+    ["('read-write', 'sessions', true)", ['read-write', 'sessions', true], sorted([...DS_LEVELS['read-write'], ...FD_FILES_SORTED])],
+    ["('read', 'orchestrator', true)", ['read', 'orchestrator', true], sorted([...DS_LEVELS.read, ...PR_ORCHESTRATOR])],
+    ["('read', 'sessions', 'yes')", ['read', 'sessions', 'yes'], sorted(DS_LEVELS.read)],
+    ["('read', 'sessions', 1)", ['read', 'sessions', 1], sorted(DS_LEVELS.read)],
+    ["('read', 'sessions', false)", ['read', 'sessions', false], sorted(DS_LEVELS.read)],
+    ["('read', 'sessions')", ['read', 'sessions'], sorted(DS_LEVELS.read)]
+  ];
+  for (const [what, args, want] of cases) {
+    checked(id);
+    const got = mod.scopeRoutesFor(...args);
+    if (J(got) !== J(want)) fail(id, `scopeRoutesFor${what} answers ${J(got)}; it answers ${J(want)}: the five for a Sessions copy alone and only for exactly true (D3)`);
+  }
+}
+
+// ---- FD6, the words, one composer -----------------------------------------------------------------
+
+function fd6WordsRule() {
+  const id = 'FD6';
+  const pairing = fdFile(AR_PAIRING, id);
+  if (pairing === null) return;
+  const declared = [];
+  for (const file of [...sourcesUnder(join(ROOT, 'src', 'main')), ...sourcesUnder(join(ROOT, 'src', 'shared'))]) {
+    if (!/filesWordsOf/.test(sourceOf(file))) continue;
+    for (const fn of functionsNamed(file, 'filesWordsOf')) declared.push(where(file, fn));
+  }
+  checked(id);
+  if (declared.length !== 1 || !declared[0].startsWith(`${rel(pairing)}:`)) fail(id, `filesWordsOf is declared at ${J(declared)}; ONCE, in ${rel(pairing)}, the one composer of the words both lines draw (D4)`);
+  const words = oneFunction(pairing, 'filesWordsOf');
+  // Both lines ask it, directly or through one helper of pairing.ts that does.
+  const askers = new Set(['filesWordsOf']);
+  for (const fn of nodesOf(pairing)) {
+    if (ts.isFunctionDeclaration(fn) && fn.name !== undefined && fn !== words && descendantsOf(fn).some((n) => ts.isCallExpression(n) && calleeName(n) === 'filesWordsOf')) askers.add(fn.name.text);
+  }
+  for (const name of ['scopedDeviceLine', 'shareLineOf']) {
+    const fn = oneFunction(pairing, name);
+    checked(id);
+    const asked = fn === null ? [] : descendantsOf(fn).filter((n) => ts.isCallExpression(n) && askers.has(calleeName(n) ?? ''));
+    if (fn === null || asked.length !== 1) fail(id, `${fn === null ? rel(pairing) : where(pairing, fn)}: ${name} asks the files words ${String(asked.length)} time(s); once, through filesWordsOf, so the two hashed lines never say two things of one share (D4)`);
+  }
+  // No file under src/main spells the words outside the composer.
+  for (const file of sourcesUnder(join(ROOT, 'src', 'main'))) {
+    if (!/files and history/.test(sourceOf(file))) continue;
+    for (const { node, text } of codeStringsOf(file)) {
+      if (!text.includes('files and history')) continue;
+      if (words !== null && file === pairing && node.getStart() >= words.getStart() && node.getEnd() <= words.getEnd()) continue;
+      checked(id);
+      fail(id, `${where(file, node)}: spells 'files and history' outside filesWordsOf; the words have one composer (D4)`);
+    }
+  }
+  // DRIVEN: six invites and six devices.
+  const p = dsLoad(pairing, id);
+  if (p === null) return;
+  checked(id);
+  if (typeof p.filesWordsOf !== 'function' || typeof p.shareLineOf !== 'function' || typeof p.describePocketDoor !== 'function' || typeof p.pocketExecutionHash !== 'function') {
+    fail(id, `${rel(pairing)} exports no filesWordsOf, shareLineOf, describePocketDoor or pocketExecutionHash to drive (D4)`);
+    return;
+  }
+  try {
+    checked(id, 3);
+    if (p.filesWordsOf([...DS_LEVELS.read, ...FD_FILES_SORTED]) !== 'files and history') fail(id, `filesWordsOf of a files copy answers ${J(p.filesWordsOf([...DS_LEVELS.read, ...FD_FILES_SORTED]))}; it answers 'files and history' (D4, §5)`);
+    if (p.filesWordsOf([...DS_LEVELS.read]) !== '') fail(id, 'filesWordsOf of a copy without the five answers words; it answers \'\', so a line without them is the parent\'s (D4)');
+    if (p.filesWordsOf([...DS_LEVELS.read, ...FD_FILES_SORTED.slice(1)]) !== '') fail(id, 'filesWordsOf of a copy holding four of the five answers words; all five or none (D4)');
+    const withFiles = (routes) => [...routes, ...FD_FILES_SORTED].sort();
+    for (const agent of ['claude', '*', '*+shell']) {
+      const plain = spInvite({ agent });
+      const boxed = spInvite({ agent, routes: withFiles(plain.routes) });
+      checked(id, 3);
+      if (p.shareLineOf(plain) !== spShareLine(plain)) fail(id, `a ${agent} invite without the box draws ${J(p.shareLineOf(plain))}; byte for byte the parent's, ${J(spShareLine(plain))} (D4, row P5)`);
+      const want = spShareLine(plain).replace(' sessions of ', ' sessions, files and history of ');
+      if (p.shareLineOf(boxed) !== want) fail(id, `a ${agent} invite with the box draws ${J(p.shareLineOf(boxed))}; it is ${J(want)} (D4, §5)`);
+      if (p.pocketExecutionHash({ ...JSON.parse(J(DS_FIELDS)), invites: [boxed] }) === p.pocketExecutionHash({ ...JSON.parse(J(DS_FIELDS)), invites: [plain] })) fail(id, `a ${agent} invite with the box hashes as the same invite without it; its routes are a hashed fact, so the Allow is the consent for the files too (D4)`);
+      for (const level of ['read', 'read-write']) {
+        const fields = JSON.parse(J(DS_FIELDS));
+        const device = { ...fields.phones[1], pushToken: '', pushEnvironment: '' };
+        const scope = spScope(level, { agent });
+        const linesOf = (sc) => p.describePocketDoor({ ...fields, invites: [], phones: [fields.phones[0], { ...device, scope: sc }] }).lines;
+        const without = linesOf(scope);
+        const boxedLines = linesOf({ ...scope, routes: withFiles(scope.routes) });
+        const differ = without.map((l, i) => [l, boxedLines[i]]).filter(([a, b]) => a !== b);
+        checked(id);
+        if (without.length !== boxedLines.length || differ.length !== 1 || differ[0][1] !== `${differ[0][0]}, and read its files and history`) fail(id, `a ${agent} device at ${level} with the five draws ${J(differ.map(([, b]) => b))} against ${J(differ.map(([a]) => a))}; exactly its own line moves, by ", and read its files and history" at its end, and every other line is byte for byte the same (D4, §5)`);
+      }
+    }
+  } catch (err) {
+    fail(id, `the lines threw when driven: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+// ---- FD7, the peer handler's one order for the five --------------------------------------------
+
+function fd7HandlerRule() {
+  const id = 'FD7';
+  const file = fdFile(PR_PEER_SERVER, id);
+  const ipc = fdFile(AR_IPC, id);
+  if (file === null || ipc === null) return undefined;
+  const factory = oneFunction(file, 'createPeerHandler');
+  const handler = factory === null ? null : (() => {
+    for (const ret of ownReturnsOf(factory)) {
+      const e = bare(ret.expression);
+      if (e !== undefined && (ts.isFunctionExpression(e) || ts.isArrowFunction(e))) return e;
+    }
+    return null;
+  })();
+  checked(id);
+  if (handler === null || !ts.isBlock(handler.body)) {
+    fail(id, `${rel(file)}: createPeerHandler returns no function with a body to read (D6)`);
+    return undefined;
+  }
+  const stmts = handler.body.statements;
+  const isFilesRead = (n) => ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === 'read' && /^(?:files|deps\.files)$/.test(squash(n.expression.expression.getText()));
+  const readAt = stmts.findIndex((s) => descendantsOf(s).some(isFilesRead));
+  const reachAt = stmts.findIndex((s, i) => (readAt === -1 || i < readAt) && prRefusalIf(file, s) !== null && /peerRoutesForDevice\(|reaches\(/.test(prRefusalIf(file, s)));
+  const r7At = stmts.findIndex((s, i) => i > readAt && /deps\.stillPaired\(/.test(prRefusalIf(file, s) ?? ''));
+  checked(id, 3);
+  if (readAt === -1) fail(id, `${where(file, handler)}: the handler never hands a files route to the files port's read( (D6)`);
+  else if (reachAt === -1) fail(id, `${where(file, handler)}: the files port is asked before the device's own stored routes are (peerRoutesForDevice); a phone, an Orchestrator Mac and a Mac joined without the box reach none of the five (D5, D6)`);
+  if (readAt !== -1 && r7At === -1) fail(id, `${where(file, handler)}: no refusal 7 follows the files read, so an answer composed while the Mac was removed or lowered leaves anyway (D6)`);
+  if (r7At !== -1 && stmts.slice(r7At).some((s) => descendantsOf(s).some((n) => ts.isAwaitExpression(n)))) fail(id, `${where(file, handler)}: something is awaited after refusal 7's first ask; nothing is, so what leaves is what the device was still allowed when it left (D6)`);
+  // The host drops what the files port queued for a removed device.
+  checked(id);
+  if (!callsOf(ipc).some((c) => calleeName(c) === 'deviceRemoved' && /^this\.deps\.files\??$/.test(squash(c.expression.expression?.getText() ?? '')))) fail(id, `${rel(ipc)}: the host never calls this.deps.files?.deviceRemoved(; a removed Mac's waiting reads are dropped beside the peer port's (D6)`);
+  // DRIVEN over a recording files port.
+  const mod = fdLoad(file, id);
+  if (mod === null || typeof mod.createPeerHandler !== 'function') {
+    if (mod !== null) fail(id, `${rel(file)} exports no createPeerHandler to drive (D6)`);
+    return undefined;
+  }
+  const filesDevice = { id: 'devF', label: 'Mac', signingKey: 's', exchangeKey: 'x', clientKey: 'c', pushToken: '', pushEnvironment: '', scope: fdScope('read') };
+  const sessionsDevice = { ...filesDevice, scope: spScope('read', { agent: '*+shell' }) };
+  const orchestrator = { ...filesDevice, scope: prScope('read') };
+  const phone = { ...filesDevice, scope: undefined };
+  const make = (over = {}) => {
+    const calls = [];
+    let deviceCalls = 0;
+    const peer = Object.fromEntries(['hold', 'pull', 'propose', 'answer'].map((m) => [m, async () => (calls.push(`peer:${m}`), { ok: true })]));
+    const files = {
+      read: async (dev, route, query, closing) => {
+        calls.push(`files:${route}:${dev?.id}:${query instanceof URLSearchParams ? query.toString() : 'NOT-PARAMS'}:${typeof closing}`);
+        if (over.throws === true) throw new Error('the port failed');
+        return 'answer' in over ? over.answer : { status: 'ok' };
+      },
+      deviceRemoved: () => undefined
+    };
+    const deps = {
+      shuttingDown: () => false,
+      peerServed: over.peerServed ?? (() => true),
+      verify: () => ({ ok: true, phoneId: 'devF' }),
+      device: (pid) => {
+        deviceCalls += 1;
+        return 'device' in over ? over.device(pid, deviceCalls) : filesDevice;
+      },
+      stillPaired: over.stillPaired ?? (() => true),
+      peer: { ...peer, deviceRemoved: () => undefined },
+      ...(over.noFiles === true ? {} : { files })
+    };
+    return { handle: mod.createPeerHandler(deps), calls };
+  };
+  const req = (route, target = `/v1/${route}`) => ({ route, method: 'GET', target, headers: {}, body: new Uint8Array(0), channel: 'devF' });
+  const door = { stopping: () => false };
+  const portCalls = (c) => c.filter((x) => x.startsWith('files:') || x.startsWith('peer:'));
+  return (async () => {
+    const cases = [
+      ['a Mac joined with the box, tree', {}, req('tree', '/v1/tree?path=.&depth=1'), 200, (c) => c.length === 1 && c[0] === 'files:tree:devF:path=.&depth=1:function'],
+      ['a Mac joined without the box', { device: () => sessionsDevice }, req('tree'), 404, (c) => portCalls(c).length === 0],
+      ['a phone', { device: () => phone }, req('file'), 404, (c) => portCalls(c).length === 0],
+      ['an Orchestrator Mac', { device: () => orchestrator }, req('log'), 404, (c) => portCalls(c).length === 0],
+      ['a Mac joined with the box asking pull', {}, { ...req('pull'), method: 'GET' }, 404, (c) => portCalls(c).length === 0],
+      ['no files port composed', { noFiles: true }, req('changes'), 404, (c) => portCalls(c).length === 0],
+      ['a port with nothing to answer', { answer: null }, req('commit'), 404, () => true],
+      ['a port that throws', { throws: true }, req('commit'), 404, () => true],
+      ['removed while it read', { stillPaired: () => false }, req('tree'), 404, (c) => c.length === 1],
+      ['lowered to no files while it read', { device: (_p, n) => (n === 1 ? filesDevice : sessionsDevice) }, req('tree'), 404, (c) => c.length === 1],
+      ['posted no more while it read', { peerServed: (() => { let n = 0; return () => (n += 1) === 1; })() }, req('tree'), 404, (c) => c.length === 1]
+    ];
+    try {
+      for (const [what, over, request, status, holds] of cases) {
+        const { handle, calls } = make(over);
+        const got = await handle(request, door);
+        checked(id);
+        if (got?.status !== status) fail(id, `createPeerHandler answers ${what} with ${J(got?.status)}; it answers ${String(status)} (D5, D6, row P1)`);
+        else if (!holds(calls)) fail(id, `createPeerHandler, for ${what}, asked ${J(calls)}; the port is asked once, with the verified device, the route, the request's query and closing(), and never for a device that does not reach the route (D6)`);
+        if (status === 404 && got?.body !== null) fail(id, `createPeerHandler's 404 for ${what} carries a body; every refusal answers no body (D6)`);
+        if (status === 200 && (got?.acted !== undefined || got?.body !== JSON.stringify({ status: 'ok' }))) fail(id, `createPeerHandler answers ${what} with ${J(got)}; a files answer is the port's object as JSON and never marked acted, being a read (D6)`);
+      }
+    } catch (err) {
+      fail(id, `createPeerHandler threw when driven over a files port: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  })();
+}
+
+// ---- FD8, git with nothing to run ----------------------------------------------------------------
+
+/** D9's frozen literals, in order. */
+const FD_GIT_HEAD = Object.freeze(['-c', 'core.fsmonitor=false', '-c', 'log.showSignature=false', '-c', 'core.hooksPath=/dev/null', '-c', 'diff.external=', '-c', 'protocol.allow=never']);
+/** Verbs and arguments the files domain never hands git (D9). */
+const FD_GIT_NEVER = new Set(['diff-files', 'show', 'hash-object', '-p', '--patch', '-u', '--output']);
+/** The verbs that read a revision, each of which carries --end-of-options before it (D9). */
+const FD_REVISION_VERBS = new Set(['cat-file', 'rev-parse', 'merge-base', 'rev-list', 'log', 'diff-tree', 'diff']);
+/** The verbs that would run a diff or text conversion program, each of which carries --no-ext-diff and --no-textconv (D9). */
+const FD_DIFF_VERBS = new Set(['log', 'diff-tree', 'diff']);
+
+/** The files domain's files that exist, each read once. */
+function fdDomainFiles() {
+  return FD_DOMAIN_FILES.filter((f) => existsSync(f));
+}
+
+/** The function-like node that holds `node`, or null. */
+function fdOwnerOf(node) {
+  for (let n = node.parent; n !== undefined; n = n.parent) if (ts.isFunctionLike(n)) return n;
+  return null;
+}
+
+/** A function's name: its declaration's, or the const or property it is assigned to. */
+function fdNameOf(fn) {
+  if (fn === null) return null;
+  if ((ts.isFunctionDeclaration(fn) || ts.isMethodDeclaration(fn)) && fn.name !== undefined) return fn.name.getText();
+  const p = fn.parent;
+  if (p !== undefined && (ts.isVariableDeclaration(p) || ts.isPropertyAssignment(p)) && ts.isIdentifier(p.name)) return p.name.text;
+  return null;
+}
+
+/**
+ * THE READING'S WRAPPERS (D7): in `file`, the functions that hand one of
+ * `targets` a parameter of their own and then prove the folder (`.still()`)
+ * after the call, by name, with the target each wraps. A composer that reaches
+ * git or the disk through one of these is proved after every step.
+ */
+function fdWrappers(file, targets) {
+  const out = new Map();
+  for (const c of callsOf(file)) {
+    const t = calleeName(c);
+    if (t === null || !targets.includes(t)) continue;
+    const fn = fdOwnerOf(c);
+    const name = fdNameOf(fn);
+    if (fn === null || name === null) continue;
+    const params = new Set(fn.parameters.map((p) => p.name.getText()));
+    const handsParam = c.arguments.some((a) => params.has(bare(a).getText()));
+    const proves = descendantsOf(fn).some((n) => ts.isCallExpression(n) && calleeName(n) === 'still' && n.getStart() > c.getStart());
+    if (handsParam && proves) out.set(name, t);
+  }
+  return out;
+}
+
+/**
+ * The argument list a `filesGit(` call hands git, as element lists: each a list
+ * of `{ text, literal, option }`, one list per branch of a conditional, spreads
+ * of a const array of the same function (or file) followed. Null where an
+ * element cannot be read.
+ */
+function fdGitArgLists(file, call) {
+  const arg = call.arguments[1];
+  if (arg === undefined) return [];
+  const fn = (() => {
+    for (let n = call.parent; n !== undefined; n = n.parent) if (ts.isFunctionLike(n)) return n;
+    return astOf(file);
+  })();
+  const constOf = (name) => {
+    for (const scope of [fn, astOf(file)]) {
+      const d = descendantsOf(scope).find((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === name && n.initializer !== undefined);
+      if (d !== undefined) return bare(d.initializer);
+    }
+    return null;
+  };
+  const listsOf = (expr, depth = 0) => {
+    const e = bare(expr);
+    if (e === undefined || depth > 4) return [[{ text: '?', literal: false, option: false }]];
+    if (ts.isConditionalExpression(e)) return [...listsOf(e.whenTrue, depth + 1), ...listsOf(e.whenFalse, depth + 1)];
+    if (ts.isIdentifier(e)) {
+      const init = constOf(e.text);
+      return init === null ? [[{ text: e.text, literal: false, option: false }]] : listsOf(init, depth + 1);
+    }
+    if (!ts.isArrayLiteralExpression(e)) return [[{ text: e.getText(), literal: false, option: false }]];
+    let lists = [[]];
+    for (const el of e.elements) {
+      if (ts.isSpreadElement(el)) {
+        const inner = listsOf(el.expression, depth + 1);
+        lists = lists.flatMap((l) => inner.map((i) => [...l, ...i]));
+        continue;
+      }
+      const b = bare(el);
+      const literal = ts.isStringLiteralLike(b);
+      const text = literal ? b.text : ts.isTemplateExpression(b) ? b.head.text : b.getText();
+      const option = (literal || ts.isTemplateExpression(b)) && text.startsWith('-');
+      lists = lists.map((l) => [...l, { text, literal: literal || ts.isTemplateExpression(b), option }]);
+    }
+    return lists;
+  };
+  return listsOf(arg);
+}
+
+function fd8GitRule() {
+  const id = 'FD8';
+  const gitFile = fdFile(FD_FILES_GIT, id);
+  if (gitFile === null) return;
+  const filesGit = oneFunction(gitFile, 'filesGit');
+  checked(id);
+  if (filesGit === null) {
+    fail(id, `${rel(gitFile)} declares no single filesGit, the ONE composer of the files door's git (D9)`);
+    return;
+  }
+  // Every runGit( of the files domain is filesGit's one call.
+  const runs = [];
+  for (const file of fdDomainFiles()) for (const c of callsOf(file)) if (calleeName(c) === 'runGit') runs.push({ file, c });
+  checked(id);
+  if (runs.length !== 1 || runs[0].file !== gitFile || runs[0].c.getStart() < filesGit.getStart() || runs[0].c.getEnd() > filesGit.getEnd()) fail(id, `runGit( is called ${runs.map(({ file, c }) => where(file, c)).join(', ') || 'nowhere'} in the files domain; exactly once, inside filesGit, so no git of the files door runs past the head, the emptied drivers and the environment (D9)`);
+  for (const { file, c } of runs) {
+    const argv = bare(c.arguments[1]);
+    const first = argv !== undefined && ts.isArrayLiteralExpression(argv) ? argv.elements[0] : undefined;
+    checked(id, 2);
+    if (first === undefined || !ts.isSpreadElement(first) || bare(first.expression).getText() !== 'FILES_GIT_HEAD') fail(id, `${where(file, c)}: runGit( is handed ${argv === undefined ? 'nothing' : J(squash(argv.getText()).slice(0, 80))} as its arguments; they begin ...FILES_GIT_HEAD, so a repository's own config cannot switch fsmonitor, a signature program, a hook, an external diff or a transport back on (D9)`);
+    const opts = bare(c.arguments[2]);
+    const envProp = opts !== undefined && ts.isObjectLiteralExpression(opts) ? opts.properties.find((p) => memberName(p) === 'env') : undefined;
+    const envText = envProp === undefined ? null : ts.isShorthandPropertyAssignment(envProp) ? 'env' : squash(envProp.initializer.getText());
+    const envDecl = envText !== null && /^\w+$/.test(envText) ? oneFunction(gitFile, envText) ?? nodesOf(gitFile).find((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === envText) : null;
+    const envValue = envDecl !== null && envDecl !== undefined && ts.isVariableDeclaration(envDecl) ? squash(envDecl.initializer.getText()) : envText;
+    if (envValue === null || !['Object.freeze({GIT_NO_LAZY_FETCH:\'1\'})', "{GIT_NO_LAZY_FETCH:'1'}"].includes(envValue)) fail(id, `${where(file, c)}: runGit( is handed env ${envValue === null ? 'nothing' : J(envValue)}; it is exactly { GIT_NO_LAZY_FETCH: '1' }, so a partial clone never fetches and writes a pack on another Mac's ask (D9; research 150 O10)`);
+  }
+  // FILES_GIT_HEAD, DRIVEN.
+  const mod = fdLoad(gitFile, id);
+  checked(id);
+  if (mod === null || J(mod.FILES_GIT_HEAD) !== J(FD_GIT_HEAD) || !Object.isFrozen(mod.FILES_GIT_HEAD)) fail(id, `${rel(gitFile)}: FILES_GIT_HEAD is ${J(mod?.FILES_GIT_HEAD)}; it is exactly ${J(FD_GIT_HEAD)}, frozen (D9)`);
+  // The emptied drivers: every config key listed under the head (never a regexp), each driver's three programs emptied and required false.
+  const strings = codeStringsOf(gitFile).map((s) => s.text);
+  checked(id, 2);
+  if (!strings.includes('--list') || !strings.includes('--name-only')) fail(id, `${rel(gitFile)}: the filter drivers are not read from git config -z --name-only --list; every driver the repository's config names is emptied, so an attribute naming one runs nothing (D9; research 150 O8)`);
+  // THE SECOND FIX ROUND (the reverify's R1): a regexp listing in a UTF-8 locale matches no key holding a byte that is
+  // not UTF-8, so a driver named 0xFF was never listed, never emptied, and ran; a lossy decode would name another.
+  checked(id, 3);
+  if (strings.includes('--get-regexp') || strings.includes('--get-regex')) fail(id, `${rel(gitFile)}: the filter drivers are listed by a regexp; in a UTF-8 locale it matches no key holding a byte that is not UTF-8, so such a driver is never emptied and runs on another Mac's ask (the second fix round, the reverify's R1)`);
+  const gitCode = squash(codeTextOf(gitFile));
+  if (!/newTextDecoder\('utf-8',\{fatal:true/.test(gitCode) || /\.toString\(['"]utf-?8['"]\)/i.test(gitCode)) fail(id, `${rel(gitFile)}: git's answers are not decoded by one fatal UTF-8 decoder, or a toString('utf8') is left; a lossy decode reads a driver named 0xFF as U+FFFD and empties another (the second fix round)`);
+  const namesOf = oneFunction(gitFile, 'driverNamesOf');
+  const namesText = namesOf === null ? '' : squash(codeOfNode(gitFile, namesOf));
+  const spellOf = oneFunction(gitFile, 'spellable');
+  const spellText = spellOf === null ? '' : squash(codeOfNode(gitFile, spellOf));
+  if (namesOf === null || !namesText.includes('exactText(') || !/returnnull;/.test(namesText) || spellOf === null || !spellText.includes('exactText(')) fail(id, `${namesOf === null ? rel(gitFile) : where(gitFile, namesOf)}: driverNamesOf does not read each filter key through exactText( and refuse the listing (return null) when one is not exact UTF-8, or spellable does not ask exactText(; a driver whose name is not UTF-8 is spelled as another and runs (the second fix round)`);
+  // THE THIRD ROUND (the second reverify's driver finding): emptiedDriverArgsOf, DRIVEN over listings git prints. The
+  // EMPTY-named driver (filter..clean) is emptied; a key with no driver (filter.clean) names none; a dot and a control
+  // byte are spelled as they are; a name holding = refuses the read.
+  const emptied = mod === null ? undefined : mod.emptiedDriverArgsOf;
+  const zl = (...keys) => Buffer.from(keys.map((k) => `${k}\0`).join(''), 'utf8');
+  const four = (name) => ['-c', `filter.${name}.clean=`, '-c', `filter.${name}.smudge=`, '-c', `filter.${name}.process=`, '-c', `filter.${name}.required=false`];
+  const driverCases = [
+    ['the empty-named driver', zl('core.bare', 'filter..clean', 'filter..smudge'), four('')],
+    ['a key with no driver', zl('filter.clean'), []],
+    ['a dotted name', zl('filter.a.b.clean'), four('a.b')],
+    ['a control byte', zl('filter.c\u0001d.process'), four('c\u0001d')],
+    ['the empty name beside another', zl('filter.lfs.clean', 'filter..process'), [...four('lfs'), ...four('')]],
+    ['a name holding =', zl('filter.a=b.clean'), null]
+  ];
+  for (const [what, listing, want] of driverCases) {
+    checked(id);
+    const got = typeof emptied === 'function' ? emptied(listing) : undefined;
+    if (J(got) !== J(want)) fail(id, `${rel(gitFile)}: emptiedDriverArgsOf over ${what} answers ${J(got)}; it is ${J(want)}, so every driver git would run is emptied (the empty name as filter..clean=, which Apple git 2.50.1 reads as that driver's key) and one that cannot be spelled refuses the read (the third round, the second reverify's driver finding)`);
+  }
+  const tails = ['.clean=', '.smudge=', '.process=', '.required=false'];
+  for (const tail of tails) {
+    checked(id);
+    if (!strings.some((t) => t.endsWith(tail) || t === tail)) fail(id, `${rel(gitFile)}: no driver argument ends ${J(tail)}; a driver's clean, smudge and process are emptied and required false (D9)`);
+  }
+  const filesGitText = squash(codeOfNode(gitFile, filesGit));
+  checked(id);
+  if (!/run\(\[\.\.\.emptied,\.\.\.args\]/.test(filesGitText)) fail(id, `${where(gitFile, filesGit)}: filesGit does not hand git the emptied drivers before the caller's arguments; a call's own arguments come after them (D9)`);
+  // Every filesGit( call of the domain, and every call of a wrapper that hands it its own arguments: no refused
+  // verb, the diff switches, --end-of-options before a revision.
+  let statusLists = 0;
+  for (const file of fdDomainFiles()) {
+    const gitNames = new Set(['filesGit', ...[...fdWrappers(file, ['filesGit']).entries()].filter(([, t]) => t === 'filesGit').map(([n]) => n)]);
+    for (const c of callsOf(file).filter((n) => gitNames.has(calleeName(n) ?? ''))) {
+      for (const list of fdGitArgLists(file, c)) {
+        checked(id);
+        const verb = list.find((e) => e.literal && !e.option)?.text ?? null;
+        for (const e of list) {
+          if (e.literal && (FD_GIT_NEVER.has(e.text) || e.text.startsWith('--output=') || e.text.includes('%G'))) fail(id, `${where(file, c)}: git is handed ${J(e.text)}; the files door never runs show, diff-files, hash-object, a patch, an output file or a signature format (D9; research 150 O11)`);
+        }
+        if (verb === 'diff' && !list.some((e) => !e.option && e !== list.find((x) => x.text === 'diff') && !e.literal)) fail(id, `${where(file, c)}: git diff with no revision reads the working tree and runs a clean filter; the files door never does (D9)`);
+        if (verb !== null && FD_DIFF_VERBS.has(verb) && !(list.some((e) => e.text === '--no-ext-diff') && list.some((e) => e.text === '--no-textconv'))) fail(id, `${where(file, c)}: git ${verb} without --no-ext-diff and --no-textconv; a diff of the files door runs no program the repository names (D9)`);
+        // THE FIX ROUND (the attack lens's A1): status recurses into a submodule, whose own drivers are never emptied.
+        if (verb === 'status') {
+          statusLists += 1;
+          if (!list.some((e) => e.literal && e.text === '--ignore-submodules=all')) fail(id, `${where(file, c)}: git status without --ignore-submodules=all; status recurses into a submodule and runs the filter its own config names, on another Mac's ask (D9; the fix round, the attack lens's A1)`);
+        }
+        // THE FIX ROUND (the attack lens's nit): his ruling 2's core flag, on every listing of what is not tracked.
+        if (verb === 'ls-files' && list.some((e) => e.literal && e.text === '--others') && !list.some((e) => e.literal && e.text === '--exclude-standard')) fail(id, `${where(file, c)}: git ls-files --others without --exclude-standard lists every ignored file; what git shows is what --exclude-standard leaves (his ruling 2; the fix round)`);
+        if (verb !== null && FD_REVISION_VERBS.has(verb)) {
+          const verbAt = list.findIndex((e) => e.literal && e.text === verb);
+          const eoo = list.findIndex((e) => e.text === '--end-of-options');
+          const after = list.slice(verbAt + 1);
+          // A revision is a value this Mac did not spell: a non-literal element that is not an option.
+          const firstRev = after.findIndex((e) => !e.literal && !e.option);
+          if (firstRev !== -1 && (eoo === -1 || eoo > verbAt + 1 + firstRev)) fail(id, `${where(file, c)}: git ${verb} is handed ${J(after[firstRev].text)} before --end-of-options; a revision another Mac named can never be read as an option (D9; research 150 O11)`);
+        }
+      }
+    }
+  }
+  checked(id);
+  if (statusLists === 0) fail(id, `no git status of the files domain was read, so the submodule switch is asked of nothing; changes runs one (D13; the fix round)`);
+  // THE FIX ROUND: shownExactly's one listing, pinned element for element (his ruling 2).
+  const shown = oneFunction(gitFile, 'shownExactly');
+  const shownCalls = shown === null ? [] : descendantsOf(shown).filter((n) => ts.isCallExpression(n) && calleeName(n) === 'filesGit');
+  const shownLists = shownCalls.length === 1 ? fdGitArgLists(gitFile, shownCalls[0]) : [];
+  const shownLiterals = shownLists.length === 1 ? shownLists[0].filter((e) => e.literal).map((e) => e.text) : null;
+  checked(id);
+  if (J(shownLiterals) !== J(['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--'])) fail(id, `${shown === null ? rel(gitFile) : where(gitFile, shown)}: shownExactly lists ${J(shownLiterals)}; exactly ls-files -z --cached --others --exclude-standard -- and the literal pathspec, what git shows (his ruling 2; D8)`);
+}
+
+// ---- FD9, the folder held ---------------------------------------------------------------------
+
+function fd9HeldRule() {
+  const id = 'FD9';
+  const door = fdFile(FD_FILES_DOOR, id);
+  if (door === null) return;
+  const compose = oneFunction(door, 'compose');
+  checked(id);
+  if (compose === null) {
+    fail(id, `${rel(door)} declares no single compose, the one place a read of the folder is made (D7)`);
+    return;
+  }
+  const TARGETS = ['filesGit', 'shownExactly', 'historyShows', 'readShownAt'];
+  const wrappers = fdWrappers(door, TARGETS);
+  const reaches = new Set([...TARGETS, ...wrappers.keys()]);
+  const calls = descendantsOf(compose).filter((n) => ts.isCallExpression(n));
+  const named = (name) => calls.filter((c) => calleeName(c) === name);
+  const holds = named('holdFolder');
+  const work = calls.filter((c) => reaches.has(calleeName(c) ?? '') || ['treeOf', 'fileOf', 'cachedChanges', 'changesOf', 'logOf', 'commitOf'].includes(calleeName(c) ?? ''));
+  const composers = calls.filter((c) => ['treeOf', 'fileOf', 'cachedChanges', 'changesOf', 'logOf', 'commitOf'].includes(calleeName(c) ?? ''));
+  const sames = named('sameFolder');
+  checked(id, 4);
+  if (holds.length !== 1) fail(id, `${where(door, compose)}: compose holds the folder ${String(holds.length)} time(s); once, before anything else is asked (D7)`);
+  const firstWork = [...work].sort((a, b) => a.getStart() - b.getStart())[0];
+  if (holds.length === 1 && firstWork !== undefined && holds[0].getStart() > firstWork.getStart()) fail(id, `${where(door, holds[0])}: the folder is held after git is asked; an inode that is not held can be freed and reused by the folder renamed in (D7; research 150 O4)`);
+  const released = descendantsOf(compose).some((n) => ts.isTryStatement(n) && n.finallyBlock !== undefined && descendantsOf(n.finallyBlock).some((c) => ts.isCallExpression(c) && calleeName(c) === 'release'));
+  if (!released) fail(id, `${where(door, compose)}: the held folder is not released in a finally, so a read that threw leaks a descriptor (D7)`);
+  const lastComposer = [...composers].sort((a, b) => b.getStart() - a.getStart())[0];
+  const after = sames.filter((c) => lastComposer !== undefined && c.getStart() > lastComposer.getStart());
+  if (after.length === 0) fail(id, `${where(door, compose)}: sameFolder( is never asked after the route's composer; the answer is proved to be the held folder's before it leaves, or a folder renamed with another serves the other's bytes (D7; research 150 a4)`);
+  // EVERY STEP PROVED: outside its wrappers, the door never calls git or the disk directly, and each wrapper proves the
+  // folder (.still()) after the call it makes.
+  for (const c of callsOf(door).filter((n) => TARGETS.includes(calleeName(n) ?? ''))) {
+    checked(id);
+    const owner = fdNameOf(fdOwnerOf(c));
+    if (owner === null || wrappers.get(owner) !== calleeName(c)) fail(id, `${where(door, c)}: ${calleeName(c)}( is called in ${owner ?? 'a function'}, which is not a wrapper that proves the folder (.still()) after it; every git call and every file read of a composer is followed by the proof, so a folder renamed with another during the read is refused as soon as it is seen (D7; research 150 a4)`);
+  }
+  // The toplevel compare.
+  checked(id);
+  const gitNames = new Set(['filesGit', ...[...wrappers.entries()].filter(([, t]) => t === 'filesGit').map(([n]) => n)]);
+  const top = calls.find((c) => gitNames.has(calleeName(c) ?? '') && fdGitArgLists(door, c).some((l) => l.some((e) => e.text === '--show-toplevel')));
+  const compared = descendantsOf(compose).some((n) => ts.isBinaryExpression(n) && [ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsEqualsToken].includes(n.operatorToken.kind) && /\.real$/.test(squash(n.right.getText())) && /^\w+$/.test(squash(n.left.getText())));
+  if (top === undefined || !compared) fail(id, `${where(door, compose)}: compose does not ask rev-parse --show-toplevel and compare it with the place's real path; a folder that is not the top of its repository answers notrepo on every route (D7, §3.5)`);
+  // The composers and the hold are asked from compose alone.
+  for (const name of ['treeOf', 'fileOf', 'cachedChanges', 'changesOf', 'logOf', 'commitOf', 'holdFolder', 'sameFolder']) {
+    for (const c of callsOf(door).filter((n) => calleeName(n) === name)) {
+      checked(id);
+      const inCompose = c.getStart() >= compose.getStart() && c.getEnd() <= compose.getEnd();
+      const inCache = name === 'changesOf' && enclosingName(c) === 'cachedChanges';
+      if (!inCompose && !inCache) fail(id, `${where(door, c)}: ${name}( is called outside compose; every read of the folder is made inside the hold (D7)`);
+    }
+  }
+  // Git showed it before its bytes are read: every read of a working file's bytes (readShownAt or a wrapper of it,
+  // with a cap that is not 0) follows a shownExactly (or a wrapper of it) in its own function.
+  const readers = new Set(['readShownAt', ...[...wrappers.entries()].filter(([, t]) => t === 'readShownAt').map(([n]) => n)]);
+  const showers = new Set(['shownExactly', ...[...wrappers.entries()].filter(([, t]) => t === 'shownExactly').map(([n]) => n)]);
+  for (const file of fdDomainFiles()) {
+    for (const c of callsOf(file).filter((n) => readers.has(calleeName(n) ?? ''))) {
+      const owner = fdOwnerOf(c);
+      if (owner !== null && file === door && wrappers.has(fdNameOf(owner) ?? '')) continue;
+      const cap = c.arguments[2];
+      if (cap !== undefined && ts.isNumericLiteral(bare(cap)) && Number(bare(cap).text) === 0) continue;
+      checked(id);
+      const asked = owner === null ? false : descendantsOf(owner).some((n) => ts.isCallExpression(n) && showers.has(calleeName(n) ?? '') && n.getStart() < c.getStart());
+      if (!asked) fail(id, `${where(file, c)}: ${calleeName(c)}( reads a working file's bytes with no shownExactly( before it in its function; a file is read only after git showed it (D8, D10)`);
+    }
+  }
+  // No fs and no paths.ts in the files domain.
+  for (const file of fdDomainFiles()) {
+    for (const n of nodesOf(file)) {
+      if (!(ts.isImportDeclaration(n) || ts.isExportDeclaration(n)) || n.moduleSpecifier === undefined || !ts.isStringLiteral(n.moduleSpecifier)) continue;
+      const spec = n.moduleSpecifier.text;
+      checked(id);
+      if (/^(?:node:)?fs(?:\/promises)?$|^original-fs$|^graceful-fs$|^fs-extra$/.test(spec)) fail(id, `${where(file, n)}: imports ${spec}; the files domain reaches the disk through ./disk.ts alone (D10)`);
+      if (/(?:^|\/)fs\/paths$|\.\.\/fs\//.test(spec)) fail(id, `${where(file, n)}: imports ${spec}; the files door reads nothing through ../fs/paths.ts, whose leaf is never resolved (D8; research 150 O5)`);
+    }
+  }
+}
+
+// ---- FD10, what git shows, one grammar -----------------------------------------------------------
+
+function fd10GrammarRule() {
+  const id = 'FD10';
+  const gitFile = fdFile(FD_FILES_GIT, id);
+  if (gitFile === null) return;
+  const declared = [];
+  for (const file of sourcesUnder(join(ROOT, 'src', 'main'))) {
+    if (!/sharedPathSegments/.test(sourceOf(file))) continue;
+    for (const fn of functionsNamed(file, 'sharedPathSegments')) declared.push(where(file, fn));
+  }
+  checked(id);
+  if (declared.length !== 1 || !declared[0].startsWith(`${rel(gitFile)}:`)) fail(id, `sharedPathSegments is declared at ${J(declared)}; ONCE, in ${rel(gitFile)}, the one grammar every shared path is held to (D8)`);
+  // Every function that hands git a literal pathspec asked the grammar of that path first, or is called only after it.
+  for (const file of fdDomainFiles()) {
+    const fns = nodesOf(file).filter((n) => (ts.isFunctionDeclaration(n) || ts.isArrowFunction(n) || ts.isFunctionExpression(n)) && descendantsOf(n).some((c) => ts.isCallExpression(c) && calleeName(c) === 'literalPathspec'));
+    for (const fn of fns) {
+      if (fn.parent !== undefined && fns.some((o) => o !== fn && descendantsOf(o).includes(fn))) continue;
+      const own = descendantsOf(fn).some((c) => ts.isCallExpression(c) && calleeName(c) === 'sharedPathSegments');
+      const name = ts.isFunctionDeclaration(fn) ? fn.name?.text : enclosingName(fn.body);
+      const callers = name === undefined || name === null ? [] : callsOf(file).filter((c) => calleeName(c) === name);
+      const callersAsk = callers.length > 0 && callers.every((c) => {
+        let outer = c.parent;
+        while (outer !== undefined && !ts.isFunctionLike(outer)) outer = outer.parent;
+        return outer !== undefined && descendantsOf(outer).some((n) => ts.isCallExpression(n) && calleeName(n) === 'sharedPathSegments' && n.getStart() < c.getStart());
+      });
+      checked(id);
+      if (!own && !callersAsk) fail(id, `${where(file, fn)}: ${name ?? 'a function'} hands git a literal pathspec of a path no sharedPathSegments( asked first; every path is held to the grammar before git is asked about it (D8)`);
+    }
+  }
+  // DRIVEN.
+  const mod = fdLoad(gitFile, id);
+  if (mod === null || typeof mod.sharedPathSegments !== 'function') {
+    if (mod !== null) fail(id, `${rel(gitFile)} exports no sharedPathSegments to drive (D8)`);
+    return;
+  }
+  const refused = ['.git/config', '.GIT/config', 'a/.Git', '.git', '.tortie-shared/x', '.TORTIE-SHARED', 'p/.Tortie-Shared/y', '../x', 'a/../b', './a', 'a/./b', 'a//b', '', 'a/', '/a', 'a\u0000b', 'a\u001bb', 'a\u007fb', 'a\u0085b', 'a\nb', 'x'.repeat(4097), '.', '..'];
+  for (const path of refused) {
+    checked(id);
+    if (mod.sharedPathSegments(path) !== null) fail(id, `sharedPathSegments(${J(path.length > 40 ? `${path.slice(0, 20)}… (${String(path.length)})` : path)}) answers ${J(mod.sharedPathSegments(path))}; it refuses it: no .git or shared folder segment in any case, no empty, . or .. segment, no control character, at most 4,096 units, and the root only as '.' when asked for (D8, his ruling 2)`);
+  }
+  for (const v of [null, undefined, 3, ['README.md']]) {
+    checked(id);
+    if (mod.sharedPathSegments(v) !== null) fail(id, `sharedPathSegments(${J(v)}) answers segments; a value that is not a string is refused (D8)`);
+  }
+  const honest = [['README.md', ['README.md']], ['src/a.txt', ['src', 'a.txt']], ['.github/x.yml', ['.github', 'x.yml']], ['x'.repeat(4096), ['x'.repeat(4096)]], ['café.md', ['café.md']]];
+  for (const [path, want] of honest) {
+    checked(id);
+    if (J(mod.sharedPathSegments(path)) !== J(want)) fail(id, `sharedPathSegments(${J(path.slice(0, 40))}) answers ${J(mod.sharedPathSegments(path))}; it answers ${J(want)} (D8)`);
+  }
+  checked(id, 2);
+  if (J(mod.sharedPathSegments('.', true)) !== J([])) fail(id, `sharedPathSegments('.', true) answers ${J(mod.sharedPathSegments('.', true))}; the root is the one value '.', answered [] (D8)`);
+  if (mod.sharedPathSegments('./', true) !== null) fail(id, "sharedPathSegments('./', true) answers segments; the root is the one value '.' (D8)");
+}
+
+// ---- FD11, the history rule, both sides -----------------------------------------------------------
+
+function fd11HistoryRule() {
+  const id = 'FD11';
+  const gitFile = fdFile(FD_FILES_GIT, id);
+  const door = fdFile(FD_FILES_DOOR, id);
+  if (gitFile === null || door === null) return;
+  const declared = [];
+  for (const file of sourcesUnder(join(ROOT, 'src', 'main'))) {
+    if (!/historyShows/.test(sourceOf(file))) continue;
+    for (const fn of functionsNamed(file, 'historyShows')) declared.push(where(file, fn));
+  }
+  checked(id);
+  if (declared.length !== 1 || !declared[0].startsWith(`${rel(gitFile)}:`)) fail(id, `historyShows is declared at ${J(declared)}; ONCE, in ${rel(gitFile)}, the one history rule (D15)`);
+  const commit = oneFunction(door, 'commitOf');
+  checked(id);
+  if (commit === null) {
+    fail(id, `${rel(door)} declares no single commitOf (D15)`);
+    return;
+  }
+  const historyNames = new Set(['historyShows', ...[...fdWrappers(door, ['historyShows']).keys()]]);
+  const asks = descendantsOf(commit).filter((n) => ts.isCallExpression(n) && historyNames.has(calleeName(n) ?? ''));
+  checked(id);
+  if (asks.length === 0) fail(id, `${where(door, commit)}: commitOf never asks historyShows(; a commit's paths are held to the history rule (D15)`);
+  // Each ask names both sides: its argument, or the const it reads, names orig or origPath.
+  /** The block a node sits in. */
+  const blockOf = (node) => {
+    let b = node.parent;
+    while (b !== undefined && !ts.isBlock(b)) b = b.parent;
+    return b;
+  };
+  for (const a of asks) {
+    const arg = bare(a.arguments[1]);
+    // The declaration that name reads: the last one before the ask whose block holds the ask.
+    const decls = arg !== undefined && ts.isIdentifier(arg)
+      ? descendantsOf(commit).filter((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === arg.text && n.getStart() < a.getStart() && blockOf(n) !== undefined && a.getStart() >= blockOf(n).getStart() && a.getEnd() <= blockOf(n).getEnd())
+      : [];
+    const init = arg !== undefined && ts.isIdentifier(arg) ? decls[decls.length - 1]?.initializer : arg;
+    checked(id);
+    if (init === undefined || !/\borig(?:Path)?\b/.test(init.getText())) fail(id, `${where(door, a)}: historyShows( is asked of ${init === undefined ? 'nothing' : J(squash(init.getText()).slice(0, 80))}, which names no original side; BOTH sides of every rename and copy are held to the rule, or a secret renamed and then ignored shows its old name (D15; research 150 O17)`);
+  }
+  // Every listing and every side read in commitOf comes after an ask that holds it.
+  const users = descendantsOf(commit).filter((n) => ts.isCallExpression(n) && (calleeName(n) === 'headSideOf' || (calleeName(n) === 'push' && /^files$/.test(squash(n.expression.expression?.getText() ?? '')))));
+  for (const u of users) {
+    checked(id);
+    const held = asks.some((a) => {
+      if (a.getStart() > u.getStart()) return false;
+      let block = a.parent;
+      while (block !== undefined && !ts.isBlock(block)) block = block.parent;
+      return block !== undefined && u.getStart() >= block.getStart() && u.getEnd() <= block.getEnd();
+    });
+    if (!held) fail(id, `${where(door, u)}: ${calleeName(u)}( lists or reads a commit's file before historyShows( held its sides (D15)`);
+  }
+}
+
+// ---- FD12, the caps imported -----------------------------------------------------------------------
+
+/** Every cap FD12 holds, the module it is imported from, and where its value is read. */
+const FD_CAPS = Object.freeze([
+  ['REMOTE_FILE_MAX_BYTES', join(ROOT, 'src', 'shared', 'ipc', 'machines', 'filesystem.ts')],
+  ['REMOTE_TREE_MAX_ENTRIES', join(ROOT, 'src', 'shared', 'ipc', 'machines', 'filesystem.ts')],
+  ['REMOTE_HISTORY_PAGE', join(ROOT, 'src', 'shared', 'ipc', 'machines', 'scm.ts')],
+  ['REMOTE_HISTORY_MAX_COMMITS', join(ROOT, 'src', 'shared', 'ipc', 'machines', 'scm.ts')],
+  ['DOOR_ANSWER_MAX_BYTES', AR_WIRE],
+  ['SHARE_LIST_EVERY_MS', FD_SESSIONS],
+  ['ANSWER_TIMEOUT_MS', join(DOMAIN, 'door', 'limits.ts')]
+]);
+
+/** A product of whole numbers as code spells it (`2 * 1024 * 1024`, `10_000`), or null: read by hand, never run. */
+function fdProductOf(code) {
+  const text = squash(code).replace(/_/g, '');
+  if (!/^[0-9]+(?:\*[0-9]+)*$/.test(text)) return null;
+  return text.split('*').reduce((v, n) => v * Number(n), 1);
+}
+
+/** A numeric const's value in a file, read from its text, or null. */
+function fdConstValue(file, name) {
+  const decl = nodesOf(file).find((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === name && n.initializer !== undefined);
+  return decl === undefined ? null : fdProductOf(decl.initializer.getText());
+}
+
+function fd12CapsRule() {
+  const id = 'FD12';
+  const door = fdFile(FD_FILES_DOOR, id);
+  const gitFile = fdFile(FD_FILES_GIT, id);
+  if (door === null || gitFile === null) return;
+  const files = fdDomainFiles();
+  const imported = new Set();
+  for (const file of files) {
+    for (const n of nodesOf(file)) {
+      if (!ts.isImportDeclaration(n) || n.importClause?.namedBindings === undefined || !ts.isNamedImports(n.importClause.namedBindings)) continue;
+      for (const el of n.importClause.namedBindings.elements) imported.add((el.propertyName ?? el.name).text);
+    }
+  }
+  const values = new Map();
+  for (const [name, from] of FD_CAPS) {
+    checked(id);
+    if (!imported.has(name)) fail(id, `no file of the files domain imports ${name}; the cap is imported from ${rel(from)} and never spelled again (D10 to D17)`);
+    const v = existsSync(from) ? fdConstValue(from, name) : null;
+    if (v === null) fail(id, `${rel(from)}: ${name}'s value could not be read, so its re-spelling cannot be searched for (§8.2 FD12)`);
+    else values.set(v, name);
+  }
+  // Never re-spelled: no numeric literal of a cap's value, alone or as a product, in the files domain.
+  for (const file of files) {
+    for (const n of nodesOf(file)) {
+      const isNumber = ts.isNumericLiteral(n);
+      const isProduct = ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.AsteriskToken && !ts.isBinaryExpression(n.parent);
+      if (!isNumber && !isProduct) continue;
+      if (isNumber && ts.isBinaryExpression(n.parent) && n.parent.operatorToken.kind === ts.SyntaxKind.AsteriskToken) continue;
+      const v = fdProductOf(n.getText());
+      if (v === null || !values.has(v)) continue;
+      checked(id);
+      fail(id, `${where(file, n)}: ${J(n.getText())} spells ${values.get(v)}'s value again; it is imported, so the remote face, the door and the files door never disagree (§8.2 FD12)`);
+    }
+  }
+  // DRIVEN as numbers.
+  const answer = fdConstValue(join(DOMAIN, 'door', 'limits.ts'), 'ANSWER_TIMEOUT_MS');
+  const readMs = fdConstValue(door, 'SHARED_FILES_READ_MS');
+  const gitMs = fdConstValue(gitFile, 'SHARED_FILES_GIT_MS');
+  const waiting = fdConstValue(door, 'SHARED_FILES_WAITING_MAX');
+  checked(id, 3);
+  if (answer === null || readMs === null || readMs >= answer) fail(id, `SHARED_FILES_READ_MS is ${J(readMs)} against ANSWER_TIMEOUT_MS ${J(answer)}; a read is answered below the door's own answer clock (D17)`);
+  if (answer === null || gitMs === null || gitMs >= answer) fail(id, `SHARED_FILES_GIT_MS is ${J(gitMs)} against ANSWER_TIMEOUT_MS ${J(answer)}; one git call is bounded below the door's answer clock (D17)`);
+  if (waiting !== 4) fail(id, `SHARED_FILES_WAITING_MAX is ${J(waiting)}; at most four reads of one device wait behind the one in flight (D17)`);
+}
+
+// ---- FD13, quiet ---------------------------------------------------------------------------------------
+
+const FD_LOG_WORDS = Object.freeze(['path', 'name', 'sha', 'body', 'b64', 'entries', 'message', 'text']);
+
+function fd13QuietRule() {
+  const id = 'FD13';
+  const files = fdDomainFiles();
+  checked(id);
+  if (files.length === 0) fail(id, `none of ${FD_DOMAIN_FILES.map(rel).join(', ')} exists, so this rule read nothing (D17)`);
+  for (const file of files) {
+    for (const c of fdLogCalls(file)) {
+      for (const a of c.arguments) {
+        for (const n of descendantsOf(a)) {
+          if (!ts.isIdentifier(n) || !FD_LOG_WORDS.includes(n.text)) continue;
+          checked(id);
+          fail(id, `${where(file, c)}: a log line names ${n.text}; the files domain logs no path, name, sha, message or byte, at most one status word (D17)`);
+        }
+      }
+      checked(id);
+    }
+  }
+}
+
+// ---- FD14, one seam in main ---------------------------------------------------------------------
+
+/** D20: the seven reads, by channel, and the files.ts reader each hands a shared input to. */
+const FD_SEVEN = Object.freeze([
+  ['machines:listTree', 'sharedListTree'],
+  ['machines:reviewFiles', 'sharedReviewFiles'],
+  ['machines:reviewFile', 'sharedReviewFile'],
+  ['machines:readHistory', 'sharedReadHistory'],
+  ['machines:readCommitFiles', 'sharedReadCommitFiles'],
+  ['machines:readCommitFile', 'sharedReadCommitFile'],
+  ['machines:readBranch', 'sharedReadBranch']
+]);
+
+/** Every `handle(ipc, '<channel>', <fn>)` in machines/ipc.ts, with the handler function. */
+function fdMachineHandlers(file) {
+  const out = [];
+  for (const c of callsOf(file)) {
+    if (calleeName(c) !== 'handle' || c.arguments.length < 3) continue;
+    const channel = c.arguments[1];
+    const fn = bare(c.arguments[2]);
+    if (!ts.isStringLiteralLike(channel) || !channel.text.startsWith('machines:')) continue;
+    if (fn === undefined || !(ts.isArrowFunction(fn) || ts.isFunctionExpression(fn))) continue;
+    out.push({ call: c, channel: channel.text, fn });
+  }
+  return out;
+}
+
+/**
+ * The shared-id test a handler opens with, or null: its first statement an `if`
+ * (or its expression body a conditional) whose condition is exactly
+ * `isSharedMachineId(<param>.machineId)`, and the branch taken for it.
+ */
+function fdSharedFirst(fn, refusers = new Set()) {
+  const param = fn.parameters[1]?.name;
+  const p = param !== undefined && ts.isIdentifier(param) ? param.text : null;
+  const isTest = (cond) => {
+    const e = bare(cond);
+    return p !== null && ts.isCallExpression(e) && calleeName(e) === 'isSharedMachineId' && e.arguments.length === 1 && squash(e.arguments[0].getText()) === `${p}.machineId`;
+  };
+  if (ts.isBlock(fn.body)) {
+    const first = fn.body.statements[0];
+    // A refusing helper of the file, called with <input>.machineId, as the first statement.
+    if (first !== undefined && ts.isExpressionStatement(first)) {
+      const call = bare(first.expression);
+      if (p !== null && ts.isCallExpression(call) && ts.isIdentifier(call.expression) && refusers.has(call.expression.text) && call.arguments.length === 1 && squash(call.arguments[0].getText()) === `${p}.machineId`) return { taken: first, helper: true };
+    }
+    if (first === undefined || !ts.isIfStatement(first) || !isTest(first.expression)) return null;
+    return { taken: first.thenStatement };
+  }
+  const body = bare(fn.body);
+  if (ts.isConditionalExpression(body) && isTest(body.condition)) return { taken: body.whenTrue };
+  return null;
+}
+
+function fd14SeamRule() {
+  const id = 'FD14';
+  const ipc = fdFile(FD_MACHINES_IPC, id);
+  const files = fdFile(FD_FILES, id);
+  if (ipc === null || files === null) return;
+  // SHARED_FILES_CHANNELS: the seven, frozen.
+  const decl = nodesOf(files).find((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === 'SHARED_FILES_CHANNELS' && n.initializer !== undefined);
+  let init = decl?.initializer === undefined ? undefined : bare(decl.initializer);
+  while (init !== undefined && ts.isAsExpression(init)) init = bare(init.expression);
+  const frozen = init !== undefined && ts.isCallExpression(init) && squash(init.expression.getText()) === 'Object.freeze';
+  let arr = frozen ? bare(init.arguments[0]) : init;
+  while (arr !== undefined && ts.isAsExpression(arr)) arr = bare(arr.expression);
+  const listed = arr !== undefined && ts.isArrayLiteralExpression(arr) ? arr.elements.map((e) => (ts.isStringLiteralLike(e) ? e.text : '?')) : null;
+  checked(id);
+  if (listed === null || !frozen || J(listed) !== J(FD_SEVEN.map(([c]) => c))) fail(id, `${decl === undefined ? rel(files) : where(files, decl)}: SHARED_FILES_CHANNELS is ${listed === null ? 'not an array literal' : J(listed)}${frozen ? '' : ', not frozen'}; it is the seven reads, ${J(FD_SEVEN.map(([c]) => c))}, frozen (D20)`);
+  const imported = new Set();
+  for (const n of nodesOf(ipc)) {
+    if (!ts.isImportDeclaration(n) || !ts.isStringLiteral(n.moduleSpecifier) || n.moduleSpecifier.text !== '../sharing/files') continue;
+    const b = n.importClause?.namedBindings;
+    if (b !== undefined && ts.isNamedImports(b)) for (const el of b.elements) imported.add(el.name.text);
+  }
+  // The file's refusing helpers: a function whose first statement is an if over isSharedMachineId( of its parameter that throws.
+  const refusers = new Set();
+  for (const n of nodesOf(ipc)) {
+    if (!ts.isFunctionDeclaration(n) || n.name === undefined || n.body === undefined) continue;
+    const first = n.body.statements[0];
+    const param = n.parameters[0]?.name?.getText();
+    if (first === undefined || !ts.isIfStatement(first) || param === undefined) continue;
+    const asks = descendantsOf(first.expression).some((c) => ts.isCallExpression(c) && calleeName(c) === 'isSharedMachineId' && c.arguments[0]?.getText() === param);
+    const throws = ts.isThrowStatement(first.thenStatement) || (ts.isBlock(first.thenStatement) && first.thenStatement.statements.length === 1 && ts.isThrowStatement(first.thenStatement.statements[0]));
+    if (asks && throws) refusers.add(n.name.text);
+  }
+  // The machines contract's input types that carry a machine id, read from their declarations.
+  const withMachineId = new Set();
+  for (const file of [join(ROOT, 'src', 'shared', 'ipc', 'machines.ts'), ...sourcesUnder(join(ROOT, 'src', 'shared', 'ipc', 'machines'))]) {
+    if (!existsSync(file)) continue;
+    for (const n of nodesOf(file)) {
+      const members = ts.isInterfaceDeclaration(n) ? n.members : ts.isTypeAliasDeclaration(n) && ts.isTypeLiteralNode(n.type) ? n.type.members : null;
+      if (members !== null && members.some((m) => m.name?.getText() === 'machineId')) withMachineId.add(n.name.text);
+    }
+  }
+  const handlers = fdMachineHandlers(ipc);
+  checked(id);
+  if (handlers.length === 0) fail(id, `${rel(ipc)}: no handle(ipc, 'machines:…', <function>) was found to read (D20)`);
+  const seven = new Map(FD_SEVEN);
+  const seen = new Set();
+  for (const { call, channel, fn } of handlers) {
+    const inputType = fn.parameters[1]?.type?.getText() ?? '';
+    const takesMachine = withMachineId.has(inputType) || descendantsOf(fn).some((n) => (ts.isPropertyAccessExpression(n) && n.name.text === 'machineId') || (ts.isBindingElement(n) && (n.propertyName ?? n.name).getText() === 'machineId'));
+    const first = fdSharedFirst(fn, refusers);
+    if (seven.has(channel)) {
+      seen.add(channel);
+      checked(id);
+      const reader = seven.get(channel);
+      const handedTo = first === null ? [] : descendantsOf(first.taken).filter((n) => ts.isCallExpression(n) && calleeName(n) === reader && n.arguments.length === 1 && squash(n.arguments[0].getText()) === fn.parameters[1]?.name.getText());
+      if (first === null || first.helper === true) fail(id, `${where(ipc, call)}: ${channel} does not ask isSharedMachineId(<input>.machineId) as its first statement; a shared tab's read goes to the owner's door and never to a machine context (D20)`);
+      else if (handedTo.length !== 1 || !imported.has(reader)) fail(id, `${where(ipc, call)}: ${channel} hands a shared input to ${handedTo.length === 0 ? 'nothing' : 'a reader'} ${imported.has(reader) ? '' : 'not imported from ../sharing/files '}where it hands it to ${reader}(<input>) alone (D20)`);
+      continue;
+    }
+    if (!takesMachine) continue;
+    checked(id);
+    if (first === null) {
+      fail(id, `${where(ipc, call)}: ${channel} takes a machine id and does not refuse a shared one as its first statement; every handler but the seven reads refuses a shared id before it composes anything, so no write reaches the owner and none reaches a machine context (D20, row J9)`);
+      continue;
+    }
+    // The branch taken for a shared id refuses: it returns or throws and composes nothing of the request.
+    const takenNodes = descendantsOf(first.taken);
+    const refuses = ts.isBlock(first.taken) || ts.isReturnStatement(first.taken) || ts.isThrowStatement(first.taken) ? takenNodes.some((n) => ts.isReturnStatement(n) || ts.isThrowStatement(n)) : true;
+    const composes = takenNodes.some((n) => ts.isCallExpression(n) && /On$|OnMachine$|^(?:listRemoteTree|reviewFilesOn|reviewFileOn|putFileOnMachine|makeRemoteDir|renameRemoteEntry|readyRemoteContext|execOn|runFolderWrite)$/.test(calleeName(n) ?? ''));
+    if (!refuses || composes) fail(id, `${where(ipc, call)}: ${channel}'s shared-id branch ${composes ? 'composes a machine call' : 'neither returns nor throws'}; it refuses in its own answer's shape or with the throw it already throws, and composes nothing (D20)`);
+  }
+  for (const [channel] of FD_SEVEN) {
+    checked(id);
+    if (!seen.has(channel)) fail(id, `${rel(ipc)} registers no ${channel} handler to read (D20)`);
+  }
+}
+
+// ---- FD15, a line rule of its own ------------------------------------------------------------------
+
+function fd15LineRule() {
+  const id = 'FD15';
+  const client = fdFile(FD_CLIENT, id);
+  const files = fdFile(FD_FILES, id);
+  if (client === null || files === null) return;
+  // THE THIRD ROUND (his ruling of 2026-12-08, "Redesign: own line"): nothing of the two rounds' rationing is left.
+  for (const gone of ['roomForFiles', 'panesBetweenPolls', 'filesFlying', 'SHARE_PANE_GAP_MS', 'filesRoom', 'SHARE_FILES_TYPING_QUIET_MS', 'SHARE_FILES_YIELD_MS', 'SHARE_FILES_AFTER_CUT_MS']) {
+    checked(id);
+    const named = [client, files].flatMap((file) => nodesOf(file).filter((n) => ts.isIdentifier(n) && n.text === gone).map((n) => ({ file, n })));
+    if (named.length > 0) fail(id, `${where(named[0].file, named[0].n)}: names ${gone}; the third round gave files reads a line of their own, so nothing rations them on the window's lines (his ruling of 2026-12-08)`);
+  }
+  const beginM = methodOf(client, 'DoorLines', 'begin');
+  checked(id);
+  if (beginM === null || beginM.parameters.length !== 1) fail(id, `${beginM === null ? rel(client) : where(client, beginM)}: DoorLines.begin takes ${beginM === null ? 'no declaration' : String(beginM.parameters.length)} parameter(s); the parent's one, the cut of a read of his phone, so the window's gate counts no files read and no pane (the third round)`);
+  // filesRead: its own agent alone, behind the door's word.
+  const read = methodOf(client, 'ShareClient', 'filesRead');
+  checked(id);
+  if (read === null) {
+    fail(id, `${rel(client)} declares no ShareClient.filesRead (D23)`);
+  } else {
+    const calls = descendantsOf(read).filter((n) => ts.isCallExpression(n));
+    const exchanges = calls.filter((c) => calleeName(c) === 'exchange');
+    const readText = squash(codeOfNode(client, read));
+    checked(id, 3);
+    if (exchanges.length !== 1 || squash(exchanges[0].arguments[0]?.getText() ?? '') !== 'this.filesAgent') fail(id, `${where(client, read)}: filesRead hands exchange( ${exchanges.map((c) => J(squash(c.arguments[0]?.getText() ?? ''))).join(', ') || 'nothing'}; exactly once, this.filesAgent, the join's own files line, never a window line (the third round)`);
+    const askAt = readText.indexOf('this.lines.filesLine!==true');
+    const exAt = readText.indexOf('exchange(');
+    if (askAt === -1 || exAt === -1 || askAt > exAt) fail(id, `${where(client, read)}: filesRead does not ask this.lines.filesLine !== true before its exchange; against a door that holds no files line apart (an earlier owner) nothing new may be opened (the third round)`);
+    if (/this\.agent\b/.test(readText)) fail(id, `${where(client, read)}: filesRead names this.agent, the window's agent; it rides its own line alone (the third round)`);
+    for (const c of calls) {
+      const e = c.expression;
+      if (!ts.isPropertyAccessExpression(e) || e.expression.kind !== ts.SyntaxKind.ThisKeyword) continue;
+      if (!['read', 'post', 'phoneRead', 'write', 'screenPoll', 'unheldScreen'].includes(e.name.text)) continue;
+      checked(id);
+      fail(id, `${where(client, c)}: filesRead calls this.${e.name.text}(; it reaches the door through its own exchange, never the window's or his phone's path (D23)`);
+    }
+    const named = descendantsOf(read).filter((n) => ts.isIdentifier(n) && JS_POLL_STATE.includes(n.text));
+    if (named.length > 0) fail(id, `${where(client, named[0])}: filesRead names ${named[0].text}; it never touches the window's held polls (D23)`);
+  }
+  // No other exchange( in the module rides the files agent.
+  for (const c of callsOf(client).filter((n) => calleeName(n) === 'exchange')) {
+    if (read !== null && c.getStart() >= read.getStart() && c.getEnd() <= read.getEnd()) continue;
+    checked(id);
+    if (/filesAgent/.test(squash(c.arguments[0]?.getText() ?? ''))) fail(id, `${where(client, c)}: an exchange( outside filesRead rides this.filesAgent; the files line carries files reads and nothing else (the third round)`);
+  }
+  // The files agent: made once, its gate a gate of one, its protocol the files line's; the window's names the window's.
+  const ctor = nodesOf(client).find((n) => ts.isConstructorDeclaration(n) && ts.isClassDeclaration(n.parent) && n.parent.name?.text === 'ShareClient');
+  const ctorText = ctor === undefined ? '' : squash(codeOfNode(client, ctor));
+  checked(id, 3);
+  if (!ctorText.includes('this.filesAgent=this.dial===null?null:newPinnedAgent(') || !ctorText.includes('lines:newDoorLines(1),alpn:SHARE_FILES_ALPN},true);')) fail(id, `${ctor === undefined ? rel(client) : where(client, ctor)}: the ShareClient constructor does not make this.filesAgent with lines: new DoorLines(1) and alpn: SHARE_FILES_ALPN; a join holds ONE files line, named as one (the third round)`);
+  if (!/lines:this\.lines,alpn:SHARE_WINDOW_ALPN\}/.test(ctorText)) fail(id, `${ctor === undefined ? rel(client) : where(client, ctor)}: the window's agent does not name SHARE_WINDOW_ALPN; its handshake is how the door says it holds files lines apart (the third round)`);
+  const assigns = nodesOf(client).filter((n) => ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken && squash(n.left.getText()) === 'this.filesAgent');
+  if (assigns.length !== 1) fail(id, `${rel(client)}: this.filesAgent is assigned ${String(assigns.length)} time(s); once, in the constructor (the third round)`);
+  // connectPinned: the protocol named, the door's word noted, a files line not answered as one refused.
+  const connect = oneFunction(client, 'connectPinned');
+  const connectText = connect === null ? '' : squash(codeOfNode(client, connect));
+  checked(id, 3);
+  const offer = oneFunction(client, 'alpnOfferOf');
+  if (!connectText.includes('ALPNProtocols:alpnOfferOf(target.alpn)') || offer === null || squash(codeOfNode(client, offer.body)) !== "{returnalpn===SHARE_FILES_ALPN?[alpn]:[alpn,'http/1.1'];}") fail(id, `${connect === null ? rel(client) : where(client, connect)}: connectPinned does not offer alpnOfferOf(target.alpn), a files line its own protocol alone and every other line the window's then http/1.1; the door could not tell a files line from a window line, or a server answering http/1.1 alone would refuse the window (the third round)`);
+  if (!connectText.includes('if(target.alpn===SHARE_WINDOW_ALPN)target.lines.noteDoorAlpn(socket.alpnProtocol);')) fail(id, `${connect === null ? rel(client) : where(client, connect)}: connectPinned does not note, on a window line, whether the door answered SHARE_WINDOW_ALPN; a files line would be opened against an earlier owner (the third round)`);
+  if (!/elseif\(socket\.alpnProtocol!==SHARE_FILES_ALPN\)\{fail\('dial'\);return;\}/.test(connectText)) fail(id, `${connect === null ? rel(client) : where(client, connect)}: connectPinned hands over a files line the door did not answer as one; it is closed before a byte of a request (the third round)`);
+  const pairAgent = /newPinnedAgent\(\{dial:input\.dial,pin:input\.door\.fp,identity:null,lines:doorLinesFor\(input\.dial\),alpn:SHARE_WINDOW_ALPN\},false\)/.test(squash(codeTextOf(client)));
+  checked(id);
+  if (!pairAgent) fail(id, `${rel(client)}: /pair's agent does not name SHARE_WINDOW_ALPN; every line but the files line is the window's (the third round)`);
+  // files.ts reaches the owner through filesRead( alone.
+  const clientCalls = callsOf(files).filter((c) => ts.isPropertyAccessExpression(c.expression) && /(?:^|\.)client$/i.test(squash(c.expression.expression.getText()).replace(/[?!]/g, '')));
+  checked(id);
+  if (!clientCalls.some((c) => c.expression.name.text === 'filesRead')) fail(id, `${rel(files)} never calls <client>.filesRead(; the files reader reaches the owner through it (D23)`);
+  for (const c of clientCalls) {
+    if (c.expression.name.text === 'filesRead') continue;
+    checked(id);
+    fail(id, `${where(files, c)}: files.ts calls ${squash(c.expression.getText())}(; it reaches the owner's door through the client's filesRead( alone, never the window's or his phone's path (D23)`);
+  }
+  for (const n of nodesOf(files)) {
+    if (!ts.isImportDeclaration(n) || !ts.isStringLiteral(n.moduleSpecifier) || n.moduleSpecifier.text !== './client') continue;
+    const b2 = n.importClause?.namedBindings;
+    const values = b2 !== undefined && ts.isNamedImports(b2) && n.importClause?.isTypeOnly !== true ? b2.elements.filter((el) => !el.isTypeOnly).map((el) => el.name.text) : [];
+    checked(id);
+    if (values.length > 0) fail(id, `${where(files, n)}: files.ts imports ${J(values)} from ./client as values; it reaches the owner through the join's own client alone (D23)`);
+  }
+}
+
+// ---- FD16, nothing stored ------------------------------------------------------------------------------
+
+function fd16StoreRule() {
+  const id = 'FD16';
+  const sessions = fdFile(FD_SESSIONS, id);
+  if (sessions === null) return;
+  // The files domain imports nothing that writes the joins store.
+  for (const file of fdDomainFiles()) {
+    for (const n of nodesOf(file)) {
+      if (!ts.isImportDeclaration(n) || !ts.isStringLiteral(n.moduleSpecifier)) continue;
+      checked(id);
+      if (/^\.\/(?:store|state-files)$/.test(n.moduleSpecifier.text)) fail(id, `${where(file, n)}: imports ${n.moduleSpecifier.text}; nothing of the files domain writes the joins store, so a 0.123.0 write never erases a field and nothing of the owner's lands on this disk (D19, D25)`);
+    }
+  }
+  // The one setter: the in-memory map is written in setJoinFiles alone (and emptied when a join goes quiet).
+  const setter = oneFunction(sessions, 'setJoinFiles');
+  checked(id);
+  if (setter === null) {
+    fail(id, `${rel(sessions)} declares no single setJoinFiles, the one setter of a join's files fields (D19)`);
+    return;
+  }
+  const writes = callsOf(sessions).filter((c) => ts.isPropertyAccessExpression(c.expression) && c.expression.expression.getText() === 'filesOf' && ['set', 'delete', 'clear'].includes(c.expression.name.text));
+  for (const c of writes) {
+    checked(id);
+    const inSetter = c.getStart() >= setter.getStart() && c.getEnd() <= setter.getEnd();
+    const forget = c.expression.name.text !== 'set' && ['quiet', 'resetSharedProjectsForTests', 'disposeSharedProjects'].includes(enclosingName(c) ?? '');
+    if (!inSetter && !forget) fail(id, `${where(sessions, c)}: filesOf.${c.expression.name.text}( outside setJoinFiles; a join's files fields are set through the one setter alone (D19)`);
+  }
+  checked(id);
+  if (descendantsOf(setter).some((n) => ts.isCallExpression(n) && ['commit', 'withJoin', 'writeStore', 'saveStore'].includes(calleeName(n) ?? ''))) fail(id, `${where(sessions, setter)}: setJoinFiles writes the joins store; the files fields are held in memory only (D19)`);
+  for (const file of sourcesUnder(join(ROOT, 'src', 'main'))) {
+    if (file === sessions || !/\bfilesOf\b|\bsetJoinFiles\b/.test(sourceOf(file))) continue;
+    for (const n of nodesOf(file)) {
+      if (!ts.isIdentifier(n)) continue;
+      if (n.text === 'filesOf') {
+        checked(id);
+        fail(id, `${where(file, n)}: names filesOf outside ${rel(sessions)}; the files fields are held there alone (D19)`);
+      }
+      if (n.text === 'setJoinFiles' && file !== FD_FILES) {
+        checked(id);
+        fail(id, `${where(file, n)}: names setJoinFiles; only ./files.ts sets a join's files fields (D19)`);
+      }
+    }
+  }
+}
+
+// ---- FD17, the files line at the door (the third round) -----------------------------------------------
+
+function fd17DoorLineRule() {
+  const id = 'FD17';
+  const limits = fdFile(FD_LIMITS, id);
+  const listener = fdFile(FD_LISTENER, id);
+  const wire = fdFile(FD_WIRE, id);
+  if (limits === null || listener === null || wire === null) return;
+  // The protocols and the spare, DRIVEN.
+  const lim = fdLoad(limits, id);
+  checked(id, 4);
+  if (lim !== null) {
+    if (lim.SHARE_FILES_ALPN !== 'tortie-files/1' || lim.SHARE_WINDOW_ALPN !== 'tortie-share/1') fail(id, `${rel(limits)}: the files line's and the window's protocols are ${J(lim.SHARE_FILES_ALPN)} and ${J(lim.SHARE_WINDOW_ALPN)}; exactly tortie-files/1 and tortie-share/1 (the third round)`);
+    if (J(lim.DOOR_ALPN_PROTOCOLS) !== J(['tortie-files/1', 'tortie-share/1', 'http/1.1']) || !Object.isFrozen(lim.DOOR_ALPN_PROTOCOLS)) fail(id, `${rel(limits)}: DOOR_ALPN_PROTOCOLS is ${J(lim.DOOR_ALPN_PROTOCOLS)}; exactly the files line's, the window's and http/1.1, frozen, so a phone that names none is answered none (the third round)`);
+    if (lim.PER_SOURCE_SPARE !== 1 || lim.PER_SOURCE_MAX !== 4) fail(id, `${rel(limits)}: PER_SOURCE_SPARE is ${J(lim.PER_SOURCE_SPARE)} beside PER_SOURCE_MAX ${J(lim.PER_SOURCE_MAX)}; one spare past the parent's four (the third round)`);
+    // The limiter, DRIVEN: the parent's four, one spare, a place only while one is free, woken by a files line.
+    const h = (octet) => ({ family: 'tcp4', addressBlock: Buffer.from([198, 51, 100, octet, 127, 0, 0, 1, 0, 1, 0, 2]) });
+    const L = lim.createSourceLimiter();
+    const four = [0, 1, 2, 3].map(() => L.admit(h(9)));
+    const fifth = L.admit(h(9));
+    const spare = L.admit(h(9), true);
+    const spareAtFirst = spare !== null && spare.spare === true;
+    const second = L.admit(h(9), true);
+    for (const t of four.slice(0, 3)) t?.settle();
+    const fullSettle = spare?.settle();
+    let woken = 0;
+    const stop = spare?.onChange(() => (woken += 1));
+    four[3]?.toFiles();
+    stop?.();
+    const after = spare?.settle();
+    const sixth = L.admit(h(9));
+    const got = J([four.every((t) => t !== null && t.spare === false), fifth, spareAtFirst, second, fullSettle, woken, after, sixth]);
+    checked(id);
+    if (got !== J([true, null, true, null, false, 1, true, null])) fail(id, `${rel(limits)}: the source limiter, driven, reads ${got}; four places then null, ONE spare, a spare taking no place while the four are held, woken once when a line in its handshake proves a files line, then taking the place it gave back, and the four full again (the third round)`);
+  }
+  // The listener: the protocols answered, the files line decided at secureConnection, the routes held to their line.
+  const tlsCall = callsOf(listener).find((c) => ts.isIdentifier(c.expression) && /tls/i.test(c.expression.text) && /create/i.test(c.expression.text));
+  const tlsOpts = tlsCall?.arguments[0];
+  const alpnProp = tlsOpts !== undefined && ts.isObjectLiteralExpression(tlsOpts) ? tlsOpts.properties.find((p) => memberName(p) === 'ALPNProtocols') : undefined;
+  checked(id);
+  if (alpnProp === undefined || !squash(alpnProp.getText()).includes('DOOR_ALPN_PROTOCOLS')) fail(id, `${tlsCall === undefined ? rel(listener) : where(listener, tlsCall)}: the door's TLS server does not answer DOOR_ALPN_PROTOCOLS; a files line could not say what it is (the third round)`);
+  const secure = oneFunction(listener, 'onSecureConnection');
+  const st = secure === null ? '' : squash(codeOfNode(listener, secure));
+  checked(id, 5);
+  if (!st.includes('constfiles=tlsSocket.alpnProtocol===SHARE_FILES_ALPN;')) fail(id, `${secure === null ? rel(listener) : where(listener, secure)}: onSecureConnection does not read the files line from the handshake's protocol (the third round)`);
+  const filesBranch = /if\(files\)\{if\(spki===null\|\|channel===null\|\|!filesKeys\.has\(spki\)\|\|filesLines\.has\(channel\)\)\{refuseSocket\(tlsSocket,'source-cap'\);return;\}ticket\.toFiles\(\);handOver\(\);return;\}/;
+  if (!filesBranch.test(st)) fail(id, `${secure === null ? rel(listener) : where(listener, secure)}: a connection that named the files protocol is not held to a key in filesKeys whose device holds no files line, refused source-cap otherwise, with ticket.toFiles() before its hand-over; a phone, a Mac without the box or a second line would be counted apart (the third round)`);
+  const settleAt = st.indexOf('if(ticket.settle()){handOver();return;}');
+  const filesAt = st.search(filesBranch);
+  if (settleAt === -1 || filesAt === -1 || settleAt < filesAt) fail(id, `${secure === null ? rel(listener) : where(listener, secure)}: every other connection does not take one of the source's places by ticket.settle() before its hand-over, after the files branch; the four would not be held (the third round)`);
+  if (!/if\(ticket\.othersUnsure\(\)===0\)\{refuseSocket\(tlsSocket,'source-cap'\);return;\}/.test(st)) fail(id, `${secure === null ? rel(listener) : where(listener, secure)}: a connection with no place is not refused source-cap when no line of its source is still in its handshake (the third round)`);
+  if (!st.includes("constticket=tickets.get(rawOf(tlsSocket)??tlsSocket);") || !st.includes("if(ticket===undefined){refuseSocket(tlsSocket,'source-cap');return;}")) fail(id, `${secure === null ? rel(listener) : where(listener, secure)}: a handshake whose source ticket is not found is not refused; it fails closed (the third round)`);
+  const handle = oneFunction(listener, 'handleRequest');
+  const ht = handle === null ? '' : squash(codeOfNode(listener, handle));
+  const servedAt = ht.indexOf("if(!served.has(route.id))returnrefuseRequest(res,'route');");
+  const ruleAt = ht.indexOf("if(isFilesRow(route)!==state.files)returnrefuseRequest(res,'route');");
+  checked(id);
+  if (servedAt === -1 || ruleAt === -1 || ruleAt < servedAt) fail(id, `${handle === null ? rel(listener) : where(listener, handle)}: handleRequest does not refuse route, after the served check, a request whose route is a files route on any other line or another route on a files line; a files read could take a window line, or the files line carry the window (the third round)`);
+  const isFiles = oneFunction(listener, 'isFilesRow');
+  checked(id);
+  if (isFiles === null || squash(codeOfNode(listener, isFiles.body)) !== '{returnisPeerRow(route)&&(POCKET_FILES_ROUTE_IDSasreadonlystring[]).includes(route.id);}') fail(id, `${isFiles === null ? rel(listener) : where(listener, isFiles)}: isFilesRow is not exactly a peer row whose id is one of POCKET_FILES_ROUTE_IDS (the third round)`);
+  const apply = nodesOf(listener).find((n) => ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === 'applyPins');
+  const at = apply === undefined ? '' : squash(codeOfNode(listener, apply));
+  checked(id);
+  if (!at.includes('filesKeys=newSet(next.filter((p)=>p.files===true).map((p)=>p.spkiSha256));') || !at.includes('for(const[,line]offilesLines){constlineState=admitted.get(line);if(lineState===undefined||lineState.spki===null||filesKeys.has(lineState.spki))continue;lineState.revoked=true;if(lineState.writes===0)line.destroy();}')) fail(id, `${apply === undefined ? rel(listener) : where(listener, apply)}: applyPins does not rebuild filesKeys from the pins that say files and cut a files line whose key no longer does (the third round)`);
+  // The wire, DRIVEN: a pin's files is exactly true or absent.
+  const w = fdLoad(wire, id);
+  const startOf = (pin) => ({ kind: 'start', generation: 1, tls: { key: 'k', cert: 'c' }, pins: [pin], host: { name: 'mac.tail00000.ts.net', port: 10000 }, windowOpen: false, routes: [] });
+  const spki = 'A'.repeat(43);
+  checked(id, 2);
+  if (w !== null) {
+    const kept = w.toDoorOf(startOf({ phoneId: 'p', spkiSha256: spki, files: true }));
+    const odd = w.toDoorOf(startOf({ phoneId: 'p', spkiSha256: spki, files: 'yes' }));
+    if (kept?.pins?.[0]?.files !== true || odd !== null) fail(id, `${rel(wire)}: a start whose pin says files: true reads ${J(kept?.pins)} and files: 'yes' reads ${J(odd === null ? null : odd.pins)}; files is kept exactly true and anything else drops the message whole (the third round)`);
+  }
+  // Main's pins: doorPinsOf alone, files exactly when all five are stored, DRIVEN.
+  const pairingMod = existsSync(AR_PAIRING) ? fdLoad(AR_PAIRING, id) : null;
+  checked(id, 2);
+  if (pairingMod === null || typeof pairingMod.doorPinsOf !== 'function') {
+    fail(id, `${rel(AR_PAIRING)} exports no doorPinsOf, main's one composer of the door's pins (the third round)`);
+  } else {
+    const key = Buffer.from('a key').toString('base64url');
+    const row = (routes) => ({ id: 'd', clientKey: key, ...(routes === null ? {} : { scope: { routes } }) });
+    const five = ['changes', 'commit', 'file', 'log', 'tree'];
+    const read = ['blocked', 'scrollback', 'screen', 'session', 'sessions', 'turns'];
+    const got = [null, read, [...read, ...five].sort(), [...read, ...five.slice(1)].sort()].map((r) => pairingMod.doorPinsOf([row(r)])[0]?.files ?? null);
+    if (J(got) !== J([null, null, true, null])) fail(id, `${rel(AR_PAIRING)}: doorPinsOf says files for a phone, a Sessions scope, a scope holding the five and one holding four as ${J(got)}; exactly [null, null, true, null] (the third round)`);
+  }
+  const pinsM = methodOf(AR_IPC, 'PocketHost', 'pins');
+  checked(id);
+  if (pinsM === null || squash(codeOfNode(AR_IPC, pinsM.body)) !== '{returndoorPinsOf(this.fields().phones);}') fail(id, `${pinsM === null ? rel(AR_IPC) : where(AR_IPC, pinsM)}: PocketHost.pins is not exactly return doorPinsOf(this.fields().phones); the door would read its files keys from a second rule (the third round)`);
+}
+
+/** FD1 to FD17, each the one function that reads it. */
+const P382_RULE_RUNS = [
+  ['FD1', fd1TableRule], ['FD2', fd2ReachRule], ['FD3', fd3PostedRule], ['FD4', fd4ReadersRule], ['FD5', fd5WriterRule],
+  ['FD6', fd6WordsRule], ['FD7', fd7HandlerRule], ['FD8', fd8GitRule], ['FD9', fd9HeldRule], ['FD10', fd10GrammarRule],
+  ['FD11', fd11HistoryRule], ['FD12', fd12CapsRule], ['FD13', fd13QuietRule], ['FD14', fd14SeamRule], ['FD15', fd15LineRule],
+  ['FD16', fd16StoreRule], ['FD17', fd17DoorLineRule]
+];
+
+/**
+ * EACH FD RULE'S OWN SELF-TEST, and each rule this phase moved (build/p382/SPEC.md
+ * §8.2: "asked again over an in-memory copy with its rule broken (red on its
+ * own id beside an unedited control)"). Phase 381's shape: each plant breaks
+ * one clause through {@link OVERLAY}, the rule runs again over the broken
+ * source, and it must go red on a finding of its own; a plant whose text is
+ * not in its file exactly once is red under its rule. Beside them, each rule's
+ * CONTROL plants a comment in a file the rule reads and must stay GREEN.
+ * ablation:p313 breaks the same clauses on disk and sets P313_NO_SELF_TEST=1.
+ */
+const P382_SELF_TESTS = [
+  // FD1, the five rows (D1)
+  { rule: 'FD1', what: 'the five appended to the Orchestrator’s ids', file: NS_TABLE, from: "export const POCKET_PEER_ROUTE_IDS = ['hold', 'pull', 'propose', 'answer'] as const;", to: "export const POCKET_PEER_ROUTE_IDS = ['hold', 'pull', 'propose', 'answer', 'tree', 'file', 'changes', 'log', 'commit'] as const;" },
+  { rule: 'FD1', what: 'commit made a POST', file: NS_TABLE, from: "  { id: 'commit', method: 'GET', path: '/v1/commit' }\n]);", to: "  { id: 'commit', method: 'POST', path: '/v1/commit' }\n]);" },
+  { rule: 'FD1', control: true, what: 'a comment above the files ids', file: NS_TABLE, from: "export const POCKET_FILES_ROUTE_IDS = ['tree', 'file', 'changes', 'log', 'commit'] as const;", to: "// a control comment\nexport const POCKET_FILES_ROUTE_IDS = ['tree', 'file', 'changes', 'log', 'commit'] as const;" },
+  // FD2, what a device reaches (D5)
+  { rule: 'FD2', what: 'every scope reaching the five', file: DS_SCOPE, from: '    ...(holdsFilesRoutes(stored) ? POCKET_FILES_ROUTE_IDS.filter((id) => isFilesRoute(id)) : [])', to: '    ...POCKET_FILES_ROUTE_IDS' },
+  { rule: 'FD2', what: 'the files routes read as Orchestrator routes', file: DS_SCOPE, from: '/** Is this stored route id one of the peer table\'s (D12)? */\nfunction isOrchestratorRoute(id: string): boolean {\n  return POCKET_ORCHESTRATOR_ROUTES.includes(id);', to: '/** Is this stored route id one of the peer table\'s (D12)? */\nfunction isOrchestratorRoute(id: string): boolean {\n  return POCKET_ORCHESTRATOR_ROUTES.includes(id) || POCKET_FILES_ROUTES.includes(id);' },
+  { rule: 'FD2', control: true, what: 'a comment in peerRoutesForDevice', file: DS_SCOPE, from: '    ...(holdsFilesRoutes(stored) ? POCKET_FILES_ROUTE_IDS.filter((id) => isFilesRoute(id)) : [])', to: '    // a control comment\n    ...(holdsFilesRoutes(stored) ? POCKET_FILES_ROUTE_IDS.filter((id) => isFilesRoute(id)) : [])' },
+  // FD3, the posted set (D5)
+  { rule: 'FD3', what: 'peerRoutes() claiming a files port', file: AR_IPC, from: 'return postedPeerRoutesOf(this.fields(), { peer: this.deps.peer !== undefined, files: this.deps.files !== undefined });', to: 'return postedPeerRoutesOf(this.fields(), { peer: this.deps.peer !== undefined, files: true });' },
+  { rule: 'FD3', what: 'the five posted whatever is shared', file: DS_SCOPE, from: '  if (files) set.push(...POCKET_FILES_ROUTE_IDS);', to: '  set.push(...POCKET_FILES_ROUTE_IDS);' },
+  { rule: 'FD3', control: true, what: 'a comment in postedPeerRoutesOf', file: DS_SCOPE, from: '  if (files) set.push(...POCKET_FILES_ROUTE_IDS);', to: '  // a control comment\n  if (files) set.push(...POCKET_FILES_ROUTE_IDS);' },
+  // FD4, the readers (D2)
+  { rule: 'FD4', what: 'four of the five read whole', file: DS_SCOPE, from: '  return holdsFilesRoutes(routes) && !holdsAnyOrchestratorRoute(routes);', to: '  return !holdsAnyOrchestratorRoute(routes);' },
+  { rule: 'FD4', what: 'the five read beside a peer route', file: DS_SCOPE, from: '  return holdsFilesRoutes(routes) && !holdsAnyOrchestratorRoute(routes);', to: '  return holdsFilesRoutes(routes);' },
+  { rule: 'FD4', what: 'a raise dropping the five', file: DS_SCOPE, from: '  const kept = scope.routes.filter((id) => isOrchestratorRoute(id) || isFilesRoute(id));', to: '  const kept = scope.routes.filter((id) => isOrchestratorRoute(id));' },
+  { rule: 'FD4', control: true, what: 'a comment in filesRoutesWhole', file: DS_SCOPE, from: '  return holdsFilesRoutes(routes) && !holdsAnyOrchestratorRoute(routes);', to: '  // a control comment\n  return holdsFilesRoutes(routes) && !holdsAnyOrchestratorRoute(routes);' },
+  // FD5, the one writer (D3)
+  { rule: 'FD5', what: 'a draft with files: \'yes\'', file: SP_INVITES, from: "files === true && flavor === 'sessions'", to: "Boolean(files) && flavor === 'sessions'" },
+  { rule: 'FD5', what: 'proposeShare reading a truthy files', file: AR_IPC, from: "const withFiles = files === true && flavor !== 'orchestrator';", to: "const withFiles = Boolean(files) && flavor !== 'orchestrator';" },
+  { rule: 'FD5', what: 'a raise composing the five', file: DS_SCOPE, from: "    routes: withKeptPeerRoutes(scopeRoutesFor('read-write'), scope),", to: "    routes: withKeptPeerRoutes(scopeRoutesFor('read-write', undefined, true), scope)," },
+  { rule: 'FD5', control: true, what: 'a comment in the draft', file: SP_INVITES, from: "    return this.quiet(() => this.draftNow(folder, name, flavor, files === true && flavor === 'sessions'));", to: "    // a control comment\n    return this.quiet(() => this.draftNow(folder, name, flavor, files === true && flavor === 'sessions'));" },
+  // FD6, the words (D4)
+  { rule: 'FD6', what: 'the words composed twice', file: AR_PAIRING, from: '  const files = filesWordsOf(invite.routes);', to: "  const files = holdsFilesRoutes(invite.routes) ? 'files and history' : '';" },
+  { rule: 'FD6', what: 'the device line naming them on its own', file: AR_PAIRING, from: "  return words === '' ? '' : `, and read its ${words}`;", to: "  return words === '' ? '' : ', and read its files';" },
+  { rule: 'FD6', control: true, what: 'a comment in shareLineOf', file: AR_PAIRING, from: '  const files = filesWordsOf(invite.routes);', to: '  // a control comment\n  const files = filesWordsOf(invite.routes);' },
+  // FD7, the handler's order (D6)
+  { rule: 'FD7', what: 'a files route never held to the device’s own routes', file: PR_PEER_SERVER, from: "    if (!reaches(device, request.route)) return refuse('route');\n\n    let answer", to: "    if (!isFilesRoute(request.route) && !reaches(device, request.route)) return refuse('route');\n\n    let answer" },
+  { rule: 'FD7', what: 'a files answer marked acted', file: PR_PEER_SERVER, from: "    return request.method === 'POST' ? { status: 200, body, acted: true } : { status: 200, body };", to: '    return { status: 200, body, acted: true };' },
+  { rule: 'FD7', what: 'a removed Mac’s waiting reads kept', file: AR_IPC, from: '      this.deps.files?.deviceRemoved(phoneId);', to: '      void phoneId;' },
+  { rule: 'FD7', control: true, what: 'a comment above the files read', file: PR_PEER_SERVER, from: '      if (isFilesRoute(request.route)) {', to: '      // a control comment\n      if (isFilesRoute(request.route)) {' },
+  // FD8, git with nothing to run (D9)
+  { rule: 'FD8', what: 'core.fsmonitor=false dropped', file: FD_FILES_GIT, from: "  '-c',\n  'core.fsmonitor=false',\n", to: '' },
+  { rule: 'FD8', what: 'the emptied drivers dropped', file: FD_FILES_GIT, from: '  return run([...emptied, ...args], cap, stdin, keepFirst);', to: '  return run([...args], cap, stdin, keepFirst);' },
+  { rule: 'FD8', what: 'status let into a submodule (the fix round)', file: FD_FILES_DOOR, from: "'--untracked-files=all', '--ignore-submodules=all']", to: "'--untracked-files=all']" },
+  { rule: 'FD8', what: 'shownExactly listing ignored files (the fix round)', file: FD_FILES_GIT, from: "['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', literalPathspec(path)]", to: "['ls-files', '-z', '--cached', '--others', '--', literalPathspec(path)]" },
+  { rule: 'FD8', what: 'the listing of what is not tracked naming ignored files (the fix round)', file: FD_FILES_DOOR, from: "['ls-files', '-z', '--others', '--exclude-standard', ...spec]", to: "['ls-files', '-z', '--others', ...spec]" },
+  { rule: 'FD8', what: 'GIT_NO_LAZY_FETCH dropped', file: FD_FILES_GIT, from: '      env: FILES_GIT_ENV,\n', to: '' },
+  { rule: 'FD8', what: '--end-of-options dropped before a sha', file: FD_FILES_DOOR, from: "['cat-file', '-t', '--end-of-options', sha]", to: "['cat-file', '-t', sha]" },
+  { rule: 'FD8', what: 'a second runGit( in the files door', file: FD_FILES_DOOR, from: 'async function headSideOf(r: Reading, rev: string): Promise<SharedFilesSide | null> {', to: "async function headSideOf(r: Reading, rev: string): Promise<SharedFilesSide | null> {\n  void (await import('../git/exec')).runGit(r.place.real, ['show', rev]);" },
+  { rule: 'FD8', what: 'the drivers listed by a regexp again (the second fix round)', file: FD_FILES_GIT, from: "run(['config', '-z', '--name-only', '--list'], CONFIG_KEYS_BYTES)", to: "run(['config', '-z', '--name-only', '--get-regexp', '^filter\\\\.'], CONFIG_KEYS_BYTES)" },
+  { rule: 'FD8', what: 'a driver key read lossily (the second fix round)', file: FD_FILES_GIT, from: '    const key = exactText(raw);\n    if (key === null) return null;', to: "    const key = raw.toString('utf8');" },
+  { rule: 'FD8', what: 'a driver name spelled without the exact check (the second fix round)', file: FD_FILES_GIT, from: " && !name.includes('\\0') && exactText(Buffer.from(name, 'utf8')) === name;", to: " && !name.includes('\\0');" },
+  { rule: 'FD8', what: 'the empty-named driver left unemptied (the third round)', file: FD_FILES_GIT, from: "    if (last < 'filter.'.length) continue;", to: "    if (last <= 'filter.'.length) continue;" },
+  { rule: 'FD8', control: true, what: 'a comment above the head', file: FD_FILES_GIT, from: "  '-c',\n  'core.fsmonitor=false',\n", to: "  // a control comment\n  '-c',\n  'core.fsmonitor=false',\n" },
+  // FD9, the folder held (D7, D10)
+  { rule: 'FD9', what: 'the after-proof dropped', file: FD_FILES_DOOR, from: "      if (!sameFolder(place, held)) return emptyAnswerOf(route, 'moved', q);\n", to: '' },
+  { rule: 'FD9', what: 'a working file read before git showed it', file: FD_FILES_DOOR, from: "  if (segments === null || !(await shown(r, path))) return { status: 'notshown', path, work: null, head: null };", to: "  if (segments === null) return { status: 'notshown', path, work: null, head: null };" },
+  { rule: 'FD9', what: 'a git call of a reading that proves nothing after it', file: FD_FILES_DOOR, from: '  const out = await filesGit(r.place, args, cap, undefined, keepFirst);\n  r.still();', to: '  const out = await filesGit(r.place, args, cap, undefined, keepFirst);' },
+  { rule: 'FD9', what: 'the hold never released', file: FD_FILES_DOOR, from: '      held?.release();', to: '      void held;' },
+  { rule: 'FD9', control: true, what: 'a comment above the after-proof', file: FD_FILES_DOOR, from: "      if (!sameFolder(place, held)) return emptyAnswerOf(route, 'moved', q);\n", to: "      // a control comment\n      if (!sameFolder(place, held)) return emptyAnswerOf(route, 'moved', q);\n" },
+  // FD10, the one grammar (D8)
+  { rule: 'FD10', what: '.git compared case-sensitively', file: FD_FILES_GIT, from: '  const folded = segment.toLowerCase();', to: '  const folded = segment;' },
+  { rule: 'FD10', what: 'the root answered without being asked for', file: FD_FILES_GIT, from: "  if (path === '.') return root ? [] : null;", to: "  if (path === '.') return [];" },
+  { rule: 'FD10', control: true, what: 'a comment in the grammar', file: FD_FILES_GIT, from: '  const folded = segment.toLowerCase();', to: '  // a control comment\n  const folded = segment.toLowerCase();' },
+  // FD11, both sides (D15)
+  { rule: 'FD11', what: 'the old side unasked', file: FD_FILES_DOOR, from: '  const sides = orig === undefined ? [path] : [path, orig];', to: '  const sides = [path];' },
+  { rule: 'FD11', control: true, what: 'a comment above the sides', file: FD_FILES_DOOR, from: '  const sides = orig === undefined ? [path] : [path, orig];', to: '  // a control comment\n  const sides = orig === undefined ? [path] : [path, orig];' },
+  // FD12, the caps (D10 to D17)
+  { rule: 'FD12', what: 'the file cap spelled again', file: FD_FILES_DOOR, from: 'const BLOB_READ_BYTES = REMOTE_FILE_MAX_BYTES + 1;', to: 'const BLOB_READ_BYTES = 90_000 + 1;' },
+  { rule: 'FD12', what: 'a read bound past the door’s', file: FD_FILES_DOOR, from: 'export const SHARED_FILES_READ_MS = 10_000;', to: 'export const SHARED_FILES_READ_MS = 16_000;' },
+  { rule: 'FD12', control: true, what: 'a comment above the read bound', file: FD_FILES_DOOR, from: 'export const SHARED_FILES_READ_MS = 10_000;', to: '// a control comment\nexport const SHARED_FILES_READ_MS = 10_000;' },
+  // FD13, quiet (D17)
+  { rule: 'FD13', what: 'a log line naming a path', file: FD_FILES_DOOR, from: '    filesLog.warn(`a shared files read answered ${word}`);', to: '    const path = word;\n    filesLog.warn(`a shared files read answered ${word}`, path);' },
+  { rule: 'FD13', control: true, what: 'a log line naming the status word alone', file: FD_FILES_DOOR, from: '    filesLog.warn(`a shared files read answered ${word}`);', to: '    filesLog.warn(`a shared files read answered ${word}`);\n    filesLog.info(`again ${word}`);' },
+  // FD14, one seam in main (D20)
+  { rule: 'FD14', what: 'putFile without the shared refusal', file: FD_MACHINES_IPC, from: '      refuseSharedMachine(input.machineId);\n      return putFileOnMachine(input);', to: '      return putFileOnMachine(input);' },
+  { rule: 'FD14', what: 'a shared listing handed to another reader', file: FD_MACHINES_IPC, from: '      if (isSharedMachineId(input.machineId)) return sharedListTree(input);', to: '      if (isSharedMachineId(input.machineId)) return sharedReviewFiles(input as never);' },
+  { rule: 'FD14', what: 'a read left off the seven', file: FD_FILES, from: "  'machines:readCommitFile',\n  'machines:readBranch'\n] as const);", to: "  'machines:readCommitFile'\n] as const);" },
+  { rule: 'FD14', control: true, what: 'a comment above putFile’s refusal', file: FD_MACHINES_IPC, from: '      refuseSharedMachine(input.machineId);\n      return putFileOnMachine(input);', to: '      // a control comment\n      refuseSharedMachine(input.machineId);\n      return putFileOnMachine(input);' },
+  // FD15, a line of its own (D23); THE THIRD ROUND (his ruling of 2026-12-08, "Redesign: own line")
+  { rule: 'FD15', what: 'a files read on the window’s agent', file: FD_CLIENT, from: '    return exchange(this.filesAgent, this.dial,', to: '    return exchange(this.agent as PinnedAgent, this.dial,' },
+  { rule: 'FD15', what: 'a files line opened before the door said it holds one', file: FD_CLIENT, from: '    if (this.lines.filesLine !== true || ms <= 0) return', to: '    if (ms <= 0) return' },
+  { rule: 'FD15', what: 'the files agent’s gate the window’s', file: FD_CLIENT, from: '              lines: new DoorLines(1),\n              alpn: SHARE_FILES_ALPN', to: '              lines: this.lines as DoorLines,\n              alpn: SHARE_FILES_ALPN' },
+  { rule: 'FD15', what: 'the window’s line naming no protocol', file: FD_CLIENT, from: '              lines: this.lines,\n              alpn: SHARE_WINDOW_ALPN', to: "              lines: this.lines,\n              alpn: ''" },
+  { rule: 'FD15', what: 'a files line the door did not answer as one handed over', file: FD_CLIENT, from: "          else if (socket.alpnProtocol !== SHARE_FILES_ALPN) {\n            fail('dial');\n            return;\n          }", to: '' },
+  { rule: 'FD15', what: 'the door’s word never noted', file: FD_CLIENT, from: '          if (target.alpn === SHARE_WINDOW_ALPN) target.lines.noteDoorAlpn(socket.alpnProtocol);\n          else if', to: '          if (target.alpn === SHARE_WINDOW_ALPN) void 0;\n          else if' },
+  { rule: 'FD15', what: 'the window’s gate counting files reads again', file: FD_CLIENT, from: '  begin(cut: (() => void) | null): () => void {', to: '  begin(cut: (() => void) | null, files = false): () => void {\n    void files;' },
+  { rule: 'FD15', what: 'the files reader on the window’s path', file: FD_FILES, from: 'await join.client.filesRead(target, until - Date.now());', to: 'await (join.client as unknown as { hold(t: string): Promise<DoorExchange> }).hold(target);' },
+  { rule: 'FD15', control: true, what: 'a comment in filesRead', file: FD_CLIENT, from: '    return exchange(this.filesAgent, this.dial,', to: '    // a control comment\n    return exchange(this.filesAgent, this.dial,' },
+  // FD16, nothing stored (D19, D25)
+  { rule: 'FD16', what: 'files written to the joins store', file: FD_SESSIONS, from: '  filesOf.set(joinId, { files, revision });', to: '  filesOf.set(joinId, { files, revision });\n  void withJoin(joinId, (j) => j);' },
+  { rule: 'FD16', what: 'the files fields set outside the one setter', file: FD_SESSIONS, from: '  filesOf.delete(joinId);', to: '  filesOf.set(joinId, { files: false, revision: 0 });' },
+  { rule: 'FD16', control: true, what: 'a comment in the one setter', file: FD_SESSIONS, from: '  filesOf.set(joinId, { files, revision });', to: '  // a control comment\n  filesOf.set(joinId, { files, revision });' },
+  // FD17, the files line at the door (THE THIRD ROUND)
+  { rule: 'FD17', what: 'a second spare', file: FD_LIMITS, from: 'export const PER_SOURCE_SPARE = 1;', to: 'export const PER_SOURCE_SPARE = 2;' },
+  { rule: 'FD17', what: 'a spare taking a place while the four are held', file: FD_LIMITS, from: "        if (kind !== 'spare' || count.held >= max) return false;", to: "        if (kind !== 'spare') return false;" },
+  { rule: 'FD17', what: 'a files line still holding its place', file: FD_LIMITS, from: "        if (kind === 'held') count.held -= 1;\n        else count.spare -= 1;\n        kind = 'files';", to: "        if (kind === 'spare') count.spare -= 1;\n        kind = 'files';" },
+  { rule: 'FD17', what: 'the door answering no protocol', file: FD_LISTENER, from: '      ALPNProtocols: [...DOOR_ALPN_PROTOCOLS]', to: '      ALPNProtocols: []' },
+  { rule: 'FD17', what: 'a phone’s key counted apart', file: FD_LISTENER, from: '      if (spki === null || channel === null || !filesKeys.has(spki) || filesLines.has(channel)) {', to: '      if (spki === null || channel === null || filesLines.has(channel)) {' },
+  { rule: 'FD17', what: 'a second files line of one device', file: FD_LISTENER, from: '      if (spki === null || channel === null || !filesKeys.has(spki) || filesLines.has(channel)) {', to: '      if (spki === null || channel === null || !filesKeys.has(spki)) {' },
+  { rule: 'FD17', what: 'a files line kept in its source’s count', file: FD_LISTENER, from: '      ticket.toFiles();\n      handOver();', to: '      ticket.settle();\n      handOver();' },
+  { rule: 'FD17', what: 'a connection handed over with no place', file: FD_LISTENER, from: '    if (ticket.othersUnsure() === 0) {\n      refuseSocket(tlsSocket, \'source-cap\');\n      return;\n    }', to: '    if (ticket.othersUnsure() === 0) {\n      handOver();\n      return;\n    }' },
+  { rule: 'FD17', what: 'a window route on a files line', file: FD_LISTENER, from: "    if (isFilesRow(route) !== state.files) return refuseRequest(res, 'route');", to: "    if (isFilesRow(route) && !state.files) return refuseRequest(res, 'route');" },
+  { rule: 'FD17', what: 'a files route on a window line', file: FD_LISTENER, from: "    if (isFilesRow(route) !== state.files) return refuseRequest(res, 'route');", to: "    if (!isFilesRow(route) && state.files) return refuseRequest(res, 'route');" },
+  { rule: 'FD17', what: 'a grant taken away left open', file: FD_LISTENER, from: '      if (lineState === undefined || lineState.spki === null || filesKeys.has(lineState.spki)) continue;', to: '      continue;' },
+  { rule: 'FD17', what: 'a pin’s files read loosely', file: FD_WIRE, from: '    if (files !== undefined && files !== true) return null;', to: '' },
+  { rule: 'FD17', what: 'the pins saying files for any scope', file: AR_PAIRING, from: '    holdsFilesRoutes(p.scope?.routes ?? []) ? {', to: '    p.scope !== undefined ? {' },
+  { rule: 'FD17', what: 'main composing its pins on its own', file: AR_IPC, from: '    return doorPinsOf(this.fields().phones);', to: '    return this.fields().phones.map((p) => ({ phoneId: p.id, spkiSha256: clientKeyPinOf(p.clientKey) }));' },
+  { rule: 'FD17', control: true, what: 'a comment above the files branch', file: FD_LISTENER, from: '      ticket.toFiles();\n      handOver();', to: '      // a control comment\n      ticket.toFiles();\n      handOver();' },
+  // PR1, PR7 and SP2, moved by this phase
+  { rule: 'PR1', what: 'the files rows before the four', file: NS_TABLE, from: "  { id: 'answer', method: 'POST', path: '/v1/answer' },\n  { id: 'tree', method: 'GET', path: '/v1/tree' },", to: "  { id: 'tree', method: 'GET', path: '/v1/tree' },\n  { id: 'answer', method: 'POST', path: '/v1/answer' }," },
+  { rule: 'PR1', control: true, what: 'a comment between the four and the five', file: NS_TABLE, from: "  { id: 'answer', method: 'POST', path: '/v1/answer' },\n  { id: 'tree', method: 'GET', path: '/v1/tree' },", to: "  { id: 'answer', method: 'POST', path: '/v1/answer' },\n  // a control comment\n  { id: 'tree', method: 'GET', path: '/v1/tree' }," },
+  { rule: 'PR7', what: 'the draft composing with a files value of its own', file: SP_INVITES, from: "      routes: scopeRoutesFor('read', flavor, files),", to: "      routes: scopeRoutesFor('read', flavor, true)," },
+  { rule: 'PR7', control: true, what: 'a comment above the draft’s routes', file: SP_INVITES, from: "      routes: scopeRoutesFor('read', flavor, files),", to: "      // a control comment\n      routes: scopeRoutesFor('read', flavor, files)," },
+  { rule: 'SP2', what: 'the honest join of an invite made with the box refused', file: AR_PAIRING, from: '  if (!filesRoutesWhole(invite.routes)) return false;\n', to: "  if (!filesRoutesWhole(invite.routes) || invite.routes.includes('tree')) return false;\n" },
+  { rule: 'SP2', control: true, what: 'a comment above the join’s files check', file: AR_PAIRING, from: '  if (!filesRoutesWhole(invite.routes)) return false;\n', to: '  // a control comment\n  if (!filesRoutesWhole(invite.routes)) return false;\n' }
+];
+
+/** The rules Phase 382 moved or added, each the function that reads it, for its self-test. */
+const P382_SELF_TEST_RULES = [...FD_RULE_IDS, 'PR1', 'PR7', 'SP2'];
+
+/** What the Phase 382 self-test proved, printed above the rule table. */
+const p382SelfTestLines = [];
+
+async function p382SelfTest() {
+  if (process.env['P313_NO_SELF_TEST'] === '1') {
+    p382SelfTestLines.push('self-test skipped: P313_NO_SELF_TEST=1, which ablation:p313 sets for the read gate inside its clone');
+    return;
+  }
+  const runs = new Map([...P378_RULE_RUNS, ...P379_RULE_RUNS, ...P382_RULE_RUNS]);
+  const covered = new Set();
+  const controlled = new Set();
+  for (const plant of P382_SELF_TESTS) {
+    const run = runs.get(plant.rule);
+    checked(plant.rule);
+    const text = existsSync(plant.file) ? readFileSync(plant.file, 'utf8') : null;
+    const count = text === null ? 0 : text.split(plant.from).length - 1;
+    if (run === undefined || count !== 1) {
+      fail(plant.rule, `the self-test's ${plant.control === true ? 'control' : 'plant'} "${plant.what}" found its text ${String(count)} time(s) in ${rel(plant.file)}; it names it exactly once. Re-point it at the clause it reads, or ${plant.rule}'s Phase 382 self-test proves nothing (build/p382/SPEC.md §8.2)`);
+      continue;
+    }
+    const keptFailures = new Map([...failures].map(([k, v]) => [k, [...v]]));
+    const keptChecks = new Map(checks);
+    OVERLAY.set(plant.file, text.replace(plant.from, () => plant.to));
+    overlayParsed.clear();
+    let threw = null;
+    try {
+      await run();
+    } catch (err) {
+      threw = err instanceof Error ? err.message : String(err);
+    }
+    const own = failures.get(plant.rule).slice(keptFailures.get(plant.rule).length);
+    const counted = own.filter((f) => !P348_NOT_A_FINDING.test(f));
+    OVERLAY.clear();
+    overlayParsed.clear();
+    for (const [k, v] of keptFailures) failures.set(k, v);
+    for (const [k, v] of keptChecks) checks.set(k, v);
+    checked(plant.rule);
+    if (plant.control === true) {
+      controlled.add(plant.rule);
+      if (threw !== null || own.length > 0) fail(plant.rule, `the self-test's control planted ${plant.what} in ${rel(plant.file)}, which breaks no clause, and ${plant.rule} went red (${(threw ?? own[0]).slice(0, 120)}); a rule reads its clause, never the bytes around it (build/p382/SPEC.md §8.2)`);
+      else p382SelfTestLines.push(`self-test ${plant.rule}: control, ${plant.what} → green, as it must be`);
+      continue;
+    }
+    covered.add(plant.rule);
+    if (threw !== null) {
+      fail(plant.rule, `the self-test planted ${plant.what} in ${rel(plant.file)} and ${plant.rule} threw (${threw.slice(0, 120)}) rather than reading it; a rule answers a broken source with a finding (build/p382/SPEC.md §8.2)`);
+    } else if (counted.length === 0) {
+      fail(plant.rule, `the self-test planted ${plant.what} in ${rel(plant.file)} and ${plant.rule} stayed green, so it cannot see the clause it exists for (build/p382/SPEC.md §8.2)`);
+    } else {
+      p382SelfTestLines.push(`self-test ${plant.rule}: ${plant.what} → red, as it must be (${counted[0].slice(0, 90)}${counted[0].length > 90 ? '…' : ''})`);
+    }
+  }
+  for (const id of P382_SELF_TEST_RULES) {
+    if (!covered.has(id)) fail(id, `the Phase 382 self-test plants nothing under ${id}; every clause this phase moved or added is shown red on its own break (build/p382/SPEC.md §8.2)`);
+    if (!controlled.has(id)) fail(id, `the Phase 382 self-test plants no control under ${id}; every such rule is shown green beside an unedited control (build/p382/SPEC.md §8.2)`);
+  }
+}
+
+/** FD1 to FD16, then a red for any rule that checked nothing. */
+async function p382Rules() {
+  for (const [id, run] of P382_RULE_RUNS) {
+    try {
+      await run();
+    } catch (err) {
+      fail(id, `the rule could not be read: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+  for (const id of FD_RULE_IDS) if (checks.get(id) === 0 && failures.get(id).length === 0) fail(id, 'the rule checked nothing, so it proves nothing (build/p382/SPEC.md §8.2)');
 }
 
 // ---------------------------------------------------------------------------
@@ -27820,7 +29580,13 @@ const PHASES = [
   // (build/p381/SPEC.md §8.2). Its rules drive functions in memory.
   ['a joined project on the phone', p381Rules, 'JS1'],
   // Then each JS rule is shown red on its own clause, beside a control.
-  ['the Phase 381 self-test', p381SelfTest, 'JS1']
+  ['the Phase 381 self-test', p381SelfTest, 'JS1'],
+  // PHASE 382, a Sessions share can show the project's files and git history
+  // (build/p382/SPEC.md §8.2). Its rules drive functions in memory.
+  ['the shared project’s files and history', p382Rules, 'FD1'],
+  // Then each FD rule, and each rule this phase moved, is shown red on its own
+  // clause, beside a control.
+  ['the Phase 382 self-test', p382SelfTest, 'FD1']
 ];
 
 for (const [name, run, onError] of PHASES) {
@@ -27831,7 +29597,7 @@ for (const [name, run, onError] of PHASES) {
   }
 }
 
-for (const line of [...p348SelfTestLines, ...p349SelfTestLines, ...p350SelfTestLines, ...p377SelfTestLines, ...p378SelfTestLines, ...p379SelfTestLines, ...p3782SelfTestLines, ...p380SelfTestLines, ...p3801SelfTestLines, ...p381SelfTestLines]) process.stdout.write(`  ${line}\n`);
+for (const line of [...p348SelfTestLines, ...p349SelfTestLines, ...p350SelfTestLines, ...p377SelfTestLines, ...p378SelfTestLines, ...p379SelfTestLines, ...p3782SelfTestLines, ...p380SelfTestLines, ...p3801SelfTestLines, ...p381SelfTestLines, ...p382SelfTestLines]) process.stdout.write(`  ${line}\n`);
 let red = 0;
 let total = 0;
 for (const [id, owner, title] of RULES) {

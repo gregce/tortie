@@ -48,6 +48,10 @@
  * `sharing:proposeShare` gains the sheet's Mode: an Orchestrator draft reads
  * the project's origin first, so the host's `remoteOf` answers what the folder
  * holds now, and a Sessions draft is handed on exactly as it was (row P3).
+ *
+ * PHASE 382 (build/p382/SPEC.md D3): `sharing:proposeShare` takes a third,
+ * optional argument, the share sheet's Files and history box, handed on ONLY
+ * when it is exactly `true`; any other value is the draft before this phase.
  */
 
 import type { IpcMain } from 'electron';
@@ -296,7 +300,7 @@ export function registerSharingIpc(ipcMain: IpcMain, deps: SharingIpcDeps): void
 
   // ---- On the Mac that owns the sessions: handed to the door's host ----
   handle(ipcMain, 'sharing:status', () => owner()?.sharingStatus() ?? NO_DOOR_STATUS);
-  handle(ipcMain, 'sharing:proposeShare', async (_e, folder, flavor): Promise<SharedShareDraft> => {
+  handle(ipcMain, 'sharing:proposeShare', async (_e, folder, flavor, files): Promise<SharedShareDraft> => {
     const port = owner();
     if (port === null || !isText(folder, 4_096)) {
       return { draft: '', line: '', details: [], hash: '', name: '', folder: typeof folder === 'string' ? folder : '', refusal: NO_DOOR };
@@ -308,6 +312,9 @@ export function registerSharingIpc(ipcMain: IpcMain, deps: SharingIpcDeps): void
       await warmedRemote(deps.orchestrator, folder);
       return port.proposeShare(folder, 'orchestrator');
     }
+    // PHASE 382 (build/p382/SPEC.md D3): the files and history routes ONLY when
+    // the sheet sent exactly `true`; anything else is the Sessions draft it was.
+    if (files === true) return port.proposeShare(folder, undefined, true);
     return port.proposeShare(folder);
   });
   handle(ipcMain, 'sharing:confirmShare', (_e, input): SharedShareResult => {

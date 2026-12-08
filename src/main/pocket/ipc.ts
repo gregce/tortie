@@ -195,6 +195,16 @@
  *     https remote, its hub is made after the record and the store write, and
  *     a hub that could not be made takes its link back (a subtraction).
  *
+ * ## Files and history (Phase 382, build/p382/SPEC.md D3 to D6, D31)
+ *
+ * A Sessions share made with the box ticked carries the five files routes in
+ * its stored routes ({@link PocketHost.proposeShare}'s `files`, passed only
+ * when it is exactly `true`). The posted peer set is `./device-scope.ts`'s
+ * `postedPeerRoutesOf` alone, the five only while a device or open invite holds
+ * them and a files port ({@link PocketHostDeps.files}) was composed; the
+ * status rows that hold them say `files`. This module reads no folder: the
+ * files port does, after the peer handler's asks.
+ *
  * ## What this module does not do
  *
  * It reads no credential and names neither `main/credentials/` nor
@@ -311,9 +321,11 @@ import { createDeviceRoutes } from './device-routes';
 import {
   POCKET_EVERY_AGENT,
   POCKET_EVERY_AGENT_AND_SHELL,
+  holdsFilesRoutes,
   holdsOrchestratorRoutes,
   isOrchestratorScope,
   loweredScopeOf,
+  postedPeerRoutesOf,
   raisedScopeOf,
   servedForDevice,
   sessionInScope,
@@ -322,7 +334,7 @@ import {
 } from './device-scope';
 import { scopedPocketWrites } from './device-writes';
 import { pairingBindingOf, signRequest } from './door-crypto';
-import { POCKET_PEER_ROUTE_IDS, type PocketPeerRouteId } from './door/table';
+import type { PocketPeerRouteId } from './door/table';
 import { isDoorPeerRequest, type DoorPin, type DoorSpawner } from './door/wire';
 import { PocketInvites, SHARE_MOVED, isOrchestratorInvite } from './invites';
 import {
@@ -354,10 +366,10 @@ import {
   PocketPairing,
   PocketRequestVerifier,
   assertPocketDoorMayBind,
-  clientKeyPinOf,
   confirmPocketDoor,
   describePocketDoor,
   devicesWithScope,
+  doorPinsOf,
   fieldsWithInvite,
   forgetPocketDoor,
   inviteFieldsOf,
@@ -410,7 +422,7 @@ import {
 } from './routes';
 import { createPocketHandler } from './server';
 import type { PocketHandlerDeps } from './server';
-import { createPeerHandler, type PocketPeerPort } from './peer-server';
+import { createPeerHandler, type PocketFilesPort, type PocketPeerPort } from './peer-server';
 import {
   NO_WRITE_DEVICE,
   createPocketWriteHandler,
@@ -505,6 +517,15 @@ function raiseConsentOf(input: unknown): { device: string; linesRead: string[]; 
  * Sessions rows alone: an Orchestrator row is Claude Code's by every reader and
  * never reaches here.
  */
+/**
+ * PHASE 382 (build/p382/SPEC.md D31): a Sessions Mac's or open link's status
+ * row with `files` appended when its stored routes hold the five files routes;
+ * any other row is answered as it is, key for key the parent's.
+ */
+function withFilesMark<Row extends object>(row: Row, routes: readonly string[]): Row | (Row & { files: true }) {
+  return holdsFilesRoutes(routes) ? { ...row, files: true } : row;
+}
+
 function withAgentReach<Row extends object>(
   row: Row,
   agent: PocketDeviceAgent
@@ -712,6 +733,13 @@ export interface PocketHostDeps {
    * empty and every peer route is refused before anything is read.
    */
   peer?: PocketPeerPort;
+  /**
+   * THE FILES PORT (Phase 382, build/p382/SPEC.md D5, D6): what the five files
+   * routes are answered with, `src/main/sharing/files-door.ts`'s, handed in by
+   * `src/main/capabilities.ts` and tests alone. ABSENT, the five are never
+   * posted and every files route is refused before anything is read.
+   */
+  files?: PocketFilesPort;
   /** What an Orchestrator share asks outside the door (Phase 379, {@link PocketOrchestratorPort}). */
   orchestrator?: PocketOrchestratorPort;
   /**
@@ -744,8 +772,11 @@ export interface PocketHostDeps {
  */
 export interface PocketSharingPort {
   sharingStatus(): SharedOwnerStatus;
-  /** Phase 379 (D13): a renderer's `flavor` that is not exactly `orchestrator` reads as a Sessions share. */
-  proposeShare(folder: string, flavor?: SharedFlavor): SharedShareDraft;
+  /**
+   * Phase 379 (D13): a renderer's `flavor` that is not exactly `orchestrator` reads as a Sessions share.
+   * Phase 382 (D3): `files` exactly `true` on a Sessions share drafts the files and history routes.
+   */
+  proposeShare(folder: string, flavor?: SharedFlavor, files?: boolean): SharedShareDraft;
   confirmShare(input: { draft: string; linesRead: string[]; hashRead: string }): SharedShareResult;
   cancelInvite(id: string): SharedOwnerStatus;
   copyInviteLink(id: string): boolean;
@@ -1242,7 +1273,9 @@ export class PocketHost implements PocketSharingPort {
       verify: (input) => this.verifyRequest(input),
       device: (phoneId) => this.deviceOf(phoneId),
       stillPaired: (phoneId) => this.stillPaired(phoneId),
-      peer: deps.peer ?? ABSENT_PEER
+      peer: deps.peer ?? ABSENT_PEER,
+      // PHASE 382 (D6): the files port, or none: every files route then 404.
+      ...(deps.files === undefined ? {} : { files: deps.files })
     });
     // THE ONE DISPATCH (D11): a peer route to the peer handler, every other
     // request to the shipping handler as it arrived. Nothing else is decided.
@@ -1407,12 +1440,13 @@ export class PocketHost implements PocketSharingPort {
     return true;
   }
 
-  /** The paired phones' client-key pins, as the door process checks them. */
+  /**
+   * The paired phones' client-key pins, as the door process checks them; since
+   * Phase 382's third round each says `files` when its device holds the five
+   * files routes (`./pairing.ts`'s `doorPinsOf`, the one rule).
+   */
   private pins(): DoorPin[] {
-    return this.fields().phones.map((p) => ({
-      phoneId: p.id,
-      spkiSha256: clientKeyPinOf(p.clientKey)
-    }));
+    return doorPinsOf(this.fields().phones);
   }
 
   /**
@@ -1569,11 +1603,10 @@ export class PocketHost implements PocketSharingPort {
    * the signature; this is what the door process may forward at all.
    */
   private peerRoutes(): readonly PocketPeerRouteId[] {
-    if (this.deps.peer === undefined) return [];
-    const fields = this.fields();
-    const held = fields.phones.some((phone) => isOrchestratorScope(phone.scope));
-    const open = (fields.invites ?? []).some((invite) => holdsOrchestratorRoutes(invite.routes));
-    return held || open ? POCKET_PEER_ROUTE_IDS : [];
+    // PHASE 382 (build/p382/SPEC.md D5): the ONE composer, over the fields and
+    // which ports were composed: the four for an Orchestrator share, the five
+    // files routes for a Sessions share made with the box, none otherwise.
+    return postedPeerRoutesOf(this.fields(), { peer: this.deps.peer !== undefined, files: this.deps.files !== undefined });
   }
 
   /** Is this peer route one the door serves now (D11)? Main's own answer, which the peer handler asks first. */
@@ -3109,7 +3142,8 @@ export class PocketHost implements PocketSharingPort {
       if (isOrchestratorScope(scope)) {
         macs.push({ ...mac, flavor: 'orchestrator', keysSent: this.keysSentTo(phone.id) });
       } else {
-        macs.push(withAgentReach(mac, scope.agent));
+        // PHASE 382 (D31): a Mac that also reads the folder's files says so.
+        macs.push(withFilesMark(withAgentReach(mac, scope.agent), scope.routes));
       }
     }
     // PHASE 379 (D13, D6; the integrator): an Orchestrator invite says so, and
@@ -3120,7 +3154,7 @@ export class PocketHost implements PocketSharingPort {
       const open: SharedOpenInvite = { id: invite.id, folder: invite.project, name: invite.name, end: invite.end };
       // PHASE 380 (D16), 380.1 (D12): an every-agent link says so, and one that
       // also reaches shells says that; a Claude Code link's row is the parent's.
-      if (!isOrchestratorInvite(invite)) return withAgentReach(open, invite.agent);
+      if (!isOrchestratorInvite(invite)) return withFilesMark(withAgentReach(open, invite.agent), invite.routes);
       orchestratorFolders.add(invite.project);
       return { ...open, flavor: 'orchestrator' };
     });
@@ -3145,8 +3179,12 @@ export class PocketHost implements PocketSharingPort {
    * limit of open invites, when the door's pins would pass their cap, or for
    * a folder an invite cannot carry.
    */
-  proposeShare(folder: string, flavor?: SharedFlavor): SharedShareDraft {
+  proposeShare(folder: string, flavor?: SharedFlavor, files?: boolean): SharedShareDraft {
     const asked = typeof folder === 'string' ? folder : '';
+    // PHASE 382 (build/p382/SPEC.md D3): files only when the renderer sent
+    // EXACTLY `true`, and never on an Orchestrator share; anything else is the
+    // draft before this phase, byte for byte.
+    const withFiles = files === true && flavor !== 'orchestrator';
     // PHASE 379 (D13): a newer proposal replaces the draft his press may name,
     // as `./invites.ts` replaces its own, and the flavor is the closed pair: a
     // renderer's word reads as the narrower share unless it is exactly
@@ -3163,7 +3201,9 @@ export class PocketHost implements PocketSharingPort {
         ? { refusal }
         : orchestrator
           ? this.invites.draft(asked, asked.length > 0 ? this.projectNameOf(asked) : '', 'orchestrator')
-          : this.invites.draft(asked, asked.length > 0 ? this.projectNameOf(asked) : '');
+          : withFiles
+            ? this.invites.draft(asked, asked.length > 0 ? this.projectNameOf(asked) : '', 'sessions', true)
+            : this.invites.draft(asked, asked.length > 0 ? this.projectNameOf(asked) : '');
     if ('refusal' in drafted) {
       return {
         draft: '',
@@ -3192,7 +3232,9 @@ export class PocketHost implements PocketSharingPort {
       // key for key.
       ...(orchestrator
         ? { flavor: 'orchestrator' as const, folderLine: this.hubRefusals.get(drafted.invite.project) ?? null }
-        : {})
+        : {}),
+      // PHASE 382 (D30): a draft made with the box says so; every other draft is the parent's, key for key.
+      ...(withFiles ? { files: true as const } : {})
     };
   }
 
@@ -4049,6 +4091,12 @@ export class PocketHost implements PocketSharingPort {
       this.deps.peer?.deviceRemoved(phoneId);
     } catch (err) {
       pocketLog.warn(`the peer port could not drop a release: ${err instanceof Error ? err.name : typeof err}`);
+    }
+    // PHASE 382 (D6): the files port drops what it queued for the device.
+    try {
+      this.deps.files?.deviceRemoved(phoneId);
+    } catch (err) {
+      pocketLog.warn(`the files port could not drop a device: ${err instanceof Error ? err.name : typeof err}`);
     }
     for (const listener of [...this.removedListeners]) {
       try {

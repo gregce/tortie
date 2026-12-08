@@ -336,6 +336,16 @@
   color: var(--text-secondary);
 }
 
+/* Phase 382 (build/p382/SPEC.md D31): the files mark sits after the reach
+   mark, the same way and by the same tokens, on a row whose share includes
+   the files and history. */
+.set-shared-files {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: var(--space-2);
+  color: var(--text-secondary);
+}
+
 .set-shared-actions {
   margin-left: auto;
   flex: 0 0 auto;

@@ -64,12 +64,17 @@
  * ../machines/use-remote-reread.ts now, the same hook every remote view uses.
  * It reads for NONE of Tortie's own writes, because a commit made over there
  * is not a push and GitHub has nothing new to say about it.
+ *
+ * PHASE 382 (build/p382/SPEC.md D26). A project another Mac shared draws no
+ * Runs group at all and asks nothing: `RemoteRunsSection` returns null for a
+ * `share:` target before any hook runs, and the group is `RemoteRunsGroup`.
  */
 
 import React, { useEffect, useMemo } from 'react';
 import type { WorkspaceTarget } from '@shared/workspace-target';
 import { targetKey } from '@shared/workspace-target';
 import type { MachineRunsMode } from '@shared/ipc';
+import { isSharedMachineId } from '@shared/shared-projects';
 import { useNow } from '../format';
 import { Codicon } from '../icons';
 import {
@@ -285,6 +290,21 @@ export function RemoteRunsSection({
 }: {
   target: WorkspaceTarget;
   /** The machine's label as the view above already resolved it. */
+  label: string;
+}): React.JSX.Element | null {
+  // PHASE 382 (build/p382/SPEC.md D26). A project another Mac shared draws no
+  // Runs and asks nothing: its read starts gh on this Mac, about a repository
+  // that is not here. ../scm/ScmSection.tsx does not mount it for one either.
+  if (isSharedMachineId(target.machineId)) return null;
+  return <RemoteRunsGroup target={target} label={label} />;
+}
+
+/** The group itself, mounted for a folder on a machine (never a share). */
+function RemoteRunsGroup({
+  target,
+  label
+}: {
+  target: WorkspaceTarget;
   label: string;
 }): React.JSX.Element {
   const entry = useRemoteRuns((s) => remoteRunsOf(s.byTarget, target));

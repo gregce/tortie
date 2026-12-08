@@ -64,6 +64,19 @@
  * because a slow answer to his phone had held the last line and made the
  * window's keys wait 7.6 s.
  *
+ * Since Phase 382 (build/p382/SPEC.md D23) the shared project's FILES are read
+ * through {@link ShareClient.filesRead}, and since its third round (his ruling
+ * of 2026-12-08, "Redesign: own line") ON A CONNECTION OF THEIR OWN: one files
+ * line per join, its own {@link DoorLines} gate of one, named to the door by the
+ * ALPN protocol `SHARE_FILES_ALPN` (`../pocket/door/limits.ts`), which an owner's
+ * door of this version counts apart from this address's four. No files read
+ * ever rides the window's lines, and no window request or read of his phone
+ * ever rides the files line, so a files read cannot hold, delay or be queued
+ * ahead of a key, a list read, a pane's poll or his phone's read. The window's
+ * lines name `SHARE_WINDOW_ALPN`; an owner's door that answers it holds files
+ * lines apart ({@link DoorLines.filesLine}), and the files line is opened only
+ * then, so an earlier owner is never sent one.
+ *
  * ## A line is given back once the door has closed it
  *
  * The door counts a line from its connection until it has seen it close, and
@@ -204,7 +217,7 @@ import type {
 import { sessionNameRefusal } from '@shared/session-names';
 import { isHarnessLaunch } from '../harness/launch-gate';
 import { SHARE_PAIRING_INFOS, pairingBindingOf, sealPresentationWith, signRequest } from '../pocket/door-crypto';
-import { KEEP_ALIVE_TIMEOUT_MS, PER_SOURCE_MAX, POCKET_PEER_BODY_CAPS } from '../pocket/door/limits';
+import { KEEP_ALIVE_TIMEOUT_MS, PER_SOURCE_MAX, POCKET_PEER_BODY_CAPS, SHARE_FILES_ALPN, SHARE_WINDOW_ALPN } from '../pocket/door/limits';
 import { DOOR_ANSWER_MAX_BYTES, type DoorSignatureHeaders } from '../pocket/door/wire';
 import { phoneIdOf } from '../pocket/pairing';
 import { heldSentence } from './held-text';
@@ -379,9 +392,21 @@ export class DoorLines {
   private peak = 0;
   private readonly waiting: Array<() => void> = [];
   readonly agents = new Set<PinnedAgent>();
+  /**
+   * PHASE 382's THIRD ROUND: whether this door holds a files line apart, as its
+   * window lines' handshakes last said (it answered `SHARE_WINDOW_ALPN`), or
+   * null before any said. A files line is opened only while it is true.
+   */
+  filesLine: boolean | null = null;
+
+  /**
+   * The most lines this gate lets open at once: the window's {@link SHARE_LINES_MAX}
+   * for one door, or (Phase 382's third round) ONE for a join's files line.
+   */
+  constructor(readonly max: number = SHARE_LINES_MAX) {}
 
   async take(): Promise<() => void> {
-    while (this.open >= SHARE_LINES_MAX) {
+    while (this.open >= this.max) {
       for (const agent of this.agents) if (agent.dropOneIdle()) break;
       await new Promise<void>((resolve) => this.waiting.push(resolve));
     }
@@ -399,6 +424,11 @@ export class DoorLines {
   /** Whether a request waits for a line: a line a join no longer uses is closed for it. */
   hasWaiting(): boolean {
     return this.waiting.length > 0;
+  }
+
+  /** PHASE 382's THIRD ROUND: what a window line's handshake said of the door's files lines. */
+  noteDoorAlpn(alpn: string | false | null): void {
+    this.filesLine = alpn === SHARE_WINDOW_ALPN;
   }
 
   /** Open now, and the most ever open at once. For the tests (C4). */
@@ -495,6 +525,12 @@ interface PinnedTarget {
   /** Null for `/pair`: a device that is not paired yet has no certificate. */
   readonly identity: ClientIdentity | null;
   readonly lines: DoorLines;
+  /**
+   * PHASE 382's THIRD ROUND: the ALPN protocol every line of this target names:
+   * `SHARE_WINDOW_ALPN` for the window's lines and `/pair`, `SHARE_FILES_ALPN`
+   * for a join's files line.
+   */
+  readonly alpn: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -555,6 +591,17 @@ function retireLine(socket: Duplex, agent: HttpsAgent | null): void {
   socket.end();
 }
 
+/**
+ * PHASE 382's THIRD ROUND: the ALPN protocols a line offers. A files line offers
+ * its own alone, so a door that does not hold files lines apart never takes it
+ * for anything else; every other line offers the window's and then HTTP/1.1, so
+ * a server that answers HTTP/1.1 alone (Node's own `https.Server` does) is
+ * answered as before rather than refusing the handshake.
+ */
+function alpnOfferOf(alpn: string): string[] {
+  return alpn === SHARE_FILES_ALPN ? [alpn] : [alpn, 'http/1.1'];
+}
+
 /** One pinned TLS 1.3 connection, handed over only once the pin held. */
 function connectPinned(target: PinnedTarget): Promise<TLSSocket> {
   return target.lines.take().then(
@@ -569,7 +616,9 @@ function connectPinned(target: PinnedTarget): Promise<TLSSocket> {
           maxVersion: 'TLSv1.3',
           // The door's certificate is its own; the PIN is the check, below.
           rejectUnauthorized: false,
-          ...(target.identity === null ? {} : { cert: target.identity.certPem, key: target.identity.keyPem })
+          ...(target.identity === null ? {} : { cert: target.identity.certPem, key: target.identity.keyPem }),
+          // PHASE 382's THIRD ROUND: the window's lines and a files line each say which they are.
+          ALPNProtocols: alpnOfferOf(target.alpn)
         });
         const line: LineClose = { connected: false, since: null, bound: null };
         lineCloses.set(socket, line);
@@ -606,6 +655,14 @@ function connectPinned(target: PinnedTarget): Promise<TLSSocket> {
             fail('pin');
             return;
           }
+          // PHASE 382's THIRD ROUND: a window line's handshake says whether the
+          // door holds a files line apart; a files line the door did not answer
+          // as one is closed before a byte of a request is written to it.
+          if (target.alpn === SHARE_WINDOW_ALPN) target.lines.noteDoorAlpn(socket.alpnProtocol);
+          else if (socket.alpnProtocol !== SHARE_FILES_ALPN) {
+            fail('dial');
+            return;
+          }
           settled = true;
           clearTimeout(timer);
           resolve(socket);
@@ -624,9 +681,9 @@ class PinnedAgent extends HttpsAgent {
   constructor(private readonly target: PinnedTarget, keepAlive: boolean) {
     super({
       keepAlive,
-      maxSockets: SHARE_LINES_MAX,
-      maxTotalSockets: SHARE_LINES_MAX,
-      maxFreeSockets: SHARE_LINES_MAX,
+      maxSockets: target.lines.max,
+      maxTotalSockets: target.lines.max,
+      maxFreeSockets: target.lines.max,
       timeout: SHARE_IDLE_LINE_MS,
       scheduling: 'fifo'
     });
@@ -940,7 +997,7 @@ export async function presentToDoor(input: {
     secret.fill(0);
   }
   if (input.stopped()) return { state: 'fault', fault: 'closed' };
-  const agent = new PinnedAgent({ dial: input.dial, pin: input.door.fp, identity: null, lines: doorLinesFor(input.dial) }, false);
+  const agent = new PinnedAgent({ dial: input.dial, pin: input.door.fp, identity: null, lines: doorLinesFor(input.dial), alpn: SHARE_WINDOW_ALPN }, false);
   try {
     const answer = await exchange(
       agent,
@@ -1292,6 +1349,8 @@ export interface ShareClientJoin {
 export class ShareClient {
   readonly deviceId: string;
   private readonly agent: PinnedAgent | null;
+  /** PHASE 382's THIRD ROUND: this join's ONE files line, behind a gate of its own, never the window's. */
+  private readonly filesAgent: PinnedAgent | null;
   private readonly dial: ShareDial | null;
   private readonly lines: DoorLines | null;
   private readonly signKey: KeyObject;
@@ -1351,7 +1410,24 @@ export class ShareClient {
                 certPem: certPemOf(join.device.cert),
                 keyPem: privateKeyOf(join.device.clientPrivate).export({ type: 'pkcs8', format: 'pem' }).toString()
               },
-              lines: this.lines
+              lines: this.lines,
+              alpn: SHARE_WINDOW_ALPN
+            },
+            true
+          );
+    this.filesAgent =
+      this.dial === null
+        ? null
+        : new PinnedAgent(
+            {
+              dial: this.dial,
+              pin: join.door.fp,
+              identity: {
+                certPem: certPemOf(join.device.cert),
+                keyPem: privateKeyOf(join.device.clientPrivate).export({ type: 'pkcs8', format: 'pem' }).toString()
+              },
+              lines: new DoorLines(1),
+              alpn: SHARE_FILES_ALPN
             },
             true
           );
@@ -1425,6 +1501,24 @@ export class ShareClient {
       if (answer.ok || answer.fault !== 'yielded') return answer;
       await new Promise((resolve) => setTimeout(resolve, SHARE_PHONE_AGAIN_MS));
     }
+  }
+
+  /**
+   * PHASE 382 (build/p382/SPEC.md D23): one signed GET of the shared project's
+   * FILES (`/v1/tree`, `/v1/file`, `/v1/changes`, `/v1/log`, `/v1/commit`).
+   * THE THIRD ROUND (his ruling of 2026-12-08, "Redesign: own line"): ON THIS
+   * JOIN'S OWN FILES LINE, never a window line, so it never holds, delays or is
+   * queued ahead of a key, a list read, a pane's poll or his phone's read. It
+   * is asked only while the door's window lines said it holds files lines
+   * apart ({@link DoorLines.filesLine}); otherwise nothing is opened and the
+   * answer is `nodial` with nothing sent, so an earlier owner is never sent
+   * one. It ends by `ms`, its line included; a broken line is not asked again
+   * here, the window asks again on its own next read.
+   */
+  async filesRead(target: string, ms: number): Promise<DoorExchange> {
+    if (this.closed || this.filesAgent === null || this.dial === null || this.lines === null) return { ok: false, fault: this.closed ? 'closed' : 'nodial', sent: false };
+    if (this.lines.filesLine !== true || ms <= 0) return { ok: false, fault: 'nodial', sent: false };
+    return exchange(this.filesAgent, this.dial, 'GET', target, { ...this.signed('GET', target, Buffer.alloc(0)) }, null, Math.min(SHARE_REQUEST_MS, ms));
   }
 
   /** One signed POST. NEVER retried, whatever became of it (D29). */
@@ -1819,6 +1913,7 @@ export class ShareClient {
   close(): void {
     this.closed = true;
     this.agent?.close();
+    this.filesAgent?.close();
     for (const wake of this.pollQueue.splice(0)) wake();
     for (const wake of this.holdQueue.splice(0)) wake();
     for (const wake of [...this.sleepers]) wake();

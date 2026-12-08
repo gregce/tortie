@@ -300,17 +300,21 @@ function labelOf(machineId: string): string {
   return row === null ? machineId : machineLabelOf(row);
 }
 
-/** Everything but the commits, for the five answers that carry none. */
-function answerWithout(
+/**
+ * Everything but the commits, for the five answers that carry none. Phase 382's shared history
+ * (`src/main/sharing/files.ts`) asks it too, naming the label itself: a share is no machine row.
+ */
+export function answerWithout(
   input: MachineHistoryInput,
   mode: MachineHistoryResult['mode'],
   maxCount: number,
-  started: number
+  started: number,
+  label: string = labelOf(input.machineId)
 ): MachineHistoryResult {
   const now = Date.now();
   return {
     machineId: input.machineId,
-    machineLabel: labelOf(input.machineId),
+    machineLabel: label,
     cwd: typeof input.cwd === 'string' ? input.cwd : '',
     mode,
     entries: [],

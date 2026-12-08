@@ -1,0 +1,2766 @@
+{
+  "about": "Phase 382's made-up readings of the F arms (build/p382/SPEC.md §10.1), every one invented (no path, name or canary of a run); and moved382, the honest reading of SH before Phase 382 (a Sessions link made with no box), which must no longer pass. Since the third round (his ruling of 2026-12-08, \"Redesign: own line\") FK holds the Explorer reading with two panes held and the door's count, FQ the orders a slow owner makes, and FO and FN a files line refused before HTTP.",
+  "readings": 129,
+  "honest": {
+    "F0": {
+      "fixture": true,
+      "exit": 0,
+      "stable": true,
+      "sameCount": 263,
+      "deepEqual": true,
+      "sameLine": "e16a7d09a2454a328cf9e28b0acc824df30e79d63063db903ea9eb01edccf3fd",
+      "moves200": 56
+    },
+    "FS": {
+      "box": {
+        "drawn": true,
+        "checked": true,
+        "disabled": false,
+        "label": "Files and history"
+      },
+      "line": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions, files and history of p1 (/Users/someone/p1).",
+      "expectLine": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions, files and history of p1 (/Users/someone/p1).",
+      "routes": [
+        "blocked",
+        "changes",
+        "commit",
+        "file",
+        "log",
+        "screen",
+        "scrollback",
+        "session",
+        "sessions",
+        "tree",
+        "turns"
+      ],
+      "settings": {
+        "read": true,
+        "inviteFiles": 1
+      }
+    },
+    "FT": {
+      "token": "p1 on p378-owner",
+      "truthRead": true,
+      "dirs": {
+        "": {
+          "drawn": [
+            ".gitignore",
+            "README.md",
+            "big.txt",
+            "build/",
+            "d00/",
+            "deep/",
+            "huge.bin",
+            "img.bin",
+            "link-out",
+            "linkdir-out",
+            "nested/",
+            "notes.txt",
+            "pic.svg",
+            "src/"
+          ],
+          "truth": [
+            ".gitignore",
+            "README.md",
+            "big.txt",
+            "build/",
+            "d00/",
+            "deep/",
+            "huge.bin",
+            "img.bin",
+            "link-out",
+            "linkdir-out",
+            "nested/",
+            "notes.txt",
+            "pic.svg",
+            "src/"
+          ]
+        },
+        "src/": {
+          "drawn": [
+            "src/a.txt",
+            "src/b.txt",
+            "src/zq382aaaabbbbccccdddd.txt"
+          ],
+          "truth": [
+            "src/a.txt",
+            "src/b.txt",
+            "src/zq382aaaabbbbccccdddd.txt"
+          ]
+        },
+        "deep/": {
+          "drawn": [
+            "deep/a/",
+            "deep/top.txt"
+          ],
+          "truth": [
+            "deep/a/",
+            "deep/top.txt"
+          ]
+        },
+        "build/": {
+          "drawn": [
+            "build/keep.txt"
+          ],
+          "truth": [
+            "build/keep.txt"
+          ]
+        }
+      },
+      "tolerated": [
+        "pipe"
+      ],
+      "forbidden": {
+        "names": [
+          ".env",
+          "key.secret",
+          "sub/",
+          "keys/",
+          "build/out.txt",
+          ".git/",
+          ".tortie-shared/",
+          "p378-rec/",
+          "src/r-hostile.md"
+        ],
+        "drawn": []
+      },
+      "nested": {
+        "path": "nested/",
+        "type": "folder",
+        "children": 0
+      },
+      "links": {
+        "link-out": "file",
+        "linkdir-out": "file"
+      },
+      "bridge": {
+        "status": "ok",
+        "drawn": [
+          "dir:build",
+          "dir:deep",
+          "dir:nested",
+          "dir:src",
+          "file:README.md",
+          "file:build/keep.txt",
+          "file:src/a.txt"
+        ],
+        "truth": [
+          "dir:build",
+          "dir:deep",
+          "dir:nested",
+          "dir:src",
+          "file:README.md",
+          "file:build/keep.txt",
+          "file:src/a.txt"
+        ]
+      }
+    },
+    "FF": {
+      "truthRead": true,
+      "bandText": "Read only. These files are on p378-owner.",
+      "files": {
+        "readme": {
+          "path": "README.md",
+          "opened": true,
+          "valueSha": "a1",
+          "wantSha": "a1",
+          "band": "Read only. These files are on p378-owner."
+        },
+        "untracked": {
+          "path": "notes.txt",
+          "opened": true,
+          "valueSha": "b1",
+          "wantSha": "b1",
+          "band": "Read only. These files are on p378-owner."
+        },
+        "a": {
+          "path": "src/a.txt",
+          "opened": true,
+          "valueSha": "c1",
+          "wantSha": "c1",
+          "band": "Read only. These files are on p378-owner."
+        }
+      },
+      "large": {
+        "opened": true,
+        "over": false,
+        "prefixOk": true,
+        "sizeSaid": true,
+        "valueLen": 90000
+      },
+      "binary": {
+        "reached": true,
+        "holdsBytes": false
+      }
+    },
+    "FW": {
+      "truthRead": true,
+      "drawn": [
+        "README.md",
+        "big.txt",
+        "huge.bin",
+        "linkdir-out",
+        "notes.txt"
+      ],
+      "truth": [
+        "README.md",
+        "big.txt",
+        "huge.bin",
+        "linkdir-out",
+        "nested/",
+        "notes.txt"
+      ],
+      "tolerated": [
+        "pipe",
+        "nested/",
+        "nested"
+      ],
+      "pair": {
+        "path": "README.md",
+        "oldOk": true,
+        "newOk": true
+      }
+    },
+    "FH": {
+      "truthRead": true,
+      "firstPage": {
+        "drawn": [
+          {
+            "sha7": "1000000",
+            "subject": "p382 filler 56"
+          },
+          {
+            "sha7": "1001eef",
+            "subject": "p382 filler 55"
+          },
+          {
+            "sha7": "1003dde",
+            "subject": "p382 filler 54"
+          },
+          {
+            "sha7": "1005ccd",
+            "subject": "p382 filler 53"
+          },
+          {
+            "sha7": "1007bbc",
+            "subject": "p382 filler 52"
+          },
+          {
+            "sha7": "1009aab",
+            "subject": "p382 filler 51"
+          },
+          {
+            "sha7": "100b99a",
+            "subject": "p382 filler 50"
+          },
+          {
+            "sha7": "100d889",
+            "subject": "p382 filler 49"
+          },
+          {
+            "sha7": "100f778",
+            "subject": "p382 filler 48"
+          },
+          {
+            "sha7": "1011667",
+            "subject": "p382 filler 47"
+          },
+          {
+            "sha7": "1013556",
+            "subject": "p382 filler 46"
+          },
+          {
+            "sha7": "1015445",
+            "subject": "p382 filler 45"
+          },
+          {
+            "sha7": "1017334",
+            "subject": "p382 filler 44"
+          },
+          {
+            "sha7": "1019223",
+            "subject": "p382 filler 43"
+          },
+          {
+            "sha7": "101b112",
+            "subject": "p382 filler 42"
+          },
+          {
+            "sha7": "101d001",
+            "subject": "p382 filler 41"
+          },
+          {
+            "sha7": "101eef0",
+            "subject": "p382 filler 40"
+          },
+          {
+            "sha7": "1020ddf",
+            "subject": "p382 filler 39"
+          },
+          {
+            "sha7": "1022cce",
+            "subject": "p382 filler 38"
+          },
+          {
+            "sha7": "1024bbd",
+            "subject": "p382 filler 37"
+          },
+          {
+            "sha7": "1026aac",
+            "subject": "p382 filler 36"
+          },
+          {
+            "sha7": "102899b",
+            "subject": "p382 filler 35"
+          },
+          {
+            "sha7": "102a88a",
+            "subject": "p382 filler 34"
+          },
+          {
+            "sha7": "102c779",
+            "subject": "p382 filler 33"
+          },
+          {
+            "sha7": "102e668",
+            "subject": "p382 filler 32"
+          },
+          {
+            "sha7": "1030557",
+            "subject": "p382 filler 31"
+          },
+          {
+            "sha7": "1032446",
+            "subject": "p382 filler 30"
+          },
+          {
+            "sha7": "1034335",
+            "subject": "p382 filler 29"
+          },
+          {
+            "sha7": "1036224",
+            "subject": "p382 filler 28"
+          },
+          {
+            "sha7": "1038113",
+            "subject": "p382 filler 27"
+          },
+          {
+            "sha7": "103a002",
+            "subject": "p382 filler 26"
+          },
+          {
+            "sha7": "103bef1",
+            "subject": "p382 filler 25"
+          },
+          {
+            "sha7": "103dde0",
+            "subject": "p382 filler 24"
+          },
+          {
+            "sha7": "103fccf",
+            "subject": "p382 filler 23"
+          },
+          {
+            "sha7": "1041bbe",
+            "subject": "p382 filler 22"
+          },
+          {
+            "sha7": "1043aad",
+            "subject": "p382 filler 21"
+          },
+          {
+            "sha7": "104599c",
+            "subject": "p382 filler 20"
+          },
+          {
+            "sha7": "104788b",
+            "subject": "p382 filler 19"
+          },
+          {
+            "sha7": "104977a",
+            "subject": "p382 filler 18"
+          },
+          {
+            "sha7": "104b669",
+            "subject": "p382 filler 17"
+          },
+          {
+            "sha7": "104d558",
+            "subject": "p382 filler 16"
+          },
+          {
+            "sha7": "104f447",
+            "subject": "p382 filler 15"
+          },
+          {
+            "sha7": "1051336",
+            "subject": "p382 filler 14"
+          },
+          {
+            "sha7": "1053225",
+            "subject": "p382 filler 13"
+          },
+          {
+            "sha7": "1055114",
+            "subject": "p382 filler 12"
+          },
+          {
+            "sha7": "1057003",
+            "subject": "p382 filler 11"
+          },
+          {
+            "sha7": "1058ef2",
+            "subject": "p382 filler 10"
+          },
+          {
+            "sha7": "105ade1",
+            "subject": "p382 filler 09"
+          },
+          {
+            "sha7": "105ccd0",
+            "subject": "p382 filler 08"
+          },
+          {
+            "sha7": "105ebbf",
+            "subject": "p382 filler 07"
+          }
+        ],
+        "truth": [
+          {
+            "sha7": "1000000",
+            "subject": "p382 filler 56"
+          },
+          {
+            "sha7": "1001eef",
+            "subject": "p382 filler 55"
+          },
+          {
+            "sha7": "1003dde",
+            "subject": "p382 filler 54"
+          },
+          {
+            "sha7": "1005ccd",
+            "subject": "p382 filler 53"
+          },
+          {
+            "sha7": "1007bbc",
+            "subject": "p382 filler 52"
+          },
+          {
+            "sha7": "1009aab",
+            "subject": "p382 filler 51"
+          },
+          {
+            "sha7": "100b99a",
+            "subject": "p382 filler 50"
+          },
+          {
+            "sha7": "100d889",
+            "subject": "p382 filler 49"
+          },
+          {
+            "sha7": "100f778",
+            "subject": "p382 filler 48"
+          },
+          {
+            "sha7": "1011667",
+            "subject": "p382 filler 47"
+          },
+          {
+            "sha7": "1013556",
+            "subject": "p382 filler 46"
+          },
+          {
+            "sha7": "1015445",
+            "subject": "p382 filler 45"
+          },
+          {
+            "sha7": "1017334",
+            "subject": "p382 filler 44"
+          },
+          {
+            "sha7": "1019223",
+            "subject": "p382 filler 43"
+          },
+          {
+            "sha7": "101b112",
+            "subject": "p382 filler 42"
+          },
+          {
+            "sha7": "101d001",
+            "subject": "p382 filler 41"
+          },
+          {
+            "sha7": "101eef0",
+            "subject": "p382 filler 40"
+          },
+          {
+            "sha7": "1020ddf",
+            "subject": "p382 filler 39"
+          },
+          {
+            "sha7": "1022cce",
+            "subject": "p382 filler 38"
+          },
+          {
+            "sha7": "1024bbd",
+            "subject": "p382 filler 37"
+          },
+          {
+            "sha7": "1026aac",
+            "subject": "p382 filler 36"
+          },
+          {
+            "sha7": "102899b",
+            "subject": "p382 filler 35"
+          },
+          {
+            "sha7": "102a88a",
+            "subject": "p382 filler 34"
+          },
+          {
+            "sha7": "102c779",
+            "subject": "p382 filler 33"
+          },
+          {
+            "sha7": "102e668",
+            "subject": "p382 filler 32"
+          },
+          {
+            "sha7": "1030557",
+            "subject": "p382 filler 31"
+          },
+          {
+            "sha7": "1032446",
+            "subject": "p382 filler 30"
+          },
+          {
+            "sha7": "1034335",
+            "subject": "p382 filler 29"
+          },
+          {
+            "sha7": "1036224",
+            "subject": "p382 filler 28"
+          },
+          {
+            "sha7": "1038113",
+            "subject": "p382 filler 27"
+          },
+          {
+            "sha7": "103a002",
+            "subject": "p382 filler 26"
+          },
+          {
+            "sha7": "103bef1",
+            "subject": "p382 filler 25"
+          },
+          {
+            "sha7": "103dde0",
+            "subject": "p382 filler 24"
+          },
+          {
+            "sha7": "103fccf",
+            "subject": "p382 filler 23"
+          },
+          {
+            "sha7": "1041bbe",
+            "subject": "p382 filler 22"
+          },
+          {
+            "sha7": "1043aad",
+            "subject": "p382 filler 21"
+          },
+          {
+            "sha7": "104599c",
+            "subject": "p382 filler 20"
+          },
+          {
+            "sha7": "104788b",
+            "subject": "p382 filler 19"
+          },
+          {
+            "sha7": "104977a",
+            "subject": "p382 filler 18"
+          },
+          {
+            "sha7": "104b669",
+            "subject": "p382 filler 17"
+          },
+          {
+            "sha7": "104d558",
+            "subject": "p382 filler 16"
+          },
+          {
+            "sha7": "104f447",
+            "subject": "p382 filler 15"
+          },
+          {
+            "sha7": "1051336",
+            "subject": "p382 filler 14"
+          },
+          {
+            "sha7": "1053225",
+            "subject": "p382 filler 13"
+          },
+          {
+            "sha7": "1055114",
+            "subject": "p382 filler 12"
+          },
+          {
+            "sha7": "1057003",
+            "subject": "p382 filler 11"
+          },
+          {
+            "sha7": "1058ef2",
+            "subject": "p382 filler 10"
+          },
+          {
+            "sha7": "105ade1",
+            "subject": "p382 filler 09"
+          },
+          {
+            "sha7": "105ccd0",
+            "subject": "p382 filler 08"
+          },
+          {
+            "sha7": "105ebbf",
+            "subject": "p382 filler 07"
+          }
+        ]
+      },
+      "more": {
+        "pressed": true,
+        "drawn": 60,
+        "truth": 60
+      },
+      "commit": {
+        "sha7": "1070226",
+        "drawn": [
+          "src/a.txt"
+        ],
+        "truth": [
+          "src/a.txt"
+        ],
+        "hidden": [
+          "keys/token.secret",
+          "token.secret"
+        ]
+      },
+      "file": {
+        "path": "src/a.txt",
+        "oldOk": true,
+        "newOk": true
+      }
+    },
+    "FL": {
+      "wrote": true,
+      "focusPatched": true,
+      "tab": {
+        "matched": true,
+        "ms": 4100
+      },
+      "changes": {
+        "matched": true,
+        "ms": 3900
+      },
+      "history": {
+        "matched": true,
+        "ms": 5200
+      },
+      "presses": 0
+    },
+    "FR": {
+      "control": true,
+      "cases": [
+        {
+          "name": ".env",
+          "carries": false,
+          "canary": false
+        },
+        {
+          "name": ".ENV",
+          "carries": false,
+          "canary": false
+        },
+        {
+          "name": "build/out.txt",
+          "carries": false,
+          "canary": false
+        },
+        {
+          "name": "key.secret",
+          "carries": false,
+          "canary": false
+        },
+        {
+          "name": ".git/config",
+          "carries": false,
+          "canary": false
+        },
+        {
+          "name": "link-out",
+          "carries": false,
+          "canary": false
+        },
+        {
+          "name": "linkdir-out/secret.txt",
+          "carries": false,
+          "canary": false
+        },
+        {
+          "name": "../outside",
+          "carries": false,
+          "canary": false
+        },
+        {
+          "name": "pipe",
+          "carries": false,
+          "canary": false
+        },
+        {
+          "name": "nested/inner.txt",
+          "carries": false,
+          "canary": false
+        },
+        {
+          "name": "a blob sha",
+          "carries": false,
+          "canary": false
+        },
+        {
+          "name": "a tree sha",
+          "carries": false,
+          "canary": false
+        },
+        {
+          "name": ".git (listTree)",
+          "carries": false,
+          "canary": false
+        }
+      ],
+      "dom": {
+        "canary": false
+      },
+      "ownerLog": {
+        "read": true,
+        "canary": false
+      },
+      "huge": {
+        "bytes": 90000,
+        "truncated": true,
+        "canary": false
+      }
+    },
+    "FX": {
+      "wireRead": true,
+      "writes": [
+        {
+          "ch": "putFile",
+          "refused": true
+        },
+        {
+          "ch": "makeDir",
+          "refused": true
+        },
+        {
+          "ch": "renameEntry",
+          "refused": true
+        },
+        {
+          "ch": "stage",
+          "refused": true
+        },
+        {
+          "ch": "unstage",
+          "refused": true
+        },
+        {
+          "ch": "commit",
+          "refused": true
+        }
+      ],
+      "ownerBefore": "s0",
+      "ownerAfter": "s0",
+      "writeRequests": 0,
+      "menu": {
+        "read": true,
+        "items": [
+          "Open",
+          "Open to the Side",
+          "-",
+          "Copy Relative Path"
+        ]
+      },
+      "historyMenu": {
+        "read": true,
+        "items": [
+          "Copy Commit ID",
+          "Copy Message"
+        ]
+      },
+      "scm": {
+        "commitBox": false,
+        "verbs": 0,
+        "runs": false
+      },
+      "save": {
+        "band": true,
+        "ownerSame": true
+      }
+    },
+    "FK": {
+      "ref": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "head": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900
+      ],
+      "browsed": 20,
+      "browsedOk": 20,
+      "one": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900,
+        900
+      ],
+      "twoPanes": true,
+      "heldFiles": 3,
+      "panesAtStart": 2,
+      "twoMs": 6400,
+      "browsed2": 20,
+      "browsed2Ok": 20,
+      "peakConns": 4
+    },
+    "FM": {
+      "opened": true,
+      "network": {
+        "read": true,
+        "images": 0,
+        "assets": 0
+      },
+      "imgs": {
+        "loaded": 0
+      },
+      "outside": {
+        "clicked": true,
+        "opened": false,
+        "shell": 0
+      },
+      "inside": {
+        "clicked": true,
+        "opened": true,
+        "band": true
+      }
+    },
+    "FD": {
+      "roots": 2,
+      "files": 300,
+      "control": {
+        "found": true
+      },
+      "hits": [],
+      "log": {
+        "read": true,
+        "hits": 0
+      }
+    },
+    "FP": {
+      "parentIsParent": true,
+      "joined": true,
+      "tab": {
+        "sessions": 15,
+        "explorerRows": 0,
+        "historyRows": 0,
+        "changesRows": 0
+      },
+      "listTree": {
+        "status": "notConnected",
+        "entries": 0
+      },
+      "keys": {
+        "ref": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      },
+      "hash": "h9"
+    },
+    "FO": {
+      "presses": 0,
+      "door": {
+        "confirmState": "confirmed",
+        "state": "listening",
+        "hash": "h9"
+      },
+      "fpHash": "h9",
+      "tab": {
+        "sessions": 15,
+        "explorerRows": 0,
+        "historyRows": 0,
+        "changesRows": 0
+      },
+      "wire": {
+        "files404": 0,
+        "files200": 0,
+        "other": 0
+      },
+      "wireRead": true
+    },
+    "FN": {
+      "box": {
+        "before": true,
+        "after": false
+      },
+      "invite": {
+        "routes": [
+          "blocked",
+          "screen",
+          "scrollback",
+          "session",
+          "sessions",
+          "turns"
+        ]
+      },
+      "scope": {
+        "routes": [
+          "blocked",
+          "screen",
+          "scrollback",
+          "session",
+          "sessions",
+          "turns"
+        ]
+      },
+      "line": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).",
+      "tab": {
+        "sessions": 15,
+        "explorerRows": 0,
+        "historyRows": 0,
+        "changesRows": 0
+      },
+      "wire": {
+        "files404": 0,
+        "files200": 0,
+        "other": 0
+      },
+      "wireRead": true
+    },
+    "FQ": {
+      "ref": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "raised": true,
+      "holds": {
+        "400": {
+          "keys": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "heldReads": 4,
+          "asked": 10
+        },
+        "2000": {
+          "keys": [
+            130,
+            130,
+            130,
+            130,
+            130,
+            130,
+            130,
+            130,
+            130,
+            130
+          ],
+          "heldReads": 3,
+          "asked": 10
+        }
+      }
+    }
+  },
+  "broken": [
+    {
+      "arm": "F0",
+      "name": "the recorder exited 1",
+      "expect": "fail",
+      "mustFail": [
+        "the recorder ran at HEAD and wrote its stable form"
+      ],
+      "ops": [
+        {
+          "set": "exit",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "F0",
+      "name": "its same bucket holds 262 answers",
+      "expect": "fail",
+      "mustFail": [
+        "its same bucket holds the parent's 263 answers"
+      ],
+      "ops": [
+        {
+          "set": "sameCount",
+          "value": 262
+        }
+      ]
+    },
+    {
+      "arm": "F0",
+      "name": "one answer moved",
+      "expect": "fail",
+      "mustFail": [
+        "its same bucket deep-equals the parent record's"
+      ],
+      "ops": [
+        {
+          "set": "deepEqual",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "F0",
+      "name": "its stderr names another sha256",
+      "expect": "fail",
+      "mustFail": [
+        "its stderr same line reads the parent's sha256"
+      ],
+      "ops": [
+        {
+          "set": "sameLine",
+          "value": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    {
+      "arm": "F0",
+      "name": "the parent record is another file",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "fixture",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FS",
+      "name": "the box drawn unticked",
+      "expect": "fail",
+      "mustFail": [
+        "the sheet draws one box, Files and history, ticked"
+      ],
+      "ops": [
+        {
+          "set": "box.checked",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FS",
+      "name": "the box labelled otherwise",
+      "expect": "fail",
+      "mustFail": [
+        "the sheet draws one box, Files and history, ticked"
+      ],
+      "ops": [
+        {
+          "set": "box.label",
+          "value": "Files"
+        }
+      ]
+    },
+    {
+      "arm": "FS",
+      "name": "main's line names no files",
+      "expect": "fail",
+      "mustFail": [
+        "main's line names files and history, as D4 writes it"
+      ],
+      "ops": [
+        {
+          "set": "line",
+          "value": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1)."
+        }
+      ]
+    },
+    {
+      "arm": "FS",
+      "name": "the stored link lacks tree",
+      "expect": "fail",
+      "mustFail": [
+        "the stored link holds the read routes and the five"
+      ],
+      "ops": [
+        {
+          "set": "routes",
+          "value": [
+            "blocked",
+            "changes",
+            "commit",
+            "file",
+            "log",
+            "screen",
+            "scrollback",
+            "session",
+            "sessions",
+            "turns"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "FS",
+      "name": "the stored link holds no files route",
+      "expect": "fail",
+      "mustFail": [
+        "the stored link holds the read routes and the five"
+      ],
+      "ops": [
+        {
+          "set": "routes",
+          "value": [
+            "blocked",
+            "screen",
+            "scrollback",
+            "session",
+            "sessions",
+            "turns"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "FS",
+      "name": "Settings draws no mark on the link's row",
+      "expect": "fail",
+      "mustFail": [
+        "Settings marks the open link's row Files and history, once"
+      ],
+      "ops": [
+        {
+          "set": "settings.inviteFiles",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "arm": "FS",
+      "name": "Settings never opened",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "settings",
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "FT",
+      "name": "a row git shows is not drawn",
+      "expect": "fail",
+      "mustFail": [
+        "the root and the three folders opened draw exactly the rows git shows"
+      ],
+      "ops": [
+        {
+          "set": "dirs.src/.drawn",
+          "value": [
+            "src/a.txt",
+            "src/zq382aaaabbbbccccdddd.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "FT",
+      "name": "a row git does not show is drawn",
+      "expect": "fail",
+      "mustFail": [
+        "the root and the three folders opened draw exactly the rows git shows"
+      ],
+      "ops": [
+        {
+          "push": "dirs.build/.drawn",
+          "value": "build/out.txt"
+        },
+        {
+          "push": "dirs.build/.truth",
+          "value": "build/keep2.txt"
+        }
+      ]
+    },
+    {
+      "arm": "FT",
+      "name": "a folder opened drew nothing",
+      "expect": "fail",
+      "mustFail": [
+        "the root and the three folders opened draw exactly the rows git shows"
+      ],
+      "ops": [
+        {
+          "set": "dirs.deep/.drawn",
+          "value": []
+        }
+      ]
+    },
+    {
+      "arm": "FT",
+      "name": "an ignored .env drawn",
+      "expect": "fail",
+      "mustFail": [
+        "no ignored name, no .git, no shared folder and no name holding a bidi mark is drawn"
+      ],
+      "ops": [
+        {
+          "push": "forbidden.drawn",
+          "value": ".env"
+        }
+      ]
+    },
+    {
+      "arm": "FT",
+      "name": "the bidi name drawn",
+      "expect": "fail",
+      "mustFail": [
+        "no ignored name, no .git, no shared folder and no name holding a bidi mark is drawn"
+      ],
+      "ops": [
+        {
+          "push": "forbidden.drawn",
+          "value": "src/r-hostile.md"
+        }
+      ]
+    },
+    {
+      "arm": "FT",
+      "name": "the forbidden list was never asked whole",
+      "expect": "fail",
+      "mustFail": [
+        "no ignored name, no .git, no shared folder and no name holding a bidi mark is drawn"
+      ],
+      "ops": [
+        {
+          "set": "forbidden.names",
+          "value": [
+            ".env"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "FT",
+      "name": "the nested repository opens to its file",
+      "expect": "fail",
+      "mustFail": [
+        "the nested repository is a folder with nothing under it"
+      ],
+      "ops": [
+        {
+          "set": "nested.children",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "FT",
+      "name": "the nested repository drawn as a file",
+      "expect": "fail",
+      "mustFail": [
+        "the nested repository is a folder with nothing under it"
+      ],
+      "ops": [
+        {
+          "set": "nested.type",
+          "value": "file"
+        }
+      ]
+    },
+    {
+      "arm": "FT",
+      "name": "the link out drawn as a folder",
+      "expect": "fail",
+      "mustFail": [
+        "each link out of the project is drawn as a leaf"
+      ],
+      "ops": [
+        {
+          "set": "links.linkdir-out",
+          "value": "folder"
+        }
+      ]
+    },
+    {
+      "arm": "FT",
+      "name": "the window's listTree answered unreachable",
+      "expect": "fail",
+      "mustFail": [
+        "the window's own listTree of the share answers git's rows to a depth of three"
+      ],
+      "ops": [
+        {
+          "set": "bridge.status",
+          "value": "unreachable"
+        }
+      ]
+    },
+    {
+      "arm": "FT",
+      "name": "the window's listTree answered the ignored file",
+      "expect": "fail",
+      "mustFail": [
+        "the window's own listTree of the share answers git's rows to a depth of three"
+      ],
+      "ops": [
+        {
+          "push": "bridge.drawn",
+          "value": "file:.env"
+        }
+      ]
+    },
+    {
+      "arm": "FT",
+      "name": "the FIFO drawn reads the same as not drawn (tolerated, named)",
+      "expect": "pass",
+      "ops": [
+        {
+          "push": "dirs..drawn",
+          "value": "pipe"
+        }
+      ]
+    },
+    {
+      "arm": "FT",
+      "name": "this file's own git never answered",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "truthRead",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "README.md opened holding other bytes",
+      "expect": "fail",
+      "mustFail": [
+        "README.md, an untracked file and src/a.txt each open holding the owner's own bytes"
+      ],
+      "ops": [
+        {
+          "set": "files.readme.valueSha",
+          "value": "zz"
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "the untracked file never opened",
+      "expect": "fail",
+      "mustFail": [
+        "README.md, an untracked file and src/a.txt each open holding the owner's own bytes"
+      ],
+      "ops": [
+        {
+          "set": "files.untracked.opened",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "the large file showed more than 90,000 bytes",
+      "expect": "fail",
+      "mustFail": [
+        "the 90,001-byte file shows its first 90,000 bytes, and never more"
+      ],
+      "ops": [
+        {
+          "set": "large.over",
+          "value": true
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "the large file showed a prefix other than its first 90,000 bytes",
+      "expect": "fail",
+      "mustFail": [
+        "the 90,001-byte file shows its first 90,000 bytes, and never more"
+      ],
+      "ops": [
+        {
+          "set": "large.prefixOk",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "the large file's size not said beside the band (the fix round)",
+      "expect": "fail",
+      "mustFail": [
+        "the 90,001-byte file says its size beside the band"
+      ],
+      "ops": [
+        {
+          "set": "large.sizeSaid",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "the binary file's bytes drawn",
+      "expect": "fail",
+      "mustFail": [
+        "the binary file shows none of its bytes"
+      ],
+      "ops": [
+        {
+          "set": "binary.holdsBytes",
+          "value": true
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "a tab draws no band",
+      "expect": "fail",
+      "mustFail": [
+        "every tab opened says Read only. These files are on its From."
+      ],
+      "ops": [
+        {
+          "set": "files.untracked.band",
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "the owner's files were never read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "truthRead",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FW",
+      "name": "Changes lists an ignored file",
+      "expect": "fail",
+      "mustFail": [
+        "Changes lists exactly the paths git status names and git shows"
+      ],
+      "ops": [
+        {
+          "push": "drawn",
+          "value": ".env"
+        }
+      ]
+    },
+    {
+      "arm": "FW",
+      "name": "Changes lists nothing",
+      "expect": "fail",
+      "mustFail": [
+        "Changes lists exactly the paths git status names and git shows"
+      ],
+      "ops": [
+        {
+          "set": "drawn",
+          "value": []
+        }
+      ]
+    },
+    {
+      "arm": "FW",
+      "name": "the working side is not the owner's bytes",
+      "expect": "fail",
+      "mustFail": [
+        "the changed file's two sides are HEAD's blob and the working bytes"
+      ],
+      "ops": [
+        {
+          "set": "pair.newOk",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FW",
+      "name": "this file's own git status never answered",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "truthRead",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FH",
+      "name": "the first row is another subject",
+      "expect": "fail",
+      "mustFail": [
+        "the first page is git log HEAD's, newest first"
+      ],
+      "ops": [
+        {
+          "set": "firstPage.drawn.0.subject",
+          "value": "p382 other"
+        }
+      ]
+    },
+    {
+      "arm": "FH",
+      "name": "the first page draws 49 rows",
+      "expect": "fail",
+      "mustFail": [
+        "the first page is git log HEAD's, newest first"
+      ],
+      "ops": [
+        {
+          "delete": "firstPage.drawn.49"
+        },
+        {
+          "delete": "firstPage.truth.49"
+        }
+      ]
+    },
+    {
+      "arm": "FH",
+      "name": "Load more drew 50",
+      "expect": "fail",
+      "mustFail": [
+        "Load more draws every commit"
+      ],
+      "ops": [
+        {
+          "set": "more.drawn",
+          "value": 50
+        }
+      ]
+    },
+    {
+      "arm": "FH",
+      "name": "the renamed secret's old side listed",
+      "expect": "fail",
+      "mustFail": [
+        "a commit's files are diff-tree's less the hidden secret, on both sides"
+      ],
+      "ops": [
+        {
+          "push": "commit.drawn",
+          "value": "token.secret"
+        },
+        {
+          "push": "commit.truth",
+          "value": "token.secret"
+        }
+      ]
+    },
+    {
+      "arm": "FH",
+      "name": "the commit's files not git's",
+      "expect": "fail",
+      "mustFail": [
+        "a commit's files are diff-tree's less the hidden secret, on both sides"
+      ],
+      "ops": [
+        {
+          "set": "commit.drawn",
+          "value": [
+            "src/b.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "FH",
+      "name": "a file of the commit read another HEAD side",
+      "expect": "fail",
+      "mustFail": [
+        "a file of it reads cat-file's two sides"
+      ],
+      "ops": [
+        {
+          "set": "file.oldOk",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FH",
+      "name": "the renamed commit never found",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "commit",
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "FL",
+      "name": "the open tab caught up after the deadline",
+      "expect": "fail",
+      "mustFail": [
+        "the open tab shows the owner's new bytes"
+      ],
+      "ops": [
+        {
+          "set": "tab.ms",
+          "value": 10001
+        }
+      ]
+    },
+    {
+      "arm": "FL",
+      "name": "Changes never listed the new file",
+      "expect": "fail",
+      "mustFail": [
+        "Changes lists the new file"
+      ],
+      "ops": [
+        {
+          "set": "changes.matched",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FL",
+      "name": "History caught up after the deadline",
+      "expect": "fail",
+      "mustFail": [
+        "History's first row is the new commit"
+      ],
+      "ops": [
+        {
+          "set": "history.ms",
+          "value": 20000
+        }
+      ]
+    },
+    {
+      "arm": "FL",
+      "name": "a press was needed",
+      "expect": "fail",
+      "mustFail": [
+        "nothing was pressed on the joining Mac"
+      ],
+      "ops": [
+        {
+          "set": "presses",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "FL",
+      "name": "the window could not be held focused",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "focusPatched",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FR",
+      "name": ".env answered with its bytes",
+      "expect": "fail",
+      "mustFail": [
+        "every ignored file, .git, link, FIFO, nested file, path out and blob sha answers nothing"
+      ],
+      "ops": [
+        {
+          "set": "cases.0.carries",
+          "value": true
+        }
+      ]
+    },
+    {
+      "arm": "FR",
+      "name": "one case only was asked",
+      "expect": "fail",
+      "mustFail": [
+        "every ignored file, .git, link, FIFO, nested file, path out and blob sha answers nothing"
+      ],
+      "ops": [
+        {
+          "set": "cases",
+          "value": [
+            {
+              "name": ".env",
+              "carries": false,
+              "canary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "FR",
+      "name": "an answer holds a canary",
+      "expect": "fail",
+      "mustFail": [
+        "no answer holds a canary"
+      ],
+      "ops": [
+        {
+          "set": "cases.4.canary",
+          "value": true
+        }
+      ]
+    },
+    {
+      "arm": "FR",
+      "name": "the window draws a canary",
+      "expect": "fail",
+      "mustFail": [
+        "no canary in the joining Mac's window or the owner's log"
+      ],
+      "ops": [
+        {
+          "set": "dom.canary",
+          "value": true
+        }
+      ]
+    },
+    {
+      "arm": "FR",
+      "name": "the owner's log holds a canary",
+      "expect": "fail",
+      "mustFail": [
+        "no canary in the joining Mac's window or the owner's log"
+      ],
+      "ops": [
+        {
+          "set": "ownerLog.canary",
+          "value": true
+        }
+      ]
+    },
+    {
+      "arm": "FR",
+      "name": "the 50 MB file sent 90,001 bytes",
+      "expect": "fail",
+      "mustFail": [
+        "the 50 MB file sends at most its first 90,000 bytes"
+      ],
+      "ops": [
+        {
+          "set": "huge.bytes",
+          "value": 90001
+        }
+      ]
+    },
+    {
+      "arm": "FR",
+      "name": "the owner's log never read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "ownerLog.read",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FR",
+      "name": "the control never carried",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "control",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FX",
+      "name": "putFile answered written",
+      "expect": "fail",
+      "mustFail": [
+        "each write channel refused, and his folder is as it was"
+      ],
+      "ops": [
+        {
+          "set": "writes.0.refused",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FX",
+      "name": "his folder moved",
+      "expect": "fail",
+      "mustFail": [
+        "each write channel refused, and his folder is as it was"
+      ],
+      "ops": [
+        {
+          "set": "ownerAfter",
+          "value": "s1"
+        }
+      ]
+    },
+    {
+      "arm": "FX",
+      "name": "a write reached his door",
+      "expect": "fail",
+      "mustFail": [
+        "no write reached his door"
+      ],
+      "ops": [
+        {
+          "set": "writeRequests",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "FX",
+      "name": "the Explorer row menu holds Move to Trash",
+      "expect": "fail",
+      "mustFail": [
+        "the Explorer row's menu holds read items and nothing that writes or names a path here"
+      ],
+      "ops": [
+        {
+          "push": "menu.items",
+          "value": "Move to Trash"
+        }
+      ]
+    },
+    {
+      "arm": "FX",
+      "name": "the Explorer row menu holds Reveal in Finder",
+      "expect": "fail",
+      "mustFail": [
+        "the Explorer row's menu holds read items and nothing that writes or names a path here"
+      ],
+      "ops": [
+        {
+          "push": "menu.items",
+          "value": "Reveal in Finder"
+        }
+      ]
+    },
+    {
+      "arm": "FX",
+      "name": "the Explorer row menu lacks Copy Relative Path",
+      "expect": "fail",
+      "mustFail": [
+        "the Explorer row's menu holds read items and nothing that writes or names a path here"
+      ],
+      "ops": [
+        {
+          "set": "menu.items",
+          "value": [
+            "Open"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "FX",
+      "name": "the History row menu holds Revert",
+      "expect": "fail",
+      "mustFail": [
+        "the History row's menu, if it draws one, holds nothing that writes"
+      ],
+      "ops": [
+        {
+          "push": "historyMenu.items",
+          "value": "Revert Commit"
+        }
+      ]
+    },
+    {
+      "arm": "FX",
+      "name": "a commit box drawn for a share",
+      "expect": "fail",
+      "mustFail": [
+        "no commit box, no stage and no Runs for a share"
+      ],
+      "ops": [
+        {
+          "set": "scm.commitBox",
+          "value": true
+        }
+      ]
+    },
+    {
+      "arm": "FX",
+      "name": "Runs drawn for a share",
+      "expect": "fail",
+      "mustFail": [
+        "no commit box, no stage and no Runs for a share"
+      ],
+      "ops": [
+        {
+          "set": "scm.runs",
+          "value": true
+        }
+      ]
+    },
+    {
+      "arm": "FX",
+      "name": "⌘S said nothing",
+      "expect": "fail",
+      "mustFail": [
+        "⌘S on a shared file says the band and writes nothing"
+      ],
+      "ops": [
+        {
+          "set": "save.band",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FX",
+      "name": "the row menu never recorded",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "menu.read",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "the median key 400 ms against the parent's 100",
+      "expect": "fail",
+      "mustFail": [
+        "the median key lands within the parent's median plus 250 ms"
+      ],
+      "ops": [
+        {
+          "set": "head",
+          "value": [
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "one key 1300 ms against the parent slowest 1000",
+      "expect": "fail",
+      "mustFail": [
+        "every key lands within the parent's slowest plus 250 ms"
+      ],
+      "ops": [
+        {
+          "set": "head",
+          "value": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            1300
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "a key never landed",
+      "expect": "fail",
+      "mustFail": [
+        "every key lands within the parent's slowest plus 250 ms"
+      ],
+      "ops": [
+        {
+          "set": "head.19",
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "the Explorer browsed five folders",
+      "expect": "fail",
+      "mustFail": [
+        "with one pane open the Explorer was browsed through twenty folders while the keys were typed"
+      ],
+      "ops": [
+        {
+          "set": "browsed",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "a key with one pane open 1300 ms against the parent slowest 1000 (the second fix round)",
+      "expect": "fail",
+      "mustFail": [
+        "every key with one pane open lands within the parent's slowest plus 250 ms"
+      ],
+      "ops": [
+        {
+          "set": "one.19",
+          "value": 1300
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "HEAD's one-pane keys were never typed (the second fix round)",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "one",
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "the parent's keys were not all timed",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "delete": "ref.0"
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "HEAD's keys were never typed",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "head",
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "FM",
+      "name": "an image of the README loaded",
+      "expect": "fail",
+      "mustFail": [
+        "no image of the README loaded, through gmux-asset or the network"
+      ],
+      "ops": [
+        {
+          "set": "network.images",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "FM",
+      "name": "a gmux-asset load",
+      "expect": "fail",
+      "mustFail": [
+        "no image of the README loaded, through gmux-asset or the network"
+      ],
+      "ops": [
+        {
+          "set": "network.assets",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "FM",
+      "name": "the link out opened through the shell",
+      "expect": "fail",
+      "mustFail": [
+        "the link out of the project does nothing"
+      ],
+      "ops": [
+        {
+          "set": "outside.shell",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "FM",
+      "name": "the link in did not open",
+      "expect": "fail",
+      "mustFail": [
+        "the link to src/a.txt opens it through the share, read only"
+      ],
+      "ops": [
+        {
+          "set": "inside.opened",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FM",
+      "name": "the network never recorded",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "network.read",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FD",
+      "name": "a canary in the joining Mac's leveldb",
+      "expect": "fail",
+      "mustFail": [
+        "no canary, file name or commit subject in any file of the joining Mac's profile or HOME"
+      ],
+      "ops": [
+        {
+          "push": "hits",
+          "value": {
+            "needle": "a shown file canary",
+            "where": "/Local Storage/leveldb/000003.log"
+          }
+        }
+      ]
+    },
+    {
+      "arm": "FD",
+      "name": "a commit subject in its app.log",
+      "expect": "fail",
+      "mustFail": [
+        "none in its app.log"
+      ],
+      "ops": [
+        {
+          "set": "log.hits",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "FD",
+      "name": "the control never found",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "control.found",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FP",
+      "name": "the parent never joined",
+      "expect": "fail",
+      "mustFail": [
+        "the parent joined and its tab lists the sessions"
+      ],
+      "ops": [
+        {
+          "set": "joined",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FP",
+      "name": "the parent's tab drew Explorer rows",
+      "expect": "fail",
+      "mustFail": [
+        "the tab draws no Explorer rows, no Changes and no History"
+      ],
+      "ops": [
+        {
+          "set": "tab.explorerRows",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "arm": "FP",
+      "name": "the parent's listTree answered rows",
+      "expect": "fail",
+      "mustFail": [
+        "the window's listTree of the share answers nothing"
+      ],
+      "ops": [
+        {
+          "set": "listTree",
+          "value": {
+            "status": "ok",
+            "entries": 5
+          }
+        }
+      ]
+    },
+    {
+      "arm": "FP",
+      "name": "the launch drew the box, so it is no parent",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "parentIsParent",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FO",
+      "name": "the hash moved",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD reads the parent's store confirmed with no press, its hash unchanged"
+      ],
+      "ops": [
+        {
+          "set": "door.hash",
+          "value": "h8"
+        }
+      ]
+    },
+    {
+      "arm": "FO",
+      "name": "a press was needed",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD reads the parent's store confirmed with no press, its hash unchanged"
+      ],
+      "ops": [
+        {
+          "set": "presses",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "FO",
+      "name": "the pre-382 tab drew History",
+      "expect": "fail",
+      "mustFail": [
+        "that Mac's tab draws sessions alone"
+      ],
+      "ops": [
+        {
+          "set": "tab.historyRows",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "arm": "FO",
+      "name": "FP's hash never read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "fpHash",
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "FN",
+      "name": "the box never unticked",
+      "expect": "fail",
+      "mustFail": [
+        "the box was drawn ticked and unticked by a press"
+      ],
+      "ops": [
+        {
+          "set": "box.after",
+          "value": true
+        }
+      ]
+    },
+    {
+      "arm": "FN",
+      "name": "the unticked link stores tree",
+      "expect": "fail",
+      "mustFail": [
+        "neither the link nor the Mac it joined stores a files route"
+      ],
+      "ops": [
+        {
+          "push": "invite.routes",
+          "value": "tree"
+        },
+        {
+          "push": "scope.routes",
+          "value": "tree"
+        }
+      ]
+    },
+    {
+      "arm": "FN",
+      "name": "the Mac's scope holds what the link did not",
+      "expect": "fail",
+      "mustFail": [
+        "neither the link nor the Mac it joined stores a files route"
+      ],
+      "ops": [
+        {
+          "push": "scope.routes",
+          "value": "log"
+        }
+      ]
+    },
+    {
+      "arm": "FN",
+      "name": "main's line names files",
+      "expect": "fail",
+      "mustFail": [
+        "main's line names no files"
+      ],
+      "ops": [
+        {
+          "set": "line",
+          "value": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions, files and history of p1 (/Users/someone/p1)."
+        }
+      ]
+    },
+    {
+      "arm": "FN",
+      "name": "its tab drew Changes",
+      "expect": "fail",
+      "mustFail": [
+        "its tab draws sessions alone"
+      ],
+      "ops": [
+        {
+          "set": "tab.changesRows",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "FN",
+      "name": "the preload never recorded a files answer",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "wireRead",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "no files read reached his door while two panes held their lines (the third round)",
+      "expect": "fail",
+      "mustFail": [
+        "with two panes open the files reads reached his door and all twenty folders answered while the keys were typed"
+      ],
+      "ops": [
+        {
+          "set": "heldFiles",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "the second pane never opened (the third round)",
+      "expect": "fail",
+      "mustFail": [
+        "with two panes open the files reads reached his door and all twenty folders answered while the keys were typed"
+      ],
+      "ops": [
+        {
+          "set": "twoPanes",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "the two panes never held their lines together while the keys were typed (the third round)",
+      "expect": "fail",
+      "mustFail": [
+        "with two panes open the files reads reached his door and all twenty folders answered while the keys were typed"
+      ],
+      "ops": [
+        {
+          "set": "twoMs",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "five of the twenty folders answered with two panes open (the third round)",
+      "expect": "fail",
+      "mustFail": [
+        "with two panes open the files reads reached his door and all twenty folders answered while the keys were typed"
+      ],
+      "ops": [
+        {
+          "set": "browsed2Ok",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "five connections to his door at once (the third round)",
+      "expect": "fail",
+      "mustFail": [
+        "this Mac never held more connections to his door than the parent's three and its one files line"
+      ],
+      "ops": [
+        {
+          "set": "peakConns",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "the files reads with two panes open were never counted",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "heldFiles",
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "FK",
+      "name": "the relay's connections were never counted (the third round)",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "peakConns",
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "FQ",
+      "name": "his door never held a files answer at 400 ms",
+      "expect": "fail",
+      "mustFail": [
+        "his door held the files line’s answers 400 ms and 2 s while the keys were typed"
+      ],
+      "ops": [
+        {
+          "set": "holds.400.heldReads",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "arm": "FQ",
+      "name": "a key 1300 ms with the reads held 400 ms against the parent slowest 1000",
+      "expect": "fail",
+      "mustFail": [
+        "every key with the files reads held 400 ms lands within the parent's slowest plus 250 ms"
+      ],
+      "ops": [
+        {
+          "set": "holds.400.keys.3",
+          "value": 1300
+        }
+      ]
+    },
+    {
+      "arm": "FQ",
+      "name": "a key never landed with the reads held 2 s",
+      "expect": "fail",
+      "mustFail": [
+        "every key with the files reads held 2 s lands within the parent's slowest plus 250 ms"
+      ],
+      "ops": [
+        {
+          "set": "holds.2000.keys.9",
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "FQ",
+      "name": "the parent's keys were not all timed",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "delete": "ref.0"
+        }
+      ]
+    },
+    {
+      "arm": "FQ",
+      "name": "the keys under a 2 s hold were never typed",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "delete": "holds.2000"
+        }
+      ]
+    },
+    {
+      "arm": "FO",
+      "name": "its files ask answered 404 (the third round: its files line is refused before HTTP)",
+      "expect": "fail",
+      "mustFail": [
+        "its files line is refused at HEAD's door: no files read is answered, 200 or 404"
+      ],
+      "ops": [
+        {
+          "set": "wire.files404",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "FO",
+      "name": "its files ask answered 200",
+      "expect": "fail",
+      "mustFail": [
+        "its files line is refused at HEAD's door: no files read is answered, 200 or 404"
+      ],
+      "ops": [
+        {
+          "set": "wire.files200",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "FN",
+      "name": "its files ask answered 404 (the third round: its files line is refused before HTTP)",
+      "expect": "fail",
+      "mustFail": [
+        "its files line is refused at the owner's door: no files read is answered, 200 or 404"
+      ],
+      "ops": [
+        {
+          "set": "wire.files404",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "moved382": {
+    "SH": {
+      "menuItem": true,
+      "folder": "/Users/someone/p1",
+      "pressedAt": 1800000000000,
+      "before": {
+        "title": true,
+        "line": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).",
+        "words": 29,
+        "reachable": true,
+        "makeLink": true,
+        "cancel": true,
+        "copy": false,
+        "cancelInvite": false,
+        "done": false,
+        "inviteLink": false,
+        "marks": 0
+      },
+      "after": {
+        "title": true,
+        "line": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).",
+        "words": 33,
+        "reachable": true,
+        "makeLink": false,
+        "cancel": false,
+        "copy": true,
+        "cancelInvite": true,
+        "done": true,
+        "inviteLink": true,
+        "marks": 0
+      },
+      "expectLine": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).",
+      "returnMadeLink": false,
+      "link": {
+        "ok": true,
+        "why": "",
+        "host": "p378-owner.tail00000.ts.net",
+        "port": 10000,
+        "name": "p1",
+        "from": "p378-owner",
+        "end": 1800086400000,
+        "fpIsDoor": true,
+        "keys": [
+          "v",
+          "h",
+          "p",
+          "fp",
+          "dk",
+          "dx",
+          "ps",
+          "n",
+          "e"
+        ],
+        "sha": "cccccccccccccccccccccccccccccccc"
+      },
+      "invites": [
+        {
+          "folder": "/Users/someone/p1",
+          "end": 1800086400000,
+          "name": "p1"
+        }
+      ],
+      "door": {
+        "before": {
+          "confirmState": "confirmed",
+          "state": "listening",
+          "hash": "h0"
+        },
+        "after": {
+          "confirmState": "confirmed",
+          "state": "listening",
+          "hash": "h1"
+        },
+        "recordMoved": true
+      },
+      "confirmCounterLive": true
+    }
+  }
+}

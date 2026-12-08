@@ -113,6 +113,37 @@
  * - **Nothing here parses a peer body**, and main answers a peer request
  *   through `../peer-server.ts` alone.
  *
+ * ## A joined Mac's files line, counted apart (Phase 382's third round)
+ *
+ * His ruling of 2026-12-08 ("Redesign: own line", build/p382/SPEC.md D23): a
+ * Mac that joined with Files and history reads the project's files on ONE
+ * connection of its own, so a files read never holds, delays or is queued
+ * ahead of a key, a list read, a pane's poll or his phone's read on the
+ * window's lines. That line says what it is by ALPN (`./limits.ts`'s
+ * `SHARE_FILES_ALPN`), and the door holds it to three rules:
+ *
+ * - **It is counted apart only once proved.** A source past its four may hold
+ *   ONE more connection in its handshake (`PER_SOURCE_SPARE`). At
+ *   `secureConnection`, a connection that named the files protocol must present
+ *   a key pinned with `files: true` (its device's stored scope holds the five)
+ *   whose device holds no files line yet: it becomes that device's files line
+ *   and gives its place in the source's count back, and anything else that
+ *   named the protocol is refused `source-cap`. Every other connection must
+ *   take a place of the four, waiting only while another line of the same
+ *   source is still in its handshake, or is refused `source-cap` before a byte
+ *   of HTTP. A phone, a stranger, a Mac joined without the box and an
+ *   Orchestrator Mac therefore hold exactly the four they held, and a phone
+ *   behind the same address keeps every line it kept beside the parent's join.
+ * - **It carries the five files routes and nothing else, and they ride nothing
+ *   else.** On a socket that named the files protocol every other route is
+ *   refused `route`, the 404 of an id nobody has; on any other socket a files
+ *   route is refused the same way, so a files read never takes a window line.
+ * - **It goes when its grant goes.** A pin update that no longer says `files`
+ *   for its key cuts the files line at once.
+ *
+ * The window's lines name `SHARE_WINDOW_ALPN` and a door of this version
+ * answers it; a phone names no protocol and is answered none, as before.
+ *
  * ## Two things measured rather than assumed
  *
  * - **An `http.Server` that never listens does not enforce `headersTimeout`
@@ -150,18 +181,22 @@ import { createServer as createTlsServer, type Server as TlsServer, type TLSSock
 import type { PocketRouteId } from '@shared/ipc/pocket';
 
 import {
+  DOOR_ALPN_PROTOCOLS,
   DOOR_TIMINGS,
   MAX_CONNECTIONS,
   PER_SOURCE_MAX,
   POCKET_PAIR_BODY_CAP_BYTES,
   POCKET_PEER_BODY_CAPS,
   POCKET_WRITE_BODY_CAPS,
+  SHARE_FILES_ALPN,
   createSourceLimiter,
-  type DoorTimings
+  type DoorTimings,
+  type SourceTicket
 } from './limits';
 import { readProxyV2 } from './proxy-v2';
 import { sendPocket } from './send';
 import {
+  POCKET_FILES_ROUTE_IDS,
   matchPocketPeerRoute,
   matchPocketRoute,
   type PocketPeerRoute,
@@ -220,6 +255,16 @@ function isPeerRow(route: DoorRow): route is PeerRow {
   return 'peer' in route;
 }
 
+/** Is this row one of the five files routes (Phase 382), which ride a files line alone? */
+function isFilesRow(route: DoorRow): boolean {
+  return isPeerRow(route) && (POCKET_FILES_ROUTE_IDS as readonly string[]).includes(route.id);
+}
+
+/** The raw socket a TLS socket of the door's own server wraps (Node's `_parent`), whose source ticket it carries. */
+function rawOf(tlsSocket: TLSSocket): object | undefined {
+  return (tlsSocket as unknown as { _parent?: object })._parent;
+}
+
 /** What a test may count. Nothing here is a value from the wire. */
 export interface DoorListenerStats {
   /** TCP connections the listener accepted. */
@@ -264,6 +309,11 @@ export interface DoorListenerStats {
    * because the socket closed with that answer.
    */
   readonly secondRequestsCut: number;
+  /**
+   * Phase 382's third round: joined Macs' files lines open now, each counted
+   * apart from its source's four, one per device.
+   */
+  readonly filesLines: number;
 }
 
 export interface DoorListenerOptions {
@@ -301,6 +351,11 @@ interface Admitted {
   writes: number;
   /** Requests its parser produced (Phase 378, D12): a socket with no certificate carries one. */
   requests: number;
+  /**
+   * Phase 382's third round: it named the files protocol at its handshake, so
+   * it carries the five files routes and nothing else.
+   */
+  readonly files: boolean;
 }
 
 function unrefTimer(timer: ReturnType<typeof setTimeout>): ReturnType<typeof setTimeout> {
@@ -411,6 +466,12 @@ export function createDoorListener(
   let windowUntil: number | null = null;
   /** spkiSha256 → phoneId. */
   let pins = new Map<string, string>();
+  /** Phase 382's third round: the keys whose pin says `files`: each device may hold one files line. */
+  let filesKeys = new Set<string>();
+  /** Phase 382's third round: each device's one files line, counted apart from its source's four. */
+  const filesLines = new Map<string, TLSSocket>();
+  /** Phase 382's third round: each raw socket's place in its source's count, read again at its handshake. */
+  const tickets = new WeakMap<object, SourceTicket>();
   /**
    * The routes this door answers (Phase 333.12, D7): this build's routes a
    * person allowed, from the start message and replaced by an update that
@@ -546,11 +607,14 @@ export function createDoorListener(
         refuseSocket(socket, 'shutdown');
         return;
       }
-      const release = limiter.admit(read.header);
+      // PHASE 382's THIRD ROUND: one connection past the four may go to its
+      // handshake, where it proves a joined Mac's files line or is refused.
+      const release = limiter.admit(read.header) ?? limiter.admit(read.header, true);
       if (release === null) {
         refuseSocket(socket, 'source-cap');
         return;
       }
+      tickets.set(socket, release);
       socket.once('close', release);
       // THE BYTES THE HEADER READ ALREADY BUFFERED (the ClientHello, usually,
       // in the same segment) go back in front of the stream before TLS takes
@@ -599,15 +663,84 @@ export function createDoorListener(
       }
       channel = null;
     }
-    const state: Admitted = { channel, spki, busy: 0, wait: null, revoked: false, writes: 0, requests: 0 };
-    admitted.set(tlsSocket, state);
-    tlsSocket.once('close', () => {
-      if (state.wait !== null) clearTimeout(state.wait);
-      admitted.delete(tlsSocket);
+    // PHASE 382's THIRD ROUND (his ruling of 2026-12-08): what this connection
+    // is, and its place in its source's count.
+    const files = tlsSocket.alpnProtocol === SHARE_FILES_ALPN;
+    const ticket = tickets.get(rawOf(tlsSocket) ?? tlsSocket);
+    const handOver = (): void => {
+      if (shuttingDown) {
+        refuseSocket(tlsSocket, 'shutdown');
+        return;
+      }
+      if (files && channel !== null) {
+        filesLines.set(channel, tlsSocket);
+        tlsSocket.once('close', () => {
+          if (filesLines.get(channel) === tlsSocket) filesLines.delete(channel);
+        });
+      }
+      const state: Admitted = { channel, spki, busy: 0, wait: null, revoked: false, writes: 0, requests: 0, files };
+      admitted.set(tlsSocket, state);
+      tlsSocket.once('close', () => {
+        if (state.wait !== null) clearTimeout(state.wait);
+        admitted.delete(tlsSocket);
+      });
+      waitFor(tlsSocket, state);
+      // THE ONLY HAND-OVER TO THE HTTP PARSER, and it is after the pin.
+      httpServer?.emit('connection', tlsSocket);
+    };
+    if (ticket === undefined) {
+      refuseSocket(tlsSocket, 'source-cap');
+      return;
+    }
+    // A joined Mac's ONE files line: it presents its key, its key's pin says
+    // files, and its device holds no files line yet; then it holds no place of
+    // its source's four. A connection that named the files protocol and is not
+    // that is refused whole, never counted as one of the four.
+    if (files) {
+      if (spki === null || channel === null || !filesKeys.has(spki) || filesLines.has(channel)) {
+        refuseSocket(tlsSocket, 'source-cap');
+        return;
+      }
+      ticket.toFiles();
+      handOver();
+      return;
+    }
+    // Anything else takes one of the source's four places.
+    if (ticket.settle()) {
+      handOver();
+      return;
+    }
+    if (ticket.othersUnsure() === 0) {
+      refuseSocket(tlsSocket, 'source-cap');
+      return;
+    }
+    // A line of the same source is still in its handshake and may prove a
+    // files line, giving its place back: wait for it, bounded, deciding once.
+    let decided = false;
+    let stopWaiting: () => void = () => undefined;
+    const end = (): void => {
+      decided = true;
+      stopWaiting();
+      clearTimeout(bound);
+    };
+    const bound = unrefTimer(
+      setTimeout(() => {
+        if (decided) return;
+        end();
+        refuseSocket(tlsSocket, 'source-cap');
+      }, timings.handshakeMs)
+    );
+    stopWaiting = ticket.onChange(() => {
+      if (decided) return;
+      if (ticket.settle()) {
+        end();
+        handOver();
+      } else if (ticket.othersUnsure() === 0) {
+        end();
+        refuseSocket(tlsSocket, 'source-cap');
+      }
     });
-    waitFor(tlsSocket, state);
-    // THE ONLY HAND-OVER TO THE HTTP PARSER, and it is after the pin.
-    httpServer?.emit('connection', tlsSocket);
+    tlsSocket.once('close', end);
   };
 
   // -------------------------------------------------------------------------
@@ -644,6 +777,9 @@ export function createDoorListener(
     const route: DoorRow | null = matchPocketRoute(req.method ?? '', url.pathname) ?? peerRowFor(req.method ?? '', url.pathname);
     if (route === null) return refuseRequest(res, 'route');
     if (!served.has(route.id)) return refuseRequest(res, 'route');
+    // PHASE 382's THIRD ROUND: a files line carries the five files routes and
+    // nothing else, and a files route rides a files line alone.
+    if (isFilesRow(route) !== state.files) return refuseRequest(res, 'route');
     // A WRITE TAKES NO QUERY STRING (Phase 317): its target is its path,
     // exactly, and everything it says is in its signed body. `?` alone counts,
     // because `URL` reads `/v1/end?` as a path with an empty search.
@@ -807,7 +943,10 @@ export function createDoorListener(
       // chain a phone's certificate to, and step 4 destroys every socket whose
       // key is not pinned before HTTP is handed it.
       rejectUnauthorized: false,
-      handshakeTimeout: timings.handshakeMs
+      handshakeTimeout: timings.handshakeMs,
+      // PHASE 382's THIRD ROUND: the files line's protocol, the window's, and
+      // HTTP/1.1; a client that names none is answered none.
+      ALPNProtocols: [...DOOR_ALPN_PROTOCOLS]
     });
     tlsSrv.on('secureConnection', onSecureConnection);
     tlsSrv.on('tlsClientError', (_err: Error, tlsSocket: TLSSocket) => {
@@ -844,6 +983,15 @@ export function createDoorListener(
 
   const applyPins = (next: readonly DoorPin[]): void => {
     pins = new Map(next.map((p) => [p.spkiSha256, p.phoneId]));
+    filesKeys = new Set(next.filter((p) => p.files === true).map((p) => p.spkiSha256));
+    // PHASE 382's THIRD ROUND: a files line whose key no longer says files goes
+    // at once (it carries reads alone, so it never holds a write's answer).
+    for (const [, line] of filesLines) {
+      const lineState = admitted.get(line);
+      if (lineState === undefined || lineState.spki === null || filesKeys.has(lineState.spki)) continue;
+      lineState.revoked = true;
+      if (lineState.writes === 0) line.destroy();
+    }
     // A socket whose key is no longer pinned, or whose key now names another
     // phone, is cut at once: Remove means now, not at the next request. THE
     // ONE EXCEPTION (Phase 317): a socket answering a write main was already
@@ -924,6 +1072,7 @@ export function createDoorListener(
         // Phase 378 (D12): the deadline main named, or none.
         windowUntil = message.windowUntil ?? null;
         pins = new Map(message.pins.map((p) => [p.spkiSha256, p.phoneId]));
+        filesKeys = new Set(message.pins.filter((p) => p.files === true).map((p) => p.spkiSha256));
         allowedServed = [...message.routes];
         // Phase 379 (D11): the peer set main named, or none.
         peerServed = [...(message.peer ?? [])];
@@ -979,7 +1128,8 @@ export function createDoorListener(
     writesCut: counts.writesCut,
     open: admitted.size,
     droppedMessages: counts.droppedMessages,
-    secondRequestsCut: counts.secondRequestsCut
+    secondRequestsCut: counts.secondRequestsCut,
+    filesLines: filesLines.size
   });
 
   return { receive, kill, stats };

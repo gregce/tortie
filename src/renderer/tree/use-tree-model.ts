@@ -87,6 +87,14 @@ export interface TreeRemote {
   label: string;
   writeFolder: string | null;
   readOnlyNote: string;
+  /**
+   * PHASE 382 (build/p382/SPEC.md D25, D26). True for a project another Mac
+   * shared, whose files its owner let this Mac read. Its rows are read only
+   * (no verb that writes, no Copy Path), and no name of the owner's is written
+   * to this Mac's disk: its expansion set is kept for the mount alone, never
+   * under `gmux.treeOpen.`, because the set is a list of the owner's folders.
+   */
+  shared?: boolean;
 }
 
 export interface TreeModelOptions {
@@ -128,7 +136,10 @@ const LS_OPEN_PREFIX = 'gmux.treeOpen.';
  * `gmux.treeOpen.` prefix does not move, so the contract inventory does not
  * move for it either.
  */
-function storageKeyFor(rootPath: string, machineId: string | null): string {
+export function storageKeyFor(rootPath: string, machineId: string | null, shared = false): string | null {
+  // PHASE 382 (D25). A shared tree's open folders are the owner's names: kept
+  // for the mount, never written here.
+  if (shared) return null;
   return targetKey(workspaceTarget(rootPath, machineId));
 }
 
@@ -137,7 +148,8 @@ function storageKeyFor(rootPath: string, machineId: string | null): string {
  * trailing '/'). Tolerates the pre-Phase-11 arborist format (absolute path →
  * true) so existing expansion state survives the swap.
  */
-function loadExpanded(rootPath: string, key: string): string[] {
+function loadExpanded(rootPath: string, key: string | null): string[] {
+  if (key === null) return [];
   try {
     const raw = localStorage.getItem(LS_OPEN_PREFIX + key);
     if (raw === null) return [];
@@ -156,7 +168,8 @@ function loadExpanded(rootPath: string, key: string): string[] {
   return [];
 }
 
-function saveExpanded(key: string, expanded: readonly string[]): void {
+function saveExpanded(key: string | null, expanded: readonly string[]): void {
+  if (key === null) return;
   try {
     // Cap so one deep spelunk can't bloat storage.
     localStorage.setItem(
@@ -360,7 +373,7 @@ export function useTreeModel({
   const canRenameHereRef = useRef(canRenameHere);
   canRenameHereRef.current = canRenameHere;
   const storeKey = useMemo(
-    () => storageKeyFor(rootPath, remote?.machineId ?? null),
+    () => storageKeyFor(rootPath, remote?.machineId ?? null, remote?.shared === true),
     [rootPath, remote]
   );
 

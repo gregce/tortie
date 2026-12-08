@@ -230,10 +230,12 @@ describe('U1: the share sheet', () => {
     await share.proposeFor(api as never, FOLDER, 'orchestrator');
     expect(calls).toEqual([[FOLDER], [FOLDER, 'orchestrator']]);
     // The sheet opens on Sessions and asks main only through the one composer.
+    // PHASE 382 (build/p382/SPEC.md D30) moved these pins on purpose: the sheet
+    // opens with Files and history ticked, and a mode pressed keeps the box.
     const text = read('src/renderer/sharing/ShareSheet.tsx');
     const sheet = text.slice(text.indexOf('export function ShareSheet('), text.indexOf('// The raise (D16)'));
-    expect(sheet).toContain("proposeFor(api, folder, 'sessions')");
-    expect(sheet).toContain('proposeFor(api, folder, next)');
+    expect(sheet).toContain("proposeFor(api, folder, 'sessions', true)");
+    expect(sheet).toContain('proposeFor(api, folder, next, files)');
     expect(sheet).not.toContain('api.proposeShare(');
   });
 
@@ -248,7 +250,8 @@ describe('U1: the share sheet', () => {
     expect(stale).toMatch(/class="btn btn-primary" disabled=""[^>]*data-sharing-press="make-link"/);
     // The press asks the same rule with the mode drawn.
     const text = read('src/renderer/sharing/ShareSheet.tsx');
-    expect(text).toContain('shareMayPress({ status, draft, made, busy, mode })');
+    // PHASE 382 (D30) moved this pin on purpose: the box's value is asked too.
+    expect(text).toContain('shareMayPress({ status, draft, made, busy, mode, files })');
   });
 
   it('U1: an Orchestrator draft draws main’s one line and the Shared folder row, next before the press', () => {

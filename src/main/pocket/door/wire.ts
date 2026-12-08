@@ -53,11 +53,19 @@
  * own arm, {@link DoorPeerRequest}, validated by {@link doorPeerRequestOf};
  * {@link doorRequestOf} stays the phone's routes alone, so anything that bounds
  * a phone's request with it can never be handed a peer one.
+ *
+ * A PIN MAY SAY ITS DEVICE READS FILES (Phase 382's third round, his ruling of
+ * 2026-12-08, "Redesign: own line"; build/p382/SPEC.md D23). A pin carries
+ * `files: true` exactly when its device's stored scope holds the five files
+ * routes, which only a Sessions link made with the box writes. The door counts
+ * that device's one files line apart from its source's four, and a key whose
+ * pin does not say so never has one. Any other value of the key drops the
+ * message whole.
  */
 
 import type { PocketRouteId } from '@shared/ipc/pocket';
 import { POCKET_PEER_BODY_CAPS, POCKET_WRITE_BODY_CAPS } from './limits';
-import { POCKET_PEER_ROUTES, POCKET_PEER_ROUTE_IDS, POCKET_ROUTES, type PocketPeerRouteId } from './table';
+import { POCKET_FILES_ROUTE_IDS, POCKET_PEER_ROUTES, POCKET_PEER_ROUTE_IDS, POCKET_ROUTES, type PocketPeerRouteId } from './table';
 
 // ---------------------------------------------------------------------------
 // The bounds, checked by BOTH validators
@@ -96,6 +104,8 @@ export interface DoorPin {
   readonly phoneId: string;
   /** base64url sha256 of the phone's client-key SubjectPublicKeyInfo DER. */
   readonly spkiSha256: string;
+  /** Phase 382's third round: its device's stored scope holds the five files routes, so it may hold one files line. */
+  readonly files?: true;
 }
 
 export interface DoorSignatureHeaders {
@@ -317,8 +327,11 @@ function pinsOf(value: unknown): DoorPin[] | null {
     // sha256 is 32 bytes: 43 base64url characters, unpadded.
     if (!boundedString(spki, 43, 43) || !BASE64URL.test(spki)) return null;
     if (keys.has(spki)) return null;
+    // Phase 382's third round: `files` is exactly `true` or absent.
+    const files = row['files'];
+    if (files !== undefined && files !== true) return null;
     keys.add(spki);
-    out.push({ phoneId, spkiSha256: spki });
+    out.push(files === true ? { phoneId, spkiSha256: spki, files: true } : { phoneId, spkiSha256: spki });
   }
   return out;
 }
@@ -364,9 +377,16 @@ function peerRoutesOf(value: unknown): PocketPeerRouteId[] | null {
   return out;
 }
 
-/** Is this request one of the peer table's (Phase 379, D11)? The host's ONE dispatch asks it. */
+/**
+ * Is this request one of the peer table's (Phase 379, D11)? The host's ONE
+ * dispatch asks it. Since Phase 382 (build/p382/SPEC.md D1, §4.1) the table's
+ * ids are the Orchestrator's four ∪ the five files routes.
+ */
 export function isDoorPeerRequest(request: DoorForwarded): request is DoorPeerRequest {
-  return (POCKET_PEER_ROUTE_IDS as readonly string[]).includes(request.route);
+  return (
+    (POCKET_PEER_ROUTE_IDS as readonly string[]).includes(request.route) ||
+    (POCKET_FILES_ROUTE_IDS as readonly string[]).includes(request.route)
+  );
 }
 
 /** The four signature headers within their bounds, or null. */

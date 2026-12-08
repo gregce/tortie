@@ -551,6 +551,34 @@
  * by a prefix), red on `joins`' row J4 alone, as the attack lens found it.
  * `JS6a` and `JS6b` were RE-ANCHORED on the screen read now handed its relay.
  *
+ * PHASE 382 ADDED TWENTY-FIVE (build/p382/SPEC.md §8.3), 1,035 entries in
+ * all, at the end of the table, for a Sessions share's files and history:
+ * `FD1a` and `FD1b` (a files id in the phone's table, the five appended to the
+ * Orchestrator's ids), `FD2a` (a phone reaching the five), `FD3a`
+ * (peerRoutes() claiming a files port), `FD4a` to `FD4c` (four of the five
+ * read whole, the five beside hold read whole, a raise dropping the five),
+ * `FD5a` (a draft with files 'yes'), `FD6a` (the words composed twice),
+ * `FD7a` (a files route never held to the device's own routes), `FD8a` to
+ * `FD8d` (fsmonitor, the emptied drivers, GIT_NO_LAZY_FETCH and
+ * --end-of-options each dropped), `FD9a` to `FD9c` (the after-proof dropped,
+ * a working file read before git showed it, a git call of a reading that
+ * proves nothing after it), `FD10a` (.git compared case-sensitively), `FD11a`
+ * (the old side of a rename unasked), `FD12a` (the file cap spelled again),
+ * `FD13a` (a log naming a path), `FD14a` (putFile without the shared refusal),
+ * `FD15a` and `FD15b` (a files read the window never cuts, one taking the
+ * window's last line) and `FD16a` (files written to the joins store).
+ * MEASURED on 2026-12-07 (the 25 with the six below in 883.3 s at load
+ * averages of 4 to 62, and the five FD9 and hostile arms again in 459.7 s
+ * with all 19 checks green at the base): every arm reddens its own rule, and
+ * `FD2a`, `FD7a` and `FD9b` also redden the live `hostile` client (FH3, FH3
+ * and FH2), which is why they carry it. Six
+ * arms were RE-ANCHORED on lines the phase rewrote: `PR1b` (the table's last
+ * row is commit), `PR6a` (the lowering keeps the five beside the four),
+ * `PR7a` (the composer's Orchestrator arm on its own line), `EA6b` (the row
+ * marked for files too), `SL3t` (the line names its files and history after
+ * the sessions) and `JS14b` (filesRead ends on the same exchange as
+ * phoneRead, so phoneRead's own room ask names it).
+ *
  * An ablation that leaves the check green is a hole in the check. An ablation
  * that reddens only rules OTHER than its own is a finding about the check
  * rather than about the build, and it is printed as one.
@@ -628,6 +656,11 @@
  *   P313_ONLY=EA2s,EA2t,EA3s,EA3t,EA3u,EA3v,EA3w,PR7s,EA1s,EA1t,SP2s,SP2t,DS2s,DS2t,DS4s,SP1s,SL3s,SL3t,SL1s,SL1t,SP10s,PR6s,EA4s,EA6s,EA6t,SL2s,SH1s node build/ablation-p313.mjs  Phase 380.1's new arms
  *   P313_ONLY=JS1a,JS2a,JS2b,JS3a,JS4a,JS4b,JS5a,JS6a,JS6b,JS7a,JS8a,JS8b,JS9a,JS9b,JS10a,JS10b,JS11a,JS12a,JS13a,DS9p,EA5p,DS6a node build/ablation-p313.mjs  Phase 381's twenty-one and the one it re-anchored
  *   P313_ONLY=DS2a,DS2p,EA1a,EA1b,EA2a,EA2b,EA2c,EA3a,EA3b,EA6b,PR7p node build/ablation-p313.mjs  the eleven Phase 380.1 re-anchored
+ *   P313_ONLY=FD1a,FD1b,FD2a,FD3a,FD4a,FD4b,FD4c,FD5a,FD6a,FD7a,FD8a,FD8b,FD8c,FD8d,FD9a,FD9b,FD9c,FD10a,FD11a,FD12a,FD13a,FD14a,FD15a,FD15b,FD16a node build/ablation-p313.mjs  Phase 382's twenty-five
+ *   P313_ONLY=PR1b,PR6a,PR7a,EA6b,SL3t,JS14b node build/ablation-p313.mjs  the six Phase 382 re-anchored
+ *   P313_ONLY=FD8b,FD8e,FD8f,FD8g,FD8h,FD9c,FD15a,FD15c,FD15d,FD15e node build/ablation-p313.mjs  Phase 382's fix round: seven new and three re-anchored
+ *   P313_ONLY=FD8i,FD8j,FD8k,FD8l,FD15a,FD15b,FD15c,FD15d,FD15e node build/ablation-p313.mjs  Phase 382's second fix round: four new, FD15a and FD15b re-anchored, FD15c to FD15e re-purposed
+ *   P313_ONLY=P1a,FD8m,FD15a,FD15b,FD15c,FD15d,FD15e,FD15f,FD17a,FD17b,FD17c,FD17d,FD17e,FD17f,FD17g,FD17h node build/ablation-p313.mjs  Phase 382's third round (his ruling of 2026-12-08, "Redesign: own line"): FD15a to FD15e re-purposed on the files line, FD15f, FD17a to FD17h and FD8m new, P1a re-anchored
  *   P313_ONLY=SU07,SU08,SU21 node build/ablation-p313.mjs  the return's two arms and the confirm call's, read where Phase 378.2 moved them (SU21 re-pointed)
  *   P313_ALLOW_RED_BASE=1 node build/ablation-p313.mjs
  *   P313_SCRATCH=/private/var/tmp/<dir> node build/ablation-p313.mjs  the clone under that directory
@@ -744,6 +777,11 @@ const WAYBACK_CLIENT = 'src/main/sharing/wayback-client.ts';
 const SHARING_SESSIONS = 'src/main/sharing/sessions.ts';
 // PHASE 380.1: Settings, Shared Projects, where a row that reaches shells draws its mark.
 const SHARED_PROJECTS_SECTION = 'src/renderer/settings/SharedProjectsSection.tsx';
+// PHASE 382: the owner's files door and its git, the joining Mac's reader, and the seam in main.
+const FILES_DOOR = 'src/main/sharing/files-door.ts';
+const FILES_GIT = 'src/main/sharing/files-git.ts';
+const FILES_JOINER = 'src/main/sharing/files.ts';
+const MACHINES_IPC = 'src/main/machines/ipc.ts';
 
 /**
  * The checks this harness runs inside the clone, in order. Each prints its
@@ -828,7 +866,12 @@ const CHECKS = [
   // (J1 to J16 over the phone's shared facts and the relay; D1 to D5 over the
   // door), DRIVEN in the clone, for the arms whose edit is a row's "red
   // without it". `[p313 joins]` is this harness's own tag, as `unit` is.
-  ['joins', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/sharing/__tests__/p381-phone-shares.test.ts', 'src/main/pocket/__tests__/p381-door.test.ts'], { tag: 'joins', relative: true }]
+  ['joins', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/sharing/__tests__/p381-phone-shares.test.ts', 'src/main/pocket/__tests__/p381-door.test.ts'], { tag: 'joins', relative: true }],
+  // PHASE 382's FIX ROUND (build/p382/SPEC.md §As built, the fix round): the
+  // owner's files door (F14 a large file's two sides, F15 a submodule runs
+  // nothing, F16 the owner's main thread) and the files line rule (L1 to L3),
+  // DRIVEN in the clone. `[p313 files]` is this harness's own tag.
+  ['files', ['node_modules/vitest/vitest.mjs', 'run', '--no-cache', 'src/main/sharing/__tests__/p382-files-door.test.ts', 'src/main/sharing/__tests__/p382-door-lines.test.ts', 'src/main/pocket/door/__tests__/p382-files-line.test.ts'], { tag: 'files', relative: true }]
 ];
 
 /**
@@ -1840,8 +1883,9 @@ const ABLATIONS = [
     name: 'the listener reads the PROXY source',
     why: 'any process on this Mac can write the header naming any address; read anywhere but the limiter, it becomes an identity it is not.',
     file: LISTENER,
-    from: '      const release = limiter.admit(read.header);',
-    to: '      void read.header.addressBlock;\n      const release = limiter.admit(read.header);',
+    // Re-anchored by Phase 382's third round, which admits one spare past the four on the same line.
+    from: '      const release = limiter.admit(read.header) ?? limiter.admit(read.header, true);',
+    to: '      void read.header.addressBlock;\n      const release = limiter.admit(read.header) ?? limiter.admit(read.header, true);',
     needs: ['gate']
   },
   {
@@ -10467,8 +10511,9 @@ const ABLATIONS = [
     name: 'a fifth peer route, push',
     why: 'D11: the peer table is exactly hold, pull, propose and answer; push names Apple’s push in this tree, and a fifth route is one no consent covers.',
     file: TABLE,
-    from: "  { id: 'answer', method: 'POST', path: '/v1/answer' }\n]);",
-    to: "  { id: 'answer', method: 'POST', path: '/v1/answer' },\n  { id: 'push' as never, method: 'POST', path: '/v1/push' }\n]);",
+    // RE-ANCHORED BY PHASE 382 (build/p382/SPEC.md §8.3): the table's last row is commit since the five files rows.
+    from: "  { id: 'commit', method: 'GET', path: '/v1/commit' }\n]);",
+    to: "  { id: 'commit', method: 'GET', path: '/v1/commit' },\n  { id: 'push' as never, method: 'POST', path: '/v1/push' }\n]);",
     needs: ['gate', 'orchestrator']
   },
   {
@@ -10543,8 +10588,9 @@ const ABLATIONS = [
     name: 'a lowering that drops the peer routes',
     why: 'D12, row R4: Orchestrator ends only by Remove; a lowering that takes the shared folder away ends it with no press.',
     file: DEVICE_SCOPE,
-    from: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id))),',
-    to: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id))),',
+    // RE-ANCHORED BY PHASE 382 (build/p382/SPEC.md §8.3): the lowering keeps the five files routes beside the four.
+    from: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id) || isFilesRoute(id))),',
+    to: '    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isFilesRoute(id))),',
     needs: ['gate', 'orchestrator']
   },
   {
@@ -10554,8 +10600,9 @@ const ABLATIONS = [
     name: 'an Orchestrator invite with the read list alone',
     why: 'D13, row R5: the four peer routes in the invite’s stored routes ARE the flavor, hashed; without them his press on Orchestrator records a Sessions share and the joined Mac reaches no folder.',
     file: DEVICE_SCOPE,
-    from: "    flavor === 'orchestrator' ? [...POCKET_LEVEL_ROUTES[level], ...POCKET_ORCHESTRATOR_ROUTES] : POCKET_LEVEL_ROUTES[level];",
-    to: '    POCKET_LEVEL_ROUTES[level];',
+    // RE-ANCHORED BY PHASE 382 (build/p382/SPEC.md §8.3): the composer's Orchestrator arm, on its own line since the files arm.
+    from: "      ? [...POCKET_LEVEL_ROUTES[level], ...POCKET_ORCHESTRATOR_ROUTES]\n",
+    to: '      ? POCKET_LEVEL_ROUTES[level]\n',
     needs: ['gate', 'orchestrator']
   },
   {
@@ -10913,8 +10960,9 @@ const ABLATIONS = [
     why: 'D16: a Claude Code link made before this phase reaches Claude Code alone, and Settings draws Claude’s mark on its row from this fact.',
     file: IPC,
     // RE-ANCHORED BY PHASE 380.1 (build/p3801/SPEC.md §8.2): the status is one composer, withAgentReach (D12).
-    from: 'if (!isOrchestratorInvite(invite)) return withAgentReach(open, invite.agent);',
-    to: 'if (!isOrchestratorInvite(invite)) return { ...withAgentReach(open, invite.agent), everyAgent: true };',
+    // RE-ANCHORED BY PHASE 382 (build/p382/SPEC.md §8.3): the row is marked for files too (D31).
+    from: 'if (!isOrchestratorInvite(invite)) return withFilesMark(withAgentReach(open, invite.agent), invite.routes);',
+    to: 'if (!isOrchestratorInvite(invite)) return { ...withFilesMark(withAgentReach(open, invite.agent), invite.routes), everyAgent: true };',
     alsoRed: ['agents'],
     needs: ['gate', 'agents']
   },
@@ -11193,8 +11241,9 @@ const ABLATIONS = [
     name: 'the share line spelling its own words',
     why: 'D15: an agent’s words have one composer, so the two hashed lines never say two things of one reach.',
     file: PAIRING,
-    from: '`read ${whose}${agentWordsOf(invite.agent)} sessions of',
-    to: "`read ${whose}${invite.agent === POCKET_EVERY_AGENT_AND_SHELL ? 'agent and shell' : agentWordsOf(invite.agent)} sessions of",
+    // RE-ANCHORED BY PHASE 382 (build/p382/SPEC.md §8.3): the line names its files and history after the sessions.
+    from: '`read ${whose}${agentWordsOf(invite.agent)} sessions${',
+    to: "`read ${whose}${invite.agent === POCKET_EVERY_AGENT_AND_SHELL ? 'agent and shell' : agentWordsOf(invite.agent)} sessions${",
     needs: ['gate']
   },
   {
@@ -11549,8 +11598,9 @@ const ABLATIONS = [
     name: 'his phone\u2019s read never cut for the window',
     why: 'The fix round: a read of his phone already in flight when the window grows to every line holds the last one until the owner answers, seconds for a large page; cut, the window waits one line\u2019s turn.',
     file: 'src/main/sharing/client.ts',
-    from: 'null, Math.min(SHARE_REQUEST_MS, left), true);',
-    to: 'null, Math.min(SHARE_REQUEST_MS, left), false);',
+    // RE-ANCHORED BY PHASE 382 (build/p382/SPEC.md §8.3): filesRead ends on the same exchange, so phoneRead's own room ask names it.
+    from: "      if (!lines.roomForPhone()) {\n        await lines.roomChanged(Math.min(left, SHARE_PHONE_ROOM_SLICE_MS));\n        continue;\n      }\n      const answer = await exchange(this.agent, this.dial, 'GET', target, { ...this.signed('GET', target, Buffer.alloc(0)) }, null, Math.min(SHARE_REQUEST_MS, left), true);",
+    to: "      if (!lines.roomForPhone()) {\n        await lines.roomChanged(Math.min(left, SHARE_PHONE_ROOM_SLICE_MS));\n        continue;\n      }\n      const answer = await exchange(this.agent, this.dial, 'GET', target, { ...this.signed('GET', target, Buffer.alloc(0)) }, null, Math.min(SHARE_REQUEST_MS, left), false);",
     needs: ['gate', 'joins']
   },
   {
@@ -11573,6 +11623,492 @@ const ABLATIONS = [
     from: '  if (l === undefined || !l.rows.some((r) => r.sessionId === parts.ownerId)) return null;',
     to: '  if (l === undefined || !l.rows.some((r) => r.sessionId.startsWith(parts.ownerId))) return null;',
     needs: ['joins']
+  },
+  // -------------------------------------------------------------------------
+  // PHASE 382 (build/p382/SPEC.md §8.3): a Sessions share can show the
+  // project's files and git history. One arm per FD rule, at least, each red
+  // on the rule that owns it; the self-test in conformance:pocket breaks the
+  // same clauses in memory beside controls.
+  // -------------------------------------------------------------------------
+  {
+    n: "FD1a",
+    rule: "FD1",
+    name: "a files id in the phone’s table",
+    why: "D1: a files route that is a phone route is proposed on every person’s Phone page, served to every phone once allowed, and moves the route pin and the frozen sets.",
+    file: TABLE,
+    from: "  { id: 'rename', method: 'POST', path: '/v1/rename', reads: false, windowOnly: false, signed: true }",
+    to: "  { id: 'rename', method: 'POST', path: '/v1/rename', reads: false, windowOnly: false, signed: true },\n  { id: 'tree' as never, method: 'GET', path: '/v1/tree', reads: true, windowOnly: false, signed: true }",
+    needs: ["gate"]
+  },
+  {
+    n: "FD1b",
+    rule: "FD1",
+    name: "the five appended to the Orchestrator’s ids",
+    why: "D1, research 150 O18: every reader that asks the four would read a Sessions Mac with the box as an Orchestrator, and OR0 reads it so.",
+    file: TABLE,
+    from: "export const POCKET_PEER_ROUTE_IDS = ['hold', 'pull', 'propose', 'answer'] as const;",
+    to: "export const POCKET_PEER_ROUTE_IDS = ['hold', 'pull', 'propose', 'answer', 'tree', 'file', 'changes', 'log', 'commit'] as const;",
+    needs: ["gate"]
+  },
+  {
+    n: "FD2a",
+    rule: "FD2",
+    alsoRed: ["hostile"],
+    name: "a phone reaching the five",
+    why: "D5: a phone has no scope and reaches no peer route; a phone that reads the files of every project on his Mac is the one thing a Sessions share must never widen to.",
+    file: DEVICE_SCOPE,
+    from: "  if (scope === undefined) return NO_PEER_ROUTES;",
+    to: "  if (scope === undefined) return POCKET_FILES_ROUTE_IDS as never;",
+    needs: ["gate", "hostile"]
+  },
+  {
+    n: "FD3a",
+    rule: "FD3",
+    name: "peerRoutes() composing its own set",
+    why: "D5: the posted set has one composer; a second one that claims a files port forwards the five with nothing composed to answer them.",
+    file: IPC,
+    from: "return postedPeerRoutesOf(this.fields(), { peer: this.deps.peer !== undefined, files: this.deps.files !== undefined });",
+    to: "return postedPeerRoutesOf(this.fields(), { peer: this.deps.peer !== undefined, files: true });",
+    needs: ["gate"]
+  },
+  {
+    n: "FD4a",
+    rule: "FD4",
+    name: "four of the five read whole",
+    why: "D2: a half-files row is refused whole, never partially merged, so no store hand-edited or written by a later build reaches a route nobody agreed to.",
+    file: DEVICE_SCOPE,
+    from: "  return holdsFilesRoutes(routes) && !holdsAnyOrchestratorRoute(routes);",
+    to: "  return !holdsAnyOrchestratorRoute(routes);",
+    needs: ["gate"]
+  },
+  {
+    n: "FD4b",
+    rule: "FD4",
+    name: "the five beside hold read whole",
+    why: "D2: files beside an Orchestrator route is a shape no press writes; read whole it would hand an Orchestrator Mac the owner’s working tree too.",
+    file: DEVICE_SCOPE,
+    from: "  return holdsFilesRoutes(routes) && !holdsAnyOrchestratorRoute(routes);",
+    to: "  return holdsFilesRoutes(routes);",
+    needs: ["gate"]
+  },
+  {
+    n: "FD4c",
+    rule: "FD4",
+    name: "a raise dropping the five",
+    why: "D2: a level press keeps what the Mac was shared; a raise that drops the five silently narrows a share the owner made.",
+    file: DEVICE_SCOPE,
+    from: "  const kept = scope.routes.filter((id) => isOrchestratorRoute(id) || isFilesRoute(id));",
+    to: "  const kept = scope.routes.filter((id) => isOrchestratorRoute(id));",
+    needs: ["gate"]
+  },
+  {
+    n: "FD5a",
+    rule: "FD5",
+    name: "a draft with files: ‘yes’",
+    why: "D3, his ruling 1: only exactly true from the sheet asks for files; a truthy value is a widening no person ticked.",
+    file: INVITES,
+    from: "files === true && flavor === 'sessions'",
+    to: "Boolean(files) && flavor === 'sessions'",
+    needs: ["gate"]
+  },
+  {
+    n: "FD6a",
+    rule: "FD6",
+    name: "the words composed twice",
+    why: "D4: the share line and the device line say one thing of one share through one composer; two spellings drift.",
+    file: PAIRING,
+    from: "  const files = filesWordsOf(invite.routes);",
+    to: "  const files = holdsFilesRoutes(invite.routes) ? 'files and history' : '';",
+    needs: ["gate"]
+  },
+  {
+    n: "FD7a",
+    rule: "FD7",
+    alsoRed: ["hostile"],
+    name: "the files port asked before the device’s own routes",
+    why: "D6: a files route not held to the device’s stored scope reaches every paired Mac and phone.",
+    file: PEER_SERVER,
+    from: "    if (!reaches(device, request.route)) return refuse('route');\n\n    let answer",
+    to: "    if (!isFilesRoute(request.route) && !reaches(device, request.route)) return refuse('route');\n\n    let answer",
+    needs: ["gate", "hostile"]
+  },
+  {
+    n: "FD8a",
+    rule: "FD8",
+    name: "core.fsmonitor=false dropped",
+    why: "D9, research 150 O9: a repository’s own fsmonitor hook runs on every status another Mac asks for.",
+    file: FILES_GIT,
+    from: "  '-c',\n  'core.fsmonitor=false',\n",
+    to: "",
+    needs: ["gate"]
+  },
+  {
+    n: "FD8b",
+    rule: "FD8",
+    name: "the emptied drivers dropped",
+    why: "D9, research 150 O8: status runs a clean filter and a long-running filter.process named by the repository.",
+    file: FILES_GIT,
+    from: "  return run([...emptied, ...args], cap, stdin, keepFirst);",
+    to: "  return run([...args], cap, stdin, keepFirst);",
+    needs: ["gate"]
+  },
+  {
+    n: "FD8c",
+    rule: "FD8",
+    name: "GIT_NO_LAZY_FETCH dropped",
+    why: "D9, research 150 O10: a partial clone fetches missing blobs and writes packs on another Mac’s ask.",
+    file: FILES_GIT,
+    from: "      env: FILES_GIT_ENV,\n",
+    to: "",
+    needs: ["gate"]
+  },
+  {
+    n: "FD8d",
+    rule: "FD8",
+    name: "--end-of-options dropped before a sha",
+    why: "D9, research 150 O11: a value another Mac sent read as an option (show --output wrote a file).",
+    file: FILES_DOOR,
+    from: "['cat-file', '-t', '--end-of-options', sha]",
+    to: "['cat-file', '-t', sha]",
+    needs: ["gate"]
+  },
+  {
+    n: "FD9a",
+    rule: "FD9",
+    name: "the after-proof dropped",
+    why: "D7, research 150 a4: a folder renamed with another after the hold served the other folder’s README 2 of 400.",
+    file: FILES_DOOR,
+    from: "      if (!sameFolder(place, held)) return emptyAnswerOf(route, 'moved', q);\n",
+    to: "",
+    needs: ["gate"]
+  },
+  {
+    n: "FD9b",
+    rule: "FD9",
+    alsoRed: ["hostile"],
+    name: "a working file read before git showed it",
+    why: "D8, D10, his ruling 2: an ignored file’s bytes are read before git said it shows them.",
+    file: FILES_DOOR,
+    from: "  if (segments === null || !(await shown(r, path))) return { status: 'notshown', path, work: null, head: null };",
+    to: "  if (segments === null) return { status: 'notshown', path, work: null, head: null };",
+    needs: ["gate", "hostile"]
+  },
+  {
+    n: "FD9c",
+    rule: "FD9",
+    name: "a git call of a reading that proves nothing after it",
+    why: "D7: the folder is proved after every git call, so a swap during a read is refused as soon as it is seen.",
+    file: FILES_DOOR,
+    from: "  const out = await filesGit(r.place, args, cap, undefined, keepFirst);\n  r.still();",
+    to: "  const out = await filesGit(r.place, args, cap, undefined, keepFirst);",
+    needs: ["gate"]
+  },
+  {
+    n: "FD10a",
+    rule: "FD10",
+    name: ".git compared case-sensitively",
+    why: "D8: APFS folds case, so .GIT/config is .git/config on his disk.",
+    file: FILES_GIT,
+    from: "  const folded = segment.toLowerCase();",
+    to: "  const folded = segment;",
+    needs: ["gate"]
+  },
+  {
+    n: "FD11a",
+    rule: "FD11",
+    name: "the old side unasked",
+    why: "D15, research 150 O17: a secret committed, renamed and then ignored shows its old name and bytes.",
+    file: FILES_DOOR,
+    from: "  const sides = orig === undefined ? [path] : [path, orig];",
+    to: "  const sides = [path];",
+    needs: ["gate"]
+  },
+  {
+    n: "FD12a",
+    rule: "FD12",
+    name: "a cap re-spelled",
+    why: "§8.2 FD12: the files door and the remote face never disagree on how much of a file is shown.",
+    file: FILES_DOOR,
+    from: "const BLOB_READ_BYTES = REMOTE_FILE_MAX_BYTES + 1;",
+    to: "const BLOB_READ_BYTES = 90_000 + 1;",
+    needs: ["gate"]
+  },
+  {
+    n: "FD13a",
+    rule: "FD13",
+    name: "a log naming a path",
+    why: "D17: a path logged outlives the share in a log file and a crash report.",
+    file: FILES_DOOR,
+    from: "    filesLog.warn(`a shared files read answered ${word}`);",
+    to: "    const path = word;\n    filesLog.warn(`a shared files read answered ${word}`, path);",
+    needs: ["gate"]
+  },
+  {
+    n: "FD14a",
+    rule: "FD14",
+    name: "putFile without the shared refusal",
+    why: "D20, row J9: a write channel refused only by absence is one ipc call away from a write on his Mac or another’s.",
+    file: MACHINES_IPC,
+    from: "      refuseSharedMachine(input.machineId);\n      return putFileOnMachine(input);",
+    to: "      return putFileOnMachine(input);",
+    needs: ["gate"]
+  },
+  {
+    n: "FD16a",
+    rule: "FD16",
+    name: "files written to the joins store",
+    why: "D19, D25: a stored field is erased by a 0.123.0 write, and the joins store is on the joining Mac’s disk.",
+    file: SHARING_SESSIONS,
+    from: "  filesOf.set(joinId, { files, revision });",
+    to: "  filesOf.set(joinId, { files, revision });\n  void withJoin(joinId, (j) => j);",
+    needs: ["gate"]
+  },
+  // ---- PHASE 382's FIX ROUND (build/p382/SPEC.md §As built, the fix round) ----
+  {
+    n: "FD8e",
+    rule: "FD8",
+    alsoRed: ["files"],
+    name: "status let into a submodule",
+    why: "The attack lens's A1: status recurses into a submodule and runs the clean filter its own config names, on another Mac's ask.",
+    file: FILES_DOOR,
+    from: "'--untracked-files=all', '--ignore-submodules=all']",
+    to: "'--untracked-files=all']",
+    needs: ["gate", "files"]
+  },
+  {
+    n: "FD8f",
+    rule: "FD8",
+    name: "shownExactly listing ignored files",
+    why: "His ruling 2: an ignored file is never shown; --exclude-standard is what leaves it out.",
+    file: FILES_GIT,
+    from: "['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', literalPathspec(path)]",
+    to: "['ls-files', '-z', '--cached', '--others', '--', literalPathspec(path)]",
+    needs: ["gate"]
+  },
+  {
+    n: "FD8g",
+    rule: "files",
+    name: "a large blob sent as its size alone",
+    why: "The matrix lens: an unchanged 220 KB file drew HEAD's side empty, so its diff read wholly added.",
+    file: FILES_DOOR,
+    from: "  const blob = await git(r, ['cat-file', 'blob', '--end-of-options', rev], over ? REMOTE_FILE_MAX_BYTES : BLOB_READ_BYTES, over);",
+    to: "  if (over) return { b64: '', bytes: size, truncated: true, binary: false };\n  const blob = await git(r, ['cat-file', 'blob', '--end-of-options', rev], BLOB_READ_BYTES);",
+    needs: ["files"]
+  },
+  {
+    n: "FD8h",
+    rule: "files",
+    name: "the revision's per-path proof one call at a time, the listing in one block",
+    why: "The attack lens's A5: a root listing of 60,000 entries held the owner's main thread 159 to 174 ms, and his keys pass through it.",
+    file: FILES_DOOR,
+    from: "function nextTurn(): Promise<void> {\n  return new Promise((resolve) => setImmediate(resolve));\n}",
+    to: "function nextTurn(): Promise<void> {\n  return Promise.resolve();\n}",
+    needs: ["files"]
+  },
+  // ---- PHASE 382's SECOND FIX ROUND (his ruling of 2026-12-08; build/p382/SPEC.md §As built) ----
+  {
+    n: "FD8i",
+    rule: "FD8",
+    alsoRed: ["files"],
+    name: "the filter drivers listed by a regexp again",
+    why: "The reverify's R1: in a UTF-8 locale git's regexp matches no key holding a byte that is not UTF-8, so a driver named 0xFF was never emptied and ran on the owner's Mac.",
+    file: FILES_GIT,
+    from: "run(['config', '-z', '--name-only', '--list'], CONFIG_KEYS_BYTES)",
+    to: "run(['config', '-z', '--name-only', '--get-regexp', '^filter\\\\.'], CONFIG_KEYS_BYTES)",
+    needs: ["gate", "files"]
+  },
+  {
+    n: "FD8j",
+    rule: "FD8",
+    alsoRed: ["files"],
+    name: "a filter key decoded lossily",
+    why: "The reverify's R1: 0xFF read as U+FFFD empties the driver U+FFFD, and the driver 0xFF runs.",
+    file: FILES_GIT,
+    from: "    const key = exactText(raw);\n    if (key === null) return null;",
+    to: "    const key = raw.toString('utf8');",
+    needs: ["gate", "files"]
+  },
+  {
+    n: "FD8k",
+    rule: "FD8",
+    name: "a driver name spelled with no exact check",
+    why: "The second fix round: a name is spelled into -c only when it is exact UTF-8.",
+    file: FILES_GIT,
+    from: " && !name.includes('\\0') && exactText(Buffer.from(name, 'utf8')) === name;",
+    to: " && !name.includes('\\0');",
+    needs: ["gate"]
+  },
+  {
+    n: "FD8l",
+    rule: "files",
+    name: "same answered over a cut side",
+    why: "The reverify's R3: a file changed only past byte 90,000 at the same size read same while Changes listed it.",
+    file: FILES_DOOR,
+    from: "    !head.truncated &&\n    !workSide.truncated &&\n",
+    to: "",
+    needs: ["files"]
+  },
+  // ---- PHASE 382's THIRD ROUND (his ruling of 2026-12-08, "Redesign: own line"; build/p382/SPEC.md §As built) ----
+  {
+    n: "FD8m",
+    rule: "FD8",
+    alsoRed: ["files"],
+    name: "the empty-named driver left unemptied",
+    why: "The second reverify: a driver named nothing ([filter \"\"], attribute filter=) ran its clean program on the owner's Mac on a joined Mac's first changes read; git reads -c filter..clean= as its key.",
+    file: FILES_GIT,
+    from: "    if (last < 'filter.'.length) continue;",
+    to: "    if (last <= 'filter.'.length) continue;",
+    needs: ["gate", "files"]
+  },
+  {
+    n: "FD15a",
+    rule: "FD15",
+    alsoRed: ["files"],
+    name: "a files read on the window’s agent",
+    why: "His ruling of 2026-12-08: files reads get a connection of their own; on a window line a files read held, delayed or queued ahead of a key, a list read, a pane's poll and his phone's read, in orders no rationing held.",
+    file: 'src/main/sharing/client.ts',
+    from: "    return exchange(this.filesAgent, this.dial,",
+    to: "    return exchange(this.agent as PinnedAgent, this.dial,",
+    needs: ["gate", "files"]
+  },
+  {
+    n: "FD15b",
+    rule: "FD15",
+    alsoRed: ["files"],
+    name: "a files line opened before the door said it holds one",
+    why: "Against an owner at an earlier version nothing new is opened: his door holds no files line apart, and a fourth line from this address could take his phone's.",
+    file: 'src/main/sharing/client.ts',
+    from: "    if (this.lines.filesLine !== true || ms <= 0) return",
+    to: "    if (ms <= 0) return",
+    needs: ["gate", "files"]
+  },
+  {
+    n: "FD15c",
+    rule: "FD15",
+    name: "the files agent’s gate the window’s",
+    why: "A join holds ONE files line; on the window's gate it would take one of the three a key and a list read need.",
+    file: 'src/main/sharing/client.ts',
+    from: "              lines: new DoorLines(1),\n              alpn: SHARE_FILES_ALPN",
+    to: "              lines: this.lines as DoorLines,\n              alpn: SHARE_FILES_ALPN",
+    needs: ["gate"]
+  },
+  {
+    n: "FD15d",
+    rule: "FD15",
+    name: "a files line the door did not answer as one handed over",
+    why: "A door that did not count a line apart counts it as one of the address's four; a request is never written to it.",
+    file: 'src/main/sharing/client.ts',
+    from: "          else if (socket.alpnProtocol !== SHARE_FILES_ALPN) {\n            fail('dial');\n            return;\n          }",
+    to: "",
+    needs: ["gate"]
+  },
+  {
+    n: "FD15e",
+    rule: "FD15",
+    name: "the window’s gate counting files reads again",
+    why: "The two rounds' rationing is gone: the window's gate counts the window's requests and his phone's reads, the parent's.",
+    file: 'src/main/sharing/client.ts',
+    from: "  begin(cut: (() => void) | null): () => void {",
+    to: "  begin(cut: (() => void) | null, files = false): () => void {\n    void files;",
+    needs: ["gate"]
+  },
+  {
+    n: "FD15f",
+    rule: "FD15",
+    alsoRed: ["files"],
+    name: "the window’s line naming no protocol",
+    why: "The window's handshake is how a door of this version says it holds files lines apart; with no protocol named it says nothing and the Explorer reads nothing.",
+    file: 'src/main/sharing/client.ts',
+    from: "              lines: this.lines,\n              alpn: SHARE_WINDOW_ALPN",
+    to: "              lines: this.lines,\n              alpn: ''",
+    needs: ["gate", "files"]
+  },
+  {
+    n: "FD17a",
+    rule: "FD17",
+    alsoRed: ["files"],
+    name: "two spares a source",
+    why: "One connection past the four proves a files line; a second lets a stranger hold two handshakes more than the parent let him.",
+    file: LIMITS,
+    from: "export const PER_SOURCE_SPARE = 1;",
+    to: "export const PER_SOURCE_SPARE = 2;",
+    needs: ["gate", "files"]
+  },
+  {
+    n: "FD17b",
+    rule: "FD17",
+    alsoRed: ["files"],
+    name: "a spare taking a place while the four are held",
+    why: "A fifth ordinary line from one address is refused, as P3 reads; a spare that takes a place makes it five.",
+    file: LIMITS,
+    from: "        if (kind !== 'spare' || count.held >= max) return false;",
+    to: "        if (kind !== 'spare') return false;",
+    needs: ["gate", "files"]
+  },
+  {
+    n: "FD17c",
+    rule: "FD17",
+    alsoRed: ["files"],
+    name: "a files line kept in its source’s count",
+    why: "A files line counted among the four takes the place his phone behind the same address keeps beside the parent's join.",
+    file: LISTENER,
+    from: "      ticket.toFiles();\n      handOver();",
+    to: "      ticket.settle();\n      handOver();",
+    needs: ["gate", "files"]
+  },
+  {
+    n: "FD17d",
+    rule: "FD17",
+    alsoRed: ["files", "hostile"],
+    name: "any paired key’s files line counted apart",
+    why: "A phone, a Mac joined without the box or an Orchestrator Mac naming the files protocol would hold a fifth connection: only a key whose pin says files has one.",
+    file: LISTENER,
+    from: "      if (spki === null || channel === null || !filesKeys.has(spki) || filesLines.has(channel)) {",
+    to: "      if (spki === null || channel === null || filesLines.has(channel)) {",
+    needs: ["gate", "files", "hostile"]
+  },
+  {
+    n: "FD17e",
+    rule: "FD17",
+    alsoRed: ["files", "hostile"],
+    name: "a window route on a files line",
+    why: "The files line carries the five files routes and nothing else, so it can never become a fourth window line.",
+    file: LISTENER,
+    from: "    if (isFilesRow(route) !== state.files) return refuseRequest(res, 'route');",
+    to: "    if (isFilesRow(route) && !state.files) return refuseRequest(res, 'route');",
+    needs: ["gate", "files", "hostile"]
+  },
+  {
+    n: "FD17f",
+    rule: "FD17",
+    alsoRed: ["files"],
+    name: "a files route on a window line",
+    why: "A files read on a window line holds a line a key, a list read or his phone needs.",
+    file: LISTENER,
+    from: "    if (isFilesRow(route) !== state.files) return refuseRequest(res, 'route');",
+    to: "    if (!isFilesRow(route) && state.files) return refuseRequest(res, 'route');",
+    needs: ["gate", "files"]
+  },
+  {
+    n: "FD17g",
+    rule: "FD17",
+    alsoRed: ["files", "hostile"],
+    name: "the door answering no protocol",
+    why: "With no protocol answered a files line cannot say what it is, and the joined Mac reads its door as an earlier one.",
+    file: LISTENER,
+    from: "      ALPNProtocols: [...DOOR_ALPN_PROTOCOLS]",
+    to: "      ALPNProtocols: ['http/1.1']",
+    needs: ["gate", "files", "hostile"]
+  },
+  {
+    n: "FD17h",
+    rule: "FD17",
+    name: "main composing its pins on its own",
+    why: "Main's pins and the tests' come from one rule, doorPinsOf; a second spelling can say files for a key no stored scope grants.",
+    file: IPC,
+    from: "    return doorPinsOf(this.fields().phones);",
+    to: "    return this.fields().phones.map((p) => ({ phoneId: p.id, spkiSha256: clientKeyPinOf(p.clientKey), files: true as const }));",
+    needs: ["gate"]
   }
 ];
 

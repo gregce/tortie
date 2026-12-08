@@ -33,6 +33,17 @@
  * no remote tab (no label, write folder, decoration read or re-read), the tree
  * store holds the root and lists nothing (./store.ts `readsNothing`), no
  * sentence is drawn under the header, and Refresh is off.
+ *
+ * ## PHASE 382 — unless its owner shared its files and history
+ *
+ * A Sessions join whose owner ticked Files and history (build/p382/SPEC.md
+ * D19, D26, D29) is drawn with the remote face above: its rows come from one
+ * `machines:listTree` that main hands to the owner's door, the machine's label
+ * is the join's From, and its decorations are the owner's working changes. The
+ * rows are read only (`TreeRemote.shared`: no verb that writes, no Copy Path,
+ * no drop) and the menu ends with the share's one sentence,
+ * `sharedFilesReadOnly`, never a sentence of the remote face's write words. A
+ * join with no files reads nothing, exactly as before.
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
@@ -69,6 +80,7 @@ import {
   remoteWriteFolderIn
 } from '../state/machines-slice';
 import { useRemoteReread } from '../machines/use-remote-reread';
+import { useSharedPlace } from '../sharing/place';
 import {
   remoteChangesAvailable,
   remoteStatusFilesOf,
@@ -79,7 +91,7 @@ import { Codicon } from '../icons';
 import { useTreeDensity } from './density';
 import { useTreeGitStatus } from './git-status';
 import { useTreeIgnored } from './ignored';
-import { useFileTree } from './store';
+import { sharedTreeRemote, useFileTree } from './store';
 import { useTreeHandle } from './tree-handle';
 import { FileTree } from './FileTree';
 import './tree.css';
@@ -161,6 +173,12 @@ export function FilesSection({
   /** PHASE 378 (D32). A tab another Mac shared: no folder here, and nothing is read. */
   const shared = target !== null && isSharedMachineId(target.machineId);
   /**
+   * PHASE 382 (D19, D29). A shared tab whose owner shared its files: drawn as
+   * a folder on another machine, read only. Main learns it when the tab opens.
+   */
+  const place = useSharedPlace(target?.machineId);
+  const sharedFiles = shared && place?.files === true;
+  /**
    * PHASE 90.3. The machine this tab's files are on, with the two strings the
    * tree needs, or null for a folder on this Mac.
    *
@@ -170,7 +188,12 @@ export function FilesSection({
   const remote = useMemo(() => {
     if (target === null || isLocalTarget(target)) return null;
     // PHASE 378 (D32). A shared tab is no machine's folder.
-    if (isSharedMachineId(target.machineId)) return null;
+    if (isSharedMachineId(target.machineId)) {
+      // PHASE 382 (D26). Unless its owner shared the files: then it is read
+      // as one, with the join's From for its label, no folder Tortie writes
+      // under, and the share's one sentence at the end of its menu.
+      return sharedTreeRemote(target.machineId, place);
+    }
     const label = machineLabelFor(machineStates, target.machineId);
     // PHASE 101. The folder Tortie may change files under on that machine, or
     // null. It decides which of the two notes the menu ends with, and PHASE
@@ -202,7 +225,7 @@ export function FilesSection({
           ? remoteWriteRefusedLabel(folder.refused, label)
           : remoteTreeNoTrash(label)
     };
-  }, [target, machineStates, projects]);
+  }, [target, machineStates, projects, place]);
 
   /**
    * PHASE 235, item 4. The sentence for a machine whose details changed, or
@@ -277,7 +300,9 @@ export function FilesSection({
       project ? (loadCollapsedMap()[project.id] ?? false) : false
     );
     // statusFiles handled by the effect below when external.
-  }, [project, target, localPath, setRoot, setRepo, externalStatus]);
+    // PHASE 382 (D19): `sharedFiles` too, so a share whose files main learned
+    // once its tab opened is taken again and read (./store.ts `setRoot`).
+  }, [project, target, localPath, setRoot, setRepo, externalStatus, sharedFiles]);
 
   /**
    * PHASE 90.3 FIX ROUND, LIFTED BY PHASE 230. One more read the moment that
@@ -537,6 +562,7 @@ export function FilesSection({
     } else if (shared) {
       // PHASE 378 (D32). A tab another Mac shared: nothing to draw and nothing
       // to say, because its files are on that Mac and never served here.
+      // PHASE 382: a share whose owner shared them is `remote` above.
       body = null;
     } else if (localPath === null) {
       body = (

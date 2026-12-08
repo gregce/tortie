@@ -106,7 +106,18 @@
  *      name it checked as one component, or one of the door's own named few.
  *      (5e) The removal off main's thread names `node:fs/promises` only in its
  *      helpers, after its trash check. (5f) A folder taken away leaves the
- *      project only by a rename into the trash.
+ *      project only by a rename into the trash. (5g, Phase 382, build/p382/
+ *      SPEC.md D7, D10, §8.5) The three calls that read a shared project's
+ *      folder for another Mac, `holdFolder`, `sameFolder` and `readShownAt`,
+ *      each open by their place's REAL path (`<place>.real`, or a `join(` that
+ *      begins with it), never a path a caller built; `sameFolder` and
+ *      `readShownAt` close their descriptor in a `finally`, and `holdFolder`
+ *      closes it in the catch of a failed `fstat` and in its `release`, which
+ *      every caller under src/main/sharing/ asks in a `finally`;
+ *      `readShownAt` opens with `O_NONBLOCK` and asks `fstatSync` and
+ *      `isFile()` before its first `readSync`, so a FIFO never holds main; and
+ *      no file of the domain calls one of the three unless the door declares
+ *      it.
  *      WHAT IT CANNOT READ, stated by his ruling of 2026-12-04: it reads the
  *      TypeScript of `.ts` and `.tsx` files under src/ outside `__tests__`, by
  *      the shape of each expression, so code run from a string by a route it
@@ -190,7 +201,10 @@ const FILES = Object.freeze({
   sessions: 'src/main/tmux/sessions.ts',
   execPlane: 'src/main/machines/exec-plane.ts',
   context: 'src/main/machines/context.ts',
-  builderKeys: 'src/main/credentials/builder-keys.ts'
+  builderKeys: 'src/main/credentials/builder-keys.ts',
+  // Phase 382 (build/p382/SPEC.md §8.5): the owner's files door and its git.
+  filesDoor: 'src/main/sharing/files-door.ts',
+  filesGit: 'src/main/sharing/files-git.ts'
 });
 
 /** Every production source under src/, as `rel → text`: no test, no dot folder. */
@@ -1325,6 +1339,8 @@ export const DOOR_OUTSIDE = Object.freeze({
 });
 /** The removal off main's thread: the helpers that may name `node:fs/promises`, the one function that may call them and name it too (after its trash check), and the one read of names. */
 export const REAPER = Object.freeze({ helpers: ['lstatGone', 'unlinkGone', 'namesIn'], checker: 'reapOne', reads: ['realPathOf'] });
+/** Phase 382 (build/p382/SPEC.md D7, D10, §8.5): the door's three calls that read a shared project's folder by descriptor. */
+export const HELD_READS = Object.freeze(['holdFolder', 'sameFolder', 'readShownAt']);
 
 /** The specifier an import, a `require(` or an `import(` names, when it is a string. */
 function specifierOf(node) {
@@ -1514,6 +1530,70 @@ export function clause5(tree) {
       const base = joined?.arguments[0];
       const baseInit = base !== undefined && ts.isIdentifier(bare(base)) ? locals.get(bare(base).text) : undefined;
       if (joined === null || !isTrash(baseInit)) f.push(`${where(rel, sf, n)}: takeAway renames to ${to?.getText().slice(0, 40) ?? 'a path'}, not a path joined under trashFolder()'s answer (his ruling (a))`);
+    }
+  }
+  f.push(...clause5g(tree, rel, sf, all, consts, fnNamed));
+  return f;
+}
+
+/**
+ * 5g (Phase 382, build/p382/SPEC.md D7, D10, §8.5): the three calls that read a
+ * shared project's folder for another Mac, read in the door, and their callers.
+ */
+function clause5g(tree, rel, sf, all, consts, fnNamed) {
+  const f = [];
+  const squashed = (node) => node.getText().replace(/\s/g, '');
+  const namesWord = (expr, word, depth = 0) => {
+    if (expr === undefined || depth > 4) return false;
+    if (new RegExp(`\\b${word}\\b`).test(expr.getText())) return true;
+    return nodesOf(expr).some((m) => ts.isIdentifier(m) && consts.has(m.text) && namesWord(consts.get(m.text), word, depth + 1));
+  };
+  const inFinally = (fn, callee) =>
+    nodesOf(fn).some((n) => ts.isTryStatement(n) && n.finallyBlock !== undefined && nodesOf(n.finallyBlock).some((c) => ts.isCallExpression(c) && calleeName(c) === callee));
+  for (const name of HELD_READS) {
+    const fn = fnNamed(name);
+    if (fn === undefined) {
+      // A caller of one the door does not declare reads a folder by a path nobody checked.
+      for (const [crel, ctext] of tree) {
+        if (!crel.startsWith(FILES.sharing) || crel === rel) continue;
+        const csf = sfOf(crel, ctext);
+        for (const c of nodesOf(csf)) if (ts.isCallExpression(c) && calleeName(c) === name) f.push(`${where(crel, csf, c)}: calls ${name}(, which ${rel} does not declare, so a shared folder is read by a call this clause cannot read (D7, D10)`);
+      }
+      continue;
+    }
+    const place = fn.parameters[0]?.name?.getText() ?? null;
+    const opens = nodesOf(fn).filter((c) => ts.isCallExpression(c) && calleeName(c) === 'openSync');
+    if (opens.length === 0) f.push(`${where(rel, sf, fn)}: ${name} opens nothing by descriptor; it reads the folder through an open it can hold to O_NOFOLLOW_ANY (D7, D10)`);
+    for (const o of opens) {
+      const a = o.arguments[0] === undefined ? undefined : bare(o.arguments[0]);
+      const isReal = (e) => e !== undefined && place !== null && squashed(e) === `${place}.real`;
+      const ok = isReal(a) || (a !== undefined && ts.isCallExpression(a) && calleeName(a) === 'join' && isReal(a.arguments[0] === undefined ? undefined : bare(a.arguments[0])));
+      if (!ok) f.push(`${where(rel, sf, o)}: ${name} opens ${a === undefined ? 'nothing' : a.getText().slice(0, 40)}, not its place's real path (${place ?? '<place>'}.real); a shared folder is read only by the path resolved once, never one a caller built (D7, D10)`);
+    }
+    if (name === 'holdFolder') {
+      const caught = nodesOf(fn).some((n) => ts.isCatchClause(n) && nodesOf(n.block).some((c) => ts.isCallExpression(c) && calleeName(c) === 'closeSync'));
+      const release = nodesOf(fn).find((n) => (ts.isPropertyAssignment(n) || ts.isMethodDeclaration(n)) && n.name?.getText() === 'release');
+      const releaseCloses = release !== undefined && nodesOf(release).some((c) => ts.isCallExpression(c) && calleeName(c) === 'closeSync');
+      if (!caught || !releaseCloses) f.push(`${where(rel, sf, fn)}: holdFolder ${caught ? '' : 'leaves its descriptor open when its fstat fails'}${!caught && !releaseCloses ? ' and ' : ''}${releaseCloses ? '' : 'hands back no release that closes it'} (D7)`);
+    } else if (!inFinally(fn, 'closeSync')) {
+      f.push(`${where(rel, sf, fn)}: ${name} does not close its descriptor in a finally, so a read that threw holds the folder or the file open (D7, D10)`);
+    }
+    if (name === 'readShownAt') {
+      for (const o of opens) if (!namesWord(o.arguments[1], 'O_NONBLOCK')) f.push(`${where(rel, sf, o)}: readShownAt opens without O_NONBLOCK, so a FIFO put where a file was shown holds main (D10; research 150 O12)`);
+      const firstRead = nodesOf(fn).filter((c) => ts.isCallExpression(c) && calleeName(c) === 'readSync').sort((a, b) => a.getStart() - b.getStart())[0];
+      const fstat = nodesOf(fn).find((c) => ts.isCallExpression(c) && calleeName(c) === 'fstatSync');
+      const isFile = nodesOf(fn).find((c) => ts.isCallExpression(c) && calleeName(c) === 'isFile');
+      if (firstRead === undefined || fstat === undefined || isFile === undefined || fstat.getStart() > firstRead.getStart() || isFile.getStart() > firstRead.getStart()) f.push(`${where(rel, sf, fn)}: readShownAt reads a byte before fstatSync( and isFile() said a regular file, so a socket, a device or a FIFO is read (D10)`);
+    }
+  }
+  // Every caller of holdFolder( under the domain releases it in a finally of the same function.
+  for (const [crel, ctext] of tree) {
+    if (!crel.startsWith(FILES.sharing) || crel === rel || !ctext.includes('holdFolder')) continue;
+    const csf = sfOf(crel, ctext);
+    for (const c of nodesOf(csf)) {
+      if (!ts.isCallExpression(c) || calleeName(c) !== 'holdFolder') continue;
+      const owner = enclosingFunction(c);
+      if (owner === null || !inFinally(owner, 'release')) f.push(`${where(crel, csf, c)}: holds a shared folder with no release() in a finally of the same function, so a read that threw keeps the descriptor (D7)`);
     }
   }
   return f;
@@ -1975,10 +2055,16 @@ const ABLATIONS = [
   { clause: '5', name: 'a folder taken away through electron’s trash', file: FILES.folder, from: "import { randomBytes } from 'node:crypto';", to: "import { randomBytes } from 'node:crypto';\nimport { shell } from 'electron';\nexport const toss = (p: string): Promise<void> => shell.trashItem(p);" },
   { clause: '5', name: 'fs re-exported from the domain', file: FILES.folder, from: "import { randomBytes } from 'node:crypto';", to: "import { randomBytes } from 'node:crypto';\nexport { unlinkSync } from 'node:fs';" },
   { clause: '1', name: 'the folder’s writer starts a worker', file: FILES.folder, from: "import { randomBytes } from 'node:crypto';", to: "import { randomBytes } from 'node:crypto';\nimport { Worker } from 'node:worker_threads';\nexport const work = (file: string): Worker => new Worker(file);" },
+  // Phase 382 (build/p382/SPEC.md §8.5): clause 5's (5g) and the files door's git under clause 1.
+  { clause: '5', name: 'a shown file read before its kind', file: FILES.disk, from: "    if (!st.isFile()) return 'notfile';\n", to: '' },
+  { clause: '5', name: 'a shown file opened without O_NONBLOCK', file: FILES.disk, from: '    fd = openSync(join(place.real, ...segments), O_READ);', to: '    fd = openSync(join(place.real, ...segments), O_FOLDER);' },
+  { clause: '5', name: 'the same-folder check closing outside its finally', file: FILES.disk, from: '    const st = fstatSync(fd);\n    return st.dev === held.dev && st.ino === held.ino;\n  } catch {\n    return false;\n  } finally {\n    closeSync(fd);\n  }', to: '    const st = fstatSync(fd);\n    closeSync(fd);\n    return st.dev === held.dev && st.ino === held.ino;\n  } catch {\n    return false;\n  }' },
+  { clause: '5', name: 'a hold the files door never releases', file: FILES.filesDoor, from: '      held?.release();', to: '      void held;' },
+  { clause: '1', name: 'the files door runs git inside the shared folder', file: FILES.filesGit, from: '    runGit(place.real, [...FILES_GIT_HEAD, ...argv], {', to: '    runGit(join(place.real, SHARED_FOLDER_NAME), [...FILES_GIT_HEAD, ...argv], {' },
   { clause: '6', name: 'the command asks git', file: FILES.command, from: 'here=$(cd "$(dirname "$0")" 2>/dev/null && pwd -P) || exit 2', to: 'here=$(git rev-parse --show-toplevel 2>/dev/null) || exit 2' },
   { clause: '6', name: 'the command sources a rule', file: FILES.command, from: "usage() {\n  echo 'usage:", to: ". \"$dir/rules/env.sh\" 2>/dev/null\nusage() {\n  echo 'usage:" }
 ];
-const CONTROL_FILES = [FILES.folder, FILES.disk, FILES.hub, FILES.command, FILES.sessions, FILES.execPlane, FILES.context, FILES.builderKeys, 'src/main/sharing/keys.ts'];
+const CONTROL_FILES = [FILES.folder, FILES.disk, FILES.hub, FILES.command, FILES.sessions, FILES.execPlane, FILES.context, FILES.builderKeys, 'src/main/sharing/keys.ts', FILES.filesDoor, FILES.filesGit];
 
 /** `--explain`: what clause 1 follows on this tree, so a reader can see the reach rather than trust it. */
 function explain() {

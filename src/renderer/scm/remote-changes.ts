@@ -15,6 +15,12 @@
  * groups cannot say which one it cut. An ignored file is in neither group and
  * this store never sees one.
  *
+ * PHASE 382 (build/p382/SPEC.md D24, D26). A project another Mac shared, whose
+ * owner shared its files and history, reads its working changes through this
+ * store too (main hands a `share:` id to the owner's door), and none of the
+ * three verbs below is ever composed for it: each asks `isSharedMachineId`
+ * first and returns, so a press that somehow reached one changes nothing.
+ *
  * PHASE 103 GAVE IT TWO VERBS AND PHASE 104 GAVE IT A THIRD. They are `stage`,
  * `unstage` and `commit`. The first two ask main to change which files are
  * staged for the next commit in one repository on one machine. The third asks
@@ -97,6 +103,7 @@ import type {
 import type { GitFileStatus } from '@shared/types';
 import type { WorkspaceTarget } from '@shared/workspace-target';
 import { targetKey } from '@shared/workspace-target';
+import { isSharedMachineId } from '@shared/shared-projects';
 import { gmuxBridge } from '../bridge';
 import { announceRemoteWrite } from '../machines/remote-writes';
 import { errorPayload } from '../state/errors';
@@ -554,6 +561,9 @@ export const useRemoteChanges = create<RemoteChangesState>((set, get) => {
     target: WorkspaceTarget,
     paths: readonly string[]
   ): Promise<void> => {
+    // PHASE 382 (build/p382/SPEC.md D26). A project another Mac shared is
+    // read only here: no stage or unstage is ever composed for it. Asked FIRST.
+    if (isSharedMachineId(target.machineId)) return;
     const bridge = machinesBridge();
     const key = targetKey(target);
     const send = verb === 'stage' ? bridge?.stage : bridge?.unstage;
@@ -631,6 +641,8 @@ export const useRemoteChanges = create<RemoteChangesState>((set, get) => {
    * every failure so a person does not have to type it again.
    */
   const commitOne = async (target: WorkspaceTarget): Promise<void> => {
+    // PHASE 382 (D26). Nor a commit. Asked FIRST.
+    if (isSharedMachineId(target.machineId)) return;
     const bridge = machinesBridge();
     const key = targetKey(target);
     if (typeof bridge?.commit !== 'function') return;

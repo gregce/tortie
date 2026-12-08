@@ -96,6 +96,13 @@ export interface SharedJoinedMac {
    * on an Orchestrator row.
    */
   shells?: true;
+  /**
+   * APPENDED (Phase 382, build/p382/SPEC.md D31). True when this Mac or link
+   * also reads the folder's files and git history (its stored routes hold the
+   * five files routes); absent means it does not, so a status a build before
+   * this one composed reads narrower, never wider. Never on an Orchestrator row.
+   */
+  files?: true;
 }
 
 /** An invite he made and nobody has used yet. Never its secret (D7). */
@@ -125,6 +132,13 @@ export interface SharedOpenInvite {
    * on an Orchestrator row.
    */
   shells?: true;
+  /**
+   * APPENDED (Phase 382, build/p382/SPEC.md D31). True when this Mac or link
+   * also reads the folder's files and git history (its stored routes hold the
+   * five files routes); absent means it does not, so a status a build before
+   * this one composed reads narrower, never wider. Never on an Orchestrator row.
+   */
+  files?: true;
 }
 
 /**
@@ -182,6 +196,12 @@ export interface SharedShareDraft {
    * and why); null or absent for a Sessions draft.
    */
   folderLine?: string | null;
+  /**
+   * APPENDED (Phase 382, build/p382/SPEC.md D30). True when this draft's line
+   * and hash were composed with the files and history routes (the box ticked);
+   * absent means sessions alone, as every draft before this phase.
+   */
+  files?: true;
 }
 
 /** His press on Make link (D5). `link` is the ONE answer that carries a secret (D7). */
@@ -252,6 +272,19 @@ export interface SharedJoin {
    * confirmation; null or absent for a Sessions join, which gives nothing.
    */
   give?: SharedLevel | null;
+  /**
+   * APPENDED (Phase 382, build/p382/SPEC.md D19). True when the owner's door
+   * answered this Mac's files probe (`GET /v1/tree`) with 200, asked when the
+   * join's tab opens; absent means sessions alone. Held in memory only: never
+   * written to the joins store, so a build before this one reads nothing new.
+   */
+  files?: true;
+  /**
+   * APPENDED (Phase 382, D24). Moves by one each time the owner's working
+   * changes moved while the tab is open, so a looked-at view reads again once.
+   * In memory only; absent before the first move.
+   */
+  filesRevision?: number;
 }
 
 /**
@@ -448,7 +481,7 @@ export interface SharingInvokeChannelMap {
    * The share sheet's line for a folder. Mints a secret into memory only; nothing is written (D5).
    * Phase 379 (D13): `flavor` is the sheet's Mode; absent means `sessions`, whose line is byte for byte the parent's.
    */
-  'sharing:proposeShare': { req: [folder: string, flavor?: SharedFlavor]; res: SharedShareDraft };
+  'sharing:proposeShare': { req: [folder: string, flavor?: SharedFlavor, files?: boolean]; res: SharedShareDraft };
   /** His press on Make link: the record, then the store; answers the link once (D5, D7). */
   'sharing:confirmShare': {
     req: [input: { draft: string; linesRead: string[]; hashRead: string }];
@@ -655,7 +688,8 @@ export interface SharingEventPayloadMap {
 export interface GmuxSharingExtras {
   sharing: {
     status(): Promise<SharedOwnerStatus>;
-    proposeShare(folder: string, flavor?: SharedFlavor): Promise<SharedShareDraft>;
+    /** Phase 382 (D30): `files` exactly `true` asks for the files and history routes; anything else is the draft before it. */
+    proposeShare(folder: string, flavor?: SharedFlavor, files?: boolean): Promise<SharedShareDraft>;
     confirmShare(input: { draft: string; linesRead: string[]; hashRead: string }): Promise<SharedShareResult>;
     cancelInvite(invite: string): Promise<SharedOwnerStatus>;
     copyInviteLink(invite: string): Promise<boolean>;

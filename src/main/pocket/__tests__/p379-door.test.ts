@@ -263,11 +263,19 @@ const sha256hex = (body: Buffer): string => createHash('sha256').update(body).di
 
 describe('R1', () => {
   it('R1: POCKET_PEER_ROUTES holds exactly the four, frozen, and no peer id is a phone route anywhere', () => {
+    // PHASE 382 (build/p382/SPEC.md D1) moved this pin on purpose: the five
+    // files routes follow the four, which do not move; POCKET_PEER_ROUTE_IDS
+    // stays the Orchestrator's four.
     expect(POCKET_PEER_ROUTES).toEqual([
       { id: 'hold', method: 'GET', path: '/v1/hold' },
       { id: 'pull', method: 'GET', path: '/v1/pull' },
       { id: 'propose', method: 'POST', path: '/v1/propose' },
-      { id: 'answer', method: 'POST', path: '/v1/answer' }
+      { id: 'answer', method: 'POST', path: '/v1/answer' },
+      { id: 'tree', method: 'GET', path: '/v1/tree' },
+      { id: 'file', method: 'GET', path: '/v1/file' },
+      { id: 'changes', method: 'GET', path: '/v1/changes' },
+      { id: 'log', method: 'GET', path: '/v1/log' },
+      { id: 'commit', method: 'GET', path: '/v1/commit' }
     ]);
     expect(Object.isFrozen(POCKET_PEER_ROUTES)).toBe(true);
     expect([...POCKET_PEER_ROUTE_IDS]).toEqual(PEERS);

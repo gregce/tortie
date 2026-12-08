@@ -239,6 +239,8 @@ export function useTreeMenu({
           duplicate: canDuplicate(),
           reveal: !isRemote && canReveal(),
           readOnlyNote: remote?.readOnlyNote ?? null,
+          // PHASE 382 (D26). A joined project's rows: read only, no Copy Path.
+          shared: remote?.shared === true,
           // PHASE 101. Its own flag rather than `mutate` flipped to true,
           // because `mutate` gates five verbs and only this one has a script
           // on the far side.

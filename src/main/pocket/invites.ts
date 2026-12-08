@@ -454,20 +454,28 @@ export class PocketInvites {
    * PHASE 380.1 (build/p3801/SPEC.md D4): a `sessions` draft's agent is every
    * agent's and the folder's shells (`'*+shell'`); an `orchestrator` draft's
    * stays Claude Code's.
+   *
+   * PHASE 382 (build/p382/SPEC.md D3): `files` exactly `true` on a `sessions`
+   * draft adds the five files routes to its stored routes (11 at Read), which
+   * the join copies into its scope; anything else, and every Orchestrator
+   * draft, is the draft before this phase byte for byte. Nothing else ever
+   * writes the five.
    */
   draft(
     folder: string,
     name: string,
-    flavor: SharedFlavor = 'sessions'
+    flavor: SharedFlavor = 'sessions',
+    files = false
   ): { draft: string; invite: PocketInviteFields } | { refusal: string } {
     this.sweep();
-    return this.quiet(() => this.draftNow(folder, name, flavor));
+    return this.quiet(() => this.draftNow(folder, name, flavor, files === true && flavor === 'sessions'));
   }
 
   private draftNow(
     folder: string,
     name: string,
-    flavor: SharedFlavor
+    flavor: SharedFlavor,
+    files: boolean
   ): { draft: string; invite: PocketInviteFields } | { refusal: string } {
     const refusal = this.mayShare();
     if (refusal !== null) return { refusal };
@@ -482,7 +490,7 @@ export class PocketInvites {
       project: folder,
       name: shown,
       level: 'read',
-      routes: scopeRoutesFor('read', flavor),
+      routes: scopeRoutesFor('read', flavor, files),
       // PHASE 380.1 (D4): a Sessions link reaches every agent and the folder's
       // shells; Orchestrator stays Claude Code's.
       agent: flavor === 'orchestrator' ? POCKET_DEVICE_AGENT : POCKET_EVERY_AGENT_AND_SHELL,

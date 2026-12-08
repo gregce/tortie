@@ -214,6 +214,14 @@ const REFUSED_DRAFT: SharedShareDraft = {
 };
 const LINE = 'Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (/Users/someone/p1).';
 const DRAFT: SharedShareDraft = { draft: 'd-1', line: LINE, details: ['Publishes this Mac at mac.tail00000.ts.net:10000'], hash: 'h-1', name: 'p1', folder: P1, refusal: null };
+/**
+ * PHASE 382 (build/p382/SPEC.md D30): the sheet opens with Files and history
+ * ticked, so it asks main `(folder, undefined, true)` and main answers the
+ * draft composed with the files; this file's fake answers that draft then.
+ */
+const DRAFT_FILES: SharedShareDraft = { ...DRAFT, files: true };
+/** PHASE 382: what the sheet asks main, the box ticked, in place of the parent's one argument. */
+const ASKED = [P1, undefined, true];
 const OFF: SharedOwnerStatus = { doorOn: false, reachable: null, macs: [], invites: [] };
 const ON: SharedOwnerStatus = { doorOn: true, reachable: NAME, macs: [], invites: [] };
 
@@ -524,7 +532,9 @@ describe('C4: the share sheet follows the door on, and asks as the parent asks',
     const now = { status: first };
     const api = {
       status: vi.fn(async () => now.status),
-      proposeShare: vi.fn(async () => (now.status.doorOn ? DRAFT : REFUSED_DRAFT)),
+      proposeShare: vi.fn(async (_folder: string, _flavor?: string, files?: boolean) =>
+        now.status.doorOn ? (files === true ? DRAFT_FILES : DRAFT) : REFUSED_DRAFT
+      ),
       confirmShare: vi.fn(async () => ({ ok: true, link: 'tortie://join?v=3&e=1', invite: 'i-1', refusal: null })),
       cancelInvite: vi.fn(async () => now.status),
       onChanged: vi.fn((cb: (s: SharedOwnerStatus) => void) => {
@@ -547,17 +557,17 @@ describe('C4: the share sheet follows the door on, and asks as the parent asks',
 
   const sheetProps = (view: Live): SheetProps => view.element().props as unknown as SheetProps;
 
-  it('C4: a push that keeps the door off asks nothing; the one that turns it on asks the draft ONCE more with one argument, and draws the door-on face', async () => {
+  it('C4: a push that keeps the door off asks nothing; the one that turns it on asks the draft ONCE more as the opening asked it (Phase 382: the box ticked), and draws the door-on face', async () => {
     const m = mountSheet(OFF);
     await m.view.settle();
-    expect(m.api.proposeShare.mock.calls).toEqual([[P1]]);
+    expect(m.api.proposeShare.mock.calls).toEqual([ASKED]);
     expect(sheetProps(m.view).status).toBe(OFF);
     expect(m.subscribed()).toBe(true);
     const reads = m.api.status.mock.calls.length;
     // A push with the door still off: nothing asked, nothing drawn anew.
     m.push({ ...OFF });
     await m.view.settle();
-    expect(m.api.proposeShare.mock.calls).toEqual([[P1]]);
+    expect(m.api.proposeShare.mock.calls).toEqual([ASKED]);
     expect(m.api.status.mock.calls.length).toBe(reads);
     expect(sheetProps(m.view).status).toBe(OFF);
     // The door on: the draft asked once more, exactly as the opening asked it.
@@ -565,10 +575,10 @@ describe('C4: the share sheet follows the door on, and asks as the parent asks',
     m.push(ON);
     m.push(ON);
     await m.view.settle();
-    expect(m.api.proposeShare.mock.calls).toEqual([[P1], [P1]]);
-    expect(m.api.proposeShare.mock.calls[1]).toHaveLength(1);
+    expect(m.api.proposeShare.mock.calls).toEqual([ASKED, ASKED]);
+    expect(m.api.proposeShare.mock.calls[1]).toHaveLength(3);
     expect(sheetProps(m.view).status).toBe(ON);
-    expect(sheetProps(m.view).draft).toBe(DRAFT);
+    expect(sheetProps(m.view).draft).toBe(DRAFT_FILES);
     const html = renderToStaticMarkup(m.view.element());
     expect(html).not.toContain('data-connection');
     expect(html).toContain(`>${copy.ROW_MODE}<`);
@@ -598,16 +608,16 @@ describe('C4: the share sheet follows the door on, and asks as the parent asks',
     m.now.status = ON;
     m.push(ON);
     await m.view.settle();
-    expect(m.api.proposeShare.mock.calls).toEqual([[P1], [P1]]);
+    expect(m.api.proposeShare.mock.calls).toEqual([ASKED, ASKED]);
     expect(sheetProps(m.view).status).toBe(ON);
     expect(sheetProps(m.view).draft).toBeNull();
     const waiting = renderToStaticMarkup(m.view.element());
     expect(waiting).not.toContain('Turn on the connection first.');
     expect(waiting).not.toContain('data-sharing-refusal');
     expect(waiting).not.toContain('data-connection');
-    answer(DRAFT);
+    answer(DRAFT_FILES);
     await m.view.settle();
-    expect(sheetProps(m.view).draft).toBe(DRAFT);
+    expect(sheetProps(m.view).draft).toBe(DRAFT_FILES);
     expect(renderToStaticMarkup(m.view.element())).toContain(LINE);
     m.view.unmount();
   });
@@ -618,15 +628,15 @@ describe('C4: the share sheet follows the door on, and asks as the parent asks',
     m.now.status = ON;
     await m.view.settle();
     expect(sheetProps(m.view).status).toBe(ON);
-    expect(m.api.proposeShare.mock.calls).toEqual([[P1], [P1]]);
+    expect(m.api.proposeShare.mock.calls).toEqual([ASKED, ASKED]);
     m.view.unmount();
   });
 
-  it('C4: a sheet opened with the door on follows nothing and asks as the parent asked', async () => {
+  it('C4: a sheet opened with the door on follows nothing and asks once (Phase 382: the box ticked)', async () => {
     const m = mountSheet(ON);
     await m.view.settle();
     expect(m.subscribed()).toBe(false);
-    expect(m.api.proposeShare.mock.calls).toEqual([[P1]]);
+    expect(m.api.proposeShare.mock.calls).toEqual([ASKED]);
     expect(m.api.status).toHaveBeenCalledTimes(1);
     m.view.unmount();
   });

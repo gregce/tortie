@@ -78,6 +78,19 @@
  * the one part of `ShareSheetView` not drawn from its props alone: the
  * connection reads main's door status itself, as it does on the Settings page,
  * and a static drawing holds its chunk first (`preloadConnection`).
+ *
+ * PHASE 382, FILES AND HISTORY (build/p382/SPEC.md D30, his ruling 1). Under
+ * Mode, in Sessions mode alone, ONE checkbox, `Files and history`, ticked when
+ * the sheet opens. Each value has its own draft from main: ticked asks
+ * `proposeShare(folder, undefined, true)`, unticked asks exactly what the
+ * parent asked (`proposeShare(folder)`), and main's one line says
+ * `…, files and history of …` for the first (the hashed fact his press
+ * records; `filesWordsOf` in src/main/pocket/pairing.ts). A change of the box
+ * asks main again and draws nothing of the old draft meanwhile, and Make link
+ * is pressed only over a draft whose files match the box, so a line is never
+ * recorded under the other value's face. After the press the box is off, as
+ * the Mode segments are: it is the invite's. An Orchestrator share has its own
+ * copy of the code and draws no box.
  */
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -95,6 +108,7 @@ import {
   BTN_DONE,
   BTN_MAKE_LINK,
   DISCLOSE_DETAILS,
+  FILES_AND_HISTORY,
   FLAVOR_LABEL,
   FOLDER_MADE,
   FOLDER_NOT_MADE,
@@ -278,6 +292,32 @@ export function draftFlavor(draft: Pick<SharedShareDraft, 'flavor'> | null): Sha
 }
 
 /**
+ * PHASE 382 (D30). Whether a draft includes the files and history: main's
+ * `files: true` alone, so a draft from a main before this phase reads as
+ * sessions alone, narrower and never wider.
+ */
+export function draftFiles(draft: SharedShareDraft | null): boolean {
+  return (draft as (SharedShareDraft & { files?: unknown }) | null)?.files === true;
+}
+
+/**
+ * PHASE 382 (D30). Whether a draft is the one the sheet's face asks for: of
+ * the mode drawn and, in Sessions mode, with the box's value. Absent `files`
+ * reads unticked, which is the parent's face.
+ */
+export function draftMatchesFace(
+  draft: SharedShareDraft | null,
+  mode: SharedFlavor,
+  files: boolean | undefined
+): boolean {
+  if (draft === null || draftFlavor(draft) !== mode) return false;
+  // A refusal is about the folder, whichever value asked: it is drawn as the
+  // parent drew it, and Make link is off over it whatever the box says.
+  if (draft.refusal !== null) return true;
+  return mode === 'orchestrator' || draftFiles(draft) === (files ?? false);
+}
+
+/**
  * THE SHARED FOLDER ROW, read once (D13). Null for a Sessions draft, a
  * refused draft or none: the row is an Orchestrator draft's alone.
  *
@@ -362,6 +402,37 @@ function FolderRow({ face }: { face: ShareFolderFace }): React.JSX.Element {
   );
 }
 
+/**
+ * PHASE 382 (D30, his ruling 1). `Files and history`, one checkbox under Mode,
+ * in Sessions mode alone. Off while a press is under way and after the press,
+ * when the value is the invite's.
+ */
+function FilesRow({
+  files,
+  disabled,
+  onFiles
+}: {
+  files: boolean;
+  disabled: boolean;
+  onFiles: (files: boolean) => void;
+}): React.JSX.Element {
+  return (
+    <div className="field sharing-files">
+      <label className="preset-row">
+        <input
+          type="checkbox"
+          className="preset-check"
+          data-sharing-files=""
+          checked={files}
+          disabled={disabled}
+          onChange={(e) => onFiles(e.target.checked)}
+        />
+        <span className="preset-label">{FILES_AND_HISTORY}</span>
+      </label>
+    </div>
+  );
+}
+
 /** The two modes, in the segments' order: the narrower share first. */
 const MODES: readonly SharedFlavor[] = ['sessions', 'orchestrator'];
 
@@ -435,6 +506,13 @@ export interface ShareSheetViewProps {
   onMode?(mode: SharedFlavor): void;
   /** Phase 379: the Shared folder row, from {@link shareFolderFace}; absent or null draws none. */
   folder?: ShareFolderFace | null;
+  /**
+   * PHASE 382 (D30): the box's value. Absent draws no box and reads unticked,
+   * which is the parent's face; the sheet as mounted always passes it.
+   */
+  files?: boolean;
+  /** PHASE 382: the box pressed. */
+  onFiles?(files: boolean): void;
 }
 
 /**
@@ -442,10 +520,11 @@ export interface ShareSheetViewProps {
  * DRAWN (Phase 379), the door on, no press under way.
  */
 export function shareMayPress(
-  view: Pick<ShareSheetViewProps, 'status' | 'draft' | 'made' | 'busy'> & { mode?: SharedFlavor }
+  view: Pick<ShareSheetViewProps, 'status' | 'draft' | 'made' | 'busy'> & { mode?: SharedFlavor; files?: boolean }
 ): boolean {
   const doorOff = view.status !== null && !view.status.doorOn;
-  const sameMode = draftFlavor(view.draft) === (view.mode ?? 'sessions');
+  // PHASE 382 (D30): of the mode drawn and, in Sessions mode, the box's value.
+  const sameMode = draftMatchesFace(view.draft, view.mode ?? 'sessions', view.files);
   return (
     !view.busy && view.draft !== null && view.draft.refusal === null && sameMode && !doorOff && view.made === null
   );
@@ -464,7 +543,8 @@ export function ShareSheetView(props: ShareSheetViewProps): React.JSX.Element {
   const title = shareTitle(draft !== null && draft.name.length > 0 ? draft.name : props.name);
   // A draft of the other mode is one main has not answered over yet: nothing
   // of it is drawn, so no line is read under the wrong mode.
-  const current = draft !== null && draftFlavor(draft) === mode ? draft : null;
+  // PHASE 382 (D30): nor one of the box's other value.
+  const current = draftMatchesFace(draft, mode, props.files) ? draft : null;
   const refusal = current?.refusal ?? null;
   const showLine = refusal === null && current !== null;
   const folder = showLine ? (props.folder ?? null) : null;
@@ -497,6 +577,14 @@ export function ShareSheetView(props: ShareSheetViewProps): React.JSX.Element {
               disabled={busy || made !== null}
               onMode={(next) => props.onMode?.(next)}
             />
+
+            {mode === 'sessions' && props.files !== undefined ? (
+              <FilesRow
+                files={props.files}
+                disabled={busy || made !== null}
+                onFiles={(next) => props.onFiles?.(next)}
+              />
+            ) : null}
 
             {refusal !== null ? (
               <p className="sharing-sentence" data-sharing-refusal="draft">
@@ -607,16 +695,20 @@ export interface ShareSheetProps {
 }
 
 /**
- * Ask main for a draft of one mode. A Sessions draft is asked exactly as the
- * parent asked it, with no second argument, so the bytes main sees for a
- * Sessions share do not move (row P3).
+ * Ask main for a draft of one mode. A Sessions draft without the box is asked
+ * exactly as the parent asked it, with no second argument, so the bytes main
+ * sees for such a share do not move (row P3). PHASE 382 (D30): a Sessions
+ * draft with the box ticked is asked `(folder, undefined, true)`, and an
+ * Orchestrator draft never carries the box.
  */
 export function proposeFor(
-  api: { proposeShare(folder: string, flavor?: SharedFlavor): Promise<SharedShareDraft> },
+  api: { proposeShare(folder: string, flavor?: SharedFlavor, files?: boolean): Promise<SharedShareDraft> },
   folder: string,
-  mode: SharedFlavor
+  mode: SharedFlavor,
+  files = false
 ): Promise<SharedShareDraft> {
-  return mode === 'orchestrator' ? api.proposeShare(folder, 'orchestrator') : api.proposeShare(folder);
+  if (mode === 'orchestrator') return api.proposeShare(folder, 'orchestrator');
+  return files ? api.proposeShare(folder, undefined, true) : api.proposeShare(folder);
 }
 
 /** The share sheet as either window mounts it: it asks main and holds the press. */
@@ -628,6 +720,8 @@ export function ShareSheet({ folder, name, onClose }: ShareSheetProps): React.JS
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const [mode, setMode] = useState<SharedFlavor>('sessions');
+  // PHASE 382 (D30, his ruling 1): Files and history, ticked when the sheet opens.
+  const [files, setFiles] = useState(true);
   // Phase 379: main's status SINCE the press answered (the Shared folder row
   // reads it), and this folder's Macs at that moment, to tell a join from a
   // link main took back.
@@ -642,6 +736,8 @@ export function ShareSheet({ folder, name, onClose }: ShareSheetProps): React.JS
   const turnedOn = useRef(false);
   const modeRef = useRef<SharedFlavor>(mode);
   modeRef.current = mode;
+  const filesRef = useRef(files);
+  filesRef.current = files;
 
   // Ask main for the line once, when the sheet opens: a draft in main's memory
   // and nothing written (D5). Its secret never comes here. The focus goes to
@@ -652,7 +748,8 @@ export function ShareSheet({ folder, name, onClose }: ShareSheetProps): React.JS
     if (api === null) return;
     let alive = true;
     const ask = ++asked.current;
-    void Promise.all([api.status(), proposeFor(api, folder, 'sessions')]).then(
+    // PHASE 382 (D30): the box opens ticked, so the first draft includes the files.
+    void Promise.all([api.status(), proposeFor(api, folder, 'sessions', true)]).then(
       ([s, d]) => {
         if (!alive) return;
         setStatus(s);
@@ -688,7 +785,7 @@ export function ShareSheet({ folder, name, onClose }: ShareSheetProps): React.JS
       // drawn while main composes the new one, as a mode switch drops the old.
       setDraft(null);
       const ask = ++asked.current;
-      void proposeFor(api, folder, modeRef.current).then(
+      void proposeFor(api, folder, modeRef.current, filesRef.current).then(
         (d) => {
           if (ask === asked.current) setDraft(d);
         },
@@ -744,6 +841,7 @@ export function ShareSheet({ folder, name, onClose }: ShareSheetProps): React.JS
       busy={busy}
       copied={copied}
       mode={mode}
+      files={files}
       folder={folderFace}
       cancelRef={cancelRef}
       copyRef={copyRef}
@@ -757,7 +855,23 @@ export function ShareSheet({ folder, name, onClose }: ShareSheetProps): React.JS
         setDraft(null);
         setError(null);
         const ask = ++asked.current;
-        void proposeFor(api, folder, next).then(
+        void proposeFor(api, folder, next, files).then(
+          (d) => {
+            if (ask === asked.current) setDraft(d);
+          },
+          () => undefined
+        );
+      }}
+      onFiles={(next) => {
+        // PHASE 382 (D30). The same shape as a mode pressed: each value its
+        // own draft from main, nothing of the old one drawn meanwhile.
+        const api = sharingApi();
+        if (api === null || busy || made !== null || next === files || mode !== 'sessions') return;
+        setFiles(next);
+        setDraft(null);
+        setError(null);
+        const ask = ++asked.current;
+        void proposeFor(api, folder, 'sessions', next).then(
           (d) => {
             if (ask === asked.current) setDraft(d);
           },
@@ -766,7 +880,7 @@ export function ShareSheet({ folder, name, onClose }: ShareSheetProps): React.JS
       }}
       onMakeLink={() => {
         const api = sharingApi();
-        if (api === null || draft === null || !shareMayPress({ status, draft, made, busy, mode })) return;
+        if (api === null || draft === null || !shareMayPress({ status, draft, made, busy, mode, files })) return;
         setBusy(true);
         setError(null);
         void api.confirmShare({ draft: draft.draft, linesRead: shareLinesRead(draft), hashRead: draft.hash }).then(

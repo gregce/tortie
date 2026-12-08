@@ -150,7 +150,7 @@
 import { create } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
 import { isImagePath, isSvgPath } from '@shared/image-types';
-import { isSharedMachineId } from '@shared/shared-projects';
+import { sharedReadsNothing, useSharedPlaces } from '../sharing/place';
 import {
   isLocalTarget,
   sameTarget,
@@ -898,6 +898,22 @@ export const useEditor = create<EditorState>((set, get) => {
         }
       });
       onOpenFile((req) => get().openFromRequest(req));
+      // PHASE 382 (build/p382/SPEC.md D24). The open tabs of a project another
+      // Mac shared read again once each time main's live read of the owner's
+      // working changes moved (`SharedPlace.revision`), the way a local tab
+      // follows a repository change. A commit's tab is a view of the past and
+      // is left as it is.
+      useSharedPlaces.subscribe((s, prev) => {
+        for (const [machineId, place] of Object.entries(s.byId)) {
+          const before = prev.byId[machineId];
+          if (!place.files || before === undefined || before.revision === place.revision) continue;
+          for (const tab of get().tabs) {
+            if (tab.remote === undefined || tab.remote.machineId !== machineId) continue;
+            if (tab.commit !== null || tab.loading) continue;
+            void io.loadRemoteDiff(tab.id, tab.remote);
+          }
+        }
+      });
       // Shared debounce (state/repo-changed.ts): the editor's own 300 ms
       // window made open tabs the LAST surface to agree with the repo.
       onRepoChanged((repoPath) => {
@@ -920,8 +936,10 @@ export const useEditor = create<EditorState>((set, get) => {
 
     openFromRequest(req) {
       // PHASE 378 (D32). A shared project's files are on the other Mac, and
-      // its door serves none of them.
-      if (req.remote !== undefined && isSharedMachineId(req.remote.machineId)) return;
+      // its door serves none of them. PHASE 382 (build/p382/SPEC.md D20,
+      // D29): unless its owner shared them, when the file opens as a file on
+      // another machine does, read through main, read only.
+      if (req.remote !== undefined && sharedReadsNothing(req.remote.machineId)) return;
       set({ lastRequest: req });
       // Phase 73. A review tab's identity carries the MACHINE as well as the
       // path, so the same path on two machines is two tabs and neither

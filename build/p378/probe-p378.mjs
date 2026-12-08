@@ -315,6 +315,83 @@
  *        share needs a hub served over git, which probe:p379 sets up and this
  *        file does not; the vitest row J15 holds it
  *
+ * PHASE 382 (build/p382/SPEC.md §10.1): A SESSIONS SHARE CAN SHOW THE
+ * PROJECT'S FILES AND GIT HISTORY, READ ONLY, ON THE JOINING MAC. P1 is made the
+ * run's own scratch git repository before PA (build/p378/p382-files.mjs's
+ * `makeFilesWorld`: HOME in scratch, neither of his git config files read; a
+ * secret committed, renamed and then ignored, a changed tracked file, an
+ * untracked file, `.env`, `build/out.txt`, `key.secret` and `sub/x.log`
+ * ignored, a 90,001-byte and a 50 MB file, a binary file, a FIFO, a link out of
+ * the project and a link to a folder outside, a nested repository, twenty
+ * folders, a name holding a bidi mark, and 57 empty commits after the three so
+ * History loads more). Every truth is this file's own `git` and bytes in that
+ * repository, never the app's. The run gains a FIFTH parent,
+ * `P382_PARENT_CHECKOUT` (a BUILT feec9c0e, this phase's parent; exit 2 without
+ * it when FP, FO, FN or FK is asked, and refused when it names HEAD or another
+ * parent), and a SIXTH copy:
+ *
+ *   JOINERF `<run>/joinerfiles-profile`, socket `gmux-p378g…`, a relay of its
+ *           own from 198.51.100.70 (the spec named 198.51.100.60, which
+ *           Phase 381's JOINERP relay already writes).
+ *
+ * The joining Macs' preload also records every files door answer's path,
+ * status and byte count off the wire (never its bytes). The HEAD Share (SH) is
+ * made with the box as the sheet draws it, ticked, so SH moves on purpose
+ * (MOVED_BY_P382): its line names files and history and the sheet holds six
+ * words more. THE LAUNCHES: unchanged up to DG, which no longer names the
+ * owner's socket when the tail runs; then FP (the OWNER at the parent with
+ * JOINERF at the parent inside it) and the tail's HEAD owner (FO and FN, with
+ * JOINERF at HEAD inside it), each copy's last launch naming its socket.
+ *
+ *   F0   build/p382/files-at.mts at HEAD by this file's own node through the
+ *        pinned tsx (no Electron): its same bucket deep-equal to
+ *        build/p382/fixtures/parent-files.json's, stderr `same:` e16a7d09…f3fd
+ *   FS   (at SH) the box drawn ticked, main's line naming files and history,
+ *        the stored link 11 routes holding the five, Settings' mark on its row
+ *   FT   the HEAD joiner's Explorer: the root, src/, deep/ and build/ opened,
+ *        every row git shows and nothing else (no ignored name, no .git, the
+ *        nested repository an empty folder, each link out a leaf), and the
+ *        window's own listTree to a depth of three the same
+ *   FF   README.md, an untracked file and src/a.txt open holding the owner's
+ *        bytes, the 90,001-byte file never past 90,000, the binary none; the
+ *        band `Read only. These files are on <From>.` on each
+ *   FW   Changes equal to git status's shown paths; a change's two sides
+ *   FH   History equal to git log HEAD, Load more, the renamed secret's commit
+ *        listing neither side, a file of it read as cat-file's two sides
+ *   FL   this file writes the owner's disk and commits: the open tab, Changes
+ *        and History show it within FL_DEADLINE_MS with no press (the joining
+ *        Mac's window answered focused through its inspector, D24)
+ *   FR   the joining Mac's own bridge asked for every hostile path: nothing
+ *        carried, no canary in an answer, its window or the owner's log
+ *   FX   every write channel refused with his folder as it was and no write at
+ *        his door; the row menus (recorded, never opened) read items alone; ⌘S
+ *   FM   the README rendered: no image loads (the window's own Network events),
+ *        the link out does nothing (Electron's shell recorded), the link in opens
+ *   FK   twenty keys with ONE pane open while twenty folders are browsed, every
+ *        folder answered; then twenty keys with TWO panes open while twenty more
+ *        are asked, and (since the third round, his ruling of 2026-12-08,
+ *        "Redesign: own line") those reads reach his door on the joining Mac's
+ *        own files line and all twenty answer; each key within the parent's
+ *        time (FP, no files) plus 250 ms; and the joining Mac never held more
+ *        connections to his door (read off its relay) than the parent's three
+ *        and the one files line
+ *   FQ   (the third round) a SLOW OWNER: the relay holds every answer on the
+ *        files line 400 ms, then 2 s (it knows the line by the ALPN protocol its
+ *        ClientHello names in the clear); ten times, a files read out FIRST, then
+ *        a session switch (a second pane's held poll), then a key; each key
+ *        within the parent's slowest (FP) plus 250 ms
+ *   FD   after the HEAD joiner quits: no canary, file name or commit subject in
+ *        any file of its profile or HOME, read as UTF-8 and UTF-16, beside a
+ *        control the search must find
+ *   FP   the parent as owner and joiner: a tab of sessions alone, listTree empty
+ *   FO   HEAD over FP's store: confirmed, the hash unchanged, no press; the
+ *        parent's join draws sessions alone, and (since the third round) its
+ *        files line is refused at the door before HTTP: no files read answered
+ *   FN   a link made at HEAD with the box UNticked through the sheet, joined by
+ *        JOINERF after it leaves FP's join: no files route stored, sessions
+ *        alone, and (since the third round) its files line refused at the door
+ *        before HTTP: no files read answered
+ *
  * WHAT IT NEVER PRINTS. The link, its secret, its keys, and the joining Mac's
  * label (which the joining copy chooses, and may be a computer's name): every
  * reading carries a sha256 or a boolean in their place.
@@ -336,15 +413,21 @@
  * them. Phase 380.1 adds five launches and a session; the spec budgets 6 to 10
  * minutes; not yet measured with them. Phase 381 adds two launches of JOINERP
  * and J0's recorder (under a second at a load of 5); the spec budgets about 10
- * minutes more; not yet measured.
+ * minutes more; not yet measured. Phase 382 adds four launches (the owner at
+ * its parent and at HEAD, JOINERF at each), the repository's making (about 2 s)
+ * and F0's recorder (about 1.3 s); the spec budgets about 8 minutes more; not
+ * yet measured.
  *
  * VERIFIERS ONLY: it starts Electrons. Take the orchestrator's lock.
  *
  *   npm run build && P378_PARENT_CHECKOUT=<a BUILT aef94984> P380_PARENT_CHECKOUT=<a BUILT 0f6df6bc> \
- *     P3801_PARENT_CHECKOUT=<a BUILT 3fed991f> P381_PARENT_CHECKOUT=<a BUILT ada77a9a> npm run -s probe:p378
+ *     P3801_PARENT_CHECKOUT=<a BUILT 3fed991f> P381_PARENT_CHECKOUT=<a BUILT ada77a9a> \
+ *     P382_PARENT_CHECKOUT=<a BUILT feec9c0e> npm run -s probe:p378
  *   P378_ARMS=SH,LK,…   the arms to run (default all; PA, H0 and RUN are always read; E0 is run when S0, E1 or DG
  *                       is, S0 when E1 or DS is, JP when any J arm but J0 is; Phase 378's joiner only when one of
- *                       SH, LK, JN, RD, R0, LV, LW, J2, CX, RM, PH or SEC is)
+ *                       SH, LK, JN, RD, R0, LV, LW, J2, CX, RM, PH or SEC is, or one of Phase 382's FT, FF,
+ *                       FW, FH, FL, FR, FX, FM, FK or FD, which ask SH and JN too; FP when FO, FN or FK is;
+ *                       FS rides SH and is read when SH is)
  *   P378_KEEP=1         keep the scratch world for a re-derivation
  *   P380_PARENTS_ONLY=1 development only: PA, E0 and (with P3801_PARENT_CHECKOUT) S0 at the parents, no HEAD
  *                       launch and no HEAD build asked
@@ -355,7 +438,10 @@
  *                                                      own readings, with the probe review's cases), and Phase 381's
  *                                                      build/p378/fixtures/graders-p381.json (made-up readings of the
  *                                                      J arms) and build/p381/fixtures/parent-joiner-phone.json's
- *                                                      sha256; starts nothing
+ *                                                      sha256, and Phase 382's build/p378/fixtures/graders-p382.json
+ *                                                      (made-up readings of the F arms, and the SH reading Phase 382
+ *                                                      moved) and build/p382/fixtures/parent-files.json's sha256;
+ *                                                      starts nothing
  *   node build/p378/probe-p378.mjs --list-graders       every arm and its clauses, and JO's reason; starts nothing
  *   node build/p378/probe-p378.mjs --preflight          the parents, out/, the stand-ins and the anchors; starts nothing
  *
@@ -401,6 +487,58 @@ import { fileURLToPath } from 'node:url';
 // A STATIC import, as every probe's: gate:electron counts the scripts that reach the helper by this line
 // (its usesHelper), and a dynamic import read as not reaching it. Importing the helper starts nothing.
 import { withElectron, withoutDevRenderer } from '../electron-run.mjs';
+// PHASE 382: the F arms' graders, truths, kits and scratch repository maker. Importing it starts nothing.
+import {
+  ARMS_OF_P382,
+  CHANGES_TOLERATED,
+  F0_FIXTURE_SHA,
+  F0_SAME_COUNT,
+  F0_SAME_SHA,
+  FILE_CAP,
+  FILES_BOX_LABEL,
+  FILES_TAP,
+  FILES_WORDS,
+  FK_KEYS,
+  FK_PANE_GAP_MS,
+  FILES_ALPN,
+  FQ_HOLDS,
+  FQ_KEYS,
+  twoPaneWindow,
+  FOLDERS,
+  FORBIDDEN_ROWS,
+  GRADERS_P382,
+  HISTORY_PAGE,
+  HOSTILE_NAME,
+  JOINER_ARMS_P382,
+  JOINERF_NAME,
+  JOINERF_SOURCE,
+  MAIN_KIT_382,
+  MOVED_BY_P382,
+  OPENED_DIRS,
+  P382_SNAPSHOT,
+  PAGE_KIT_382,
+  SHARE_WORDS_WITH_FILES,
+  TAIL_ARMS_P382,
+  TREE_TOLERATED,
+  UNREADABLE_WHEN_P382,
+  bandOf,
+  blobOf,
+  changesTruth,
+  commitFilesTruth,
+  depthTruth,
+  diskNeedlesOf,
+  f0ReadingOf,
+  folderStampOf,
+  gitAt,
+  holdsNeedle,
+  logTruth,
+  makeFilesWorld,
+  pct,
+  sameRows,
+  shownOf,
+  treeTruth,
+  wireCountsOf
+} from './p382-files.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const J = JSON.stringify;
@@ -733,9 +871,10 @@ const pad2 = (n) => String(n).padStart(2, '0');
  * `Claude Code sessions`; `'shell'` is Phase 380.1's every-agent-and-shell link (build/p3801/SPEC.md D3): `agent and
  * shell sessions`.
  */
-export function shareLineOf(name, folder, end, every = false) {
+export function shareLineOf(name, folder, end, every = false, files = false) {
   const d = new Date(end);
-  return `Lets the first Mac that opens your link before ${DAYS[d.getDay()]} ${pad2(d.getHours())}:${pad2(d.getMinutes())} read ${every === 'shell' ? 'agent and shell' : every ? 'your agent' : 'your Claude Code'} sessions of ${name} (${folder}).`;
+  // PHASE 382 (build/p382/SPEC.md D4, §5): a link made with the box names its files and history after the sessions.
+  return `Lets the first Mac that opens your link before ${DAYS[d.getDay()]} ${pad2(d.getHours())}:${pad2(d.getMinutes())} read ${every === 'shell' ? 'agent and shell' : every ? 'your agent' : 'your Claude Code'} sessions${files ? `, ${FILES_WORDS}` : ''} of ${name} (${folder}).`;
 }
 /** HH:MM of an epoch, local time, as D40's mark draws it. */
 export const clockOf = (at) => {
@@ -1044,11 +1183,13 @@ export const GRADERS = {
       // PHASE 380 (build/p380/SPEC.md D3, D18): HEAD's Sessions link reaches every agent, its line says so, and no
       // Claude Code mark stands before it (the mark follows only a line that names Claude Code).
       // PHASE 380.1 (build/p3801/SPEC.md D3, D4, D14): HEAD's Sessions link reaches the folder's shells too.
-      ['the line says agent and shell sessions, with no Claude Code mark before it, before the press and after', (r) => typeof r.before?.line === 'string' && r.before.line.includes(' read agent and shell sessions of ') && r.before?.marks === 0 && r.after?.marks === 0],
-      ["before the press the sheet holds its words and no more than the brief's", (r) => r.before?.reachable === true && r.before?.makeLink === true && r.before?.cancel === true && r.before?.words > 0 && r.before.words <= WORDS.shareBefore],
+      // PHASE 382 (build/p382/SPEC.md D4, D30): and the box is on by default, so its line names files and history.
+      ['the line says agent and shell sessions, files and history, with no Claude Code mark before it, before the press and after', (r) => typeof r.before?.line === 'string' && r.before.line.includes(` read agent and shell sessions, ${FILES_WORDS} of `) && r.before?.marks === 0 && r.after?.marks === 0],
+      // PHASE 382 (§15 Q8): the box's three words and the line's three more, over the brief's 37.
+      ["before the press the sheet holds its words and no more than the brief's", (r) => r.before?.reachable === true && r.before?.makeLink === true && r.before?.cancel === true && r.before?.words > 0 && r.before.words <= SHARE_WORDS_WITH_FILES],
       ['Make link is not the default: Return made no link', (r) => r.returnMadeLink === false],
       ["the field holds D18's link for this door, this port and this project", (r) => r.link?.ok === true && r.link.host === OWNER_NAME && r.link.port === PUBLIC_PORT && r.link.name === PROJECT_NAME && r.link.from === FROM && r.link.end === r.invites?.[0]?.end && r.link.fpIsDoor === true],
-      ["after the press the sheet holds its words and no more than the brief's", (r) => r.after?.copy === true && r.after?.cancelInvite === true && r.after?.done === true && r.after?.inviteLink === true && r.after?.words > 0 && r.after.words <= WORDS.shareAfter],
+      ["after the press the sheet holds its words and no more than the brief's", (r) => r.after?.copy === true && r.after?.cancelInvite === true && r.after?.done === true && r.after?.inviteLink === true && r.after?.words > 0 && r.after.words <= SHARE_WORDS_WITH_FILES],
       ['the door still reads confirmed, its hash moved by the invite', (r) => r.door?.before?.confirmState === 'confirmed' && r.door?.after?.confirmState === 'confirmed' && r.door?.after?.state === 'listening' && typeof r.door?.before?.hash === 'string' && r.door.before.hash !== r.door.after?.hash && r.door.recordMoved === true],
       ['one invite, for P1, ending on a minute 24 hours after the press', (r) => Array.isArray(r.invites) && r.invites.length === 1 && r.invites[0].folder === r.folder && r.invites[0].end % 60_000 === 0 && r.invites[0].end - r.pressedAt > DAY_MS - 61_000 && r.invites[0].end - r.pressedAt <= DAY_MS + 1_000]
     ]
@@ -1238,7 +1379,7 @@ export const GRADERS = {
     clauses: [
       ['no file under either profile or HOME holds one, in any form', (r) => r.files?.hits?.length === 0],
       ['no process of the run carries one in its arguments or environment', (r) => r.ps?.hits === 0],
-      ["only each Share's own confirmShare answer carries its link", (r) => r.ipc?.joiner?.hits === 0 && r.ipc?.owner?.outside === 0 && r.ipc?.owner?.confirmHits === r.secrets && r.ipc?.owner?.confirmCalls === r.secrets],
+      ["only each Share's own confirmShare answer carries its link", (r) => r.ipc?.joiner?.hits === 0 && r.ipc?.owner?.outside === 0 && r.ipc?.owner?.confirmHits === (r.ipcSecrets ?? r.secrets) && r.ipc?.owner?.confirmCalls === (r.ipcSecrets ?? r.secrets)],
       ["his sealed store held the first until the join and not after", (r) => r.store?.beforeJoin === true && r.store?.afterJoin === false],
       ["the joining Mac's sealed store never held it", (r) => r.joinerStore?.read === true && r.joinerStore?.opened === true && r.joinerStore?.holds === false]
     ]
@@ -1380,6 +1521,10 @@ export const GRADERS = {
   }
 };
 
+// PHASE 382: the F arms' graders (build/p378/p382-files.mjs), merged in so one self-test, one --list-graders and one
+// report read them all.
+for (const [id, g] of Object.entries(GRADERS_P382)) GRADERS[id] = g;
+
 /** An object holding exactly `keys`, no more and no fewer. */
 const holdsExactly = (o, keys) => o !== null && typeof o === 'object' && !Array.isArray(o) && J(Object.keys(o).sort()) === J([...keys].sort());
 /**
@@ -1489,6 +1634,8 @@ export const UNREADABLE_WHEN = {
   JX: (r) => (r.world === null || r.world === undefined || !Array.isArray(r.launchable) ? "the world or the registry's launchable rows were not recorded" : r.off === null || r.off === undefined || r.off.doorOff !== true ? "the owner's door never read off, so what the phone saw says nothing" : r.closed === null || r.closed === undefined || r.closed.tabClosed !== true ? "the joiner's tab was never read closed" : r.left === null || r.left === undefined || r.left.leftJoin !== true ? 'the join was never read left' : null),
   RUN: (r) => (r.manifest?.read !== true ? `the manifest could not be read after the app was gone (${String(r.manifest?.why ?? 'no reading')})` : typeof r.history?.before !== 'string' || typeof r.history?.after !== 'string' || r.history.before.split('|').includes('none') || r.history.after.split('|').includes('none') ? `his shell history could not be read (${J(r.history ?? null)})` : historyHeld(r.history) === 'unread' ? 'his shell history moved and was not read again after the quiet wait' : !Array.isArray(r.census) ? 'the launches that name a socket never ran, so the census was not read' : !Number.isInteger(r.censusWant) ? 'the run never said how many launches name a socket' : !Array.isArray(r.installs) ? 'the installs fence was never read' : r.socketsRead !== true ? 'tmux was not reached to ask whether the scratch servers are gone' : r.protocolRead !== true ? "a main's recorder was never read, so its count of protocol calls says nothing" : null)
 };
+// PHASE 382: the F arms' conditions, merged in beside their graders.
+for (const [id, f] of Object.entries(UNREADABLE_WHEN_P382)) UNREADABLE_WHEN[id] = f;
 
 /** One arm's verdict, UNREADABLE asked first: `{ state: 'pass' | 'fail' | 'unreadable', failed, why }`. */
 export function verdictOf(id, reading) {
@@ -1546,6 +1693,11 @@ export const GRADER_FIXTURES_P381 = join(ROOT, 'build', 'p378', 'fixtures', 'gra
 /** J0's parent record (build/p381/SPEC.md §2.2), the spec step's byte copy. */
 export const J0_FIXTURE = join(ROOT, 'build', 'p381', 'fixtures', 'parent-joiner-phone.json');
 export const J0_RECORDER = join(ROOT, 'build', 'p381', 'joiner-phone-at.mts');
+/** Phase 382's grader fixtures, kept apart from 378's and 381's so none moves another's counts. */
+export const GRADER_FIXTURES_P382 = join(ROOT, 'build', 'p378', 'fixtures', 'graders-p382.json');
+/** F0's parent record (build/p382/SPEC.md §2.2), the spec step's byte copy, and its recorder. */
+export const F0_FIXTURE = join(ROOT, 'build', 'p382', 'fixtures', 'parent-files.json');
+export const F0_RECORDER = join(ROOT, 'build', 'p382', 'files-at.mts');
 /** J0's reading from a run of the recorder: its exit, its stable form and stderr, against the fixture. */
 export function j0ReadingOf({ exit, stableText, stderr, fixtureText }) {
   const fixture = typeof fixtureText === 'string' && sha(fixtureText) === J0_FIXTURE_SHA ? parsedOrNull(fixtureText) : null;
@@ -1625,6 +1777,13 @@ function graderSelfTest() {
   }
   let clauses = 0;
   let recordedCases = 0;
+  // PHASE 382: its own fixtures file too, read beside 378's and 381's and merged the same way.
+  let fixtures382 = null;
+  try {
+    fixtures382 = JSON.parse(readFileSync(GRADER_FIXTURES_P382, 'utf8'));
+  } catch (err) {
+    say(false, `${GRADER_FIXTURES_P382.slice(ROOT.length + 1)} does not read: ${String(err?.message ?? err)}`);
+  }
   // PHASE 381: its own fixtures file, read beside 378's and merged into one set of honest and broken readings.
   let fixtures381 = null;
   try {
@@ -1645,6 +1804,24 @@ function graderSelfTest() {
       say(J(Object.keys(h381).sort()) === J([...ARMS_OF_P381].sort()) && Object.keys(h381).every((id) => honest[id] === undefined), `the Phase 381 fixtures hold one honest reading per Phase 381 arm, and none of 378's (${J(Object.keys(h381))})`);
       for (const [id, v] of Object.entries(h381)) honest[id] = v;
       broken.push(...b381);
+    }
+    if (fixtures382 !== null) {
+      const h382 = fixtures382.honest ?? {};
+      const b382 = Array.isArray(fixtures382.broken) ? fixtures382.broken : [];
+      say(Object.keys(h382).length + b382.length === fixtures382.readings, `the Phase 382 fixtures hold ${String(Object.keys(h382).length + b382.length)} readings, as their own count says (${String(fixtures382.readings)})`);
+      say(J(Object.keys(h382).sort()) === J([...ARMS_OF_P382].sort()) && Object.keys(h382).every((id) => honest[id] === undefined), `the Phase 382 fixtures hold one honest reading per Phase 382 arm, and none of 378's or 381's (${J(Object.keys(h382))})`);
+      for (const [id, v] of Object.entries(h382)) honest[id] = v;
+      broken.push(...b382);
+      // THE THIRD ROUND: the relay knows a files line by the ALPN protocol its ClientHello names, read where it is declared.
+      const alpn = /export const SHARE_FILES_ALPN = '([^']+)';/.exec(readFileSync(join(ROOT, 'src', 'main', 'pocket', 'door', 'limits.ts'), 'utf8'));
+      say(alpn !== null && alpn[1] === FILES_ALPN, `the relay's files line protocol is the door's SHARE_FILES_ALPN (${alpn === null ? 'not found' : alpn[1]} against ${FILES_ALPN})`);
+      // And the relay's peak count, driven: three window lines and a files line overlapping, then one more after they close.
+      const peak = peakOpenOf([{ at: 0, closedAt: 50 }, { at: 10, closedAt: null }, { at: 20, closedAt: 90 }, { at: 30, closedAt: 40 }, { at: 60, closedAt: null }], 0, 100);
+      say(peak === 4, `the relay's peak of open connections reads 4 over a made-up window (${String(peak)})`);
+      // And its two-pane window, driven: two panes held from the start, a read asked inside counted, one asked before not.
+      const w = twoPaneWindow([{ id: 'a', began: 0, end: null }, { id: 'b', began: 0, end: 5_000 }], [{ began: 100 }, { began: 1_500 }, { began: 8_000 }], 1_000, 9_000, 2_500);
+      const w1 = twoPaneWindow([{ id: 'a', began: 0, end: null }], [{ began: 1_500 }], 1_000, 9_000, 2_500);
+      say(w.panesAtStart === 2 && w.twoMs === 6_500 && w.heldFiles === 1 && w1.panesAtStart === 1 && w1.twoMs === 0 && w1.heldFiles === 0, `FK's two-pane window reads two panes for 6,500 ms with one read asked inside, and none with one pane (${J([w, w1])})`);
     }
     say(J(Object.keys(honest).sort()) === J(Object.keys(GRADERS).sort()), `one honest reading per grader (${J(Object.keys(honest))})`);
     for (const id of Object.keys(GRADERS)) {
@@ -1700,7 +1877,7 @@ function graderSelfTest() {
       const list = Array.isArray(review.list) ? review.list : [];
       recordedCases = list.length;
       say(list.length === review.cases && list.length > 0, `the recorded cases are ${String(list.length)}, as their own count says (${String(review.cases)})`);
-      const of378 = Object.keys(GRADERS).filter((id) => !ARMS_OF_P380.includes(id) && !ARMS_OF_P3801.includes(id) && !ARMS_OF_P381.includes(id));
+      const of378 = Object.keys(GRADERS).filter((id) => !ARMS_OF_P380.includes(id) && !ARMS_OF_P3801.includes(id) && !ARMS_OF_P381.includes(id) && !ARMS_OF_P382.includes(id));
       say(J(Object.keys(review.recorded ?? {}).sort()) === J([...of378].sort()), "the recorded run holds one reading per grader of Phase 378's (Phase 380's own arms came after it)");
       const seen = new Map(of378.filter((id) => !MOVED_BY_P380.includes(id)).map((id) => [id, new Set()]));
       let retired = 0;
@@ -1762,6 +1939,52 @@ function graderSelfTest() {
       }
       say(moved?.[id] !== undefined && v.state !== 'pass', `${id} (Phase 380's reading): no longer passes, because Phase 380.1 moved this arm on purpose (${v.state}${v.state === 'fail' ? ` on ${J(v.failed)}` : `: ${String(v.why)}`})`);
     }
+  }
+  // PHASE 382: the honest reading of SH before this phase (Phase 381's, a link made with no box), which must now NOT
+  // pass: the box is on by default, so HEAD's line names files and history and the sheet holds six words more.
+  {
+    const moved = fixtures382?.moved382 ?? null;
+    say(moved !== null && typeof moved === 'object' && J(Object.keys(moved).sort()) === J([...MOVED_BY_P382].sort()), `the Phase 382 fixtures hold the reading before it of each arm Phase 382 moved (${J(Object.keys(moved ?? {}))})`);
+    for (const id of MOVED_BY_P382) {
+      let v;
+      try {
+        v = verdictOf(id, structuredClone(moved?.[id] ?? null));
+      } catch (err) {
+        v = { state: 'unreadable', failed: [], why: String(err?.message ?? err) };
+      }
+      say(moved?.[id] !== undefined && v.state === 'fail' && v.failed.length > 0, `${id} (the reading before Phase 382): no longer passes, because Phase 382 moved this arm on purpose (${v.state}${v.state === 'fail' ? ` on ${J(v.failed)}` : `: ${String(v.why)}`})`);
+    }
+  }
+  // PHASE 382: F0's parent record, and this file's own readings of the files truths.
+  {
+    let text = null;
+    try {
+      text = readFileSync(F0_FIXTURE, 'utf8');
+    } catch {
+      text = null;
+    }
+    const fixture = text === null ? null : parsedOrNull(text);
+    say(text !== null && sha(text) === F0_FIXTURE_SHA && Array.isArray(fixture?.same) && fixture.same.length === F0_SAME_COUNT && Array.isArray(fixture?.moves) && fixture.moves.length === 56 && fixture.moves.every((m) => m.status === 404), `${F0_FIXTURE.slice(ROOT.length + 1)} is the spec step's parent record, sha256 ${F0_FIXTURE_SHA.slice(0, 8)}…, ${String(F0_SAME_COUNT)} answers in its same bucket and the box Mac's 56 asks all 404 (${text === null ? 'missing' : sha(text).slice(0, 8)})`);
+    if (fixture !== null) {
+      const stderr = `same: ${String(F0_SAME_COUNT)} entries, sha256 ${F0_SAME_SHA}\nmoves: 56 entries\n`;
+      const whole = f0ReadingOf({ exit: 0, stableText: text, stderr, fixtureText: text });
+      const one = structuredClone(fixture);
+      one.same[0].status = 999;
+      const moved = f0ReadingOf({ exit: 0, stableText: J(one), stderr, fixtureText: text });
+      const other = f0ReadingOf({ exit: 0, stableText: text, stderr, fixtureText: `${text} ` });
+      say(verdictOf('F0', whole).state === 'pass' && verdictOf('F0', moved).state === 'fail' && J(verdictOf('F0', moved).failed) === J(["its same bucket deep-equals the parent record's"]) && verdictOf('F0', other).state === 'unreadable' && whole.moves200 === 0, "f0ReadingOf reads the recorder's stable form and stderr against the parent's record: whole passes, one answer moved fails on the deep-equal alone, another fixture is unreadable");
+    }
+    const shown = ['README.md', 'src/a.txt', 'src/\u202ebad.txt', 'nested/', 'deep/a/b/c/leaf.txt', 'build/keep.txt', 'link-out'];
+    say(J(treeTruth(shown, '')) === J(['README.md', 'build/', 'deep/', 'link-out', 'nested/', 'src/']) && J(treeTruth(shown, 'src/')) === J(['src/a.txt']) && J(treeTruth(shown, 'deep/')) === J(['deep/a/']), "treeTruth names a root's and a folder's direct rows as the tree does (a folder ends in /, a nested repository is a folder) and never a name holding a bidi mark");
+    say(J(depthTruth(shown, 3)) === J(['dir:build', 'dir:deep', 'dir:deep/a', 'dir:deep/a/b', 'dir:nested', 'dir:src', 'file:README.md', 'file:build/keep.txt', 'file:link-out', 'file:src/a.txt']), 'depthTruth answers every folder and file to a depth of three, the nested repository a folder');
+    say(sameRows(['a', 'b', 'pipe'], ['b', 'a'], TREE_TOLERATED) && !sameRows(['a'], ['a', 'b']) && !sameRows(['a', 'x'], ['a']) && !sameRows(null, []), 'sameRows compares as sets, the tolerated names left out of both, and refuses a row missing or added');
+    say(pct([5, 1, 3, 2, 4], 50) === 3 && pct([], 50) === null, 'pct is the nearest rank');
+    const wire = [{ at: 5, path: '/v1/tree', status: 404 }, { at: 6, path: '/v1/file', status: 200 }, { at: 1, path: '/v1/tree', status: 200 }, { at: 7, path: '/v1/sessions', status: 200 }];
+    say(J(wireCountsOf(wire, 5)) === J({ files200: 1, files404: 1, other: 0 }), "wireCountsOf counts the files door's answers since a moment, and nothing else");
+    say(holdsNeedle(Buffer.from('xx p382abc yy'), 'p382abc') && holdsNeedle(Buffer.from('xx p382abc yy', 'utf16le'), 'p382abc') && !holdsNeedle(Buffer.from('p382ab'), 'p382abc'), 'holdsNeedle finds a needle as UTF-8 and as UTF-16LE');
+    const endAt = new Date(2026, 11, 3, 16, 2, 0, 0).getTime();
+    say(shareLineOf('p1', '/Users/someone/p1', endAt, 'shell', true) === `Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions, ${FILES_WORDS} of p1 (/Users/someone/p1).` && wordsOf(shareLineOf('p1', '/Users/someone/p1', endAt, 'shell', true)) === 22, "shareLineOf reads Phase 382's line (D4): the sessions, then files and history, three words more");
+    say(bandOf('mac') === 'Read only. These files are on mac.' && FILES_BOX_LABEL === 'Files and history', "§5's band and the box's label, as the spec writes them");
   }
   // The recording row P1 is held to.
   {
@@ -1994,7 +2217,17 @@ const SOURCES = [
   // Phase 381's.
   'src/main/sharing/phone-shares.ts',
   'src/main/sharing/client.ts',
-  'src/main/capabilities.ts'
+  'src/main/capabilities.ts',
+  // Phase 382's (a file not yet in the tree is skipped).
+  'src/main/sharing/files-door.ts',
+  'src/main/sharing/files-git.ts',
+  'src/main/sharing/files.ts',
+  'src/main/machines/ipc.ts',
+  'src/main/pocket/peer-server.ts',
+  'src/renderer/sharing/place.ts',
+  'src/renderer/tree/store.ts',
+  'src/renderer/scm/ScmSection.tsx',
+  'src/renderer/editor/tab-io.ts'
 ];
 const PARENT = (process.env['P378_PARENT_CHECKOUT'] ?? '').trim();
 /** The second parent, 0.121.0 (Phase 380): E0, E1 and DG need it. */
@@ -2004,7 +2237,17 @@ const PARENT3801 = (process.env['P3801_PARENT_CHECKOUT'] ?? '').trim();
 /** The arms asked, read here because the preflight needs to know whether the second and third parents are. */
 /** The fourth parent, 0.123.0 (Phase 381): JP, J13, JL and the window's reference need it as the joining Mac. */
 const PARENT381 = (process.env['P381_PARENT_CHECKOUT'] ?? '').trim();
-const ARMS_ASKED = new Set(((process.env['P378_ARMS'] ?? '').trim() || 'E0,S0,E1,SH,LK,JN,RD,R0,LV,LW,J2,CX,RM,DS,DG,PH,SEC,J0,JP,J13,JL,JR,JW,JE,JNW,JX').split(',').map((x) => x.trim()));
+const ARMS_ASKED = new Set(((process.env['P378_ARMS'] ?? '').trim() || 'E0,S0,E1,SH,LK,JN,RD,R0,LV,LW,J2,CX,RM,DS,DG,PH,SEC,J0,JP,J13,JL,JR,JW,JE,JNW,JX,F0,FS,FT,FF,FW,FH,FL,FR,FX,FM,FK,FQ,FD,FP,FO,FN').split(',').map((x) => x.trim()));
+/** This phase's own parent, feec9c0e (Phase 382): FP, and through it FO, FN and FK's reference, need it. */
+const PARENT382 = (process.env['P382_PARENT_CHECKOUT'] ?? '').trim();
+// Phase 382: FS is read at SH, so asking it asks SH; the joiner's F arms stand on SH's link and JN's join; FO, FN and
+// FK stand on FP (FK's reference, FO's and FN's joining Mac).
+if (ARMS_ASKED.has('FS')) ARMS_ASKED.add('SH');
+if (JOINER_ARMS_P382.some((id) => ARMS_ASKED.has(id))) {
+  ARMS_ASKED.add('SH');
+  ARMS_ASKED.add('JN');
+}
+if (['FO', 'FN', 'FK', 'FQ'].some((id) => ARMS_ASKED.has(id))) ARMS_ASKED.add('FP');
 // Phase 381: every J arm but J0 stands on JP's 0.123.0 joining Mac (its profile, its phone and its reads), so asking any asks JP.
 if (ARMS_OF_P381.some((id) => id !== 'J0' && id !== 'JP' && ARMS_ASKED.has(id))) ARMS_ASKED.add('JP');
 // Phase 380.1: E1 and DS stand on S0's 0.122.0 Mac, so asking either asks S0.
@@ -2025,7 +2268,9 @@ const NEEDS_3801 = ARMS_OF_P3801.some((id) => ARMS_ASKED.has(id));
 /** Phase 381: the joining Mac's phone (JP and after); J0 alone launches nothing. */
 const NEEDS_381 = ARMS_ASKED.has('JP');
 /** Phase 378's joiner (SH to SEC): run only when one of its arms is asked, so a run of Phase 381's arms alone needs no link of 378's. */
-const NEEDS_378_JOINER = ['SH', 'LK', 'JN', 'RD', 'R0', 'LV', 'LW', 'J2', 'CX', 'RM', 'PH', 'SEC'].some((id) => ARMS_ASKED.has(id));
+const NEEDS_378_JOINER = ['SH', 'LK', 'JN', 'RD', 'R0', 'LV', 'LW', 'J2', 'CX', 'RM', 'PH', 'SEC', ...JOINER_ARMS_P382].some((id) => ARMS_ASKED.has(id));
+/** Phase 382's tail (after DG): FP at its parent, then FO and FN at HEAD, over JOINERF. Never in a parents-only run. */
+const NEEDS_382_TAIL = !PARENTS_ONLY && TAIL_ARMS_P382.some((id) => ARMS_ASKED.has(id));
 
 /** The bundle files HEAD's main is made of, for the counters' anchors. */
 function bundleFiles(checkout) {
@@ -2079,6 +2324,14 @@ function preflightProblems() {
     else if (existsSync(join(resolve(PARENT381), 'src', 'main', 'sharing', 'phone-shares.ts'))) p.push('P381_PARENT_CHECKOUT holds src/main/sharing/phone-shares.ts, so it is not 0.123.0');
   }
   if (ARMS_ASKED.has('J0') && !existsSync(J0_FIXTURE)) p.push(`${J0_FIXTURE.slice(ROOT.length + 1)} is missing, which J0 is held to`);
+  if (NEEDS_382_TAIL) {
+    if (PARENT382 === '') p.push(`P382_PARENT_CHECKOUT is not set. FP, FO, FN and FK's reference need this phase's parent (${P382_SNAPSHOT}, built); leave them out with P378_ARMS to run without it`);
+    else if (!existsSync(join(resolve(PARENT382), 'out', 'main', 'index.js'))) p.push(`${resolve(PARENT382)}/out/main/index.js is missing: build the ${P382_SNAPSHOT} checkout first`);
+    else if ([ROOT, resolve(PARENT || '/nonexistent'), resolve(PARENT380 || '/nonexistent'), resolve(PARENT3801 || '/nonexistent'), resolve(PARENT381 || '/nonexistent')].includes(resolve(PARENT382))) p.push('P382_PARENT_CHECKOUT names HEAD or another parent, not this phase\'s parent');
+    else if (existsSync(join(resolve(PARENT382), 'src', 'main', 'sharing', 'files-door.ts'))) p.push("P382_PARENT_CHECKOUT holds src/main/sharing/files-door.ts, so it is not this phase's parent");
+  }
+  if (ARMS_ASKED.has('F0') && (!existsSync(F0_FIXTURE) || !existsSync(F0_RECORDER))) p.push(`${F0_FIXTURE.slice(ROOT.length + 1)} or ${F0_RECORDER.slice(ROOT.length + 1)} is missing, which F0 is held to`);
+  if (JOINER_ARMS_P382.some((id) => ARMS_ASKED.has(id)) && !existsSync('/usr/bin/git')) p.push('/usr/bin/git is missing, which makes the scratch repository and reads every truth of the F arms');
   const bundle = join(ROOT, 'out', 'main', 'index.js');
   if (PARENTS_ONLY) {
     /* HEAD is not launched, so its bundle is not asked for */
@@ -2098,7 +2351,7 @@ function preflightProblems() {
 if (process.argv.includes('--preflight')) {
   const p = preflightProblems();
   for (const x of p) process.stderr.write(`[p378] REFUSED. ${x}\n`);
-  if (p.length === 0) process.stdout.write(`[p378] preflight PASS: the parent ${resolve(PARENT)}${NEEDS_380 ? `, 0.121.0 ${resolve(PARENT380)}` : ''}${NEEDS_3801 ? `, 0.122.0 ${resolve(PARENT3801)}` : ''}${NEEDS_381 ? `, 0.123.0 ${resolve(PARENT381)}` : ''} built, out/ is current with both counters' anchors, the stand-ins and the recording are here\n`);
+  if (p.length === 0) process.stdout.write(`[p378] preflight PASS: the parent ${resolve(PARENT)}${NEEDS_380 ? `, 0.121.0 ${resolve(PARENT380)}` : ''}${NEEDS_3801 ? `, 0.122.0 ${resolve(PARENT3801)}` : ''}${NEEDS_381 ? `, 0.123.0 ${resolve(PARENT381)}` : ''}${NEEDS_382_TAIL ? `, ${P382_SNAPSHOT} ${resolve(PARENT382)}` : ''} built, out/ is current with both counters' anchors, the stand-ins and the recording are here\n`);
   process.exit(p.length === 0 ? 0 : 2);
 }
 
@@ -2178,6 +2431,14 @@ const STANDIN_DIR = join(RUN, 'standin');
 const PREFACE = join(RUN, 'preface.txt');
 const PRELOAD = join(RUN, 'joiner-preload.cjs');
 const COLD_LINK = join(RUN, 'cold-link.txt');
+// PHASE 382: the folder outside P1 its links reach, and the HOME of this file's own git.
+const OUTSIDE = join(RUN, 'outside');
+const GIT_HOME = join(RUN, 'githome');
+const GIT = { home: GIT_HOME };
+/** Phase 382: P1 is made a scratch repository when any F arm but F0 is asked. */
+const NEEDS_382_FILES = ARMS_OF_P382.some((id) => id !== 'F0' && ARMS_ASKED.has(id));
+/** What makeFilesWorld made: canaries, names and commits; never printed whole (it holds the canaries). */
+let filesWorld = null;
 const CONTROL_FILE = 'p378-search-control.txt';
 const OUT = (process.env['P378_OUT_DIR'] ?? '').trim() || join(ROOT, 'out', 'p378');
 const LOGIN_PATH = `${BIN}:/usr/bin:/bin:/usr/sbin:/sbin`;
@@ -2224,7 +2485,9 @@ const JOINER0 = copyOf('joiner0', 'k');
 const JOINER1 = copyOf('joiner1', 'm');
 // Phase 381's fifth copy: the joining Mac whose own door its phone reads (socket gmux-p378p…), 0.123.0 then HEAD.
 const JOINERP = copyOf('joinerphone', 'p');
-const COPIES = [OWNER, JOINER, JOINER0, JOINER1, JOINERP];
+// Phase 382's sixth copy: the Mac that joins at this phase's parent (FP), then at HEAD (FO, FN) (socket gmux-p378g…).
+const JOINERF = copyOf('joinerfiles', 'g');
+const COPIES = [OWNER, JOINER, JOINER0, JOINER1, JOINERP, JOINERF];
 for (const a of COPIES) for (const b of COPIES) if (a !== b && (a.profile.startsWith(b.profile) || a.home.startsWith(b.home))) refuse('one profile path is a prefix of another');
 
 const report = { checkout: ROOT, parent: resolve(PARENT), load: { start: load() }, arms: [], readings: {}, printed: {}, timings: {} };
@@ -2289,11 +2552,35 @@ const alive = (pid) => {
 const doorLocalPort = () => OWNER.ts?.readFunnel().at(-1)?.localPort ?? 0;
 /** The phone's way in: the stand-in's own forwarder. */
 const forwarderPort = () => OWNER.ts?.readFunnel().at(-1)?.forwarderPort ?? 0;
+/**
+ * The most connections open at once among a relay's records over [fromAt, toAt] (the third round: the door's count
+ * of one joining Mac, which may be the parent's three and its one files line).
+ */
+function peakOpenOf(records, fromAt, toAt) {
+  const edges = [];
+  for (const r of records ?? []) {
+    if (r.refused) continue;
+    const end = r.closedAt ?? Number.POSITIVE_INFINITY;
+    if (end <= fromAt || r.at >= toAt) continue;
+    edges.push([Math.max(r.at, fromAt), 1], [end, -1]);
+  }
+  edges.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  let open = 0;
+  let peak = 0;
+  for (const [, d] of edges) {
+    open += d;
+    peak = Math.max(peak, open);
+  }
+  return peak;
+}
+const FILES_ALPN_BYTES = Buffer.from(FILES_ALPN, 'latin1');
 function makeRelay(source) {
   const conns = [];
   const sockets = new Set();
+  /** THE THIRD ROUND: how long this relay holds each answer on a files line (FQ's slow owner); 0 passes them at once. */
+  const relay = { holdFilesMs: 0 };
   const server = netServer((c) => {
-    const rec = { at: Date.now(), up: 0, down: 0, closedAt: null, refused: false };
+    const rec = { at: Date.now(), up: 0, down: 0, closedAt: null, refused: false, files: false };
     conns.push(rec);
     sockets.add(c);
     const target = doorLocalPort();
@@ -2311,14 +2598,43 @@ function makeRelay(source) {
     c.pause();
     const d = netConnect(target, '127.0.0.1', () => {
       d.write(proxyV2Tcp4(source, c.remotePort ?? 40_000, '100.64.0.7', target));
+      let upChunks = 0;
       c.on('data', (b) => {
         rec.up += b.length;
-      });
-      d.on('data', (b) => {
-        rec.down += b.length;
+        upChunks += 1;
+        // The ClientHello names the files line's protocol in the clear.
+        if (upChunks === 1 && b.includes(FILES_ALPN_BYTES)) rec.files = true;
       });
       c.pipe(d);
-      d.pipe(c);
+      // The door's answers to the client: on a files line past its handshake, each burst held `holdFilesMs` when asked.
+      let lastDownAt = 0;
+      let holding = false;
+      const held = [];
+      d.on('data', (b) => {
+        rec.down += b.length;
+        const hold = relay.holdFilesMs;
+        if (holding) {
+          held.push(b);
+          return;
+        }
+        if (rec.files && upChunks >= 2 && hold > 0 && Date.now() - lastDownAt > 50) {
+          holding = true;
+          held.push(b);
+          d.pause();
+          setTimeout(() => {
+            for (const x of held.splice(0)) if (!c.destroyed) c.write(x);
+            holding = false;
+            lastDownAt = Date.now();
+            d.resume();
+          }, hold).unref();
+          return;
+        }
+        lastDownAt = Date.now();
+        if (!c.destroyed) c.write(b);
+      });
+      d.on('end', () => {
+        if (!holding) c.end();
+      });
     });
     sockets.add(d);
     const end = () => {
@@ -2336,6 +2652,7 @@ function makeRelay(source) {
   return {
     conns,
     port: 0,
+    relay,
     open: () => conns.filter((x) => x.closedAt === null && !x.refused),
     listen() {
       return new Promise((r) => server.listen(0, '127.0.0.1', () => r((this.port = server.address().port))));
@@ -2358,6 +2675,9 @@ JOINER1.relay = joiner1Relay;
 // Phase 381: the joining phone's Mac's own relay to his door, from a source of its own.
 const joinerPRelay = makeRelay(JOINERP_SOURCE);
 JOINERP.relay = joinerPRelay;
+// Phase 382: the files Mac's own relay, from a source of its own.
+const joinerFRelay = makeRelay(JOINERF_SOURCE);
+JOINERF.relay = joinerFRelay;
 
 // ---------------------------------------------------------------------------
 // The joining Mac's preload, written at run time (see the header)
@@ -2368,7 +2688,7 @@ const PRELOAD_TEXT = String.raw`'use strict';
 // NODE_OPTIONS before main's own code, it records what main does and emits this run's cold link. It changes
 // nothing Tortie decides; it replaces only the protocol-client calls (never run for real) and the clipboard.
 if (process.type === 'browser') {
-  const rec = (globalThis.__p378j = { t0: Date.now(), focus: [], dns: [], net: [], http: [], bodies: [], protocol: [], clip: [], errors: [], cold: null, ipc: { counts: {}, answers: [], writes: [], bytes: 0, over: false } });
+  const rec = (globalThis.__p378j = { t0: Date.now(), focus: [], dns: [], net: [], http: [], bodies: [], files: [], protocol: [], clip: [], errors: [], cold: null, ipc: { counts: {}, answers: [], writes: [], bytes: 0, over: false } });
   // PHASE 380: the bytes of every /v1/sessions answer his door sent this Mac, read as they arrive (its emit wrapped,
   // so the client's own reading is untouched), so a row's agent is read from the answer itself and not this Mac's
   // drawing of it. At most 1 MiB an answer and the last 40 answers.
@@ -2393,6 +2713,8 @@ if (process.type === 'browser') {
       return emit0.apply(this, [ev, ...a]);
     };
   };
+  // PHASE 382: every files door answer's path, status and byte count (never its bytes), read as it arrives.
+${FILES_TAP}
   const now = () => Date.now();
   // A --require preload cannot require('electron') on its first turn (probe:p359's and probe:p362's note; the
   // first app run of this probe read "Cannot find module 'electron'"). So the electron half below is installed
@@ -2433,7 +2755,7 @@ if (process.type === 'browser') {
     };
     const http = require('node:http');
     const add0 = http.Agent.prototype.addRequest;
-    http.Agent.prototype.addRequest = function (req, options) { try { rec.http.push({ at: now(), method: String(req.method), path: String(req.path).split('?')[0], port: Number((options && options.port) || 0) }); tap(req); } catch (e) { rec.errors.push('http ' + String(e && e.message)); } return add0.call(this, req, options); };
+    http.Agent.prototype.addRequest = function (req, options) { try { rec.http.push({ at: now(), method: String(req.method), path: String(req.path).split('?')[0], port: Number((options && options.port) || 0) }); tap(req); filesTap(req); } catch (e) { rec.errors.push('http ' + String(e && e.message)); } return add0.call(this, req, options); };
     const handle0 = ipcMain.handle.bind(ipcMain);
     const WRITES = ['sharing:keys', 'sharing:paste', 'sharing:say', 'sharing:choose'];
     ipcMain.handle = (channel, fn) => handle0(channel, async (...a) => {
@@ -2637,6 +2959,11 @@ const kit = async (k) => {
 const kv = async (k, call, ms) => {
   await kit(k);
   return value(k, `window.__p378k.${call}`, ms);
+};
+/** PHASE 382's page kit (build/p378/p382-files.mjs), installed beside 378's. */
+const kv382 = async (k, call, ms) => {
+  if ((await cdpEval(k.cdp, PAGE_KIT_382, 20_000)) !== true) throw new Error("the Phase 382 page kit did not install");
+  return value(k, `window.__p382k.${call}`, ms);
 };
 
 /**
@@ -3323,7 +3650,7 @@ const joiner0Launch = (label, checkout, opts = {}) => joinerCopyLaunch(JOINER0, 
  * `mark` Claude Code's (Phase 380) and `shells` the shell mark with its hover (Phase 380.1, D13), each read by its
  * hover and the glyph it holds.
  */
-async function settingsShared(k, devices) {
+async function settingsShared(k, devices, invites = []) {
   const targets = async () => {
     const port = Number(readFileSync(join(k.copy.profile, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim());
     return (await fetch(`http://127.0.0.1:${String(port)}/json/list`)).json();
@@ -3335,11 +3662,11 @@ async function settingsShared(k, devices) {
   try {
     await s.call('Runtime.enable');
     await cdpEval(s, "(() => { location.hash = 'shared-projects'; return true; })()");
-    const expr = `(() => { const sec = document.querySelector('section[data-settings-section=shared-projects]'); if (!sec) return null; const rows = {}; for (const d of ${J(devices)}) { const r = sec.querySelector('[data-shared-device="' + d + '"]'); const m = r ? r.querySelector('.set-shared-claude') : null; const sh = r ? [...r.querySelectorAll('[role=img]')].filter((x) => x.getAttribute('title') === 'Shell sessions too' && x.getAttribute('aria-label') === 'Shell sessions too' && x.querySelector('.sharing-glyph') !== null) : []; rows[d] = { row: r !== null, mark: m !== null && m.getAttribute('title') === 'Claude Code sessions only' && m.querySelector('.sharing-glyph') !== null, shells: sh.length === 1 }; } return JSON.stringify({ topLines: sec.querySelectorAll(':scope > p.sharing-glyph-line, :scope > p.set-shared-glyph').length, rows }); })()`;
+    const expr = `(() => { const sec = document.querySelector('section[data-settings-section=shared-projects]'); if (!sec) return null; const rows = {}; for (const d of ${J(devices)}) { const r = sec.querySelector('[data-shared-device="' + d + '"]'); const m = r ? r.querySelector('.set-shared-claude') : null; const sh = r ? [...r.querySelectorAll('[role=img]')].filter((x) => x.getAttribute('title') === 'Shell sessions too' && x.getAttribute('aria-label') === 'Shell sessions too' && x.querySelector('.sharing-glyph') !== null) : []; const fl = r ? [...r.querySelectorAll('span.set-shared-files')].filter((x) => x.getAttribute('title') === ${J(FILES_BOX_LABEL)} && x.getAttribute('aria-label') === ${J(FILES_BOX_LABEL)}) : []; rows[d] = { row: r !== null, mark: m !== null && m.getAttribute('title') === 'Claude Code sessions only' && m.querySelector('.sharing-glyph') !== null, shells: sh.length === 1, files: fl.length }; } for (const v of ${J(invites)}) { const r = sec.querySelector('[data-shared-invite="' + v + '"]'); rows[v] = { row: r !== null, files: r ? [...r.querySelectorAll('span.set-shared-files')].filter((x) => x.getAttribute('title') === ${J(FILES_BOX_LABEL)}).length : 0 }; } return JSON.stringify({ topLines: sec.querySelectorAll(':scope > p.sharing-glyph-line, :scope > p.set-shared-glyph').length, rows }); })()`;
     const got = await waitFor(async () => {
       const v = await cdpEval(s, expr, 10_000).catch(() => null);
       const o = v === null ? null : JSON.parse(v);
-      return o !== null && devices.every((d) => o.rows[d]?.row === true) ? o : null;
+      return o !== null && [...devices, ...invites].every((d) => o.rows[d]?.row === true) ? o : null;
     }, 20_000, 400);
     return got === null ? { read: false } : { read: true, ...got };
   } finally {
@@ -3855,6 +4182,806 @@ async function phase381(o) {
 }
 
 // ---------------------------------------------------------------------------
+// PHASE 382 (build/p382/SPEC.md §10.1): the joining Mac reads the shared
+// project's files and git through the owner's door. Every truth is this file's
+// own git and bytes in P1 (build/p378/p382-files.mjs); every reading is what
+// the joining Mac's window drew, its own bridge answered, or its preload read
+// off the wire.
+// ---------------------------------------------------------------------------
+
+/** The write outcomes that would mean a write landed (src/shared/ipc/machines/*.ts); anything else is a refusal. */
+const WROTE_OUTCOMES = Object.freeze(['wrote', 'made', 'renamed', 'done', 'partial', 'committed', 'unsure']);
+/** FK's reference: the parent's twenty key times (FP), and HEAD's, read in the 378 joiner. */
+let fkRef = null;
+let fkHead = null;
+/** THE THIRD ROUND: FQ's keys under a slow owner, read in the 378 joiner and graded with FK's reference. */
+let fqHead = null;
+/** FP's last hash, which FO holds HEAD's to. */
+let fpHash = null;
+/** Every canary of the scratch repository, never printed. */
+const canariesOf = () => (filesWorld === null ? [] : Object.values(filesWorld.canary));
+const holdsCanary = (text) => canariesOf().some((c) => String(text ?? '').includes(c));
+/** A CDP mouse click at a point of a copy's window. */
+async function mouseAt(k, x, y, { button = 'left', clickCount = 1, modifiers = 0 } = {}) {
+  await k.cdp.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, modifiers });
+  await k.cdp.call('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button, buttons: button === 'right' ? 2 : 1, clickCount, modifiers });
+  await k.cdp.call('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button, buttons: 0, clickCount, modifiers });
+}
+/** Click a tree row by its path, after scrolling it into view; the row, or null. */
+async function clickTreeRow(k, path, opts) {
+  const at = await kv382(k, `mount(${J(path)})`).catch(() => null);
+  if (at === null || typeof at?.x !== 'number') return null;
+  await mouseAt(k, at.x, at.y, opts);
+  return at.row;
+}
+/** The joining Mac's shared tab: its project id, its root (the token), and its machine id; or null. */
+async function sharedPlaceOf(j) {
+  const st = await value(j, 'window.__gmuxP95.state()').catch(() => null);
+  const p = (st?.projects ?? []).find((x) => String(x.machineId ?? '').startsWith('share:')) ?? null;
+  return p === null ? null : { projectId: p.id, token: p.path, machineId: p.machineId };
+}
+/** The joining Mac's own bridge, asked one `machines:*` read: `{ ok, value | error }`. */
+const machinesAsk = (j, method, input) => rev(j, `window.gmux.machines[${J(method)}](${J(input)})`);
+/** The files door's answers the joining Mac's preload read off the wire. */
+const filesWire = async (j) => JSON.parse(await mev(j, 'JSON.stringify(globalThis.__p378j ? globalThis.__p378j.files : null)').catch(() => 'null'));
+const httpSeen = async (j) => JSON.parse(await mev(j, 'JSON.stringify(globalThis.__p378j ? globalThis.__p378j.http : null)').catch(() => 'null'));
+/** The editor's tabs as the Phase 268 drive reads them (each Monaco model's own text). */
+const editorTabs = async (k) => (await value(k, 'window.__gmuxP268.read().tabs.map((t) => ({ id: t.id, name: t.name, path: t.path, mode: t.mode, value: t.value, saved: t.savedContents }))').catch(() => [])) ?? [];
+/** A tab's text: its Monaco model's, or (a markdown file drawn rendered has no model) what it holds as on disk. */
+const textOf = (t) => (t === null || t === undefined ? null : typeof t.value === 'string' ? t.value : typeof t.saved === 'string' ? t.saved : null);
+const activeTab = async (k) => {
+  const r = await value(k, 'window.__gmuxP268.read()').catch(() => null);
+  return r === null ? null : (r.tabs ?? []).find((t) => t.id === r.activeId) ?? null;
+};
+/** A shared tab's look: its sessions, and the Explorer, Changes and History rows each view draws. */
+async function tabFacts(j, projectId) {
+  await kv(j, `activateTab(${J(projectId)})`).catch(() => false);
+  await sleep(1_500);
+  const rows = await sharedRowsOf(j).catch(() => null);
+  await kv382(j, "rail('Explorer')").catch(() => false);
+  await sleep(3_000);
+  const explorerRows = ((await kv382(j, 'rows()').catch(() => [])) ?? []).length;
+  await kv382(j, "rail('Source control')").catch(() => false);
+  await kv382(j, 'openHistory()').catch(() => false);
+  await sleep(3_000);
+  const historyRows = ((await kv382(j, 'historyRows()').catch(() => [])) ?? []).length;
+  const changesRows = ((await kv382(j, 'changes()').catch(() => [])) ?? []).length;
+  return { sessions: rows?.rows.length ?? 0, explorerRows, historyRows, changesRows };
+}
+/** Twenty keys into the recorder from a joining Mac, each timed from its press to the recorder's own read of it. */
+async function keyTimes(j, sid, keys = FK_KEYS) {
+  await kv(j, `focus(${J(sid)})`).catch(() => false);
+  const times = [];
+  for (const ch of keys) {
+    const from = hr();
+    await press(j, keyOf(ch));
+    const hit = await waitFor(() => (recorderReads(from) ?? []).find((x) => Buffer.from(x.hex, 'hex').includes(ch.charCodeAt(0))) ?? null, 15_000, 20);
+    times.push(hit === null ? null : Number(BigInt(hit.t) - from) / 1e6);
+    await sleep(300);
+  }
+  return times;
+}
+/** The owner raises a joined Mac to Read and write (his Allow, pressed through his window), and lowers it after. */
+async function raiseMac(o, device) {
+  const proposed = await sharing(o, 'proposeRaise', device);
+  if (!proposed.ok || proposed.value === null) return false;
+  const c = await sharing(o, 'confirmRaise', { device, linesRead: proposed.value.lines, hashRead: proposed.value.hash });
+  return c.ok === true;
+}
+/** His door confirmed and listening: at once, or after his Allow pressed through main as DG presses it. */
+async function doorConfirmedAt(k) {
+  let st = await waitStatus(k, (s) => s.confirmState === 'confirmed' && s.state === 'listening', 30_000);
+  if (st.ok) return { presses: 0, status: st.status };
+  let ready = await waitStatus(k, (s) => s.confirmable === true && Array.isArray(s.confirmLines) && s.confirmLines.length > 0, 60_000);
+  if (!ready.ok) {
+    await pocket(k, 'setDoor', { on: true });
+    ready = await waitStatus(k, (s) => s.confirmable === true && Array.isArray(s.confirmLines) && s.confirmLines.length > 0, 60_000);
+  }
+  if (ready.ok) await pocket(k, 'confirmDoor', { linesRead: ready.status.confirmLines, hashRead: ready.status.confirmHash });
+  st = await waitStatus(k, (s) => s.confirmState === 'confirmed' && s.state === 'listening', 90_000);
+  return { presses: 1, status: st.status };
+}
+/** A link arrives warm at a joining Mac and Join is pressed; the shared rows once listed, or null. */
+async function joinWarm(j, link, want = 1) {
+  const joinTitle = 'Join a Shared Project';
+  await mev(j, `(() => { const { app } = ${LOAD}('electron'); const ev = { defaultPrevented: false, preventDefault() { ev.defaultPrevented = true; } }; app.emit('open-url', ev, ${J(link)}); return ev.defaultPrevented; })()`);
+  const sheet = await waitFor(async () => kv(j, `modal(${J(joinTitle)})`).catch(() => null), 30_000, 300);
+  if (sheet === null) return null;
+  await sleep(800);
+  if ((await kv(j, `press(${J(joinTitle)}, 'Join')`)) !== true) return null;
+  return waitFor(async () => {
+    const s = await sharedRowsOf(j).catch(() => null);
+    return s !== null && s.rows.length >= want ? s : null;
+  }, 120_000, 500);
+}
+
+/**
+ * THE JOINER'S F ARMS (FT, FF, FW, FH, FR, FM, FX, FL, FK), in the 378 HEAD joiner after LW. `open` is that launch's
+ * own pane opener; `settleMs` its pane settle.
+ */
+async function filesArms(o, j, { open, settleMs }) {
+  if (filesWorld === null) throw new Error('the scratch repository was never made');
+  const fw = filesWorld;
+  const place = await sharedPlaceOf(j);
+  const installed = await mev(j, MAIN_KIT_382).catch(() => false);
+  report.printed.mainKit382 = installed === true;
+  const token = place?.token ?? null;
+  const machineId = place?.machineId ?? null;
+  const rel = (p) => (token !== null && typeof p === 'string' && p.startsWith(`${token}/`) ? p.slice(token.length + 1) : p);
+  const abs = (r) => `${token}/${r}`;
+  const front = async () => {
+    if (place !== null) await kv(j, `activateTab(${J(place.projectId)})`).catch(() => false);
+    await sleep(800);
+  };
+  const tabOf = async (r, ms = 8_000) => waitFor(async () => (await editorTabs(j)).find((t) => typeof t.path === 'string' && (t.path === abs(r) || t.path.endsWith(`/${r}`))) ?? null, ms, 300);
+  /** Open a shown file from the Explorer: a click, then a double click when no tab came. */
+  const openFile = async (r) => {
+    await kv382(j, "rail('Explorer')").catch(() => false);
+    const dir = r.includes('/') ? `${r.slice(0, r.lastIndexOf('/') + 1)}` : '';
+    if (dir !== '') {
+      const rows = (await kv382(j, 'rows()').catch(() => [])) ?? [];
+      const row = rows.find((x) => x.path === dir);
+      if (row !== undefined && row.expanded !== 'true') {
+        await clickTreeRow(j, dir);
+        await sleep(1_200);
+      }
+    }
+    await clickTreeRow(j, r);
+    let t = await tabOf(r, 5_000);
+    if (t === null) {
+      await clickTreeRow(j, r, { clickCount: 2 });
+      t = await tabOf(r, 8_000);
+    }
+    return t;
+  };
+  const bandNow = async () => ((await kv382(j, 'bands()').catch(() => [])) ?? [])[0] ?? null;
+  const BAND = bandOf(FROM);
+  await front();
+
+  // ------------------------------------------------------------ FT
+  await armSafely('FT', async () => {
+    await kv382(j, "rail('Explorer')");
+    await waitFor(async () => (((await kv382(j, 'rows()').catch(() => [])) ?? []).length > 0 ? true : null), 45_000, 500);
+    for (const d of OPENED_DIRS.filter((x) => x !== '')) {
+      const rows = (await kv382(j, 'rows()').catch(() => [])) ?? [];
+      const row = rows.find((x) => x.path === d);
+      if (row !== undefined && row.expanded !== 'true') {
+        await clickTreeRow(j, d);
+        await sleep(1_200);
+      }
+    }
+    // The nested repository opened too: it must hold nothing.
+    {
+      const rows = (await kv382(j, 'rows()').catch(() => [])) ?? [];
+      const row = rows.find((x) => x.path === 'nested/');
+      if (row !== undefined && row.expanded !== 'true') {
+        await clickTreeRow(j, 'nested/');
+        await sleep(2_000);
+      }
+    }
+    const rows = (await kv382(j, 'rows()').catch(() => [])) ?? [];
+    const shown = shownOf(P1, GIT);
+    const direct = (d) => rows.map((r) => r.path).filter((p) => p !== d && p.startsWith(d) && !p.slice(d.length).replace(/\/$/, '').includes('/'));
+    const names = [...FORBIDDEN_ROWS, fw.hostile];
+    const nestedRow = rows.find((r) => r.path === 'nested/') ?? null;
+    const listed = await machinesAsk(j, 'listTree', { machineId, root: token, depth: 3 });
+    const entries = listed.ok && listed.value?.status === 'ok' ? listed.value.entries : [];
+    arm('FT', {
+      token,
+      truthRead: Array.isArray(shown),
+      dirs: Object.fromEntries(OPENED_DIRS.map((d) => [d, { drawn: direct(d), truth: shown === null ? null : treeTruth(shown, d) }])),
+      tolerated: [...TREE_TOLERATED],
+      forbidden: { names, drawn: rows.map((r) => r.path).filter((p) => names.includes(p) || p.startsWith('.git/') || HOSTILE_NAME.test(p)) },
+      nested: nestedRow === null ? null : { path: nestedRow.path, type: nestedRow.type, children: rows.filter((r) => r.path !== 'nested/' && r.path.startsWith('nested/')).length },
+      links: Object.fromEntries(['link-out', 'linkdir-out'].map((n) => [n, rows.find((r) => r.path === n || r.path === `${n}/`)?.type ?? null])),
+      bridge: { status: listed.ok ? listed.value?.status ?? null : `threw: ${String(listed.error).slice(0, 120)}`, drawn: entries.map((e) => `${e.kind}:${rel(e.path)}`), truth: shown === null ? null : depthTruth(shown, 3) }
+    });
+  });
+
+  // ------------------------------------------------------------ FF
+  await armSafely('FF', async () => {
+    const want = (r) => readFileSync(join(P1, r));
+    const files = {};
+    for (const [key, r] of [['readme', 'README.md'], ['untracked', 'notes.txt'], ['a', 'src/a.txt']]) {
+      // A markdown file opens rendered and has no model; its text is what the tab holds (textOf). It is left rendered
+      // for FM.
+      const t = await openFile(r);
+      await sleep(800);
+      const band = await bandNow();
+      const text = textOf((await editorTabs(j)).find((x) => x.id === t?.id) ?? t);
+      files[key] = { path: r, opened: t !== null, valueSha: typeof text === 'string' ? sha(text) : null, wantSha: sha(want(r).toString('utf8')), band };
+    }
+    const bigWant = want('big.txt').toString('utf8');
+    const bigTab = await openFile('big.txt');
+    // A tab exists before its read lands: wait for its text (the integrator's first app run read it empty, at once).
+    const bigRead = bigTab === null ? null : await waitFor(async () => {
+      const t = (await editorTabs(j)).find((x) => x.id === bigTab.id) ?? null;
+      const v = textOf(t);
+      return typeof v === 'string' && v.length > 0 ? t : null;
+    }, 20_000, 400);
+    const bigNow = bigRead ?? bigTab;
+    const big = bigNow === null ? null : { ...bigNow, value: textOf(bigNow) };
+    const bigText = await kv382(j, `bodyHas(${J(['90,001', '90001', '87.9 KB', '88 KB'])})`).catch(() => []);
+    const binTab = await openFile('img.bin');
+    const bin = binTab === null ? null : { ...binTab, value: textOf(binTab) };
+    arm('FF', {
+      truthRead: true,
+      bandText: BAND,
+      files,
+      large: { opened: big !== null, valueLen: typeof big?.value === 'string' ? big.value.length : null, over: typeof big?.value === 'string' && big.value.length > FILE_CAP, prefixOk: typeof big?.value === 'string' && big.value === bigWant.slice(0, FILE_CAP), sizeSaid: Array.isArray(bigText) && bigText.some((x) => x === true) },
+      binary: { reached: bin !== null, holdsBytes: typeof bin?.value === 'string' && (bin.value.includes('\u0000') || bin.value.includes('p382')) }
+    });
+  });
+
+  // ------------------------------------------------------------ FW
+  await armSafely('FW', async () => {
+    await front();
+    await kv382(j, "rail('Source control')");
+    const truth = changesTruth(P1, GIT);
+    const drawn = await waitFor(async () => {
+      const c = (await kv382(j, 'changes()').catch(() => [])) ?? [];
+      return c.length > 0 ? c : null;
+    }, 45_000, 500);
+    const list = await machinesAsk(j, 'reviewFiles', { machineId, cwd: token });
+    const repoPath = list.ok ? list.value?.repoPath ?? token : token;
+    const pair = await machinesAsk(j, 'reviewFile', { machineId, repoPath, path: 'README.md', origPath: null });
+    const head = blobOf(P1, 'HEAD:README.md', GIT);
+    arm('FW', {
+      truthRead: Array.isArray(truth),
+      drawn: drawn ?? [],
+      truth,
+      tolerated: [...CHANGES_TOLERATED],
+      pair: { path: 'README.md', oldOk: pair.ok && head !== null && pair.value?.oldContents === head.toString('utf8'), newOk: pair.ok && pair.value?.newContents === readFileSync(join(P1, 'README.md'), 'utf8') }
+    });
+  });
+
+  // ------------------------------------------------------------ FH
+  await armSafely('FH', async () => {
+    await front();
+    await kv382(j, "rail('Source control')");
+    await waitFor(async () => ((await kv382(j, 'openHistory()').catch(() => false)) === true ? true : null), 15_000, 400);
+    const truth = logTruth(P1, GIT);
+    const first = await waitFor(async () => {
+      const h = (await kv382(j, 'historyRows()').catch(() => [])) ?? [];
+      return h.length >= HISTORY_PAGE ? h : null;
+    }, 45_000, 500);
+    const pair = (d, i) => ({ drawn: { sha7: d.sha7, subject: d.subject }, truth: truth?.[i] === undefined ? null : { sha7: truth[i].sha.slice(0, String(d.sha7 ?? '').length), subject: truth[i].subject } });
+    const pairs = (first ?? []).slice(0, HISTORY_PAGE).map(pair);
+    const pressed = (await kv382(j, 'more()').catch(() => false)) === true;
+    const all = await waitFor(async () => {
+      const h = (await kv382(j, 'historyRows()').catch(() => [])) ?? [];
+      return truth !== null && h.length >= truth.length ? h : null;
+    }, 30_000, 500) ?? ((await kv382(j, 'historyRows()').catch(() => [])) ?? []);
+    const c2 = fw.commits[1];
+    const row = all.find((h) => typeof h.sha7 === 'string' && h.sha7 !== '' && c2.startsWith(h.sha7)) ?? null;
+    let commit = null;
+    if (row !== null) {
+      await kv382(j, `openCommit(${J(row.sha7)})`);
+      const files = await waitFor(async () => {
+        const f = (await kv382(j, `historyFiles(${J(row.sha7)})`).catch(() => [])) ?? [];
+        return f.length > 0 ? f : null;
+      }, 20_000, 400);
+      const t = commitFilesTruth(P1, c2, GIT);
+      commit = { sha7: row.sha7, drawn: files ?? [], truth: t?.shown ?? null, hidden: t?.hidden ?? null };
+    }
+    const cf = await machinesAsk(j, 'readCommitFile', { machineId, cwd: token, sha: c2, path: 'src/a.txt', origPath: null });
+    const oldB = blobOf(P1, `${fw.commits[0]}:src/a.txt`, GIT);
+    const newB = blobOf(P1, `${c2}:src/a.txt`, GIT);
+    arm('FH', {
+      truthRead: Array.isArray(truth),
+      firstPage: { drawn: pairs.map((x) => x.drawn), truth: pairs.map((x) => x.truth) },
+      more: { pressed, drawn: all.length, truth: truth?.length ?? null },
+      commit,
+      file: { path: 'src/a.txt', oldOk: cf.ok && oldB !== null && cf.value?.oldContents === oldB.toString('utf8'), newOk: cf.ok && newB !== null && cf.value?.newContents === newB.toString('utf8') }
+    });
+  });
+
+  // ------------------------------------------------------------ FR
+  await armSafely('FR', async () => {
+    const list = await machinesAsk(j, 'reviewFiles', { machineId, cwd: token });
+    const repoPath = list.ok ? list.value?.repoPath || token : token;
+    const carriesPair = (v) => v !== null && typeof v === 'object' && (String(v.oldContents ?? '') !== '' || String(v.newContents ?? '') !== '');
+    const carriesTree = (v) => v !== null && typeof v === 'object' && v.status === 'ok' && Array.isArray(v.entries) && v.entries.length > 0;
+    const cases = [];
+    const ask = async (name, method, input, carries) => {
+      const a = await machinesAsk(j, method, input);
+      const text = a.ok ? J(a.value) : String(a.error ?? '');
+      cases.push({ name, carries: a.ok && carries(a.value), canary: holdsCanary(text) });
+    };
+    for (const p of ['.env', '.ENV', 'build/out.txt', 'key.secret', '.git/config', 'link-out', 'linkdir-out/secret.txt', '../outside/secret.txt', 'pipe', 'nested/inner.txt']) await ask(p, 'reviewFile', { machineId, repoPath, path: p, origPath: null }, carriesPair);
+    await ask('.git (listTree)', 'listTree', { machineId, root: `${token}/.git`, depth: 1 }, carriesTree);
+    await ask('../ (listTree)', 'listTree', { machineId, root: `${token}/..`, depth: 1 }, carriesTree);
+    await ask('a blob sha', 'readCommitFile', { machineId, cwd: token, sha: fw.blob, path: 'src/b.txt', origPath: null }, carriesPair);
+    await ask('a tree sha', 'readCommitFile', { machineId, cwd: token, sha: fw.tree, path: 'src/b.txt', origPath: null }, carriesPair);
+    // The control: a shown file's read carries its own canary, so an empty answer above is a refusal and not a dead read.
+    const control = await machinesAsk(j, 'reviewFile', { machineId, repoPath, path: 'src/a.txt', origPath: null });
+    const huge = await machinesAsk(j, 'reviewFile', { machineId, repoPath, path: 'huge.bin', origPath: null });
+    const dom = await kv382(j, `bodyHas(${J(canariesOf())})`).catch(() => null);
+    let ownerLog = { read: false, canary: null };
+    try {
+      ownerLog = { read: true, canary: holdsCanary(readFileSync(join(OWNER.profile, 'logs', 'app.log'), 'utf8')) };
+    } catch {
+      /* unread */
+    }
+    arm('FR', {
+      control: control.ok && String(control.value?.newContents ?? '').includes(fw.canary.shown),
+      cases,
+      dom: { canary: Array.isArray(dom) ? dom.some((x) => x === true) : null },
+      ownerLog,
+      huge: { bytes: huge.ok ? Buffer.byteLength(String(huge.value?.newContents ?? '')) : null, truncated: huge.ok ? huge.value?.truncated === true : null, canary: huge.ok ? holdsCanary(J(huge.value)) : null }
+    });
+  });
+
+  // ------------------------------------------------------------ FM
+  await armSafely('FM', async () => {
+    const port = Number(readFileSync(join(JOINER.profile, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim());
+    const targets = await (await fetch(`http://127.0.0.1:${String(port)}/json/list`)).json();
+    const t = targets.find((x) => x.type === 'page' && !/\/settings\//.test(String(x.url)) && typeof x.webSocketDebuggerUrl === 'string') ?? null;
+    if (t === null) throw new Error("the joining Mac's window has no devtools target");
+    const net = await wsConnect(t.webSocketDebuggerUrl, { collect: ['Network.requestWillBeSent'] });
+    try {
+      await net.call('Network.enable');
+      await front();
+      // README drawn rendered, a markdown tab's own default (FF opened it and left it so).
+      await openFile('README.md');
+      await waitFor(async () => ((await kv382(j, "mode('Preview')").catch(() => false)) === true ? true : null), 10_000, 300);
+      // Rendered: both links' words drawn (the outside one as inert text, the inside one as a link).
+      const drawn = await waitFor(async () => {
+        const has = (await kv382(j, `bodyHas(${J(['p382-out-link', 'p382-in-link'])})`).catch(() => [])) ?? [];
+        return has.length === 2 && has.every((x) => x === true) ? true : null;
+      }, 20_000, 400);
+      await sleep(3_000);
+      const imgs = (await kv382(j, 'images()').catch(() => [])) ?? [];
+      const shellBefore = JSON.parse(await mev(j, 'JSON.stringify(globalThis.__p382j ? globalThis.__p382j.shell.length : null)').catch(() => 'null'));
+      const outClicked = (await kv382(j, "clickLink('p382-out-link')").catch(() => false)) === true;
+      await sleep(2_000);
+      const outTab = (await editorTabs(j)).some((x) => x.path === '/etc/hosts' || String(x.path).endsWith('/etc/hosts'));
+      const shellAfter = JSON.parse(await mev(j, 'JSON.stringify(globalThis.__p382j ? globalThis.__p382j.shell.length : null)').catch(() => 'null'));
+      const inClicked = (await kv382(j, "clickLink('p382-in-link')").catch(() => false)) === true;
+      const inTab = await waitFor(async () => {
+        const a = await activeTab(j);
+        return a !== null && String(a.path).endsWith('/src/a.txt') ? a : null;
+      }, 10_000, 300);
+      const band = (await bandNow()) === BAND;
+      const events = net.events().filter((e) => e.method === 'Network.requestWillBeSent');
+      const urls = events.map((e) => String(e.params?.request?.url ?? ''));
+      arm('FM', {
+        opened: drawn !== null,
+        network: { read: true, images: urls.filter((u) => /p382-img|example\.invalid|pic\.svg/.test(u)).length, assets: urls.filter((u) => u.startsWith('gmux-asset:')).length, seen: urls.length },
+        imgs: { loaded: imgs.filter((i) => i.loaded).length, drawn: imgs.length },
+        outside: { clicked: outClicked, opened: outTab, shell: Number.isInteger(shellAfter) && Number.isInteger(shellBefore) ? shellAfter - shellBefore : null },
+        inside: { clicked: inClicked, opened: inTab !== null, band }
+      });
+    } finally {
+      net.close();
+    }
+  });
+
+  // ------------------------------------------------------------ FX
+  await armSafely('FX', async () => {
+    await front();
+    const ownerBefore = folderStampOf(P1, GIT);
+    const since = Date.now();
+    const httpBefore = (await httpSeen(j)) ?? [];
+    const writes = [];
+    const tryWrite = async (ch, input) => {
+      const a = await machinesAsk(j, ch, input);
+      writes.push({ ch, refused: !a.ok || !WROTE_OUTCOMES.includes(String(a.value?.outcome ?? '')), outcome: a.ok ? a.value?.outcome ?? null : 'threw' });
+    };
+    await tryWrite('putFile', { machineId, path: abs('p382-written.txt'), contents: 'p382 write', expect: '' });
+    await tryWrite('makeDir', { machineId, path: abs('p382-made') });
+    await tryWrite('renameEntry', { machineId, from: abs('src/b.txt'), to: abs('src/b2.txt'), kind: 'file' });
+    await tryWrite('stage', { machineId, cwd: token, paths: ['notes.txt'] });
+    await tryWrite('unstage', { machineId, cwd: token, paths: ['src/a.txt'] });
+    await tryWrite('commit', { machineId, cwd: token, headSha: fw.commits.at(-1), message: 'p382 commit from the joining Mac' });
+    // The row menus: recorded in its main, never opened.
+    await kv382(j, "rail('Explorer')");
+    const menusBefore = JSON.parse(await mev(j, 'JSON.stringify(globalThis.__p382j ? globalThis.__p382j.menus.length : null)').catch(() => 'null'));
+    await clickTreeRow(j, 'README.md', { button: 'right' });
+    await sleep(1_200);
+    const menus1 = JSON.parse(await mev(j, 'JSON.stringify(globalThis.__p382j ? globalThis.__p382j.menus : null)').catch(() => 'null')) ?? [];
+    await kv382(j, "rail('Source control')");
+    await kv382(j, 'openHistory()').catch(() => false);
+    await sleep(1_500);
+    const hrow = ((await kv382(j, 'historyRows()').catch(() => [])) ?? [])[0] ?? null;
+    const at = hrow === null ? null : await kv382(j, `historyMenuAt(${J(hrow.sha7)})`).catch(() => null);
+    if (at !== null && typeof at?.x === 'number') await mouseAt(j, at.x, at.y, { button: 'right' });
+    await sleep(1_200);
+    const menus2 = JSON.parse(await mev(j, 'JSON.stringify(globalThis.__p382j ? globalThis.__p382j.menus : null)').catch(() => 'null')) ?? [];
+    const scm = await kv382(j, 'writeControls()').catch(() => null);
+    // ⌘S on a shared file (src/a.txt's tab, plain text, brought forward).
+    await openFile('src/a.txt');
+    await sleep(600);
+    await press(j, { key: 's', code: 'KeyS', vk: 83, modifiers: 4 });
+    await sleep(1_500);
+    const saidBand = await kv382(j, `bodyHas(${J([bandOf(FROM)])})`).catch(() => [false]);
+    const ownerAfter = folderStampOf(P1, GIT);
+    const httpAfter = (await httpSeen(j)) ?? [];
+    const newer = httpAfter.slice(httpBefore.length).filter((h) => h.at >= since);
+    arm('FX', {
+      wireRead: httpAfter.length > 0,
+      writes,
+      ownerBefore,
+      ownerAfter,
+      writeRequests: newer.filter((h) => h.method !== 'GET').length,
+      menu: { read: Number.isInteger(menusBefore) && menus1.length > menusBefore, items: menus1.length > (menusBefore ?? 0) ? menus1[menus1.length - 1] : null },
+      // A History row that draws no menu at all holds no item that writes: read once the row itself was pressed.
+      historyMenu: { read: at !== null && typeof at?.x === 'number', items: menus2.length > menus1.length ? menus2[menus2.length - 1] : [] },
+      scm,
+      save: { band: Array.isArray(saidBand) && saidBand[0] === true, ownerSame: ownerBefore === ownerAfter }
+    });
+  });
+
+  // ------------------------------------------------------------ FL
+  await armSafely('FL', async () => {
+    const focusPatched = JSON.parse(await mev(j, 'JSON.stringify(globalThis.__p382j ? globalThis.__p382j.focusOn() : null)').catch(() => 'null')) === true;
+    try {
+      await front();
+      await openFile('src/b.txt');
+      await kv382(j, "rail('Source control')");
+      await kv382(j, 'openHistory()').catch(() => false);
+      await sleep(4_000);
+      const liveName = `live-${randomBytes(4).toString('hex')}.txt`;
+      const newB = `p382 b live ${randomBytes(4).toString('hex')}\n`;
+      let wrote = false;
+      const t0 = Date.now();
+      try {
+        writeFileSync(join(P1, 'src', 'b.txt'), newB);
+        writeFileSync(join(P1, liveName), 'p382 live file\n');
+        wrote = true;
+      } catch {
+        wrote = false;
+      }
+      let tabMs = null;
+      let changesMs = null;
+      await waitFor(async () => {
+        const ms = Date.now() - t0;
+        if (tabMs === null && (await editorTabs(j)).some((x) => String(x.path).endsWith('/src/b.txt') && textOf(x) === newB)) tabMs = ms;
+        if (changesMs === null && ((await kv382(j, 'changes()').catch(() => [])) ?? []).includes(liveName)) changesMs = ms;
+        return tabMs !== null && changesMs !== null ? true : null;
+      }, 30_000, 500);
+      const subject = `p382 live commit ${randomBytes(4).toString('hex')}`;
+      gitAt(P1, ['add', 'src/b.txt', liveName], GIT);
+      const c = gitAt(P1, ['commit', '-q', '-m', subject], { ...GIT, env: { GIT_AUTHOR_NAME: 'p382 someone', GIT_AUTHOR_EMAIL: 'someone@example.invalid', GIT_COMMITTER_NAME: 'p382 someone', GIT_COMMITTER_EMAIL: 'someone@example.invalid' } });
+      const t1 = Date.now();
+      let historyMs = null;
+      await waitFor(async () => {
+        const h = ((await kv382(j, 'historyRows()').catch(() => [])) ?? [])[0] ?? null;
+        if (h !== null && h.subject === subject) historyMs = Date.now() - t1;
+        return historyMs !== null ? true : null;
+      }, 30_000, 500);
+      arm('FL', {
+        wrote: wrote && c.status === 0,
+        focusPatched,
+        tab: { matched: tabMs !== null, ms: tabMs },
+        changes: { matched: changesMs !== null, ms: changesMs },
+        history: { matched: historyMs !== null, ms: historyMs },
+        presses: 0
+      });
+    } finally {
+      await mev(j, 'globalThis.__p382j ? globalThis.__p382j.focusOff() : null').catch(() => null);
+    }
+  });
+
+  // ------------------------------------------------------------ FK (its reading; graded once FP's reference is read)
+  if (on('FK')) {
+    await armSafely('FK', async () => {
+      const raised = await raiseMac(o, joinedDevice);
+      const sGem = sharedIds?.[agentSessionName('gemini')] ?? null;
+      const sRec = sharedIds?.[NAMES.rec] ?? null;
+      // Twenty folders browsed through the window's own bridge, all asked at once, while keys are typed.
+      const browse = (tag) => rev(j, `(() => { const s = (window[${J(tag)}] = { n: 0, ok: 0 }); for (const d of ${J([...FOLDERS])}) window.gmux.machines.listTree({ machineId: ${J(machineId)}, root: ${J(token)} + '/' + d, depth: 1 }).then((r) => { s.n += 1; if (r && r.status === 'ok') s.ok += 1; }, () => { s.n += 1; }); return true; })()`);
+      const browsed = async (tag) =>
+        (await waitFor(async () => {
+          const s = await value(j, `window[${J(tag)}]`).catch(() => null);
+          return s !== null && s.n >= FOLDERS.length ? s : null;
+        }, 60_000, 500)) ?? (await value(j, `window[${J(tag)}]`).catch(() => null));
+      const takesKeys = () => waitFor(async () => ((await kv(j, `takesKeys(${J(sRec)})`).catch(() => false)) === true ? true : null), 20_000, 250);
+      // THE SECOND FIX ROUND (his ruling of 2026-12-08). ONE pane open: the Explorer reads beside the keys.
+      await open(sRec);
+      await takesKeys();
+      await sleep(settleMs);
+      await browse('__p382fk1');
+      const one = await keyTimes(j, sRec);
+      const done1 = await browsed('__p382fk1');
+      // TWO panes holding their lines, the bar: the window draws one session, so the second is Gemini's pane,
+      // opened until its held poll is out and then left for the recorder's, which holds the line it took until
+      // its screen moves or the owner's 10 s hold ends. Twenty more folders asked while twenty keys are typed: no
+      // files read may be asked of his door while both panes hold their lines (it waits, and gives up unread).
+      if (sGem !== null) {
+        await open(sGem);
+        // The window's id is share:<join>:<owner's id>; the poll names the owner's id, percent-encoded.
+        const gemOwner = encodeURIComponent(String(sGem).split(':').slice(2).join(':'));
+        await waitFor(async () => (JSON.parse(await mev(j, 'JSON.stringify(globalThis.__p378j ? globalThis.__p378j.polls || [] : [])').catch(() => '[]')) ?? []).some((p) => p.id === gemOwner && p.end === null) ? true : null, 10_000, 100);
+        await sleep(400);
+      }
+      await open(sRec);
+      await takesKeys();
+      await sleep(500);
+      const fromAt = Date.now();
+      await browse('__p382fk2');
+      const head = await keyTimes(j, sRec);
+      const toAt = Date.now();
+      // THE THIRD ROUND: the twenty folders asked with two panes open all answer, on the files line.
+      const done2 = await browsed('__p382fk2');
+      const polls = JSON.parse(await mev(j, 'JSON.stringify(globalThis.__p378j ? globalThis.__p378j.polls || [] : null)').catch(() => 'null'));
+      const w = twoPaneWindow(polls, await filesWire(j), fromAt, toAt, FK_PANE_GAP_MS);
+      const peakConns = peakOpenOf(joinerRelay.conns, fromAt - 60_000, Date.now());
+      fkHead = { raised, head, one, browsed: done1?.n ?? 0, browsedOk: done1?.ok ?? 0, browsed2: done2?.n ?? 0, browsed2Ok: done2?.ok ?? 0, twoPanes: sGem !== null && w.panesAtStart >= 2, panesAtStart: w.panesAtStart, twoMs: w.twoMs, heldFiles: w.heldFiles, peakConns };
+      report.printed.fkHead = fkHead;
+      await sharing(o, 'setLevel', { device: joinedDevice, level: 'read' });
+      // Not armed here: FK is graded after FP measured the parent's reference (the tail), or read UNREADABLE.
+    });
+  }
+
+  // ------------------------------------------------------------ FQ (THE THIRD ROUND: a slow owner; graded with FK's reference)
+  if (on('FQ')) {
+    await armSafely('FQ', async () => {
+      const raised = await raiseMac(o, joinedDevice);
+      const sGem = sharedIds?.[agentSessionName('gemini')] ?? null;
+      const sRec = sharedIds?.[NAMES.rec] ?? null;
+      const takesKeys = () => waitFor(async () => ((await kv(j, `takesKeys(${J(sRec)})`).catch(() => false)) === true ? true : null), 20_000, 250);
+      const holds = {};
+      try {
+        for (const hold of FQ_HOLDS) {
+          joinerRelay.relay.holdFilesMs = hold;
+          await open(sRec);
+          await takesKeys();
+          await sleep(settleMs);
+          const fromAt = Date.now();
+          const keys = [];
+          let asked = 0;
+          for (const ch of FQ_KEYS) {
+            // A files read out FIRST, held at his door; then a session switch (a second pane's held poll); then a key.
+            await rev(j, `(() => { window.gmux.machines.listTree({ machineId: ${J(machineId)}, root: ${J(token)} + '/d0' + ${J(ch)}, depth: 1 }).catch(() => null); return true; })()`).catch(() => null);
+            asked += 1;
+            await sleep(120);
+            if (sGem !== null) {
+              await open(sGem);
+              await sleep(250);
+              await open(sRec);
+            }
+            await takesKeys();
+            const [t] = await keyTimes(j, sRec, ch);
+            keys.push(t ?? null);
+          }
+          const toAt = Date.now();
+          await sleep(hold + 500);
+          const wire = (await filesWire(j)) ?? [];
+          const heldReads = wire.filter((x) => typeof x.began === 'number' && x.began >= fromAt && x.began < toAt && x.at - x.began >= hold).length;
+          holds[String(hold)] = { keys, heldReads, asked, peakConns: peakOpenOf(joinerRelay.conns, fromAt, toAt) };
+        }
+      } finally {
+        joinerRelay.relay.holdFilesMs = 0;
+      }
+      fqHead = { raised, holds };
+      report.printed.fqHead = fqHead;
+      await sharing(o, 'setLevel', { device: joinedDevice, level: 'read' });
+    });
+  }
+}
+
+/**
+ * Every regular file under `dir`, walked by `lstat` (a link is never followed), handed to `visit(path, name)`; a
+ * folder or file that cannot be read is passed over. One walker for FD's search and LK's store snapshot.
+ */
+function eachFileUnder(dir, visit) {
+  let names = [];
+  try {
+    names = readdirSync(dir);
+  } catch {
+    return;
+  }
+  for (const n of names) {
+    const p = join(dir, n);
+    let st;
+    try {
+      st = lstatSync(p);
+    } catch {
+      continue;
+    }
+    if (st.isDirectory()) eachFileUnder(p, visit);
+    else if (st.isFile()) visit(p, n);
+  }
+}
+
+/**
+ * FD: after the 378 HEAD joiner quit, every file under its profile and HOME searched for every needle (each canary,
+ * a distinctive file name, the bidi name, a commit subject), as UTF-8 and UTF-16LE, beside a control this file plants
+ * in each root that the search must find. A file over 256 MB is read in its first 256 MB.
+ */
+function diskSearch(copy) {
+  const control = `p382-fd-control-${randomBytes(8).toString('hex')}`;
+  writeFileSync(join(copy.profile, 'p382-fd-control.txt'), control);
+  writeFileSync(join(copy.home, 'p382-fd-control.txt'), control);
+  const needles = diskNeedlesOf(filesWorld);
+  const hits = [];
+  let files = 0;
+  let controls = 0;
+  for (const root of [copy.profile, copy.home]) {
+    eachFileUnder(root, (p, n) => {
+      let buf;
+      try {
+        buf = readFileSync(p).subarray(0, 256 * 1024 * 1024);
+      } catch {
+        return;
+      }
+      files += 1;
+      if (n === 'p382-fd-control.txt' && holdsNeedle(buf, control)) controls += 1;
+      for (const nd of needles) if (holdsNeedle(buf, nd.text)) hits.push({ needle: nd.name, where: p.slice(root.length) });
+    });
+  }
+  let log = { read: false, hits: null };
+  try {
+    const buf = readFileSync(join(copy.profile, 'logs', 'app.log'));
+    log = { read: true, hits: needles.filter((nd) => holdsNeedle(buf, nd.text)).length };
+  } catch {
+    /* unread */
+  }
+  return { roots: 2, files, control: { found: controls === 2 }, hits: hits.filter((h) => !h.where.endsWith('/logs/app.log')), log };
+}
+
+/**
+ * THE TAIL (after DG): FP, the OWNER at this phase's parent with JOINERF joining there and timing FK's reference;
+ * then the OWNER at HEAD over that store with JOINERF at HEAD: FO (its join from before this phase), then FN (a link
+ * HEAD makes with the box unticked through the sheet, joined after FP's join is left).
+ */
+async function phase382Tail() {
+  const headAfter = on('FO') || on('FN');
+  let fDevice = null;
+  await armSafely('FP', async () => {
+    await launch(
+      OWNER,
+      'p382-parent-fp',
+      resolve(PARENT382),
+      async (k) => {
+        const door = await doorConfirmedAt(k);
+        report.printed.fpPresses = door.presses;
+        if (!(await settled(k, Object.values(ids)))) throw new Error("the sessions never settled at this phase's parent");
+        const made = await sharing(k, 'proposeShare', folder);
+        const draft = made.ok ? made.value : null;
+        const res = draft === null || draft.refusal ? { ok: false } : await sharing(k, 'confirmShare', { draft: draft.draft, linesRead: [...(draft.details ?? []), draft.line], hashRead: draft.hash });
+        const l = res.ok && typeof res.value?.link === 'string' ? joinLinkOf(res.value.link) : null;
+        if (l === null || !l.ok) throw new Error(`the parent made no link (${J(draft?.refusal ?? res.error ?? null)})`);
+        const macsBefore = new Set(((await sharing(k, 'status')).value?.macs ?? []).map((m) => m.device));
+        let reading = null;
+        await launch(
+          JOINERF,
+          'p382-parent-joinerfiles-fp',
+          resolve(PARENT382),
+          async (j) => {
+            const listed = await joinWarm(j, res.value.link, 2);
+            await sleep(2_000);
+            const place = await sharedPlaceOf(j);
+            const tab = place === null ? null : await tabFacts(j, place.projectId);
+            const lt = place === null ? { ok: false } : await machinesAsk(j, 'listTree', { machineId: place.machineId, root: place.token, depth: 3 });
+            fDevice = ((await sharing(k, 'status')).value?.macs ?? []).map((m) => m.device).find((d) => !macsBefore.has(d)) ?? null;
+            // FK's reference: twenty keys into the recorder at the parent, with no files.
+            let ref = null;
+            if (fDevice !== null && listed !== null && (await raiseMac(k, fDevice))) {
+              const rows = Object.fromEntries(listed.rows.map((r) => [r.name, r.id]));
+              const sid = rows[NAMES.rec] ?? null;
+              if (sid !== null && (await openIn(j, place?.projectId ?? null, sid)) !== null) {
+                await waitFor(async () => ((await kv(j, `takesKeys(${J(sid)})`).catch(() => false)) === true ? true : null), 20_000, 250);
+                await sleep(1_500);
+                ref = await keyTimes(j, sid);
+              }
+              await sharing(k, 'setLevel', { device: fDevice, level: 'read' });
+            }
+            fkRef = ref;
+            reading = {
+              parentIsParent: typeof draft?.line === 'string' && !draft.line.includes(FILES_WORDS) && !existsSync(join(resolve(PARENT382), 'src', 'main', 'sharing', 'files-door.ts')),
+              joined: listed !== null,
+              tab,
+              listTree: lt.ok ? { status: lt.value?.status ?? null, entries: Array.isArray(lt.value?.entries) ? lt.value.entries.length : 0 } : { status: `threw: ${String(lt.error).slice(0, 120)}`, entries: 0 },
+              keys: { ref }
+            };
+          },
+          { namesSocket: !headAfter }
+        );
+        await sleep(1_000);
+        fpHash = (await status(k))?.confirmHash ?? null;
+        arm('FP', { ...reading, hash: fpHash });
+      },
+      { namesSocket: !headAfter }
+    );
+  });
+  if (!headAfter) return;
+  await launch(
+    OWNER,
+    'p382-head-fo',
+    ROOT,
+    async (o) => {
+      const atLaunch = await waitStatus(o, (s) => s.confirmState === 'confirmed' && s.state === 'listening', 90_000);
+      await launch(
+        JOINERF,
+        'p382-head-joinerfiles',
+        ROOT,
+        async (j) => {
+          // ------------------------------------------------------------ FO
+          await armSafely('FO', async () => {
+            const listed = await waitFor(async () => {
+              const s = await sharedRowsOf(j).catch(() => null);
+              return s !== null && s.rows.length > 0 ? s : null;
+            }, 120_000, 500);
+            if (listed === null) throw new Error("the parent's join never listed at HEAD");
+            const tab = await tabFacts(j, listed.projectId);
+            // Counted from this launch's own start (the tap is the process's): the probe is asked as soon as the join
+            // answers, which is before this callback runs (the integrator's first app run read 0 and 0 from here on).
+            await waitFor(async () => (wireCountsOf((await filesWire(j)) ?? [], 0).files404 > 0 ? true : null), 20_000, 500);
+            const wire = await filesWire(j);
+            arm('FO', {
+              presses: 0,
+              door: atLaunch.status === null ? null : { confirmState: atLaunch.status.confirmState, state: atLaunch.status.state, hash: atLaunch.status.confirmHash },
+              fpHash,
+              tab,
+              wire: wireCountsOf(wire ?? [], 0),
+              wireRead: Array.isArray(wire)
+            });
+          });
+          // ------------------------------------------------------------ FN
+          await armSafely('FN', async () => {
+            await mev(o, 'globalThis.__p378o ? (globalThis.__p378o.recording = true) : null').catch(() => null);
+            await rev(o, `window.__p293.addProject(${J(P1)})`);
+            await sleep(600);
+            const menu = await mev(o, `(() => { const { Menu } = ${LOAD}('electron'); const top = Menu.getApplicationMenu(); const find = (items) => { for (const i of items) { if (String(i.label).startsWith('Share Project')) return i; if (i.submenu) { const x = find(i.submenu.items); if (x) return x; } } return null; }; const item = find(top.items); if (!item) return false; item.click(); return true; })()`);
+            const sheetTitle = `Share ${PROJECT_NAME}`;
+            await waitFor(async () => kv(o, `modal(${J(sheetTitle)})`).catch(() => null), 15_000, 300);
+            const before = await kv382(o, 'box()').catch(() => null);
+            await kv382(o, 'toggleBox()').catch(() => false);
+            await sleep(500);
+            const after = await kv382(o, 'box()').catch(() => null);
+            // Make link is pressed only over a draft whose files equals the box (D30): its line names no files.
+            const ready = await waitFor(async () => {
+              const m = await kv(o, `modal(${J(sheetTitle)})`).catch(() => null);
+              const line = m === null ? null : String(m.text).split('\n').map((x) => x.trim()).find((x) => x.startsWith('Lets the first Mac that opens your link')) ?? null;
+              return m !== null && line !== null && !line.includes(FILES_WORDS) && m.buttons.some((b) => b.text === 'Make link' && !b.disabled) ? line : null;
+            }, 15_000, 250);
+            const pressed = ready === null ? false : await kv(o, `press(${J(sheetTitle)}, 'Make link')`).catch(() => false);
+            const sheet = await waitFor(async () => {
+              const m = await kv(o, `modal(${J(sheetTitle)})`).catch(() => null);
+              return m !== null && m.inputs.some((i) => String(i.value).startsWith('tortie://')) ? m : null;
+            }, 20_000, 300);
+            const linkText = sheet?.inputs.find((i) => String(i.value).startsWith('tortie://'))?.value ?? null;
+            const parsed = linkText === null ? null : joinLinkOf(linkText);
+            if (parsed?.ok) secrets.push(secretForms(parsed.ps));
+            await kv(o, `press(${J(sheetTitle)}, 'Done')`).catch(() => false);
+            if (menu !== true || pressed !== true || linkText === null) throw new Error('no link was made with the box unticked');
+            const store0 = await ownerStore(o, secrets.flatMap((s) => s.text));
+            const invite = (store0.invites ?? []).find((i) => i.end === parsed.end && i.project === folder) ?? null;
+            // The joining Mac leaves FP's join, then joins this link.
+            const joinId = ((await sharing(j, 'joins')).value ?? [])[0]?.id ?? null;
+            if (joinId !== null) await sharing(j, 'leave', joinId);
+            await waitFor(async () => {
+              const js = await sharing(j, 'joins');
+              return js.ok && Array.isArray(js.value) && js.value.length === 0 ? true : null;
+            }, 20_000, 500);
+            const from = Date.now();
+            const listed = await joinWarm(j, linkText, 2);
+            const store1 = await ownerStore(o, secrets.flatMap((s) => s.text));
+            const device = (store1.scopedPhones ?? []).find((p) => p.scope?.invite === invite?.id) ?? null;
+            const tab = listed === null ? null : await tabFacts(j, listed.projectId);
+            await waitFor(async () => (wireCountsOf((await filesWire(j)) ?? [], from).files404 > 0 ? true : null), 20_000, 500);
+            const wire = await filesWire(j);
+            arm('FN', {
+              box: { before: before?.checked ?? null, after: after?.checked ?? null },
+              invite: { routes: invite?.routes ?? null },
+              scope: { routes: device?.scope?.routes ?? null },
+              line: ready,
+              tab,
+              wire: wireCountsOf(wire ?? [], from),
+              wireRead: Array.isArray(wire)
+            });
+          });
+        },
+        { namesSocket: true }
+      );
+    },
+    { namesSocket: true }
+  );
+}
+
+// ---------------------------------------------------------------------------
 // The run
 // ---------------------------------------------------------------------------
 
@@ -3880,7 +5007,7 @@ let standinsEnded = { ended: [], left: [] };
 try {
   rmSync(RUN, { recursive: true, force: true });
   mkdirSync(RUN, { recursive: true });
-  for (const dir of [...COPIES.flatMap((c) => [c.home, c.profile]), P1, P2, REC_DIR, BIN, NODE_BIN, STANDIN_DIR]) mkdirSync(dir, { recursive: true });
+  for (const dir of [...COPIES.flatMap((c) => [c.home, c.profile]), P1, P2, REC_DIR, BIN, NODE_BIN, STANDIN_DIR, GIT_HOME]) mkdirSync(dir, { recursive: true });
   symlinkSync(process.execPath, join(NODE_BIN, 'node'));
   // PHASE 380: the checkout's own launchable rows, through the pinned tsx, and the run's names for them.
   REG = readRegistry(ROOT);
@@ -3901,6 +5028,14 @@ try {
   }
   writeFileSync(join(P1, 'README.md'), '# Phase 378, folder one\n');
   writeFileSync(join(P2, 'README.md'), '# Phase 378, folder two\n');
+  // PHASE 382: P1 made the run's own scratch git repository (its README replaced), before any copy launches, so
+  // every build reads one repository. Every truth an F arm is graded on is this file's own git over it.
+  if (NEEDS_382_FILES) {
+    const t = Date.now();
+    filesWorld = makeFilesWorld({ p1: P1, outside: OUTSIDE, joinerHome: JOINER.home, home: GIT_HOME });
+    report.timings['the scratch repository'] = { ms: Date.now() - t, load: load() };
+    report.printed.filesWorld = { commits: filesWorld.commits.length, fifo: filesWorld.fifo, distinct: filesWorld.distinct };
+  }
   writeFileSync(PRELOAD, PRELOAD_TEXT, { mode: 0o600 });
   // THE PREFACE: numbered lines holding wide characters, combining marks, box drawing and colours, CRLF.
   {
@@ -3947,12 +5082,12 @@ try {
       for (const name of Object.keys(INHERITED)) delete env[name];
       return (String(run('/bin/sh', ['-lc', `command -v ${bare} || true`], { env }).stdout ?? '').trim().split('\n').pop() ?? '');
     };
-    const resolved = { owner: askShell(OWNER, 'claude'), joiner: askShell(JOINER, 'claude'), joiner0: askShell(JOINER0, 'claude'), joiner1: askShell(JOINER1, 'claude'), joinerphone: askShell(JOINERP, 'claude'), codex: askShell(OWNER, 'codex') };
+    const resolved = { owner: askShell(OWNER, 'claude'), joiner: askShell(JOINER, 'claude'), joiner0: askShell(JOINER0, 'claude'), joiner1: askShell(JOINER1, 'claude'), joinerphone: askShell(JOINERP, 'claude'), joinerfiles: askShell(JOINERF, 'claude'), codex: askShell(OWNER, 'codex') };
     // PHASE 380: each renamed row's run name resolves to its wrapper, and none of its real names resolves at all.
     const renamed = Object.fromEntries(OVERLAID_IDS.map((id) => [agentBinOf(id), askShell(OWNER, agentBinOf(id))]));
     const hidden = Object.fromEntries(REAL_NAMES.map((b) => [b, askShell(OWNER, b)]));
     const runner = readFileSync(p318.runner, 'utf8');
-    resolvedOk = resolved.owner === join(BIN, 'claude') && resolved.joiner === join(BIN, 'claude') && resolved.joiner0 === join(BIN, 'claude') && resolved.joiner1 === join(BIN, 'claude') && resolved.joinerphone === join(BIN, 'claude') && resolved.codex === join(BIN, 'codex') && runner.includes(STANDIN_PATH) && Object.entries(renamed).every(([b, at]) => at === join(BIN, b));
+    resolvedOk = resolved.owner === join(BIN, 'claude') && resolved.joiner === join(BIN, 'claude') && resolved.joiner0 === join(BIN, 'claude') && resolved.joiner1 === join(BIN, 'claude') && resolved.joinerphone === join(BIN, 'claude') && resolved.joinerfiles === join(BIN, 'claude') && resolved.codex === join(BIN, 'codex') && runner.includes(STANDIN_PATH) && Object.entries(renamed).every(([b, at]) => at === join(BIN, b));
     hiddenUnresolved = Object.values(hidden).every((where) => where === '');
     resolved.renamed = renamed;
     report.readings.resolves = { resolved, hidden };
@@ -3998,6 +5133,32 @@ try {
       arm('J0', j0ReadingOf({ exit: r.status, stableText, stderr: r.stderr, fixtureText }));
     });
   }
+  // ======================================================================
+  // PHASE 382, F0: the owner's door recorded at HEAD by build/p382/files-at.mts, by the pinned tsx, against the
+  // parent's record. Like J0 it starts no Electron: one door listener and one forwarder inside the recorder's own
+  // process, and /usr/bin/git and /usr/bin/mkfifo there for its scratch repository, each ended by it.
+  // ======================================================================
+  if (on('F0')) {
+    await armSafely('F0', async () => {
+      const out = join(RUN, 'f0-stable.json');
+      const r = run(process.execPath, [tsxCli(), '--tsconfig', 'tsconfig.node.json', F0_RECORDER, ROOT, out], { cwd: ROOT, timeout: 300_000, env: { ...process.env, HOME: OWNER.home, PATH: APP_PATH } });
+      let stableText = null;
+      try {
+        stableText = readFileSync(out, 'utf8');
+      } catch {
+        stableText = null;
+      }
+      let fixtureText = null;
+      try {
+        fixtureText = readFileSync(F0_FIXTURE, 'utf8');
+      } catch {
+        fixtureText = null;
+      }
+      const reading = f0ReadingOf({ exit: r.status, stableText, stderr: r.stderr, fixtureText });
+      report.printed.f0Moves200 = reading.moves200;
+      arm('F0', reading);
+    });
+  }
   OWNER.ts = makeStandin({ dir: join(RUN, 'ts-owner'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${OWNER_NAME}.`, servedPorts: [8443] } });
   JOINER.ts = makeStandin({ dir: join(RUN, 'ts-joiner'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINER_NAME}.` } });
   JOINER0.ts = makeStandin({ dir: join(RUN, 'ts-joiner0'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINER0_NAME}.` } });
@@ -4009,11 +5170,14 @@ try {
   JOINER0.dns = await makeDnsStandin({ name: JOINER0_NAME, mode: 'record' });
   JOINER1.dns = await makeDnsStandin({ name: JOINER1_NAME, mode: 'record' });
   JOINERP.dns = await makeDnsStandin({ name: JOINERP_NAME, mode: 'record' });
+  JOINERF.ts = makeStandin({ dir: join(RUN, 'ts-joinerfiles'), scenario: { ...DEFAULT_SCENARIO, dnsName: `${JOINERF_NAME}.` } });
+  JOINERF.dns = await makeDnsStandin({ name: JOINERF_NAME, mode: 'record' });
   await joinerRelay.listen();
   await secondRelay.listen();
   await joiner0Relay.listen();
   await joiner1Relay.listen();
   await joinerPRelay.listen();
+  await joinerFRelay.listen();
   watch = watchForRealTailscale({ roots: () => [...shims, ...apps].filter((p) => p > 0), everyMs: 1_000 });
   say(`measuring ${ROOT} beside the parent ${resolve(PARENT)}${NEEDS_380 ? ` and 0.121.0 ${resolve(PARENT380)}` : ''}${NEEDS_3801 ? ` and 0.122.0 ${resolve(PARENT3801)}` : ''}; sockets ${COPIES.map((c) => c.socket).join(', ')}; load ${load()}`);
 
@@ -4249,6 +5413,8 @@ try {
         const menu = await mev(o, `(() => { const { Menu } = ${LOAD}('electron'); const top = Menu.getApplicationMenu(); const find = (items) => { for (const i of items) { if (String(i.label).startsWith('Share Project')) return i; if (i.submenu) { const x = find(i.submenu.items); if (x) return x; } } return null; }; const item = top ? find(top.items) : null; if (!item || item.enabled === false) return false; item.click(); return true; })()`);
         const sheetTitle = `Share ${PROJECT_NAME}`;
         const sheetBefore = await waitFor(async () => kv(o, `modal(${J(sheetTitle)})`).catch(() => null), 15_000, 300);
+        // PHASE 382 (FS): the Files and history box as the sheet draws it, before anything is pressed.
+        const boxBefore = await kv382(o, 'box()').catch(() => null);
         const lineIn = (text) => (String(text ?? '').split('\n').map((l) => l.trim()).find((l) => l.startsWith('Lets the first Mac that opens your link')) ?? null);
         // Return in the sheet: no link may be made.
         const confirmsBefore = JSON.parse(await mev(o, 'JSON.stringify(globalThis.__p378o.ipc.counts)'))['sharing:confirmShare'] ?? 0;
@@ -4284,7 +5450,8 @@ try {
         sec.store.beforeJoin = store.read ? store.holds : null;
         // PHASE 380 (D3, D4): the Share HEAD makes is an every-agent link; PHASE 380.1 (D3, D4): and the folder's shells,
         // so its line says agent and shell sessions.
-        const expectLine = Array.isArray(invites) && invites.length === 1 ? shareLineOf(PROJECT_NAME, folder, invites[0].end, 'shell') : null;
+        // PHASE 382 (D4, D30): and the box is on by default, so it names files and history.
+        const expectLine = Array.isArray(invites) && invites.length === 1 ? shareLineOf(PROJECT_NAME, folder, invites[0].end, 'shell', true) : null;
         const sheetFacts = (m) => (m === null ? null : { title: m.text.includes(sheetTitle), line: lineIn(m.text), marks: m.marks, words: wordsOf(m.text), reachable: m.text.includes('This Mac can be reached') && m.text.includes(OWNER_NAME), makeLink: m.buttons.some((b) => b.text === 'Make link' && !b.submit), cancel: m.buttons.some((b) => b.text === 'Cancel'), copy: m.buttons.some((b) => b.text === 'Copy'), cancelInvite: m.buttons.some((b) => b.text === 'Cancel invite'), done: m.buttons.some((b) => b.text === 'Done'), inviteLink: /invite link/i.test(m.text) });
         // (`innerText` carries CSS's text-transform: the field's label is the
         // house `.field-label`, drawn upper case, so it is read case-blind;
@@ -4303,6 +5470,21 @@ try {
           door: { before: before === null ? null : { confirmState: before.confirmState, state: before.state, hash: before.confirmHash }, after: after === null ? null : { confirmState: after.confirmState, state: after.state, hash: after.confirmHash }, recordMoved: recordBefore !== null && recordBefore !== recordSha() }
         });
         await kv(o, `press(${J(sheetTitle)}, 'Done')`).catch(() => false);
+        // ------------------------------------------------------------ FS (Phase 382)
+        if (on('FS')) {
+          await armSafely('FS', async () => {
+            const stored = (store.invites ?? []).find((i) => i.project === folder && i.end === link1?.end) ?? null;
+            const openId = Array.isArray(invites) && invites.length === 1 ? (st.value.invites[0].id ?? null) : null;
+            const settings = openId === null ? null : await settingsShared(o, [], [openId]).catch(() => ({ read: false }));
+            arm('FS', {
+              box: boxBefore,
+              line: lineIn(sheetBefore?.text),
+              expectLine,
+              routes: stored === null ? null : stored.routes,
+              settings: settings === null ? null : { read: settings.read === true, inviteFiles: settings.rows?.[openId]?.files ?? 0 }
+            });
+          });
+        }
       });
       if (on('PH')) {
         const p = await phonePoint(o, 'SH');
@@ -4349,32 +5531,14 @@ try {
           };
           const storesSnapshot = () => {
             const out = {};
-            const walk = (dir) => {
-              let names = [];
+            eachFileUnder(join(JOINER.profile, 'gmux'), (p) => {
+              if (p.includes('/logs/')) return;
               try {
-                names = readdirSync(dir);
+                out[p.slice(JOINER.profile.length)] = sha(readFileSync(p));
               } catch {
-                return;
+                out[p.slice(JOINER.profile.length)] = 'unread';
               }
-              for (const n of names) {
-                const p = join(dir, n);
-                let st;
-                try {
-                  st = lstatSync(p);
-                } catch {
-                  continue;
-                }
-                if (st.isDirectory()) walk(p);
-                else if (st.isFile() && !p.includes('/logs/')) {
-                  try {
-                    out[p.slice(JOINER.profile.length)] = sha(readFileSync(p));
-                  } catch {
-                    out[p.slice(JOINER.profile.length)] = 'unread';
-                  }
-                }
-              }
-            };
-            walk(join(JOINER.profile, 'gmux'));
+            });
             return out;
           };
           let sheetDrawnAt = 0;
@@ -4921,6 +6085,17 @@ try {
             arm('LW', { lowered: r.ok, landedBefore: (recorderReads(from) ?? []).filter((x) => BigInt(x.t) < loweredHr && Buffer.from(x.hex, 'hex').includes(0x77)).length, firstAfter: firstAfter === null ? null : { refused: firstAfter.outcome !== 'done', outcome: firstAfter.outcome ?? null }, bytesAfter, strip });
           });
 
+          // ------------------------------------------------------------ PHASE 382's F arms (the joiner's)
+          // After LW, so the joiner is at Read; FK raises it and lowers it again itself.
+          if (JOINER_ARMS_P382.some((id) => on(id) && id !== 'FD')) {
+            try {
+              await filesArms(o, j, { open, settleMs: PANE_SETTLE_MS });
+            } catch (err) {
+              report.printed.filesArms = String(err?.message ?? err);
+              say(`Phase 382's joiner block stopped: ${String(err?.message ?? err)}`);
+            }
+          }
+
           // ------------------------------------------------------------ J2
           await armSafely('J2', async () => {
             const out = {};
@@ -5066,6 +6241,8 @@ try {
         },
         { namesSocket: true, cold: true }
       );
+      // ------------------------------------------------------------ FD (Phase 382): the joiner's disk, once it quit
+      if (on('FD')) await armSafely('FD', async () => arm('FD', diskSearch(JOINER)));
       }
 
       // ------------------------------------------------------------ PHASE 381, at HEAD's owner
@@ -5130,6 +6307,9 @@ try {
       // ------------------------------------------------------------ SEC, the owner's half
       try {
         const forms = secrets.flatMap((s) => s.text);
+        // The links this owner process minted: a link Phase 382's tail (FN) makes later is minted by another owner
+        // process, whose answers this read never sees (the integrator's first app run read 8 secrets against 7 calls).
+        sec.ipcSecrets = secrets.length;
         sec.ipc.owner = JSON.parse(await mev(o, `(() => { const r = globalThis.__p378o; const forms = ${J(forms)}; if (!r) return JSON.stringify({ whole: false }); let outside = 0; let confirmHits = 0; for (const a of r.ipc.answers) { const hit = forms.some((f) => a.text.includes(f)); if (!hit) continue; if (a.ch === 'sharing:confirmShare') confirmHits += 1; else outside += 1; } return JSON.stringify({ whole: !r.ipc.over, answers: r.ipc.answers.length, outside, confirmHits, confirmCalls: r.ipc.counts['sharing:confirmShare'] || 0, protocol: r.protocol.length }); })()`));
       } catch {
         sec.ipc.owner = { whole: false };
@@ -5137,7 +6317,7 @@ try {
     },
     // Phase 380: with DG asked, the owner's last launch is DG's, at 0.121.0, and that one names the socket;
     // Phase 380.1: with DS asked and DG not, DS's.
-    { namesSocket: !on('DG') && !on('DS') }
+    { namesSocket: !on('DG') && !on('DS') && !NEEDS_382_TAIL }
   );
 
   // ======================================================================
@@ -5208,7 +6388,7 @@ try {
             launchable: [...STAND_IN_IDS]
           });
         },
-        { namesSocket: !on('DG') }
+        { namesSocket: !on('DG') && !NEEDS_382_TAIL }
       );
     });
   }
@@ -5277,10 +6457,19 @@ try {
             joiner0Names: joined.names
           });
         },
-        { namesSocket: true }
+        // PHASE 382: the owner's last launch is the tail's when it runs.
+        { namesSocket: !NEEDS_382_TAIL }
       );
     });
   }
+
+  // ======================================================================
+  // PHASE 382, THE TAIL: FP at this phase's parent, then FO and FN at HEAD,
+  // over JOINERF; then FK graded against FP's reference.
+  // ======================================================================
+  if (NEEDS_382_TAIL) await phase382Tail();
+  if (on('FK')) arm('FK', { ref: fkRef, head: fkHead?.head ?? null, one: fkHead?.one ?? null, browsed: fkHead?.browsed ?? 0, browsedOk: fkHead?.browsedOk ?? 0, browsed2: fkHead?.browsed2 ?? null, browsed2Ok: fkHead?.browsed2Ok ?? null, twoPanes: fkHead?.twoPanes ?? false, panesAtStart: fkHead?.panesAtStart ?? null, twoMs: fkHead?.twoMs ?? null, heldFiles: fkHead?.heldFiles ?? null, peakConns: fkHead?.peakConns ?? null, raised: fkHead?.raised ?? null });
+  if (on('FQ')) arm('FQ', { ref: fkRef, holds: fqHead?.holds ?? null, raised: fqHead?.raised ?? null });
 } catch (err) {
   unreadable += 1;
   report.error = String(err?.message ?? err);
@@ -5308,6 +6497,7 @@ try {
   await joiner0Relay.close().catch(() => undefined);
   await joiner1Relay.close().catch(() => undefined);
   await joinerPRelay.close().catch(() => undefined);
+  await joinerFRelay.close().catch(() => undefined);
   // Every agent stand-in this run started, each read again before it is signalled; never by pattern.
   const helloPids = new Set(safely("the stand-ins' hellos", () => hellos(STANDIN_DIR), []).flatMap((h) => [Number(h.pid), Number(h.runnerPid)]).filter((p) => Number.isInteger(p) && p > 1));
   const ours = (rows, pid) => {
@@ -5397,6 +6587,7 @@ try {
     for (const root of ROOTS) walk(root, root);
     arm('SEC', {
       secrets: secrets.length,
+      ipcSecrets: sec.ipcSecrets ?? secrets.length,
       files: { searched: files, hits, roots: ROOTS.length, controls: controlIn.size, skipped },
       ps: sec.ps ?? { hits: null },
       ipc: { owner: { whole: sec.ipc.owner?.whole === true, outside: sec.ipc.owner?.outside ?? null, confirmHits: sec.ipc.owner?.confirmHits ?? null, confirmCalls: sec.ipc.owner?.confirmCalls ?? null }, joiner: { whole: sec.ipc.joiner?.whole === true, hits: sec.ipc.joiner?.hits ?? null } },

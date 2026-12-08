@@ -76,6 +76,9 @@
 import { REMOTE_FILE_MAX_BYTES } from '@shared/ipc';
 import { errorText, useApp } from '../state/store';
 import { remoteWriteFolderIn } from '../state/machines-slice';
+import { isSharedMachineId } from '@shared/shared-projects';
+import { sharedPlaceOf } from '../sharing/place';
+import { sharedFilesReadOnly } from '../sharing/sharing-copy';
 import {
   remoteOpenTooLarge,
   remoteSaveLostAnswer,
@@ -619,10 +622,14 @@ export function createTabIo(deps: TabIoDeps): TabIo {
         savedContents: pair.newContents,
         loading: false,
         error: null,
+        // PHASE 382 (D26). A share is never saved here, so it carries no save
+        // cap: its one band is the share's, whatever its size.
         saveCapped:
-          pair.bytes > REMOTE_FILE_MAX_BYTES
+          pair.bytes > REMOTE_FILE_MAX_BYTES && !isSharedMachineId(remote.machineId)
             ? { bytes: pair.bytes, over: pair.truncated }
-            : undefined
+            : undefined,
+        // PHASE 382's FIX ROUND: the band says how much of a large shared file is drawn.
+        sharedSize: pair.bytes > REMOTE_FILE_MAX_BYTES && isSharedMachineId(remote.machineId) ? pair.bytes : undefined
       });
       // The cap is a fact about what is on screen, so it is said once here
       // rather than drawn as a permanent banner. `truncated` also puts the tab
@@ -922,6 +929,14 @@ export function createTabIo(deps: TabIoDeps): TabIo {
     const label = remote.machineLabel;
     const sticky = { sticky: true } as const;
     const app = useApp.getState();
+    // PHASE 382 (build/p382/SPEC.md D26). A file of a project another Mac
+    // shared is read only on this Mac, at both levels: ⌘S says the band's one
+    // sentence, never a sentence of the remote face's write words, and no
+    // `putFile` is ever composed. Asked FIRST, before any folder is read.
+    if (isSharedMachineId(remote.machineId)) {
+      app.toast('info', sharedFilesReadOnly(sharedPlaceOf(remote.machineId)?.label ?? label));
+      return false;
+    }
     const folder = remoteWriteFolderIn(
       app.machineStates,
       app.projects,

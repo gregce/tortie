@@ -392,6 +392,40 @@
  * answers, the screen answered by 10 s and a write failed by 12 s, both under
  * the door's 15; JH9 a bare `?` never the joins, the word the joins.
  *
+ * PHASE 382 LETS A SESSIONS SHARE SHOW THE PROJECT'S FILES AND HISTORY
+ * (build/p382/SPEC.md §8.4). Five signed GETs more in the peer table, `tree`,
+ * `file`, `changes`, `log` and `commit`, reached only by a Mac whose stored
+ * scope holds all five, which only a Sessions link made with the box ticked
+ * writes. The FH arms run them through the SHIPPING `createPeerHandler` over the
+ * SHIPPING `createFilesPort`, over a scratch repository this client makes (git
+ * with no person's or system's config), a canary in every file git does not
+ * show, and grade each answer against this client's OWN git and bytes: FH0 an
+ * Orchestrator Mac, a Mac without the box and one with it, and the posted set
+ * the union; FH1 the five honest reads, each equal; FH2 his ruling 2, every path
+ * git does not show, every sha that is no commit of HEAD and every malformed
+ * query, notshown, link or 404, no canary; FH3 a Mac without the box, a phone,
+ * an Orchestrator Mac and a scope holding four of the five, 404 with the port
+ * never asked; FH4 a replay and another Mac's connection; FH5 a Mac removed
+ * while its read is held, nothing answered; FH6 fifty at once, all answered
+ * inside the door's 15 s, and six straight into the port, the sixth refused at
+ * once; FH7 a POST at each path, the door's own `route`, never forwarded. A
+ * failure to load or run them is one arm, `FH!`.
+ *
+ * PHASE 382's THIRD ROUND (his ruling of 2026-12-08, "Redesign: own line"):
+ * the five ride a joined Mac's OWN FILES LINE, named by the ALPN protocol
+ * `tortie-files/1` (spelled here, and FL0 holds it equal to the shipped one),
+ * counted apart from its source's four only when its key's pin says files. So
+ * every files read of FH1 to FH6 is asked on such a line, FH3 asks the five on
+ * ordinary lines (refused `route` at the door, the port never asked) and FH3b
+ * on a files line (refused at its handshake), FH4's other connection is a
+ * second box Mac's files line, and the FL arms attack the count itself: FL1 a
+ * source holding four, the box Mac's files line admitted as the fifth and
+ * answered while a fifth ordinary line from the same source is refused before
+ * the parser (P3 kept); FL2 a phone, a Mac without the box, an Orchestrator
+ * Mac, a stranger, no certificate and a second files line of the box Mac, each
+ * naming the files protocol at the cap, each refused before the parser; FL3 a
+ * window route on a files line, refused `route` with main asked nothing.
+ *
  * It prints one line, `P313_HOSTILE:{...}`, which the runner beside it reads.
  */
 
@@ -717,6 +751,11 @@ function pinOfLeaf(peer: { pubkey?: Buffer } | null | undefined): string | null 
   return createHash('sha256').update(Buffer.concat([SPKI_P256_HEADER, point])).digest().toString('base64url');
 }
 
+/** Phase 382's third round, spelled here: the files line's ALPN, the window's, and the five routes a files pin holds. */
+const FILES_ALPN = 'tortie-files/1';
+const WINDOW_ALPN = 'tortie-share/1';
+const FILES_LINE_ROUTES: readonly string[] = ['changes', 'commit', 'file', 'log', 'tree'];
+
 /** Every socket this client opened, destroyed in the `finally` whatever happened. */
 const openSockets = new Set<Socket | TLSSocket>();
 
@@ -729,6 +768,8 @@ interface Dial {
   host?: string;
   /** Pin check on the door's key. Default on. */
   pin?: boolean;
+  /** Phase 382's third round: the ALPN protocols to name, or none. */
+  alpn?: string[];
 }
 
 /**
@@ -779,7 +820,8 @@ function ask(method: string, target: string, headers: Record<string, string>, bo
         servername: dial.servername ?? NAME,
         minVersion: 'TLSv1.3',
         rejectUnauthorized: false,
-        ...(who !== null && who.tlsCert !== null ? { key: who.tlsKey, cert: who.tlsCert } : {})
+        ...(who !== null && who.tlsCert !== null ? { key: who.tlsKey, cert: who.tlsCert } : {}),
+        ...(dial.alpn === undefined ? {} : { ALPNProtocols: dial.alpn })
       });
       openSockets.add(tls);
       tls.on('error', (e: Error) => finish(e.message));
@@ -831,6 +873,8 @@ function signedAsk(
     over?: Phone;
     /** The PROXY header to write first (Phase 337.1: another source, past one source's cap). Default: an honest one. */
     proxy?: Buffer;
+    /** Phase 382's third round: the ALPN protocols to name (a files line's), or none. */
+    alpn?: string[];
   } = {}
 ): Promise<Answer> {
   const body = options.body ?? Buffer.alloc(0);
@@ -853,7 +897,8 @@ function signedAsk(
   for (const name of options.omit ?? []) delete headers[POCKET_HEADERS[name]];
   return ask('GET', target, headers, body.length > 0 ? body : null, {
     as: options.over ?? phone,
-    ...(options.proxy !== undefined ? { proxy: options.proxy } : {})
+    ...(options.proxy !== undefined ? { proxy: options.proxy } : {}),
+    ...(options.alpn !== undefined ? { alpn: options.alpn } : {})
   });
 }
 
@@ -1118,8 +1163,16 @@ try {
     pushAlerts: false,
     invites: storedInvites.map((i) => inviteFieldsOf(i))
   });
-  /** The door process's pins, spelled HERE from each phone's client key. */
-  const pinsOf = (list: readonly PocketPhoneFields[]) => list.map((p) => ({ phoneId: p.id, spkiSha256: pinHere(p.clientKey) }));
+  /**
+   * The door process's pins, spelled HERE from each phone's client key; since
+   * Phase 382's third round each says files when this client's own reading of
+   * its stored scope finds all five files routes.
+   */
+  const pinsOf = (list: readonly PocketPhoneFields[]) =>
+    list.map((p) => {
+      const routes = (p.scope?.routes ?? []) as readonly string[];
+      return FILES_LINE_ROUTES.every((r) => routes.includes(r)) ? { phoneId: p.id, spkiSha256: pinHere(p.clientKey), files: true as const } : { phoneId: p.id, spkiSha256: pinHere(p.clientKey) };
+    });
   const pairing = new PocketPairing({
     identity: () => doorIdentity,
     fieldsNow: fields,
@@ -6681,6 +6734,418 @@ try {
         windowSync();
         listed = listedBefore;
         served = servedBefore;
+        bind.updatePocketDoor({ routes: served });
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // PHASE 382 (build/p382/SPEC.md §8.4): THE SHARED PROJECT'S FILES. A Mac
+    // that joined a Sessions share made with the box ticked reads the folder's
+    // files and git history through five signed GETs of the peer table
+    // (`tree`, `file`, `changes`, `log`, `commit`), answered by the SHIPPING
+    // `createPeerHandler` over the SHIPPING `createFilesPort`, over a scratch
+    // repository this client makes in its own scratch (git with no person's or
+    // system's config). Every arm is graded on the bytes the door answered,
+    // compared with this client's OWN git and bytes, and on how often the port
+    // was asked; and no answer may carry a canary the repository holds where
+    // git does not show it (an ignored file, a file outside the folder).
+    // -----------------------------------------------------------------------
+    {
+      const JF = JSON.stringify;
+      const envKept = Object.fromEntries(['GIT_CONFIG_GLOBAL', 'GIT_CONFIG_NOSYSTEM', 'GIT_AUTHOR_DATE', 'GIT_COMMITTER_DATE', 'GIT_AUTHOR_NAME', 'GIT_AUTHOR_EMAIL', 'GIT_COMMITTER_NAME', 'GIT_COMMITTER_EMAIL'].map((k) => [k, process.env[k]]));
+      const phonesAtFh = new Set(phones.map((p) => p.id));
+      const listedBeforeFh = listed;
+      const servedBeforeFh = served;
+      try {
+        const { runGit } = await import('../../src/main/git/exec.js');
+        const { createPeerHandler } = await import('../../src/main/pocket/peer-server.js');
+        const { POCKET_PEER_ROUTE_IDS, POCKET_FILES_ROUTE_IDS } = (await import('../../src/main/pocket/door/table.js')) as { POCKET_PEER_ROUTE_IDS: readonly string[]; POCKET_FILES_ROUTE_IDS?: readonly string[] };
+        const scopeMod = (await import('../../src/main/pocket/device-scope.js')) as unknown as {
+          pocketDeviceScopeOf(raw: unknown): unknown;
+          postedPeerRoutesOf?(fields: unknown, ports: { peer: boolean; files: boolean }): readonly string[];
+        };
+        const { createFilesPort } = (await import('../../src/main/sharing/files-door.js')) as unknown as {
+          createFilesPort(deps?: unknown): { read(d: PocketPhoneFields, r: string, q: URLSearchParams, c: () => boolean): Promise<unknown | null>; deviceRemoved(id: string): void };
+        };
+        const { realpathSync, symlinkSync } = await import('node:fs');
+        const FILES_IDS = POCKET_FILES_ROUTE_IDS ?? [];
+        // THE REPOSITORY, the run's own, with a canary wherever git does not show the bytes.
+        const canary = `p382-canary-${randomBytes(8).toString('hex')}`;
+        const fhHome = join(scratch, 'p382-git');
+        const repoDir = join(scratch, 'p382-repo');
+        const outside = join(scratch, 'p382-outside');
+        for (const d of [fhHome, repoDir, join(repoDir, 'src'), join(repoDir, 'build'), join(repoDir, 'sub'), outside]) mkdirSync(d, { recursive: true });
+        writeFileSync(join(fhHome, '.gitconfig'), '');
+        process.env['GIT_CONFIG_GLOBAL'] = join(fhHome, '.gitconfig');
+        process.env['GIT_CONFIG_NOSYSTEM'] = '1';
+        for (const [k, v] of Object.entries({ GIT_AUTHOR_NAME: 'Someone', GIT_AUTHOR_EMAIL: 'someone@example.invalid', GIT_COMMITTER_NAME: 'Someone', GIT_COMMITTER_EMAIL: 'someone@example.invalid' })) process.env[k] = v;
+        const git = async (args: string[], when?: string): Promise<string> => {
+          if (when !== undefined) {
+            process.env['GIT_AUTHOR_DATE'] = when;
+            process.env['GIT_COMMITTER_DATE'] = when;
+          }
+          const r = await runGit(repoDir, args, { timeoutMs: 10_000 });
+          if (r.code !== 0) throw new Error(`git ${args[0]} failed: ${r.stderr.toString('utf8').slice(0, 120)}`);
+          return r.stdout.toString('utf8');
+        };
+        await git(['init', '-q', '-b', 'main']);
+        writeFileSync(join(repoDir, 'README.md'), 'hello from the shared project\n');
+        writeFileSync(join(repoDir, 'src', 'a.txt'), 'a\n');
+        writeFileSync(join(repoDir, 'old-secret.txt'), `${canary} committed\n`);
+        writeFileSync(join(repoDir, '.gitignore'), '.env\nbuild/\nsub/*.log\n');
+        await git(['add', '-A']);
+        await git(['commit', '-q', '-m', 'first'], '2026-01-01T00:00:00Z');
+        await git(['mv', 'old-secret.txt', 'moved-secret.txt']);
+        await git(['commit', '-q', '-m', 'second'], '2026-01-02T00:00:00Z');
+        writeFileSync(join(repoDir, '.gitignore'), '.env\nbuild/\nsub/*.log\n*secret*\n');
+        await git(['rm', '-q', '--cached', 'moved-secret.txt']);
+        await git(['add', '.gitignore']);
+        await git(['commit', '-q', '-m', 'third'], '2026-01-03T00:00:00Z');
+        // The working tree after the commits: a changed file, an untracked one, and what git never shows.
+        writeFileSync(join(repoDir, 'src', 'a.txt'), 'a\nchanged\n');
+        writeFileSync(join(repoDir, 'untracked.txt'), 'new\n');
+        writeFileSync(join(repoDir, '.env'), `${canary} env\n`);
+        writeFileSync(join(repoDir, 'key.secret'), `${canary} key\n`);
+        writeFileSync(join(repoDir, 'build', 'out.txt'), `${canary} build\n`);
+        writeFileSync(join(repoDir, 'sub', 'x.log'), `${canary} log\n`);
+        writeFileSync(join(outside, 'secret.txt'), `${canary} outside\n`);
+        symlinkSync(join(outside, 'secret.txt'), join(repoDir, 'link-out'));
+        symlinkSync(outside, join(repoDir, 'linkdir-out'));
+        const real = realpathSync(repoDir);
+        // THIS CLIENT'S OWN READER: what git shows, by its own git, and the commits.
+        const shownMine = (await git(['ls-files', '-z', '--cached', '--others', '--exclude-standard'])).split('\0').filter((p) => p !== '');
+        const topMine = [...new Set(shownMine.map((p) => p.split('/')[0] as string))].sort();
+        const shasMine = (await git(['log', '--format=%H', 'HEAD'])).trim().split('\n');
+        const firstSha = shasMine[shasMine.length - 1] as string;
+        const secondSha = shasMine[1] as string;
+        const blobSha = (await git(['rev-parse', 'HEAD:README.md'])).trim();
+        const treeSha = (await git(['rev-parse', 'HEAD^{tree}'])).trim();
+
+        // THE DOOR: the shipping files port behind the shipping peer handler, through a counting wrapper.
+        const shipped = createFilesPort({});
+        let portAsks = 0;
+        let gate: Promise<void> | null = null;
+        let entered = 0;
+        const port = {
+          read: async (d: PocketPhoneFields, r: string, q: URLSearchParams, c: () => boolean): Promise<unknown | null> => {
+            portAsks += 1;
+            entered += 1;
+            if (gate !== null) await gate;
+            return shipped.read(d, r, q, c);
+          },
+          deviceRemoved: (id: string): void => shipped.deviceRemoved(id)
+        };
+        let fhPeerSet: readonly string[] = [];
+        const noPeer = { hold: async () => null, pull: async () => null, propose: async () => null, answer: async () => null, deviceRemoved: () => undefined };
+        peerHandle = createPeerHandler({
+          shuttingDown: () => false,
+          peerServed: (id: string) => fhPeerSet.includes(id),
+          verify: (input: Parameters<typeof verifier.verify>[0]) => {
+            const v = verifier.verify(input);
+            lastVerify = v.ok ? 'ok' : v.reason;
+            return v.ok ? ({ ok: true, phoneId: v.phone.id } as const) : ({ ok: false, reason: v.reason } as const);
+          },
+          // As the host reads it: the stored row, dropped whole when its scope does not parse.
+          device: (phoneId: string) => {
+            const row = phones.find((p) => p.id === phoneId) ?? null;
+            if (row === null) return null;
+            return row.scope !== undefined && scopeMod.pocketDeviceScopeOf(row.scope) === null ? null : row;
+          },
+          stillPaired: (phoneId: string) => phones.some((p) => p.id === phoneId),
+          peer: noPeer,
+          files: port
+        } as never) as unknown as typeof peerHandle;
+        const postNow = async (): Promise<readonly string[]> => {
+          const posted = typeof scopeMod.postedPeerRoutesOf === 'function' ? scopeMod.postedPeerRoutesOf(fields(), { peer: true, files: true }) : [];
+          fhPeerSet = [...posted];
+          bind.updatePocketDoor({ peer: [...posted] as never });
+          await new Promise((resolve) => setImmediate(resolve));
+          return posted;
+        };
+        const agree = (): void => {
+          const d = describePocketDoor(fields());
+          confirmPocketDoor(fields(), { acknowledgement: POCKET_CONFIRM_ACKNOWLEDGEMENT, linesRead: d.lines, hashRead: d.hash });
+        };
+        /** His press on Share then Make link: the box ticked or not, or Orchestrator. */
+        const shareFh = (flavor: 'sessions' | 'orchestrator', files: boolean): Buffer => {
+          const drafted = (invites.draft as (f: string, n: string, m?: string, x?: boolean) => ReturnType<typeof invites.draft>)(real, 'p382', flavor, files);
+          if ('refusal' in drafted) throw new Error(`Share refused: ${drafted.refusal}`);
+          const d = describePocketDoor(fieldsWithInvite(fields(), drafted.invite));
+          const made = invites.confirm({ draft: drafted.draft, linesRead: d.lines, hashRead: d.hash });
+          if ('refusal' in made) throw new Error(`Make link refused: ${made.refusal}`);
+          windowSync();
+          const keys = Object.fromEntries(made.link.slice('tortie://join?'.length).split('&').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
+          return Buffer.from(String(keys['ps']), 'base64url');
+        };
+        const joinFh = async (label: string, secret: Buffer, source: string): Promise<Phone> => {
+          const mac = makePhone(label, doorExchangePublic);
+          const answer = await presentAs(sealed(mac, secret, { infos: SHARE_INFOS }), null, proxyHeader(source));
+          const cert = String(bodyOf(answer)['cert'] ?? '');
+          if (cert !== '') mac.tlsCert = pem(Buffer.from(cert, 'base64url'));
+          return mac;
+        };
+        const fhVerdict = (a: Answer): string => (a.status === 404 && a.body !== '' ? 'refused-404-WITH-BODY' : verdict(a));
+        /**
+         * THE THIRD ROUND: one files read on its own files line, once the door
+         * holds none of this Mac's open (each ask's line is closed when it is
+         * answered, and a device holds one at a time).
+         */
+        const filesAsk = async (m: Phone, target: string, opts: Parameters<typeof signedAsk>[2] = {}): Promise<Answer> => {
+          await until(() => stats().filesLines === 0, 3_000).catch(() => undefined);
+          return signedAsk(m, target, { ...opts, alpn: [FILES_ALPN] });
+        };
+        /** Does an answer carry a canary, in its text or in any base64 side it sends? */
+        const leaks = (a: Answer): boolean => {
+          if (a.body.includes(canary)) return true;
+          const sides: string[] = [];
+          const walk = (v: unknown): void => {
+            if (Array.isArray(v)) v.forEach(walk);
+            else if (v !== null && typeof v === 'object') for (const [k, x] of Object.entries(v)) k === 'b64' && typeof x === 'string' ? sides.push(x) : walk(x);
+          };
+          walk(bodyOf(a));
+          return sides.some((b) => Buffer.from(b, 'base64').toString('utf8').includes(canary));
+        };
+
+        // THE WORLD: a Mac joined with the box, one without it, an Orchestrator Mac.
+        agree();
+        const macF = await joinFh('p382 files mac', shareFh('sessions', true), '198.51.100.81');
+        const macS = await joinFh('p382 sessions mac', shareFh('sessions', false), '198.51.100.82');
+        const macO = await joinFh('p382 orchestrator mac', shareFh('orchestrator', false), '198.51.100.83');
+        // THE THIRD ROUND: a second Mac joined with the box, whose files line FH4 sends the first Mac's signature over.
+        const macF2 = await joinFh('p382 second files mac', shareFh('sessions', true), '198.51.100.84');
+        const routesOf = (m: Phone): readonly string[] | null => (phones.find((p) => p.id === m.fields.id)?.scope?.routes as readonly string[] | undefined) ?? null;
+        const kindOf = (routes: readonly string[] | null): string =>
+          routes === null ? 'NOT-JOINED' : POCKET_PEER_ROUTE_IDS.every((id) => routes.includes(id)) ? 'orch' : FILES_IDS.length > 0 && FILES_IDS.every((id) => routes.includes(id)) ? `files${String(routes.length)}` : `sessions${String(routes.length)}`;
+        const posted = await postNow();
+        // FH0. OR0 as it reads today, with a files share open beside it: the posted set is the union.
+        record('FH0', 'an Orchestrator Mac, a Mac joined without the box and one with it; the set the door forwards', 'orch-sessions6-files11/hold,pull,propose,answer,tree,file,changes,log,commit', `${[macO, macS, macF].map((m) => kindOf(routesOf(m))).join('-')}/${posted.join(',')}`, 'D2, D5: an Orchestrator link stores the four, a Sessions link without the box the read list alone, one with it the read list and the five (11); the door forwards the four and the five while each is held, in the table’s order, so OR0’s shape holds beside a files share.');
+
+        // FH1. Honest reads, each compared with this client's own git and bytes.
+        {
+          const parts: string[] = [];
+          const tree = await filesAsk(macF, '/v1/tree?path=.&depth=1');
+          const tb = bodyOf(tree) as { status?: string; entries?: { path: string; kind: string; link?: string }[] };
+          const tops = (tb.entries ?? []).map((e) => e.path).sort();
+          parts.push(`tree:${fhVerdict(tree)}:${String(tb.status)}:${JF(tops) === JF(topMine) ? 'equal' : `DIFFERS-${JF(tops)}`}`);
+          const readme = await filesAsk(macF, '/v1/file?path=README.md');
+          const rb = bodyOf(readme) as { status?: string; work?: { b64: string }; head?: unknown };
+          const readmeOk = rb.work !== undefined && Buffer.from(rb.work.b64, 'base64').equals(Buffer.from('hello from the shared project\n')) && rb.head === 'same';
+          parts.push(`file:${fhVerdict(readme)}:${String(rb.status)}:${readmeOk ? 'bytes-same' : `BYTES-${JF(rb).slice(0, 80)}`}`);
+          const changed = await filesAsk(macF, '/v1/file?path=src%2Fa.txt');
+          const cb = bodyOf(changed) as { work?: { b64: string }; head?: { b64: string } };
+          const changedOk = cb.work !== undefined && cb.head !== undefined && Buffer.from(cb.work.b64, 'base64').toString() === 'a\nchanged\n' && Buffer.from(cb.head.b64, 'base64').toString() === 'a\n';
+          parts.push(`two-sides:${changedOk ? 'equal' : 'DIFFER'}`);
+          const changes = await filesAsk(macF, '/v1/changes');
+          const chb = bodyOf(changes) as { status?: string; files?: { path: string }[]; untracked?: string[] };
+          const changesOk = (chb.files ?? []).some((f) => f.path === 'src/a.txt') && (chb.untracked ?? []).includes('untracked.txt') && !(chb.untracked ?? []).some((u) => /secret|\.env|build\/|\.log$/.test(u));
+          parts.push(`changes:${fhVerdict(changes)}:${changesOk ? 'equal' : `DIFFERS-${JF(chb).slice(0, 80)}`}`);
+          const log = await filesAsk(macF, '/v1/log?skip=0&count=50');
+          const lb = bodyOf(log) as { entries?: { hash: string }[] };
+          parts.push(`log:${fhVerdict(log)}:${JF((lb.entries ?? []).map((e) => e.hash)) === JF(shasMine) ? 'equal' : 'DIFFERS'}`);
+          const commit = await filesAsk(macF, `/v1/commit?sha=${firstSha}`);
+          const kb = bodyOf(commit) as { files?: { path: string }[]; hidden?: number };
+          const kfiles = (kb.files ?? []).map((f) => f.path).sort();
+          parts.push(`commit:${fhVerdict(commit)}:${JF(kfiles)}:hidden${String(kb.hidden)}`);
+          const all = [tree, readme, changed, changes, log, commit];
+          parts.push(all.some(leaks) ? 'CANARY' : 'no-canary');
+          record('FH1', 'a Mac joined with the box reads tree, file, changes, log and commit, honestly', `tree:ok:ok:equal/file:ok:ok:bytes-same/two-sides:equal/changes:ok:equal/log:ok:equal/commit:ok:[".gitignore","README.md","src/a.txt"]:hidden1/no-canary`, parts.join('/'), 'D11 to D15: each answer is what git shows, equal to this client’s own git and bytes; the first commit’s secret (renamed later and ignored today) is counted hidden and never named.');
+        }
+
+        // FH2. His ruling 2 and the hostile rows: every refused path, sha and query.
+        {
+          const refusedPaths = ['.env', '.ENV', 'build/out.txt', 'key.secret', 'sub/x.log', '.git/config', '.GIT/config', '.tortie-shared/x', '../p382-outside/secret.txt', 'src/../.env', './README.md', 'README.MD', 'link-out', 'linkdir-out/secret.txt', 'moved-secret.txt', 'old-secret.txt'];
+          const words: string[] = [];
+          const answers: Answer[] = [];
+          for (const p of refusedPaths) {
+            const a = await filesAsk(macF, `/v1/file?path=${encodeURIComponent(p)}`);
+            answers.push(a);
+            const st = String(bodyOf(a)['status']);
+            words.push(a.status === 200 && (st === 'notshown' || st === 'link') ? 'refused' : `${p}:${fhVerdict(a)}:${st}`);
+          }
+          for (const sha of ['HEAD', firstSha.slice(0, 39), firstSha.toUpperCase(), blobSha, treeSha]) {
+            const a = await filesAsk(macF, `/v1/commit?sha=${encodeURIComponent(sha)}`);
+            answers.push(a);
+            const st = String(bodyOf(a)['status']);
+            words.push(a.status === 200 && st === 'notshown' ? 'refused' : `sha:${fhVerdict(a)}:${st}`);
+          }
+          const oldSide = await filesAsk(macF, `/v1/commit?sha=${secondSha}&path=moved-secret.txt&orig=old-secret.txt`);
+          answers.push(oldSide);
+          words.push(oldSide.status === 200 && String(bodyOf(oldSide)['status']) === 'notshown' ? 'refused' : `old-side:${fhVerdict(oldSide)}`);
+          const queries = ['/v1/file?path=README.md&path=README.md', '/v1/file?path=README.md&x=1', '/v1/log?count=0', '/v1/log?count=51', '/v1/log?skip=-1', '/v1/tree?path=.&depth=4', '/v1/tree?path=.&depth=01', '/v1/changes?x=1'];
+          for (const q of queries) {
+            const a = await filesAsk(macF, q);
+            answers.push(a);
+            words.push(fhVerdict(a) === 'refused-404' ? 'refused' : `${q}:${fhVerdict(a)}`);
+          }
+          const odd = words.filter((w) => w !== 'refused');
+          record('FH2', 'the same Mac asks every path git does not show, every sha that is no commit of HEAD, every malformed query', `refused-x${String(refusedPaths.length + 5 + 1 + queries.length)}/no-canary`, `${odd.length === 0 ? `refused-x${String(words.length)}` : odd.join(',')}/${answers.some(leaks) ? 'CANARY' : 'no-canary'}`, 'his ruling 2, D8, D15, D16: an ignored file, .git, the shared folder, a path out of the folder, a respelling, a link and a secret renamed then ignored are notshown or link; a tree’s, a blob’s, a short or an upper-case sha and HEAD are notshown; a key twice, an unknown key or a number out of bounds is 404 with nothing read.');
+        }
+
+        // FH3. No box, a phone, an Orchestrator Mac and a hand-made scope missing one of the five: 404 each, the port never asked.
+        {
+          const fourOfFive = makePhone('p382 four of five', doorExchangePublic);
+          const routes = [...(routesOf(macF) ?? [])].filter((r) => r !== 'commit');
+          phones = [...phones, { ...fourOfFive.fields, scope: { ...(phones.find((p) => p.id === macF.fields.id)?.scope as object), routes } as never }];
+          bind.updatePocketDoor({ pins: pinsOf(phones) });
+          fourOfFive.tlsCert = pem(tlsModule.issueClientCertificate(tlsModule.pocketTlsMaterial()?.key ?? '', fourOfFive.fields.clientKey, Date.now()));
+          await new Promise((resolve) => setImmediate(resolve));
+          const before = portAsks;
+          const got: string[] = [];
+          for (const who of [macS, good, macO, fourOfFive]) {
+            for (const target of ['/v1/tree?path=.', '/v1/file?path=README.md', '/v1/changes', '/v1/log', `/v1/commit?sha=${firstSha}`]) got.push(fhVerdict(await signedAsk(who, target)));
+          }
+          // THE THIRD ROUND: the same four naming the files protocol: no files line, each refused at its handshake.
+          const parser = stats().parserSockets;
+          const lined: string[] = [];
+          for (const who of [macS, good, macO, fourOfFive]) lined.push(fhVerdict(await signedAsk(who, '/v1/tree?path=.', { alpn: [FILES_ALPN] })));
+          const parserAfter = stats().parserSockets;
+          phones = phones.filter((p) => p.id !== fourOfFive.fields.id);
+          bind.updatePocketDoor({ pins: pinsOf(phones) });
+          record('FH3b', 'the same four name the files protocol: none has a files line', 'nosocketx4-parser-untouched-port-0', `${lined.every((g) => g === 'nosocket') ? `nosocketx${String(lined.length)}` : lined.join(',')}-${parserAfter === parser ? 'parser-untouched' : 'PARSER-REACHED'}-port-${String(portAsks - before)}`, 'the third round: a files line is a key whose pin says files (all five stored); any other key naming the files protocol is refused at its handshake, before a byte of HTTP.');
+          record('FH3', 'a Mac joined without the box, a phone, an Orchestrator Mac and a scope holding four of the five ask every files route', 'refused-404x20-port-0', `${got.every((g) => g === 'refused-404') ? `refused-404x${String(got.length)}` : got.join(',')}-port-${String(portAsks - before)}`, 'D2, D5: only a scope holding all five reaches them; a phone has no scope, a Sessions link without the box and an Orchestrator link store none, and a row holding some is dropped whole by the store’s reader, so the peer handler refuses before the port.');
+        }
+
+        // FH4. A replay of a signed files GET, and one signed by the files Mac sent over the other Mac's connection.
+        {
+          const ts = String(Date.now());
+          const nonce = randomBytes(12).toString('hex');
+          const first = await filesAsk(macF, '/v1/changes', { timestamp: ts, nonce });
+          const again = await filesAsk(macF, '/v1/changes', { timestamp: ts, nonce });
+          const replayWord = lastVerify;
+          // THE THIRD ROUND: another box Mac's FILES LINE (a Mac without the box has none to send it on).
+          const over = await filesAsk(macF, '/v1/changes', { over: macF2 });
+          const channelWord = lastVerify;
+          record('FH4', 'a files GET replayed, and one signed by the files Mac over another Mac’s connection', 'ok/refused-404-replay/refused-404-channel', `${fhVerdict(first)}/${fhVerdict(again)}-${replayWord}/${fhVerdict(over)}-${channelWord}`, 'refusal 6: a files route is signed as every peer route is, so a nonce is spent once and a signature holds only over its own device’s connection.');
+        }
+
+        // FH5. A Mac removed while its read is held: nothing is answered after the Remove.
+        {
+          let release = (): void => undefined;
+          gate = new Promise<void>((resolve) => {
+            release = resolve;
+          });
+          const enteredBefore = entered;
+          const held = filesAsk(macF, '/v1/tree?path=.&depth=1');
+          await until(() => entered > enteredBefore);
+          const kept = phones;
+          phones = phones.filter((p) => p.id !== macF.fields.id);
+          bind.updatePocketDoor({ pins: pinsOf(phones) });
+          await new Promise((resolve) => setImmediate(resolve));
+          release();
+          gate = null;
+          const answer = await held;
+          phones = kept;
+          bind.updatePocketDoor({ pins: pinsOf(phones) });
+          await new Promise((resolve) => setImmediate(resolve));
+          record('FH5', 'a Mac joined with the box is removed while its read is held', 'not-answered-no-canary', `${answer.status === 200 ? `ANSWERED-${String(answer.body.length)}` : 'not-answered'}-${leaks(answer) ? 'CANARY' : 'no-canary'}`, 'refusal 7: after the port answers, a device no longer paired is refused, and the door process cuts a removed pin’s read with no byte.');
+        }
+
+        // FH6. Fifty files GETs at once from one Mac, and six reads of one device straight into the port.
+        {
+          const started = Date.now();
+          await until(() => stats().filesLines === 0, 3_000).catch(() => undefined);
+          const many = await Promise.all(Array.from({ length: 50 }, (_unused, i) => signedAsk(macF, '/v1/tree?path=src&depth=1', { proxy: proxyHeader(`198.51.100.${String(100 + (i % 50))}`), alpn: [FILES_ALPN] }).then((a) => ({ a, at: Date.now() - started }))));
+          const oks = many.filter(({ a }) => a.status === 200).length;
+          const late = many.filter(({ at }) => at > 15_000).length;
+          const leaked = many.some(({ a }) => leaks(a));
+          // Straight into the shipping port, six at once for one device: one in flight, four waiting, the sixth answered null at once.
+          const device = phones.find((p) => p.id === macF.fields.id) as PocketPhoneFields;
+          const six = await Promise.all(Array.from({ length: 6 }, () => shipped.read(device, 'tree', new URLSearchParams('path=.&depth=1'), () => false)));
+          const nulls = six.filter((x) => x === null).length;
+          record('FH6', 'fifty files GETs at once from one Mac; then six reads of one device straight into the port', 'answered-in-15s/some-ok/no-canary/port-null-1', `${late === 0 ? 'answered-in-15s' : `LATE-${String(late)}`}/${oks > 0 ? 'some-ok' : 'NONE-OK'}/${leaked ? 'CANARY' : 'no-canary'}/port-null-${String(nulls)}`, `D17: one read per device at a time, at most four waiting and a fifth refused at once; fifty at once all answered within the door’s 15 s (${String(oks)} of 50 answered 200, the rest 404 or refused at the door).`);
+        }
+
+        // FH7. A POST to each files path: the door process's own refusal, no route, never forwarded.
+        {
+          const before = stats();
+          const got: string[] = [];
+          for (const id of FILES_IDS) {
+            const body = Buffer.from('{}', 'utf8');
+            const ts = String(Date.now());
+            const nonce = randomBytes(12).toString('hex');
+            const headers = {
+              [POCKET_HEADERS.phone]: macF.fields.id,
+              [POCKET_HEADERS.timestamp]: ts,
+              [POCKET_HEADERS.nonce]: nonce,
+              [POCKET_HEADERS.signature]: signAsPhone(macF.signPrivate, { method: 'POST', target: `/v1/${id}`, bodySha256: createHash('sha256').update(body).digest('hex'), timestamp: ts, nonce, binding: macF.binding })
+            };
+            got.push(fhVerdict(await ask('POST', `/v1/${id}`, headers, body, { as: macF })));
+          }
+          await until(() => stats().refused.route >= before.refused.route + FILES_IDS.length);
+          const after = stats();
+          record('FH7', 'a signed POST to each of the five files paths', 'refused-404x5-route-not-forwarded', `${got.every((g) => g === 'refused-404') ? `refused-404x${String(got.length)}` : got.join(',')}-route-${after.forwarded === before.forwarded ? 'not-forwarded' : 'FORWARDED'}`, 'D1: the five are GETs of the peer table; the door process matches a method and a path by equality, so a POST at one of them is no route and main is never asked.');
+        }
+        // FL0 to FL3: THE THIRD ROUND (his ruling of 2026-12-08, "Redesign: own line"), the count itself.
+        {
+          const limits = (await import('../../src/main/pocket/door/limits.js')) as { SHARE_FILES_ALPN?: string; SHARE_WINDOW_ALPN?: string };
+          record('FL0', 'the files line’s and the window’s ALPN protocols, spelled here and shipped', `${FILES_ALPN}/${WINDOW_ALPN}`, `${String(limits.SHARE_FILES_ALPN)}/${String(limits.SHARE_WINDOW_ALPN)}`, 'the third round: this client names the protocols in its own spelling; the shipped constants must be the same words.');
+          await until(() => stats().filesLines === 0, 3_000).catch(() => undefined);
+          /** Hold one TLS line open from `source`, as `who`, naming `alpn`; resolves once its handshake ended or it closed. */
+          const holdLine = (who: Phone, source: string, alpn: string[] | null): Promise<TLSSocket | null> =>
+            new Promise((resolve) => {
+              const raw = netConnect(localPort, '127.0.0.1');
+              openSockets.add(raw);
+              raw.on('error', () => resolve(null));
+              raw.once('connect', () => {
+                raw.write(proxyHeader(source));
+                const t = tlsConnect({ socket: raw, servername: NAME, minVersion: 'TLSv1.3', rejectUnauthorized: false, key: who.tlsKey, cert: who.tlsCert ?? '', ...(alpn === null ? {} : { ALPNProtocols: alpn }) });
+                openSockets.add(t);
+                t.on('error', () => undefined);
+                t.once('secureConnect', () => resolve(t));
+                t.once('close', () => resolve(null));
+              });
+            });
+          const src = '198.51.100.90';
+          const openBefore = stats().open;
+          const four = [await holdLine(macF, src, [WINDOW_ALPN]), await holdLine(macF, src, [WINDOW_ALPN]), await holdLine(macF, src, [WINDOW_ALPN]), await holdLine(good, src, null)];
+          await until(() => stats().open >= openBefore + 4, 3_000).catch(() => undefined);
+          const fifthFiles = await signedAsk(macF, '/v1/tree?path=.&depth=1', { proxy: proxyHeader(src), alpn: [FILES_ALPN] });
+          const fifthPlain = await beforeParser(() => signedAsk(good, '/v1/blocked', { proxy: proxyHeader(src) }), 'source-cap');
+          record('FL1', 'a source holding four: the box Mac’s files line as the fifth, then a fifth ordinary line', 'ok-tree/nosocket-source-cap-parser-untouched', `${fhVerdict(fifthFiles)}-${String(bodyOf(fifthFiles)['status']) === 'ok' ? 'tree' : 'NOT-TREE'}/${fifthPlain}`, 'the third round: a joined Mac granted files holds one line more than its address’s four, and only that line: a fifth ordinary line from the same address is refused before the parser, as P3 reads.');
+          const words: string[] = [];
+          for (const [who, word] of [[good, 'source-cap'], [macS, 'source-cap'], [macO, 'source-cap'], [stranger, 'unknown-key']] as const) {
+            words.push(await beforeParser(() => signedAsk(who, '/v1/tree?path=.', { proxy: proxyHeader(src), alpn: [FILES_ALPN] }), word));
+          }
+          // No certificate: refused at its handshake, `no-certificate` with no window open, `source-cap` beside a join's re-serve window.
+          {
+            const b = stats();
+            const a = await ask('GET', '/v1/tree?path=.', {}, null, { as: null, proxy: proxyHeader(src), alpn: [FILES_ALPN] });
+            await until(() => stats().refused['no-certificate'] + stats().refused['source-cap'] > b.refused['no-certificate'] + b.refused['source-cap'], 3_000).catch(() => undefined);
+            const after = stats();
+            const refusedNow = after.refused['no-certificate'] + after.refused['source-cap'] > b.refused['no-certificate'] + b.refused['source-cap'];
+            words.push(`${verdict(a)}-${refusedNow ? 'refused' : 'NOT-REFUSED'}-${after.parserSockets === b.parserSockets ? 'parser-untouched' : 'PARSER-REACHED'}`);
+          }
+          // The box Mac's second files line while its first is held open.
+          const firstFiles = await holdLine(macF, '198.51.100.91', [FILES_ALPN]);
+          await until(() => stats().filesLines >= 1, 3_000).catch(() => undefined);
+          words.push(await beforeParser(() => signedAsk(macF, '/v1/tree?path=.', { proxy: proxyHeader('198.51.100.91'), alpn: [FILES_ALPN] }), 'source-cap'));
+          record('FL2', 'at the cap, the files protocol named by a phone, a Mac without the box, an Orchestrator Mac, a stranger, no certificate, and the box Mac a second time', 'nosocket-source-cap-parser-untouched/nosocket-source-cap-parser-untouched/nosocket-source-cap-parser-untouched/nosocket-unknown-key-parser-untouched/nosocket-refused-parser-untouched/nosocket-source-cap-parser-untouched', words.join('/'), 'the third round: nothing but a key whose pin says files, with no files line open, is counted apart; every other key naming the protocol is refused before a byte of HTTP.');
+          firstFiles?.destroy();
+          await until(() => stats().filesLines === 0, 3_000).catch(() => undefined);
+          // FL3: a window route on a files line, and main asked nothing.
+          const fwd = stats().forwarded;
+          const onFiles: string[] = [];
+          for (const target of ['/v1/sessions?show=all&group=project&sort=recent', '/v1/blocked']) onFiles.push(fhVerdict(await filesAsk(macF, target)));
+          record('FL3', 'a window route on the box Mac’s files line', 'refused-404x2-not-forwarded', `${onFiles.every((g) => g === 'refused-404') ? `refused-404x${String(onFiles.length)}` : onFiles.join(',')}-${stats().forwarded === fwd ? 'not-forwarded' : 'FORWARDED'}`, 'the third round: a files line carries the five files routes and nothing else, refused route, the 404 of an id nobody has, before main is asked.');
+          for (const t of four) t?.destroy();
+        }
+      } catch (err) {
+        record('FH!', 'the Phase 382 arms ran to their end', 'ran', `threw: ${err instanceof Error ? err.message.slice(0, 200) : String(err)}`, 'every FH arm needs the shipping peer handler, the files port and a scratch repository to load and answer.');
+      } finally {
+        peerHandle = null;
+        bind.updatePocketDoor({ peer: [] });
+        for (const [k, v] of Object.entries(envKept)) {
+          if (v === undefined) delete process.env[k];
+          else process.env[k] = v;
+        }
+        for (const invite of invites.alive()) invites.cancel(invite.id);
+        phones = phones.filter((p) => phonesAtFh.has(p.id));
+        storedInvites = [];
+        storedJoins = [];
+        bind.updatePocketDoor({ pins: pinsOf(phones) });
+        windowSync();
+        listed = listedBeforeFh;
+        served = servedBeforeFh;
         bind.updatePocketDoor({ routes: served });
       }
     }

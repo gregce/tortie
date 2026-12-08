@@ -178,6 +178,11 @@ import {
 // folder on both Macs, Send keys, the second Mac's setup, and the way back's
 // two halves: each started here and stopped in the ordered disposer below.
 import { createPeerDoor, type PeerDoor } from './sharing/peer-door';
+// PHASE 382 (build/p382/SPEC.md D5, D6, D24): the owner's files port, and the
+// joining Mac's probe and live tick for a shared project's files.
+import { createFilesPort } from './sharing/files-door';
+import { isSettingsWindow } from './settings/window';
+import { disposeSharedFiles, startSharedFiles } from './sharing/files';
 import { createPhoneShares } from './sharing/phone-shares';
 import {
   folderLineFor,
@@ -699,6 +704,9 @@ export function installMainCapabilities(
     // the hub made after his press's record and store write, and how many
     // builder keys a Mac was sent. The door's domain names none of them.
     peer: peerDoor,
+    // PHASE 382 (D5, D6): the five files routes' port. It reads the folder of
+    // the verified device's stored scope alone, through git with nothing to run.
+    files: createFilesPort({}),
     orchestrator: {
       remoteOf: (folder) => remoteOf(folder),
       makeHub: (folder, name) => makeHub(folder, name),
@@ -809,6 +817,14 @@ export function installMainCapabilities(
     beginSetup: (joinId) => beginSetup(joinId),
     openOrchestrator: (joinId) => {
       if (openOrchestratorProject(joinId)) raiseAppWindow();
+    }
+  });
+  // PHASE 382 (D19, D24): a joined project's files probe, and its live read
+  // while its tab is open and a window of this app is focused.
+  startSharedFiles({
+    focused: () => {
+      const win = BrowserWindow.getFocusedWindow();
+      return win !== null && !win.isDestroyed() && !isSettingsWindow(win);
     }
   });
   // PHASE 379 (D30, D31; build/p379/SPEC.md WB6): THE WAY BACK. On the second
@@ -1105,6 +1121,8 @@ export async function disposeMainCapabilities(): Promise<MainDisposeOutcome> {
   stopSharingBroadcasts?.();
   stopSharingBroadcasts = null;
   disposeSharedProjects();
+  // PHASE 382: and the joined project's files probe and tick, on the same line.
+  disposeSharedFiles();
   // PHASE 379. And the Orchestrator's synchronous halves, on the same lines:
   // every hold a Mac that joined as an orchestrator parked at his door is
   // answered now as closing, so the door's join below waits for none; the way

@@ -15,6 +15,12 @@
  * The hydration and the subscription are in ./subscriptions, which stays the
  * one lifecycle owner, so a boot retry re-reads without attaching a second
  * handler.
+ *
+ * PHASE 382 (build/p382/SPEC.md D28). A joined project whose files the owner
+ * shared is drawn with the remote face, which asks three helpers below about
+ * the tab's machine. Its id (`share:<joinId>`) names no machine, so each asks
+ * ../sharing/place.ts FIRST for such an id: the label is the join's From,
+ * answering is the join's, and the write folder is `never`, always.
  */
 
 import type { StateCreator } from 'zustand';
@@ -24,6 +30,8 @@ import {
   type WriteFolderMode
 } from '@shared/remote-write-folder';
 import type { Project, SessionMachine } from '@shared/types';
+import { isSharedMachineId } from '@shared/shared-projects';
+import { sharedPlaceOf } from '../sharing/place';
 import type { AppState } from './app-state';
 
 export interface MachinesSlice {
@@ -150,6 +158,9 @@ export function machineLabelFor(
   states: readonly MachineStateView[],
   machineId: string
 ): string {
+  // PHASE 382 (build/p382/SPEC.md D28). A joined project's id names no
+  // machine: its label is the From its link named, never `share:<hex>`.
+  if (isSharedMachineId(machineId)) return sharedPlaceOf(machineId)?.label ?? machineId;
   return states.find((one) => one.id === machineId)?.label ?? machineId;
 }
 
@@ -177,6 +188,8 @@ export function machineAnswering(
   states: readonly MachineStateView[],
   machineId: string
 ): boolean {
+  // PHASE 382 (D28). A joined project answers when the owner's door does.
+  if (isSharedMachineId(machineId)) return sharedPlaceOf(machineId)?.answering === true;
   const link = states.find((one) => one.id === machineId)?.link ?? null;
   return link === 'connected' || link === 'polling';
 }
@@ -289,6 +302,9 @@ export function remoteWriteFolderIn(
   path: string,
   mode: WriteFolderMode
 ): RemoteWriteFolder {
+  // PHASE 382 (D26, D28). A joined project's files are the other Mac's and
+  // nothing here writes them: never a folder, whatever the lists say.
+  if (isSharedMachineId(machineId)) return { refused: 'never', folder: path };
   const view = states.find((one) => one.id === machineId);
   if (view === undefined) return { refused: 'unconfirmed' };
   // A folder a person typed in an earlier build. Main reports one only for a

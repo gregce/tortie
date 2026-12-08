@@ -33,6 +33,12 @@
  * The stored width is the user's INTENT and is never rewritten by a window
  * resize; what renders is `clampSidebarWidth(stored, liveWindow)`. Shrink the
  * window and grow it back and the chosen width returns exactly.
+ *
+ * PHASE 382 (build/p382/SPEC.md D26, D29). A project another Mac shared draws
+ * the Explorer, and Source Control too once its owner shared its files and
+ * history (`sharedViewIsBlank`, ../sharing/place.ts); Search, Context and
+ * Architecture stay the empty view for every share. Its create buttons are off
+ * and their hover is the share's one band, never a remote write sentence.
  */
 
 import React, { useMemo, useRef } from 'react';
@@ -87,6 +93,10 @@ import { Codicon } from '../icons';
 // one of the two is ever on screen.
 import { ActivityBar } from './ActivityBar';
 import { remoteWriteRefusedLabel } from '../machines/explorer';
+// PHASE 382 (build/p382/SPEC.md D26, D29). A joined project's files, when the
+// owner shared them, and the one sentence its write buttons carry.
+import { sharedViewIsBlank, useSharedPlace } from '../sharing/place';
+import { sharedFilesReadOnly } from '../sharing/sharing-copy';
 
 /**
  * The machine a tab's folder is on, as a label, or null when it is this Mac.
@@ -106,6 +116,8 @@ import { remoteWriteRefusedLabel } from '../machines/explorer';
 function useMachineWrite(): {
   label: string;
   refused: RemoteWriteRefusal | null;
+  /** PHASE 382 (D26). A joined project: nothing here writes its files, ever. */
+  shared: boolean;
 } | null {
   const projects = useApp((s) => s.projects);
   const activeProjectId = useApp((s) => s.activeProjectId);
@@ -125,8 +137,18 @@ function useMachineWrite(): {
   );
   return {
     label: machineLabelFor(machineStates, target.machineId),
-    refused: 'refused' in folder ? folder.refused : null
+    refused: 'refused' in folder ? folder.refused : null,
+    shared: isSharedMachineId(target.machineId)
   };
+}
+
+/**
+ * PHASE 382 (D26). The hover of a create button that is off: a joined
+ * project's one sentence, which names the Mac its files are on, and never a
+ * sentence of the remote face's write words; otherwise the face's own.
+ */
+function createRefusedTitle(machine: { label: string; refused: RemoteWriteRefusal; shared: boolean }): string {
+  return machine.shared ? sharedFilesReadOnly(machine.label) : remoteWriteRefusedLabel(machine.refused, machine.label);
 }
 
 /*
@@ -227,7 +249,7 @@ function ExplorerHeader(): React.JSX.Element {
         title={
           machine === null || machineRefused === null
             ? 'New file'
-            : remoteWriteRefusedLabel(machineRefused, machine.label)
+            : createRefusedTitle({ ...machine, refused: machineRefused })
         }
         disabled={!canCreateFile}
         onClick={() => create('file')}
@@ -241,7 +263,7 @@ function ExplorerHeader(): React.JSX.Element {
         title={
           machine === null || machineRefused === null
             ? 'New folder'
-            : remoteWriteRefusedLabel(machineRefused, machine.label)
+            : createRefusedTitle({ ...machine, refused: machineRefused })
         }
         disabled={!canCreateFolder}
         onClick={() => create('dir')}
@@ -327,6 +349,13 @@ export function Sidebar(): React.JSX.Element {
   );
   /** PHASE 378 (D32). A tab another Mac shared: no view but the Explorer reads anything. */
   const shared = isSharedMachineId(project?.machineId);
+  /**
+   * PHASE 382 (D29). A joined project whose owner shared its files and
+   * history: Source Control draws too, through the remote face. Search,
+   * Context and Architecture stay the empty view they are for every share.
+   */
+  const sharedFiles = useSharedPlace(project?.machineId)?.files === true;
+  const sharedBlank = sharedViewIsBlank(shared, sharedFiles, view);
 
   // One status source for the whole sidebar: the SCM store's list feeds the
   // tree's decorations (null → the tree fetches for itself, e.g. non-repo).
@@ -426,11 +455,13 @@ export function Sidebar(): React.JSX.Element {
           still 36px and nothing under it moved. App.tsx draws the 48px column
           instead whenever this row is not drawn. */}
       {activityRow ? <ActivityBar variant="row" /> : null}
-      {shared && view !== 'explorer' ? (
+      {sharedBlank ? (
         // PHASE 378 (build/p378/SPEC.md D32). A project another Mac shared has
         // no folder here: Source Control, Search, Context and Architecture
         // each read one, so for such a tab they draw nothing and ask nothing.
-        // The Explorer guards itself (tree/FilesSection.tsx).
+        // The Explorer guards itself (tree/FilesSection.tsx). PHASE 382 (D29):
+        // a share whose files the owner shared draws Source Control too,
+        // through the remote face, which reads the owner's door through main.
         <div className="sidebar-view" data-view={view} tabIndex={-1} />
       ) : view === 'scm' ? (
         <div className="sidebar-view" data-view="scm" tabIndex={-1}>

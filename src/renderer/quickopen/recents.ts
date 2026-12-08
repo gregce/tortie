@@ -26,11 +26,16 @@
  * nothing matched, so an empty Cmd+P listed nothing for that project. The
  * stored rows did not change and are not migrated. Only what `recentKeys()`
  * hands the worker changed.
+ *
+ * PHASE 382 (build/p382/SPEC.md D25). A file of a project another Mac shared
+ * is never recorded: an entry is a name of the owner's written to this Mac's
+ * disk, and ⌘P lists nothing for such a tab anyway (D29).
  */
 
 import type { QuickOpenRecent } from '@shared/ipc';
 import type { WorkspaceTarget } from '@shared/workspace-target';
 import { LOCAL_MACHINE_ID, rootKeyOf } from '@shared/workspace-target';
+import { isSharedMachineId } from '@shared/shared-projects';
 import { onOpenFile } from '../state/open-file';
 
 /** Kept small on purpose: nobody scrolls back fifty files, and the whole list
@@ -177,6 +182,8 @@ export function startRecordingRecents(): () => void {
     // past the Explorer's rule. Before Phase 343 the Explorer could not open
     // such a file, so leaving it out keeps the palette exactly as it was.
     if (req.throughLink === true) return;
+    // PHASE 382 (D25). A file another Mac shared: its name stays off this disk.
+    if (isSharedMachineId(req.remote?.machineId)) return;
     // PHASE 99 DELETED THE REFUSAL THAT STOOD HERE. Phase 90.3 dropped a file
     // on another machine, because quick open listed this Mac only and such an
     // entry could only ever match a DIFFERENT file that this Mac happens to

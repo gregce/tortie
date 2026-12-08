@@ -89,12 +89,25 @@
  * it is, and lists NOTHING: no `readDir`, no `listTree`, no line about a
  * machine. `loadDir`, `relist` and `refreshLoaded` each ask the same question
  * FIRST and return. One predicate, `readsNothing`, asked in all four.
+ *
+ * ## PHASE 382 — unless its owner shared the files
+ *
+ * A Sessions join whose owner ticked Files and history (build/p382/SPEC.md
+ * D19, D29) reads like a folder on another machine: one `machines:listTree`
+ * through main, which hands a `share:` id to the owner's door, never to ssh.
+ * `readsNothing` is true only for a shared root WITHOUT files
+ * (`../sharing/place.ts`, `sharedReadsNothing`). Main learns whether a join
+ * has files only once its tab opens, so the answer can turn while the root is
+ * held: `setRoot` re-takes the same root when its answer turned, rather than
+ * returning early on an equal target.
  */
 
 import { create } from 'zustand';
 import { REMOTE_TREE_DEPTH, type RemoteTreeListing } from '@shared/ipc';
 import type { FsDirEntry } from '@shared/types';
-import { isSharedMachineId } from '@shared/shared-projects';
+import { sharedPlaceOf, sharedReadsNothing, type SharedPlace } from '../sharing/place';
+import { sharedFilesReadOnly } from '../sharing/sharing-copy';
+import type { TreeRemote } from './use-tree-model';
 import {
   isLocalTarget,
   localPathOf,
@@ -141,7 +154,29 @@ export const REFRESH_CAP_MS = 100;
  * this store never lists. Asked first by every verb that would read.
  */
 export function readsNothing(root: WorkspaceTarget | null): boolean {
-  return root !== null && isSharedMachineId(root.machineId);
+  // PHASE 382 (D29). A share whose owner shared its files reads, through main.
+  return root !== null && sharedReadsNothing(root.machineId);
+}
+
+/**
+ * PHASE 382 (D26, D28). What the Explorer hands its tree for a project another
+ * Mac shared whose owner shared its files: read as a folder on another
+ * machine, labelled with the join's From, with no folder Tortie writes under
+ * and the share's one sentence at the end of its menu. Null for every other
+ * id and for a share without files, whose tab reads nothing.
+ */
+export function sharedTreeRemote(
+  machineId: string,
+  place: SharedPlace | null = sharedPlaceOf(machineId)
+): TreeRemote | null {
+  if (place === null || !place.files) return null;
+  return {
+    machineId,
+    label: place.label,
+    writeFolder: null,
+    readOnlyNote: sharedFilesReadOnly(place.label),
+    shared: true
+  };
 }
 
 /** PHASE 372 (D1). Every own key of both entries, both ways, by `Object.is`. */
@@ -358,6 +393,8 @@ interface FileTreeState {
 export const useFileTree = create<FileTreeState>((set, get) => {
   /** Guards against out-of-order async results after a root switch. */
   let rootSeq = 0;
+  /** PHASE 382 (D19). Whether the root held now was taken as one that reads nothing. */
+  let rootReadsNothing = false;
   /**
    * Reads running right now, one per directory. PHASE 372 (D7): a read is here
    * from its `readDir` call until its answer arrives, whether that answer is
@@ -777,7 +814,10 @@ export const useFileTree = create<FileTreeState>((set, get) => {
       // BY VALUE, and it is the reason sameTarget exists. FilesSection composes
       // a fresh target object on every render, so a comparison by reference
       // would rebuild the whole tree on every frame.
-      if (sameTarget(get().root, target)) return;
+      // PHASE 382 (D19). The same root is taken again when whether it reads
+      // nothing turned (a share's files learned once its tab opened).
+      if (sameTarget(get().root, target) && readsNothing(target) === rootReadsNothing) return;
+      rootReadsNothing = readsNothing(target);
       const seq = ++rootSeq;
       inFlight.clear();
       queued.clear();

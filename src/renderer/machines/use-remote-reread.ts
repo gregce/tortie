@@ -12,6 +12,13 @@
  *   focus     the window regains focus, or the document becomes visible again
  *   write     one of Tortie's OWN writes lands on that machine, announced by
  *             the site that read the answer (../machines/remote-writes.ts)
+ *   moved     PHASE 382 (build/p382/SPEC.md D24), a joined project alone: main's
+ *             live read of the owner's working changes moved
+ *             (`SharedJoin.filesRevision`, read through ../sharing/place.ts).
+ *             A view that is looked at, and holds an answer, reads once more
+ *             per move, through the same coalescing window. Main's read runs
+ *             on the joins' own 3 s tick while the tab is open and the window
+ *             is in front; this hook adds no clock of its own
  *
  * NO TIMER POLL. The one timer in this file is a 150 ms coalescing window,
  * being the same window ../state/repo-changed.ts uses for the local watcher,
@@ -47,6 +54,7 @@ import { isLocalTarget, targetKey } from '@shared/workspace-target';
 import type { WorkspaceTarget } from '@shared/workspace-target';
 import { useApp } from '../state/store';
 import { machineAnswering } from '../state/machines-slice';
+import { useSharedPlace } from '../sharing/place';
 import { createSignInRetry, rereadNow } from './reread';
 import type { RereadHeld } from './reread';
 import { onRemoteWrite, onWindowLooked } from './remote-writes';
@@ -77,6 +85,25 @@ export interface RemoteRereadSpec {
 }
 
 /**
+ * PHASE 382 (build/p382/SPEC.md D24). The moved moment, decided: given the
+ * revision this view last saw (null before its first), the share's revision
+ * now (null for anything that is not a share with files), and what the view
+ * holds and whether it looks, whether ONE read is owed, and the revision it
+ * has now seen. The first revision a view sees is where it starts and never a
+ * move; a view that is not looking, or holds no answer yet, reads nothing.
+ */
+export function movedRead(
+  seen: number | null,
+  revision: number | null,
+  held: RereadHeld,
+  active: boolean
+): { seen: number | null; read: boolean } {
+  if (revision === null) return { seen: null, read: false };
+  if (seen === null || seen === revision) return { seen: revision, read: false };
+  return { seen: revision, read: active && held === 'answered' };
+}
+
+/**
  * Re-read a remote view at the four moments. Returns nothing; the store the
  * consumer reads from is what changes.
  */
@@ -90,8 +117,14 @@ export function useRemoteReread(spec: RemoteRereadSpec): void {
   const key = remote === null ? null : targetKey(remote);
   const machineId = remote === null ? null : remote.machineId;
   const machineStates = useApp((s) => s.machineStates);
+  // PHASE 382 (D24, D28). A joined project's place, subscribed, so its
+  // answering and its live revision move this hook; `machineAnswering` reads
+  // the same place for a `share:` id.
+  const place = useSharedPlace(machineId);
   const answering =
-    machineId !== null && machineAnswering(machineStates, machineId);
+    machineId !== null &&
+    (place !== null ? place.answering : machineAnswering(machineStates, machineId));
+  const revision = place !== null && place.files ? place.revision : null;
 
   // The latest of everything a moment reads, so the moment effects below can
   // key on the moment alone.
@@ -153,6 +186,22 @@ export function useRemoteReread(spec: RemoteRereadSpec): void {
       }
     });
   }, [key, schedule]);
+
+  // -- moved: PHASE 382 (D24), the owner's working changes moved --------------
+  //
+  // Keyed on the revision alone, read once per move. The first revision a
+  // mount sees is where it starts, never a move: the view's own first read
+  // (or the looked moment) already reads what that revision says.
+  // Held with the key it was seen for, so a view moved to another share starts
+  // there rather than reading the other share's number as a move.
+  const seenRevision = useRef<{ key: string | null; seen: number | null }>({ key: null, seen: null });
+  useEffect(() => {
+    const now = latest.current;
+    const seen = seenRevision.current.key === key ? seenRevision.current.seen : null;
+    const next = movedRead(seen, key === null ? null : revision, now.held, now.active);
+    seenRevision.current = { key, seen: next.seen };
+    if (next.read) schedule();
+  }, [key, revision, schedule]);
 
   // -- write: one of Tortie's own writes landed on that machine --------------
   useEffect(() => {

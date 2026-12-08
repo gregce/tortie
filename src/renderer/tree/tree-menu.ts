@@ -126,6 +126,16 @@ export interface TreeMenuCapabilities {
    * is a folder on another machine whose entries Tortie may not change.
    */
   remoteWriteEntries?: boolean;
+  /**
+   * PHASE 382 (build/p382/SPEC.md D26, §9). True for the rows of a project
+   * another Mac shared, whose files that Mac's owner let this one read. The
+   * rows are read only and on that Mac, so on top of every remote absence
+   * above, Copy Path is absent too: an absolute path names a folder on the
+   * owner's Mac that nothing here can reach, and his share named no path of
+   * his to hand on. Open, Open in New Tab and Copy Relative Path stay, and no
+   * verb that writes crosses whatever the other two flags say.
+   */
+  shared?: boolean;
 }
 
 export interface TreeMenuActions {
@@ -174,7 +184,9 @@ export function buildTreeMenu(
   // rather than disabled: a row nobody can use is noise on a 24 px menu, and
   // the one disabled line at the end says why once.
   const note = caps.readOnlyNote ?? null;
-  const remote = note !== null;
+  // PHASE 382 (D26). A joined project's rows are remote rows that never write.
+  const shared = caps.shared === true;
+  const remote = note !== null || shared;
   // PHASE 343. A row under a link, or a selection holding one. Every verb that
   // writes is absent rather than disabled, for the reason the remote note gives
   // above, and History too, because `git log` through a link prints nothing
@@ -273,9 +285,11 @@ export function buildTreeMenu(
   // without the other.
   const canCreateFile =
     !underLink &&
+    !shared &&
     ((caps.mutate && !remote) || (remote && caps.remoteCreateFile === true));
   const canCreateFolder =
     !underLink &&
+    !shared &&
     ((caps.mutate && !remote) || (remote && caps.remoteWriteEntries === true));
   if (canCreateFile) {
     items.push({
@@ -301,6 +315,7 @@ export function buildTreeMenu(
   // the far side.
   const canRename =
     !underLink &&
+    !shared &&
     ((caps.mutate && !remote) || (remote && caps.remoteWriteEntries === true));
   if (canRename && single !== undefined) {
     items.push('sep', {
@@ -361,19 +376,20 @@ export function buildTreeMenu(
     });
   }
   if (selection.length > 0) {
-    locate.push(
-      {
+    // PHASE 382 (D26). A joined project's rows copy their relative path alone.
+    if (!shared) {
+      locate.push({
         label: many ? 'Copy Paths' : 'Copy Path',
         ...menuGlyph('copy'),
         run: () => actions.copyPaths(selection, false)
-      },
-      {
-        label: many ? 'Copy Relative Paths' : 'Copy Relative Path',
-        ...menuGlyph('copy'),
-        run: () => actions.copyPaths(selection, true)
-      }
-    );
-  } else if (canonical === null) {
+      });
+    }
+    locate.push({
+      label: many ? 'Copy Relative Paths' : 'Copy Relative Path',
+      ...menuGlyph('copy'),
+      run: () => actions.copyPaths(selection, true)
+    });
+  } else if (canonical === null && !shared) {
     // Root menu: the project folder itself is still worth reaching.
     locate.push({
       label: 'Copy Path',
@@ -394,7 +410,7 @@ export function buildTreeMenu(
   // PHASE 343. ONE footnote. Under a link it is the link's line on either
   // computer, and on another machine it REPLACES the machine's note: the link
   // is the nearer reason, and two disabled lines would be noise.
-  const footnote = underLink ? LINK_READ_ONLY_NOTE : remote ? note : null;
+  const footnote = underLink ? LINK_READ_ONLY_NOTE : note;
   if (footnote !== null && items.length > 0) {
     items.push('sep', { label: footnote, disabled: true, run: () => undefined });
   }

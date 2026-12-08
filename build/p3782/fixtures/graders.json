@@ -1,6 +1,6 @@
 {
- "about": "probe:p3782 grader fixtures (build/p3782/probe-p3782.mjs --grader-self-test): one honest reading per arm, model readings from build/p3782/SPEC.md (§0.1's parent shapes, D2's rail, §5's words), rebased onto 0.120.0 by build/p3793/SPEC.md D12, and EF, EM, ES and EP from build/p3793/SPEC.md §5 and §8; broken readings each red on the clause it names alone, readings that must still pass, and readings missing what an arm needs, which read UNREADABLE. Every path, name and number is made up. Phase 379.4 (his answers of 2026-12-06): HEAD's RAIL reading is his new rail, Diagnostics above Remote Access, which holds Phone, Machines and Shared Projects and ends the rail; the parent's stays 0.120.0's. Phase 380.1 (build/p3801/SPEC.md D3, D13): the Sessions line says agent and shell sessions (59 words on the empty face), and HEAD's open link row carries the shell mark, which EP takes out of HEAD's page and requires once.",
- "readings": 273,
+ "about": "probe:p3782 grader fixtures (build/p3782/probe-p3782.mjs --grader-self-test): one honest reading per arm, model readings from build/p3782/SPEC.md (§0.1's parent shapes, D2's rail, §5's words), rebased onto 0.120.0 by build/p3793/SPEC.md D12, and EF, EM, ES and EP from build/p3793/SPEC.md §5 and §8; broken readings each red on the clause it names alone, readings that must still pass, and readings missing what an arm needs, which read UNREADABLE. Every path, name and number is made up. Phase 379.4 (his answers of 2026-12-06): HEAD's RAIL reading is his new rail, Diagnostics above Remote Access, which holds Phone, Machines and Shared Projects and ends the rail; the parent's stays 0.120.0's. Phase 380.1 (build/p3801/SPEC.md D3, D13): the Sessions line says agent and shell sessions (59 words on the empty face), and HEAD's open link row carries the shell mark, which EP takes out of HEAD's page and requires once. Phase 382 moved SH, ES and EP on purpose (build/p382/SPEC.md D30, D31, §10.2): HEAD's Sessions sheet draws the Files and history box, ticked, under Mode, and its line names files and history; each draft is asked with the box; an open link's row carries the files mark. moved382 keeps the three readings before it, each of which must no longer pass.",
+ "readings": 281,
  "honest": {
   "RAIL": {
    "parent": {
@@ -5348,7 +5348,8 @@
        "<RUN>/p1",
        {
         "<undefined>": true
-       }
+       },
+       true
       ]
      }
     ]
@@ -5385,7 +5386,7 @@
       "on": false
      }
     ],
-    "line": "Lets the first Mac that opens your link before Thu 16:09 read agent and shell sessions of p1 (<RUN>/p1).",
+    "line": "Lets the first Mac that opens your link before Thu 16:09 read agent and shell sessions, files and history of p1 (<RUN>/p1).",
     "reachable": {
      "title": "This Mac can be reached",
      "state": "p330-mac.tail00000.ts.net"
@@ -5397,14 +5398,14 @@
     },
     "openPhone": false,
     "phoneWord": false,
-    "words": 34,
+    "words": 40,
     "els": {
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0": {
       "r": {
        "x": 0,
        "y": 0,
        "w": 480,
-       "h": 330
+       "h": 362
       },
       "t": null
      },
@@ -5426,6 +5427,43 @@
       },
       "t": null
      },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.field.sharing-files#0": {
+      "r": {
+       "x": 21,
+       "y": 101,
+       "w": 438,
+       "h": 20
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.field.sharing-files#0 > label.preset-row#0": {
+      "r": {
+       "x": 21,
+       "y": 101,
+       "w": 140,
+       "h": 20
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.field.sharing-files#0 > label.preset-row#0 > input.preset-check[data-sharing-files]#0": {
+      "r": {
+       "x": 21,
+       "y": 104,
+       "w": 14,
+       "h": 14
+      },
+      "t": "",
+      "v": "on"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.field.sharing-files#0 > label.preset-row#0 > span.preset-label#0": {
+      "r": {
+       "x": 41,
+       "y": 102,
+       "w": 120,
+       "h": 18
+      },
+      "t": "Files and history"
+     },
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-mode#0 > span.sharing-mode-label#0": {
       "r": {
        "x": 21,
@@ -5438,7 +5476,7 @@
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0": {
       "r": {
        "x": 21,
-       "y": 101,
+       "y": 133,
        "w": 438,
        "h": 40
       },
@@ -5447,16 +5485,16 @@
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0 > span#0": {
       "r": {
        "x": 41,
-       "y": 101,
+       "y": 133,
        "w": 418,
        "h": 40
       },
-      "t": "Lets the first Mac that opens your link before Thu 16:09 read agent and shell sessions of p1 (<RUN>/p1)."
+      "t": "Lets the first Mac that opens your link before Thu 16:09 read agent and shell sessions, files and history of p1 (<RUN>/p1)."
      },
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0": {
       "r": {
        "x": 21,
-       "y": 153,
+       "y": 185,
        "w": 438,
        "h": 42
       },
@@ -5465,7 +5503,7 @@
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0 > div.phone-step#0 > div.phone-step-head#0 > span.phone-step-title#0": {
       "r": {
        "x": 66,
-       "y": 165,
+       "y": 197,
        "w": 160,
        "h": 18
       },
@@ -5474,7 +5512,7 @@
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0": {
       "r": {
        "x": 21,
-       "y": 207,
+       "y": 239,
        "w": 438,
        "h": 20
       },
@@ -5484,7 +5522,7 @@
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0 > summary#0": {
       "r": {
        "x": 21,
-       "y": 207,
+       "y": 239,
        "w": 438,
        "h": 20
       },
@@ -5493,7 +5531,7 @@
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0": {
       "r": {
        "x": 21,
-       "y": 281,
+       "y": 313,
        "w": 438,
        "h": 28
       },
@@ -5502,7 +5540,7 @@
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-secondary#0": {
       "r": {
        "x": 286,
-       "y": 281,
+       "y": 313,
        "w": 68,
        "h": 28
       },
@@ -5516,7 +5554,7 @@
      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-primary[data-sharing-press=make-link]#0": {
       "r": {
        "x": 362,
-       "y": 281,
+       "y": 313,
        "w": 97,
        "h": 28
       },
@@ -5527,7 +5565,13 @@
        "disabled": false
       }
      }
-    }
+    },
+    "filesBox": [
+     {
+      "checked": true,
+      "disabled": false
+     }
+    ]
    },
    "cancel": {
     "closed": true,
@@ -6942,7 +6986,8 @@
        "<HOME>/p2",
        {
         "<undefined>": true
-       }
+       },
+       true
       ],
       "answer": {
        "line": "Lets the first Mac that opens your link before Sun 12:41 read your Claude Code sessions of p2 (<HOME>/p2).",
@@ -6989,7 +7034,8 @@
        "<HOME>/p2",
        {
         "<undefined>": true
-       }
+       },
+       true
       ],
       "answer": {
        "line": "Lets the first Mac that opens your link before Sun 12:41 read your Claude Code sessions of p2 (<HOME>/p2).",
@@ -7380,6 +7426,24 @@
         "label": null,
         "disabled": false
        }
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-files#0": {
+       "r": {
+        "x": 218.2,
+        "y": 109,
+        "w": 14,
+        "h": 14
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-files#0 > span.gmux-icon.sharing-glyph#0": {
+       "r": {
+        "x": 218.2,
+        "y": 109,
+        "w": 14,
+        "h": 14
+       },
+       "t": null
       }
      }
     }
@@ -8551,7 +8615,7 @@
    "name": "the re-ask carried a second argument",
    "expect": "fail",
    "mustFail": [
-    "the sheet asked main for its draft once more, with the folder alone"
+    "the sheet asked main for its draft once more, with the folder and the ticked box"
    ],
    "ops": [
     {
@@ -8568,7 +8632,7 @@
    "name": "the sheet asked twice",
    "expect": "fail",
    "mustFail": [
-    "the sheet asked main for its draft once more, with the folder alone"
+    "the sheet asked main for its draft once more, with the folder and the ticked box"
    ],
    "ops": [
     {
@@ -8591,7 +8655,7 @@
    "name": "Make link 5 px lower than the parent drew it",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark"
+    "the door-on face is the parent's but the line's minute, the box and its files and history, and the line says agent and shell sessions with no Claude Code mark"
    ],
    "ops": [
     {
@@ -8611,7 +8675,7 @@
    "name": "Make link cannot be pressed on the door-on face",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark"
+    "the door-on face is the parent's but the line's minute, the box and its files and history, and the line says agent and shell sessions with no Claude Code mark"
    ],
    "ops": [
     {
@@ -8625,7 +8689,7 @@
    "name": "the door-on face names another Mac",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark"
+    "the door-on face is the parent's but the line's minute, the box and its files and history, and the line says agent and shell sessions with no Claude Code mark"
    ],
    "ops": [
     {
@@ -10694,7 +10758,7 @@
    "name": "the Settings window asked for an Orchestrator draft",
    "expect": "fail",
    "mustFail": [
-    "one proposeShare from the Settings window, with p2's folder alone"
+    "one proposeShare from the Settings window, with p2's folder and the ticked box"
    ],
    "ops": [
     {
@@ -10711,7 +10775,7 @@
    "name": "the Settings window asked twice",
    "expect": "fail",
    "mustFail": [
-    "one proposeShare from the Settings window, with p2's folder alone"
+    "one proposeShare from the Settings window, with p2's folder and the ticked box"
    ],
    "ops": [
     {
@@ -10725,7 +10789,7 @@
    "name": "File → Share Project… asked for p1's folder",
    "expect": "fail",
    "mustFail": [
-    "File → Share Project… on p2: one proposeShare from the main window, with the same folder"
+    "File → Share Project… on p2: one proposeShare from the main window, with the same folder and the ticked box"
    ],
    "ops": [
     {
@@ -10945,7 +11009,7 @@
    "name": "the invite row 4 px lower at HEAD",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the shell mark and the files mark, the link's minute masked"
    ],
    "ops": [
     {
@@ -10966,7 +11030,7 @@
    "name": "the link row's label reworded at HEAD",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the shell mark and the files mark, the link's minute masked"
    ],
    "ops": [
     {
@@ -10986,7 +11050,7 @@
    "name": "the link row's label 3 px lower at HEAD",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the shell mark and the files mark, the link's minute masked"
    ],
    "ops": [
     {
@@ -11007,7 +11071,7 @@
    "name": "an element HEAD alone draws",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the shell mark and the files mark, the link's minute masked"
    ],
    "ops": [
     {
@@ -11450,7 +11514,8 @@
    "name": "Phase 380: HEAD's door-on face is 0.120.0's, a Claude Code line after the mark",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark"
+    "the door-on face is the parent's but the line's minute, the box and its files and history, and the line says agent and shell sessions with no Claude Code mark",
+    "Phase 382: the Sessions sheet draws the Files and history box once, ticked, and its line names files and history"
    ],
    "ops": [
     {
@@ -11648,7 +11713,7 @@
    "name": "Phase 380: the mark is drawn before HEAD's every-agent line",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark"
+    "the door-on face is the parent's but the line's minute, the box and its files and history, and the line says agent and shell sessions with no Claude Code mark"
    ],
    "ops": [
     {
@@ -11839,7 +11904,8 @@
    "name": "Phase 380: HEAD's page still draws the glyph line",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the shell mark and the files mark, the link's minute masked",
+    "Phase 382: HEAD draws the files mark once, on the open link's row, with no words of its own, and the parent none"
    ],
    "ops": [
     {
@@ -12056,7 +12122,8 @@
    "name": "Phase 380: the glyph line gone but nothing below it moved up",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the shell mark and the files mark, the link's minute masked",
+    "Phase 382: HEAD draws the files mark once, on the open link's row, with no words of its own, and the parent none"
    ],
    "ops": [
     {
@@ -12251,7 +12318,7 @@
    "name": "Phase 380: the card moved up by more than the rest",
    "expect": "fail",
    "mustFail": [
-    "the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked"
+    "the page with a share: every element, rectangle and word the parent's but the glyph line, the shell mark and the files mark, the link's minute masked"
    ],
    "ops": [
     {
@@ -12290,7 +12357,8 @@
    "name": "Phase 380.1: HEAD's line says 0.122.0's agent sessions",
    "expect": "fail",
    "mustFail": [
-    "the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark"
+    "the door-on face is the parent's but the line's minute, the box and its files and history, and the line says agent and shell sessions with no Claude Code mark",
+    "Phase 382: the Sessions sheet draws the Files and history box once, ticked, and its line names files and history"
    ],
    "ops": [
     {
@@ -12375,6 +12443,1505 @@
      "value": "They see your agent sessions, and type into them if you allow."
     }
    ]
+  },
+  {
+   "arm": "SH",
+   "name": "Phase 382: the box drawn unticked",
+   "expect": "fail",
+   "mustFail": [
+    "Phase 382: the Sessions sheet draws the Files and history box once, ticked, and its line names files and history"
+   ],
+   "ops": [
+    {
+     "set": "on.filesBox.0.checked",
+     "value": false
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Phase 382: the box drawn twice",
+   "expect": "fail",
+   "mustFail": [
+    "Phase 382: the Sessions sheet draws the Files and history box once, ticked, and its line names files and history"
+   ],
+   "ops": [
+    {
+     "push": "on.filesBox",
+     "value": {
+      "checked": true,
+      "disabled": false
+     }
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Phase 382: Details 5 px lower than the box allows",
+   "expect": "fail",
+   "mustFail": [
+    "the door-on face is the parent's but the line's minute, the box and its files and history, and the line says agent and shell sessions with no Claude Code mark"
+   ],
+   "ops": [
+    {
+     "nudge": [
+      "on",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0 > summary#0",
+      "r"
+     ],
+     "side": "y",
+     "by": 5
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Phase 382: the box's label reworded",
+   "expect": "fail",
+   "mustFail": [
+    "Phase 382: the Sessions sheet draws the Files and history box once, ticked, and its line names files and history"
+   ],
+   "ops": [
+    {
+     "set": [
+      "on",
+      "els",
+      "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.field.sharing-files#0 > label.preset-row#0 > span.preset-label#0",
+      "t"
+     ],
+     "value": "Files"
+    }
+   ]
+  },
+  {
+   "arm": "SH",
+   "name": "Phase 382: the re-ask without the box",
+   "expect": "fail",
+   "mustFail": [
+    "the sheet asked main for its draft once more, with the folder and the ticked box"
+   ],
+   "ops": [
+    {
+     "set": "reask.calls.0.args",
+     "value": [
+      "<RUN>/p1",
+      {
+       "<undefined>": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "ES",
+   "name": "Phase 382: the Settings pick asked with the box off",
+   "expect": "fail",
+   "mustFail": [
+    "one proposeShare from the Settings window, with p2's folder and the ticked box"
+   ],
+   "ops": [
+    {
+     "set": "settings.calls.0.args",
+     "value": [
+      "<HOME>/p2",
+      {
+       "<undefined>": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "Phase 382: two files marks on the row",
+   "expect": "fail",
+   "mustFail": [
+    "Phase 382: HEAD draws the files mark once, on the open link's row, with no words of its own, and the parent none"
+   ],
+   "ops": [
+    {
+     "set": [
+      "head",
+      "page",
+      "els",
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-files#1"
+     ],
+     "value": {
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 14,
+       "h": 14
+      },
+      "t": null
+     }
+    }
+   ]
+  },
+  {
+   "arm": "EP",
+   "name": "Phase 382: the files mark draws words",
+   "expect": "fail",
+   "mustFail": [
+    "Phase 382: HEAD draws the files mark once, on the open link's row, with no words of its own, and the parent none"
+   ],
+   "ops": [
+    {
+     "set": [
+      "head",
+      "page",
+      "els",
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-files#0 > span.gmux-icon.sharing-glyph#0",
+      "t"
+     ],
+     "value": "Files and history"
+    }
+   ]
   }
- ]
+ ],
+ "moved382": {
+  "SH": {
+   "project": "p1",
+   "folder": "<RUN>/p1",
+   "name": "p330-mac.tail00000.ts.net",
+   "parentOff": {
+    "open": true,
+    "title": "Share p1",
+    "connection": "sheet",
+    "notes": [
+     "Your iPhone uses the same connection."
+    ],
+    "buttons": [
+     {
+      "text": "Cancel",
+      "cls": "btn btn-secondary",
+      "press": null,
+      "disabled": false
+     },
+     {
+      "text": "Turn on",
+      "cls": "btn btn-primary",
+      "press": "turn-on",
+      "disabled": false
+     }
+    ],
+    "mode": false,
+    "segments": null,
+    "line": null,
+    "reachable": null,
+    "details": null,
+    "makeLink": {
+     "drawn": false,
+     "disabled": null
+    },
+    "openPhone": false,
+    "phoneWord": false,
+    "words": 19,
+    "wordList": [
+     "Share",
+     "p1",
+     "Tailscale",
+     "on",
+     "this",
+     "Mac",
+     "Installed",
+     "Publish",
+     "this",
+     "Mac",
+     "Your",
+     "iPhone",
+     "uses",
+     "the",
+     "same",
+     "connection.",
+     "Cancel",
+     "Turn",
+     "on"
+    ],
+    "text": "Share p1\n1\nTailscale on this Mac\nInstalled\n2\nPublish this Mac\nYour iPhone uses the same connection.\nCancel\nTurn on",
+    "door": {
+     "steps": [
+      {
+       "id": "tailscale",
+       "state": "installed",
+       "title": "Tailscale on this Mac",
+       "stateText": "Installed",
+       "lines": [],
+       "actions": []
+      },
+      {
+       "id": "publish",
+       "state": "",
+       "title": "Publish this Mac",
+       "stateText": null,
+       "lines": [],
+       "actions": []
+      }
+     ],
+     "confirm": false,
+     "confirmCount": 0,
+     "face": null,
+     "added": null,
+     "lines": null,
+     "actionsDisplay": null,
+     "allow": null,
+     "approval": null,
+     "openTailscale": false
+    },
+    "els": {
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0": {
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 480,
+       "h": 262
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > h2.modal-title#0": {
+      "r": {
+       "x": 21,
+       "y": 21,
+       "w": 438,
+       "h": 28
+      },
+      "t": "Share p1"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div[data-connection=sheet]#0": {
+      "r": {
+       "x": 21,
+       "y": 61,
+       "w": 438,
+       "h": 132
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div[data-connection=sheet]#0 > p[data-connection-note]#0": {
+      "r": {
+       "x": 21,
+       "y": 169,
+       "w": 438,
+       "h": 18
+      },
+      "t": "Your iPhone uses the same connection."
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0": {
+      "r": {
+       "x": 21,
+       "y": 213,
+       "w": 438,
+       "h": 28
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-secondary#0": {
+      "r": {
+       "x": 271,
+       "y": 213,
+       "w": 76,
+       "h": 28
+      },
+      "t": "Cancel",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-primary[data-sharing-press=turn-on]#0": {
+      "r": {
+       "x": 355,
+       "y": 213,
+       "w": 104,
+       "h": 28
+      },
+      "t": "Turn on",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     }
+    }
+   },
+   "parentOn": {
+    "open": true,
+    "title": "Share p1",
+    "connection": null,
+    "notes": [],
+    "buttons": [
+     {
+      "text": "Cancel",
+      "cls": "btn btn-secondary",
+      "press": null,
+      "disabled": false
+     },
+     {
+      "text": "Make link",
+      "cls": "btn btn-primary",
+      "press": "make-link",
+      "disabled": false
+     }
+    ],
+    "mode": true,
+    "segments": [
+     {
+      "id": "sessions",
+      "text": "Sessions",
+      "on": true
+     },
+     {
+      "id": "orchestrator",
+      "text": "Orchestrator",
+      "on": false
+     }
+    ],
+    "line": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (<RUN>/p1).",
+    "reachable": {
+     "title": "This Mac can be reached",
+     "state": "p330-mac.tail00000.ts.net"
+    },
+    "details": "Details",
+    "makeLink": {
+     "drawn": true,
+     "disabled": false
+    },
+    "openPhone": false,
+    "phoneWord": false,
+    "words": 34,
+    "els": {
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0": {
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 480,
+       "h": 330
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > h2.modal-title#0": {
+      "r": {
+       "x": 21,
+       "y": 21,
+       "w": 438,
+       "h": 28
+      },
+      "t": "Share p1"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-mode#0": {
+      "r": {
+       "x": 21,
+       "y": 61,
+       "w": 438,
+       "h": 28
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-mode#0 > span.sharing-mode-label#0": {
+      "r": {
+       "x": 21,
+       "y": 66,
+       "w": 40,
+       "h": 18
+      },
+      "t": "Mode"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0": {
+      "r": {
+       "x": 21,
+       "y": 101,
+       "w": 438,
+       "h": 40
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0 > span.gmux-icon.sharing-glyph#0": {
+      "r": {
+       "x": 21,
+       "y": 104,
+       "w": 14,
+       "h": 14
+      },
+      "t": ""
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0 > span#0": {
+      "r": {
+       "x": 41,
+       "y": 101,
+       "w": 418,
+       "h": 40
+      },
+      "t": "Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of p1 (<RUN>/p1)."
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0": {
+      "r": {
+       "x": 21,
+       "y": 153,
+       "w": 438,
+       "h": 42
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0 > div.phone-step#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+      "r": {
+       "x": 66,
+       "y": 165,
+       "w": 160,
+       "h": 18
+      },
+      "t": "This Mac can be reached"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0": {
+      "r": {
+       "x": 21,
+       "y": 207,
+       "w": 438,
+       "h": 20
+      },
+      "t": null,
+      "o": false
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0 > summary#0": {
+      "r": {
+       "x": 21,
+       "y": 207,
+       "w": 438,
+       "h": 20
+      },
+      "t": "Details"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0": {
+      "r": {
+       "x": 21,
+       "y": 281,
+       "w": 438,
+       "h": 28
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-secondary#0": {
+      "r": {
+       "x": 286,
+       "y": 281,
+       "w": 68,
+       "h": 28
+      },
+      "t": "Cancel",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-primary[data-sharing-press=make-link]#0": {
+      "r": {
+       "x": 362,
+       "y": 281,
+       "w": 97,
+       "h": 28
+      },
+      "t": "Make link",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     }
+    }
+   },
+   "live": {
+    "hooks": {
+     "ok": true,
+     "handlers": 287,
+     "watched": [
+      "pocket:setDoor",
+      "pocket:confirmDoor",
+      "pocket:recheck",
+      "sharing:proposeShare",
+      "sharing:confirmShare",
+      "projects:list",
+      "ui:popupMenu"
+     ],
+     "forkHooked": true,
+     "openHooked": true,
+     "errors": [],
+     "menuReplaced": true,
+     "popupHooked": true
+    },
+    "proposeAtMount": 1,
+    "settingsCalls": 9
+   },
+   "off": {
+    "open": true,
+    "title": "Share p1",
+    "connection": "sheet",
+    "notes": [
+     "Your iPhone uses the same connection."
+    ],
+    "buttons": [
+     {
+      "text": "Cancel",
+      "cls": "btn btn-secondary",
+      "press": null,
+      "disabled": false
+     },
+     {
+      "text": "Turn on",
+      "cls": "btn btn-primary",
+      "press": "turn-on",
+      "disabled": false
+     }
+    ],
+    "mode": false,
+    "segments": null,
+    "line": null,
+    "reachable": null,
+    "details": null,
+    "makeLink": {
+     "drawn": false,
+     "disabled": null
+    },
+    "openPhone": false,
+    "phoneWord": false,
+    "words": 19,
+    "wordList": [
+     "Share",
+     "p1",
+     "Tailscale",
+     "on",
+     "this",
+     "Mac",
+     "Installed",
+     "Publish",
+     "this",
+     "Mac",
+     "Your",
+     "iPhone",
+     "uses",
+     "the",
+     "same",
+     "connection.",
+     "Cancel",
+     "Turn",
+     "on"
+    ],
+    "text": "Share p1\n1\nTailscale on this Mac\nInstalled\n2\nPublish this Mac\nYour iPhone uses the same connection.\nCancel\nTurn on",
+    "door": {
+     "steps": [
+      {
+       "id": "tailscale",
+       "state": "installed",
+       "title": "Tailscale on this Mac",
+       "stateText": "Installed",
+       "lines": [],
+       "actions": []
+      },
+      {
+       "id": "publish",
+       "state": "",
+       "title": "Publish this Mac",
+       "stateText": null,
+       "lines": [],
+       "actions": []
+      }
+     ],
+     "confirm": false,
+     "confirmCount": 0,
+     "face": null,
+     "added": null,
+     "lines": null,
+     "actionsDisplay": null,
+     "allow": null,
+     "approval": null,
+     "openTailscale": false
+    },
+    "els": {
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0": {
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 480,
+       "h": 262
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > h2.modal-title#0": {
+      "r": {
+       "x": 21,
+       "y": 21,
+       "w": 438,
+       "h": 28
+      },
+      "t": "Share p1"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div[data-connection=sheet]#0": {
+      "r": {
+       "x": 21,
+       "y": 61,
+       "w": 438,
+       "h": 132
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div[data-connection=sheet]#0 > p[data-connection-note]#0": {
+      "r": {
+       "x": 21,
+       "y": 169,
+       "w": 438,
+       "h": 18
+      },
+      "t": "Your iPhone uses the same connection."
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0": {
+      "r": {
+       "x": 21,
+       "y": 213,
+       "w": 438,
+       "h": 28
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-secondary#0": {
+      "r": {
+       "x": 271,
+       "y": 213,
+       "w": 76,
+       "h": 28
+      },
+      "t": "Cancel",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-primary[data-sharing-press=turn-on]#0": {
+      "r": {
+       "x": 355,
+       "y": 213,
+       "w": 104,
+       "h": 28
+      },
+      "t": "Turn on",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     }
+    }
+   },
+   "ret": {
+    "focused": true,
+    "open": true,
+    "setDoor": 0,
+    "confirmDoor": 0
+   },
+   "turnOn": {
+    "clicked": true,
+    "calls": [
+     {
+      "from": "main",
+      "at": 1000,
+      "args": [
+       {
+        "on": true
+       }
+      ]
+     }
+    ]
+   },
+   "confirm": {
+    "appeared": true,
+    "publishState": "confirm",
+    "confirmCount": 1,
+    "face": [
+     [
+      "Reachable at",
+      "p330-mac.tail00000.ts.net:8443"
+     ],
+     [
+      "Your phone can",
+      "Read and answer your sessions"
+     ],
+     [
+      "Phones",
+      "None yet"
+     ],
+     [
+      "Alerts",
+      "Off"
+     ]
+    ],
+    "statusFace": [
+     [
+      "Reachable at",
+      "p330-mac.tail00000.ts.net:8443"
+     ],
+     [
+      "Your phone can",
+      "Read and answer your sessions"
+     ],
+     [
+      "Phones",
+      "None yet"
+     ],
+     [
+      "Alerts",
+      "Off"
+     ]
+    ],
+    "added": [],
+    "statusAdded": [],
+    "lines": [
+     "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+     "Publishes it with <RUN>/tailscale/tailscale",
+     "Starts answering when Tortie starts",
+     "Answers these and nothing else: blocked, sessions",
+     "Tells your phone nothing through Apple",
+     "Allows no phone yet"
+    ],
+    "statusLines": [
+     "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+     "Publishes it with <RUN>/tailscale/tailscale",
+     "Starts answering when Tortie starts",
+     "Answers these and nothing else: blocked, sessions",
+     "Tells your phone nothing through Apple",
+     "Allows no phone yet"
+    ],
+    "actionsDisplay": "flex",
+    "confirmBefore": 0
+   },
+   "allow": {
+    "clicked": true,
+    "calls": [
+     {
+      "from": "main",
+      "at": 2000,
+      "args": [
+       {
+        "linesRead": [
+         "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+         "Publishes it with <RUN>/tailscale/tailscale",
+         "Starts answering when Tortie starts",
+         "Answers these and nothing else: blocked, sessions",
+         "Tells your phone nothing through Apple",
+         "Allows no phone yet"
+        ],
+        "hashRead": "made-up-door-hash"
+       }
+      ]
+     }
+    ],
+    "statusLines": [
+     "Answers on the internet at https://p330-mac.tail00000.ts.net:8443, through Tailscale Funnel on standin@example.com",
+     "Publishes it with <RUN>/tailscale/tailscale",
+     "Starts answering when Tortie starts",
+     "Answers these and nothing else: blocked, sessions",
+     "Tells your phone nothing through Apple",
+     "Allows no phone yet"
+    ],
+    "statusHash": "made-up-door-hash"
+   },
+   "published": {
+    "listening": true,
+    "funnelStarts": 1,
+    "doorForks": 1
+   },
+   "reask": {
+    "calls": [
+     {
+      "from": "main",
+      "at": 3000,
+      "args": [
+       "<RUN>/p1",
+       {
+        "<undefined>": true
+       }
+      ]
+     }
+    ]
+   },
+   "on": {
+    "open": true,
+    "title": "Share p1",
+    "connection": null,
+    "notes": [],
+    "buttons": [
+     {
+      "text": "Cancel",
+      "cls": "btn btn-secondary",
+      "press": null,
+      "disabled": false
+     },
+     {
+      "text": "Make link",
+      "cls": "btn btn-primary",
+      "press": "make-link",
+      "disabled": false
+     }
+    ],
+    "mode": true,
+    "segments": [
+     {
+      "id": "sessions",
+      "text": "Sessions",
+      "on": true
+     },
+     {
+      "id": "orchestrator",
+      "text": "Orchestrator",
+      "on": false
+     }
+    ],
+    "line": "Lets the first Mac that opens your link before Thu 16:09 read agent and shell sessions of p1 (<RUN>/p1).",
+    "reachable": {
+     "title": "This Mac can be reached",
+     "state": "p330-mac.tail00000.ts.net"
+    },
+    "details": "Details",
+    "makeLink": {
+     "drawn": true,
+     "disabled": false
+    },
+    "openPhone": false,
+    "phoneWord": false,
+    "words": 34,
+    "els": {
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0": {
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 480,
+       "h": 330
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > h2.modal-title#0": {
+      "r": {
+       "x": 21,
+       "y": 21,
+       "w": 438,
+       "h": 28
+      },
+      "t": "Share p1"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-mode#0": {
+      "r": {
+       "x": 21,
+       "y": 61,
+       "w": 438,
+       "h": 28
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-mode#0 > span.sharing-mode-label#0": {
+      "r": {
+       "x": 21,
+       "y": 66,
+       "w": 40,
+       "h": 18
+      },
+      "t": "Mode"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0": {
+      "r": {
+       "x": 21,
+       "y": 101,
+       "w": 438,
+       "h": 40
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > p.sharing-glyph-line#0 > span#0": {
+      "r": {
+       "x": 41,
+       "y": 101,
+       "w": 418,
+       "h": 40
+      },
+      "t": "Lets the first Mac that opens your link before Thu 16:09 read agent and shell sessions of p1 (<RUN>/p1)."
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0": {
+      "r": {
+       "x": 21,
+       "y": 153,
+       "w": 438,
+       "h": 42
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.sharing-steps#0 > div.phone-step#0 > div.phone-step-head#0 > span.phone-step-title#0": {
+      "r": {
+       "x": 66,
+       "y": 165,
+       "w": 160,
+       "h": 18
+      },
+      "t": "This Mac can be reached"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0": {
+      "r": {
+       "x": 21,
+       "y": 207,
+       "w": 438,
+       "h": 20
+      },
+      "t": null,
+      "o": false
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > details.sharing-details#0 > summary#0": {
+      "r": {
+       "x": 21,
+       "y": 207,
+       "w": 438,
+       "h": 20
+      },
+      "t": "Details"
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0": {
+      "r": {
+       "x": 21,
+       "y": 281,
+       "w": 438,
+       "h": 28
+      },
+      "t": null
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-secondary#0": {
+      "r": {
+       "x": 286,
+       "y": 281,
+       "w": 68,
+       "h": 28
+      },
+      "t": "Cancel",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     },
+     "div.modal.sharing-sheet[data-sharing-sheet=share]#0 > div.modal-actions#0 > button.btn.btn-primary[data-sharing-press=make-link]#0": {
+      "r": {
+       "x": 362,
+       "y": 281,
+       "w": 97,
+       "h": 28
+      },
+      "t": "Make link",
+      "b": {
+       "checked": null,
+       "label": null,
+       "disabled": false
+      }
+     }
+    }
+   },
+   "cancel": {
+    "closed": true,
+    "confirmShare": 0
+   },
+   "settings": {
+    "setDoor": 0,
+    "confirmDoor": 0
+   },
+   "stopped": []
+  },
+  "ES": {
+   "live": {
+    "hooks": {
+     "ok": true,
+     "handlers": 291,
+     "watched": [
+      "pocket:setDoor",
+      "pocket:confirmDoor",
+      "pocket:recheck",
+      "sharing:proposeShare",
+      "sharing:confirmShare",
+      "projects:list",
+      "ui:popupMenu"
+     ],
+     "forkHooked": true,
+     "openHooked": true,
+     "menuReplaced": true,
+     "popupHooked": true,
+     "errors": []
+    },
+    "menuReplaced": true
+   },
+   "folder": "<HOME>/p2",
+   "doorOn": true,
+   "attempts": 1,
+   "settings": {
+    "sheet": {
+     "open": true,
+     "title": "Share p2",
+     "mode": true,
+     "segments": [
+      {
+       "id": "sessions",
+       "text": "Sessions",
+       "on": true
+      },
+      {
+       "id": "orchestrator",
+       "text": "Orchestrator",
+       "on": false
+      }
+     ]
+    },
+    "calls": [
+     {
+      "from": "settings",
+      "args": [
+       "<HOME>/p2",
+       {
+        "<undefined>": true
+       }
+      ],
+      "answer": {
+       "line": "Lets the first Mac that opens your link before Sun 12:41 read your Claude Code sessions of p2 (<HOME>/p2).",
+       "details": [
+        "Answers on the internet at https://mac.tail00000.ts.net:10000, through Tailscale Funnel on tail00000.ts.net",
+        "Lets the Mac that opens your link read your Claude Code sessions of the one project"
+       ],
+       "hash": "sha256:1f0e…a1",
+       "name": "p2",
+       "folder": "<HOME>/p2",
+       "refusal": null
+      }
+     }
+    ],
+    "picked": [
+     "proj-b2"
+    ]
+   },
+   "tab": {
+    "selected": true
+   },
+   "main": {
+    "sheet": {
+     "open": true,
+     "title": "Share p2",
+     "mode": true,
+     "segments": [
+      {
+       "id": "sessions",
+       "text": "Sessions",
+       "on": true
+      },
+      {
+       "id": "orchestrator",
+       "text": "Orchestrator",
+       "on": false
+      }
+     ]
+    },
+    "calls": [
+     {
+      "from": "main",
+      "args": [
+       "<HOME>/p2",
+       {
+        "<undefined>": true
+       }
+      ],
+      "answer": {
+       "line": "Lets the first Mac that opens your link before Sun 12:41 read your Claude Code sessions of p2 (<HOME>/p2).",
+       "details": [
+        "Answers on the internet at https://mac.tail00000.ts.net:10000, through Tailscale Funnel on tail00000.ts.net",
+        "Lets the Mac that opens your link read your Claude Code sessions of the one project"
+       ],
+       "hash": "sha256:9c4d…07",
+       "name": "p2",
+       "folder": "<HOME>/p2",
+       "refusal": null
+      }
+     }
+    ]
+   },
+   "cancel": {
+    "settings": true,
+    "main": true
+   },
+   "confirmShare": 0,
+   "stopped": []
+  },
+  "EP": {
+   "parent": {
+    "made": {
+     "pressed": true,
+     "confirmShare": 1,
+     "from": "main",
+     "closed": true,
+     "clip": 0
+    },
+    "page": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "shared-projects",
+     "face": 0,
+     "groups": 1,
+     "invites": 1,
+     "wordList": [
+      "Shared",
+      "Projects",
+      "Claude",
+      "Code",
+      "sessions",
+      "only",
+      "p1",
+      "Link",
+      "open",
+      "until",
+      "Sun",
+      "12:41",
+      "Copy",
+      "link",
+      "Cancel",
+      "invite",
+      "Invite",
+      "a",
+      "Mac"
+     ],
+     "els": {
+      "section[data-settings-section=shared-projects]#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 206
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Shared Projects"
+      },
+      "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0": {
+       "r": {
+        "x": 24,
+        "y": 60,
+        "w": 512,
+        "h": 20
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > p.set-shared-glyph.sharing-glyph-line#0 > span#0": {
+       "r": {
+        "x": 44,
+        "y": 61,
+        "w": 160,
+        "h": 18
+       },
+       "t": "Claude Code sessions only"
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0": {
+       "r": {
+        "x": 24,
+        "y": 104,
+        "w": 512,
+        "h": 126
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-group-label#0": {
+       "r": {
+        "x": 24,
+        "y": 104,
+        "w": 512,
+        "h": 18
+       },
+       "t": "p1"
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 126,
+        "w": 512,
+        "h": 52
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0": {
+       "r": {
+        "x": 25,
+        "y": 127,
+        "w": 510,
+        "h": 50
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0": {
+       "r": {
+        "x": 41,
+        "y": 143,
+        "w": 200,
+        "h": 18
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 41,
+        "y": 143,
+        "w": 172.5,
+        "h": 18
+       },
+       "t": "Link open until Sun 12:41"
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 330,
+        "y": 139,
+        "w": 88,
+        "h": 26
+       },
+       "t": "Copy link",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#1": {
+       "r": {
+        "x": 424,
+        "y": 139,
+        "w": 100,
+        "h": 26
+       },
+       "t": "Cancel invite",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0": {
+       "r": {
+        "x": 24,
+        "y": 194,
+        "w": 512,
+        "h": 36
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0 > button.btn.btn-primary#0": {
+       "r": {
+        "x": 24,
+        "y": 194,
+        "w": 104,
+        "h": 28
+       },
+       "t": "Invite a Mac",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    }
+   },
+   "head": {
+    "made": {
+     "pressed": true,
+     "confirmShare": 1,
+     "from": "main",
+     "closed": true,
+     "clip": 0
+    },
+    "page": {
+     "inner": [
+      760,
+      532
+     ],
+     "section": "shared-projects",
+     "face": 0,
+     "groups": 1,
+     "invites": 1,
+     "wordList": [
+      "Shared",
+      "Projects",
+      "p1",
+      "Link",
+      "open",
+      "until",
+      "Sun",
+      "12:43",
+      "Copy",
+      "link",
+      "Cancel",
+      "invite",
+      "Invite",
+      "a",
+      "Mac"
+     ],
+     "els": {
+      "section[data-settings-section=shared-projects]#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 170
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > h1.set-title#0": {
+       "r": {
+        "x": 24,
+        "y": 24,
+        "w": 512,
+        "h": 28
+       },
+       "t": "Shared Projects"
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0": {
+       "r": {
+        "x": 24,
+        "y": 68,
+        "w": 512,
+        "h": 126
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-group-label#0": {
+       "r": {
+        "x": 24,
+        "y": 68,
+        "w": 512,
+        "h": 18
+       },
+       "t": "p1"
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0": {
+       "r": {
+        "x": 24,
+        "y": 90,
+        "w": 512,
+        "h": 52
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0": {
+       "r": {
+        "x": 25,
+        "y": 91,
+        "w": 510,
+        "h": 50
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0": {
+       "r": {
+        "x": 41,
+        "y": 107,
+        "w": 200,
+        "h": 18
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0": {
+       "r": {
+        "x": 41,
+        "y": 107,
+        "w": 173.2,
+        "h": 18
+       },
+       "t": "Link open until Sun 12:43"
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-shell#0": {
+       "r": {
+        "x": 200.2,
+        "y": 109,
+        "w": 14,
+        "h": 14
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-shell#0 > span.gmux-icon.sharing-glyph#0": {
+       "r": {
+        "x": 200.2,
+        "y": 109,
+        "w": 14,
+        "h": 14
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-row-text#0 > span.set-row-label#0 > span.set-shared-shell#0 > span.gmux-icon.sharing-glyph#0 > svg#0": {
+       "r": {
+        "x": 200.2,
+        "y": 109,
+        "w": 14,
+        "h": 14
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#0": {
+       "r": {
+        "x": 330,
+        "y": 103,
+        "w": 88,
+        "h": 26
+       },
+       "t": "Copy link",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-card#0 > div.set-row[data-shared-invite=<INVITE>]#0 > div.set-shared-actions#0 > button.btn.btn-secondary#1": {
+       "r": {
+        "x": 424,
+        "y": 103,
+        "w": 100,
+        "h": 26
+       },
+       "t": "Cancel invite",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0": {
+       "r": {
+        "x": 24,
+        "y": 158,
+        "w": 512,
+        "h": 36
+       },
+       "t": null
+      },
+      "section[data-settings-section=shared-projects]#0 > div[data-shared-folder=<RUN>/p1]#0 > div.set-shared-invite#0 > button.btn.btn-primary#0": {
+       "r": {
+        "x": 24,
+        "y": 158,
+        "w": 104,
+        "h": 28
+       },
+       "t": "Invite a Mac",
+       "b": {
+        "checked": null,
+        "label": null,
+        "disabled": false
+       }
+      }
+     }
+    }
+   },
+   "stopped": []
+  }
+ }
 }

@@ -514,3 +514,24 @@ export const CONNECTION_LABEL = 'Let other Macs reach this Mac';
 export const CONNECTION_SAME = 'Your iPhone uses the same connection.';
 /** The share sheet's press while the connection is off: the Phone switch's own on press. */
 export const BTN_TURN_ON = 'Turn on';
+
+// ===========================================================================
+// PHASE 382 — a Sessions share's files and history (build/p382/SPEC.md §5,
+// §6.2, D26, D30, D31). Appended; nothing above moves. The share line's
+// `, files and history` is MAIN'S (`filesWordsOf`, src/main/pocket/pairing.ts):
+// it is the hashed fact his press records, and the sheet draws main's bytes.
+// ===========================================================================
+
+/**
+ * His ruling 1: the share sheet's one checkbox, on by default, drawn under
+ * Mode in Sessions mode alone, and the hover and accessible name of the mark
+ * on a Settings row whose share includes the files (`span.set-shared-files`).
+ */
+export const FILES_AND_HISTORY = 'Files and history';
+/**
+ * The one band over a file of a joined project, and what ⌘S on it says (D26):
+ * the files are the other Mac's, and nothing here changes them.
+ */
+export const sharedFilesReadOnly = (from: string): string => `Read only. These files are on ${from}.`;
+/** PHASE 382's FIX ROUND: beside the band, a shared file past the cap says how much of it is drawn. */
+export const sharedFileCut = (shown: number, size: number): string => `Showing the first ${shown.toLocaleString('en-US')} of ${size.toLocaleString('en-US')} bytes.`;

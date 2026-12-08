@@ -169,13 +169,75 @@ export const DOOR_TIMINGS: DoorTimings = Object.freeze({
   stopCloseMs: DOOR_STOP_CLOSE_MS
 });
 
+/**
+ * PHASE 382's THIRD ROUND (his ruling of 2026-12-08, "Redesign: own line";
+ * build/p382/SPEC.md D23): the ALPN protocol a joined Mac's WINDOW lines offer.
+ * A door of this version answers it, which is how the joined Mac learns, from
+ * a line it opens anyway, that this door holds a files line apart: an earlier
+ * door answers no protocol and is never sent one. No phone offers it, and a
+ * phone that offers none is answered none, as before.
+ */
+export const SHARE_WINDOW_ALPN = 'tortie-share/1';
+
+/**
+ * The ALPN protocol a joined Mac's ONE FILES LINE offers (D23, the third
+ * round): the five files routes ride that connection and nothing else does,
+ * and a files route rides nothing else. A door counts it apart from the
+ * source's {@link PER_SOURCE_MAX} only when its client key is a device whose
+ * stored scope holds the five and that device holds no other files line.
+ */
+export const SHARE_FILES_ALPN = 'tortie-files/1';
+
+/**
+ * The protocols the door's TLS server answers, in its own order: the files
+ * line's, the window's, and HTTP/1.1 for a client that names only that. A
+ * client that names none is answered none (every phone today); one that names
+ * only protocols outside this list is refused at the handshake (Node's own
+ * `no_application_protocol`), stated in the SPEC's third round.
+ */
+export const DOOR_ALPN_PROTOCOLS: readonly string[] = Object.freeze([SHARE_FILES_ALPN, SHARE_WINDOW_ALPN, 'http/1.1']);
+
+/**
+ * How many connections one source may hold IN ITS HANDSHAKE past its
+ * {@link PER_SOURCE_MAX} (the third round): one, so a joined Mac's files line
+ * can prove at its handshake what it is when its address already holds four.
+ * A connection that proves nothing there is refused `source-cap` before a byte
+ * of HTTP, as a fifth one always was.
+ */
+export const PER_SOURCE_SPARE = 1;
+
+/**
+ * One connection's place in its source's count (Phase 330), callable as its
+ * release at its close. Since Phase 382's third round it says, at the
+ * handshake, what the connection turned out to be.
+ */
+export interface SourceTicket {
+  (): void;
+  /** Admitted past the cap, owing its handshake's proof ({@link PER_SOURCE_SPARE}). */
+  readonly spare: boolean;
+  /**
+   * Its handshake ended as an ordinary line: true when it holds one of the
+   * source's {@link PER_SOURCE_MAX} places, which a spare one takes only while
+   * one is free.
+   */
+  settle(): boolean;
+  /** It proved a joined Mac's files line: it holds no place of the source's any more. */
+  toFiles(): void;
+  /** Lines of the same source still in their handshake, which may yet give a place back. */
+  othersUnsure(): number;
+  /** Call `wake` once the same source's count moves; answers how to stop waiting. */
+  onChange(wake: () => void): () => void;
+}
+
 /** Counts open connections per source, and refuses the one past the cap. */
 export interface SourceLimiter {
   /**
-   * Count one connection against its header's source. Answers the release to
-   * call at its close, or null when that source already holds the cap.
+   * Count one connection against its header's source. Answers its ticket, the
+   * release to call at its close, or null when that source already holds the
+   * cap. With `spare` (Phase 382's third round), one connection past the cap,
+   * at most {@link PER_SOURCE_SPARE} at once, owing its handshake's proof.
    */
-  admit(header: ProxyHeader): (() => void) | null;
+  admit(header: ProxyHeader, spare?: boolean): SourceTicket | null;
   /** How many sources hold at least one connection. For tests. */
   sources(): number;
 }
@@ -190,23 +252,83 @@ function sourceKeyOf(header: ProxyHeader): string {
   return `${header.family}:${header.addressBlock.subarray(0, width).toString('hex')}`;
 }
 
+/** One source's count: its places held, its spares in their handshake, and its lines not yet decided. */
+interface SourceCount {
+  held: number;
+  spare: number;
+  unsure: number;
+  readonly waiters: Set<() => void>;
+}
+
 export function createSourceLimiter(max: number = PER_SOURCE_MAX): SourceLimiter {
-  const open = new Map<string, number>();
+  const open = new Map<string, SourceCount>();
+  const changed = (key: string, count: SourceCount): void => {
+    for (const wake of [...count.waiters]) wake();
+    if (count.held <= 0 && count.spare <= 0 && count.waiters.size === 0) open.delete(key);
+  };
   return {
-    admit(header) {
+    admit(header, spare = false) {
       const key = sourceKeyOf(header);
-      const held = open.get(key) ?? 0;
-      if (held >= max) return null;
-      open.set(key, held + 1);
-      let released = false;
-      return () => {
-        if (released) return;
-        released = true;
-        const left = (open.get(key) ?? 1) - 1;
-        if (left <= 0) open.delete(key);
-        else open.set(key, left);
+      const count = open.get(key) ?? { held: 0, spare: 0, unsure: 0, waiters: new Set<() => void>() };
+      if (!spare && count.held >= max) return null;
+      if (spare && count.spare >= PER_SOURCE_SPARE) return null;
+      open.set(key, count);
+      /** What this connection holds now: a place, a spare, a files line's nothing, or nothing at all once released. */
+      let kind: 'held' | 'spare' | 'files' | 'gone' = spare ? 'spare' : 'held';
+      /** A place taken at admission is undecided until its handshake ends. */
+      let unsure = !spare;
+      if (spare) count.spare += 1;
+      else {
+        count.held += 1;
+        count.unsure += 1;
+      }
+      const sure = (): void => {
+        if (!unsure) return;
+        unsure = false;
+        count.unsure -= 1;
       };
+      const release = (() => {
+        if (kind === 'gone') return;
+        sure();
+        if (kind === 'held') count.held -= 1;
+        else if (kind === 'spare') count.spare -= 1;
+        kind = 'gone';
+        changed(key, count);
+      }) as SourceTicket;
+      Object.defineProperty(release, 'spare', { get: () => kind === 'spare' });
+      release.settle = () => {
+        if (kind === 'held') {
+          if (unsure) {
+            sure();
+            changed(key, count);
+          }
+          return true;
+        }
+        if (kind !== 'spare' || count.held >= max) return false;
+        count.spare -= 1;
+        count.held += 1;
+        kind = 'held';
+        changed(key, count);
+        return true;
+      };
+      release.toFiles = () => {
+        if (kind !== 'held' && kind !== 'spare') return;
+        sure();
+        if (kind === 'held') count.held -= 1;
+        else count.spare -= 1;
+        kind = 'files';
+        changed(key, count);
+      };
+      release.othersUnsure = () => count.unsure - (unsure ? 1 : 0);
+      release.onChange = (wake) => {
+        count.waiters.add(wake);
+        return () => {
+          count.waiters.delete(wake);
+          if (count.held <= 0 && count.spare <= 0 && count.waiters.size === 0) open.delete(key);
+        };
+      };
+      return release;
     },
-    sources: () => open.size
+    sources: () => [...open.values()].filter((c) => c.held + c.spare > 0).length
   };
 }

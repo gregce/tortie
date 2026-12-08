@@ -247,6 +247,12 @@ export interface EditorTab {
    */
   saveCapped?: { readonly bytes: number; readonly over: boolean };
   /**
+   * PHASE 382's FIX ROUND. A file of a project another Mac shared whose size
+   * is past the face's cap: its real size, so the share's band says how much of
+   * it is drawn (its first `REMOTE_FILE_MAX_BYTES`). Absent on every other tab.
+   */
+  sharedSize?: number;
+  /**
    * PHASE 63 — the bytes a DRAFT tab opened with, or null for every other tab.
    *
    * Non-null means the tab was opened from composed text rather than from

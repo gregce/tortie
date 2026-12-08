@@ -22,6 +22,13 @@
  * PHASE 330 took the harness loopback override away: the door binds loopback
  * by construction now, so this runner sets nothing in the environment.
  *
+ * PHASE 382 LETS ITS VERDICT FINISH WRITING (build/p382/SPEC.md §8.4). Its
+ * report had grown to 49,123 bytes, 29 under the 49,152 gate:checks clause 9
+ * lets a measured row hold, and ablation:p313 reads it through a pipe. Both
+ * exits now go through exitWhenWritten, copied byte for byte from
+ * conformance-pocket.mjs, so the clause reads it as finishing its writes and
+ * its row is gone.
+ *
  *   node build/p313/hostile-client.mjs
  */
 
@@ -33,6 +40,25 @@ import { tsxCli } from '../ts-runner.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const TAG = '[conformance:pocket:hostile]';
 const t0 = Date.now();
+
+/**
+ * Ends the run with `code` once stdout and stderr have handed on every byte
+ * written to them (Phase 361.1). The callbacks of an empty write run only
+ * after every earlier write to that stream. The promise never settles, so
+ * nothing after the caller's await runs, as after process.exit. gate:checks
+ * clause 9 pins this function's text byte for byte, so change both together.
+ */
+function exitWhenWritten(code) {
+  process.exitCode = code;
+  let open = 2;
+  const done = () => {
+    open -= 1;
+    if (open === 0) process.exit(code);
+  };
+  process.stdout.write('', done);
+  process.stderr.write('', done);
+  return new Promise(() => {});
+}
 
 const probe = spawnSync(
   process.execPath,
@@ -50,7 +76,7 @@ const line = (probe.stdout ?? '').split('\n').find((l) => l.startsWith('P313_HOS
 if (line === undefined) {
   process.stdout.write(`${TAG} FAIL: the client printed no answer (exit ${String(probe.status)}).\n`);
   for (const l of text.trim().split('\n').slice(-20)) process.stdout.write(`  ${l}\n`);
-  process.exit(1);
+  await exitWhenWritten(1);
 }
 
 const { arms, problems } = JSON.parse(line.slice('P313_HOSTILE:'.length));
@@ -68,7 +94,7 @@ const seconds = ((Date.now() - t0) / 1000).toFixed(2);
 if (problems.length > 0) {
   process.stdout.write(`\n${TAG} FAIL, ${String(problems.length)} in ${seconds} s:\n`);
   for (const p of problems) process.stdout.write(`  - [p313 hostile] ${p}\n`);
-  process.exit(1);
+  await exitWhenWritten(1);
 }
 process.stdout.write(
   `\n${TAG} PASS in ${seconds} s. ${String(arms.length)} arms: the honest phone paired by proof, was allowed and ` +
@@ -101,8 +127,14 @@ process.stdout.write(
     'core, fifty pages from one phone each answered or refused at the source cap with one statement in flight and ' +
     'starts the floor apart, a fifth waiting page busy at once, and a page inside its read with four waiting answered ' +
     'unreachable within a tick of the door stopping, before its join. ' +
+    'A shared project’s files and history (Phase 382) read through the shipping peer handler and files port: a Mac ' +
+    'joined with the box read the five routes equal to this client’s own git and bytes; every path git does not show, ' +
+    'every sha that is no commit of HEAD and every malformed query was refused with no canary; a Mac without the box, ' +
+    'a phone, an Orchestrator Mac and a scope holding four of the five never reached the port. ' +
+    'Each read rode the box Mac’s own files line, counted apart from its address’s four only for a key whose pin says files, ' +
+    'and every other key naming that line, a fifth ordinary line and a window route on it were refused before the parser or main. ' +
     'One loopback listener in-process at a time and one scratch ' +
     'directory, both gone. ' +
     'No Swift, no Apple, no phone, no Electron, no Tailscale, no real interface.\n'
 );
-process.exit(0);
+await exitWhenWritten(0);

@@ -63,6 +63,17 @@
  * {@link PEER_HOLD_GRACE_MS} after the 12 s is answered for, 404, still inside
  * the door's bound, so a held request never outlives the door's answer timer.
  *
+ * ## The files routes (Phase 382, build/p382/SPEC.md D1, D6)
+ *
+ * Five signed GETs more, `tree`, `file`, `changes`, `log` and `commit`, take
+ * the very same order: the quit, the posted set, the signature, the device's
+ * own stored routes ({@link peerRoutesForDevice}: only a Sessions share made
+ * with the box holds them), then the FILES port ({@link PocketFilesPort},
+ * `../sharing/files-door.ts`'s, handed the verified device's stored fields and
+ * the request's query), then refusal 7 with nothing awaited. A files answer is
+ * a read: never `acted`. With no files port composed every files route answers
+ * 404 and nothing is read.
+ *
  * ## What this module does not do
  *
  * It binds nothing, opens no socket and parses no body: the port does, after
@@ -76,7 +87,7 @@ import { getLog } from '../log';
 import type { DoorAdmission, DoorAnswer, DoorRequestHandler } from './bind';
 import { peerRoutesForDevice } from './device-scope';
 import { PEER_HOLD_MS } from './door/limits';
-import type { PocketPeerRouteId } from './door/table';
+import { POCKET_FILES_ROUTE_IDS, type PocketFilesRouteId, type PocketPeerRouteId } from './door/table';
 import type { DoorPeerRequest } from './door/wire';
 import type { PocketPhoneFields, PocketRefusalReason } from './pairing';
 import type { PocketHandlerDeps } from './server';
@@ -121,7 +132,20 @@ export interface PocketPeerPort {
   deviceRemoved(deviceId: string): void;
 }
 
-/** What the peer handler asks of everything around it. Every member but the port is a read. */
+/**
+ * PHASE 382 (build/p382/SPEC.md D6, §6.1): what the five files routes reach,
+ * implemented by `../sharing/files-door.ts` and handed in by the host. `read`
+ * is handed the VERIFIED device's stored fields, so its stored scope's folder,
+ * never a field of the request, says which folder is read; the route; the
+ * request's query; and a `closing()` that ends its wait. It answers the object
+ * sent back as JSON, or null for nothing to answer (a 404).
+ */
+export interface PocketFilesPort {
+  read(device: PocketPhoneFields, route: PocketFilesRouteId, query: URLSearchParams, closing: () => boolean): Promise<unknown | null>;
+  deviceRemoved(deviceId: string): void;
+}
+
+/** What the peer handler asks of everything around it. Every member but the ports is a read. */
 export interface PocketPeerHandlerDeps {
   shuttingDown(): boolean;
   peerServed(id: PocketPeerRouteId): boolean;
@@ -129,6 +153,13 @@ export interface PocketPeerHandlerDeps {
   device(phoneId: string): PocketPhoneFields | null;
   stillPaired(phoneId: string): boolean;
   peer: PocketPeerPort;
+  /** PHASE 382 (D6): the files port; absent, every files route answers 404. */
+  readonly files?: PocketFilesPort;
+}
+
+/** Is this peer route one of the five files routes (Phase 382, D1)? */
+function isFilesRoute(route: PocketPeerRouteId): route is PocketFilesRouteId {
+  return (POCKET_FILES_ROUTE_IDS as readonly string[]).includes(route);
 }
 
 /** The query of a target the door process already bounded, as parameters. */
@@ -217,7 +248,12 @@ export function createPeerHandler(deps: PocketPeerHandlerDeps): DoorRequestHandl
 
     let answer: unknown | null;
     try {
-      if (request.route === 'hold') {
+      if (isFilesRoute(request.route)) {
+        // PHASE 382 (D6): a files read, after the device's own routes and
+        // before refusal 7. No files port composed: nothing is read.
+        const files = deps.files;
+        answer = files === undefined ? null : await files.read(device, request.route, queryOf(request.target), closing);
+      } else if (request.route === 'hold') {
         // THE HOLD'S BOUND (PR8): the port's `closing()` holds once the door
         // closes or the hold has lasted PEER_HOLD_MS, and this handler waits no
         // longer than that bound and its grace.

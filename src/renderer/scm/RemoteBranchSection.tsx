@@ -73,12 +73,17 @@
  * through ../machines/use-remote-reread.ts now, the same hook every remote
  * view uses, and reads for a COMMIT among Tortie's own writes, because a
  * commit moves the ahead count and a saved or staged file does not.
+ *
+ * PHASE 382 (build/p382/SPEC.md D14). For a project another Mac shared the
+ * group draws the checked-out branch's NAME alone (`sharedBranchEntry`): the
+ * owner's door names no other ref, and nothing it follows or counts is drawn.
  */
 
 import React, { useEffect, useMemo } from 'react';
 import type { WorkspaceTarget } from '@shared/workspace-target';
 import { targetKey } from '@shared/workspace-target';
 import type { MachineBranchMode } from '@shared/ipc';
+import { isSharedMachineId } from '@shared/shared-projects';
 import { Codicon } from '../icons';
 import {
   BRANCH_NO_BRIDGE,
@@ -315,6 +320,24 @@ export function RemoteBranchPanel({
 }
 
 /**
+ * PHASE 382 (build/p382/SPEC.md D14). A project another Mac shared draws the
+ * branch's NAME alone: no commit, nothing it follows, no counts. The owner's
+ * door answers the checked-out branch's name and nothing about any other ref,
+ * and this keeps the row to that even if an answer carried more.
+ */
+export function sharedBranchEntry(entry: RemoteBranchEntry): RemoteBranchEntry {
+  return {
+    ...entry,
+    shortSha: null,
+    upstream: null,
+    upstreamGone: false,
+    trackUnreadable: false,
+    ahead: 0,
+    behind: 0
+  };
+}
+
+/**
  * The store connected group, with no markup of its own.
  *
  * The first expand is the only automatic read. `ensure` is idempotent and the
@@ -363,7 +386,7 @@ export function RemoteBranchSection({
 
   return (
     <RemoteBranchPanel
-      entry={entry}
+      entry={isSharedMachineId(target.machineId) ? sharedBranchEntry(entry) : entry}
       // Main sends that machine's own label with every answer. Before the first
       // answer there is none, so the view's own resolved label stands in. The
       // two are the same string, and this order means no sentence is ever drawn

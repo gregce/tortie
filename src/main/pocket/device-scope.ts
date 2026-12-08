@@ -136,6 +136,36 @@
  * it that Mac is refused at the handshake (380.1 D7, measured at 0.122.0 and
  * 0.121.0 by build/p3801/shell-at).
  *
+ * ## A Sessions scope may carry files (Phase 382)
+ *
+ * Since Phase 382 (build/p382/SPEC.md D1 to D5) a Sessions scope's or invite's
+ * stored `routes` may also hold the five FILES routes ({@link
+ * POCKET_FILES_ROUTES}: `changes`, `commit`, `file`, `log`, `tree`), through
+ * which a joined Mac reads the folder's files and git history, read only: 11
+ * routes at Read, 15 at Read and write, inside the 16, and still the same five
+ * keys and the same hashed tuple. Five rules hold them, and a later round must
+ * not undo any of them:
+ *
+ *   - Only a draft made with the box ticked composes them
+ *     ({@link scopeRoutesFor}'s `files`, for a Sessions flavor alone), and a
+ *     join copies an invite's routes; NO press, raise, lowering, boot pass or
+ *     migration adds them to a scope or invite that lacked them (his ruling 1:
+ *     no silent widening).
+ *   - The readers ({@link pocketDeviceScopeOf}, the invite's, the join's check)
+ *     refuse a row holding ANY of the five but not all five, or any of the five
+ *     beside any Orchestrator route, whole.
+ *   - {@link raisedScopeOf} and {@link loweredScopeOf} KEEP them, as they keep
+ *     the Orchestrator's four; a lowering keeping them is still a subtraction.
+ *   - {@link peerRoutesForDevice} answers the four ∩ stored ∪ the five ∩ stored,
+ *     none for a phone, and {@link postedPeerRoutesOf} is the ONE composer of
+ *     what the door process may forward.
+ *   - {@link servedForDevice} never serves one: the door's served set holds no
+ *     files id, so a Sessions device's phone reads are exactly as before.
+ *
+ * 0.123.0's reader reads such a scope whole (its ids are lowercase letters and
+ * there are at most 16) and hashes it equal, and serves that Mac its sessions
+ * alone: narrower, never wider (research 150 O24).
+ *
  * ## What this module does not do
  *
  * It is PURE: no file, no Electron, no clock, no log. It decides; the door,
@@ -147,7 +177,7 @@ import type { SharedFlavor } from '@shared/shared-projects';
 import type { AgentKind, LaunchableAgentId, Session } from '@shared/types';
 import { LOCAL_MACHINE_ID } from '@shared/workspace-target';
 import { LAUNCHABLE_AGENT_IDS } from '../agents/registry';
-import { POCKET_PEER_ROUTE_IDS, type PocketPeerRouteId } from './door/table';
+import { POCKET_FILES_ROUTE_IDS, POCKET_PEER_ROUTE_IDS, type PocketPeerRouteId } from './door/table';
 
 /** Claude Code's registry id (D1): a scope's agent before Phase 380, and every Orchestrator scope's. Never configurable. */
 export const POCKET_DEVICE_AGENT = 'claude' as const;
@@ -240,6 +270,14 @@ export const POCKET_LEVEL_ROUTES: Readonly<Record<PocketDeviceLevel, readonly Po
  */
 export const POCKET_ORCHESTRATOR_ROUTES: readonly string[] = Object.freeze(['answer', 'hold', 'propose', 'pull']);
 
+/**
+ * PHASE 382 (build/p382/SPEC.md D2): the five files routes a Sessions scope or
+ * invite made with the box carries beside its level's list, sorted: the door's
+ * `POCKET_FILES_ROUTE_IDS` and nothing else. Never a level's, never an
+ * Orchestrator's, and never served as a phone route ({@link servedForDevice}).
+ */
+export const POCKET_FILES_ROUTES: readonly string[] = Object.freeze(['changes', 'commit', 'file', 'log', 'tree']);
+
 /** The keys a stored scope has, sorted: exactly these and no other (Phase 378, D2). */
 const SCOPE_KEYS = ['agent', 'invite', 'level', 'project', 'routes'] as const;
 
@@ -324,6 +362,9 @@ export function pocketDeviceScopeOf(raw: unknown): PocketDeviceScope | null {
   // can make an Orchestrator scope that reaches more, and a later literal is
   // refused here with no new line.
   if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;
+  // PHASE 382 (D2): the files routes all five or none, and never beside an
+  // Orchestrator route.
+  if (!filesRoutesWhole(routes)) return null;
   // The literal read, never a re-derived one (D2).
   return Object.freeze({ project, level, agent, routes, invite });
 }
@@ -357,10 +398,48 @@ export function servedForDevice(
  * level's list ∪ {@link POCKET_ORCHESTRATOR_ROUTES}, sorted. With no flavor, or
  * `sessions`, it is the level's list alone, the array it always was.
  */
-export function scopeRoutesFor(level: PocketDeviceLevel, flavor?: SharedFlavor): readonly PocketRouteId[] {
+export function scopeRoutesFor(level: PocketDeviceLevel, flavor?: SharedFlavor, files?: boolean): readonly PocketRouteId[] {
+  // PHASE 382 (D3): the five files routes for a Sessions copy alone, and only
+  // when `files` is exactly `true`; an Orchestrator copy never holds them.
+  const withFiles = files === true && flavor !== 'orchestrator';
   const routes: readonly string[] =
-    flavor === 'orchestrator' ? [...POCKET_LEVEL_ROUTES[level], ...POCKET_ORCHESTRATOR_ROUTES] : POCKET_LEVEL_ROUTES[level];
+    flavor === 'orchestrator'
+      ? [...POCKET_LEVEL_ROUTES[level], ...POCKET_ORCHESTRATOR_ROUTES]
+      : withFiles
+        ? [...POCKET_LEVEL_ROUTES[level], ...POCKET_FILES_ROUTES]
+        : POCKET_LEVEL_ROUTES[level];
   return Object.freeze([...routes].sort() as PocketRouteId[]);
+}
+
+/** Is this stored route id one of the five files routes (Phase 382, D2)? */
+function isFilesRoute(id: string): boolean {
+  return POCKET_FILES_ROUTES.includes(id);
+}
+
+/**
+ * PHASE 382 (D2): does this stored copy of routes hold EVERY one of the five
+ * files routes? The ONE spelling of "this share includes files and history",
+ * asked of a scope, an invite, the lines a person reads and the status rows.
+ */
+export function holdsFilesRoutes(routes: readonly string[]): boolean {
+  return POCKET_FILES_ROUTES.every((id) => routes.includes(id));
+}
+
+/** PHASE 382 (D2): does this stored copy of routes hold ANY of the five files routes? */
+export function holdsAnyFilesRoute(routes: readonly string[]): boolean {
+  return routes.some((id) => isFilesRoute(id));
+}
+
+/**
+ * PHASE 382 (D2): may a stored copy of routes be read whole, as far as the files
+ * routes go? None of the five; or all five and no Orchestrator route. ANY of
+ * the five without all of them, or beside any of the four, is refused, so a
+ * half-files row or a files Orchestrator row cannot slip through. Asked by the
+ * scope's reader, the invite's reader and the join's check (`./pairing.ts`).
+ */
+export function filesRoutesWhole(routes: readonly string[]): boolean {
+  if (!holdsAnyFilesRoute(routes)) return true;
+  return holdsFilesRoutes(routes) && !holdsAnyOrchestratorRoute(routes);
 }
 
 /** Is this stored route id one of the peer table's (D12)? */
@@ -388,7 +467,8 @@ export function holdsAnyOrchestratorRoute(routes: readonly string[]): boolean {
  * Sessions device's raise writes exactly the copy it wrote before this phase.
  */
 function withKeptPeerRoutes(levelRoutes: readonly PocketRouteId[], scope: PocketDeviceScope): readonly PocketRouteId[] {
-  const kept = scope.routes.filter((id) => isOrchestratorRoute(id));
+  // PHASE 382 (D2): the five files routes are kept beside the four.
+  const kept = scope.routes.filter((id) => isOrchestratorRoute(id) || isFilesRoute(id));
   if (kept.length === 0) return levelRoutes;
   return Object.freeze([...levelRoutes, ...kept].sort());
 }
@@ -414,7 +494,7 @@ export function loweredScopeOf(scope: PocketDeviceScope): PocketDeviceScope {
     project: scope.project,
     level: 'read',
     agent: scope.agent,
-    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id))),
+    routes: Object.freeze(scope.routes.filter((id) => read.includes(id) || isOrchestratorRoute(id) || isFilesRoute(id))),
     invite: scope.invite
   });
 }
@@ -491,7 +571,41 @@ const NO_PEER_ROUTES: readonly PocketPeerRouteId[] = Object.freeze([]);
 export function peerRoutesForDevice(scope: PocketDeviceScope | undefined): readonly PocketPeerRouteId[] {
   if (scope === undefined) return NO_PEER_ROUTES;
   const stored: readonly string[] = scope.routes;
-  return Object.freeze(POCKET_PEER_ROUTE_IDS.filter((id) => isOrchestratorRoute(id) && stored.includes(id)));
+  // PHASE 382 (D5): the four ∩ stored, then the five files routes, in the
+  // peer table's order, and those only when ALL five are stored: a scope
+  // holding some of them never parses, and is never served one here either.
+  return Object.freeze([
+    ...POCKET_PEER_ROUTE_IDS.filter((id) => isOrchestratorRoute(id) && stored.includes(id)),
+    ...(holdsFilesRoutes(stored) ? POCKET_FILES_ROUTE_IDS.filter((id) => isFilesRoute(id)) : [])
+  ]);
+}
+
+/**
+ * PHASE 382 (build/p382/SPEC.md D5): THE PEER SET the door process may forward,
+ * the ONE composer `./ipc.ts`'s `peerRoutes()` asks: the Orchestrator's four
+ * while a held device or an open invite holds all four AND a peer port was
+ * composed, then the five files routes while a held device or an open invite
+ * holds all five AND a files port was composed, in the peer table's order. A
+ * door with neither posts nothing, as before this phase. What ONE device
+ * reaches is narrower ({@link peerRoutesForDevice}).
+ */
+export function postedPeerRoutesOf(
+  fields: { phones: readonly { scope?: PocketDeviceScope }[]; invites?: readonly { routes: readonly string[] }[] },
+  ports: { peer: boolean; files: boolean }
+): readonly PocketPeerRouteId[] {
+  const invites = fields.invites ?? [];
+  const orchestrator =
+    ports.peer &&
+    (fields.phones.some((phone) => isOrchestratorScope(phone.scope)) ||
+      invites.some((invite) => holdsOrchestratorRoutes(invite.routes)));
+  const files =
+    ports.files &&
+    (fields.phones.some((phone) => phone.scope !== undefined && holdsFilesRoutes(phone.scope.routes)) ||
+      invites.some((invite) => holdsFilesRoutes(invite.routes)));
+  const set: PocketPeerRouteId[] = [];
+  if (orchestrator) set.push(...POCKET_PEER_ROUTE_IDS);
+  if (files) set.push(...POCKET_FILES_ROUTE_IDS);
+  return Object.freeze(set);
 }
 
 /**

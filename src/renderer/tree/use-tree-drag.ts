@@ -3,6 +3,11 @@
  *
  * This is a hook behind FileTree.tsx.
  *
+ * PHASE 382 (build/p382/SPEC.md D26). A tree of a project another Mac shared
+ * takes no drop of any kind: `onDrop` asks the tree store's root first and
+ * answers `DROP_ON_SHARED`, and a drag out of such a tree arms nothing (it is
+ * a remote tree, below).
+ *
  * ── ONE SURFACE, FOUR MEANINGS (Phase 154 added the last two) ─────────────
  * A drag that STARTS on a row means MOVE over the tree and ATTACH over a
  * terminal pane, and that contract is written once in
@@ -58,6 +63,9 @@ import { dragHasFiles, extractDrop, pathForFile } from '../terminal/drop/acquire
 import { useDropUi } from '../terminal/drop/state';
 import { remoteTreeNoImport } from '../machines/explorer';
 import { useApp } from '../state/store';
+import { isSharedMachineId } from '@shared/shared-projects';
+import { DROP_ON_SHARED } from '../sharing/sharing-copy';
+import { useFileTree } from './store';
 import {
   chainFromEvent,
   dragOutModifierHeld,
@@ -464,6 +472,20 @@ export function useTreeDrag({
 
   const onDrop = useCallback(
     (e: React.DragEvent): void => {
+      // ---- PHASE 382 (build/p382/SPEC.md D26), a joined project ----------
+      // Its rows are another Mac's files, read only here: no drop of any kind
+      // lands, from outside or between its rows, and it says so in one
+      // sentence. Read from the tree store's root, the target this tree
+      // draws, so the rule needs nothing from the component that mounts it.
+      if (isSharedMachineId(useFileTree.getState().root?.machineId)) {
+        e.preventDefault();
+        e.stopPropagation();
+        armRoot(false);
+        armImport(null);
+        dragPathsRef.current = [];
+        useApp.getState().toast('info', DROP_ON_SHARED);
+        return;
+      }
       // ---- PHASE 154, the drop from OUTSIDE ------------------------------
       if (isExternalFileDrag(e.nativeEvent)) {
         e.preventDefault();

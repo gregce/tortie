@@ -806,8 +806,9 @@ const PIPED_HARNESS_FLOOR = 23;
 const PIPED_GATE_FLOOR = 18;
 
 // A row is the most bytes one run of the gate wrote, stdout and stderr together, under its harness.
+// Phase 382 took build/p313/hostile-client.mjs's row out (49,123 bytes with 436 arms at Phase 381's fix
+// round, 29 under the ceiling): it ends through exitWhenWritten now and is read as finishing its writes.
 const PIPED_MEASURED = [
-  ['build/p313/hostile-client.mjs', 49_123, 'green, direct, 436 arms, Phase 381\'s fix round (49,040 at Phase 381\'s build, 48,629 with 427 at Phase 380.1, 48,030 with 419 at Phase 380, 46,479 with 409 at Phase 379; a red run drops the 3,349-byte PASS paragraph)'],
   ['build/conformance-machines.mjs', 38_890, 'green, direct, 02739f4d (red 38,790, ablation:p340 a010a, d87d414c)'],
   ['build/conformance-ios.mjs', 39_502, '--json green, direct, Phase 381 (38,488 at 02739f4d) (red 38,369, ablation:p316 a1, d87d414c)'],
   ['build/p293/conformance-manager.mjs', 13_089, 'ablation:p293 arm 1, d87d414c'],
@@ -1320,8 +1321,11 @@ if (ts !== null) {
   const MACHINES = 'build/conformance-machines.mjs';
   // The row removed and the gate named anew are small files, so the reader
   // parses tens of kilobytes rather than conformance-machines.mjs's 830 KB and
-  // conformance-redline.mjs's 380 KB (build/p3611/SPEC.md §As built).
-  const NEAREST = 'build/p313/hostile-client.mjs';
+  // conformance-redline.mjs's 380 KB (build/p3611/SPEC.md §As built). The row
+  // removed was hostile-client.mjs's, the one nearest the pipe, until Phase 382
+  // ended that gate through the helper; it is now the smallest gate with a row.
+  const SMALLEST = 'build/assert-background-teardown.mjs';
+  const HOSTILE = 'build/p313/hostile-client.mjs';
   const HARNESS = 'build/ablation-p313.mjs';
   const NEW_GATE = 'build/conformance-installs.mjs';
   const changed = (path, text) => (asked) => (asked === path ? text : treeText(asked));
@@ -1385,10 +1389,25 @@ if (ts !== null) {
       red: (all) => all.some((f) => f.startsWith(`${MACHINES} (read through a pipe by`) && f.includes('91,383 bytes'))
     },
     {
-      what: "hostile-client.mjs's row, the one nearest the pipe, was removed",
-      run: () => readPipedGates(pkg.scripts ?? {}, treeText, PIPED_MEASURED.filter((row) => row[0] !== NEAREST)),
-      red: (all) => all.some((f) => f.startsWith(`${NEAREST} is read through a pipe by`))
+      what: "assert-background-teardown.mjs's row, the smallest gate's, was removed",
+      run: () => readPipedGates(pkg.scripts ?? {}, treeText, PIPED_MEASURED.filter((row) => row[0] !== SMALLEST)),
+      red: (all) => all.some((f) => f.startsWith(`${SMALLEST} is read through a pipe by`))
     },
+    // Phase 382: the hostile client has no row, so its red exit put back as
+    // process.exit(1) must be red on exactly that line.
+    (() => {
+      const text = treeText(HOSTILE);
+      const from = '  await exitWhenWritten(1);\n';
+      const planted = text === null || text.indexOf(from) < 0 ? null : text.replace(from, () => '  process.exit(1);\n');
+      return {
+        what: "hostile-client.mjs's first red exit was put back as process.exit(1)",
+        run: () => (planted === null ? null : readPipedGates(pkg.scripts ?? {}, changed(HOSTILE, planted), PIPED_MEASURED)),
+        red: (all) => {
+          const mine = all.filter((f) => f.startsWith(`${HOSTILE} is read through a pipe by`));
+          return mine.length === 1 && mine[0].includes(`${HOSTILE}:${String(lineOf(planted, 'process.exit(1);'))} reaches`);
+        }
+      };
+    })(),
     {
       what: `ablation-p313.mjs also named ${NEW_GATE}`,
       run: () => readPipedGates(pkg.scripts ?? {}, changed(HARNESS, `${treeText(HARNESS) ?? ''}\nconst P3611_PLANT = ['${NEW_GATE}'];\n`), PIPED_MEASURED),

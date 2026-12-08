@@ -45,6 +45,21 @@ export interface RunGitOptions {
    * A signal already aborted when the call is made spawns nothing.
    */
   signal?: AbortSignal;
+  /**
+   * Phase 382 (build/p382/SPEC.md D9): variables merged over `process.env`
+   * and UNDER the two this runner always sets, so a caller can never unset
+   * `GIT_OPTIONAL_LOCKS` or `GIT_TERMINAL_PROMPT`. Only the shared project's
+   * files door passes it (`src/main/sharing/files-git.ts`, `GIT_NO_LAZY_FETCH`).
+   */
+  env?: Readonly<Record<string, string>>;
+  /**
+   * Phase 382's fix round (build/p382/SPEC.md §As built): keep the FIRST
+   * `maxOutputBytes` of stdout and end the child there, answering them with
+   * code 0 rather than rejecting. Only the files door's blob read passes it,
+   * for a file larger than the face's cap, whose size it has already read, so
+   * a cut answer is the one it asked for.
+   */
+  keepFirst?: boolean;
 }
 
 const DEFAULT_TIMEOUT_MS = 30_000;
@@ -79,6 +94,7 @@ export function runGit(
       cwd: repoPath,
       env: {
         ...process.env,
+        ...options.env,
         // Never contend with an agent's foreground git for the index lock.
         GIT_OPTIONAL_LOCKS: '0',
         // No TTY exists: a credential prompt would hang forever — fail fast
@@ -147,6 +163,20 @@ export function runGit(
 
     child.stdout.on('data', (chunk: Buffer) => {
       stdoutBytes += chunk.byteLength;
+      if (stdoutBytes > maxOutput && options.keepFirst === true) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        options.signal?.removeEventListener('abort', onAbort);
+        stdoutChunks.push(chunk);
+        child.kill('SIGKILL');
+        resolve({
+          code: 0,
+          stdout: Buffer.concat(stdoutChunks).subarray(0, maxOutput),
+          stderr: Buffer.concat(stderrChunks).toString('utf8')
+        });
+        return;
+      }
       if (stdoutBytes > maxOutput) {
         fail(
           gmuxError(

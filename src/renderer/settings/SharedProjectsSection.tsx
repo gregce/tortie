@@ -128,6 +128,14 @@
  * did not call every agent's is read as Claude Code's alone: narrower, never
  * wider. The empty face's Sessions line says agent and shell sessions; the page
  * with nothing on it reads 61 words.
+ *
+ * PHASE 382, FILES AND HISTORY (build/p382/SPEC.md D31). A joined Mac's row and
+ * an open link's row whose share includes the project's files and history (main
+ * sends `files`, read from the share's stored routes) draw ONE more mark after
+ * the reach mark, `span.set-shared-files`, the Explorer's glyph, with `Files and
+ * history` as its hover and accessible name and no word on the resting face. A
+ * row main sent no `files` for, a share made before this phase or made with the
+ * box unticked, draws exactly what it drew.
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -172,6 +180,7 @@ import {
   SHARED_EMPTY_LEAD,
   SHARED_PROJECTS_TITLE,
   SHELLS_TOO,
+  FILES_AND_HISTORY,
   STEP_SHARED_FOLDER,
   builderKeysLine,
   joinedAtLine,
@@ -289,6 +298,27 @@ function ReachMark({ row }: { row: Pick<SharedJoinedMac | SharedOpenInvite, 'eve
   if (mark === 'claude') return <ClaudeOnlyMark />;
   if (mark === 'shell') return <ShellsTooMark />;
   return null;
+}
+
+/**
+ * PHASE 382 (D31). Whether a joined Mac or an open link includes the project's
+ * files and history: main's `files: true` alone, so a status from a main
+ * before this phase reads as sessions alone, narrower and never wider.
+ */
+export function reachesFiles(row: SharedJoinedMac | SharedOpenInvite): boolean {
+  // An Orchestrator share has its own copy of the code: main never says files
+  // of it, and a `files` on such a row is not believed.
+  if (row.flavor === 'orchestrator') return false;
+  return (row as (SharedJoinedMac | SharedOpenInvite) & { files?: unknown }).files === true;
+}
+
+/** PHASE 382 (D31). The files mark after such a row's label: its words its hover and accessible name. */
+function FilesMark(): React.JSX.Element {
+  return (
+    <span className="set-shared-files" role="img" title={FILES_AND_HISTORY} aria-label={FILES_AND_HISTORY}>
+      <Codicon name="files" size="sm" />
+    </span>
+  );
 }
 
 /** The send button's word: `Send keys` before the first send, `Send again` after it (D28, Q13). */
@@ -583,6 +613,7 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
                   <span className="set-row-label">
                     {mac.label}
                     <ReachMark row={mac} />
+                    {reachesFiles(mac) ? <FilesMark /> : null}
                   </span>
                   <span className="set-row-caption">{joinedAtLine(mac.joinedAt, now)}</span>
                 </div>
@@ -616,6 +647,7 @@ export function SharedProjectsView(props: SharedProjectsViewProps): React.JSX.El
                   <span className="set-row-label">
                     {linkOpenUntil(invite.end)}
                     <ReachMark row={invite} />
+                    {reachesFiles(invite) ? <FilesMark /> : null}
                   </span>
                 </div>
                 <div className="set-shared-actions">

@@ -40,7 +40,7 @@ import { invoke, on } from './bridge';
 export const sharing: GmuxSharingExtras['sharing'] = {
   // On the Mac that owns the sessions: main's door host answers each of these.
   status: () => invoke('sharing:status'),
-  proposeShare: (folder, flavor) => invoke('sharing:proposeShare', folder, flavor),
+  proposeShare: (folder, flavor, files) => invoke('sharing:proposeShare', folder, flavor, files),
   confirmShare: (input) => invoke('sharing:confirmShare', input),
   cancelInvite: (invite) => invoke('sharing:cancelInvite', invite),
   copyInviteLink: (invite) => invoke('sharing:copyInviteLink', invite),

@@ -397,3 +397,37 @@ import { Worker } from 'node:worker_threads';
 import { join } from 'node:path';
 
 export const pool = (): Worker => new Worker(join(__dirname, 'pool-worker.js'));
+
+// The fixtures below are Phase 382's (build/p382/SPEC.md §8.5): the owner's files door runs git in the project's own
+// folder, its place's real path, and never inside the shared folder a peer can write.
+
+// fixture: c1-green-the-files-door-runs-git-at-the-place
+// clause: 1
+// expect: green
+// git run at the shared project's real path, as files-git.ts runs it
+// file: src/main/sharing/files-git.ts
+import { runGit, type GitResult } from '../git/exec';
+import type { Place } from './disk';
+
+export const FILES_GIT_HEAD: readonly string[] = Object.freeze(['-c', 'core.fsmonitor=false']);
+
+export function filesGit(place: Place, args: readonly string[]): Promise<GitResult> {
+  return runGit(place.real, [...FILES_GIT_HEAD, ...args], { env: { GIT_NO_LAZY_FETCH: '1' } });
+}
+
+// fixture: c1-red-the-files-door-runs-git-inside-the-shared-folder
+// clause: 1
+// expect: red
+// git run inside the project's .tortie-shared, where a peer could have written a .git
+// file: src/main/sharing/files-git.ts
+import { join } from 'node:path';
+import { SHARED_FOLDER_NAME } from '@shared/shared-projects';
+import { runGit, type GitResult } from '../git/exec';
+import type { Place } from './disk';
+
+export const FILES_GIT_HEAD: readonly string[] = Object.freeze(['-c', 'core.fsmonitor=false']);
+
+export function filesGit(place: Place, args: readonly string[]): Promise<GitResult> {
+  const inside = join(place.real, SHARED_FOLDER_NAME);
+  return runGit(inside, [...FILES_GIT_HEAD, ...args], { env: { GIT_NO_LAZY_FETCH: '1' } });
+}

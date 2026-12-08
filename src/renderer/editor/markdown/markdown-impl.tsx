@@ -45,7 +45,7 @@ import type { HighlighterGeneric } from '@shikijs/types';
 import { Codicon } from '../../icons';
 import { GMUX_THEME_NAME } from '../../pierre/theme-bridge';
 import { answerRehypePlugins, markdownRehypePlugins } from './pipeline';
-import { resolveAssetSrc, resolveLinkPath } from './asset-url';
+import { isSharedDocRoot, resolveAssetSrc, resolveLinkPath } from './asset-url';
 import {
   NO_REFERENCES,
   chunkToHast,
@@ -240,6 +240,13 @@ export function previewComponents(
             {children}
           </a>
         );
+      }
+      // PHASE 382's FIX ROUND (build/p382/SPEC.md D27). In a document of a
+      // project another Mac shared, a link that names a scheme (a web address
+      // among them) is drawn and does nothing: only a path inside the share
+      // opens, through it. Asked before the web branch below.
+      if (isSharedDocRoot(rootPath) && /^[a-z][a-z0-9+.-]*:/i.test(target)) {
+        return <span {...rest}>{children}</span>;
       }
       if (/^https?:\/\//i.test(target)) {
         return (

@@ -41,6 +41,21 @@
  * `withoutShellMark` takes the one mark out of HEAD's page, which EP requires
  * drawn once, on the link's row). Its app run is the verifier's.
  *
+ * PHASE 382 MOVED THREE ARMS ON PURPOSE (build/p382/SPEC.md D30, D31, §10.2): a
+ * Sessions share sheet draws one box, `Files and history`, ticked by default,
+ * under Mode, and main's line names files and history; each draft is asked
+ * with the box (`proposeShare(folder, undefined, true)`); and an open link's
+ * row whose share holds them carries the files mark (`span.set-shared-files`,
+ * hover `Files and history`) after its label. SH holds HEAD's door-on sheet to
+ * the parent's with the box and the line's `, files and history` taken out
+ * (`withoutFilesBox`, `withoutFilesWords`) and requires the box once, ticked;
+ * SH's re-ask and ES's two drafts are asked with the box (`filesDraftArgs`); EP
+ * takes the files mark out of HEAD's page (`withoutFilesMark`) and requires it
+ * once, on the link's row, the parent none. The readings before it are kept as
+ * the fixtures' `moved382`, each of which must no longer pass. EF, PAGES and SP
+ * draw neither the box nor the mark and do not move. Its app run is the
+ * verifier's; graders only.
+ *
  * THE PARENT IS 0.120.0 (`dbafe912`). Phase 378.2's own parent (9ed740f7) is
  * gone, so the arms that graded 378.2's change (RAIL, SH, DL) now hold HEAD
  * equal to 0.120.0, which draws that change already, and their parent guards
@@ -722,6 +737,80 @@ export function comparePresent(p, h) {
 // parent's reading with exactly that taken out, and to nothing looser.
 // ---------------------------------------------------------------------------
 
+// PHASE 382 (build/p382/SPEC.md D30, D31, §10.2): a Sessions share sheet draws the Files and history box, ticked by
+// default, under Mode, and main's line names files and history; an open link's row whose share holds them carries
+// the files mark after its label. SH, ES and EP hold HEAD to the parent's reading with exactly that taken out.
+/** The box's words, the line's words, and the box's own key segment (`div.field.sharing-files`). */
+export const FILES_BOX_WORDS = 'Files and history';
+export const FILES_LINE_WORDS = ', files and history';
+const isFilesBoxSeg = (seg) => /^div(?:\.[^.#[]+)*\.sharing-files(?:\.|\[|#|$)/.test(seg);
+/** The key of the box's field, or one inside it. Pure. */
+export const isFilesBoxKey = (k) => String(k).split(' > ').some(isFilesBoxSeg);
+/** The keys of the box's fields themselves. Pure. */
+export const filesBoxesOf = (map) => Object.keys(map?.els ?? {}).filter((k) => isFilesBoxSeg(k.split(' > ').at(-1)));
+/**
+ * HEAD's sheet with the box taken out (SH): its field and what it holds gone, everything below it moved up by the
+ * box's footprint (from its top to the top of the first element below it), what holds it shorter by the same, and its
+ * three words gone from the word list. A reading with no box or several is answered as it is. Pure.
+ */
+export function withoutFilesBox(map) {
+  if (map === null || map === undefined || typeof map !== 'object' || map.els === null || typeof map.els !== 'object') return map;
+  const boxes = filesBoxesOf(map);
+  if (boxes.length !== 1) return map;
+  const bk = boxes[0];
+  const box = map.els[bk].r;
+  const bottom = box.y + box.h;
+  const inBox = (k) => k === bk || k.startsWith(`${bk} > `);
+  const holds = (k) => bk.startsWith(`${k} > `);
+  const below = Object.entries(map.els).filter(([k, e]) => !inBox(k) && !holds(k) && e.r.y >= bottom - 0.5).sort((a, b) => a[1].r.y - b[1].r.y);
+  const foot = below.length === 0 ? box.h : below[0][1].r.y - box.y;
+  const els = {};
+  for (const [k, e] of Object.entries(map.els)) {
+    if (inBox(k)) continue;
+    if (holds(k)) els[k] = { ...e, r: { ...e.r, h: e.r.h - foot } };
+    else if (e.r.y >= bottom - 0.5) els[k] = { ...e, r: { ...e.r, y: e.r.y - foot } };
+    else els[k] = e;
+  }
+  const out = { ...map, els };
+  if (Array.isArray(map.wordList)) {
+    const w = map.wordList;
+    const label = FILES_BOX_WORDS.split(/\s+/);
+    const at = w.findIndex((_, i) => label.every((x, j) => w[i + j] === x));
+    if (at !== -1) {
+      out.wordList = [...w.slice(0, at), ...w.slice(at + label.length)];
+      if (typeof map.words === 'number') out.words = map.words - label.length;
+    }
+  }
+  return out;
+}
+/** HEAD's reading with main's `, files and history` taken out of the line and every word of it (SH). Pure. */
+export function withoutFilesWords(map) {
+  if (map === null || map === undefined || typeof map !== 'object' || map.els === null || typeof map.els !== 'object') return map;
+  const cut = (t) => (typeof t === 'string' ? t.split(FILES_LINE_WORDS).join('') : t);
+  const out = { ...map, els: Object.fromEntries(Object.entries(map.els).map(([k, e]) => [k, { ...e, t: cut(e.t) }])) };
+  if (typeof map.line === 'string') out.line = cut(map.line);
+  if (Array.isArray(map.wordList)) {
+    const was = map.wordList.length;
+    out.wordList = cut(map.wordList.join(' ')).split(/\s+/).filter((w) => w !== '');
+    if (typeof map.words === 'number') out.words = map.words - (was - out.wordList.length);
+  }
+  return out;
+}
+const isFilesMarkSeg = (seg) => /^span(?:\.[^.#[]+)*\.set-shared-files(?:\.|\[|#|$)/.test(seg);
+/** The key of the files mark on a Settings row (`span.set-shared-files`), or one inside it. Pure. */
+export const isFilesMarkKey = (k) => String(k).split(' > ').some(isFilesMarkSeg);
+/** The keys of the files marks themselves. Pure. */
+export const filesMarksOf = (map) => Object.keys(map?.els ?? {}).filter((k) => isFilesMarkSeg(k.split(' > ').at(-1)));
+/** How many words the files marks draw (none: the mark's words are its hover). Pure. */
+export const filesMarkWords = (map) => Object.entries(map?.els ?? {}).filter(([k]) => isFilesMarkKey(k)).reduce((n, [, e]) => n + (typeof e?.t === 'string' ? e.t.split(/\s+/).filter((w) => w !== '').length : 0), 0);
+/** HEAD's page with every files mark and what it holds taken out (EP). Pure. */
+export function withoutFilesMark(map) {
+  if (map === null || map === undefined || typeof map !== 'object' || map.els === null || typeof map.els !== 'object') return map;
+  return { ...map, els: Object.fromEntries(Object.entries(map.els).filter(([k]) => !isFilesMarkKey(k))) };
+}
+/** The arguments a ticked box's draft is asked with (D30): the folder, no flavor, and `true`. */
+export const filesDraftArgs = (folder) => [folder, { '<undefined>': true }, true];
+
 /** PHASE 380.1 (D13): the key of the shell mark after a row's label (`span.set-shared-shell`), or one inside it. Pure. */
 export const isShellMarkKey = (k) => String(k).split(' > ').some((seg) => /^span\.set-shared-shell(?:\.|\[|#|$)/.test(seg));
 /** The keys of the shell marks themselves (not what they hold), in a reading. Pure. */
@@ -934,9 +1023,15 @@ export const GRADERS = {
         return r.confirm.confirmBefore === 0 && a.calls.length === 1 && a.calls[0].from === 'main' && arg !== undefined && arg !== null && J(Object.keys(arg).sort()) === J(['hashRead', 'linesRead']) && J(arg.linesRead) === J(a.statusLines) && arg.hashRead === a.statusHash;
       }],
       ['published: one Funnel start and one door process', (r) => r.published.listening === true && r.published.funnelStarts === 1 && r.published.doorForks === 1],
-      ['the sheet asked main for its draft once more, with the folder alone', (r) => r.reask.calls.length === 1 && r.reask.calls[0].from === 'main' && J(trimmedArgs(r.reask.calls[0].args)) === J([r.folder])],
+      // PHASE 382 (D30): the box is ticked, so the draft is asked with it.
+      ['the sheet asked main for its draft once more, with the folder and the ticked box', (r) => r.reask.calls.length === 1 && r.reask.calls[0].from === 'main' && J(trimmedArgs(r.reask.calls[0].args)) === J(filesDraftArgs(r.folder))],
       // PHASE 380 (D3, D18) and 380.1 (D3, D14): HEAD's Sessions draft reaches every agent and the folder's shells, so its line says agent and shell sessions with no mark before it.
-      ["the door-on face is the parent's but the line's minute, and the line says agent and shell sessions with no Claude Code mark", (r) => doorOnFaceDrawn(r.on, r) && typeof r.on.line === 'string' && r.on.line.includes(WORDS.everyLineWords) && compareDoorOn(everyAgentLine(r.parentOn), r.on).ok],
+      // PHASE 382 (D30, D4): compared with the box and the line's `, files and history` taken out of HEAD's sheet.
+      ["the door-on face is the parent's but the line's minute, the box and its files and history, and the line says agent and shell sessions with no Claude Code mark", (r) => {
+        const h = withoutFilesWords(withoutFilesBox(r.on));
+        return doorOnFaceDrawn(r.on, r) && typeof h?.line === 'string' && h.line.includes(WORDS.everyLineWords) && compareDoorOn(everyAgentLine(r.parentOn), h).ok;
+      }],
+      ['Phase 382: the Sessions sheet draws the Files and history box once, ticked, and its line names files and history', (r) => filesBoxesOf(r.on).length === 1 && Object.entries(r.on.els).some(([k, e]) => isFilesBoxKey(k) && e.t === FILES_BOX_WORDS) && Array.isArray(r.on.filesBox) && r.on.filesBox.length === 1 && r.on.filesBox[0].checked === true && typeof r.on.line === 'string' && r.on.line.includes(`${FILES_LINE_WORDS} of `)],
       ['Cancel closed the sheet with no link made', (r) => r.cancel.closed === true && r.cancel.confirmShare === 0],
       ['the Settings window turned nothing on and confirmed nothing', (r) => r.settings.setDoor === 0 && r.settings.confirmDoor === 0]
     ]
@@ -1069,8 +1164,9 @@ export const GRADERS = {
         const s = r.settings.sheet;
         return s.open === true && s.title === shareTitle('p2') && J(s.segments) === J([{ id: 'sessions', text: WORDS.sessions, on: true }, { id: 'orchestrator', text: WORDS.orchestrator, on: false }]);
       }],
-      ["one proposeShare from the Settings window, with p2's folder alone", (r) => r.settings.calls.length === 1 && r.settings.calls[0].from === 'settings' && J(trimmedArgs(r.settings.calls[0].args)) === J([r.folder])],
-      ['File → Share Project… on p2: one proposeShare from the main window, with the same folder', (r) => r.main.sheet.open === true && r.main.sheet.title === shareTitle('p2') && r.main.calls.length === 1 && r.main.calls[0].from === 'main' && J(trimmedArgs(r.main.calls[0].args)) === J([r.folder])],
+      // PHASE 382 (D30): the box is ticked by default, so each draft is asked with it.
+      ["one proposeShare from the Settings window, with p2's folder and the ticked box", (r) => r.settings.calls.length === 1 && r.settings.calls[0].from === 'settings' && J(trimmedArgs(r.settings.calls[0].args)) === J(filesDraftArgs(r.folder))],
+      ['File → Share Project… on p2: one proposeShare from the main window, with the same folder and the ticked box', (r) => r.main.sheet.open === true && r.main.sheet.title === shareTitle('p2') && r.main.calls.length === 1 && r.main.calls[0].from === 'main' && J(trimmedArgs(r.main.calls[0].args)) === J(filesDraftArgs(r.folder))],
       ["the two drafts' line and Details equal, and neither refused", (r) => {
         const a = r.settings.calls[0].answer;
         const b = r.main.calls[0].answer;
@@ -1090,12 +1186,14 @@ export const GRADERS = {
       ['Make link pressed once from the main window, Done closed the sheet, and the pasteboard untouched at both builds', (r) => r.head.made.confirmShare === 1 && r.head.made.from === 'main' && r.head.made.closed === true && r.head.made.clip === 0 && r.parent.made.clip === 0],
       // PHASE 380 (D17): the parent's page with its top glyph line taken out and everything below it moved up by one amount.
       // PHASE 380.1 (D13): HEAD's link reaches shells, so its row carries the shell mark, taken out of HEAD's page here.
-      ["the page with a share: every element, rectangle and word the parent's but the glyph line and the shell mark, the link's minute masked", (r) => {
-        const h = withoutShellMark(r.head.page);
+      // PHASE 382 (D31): and the files mark, taken out of HEAD's page here.
+      ["the page with a share: every element, rectangle and word the parent's but the glyph line, the shell mark and the files mark, the link's minute masked", (r) => {
+        const h = withoutFilesMark(withoutShellMark(r.head.page));
         const s = shiftedWithoutTopGlyph(r.parent.page, h);
         return s.ok && comparePresent(s.expected, h).ok;
       }],
       ["Phase 380.1: HEAD draws the shell mark once, on the open link's row, with no words of its own, and the parent none", (r) => shellMarksOf(r.head.page).length === 1 && /\[data-shared-invite=/.test(shellMarksOf(r.head.page)[0]) && shellMarkWords(r.head.page) === 0 && shellMarksOf(r.parent.page).length === 0],
+      ["Phase 382: HEAD draws the files mark once, on the open link's row, with no words of its own, and the parent none", (r) => filesMarksOf(r.head.page).length === 1 && /\[data-shared-invite=/.test(filesMarksOf(r.head.page)[0]) && filesMarkWords(r.head.page) === 0 && filesMarksOf(r.parent.page).length === 0],
       ['no empty face with a share present, at either build', (r) => r.parent.page.face === 0 && r.head.page.face === 0]
     ]
   },
@@ -1413,6 +1511,20 @@ async function graderSelfTest() {
       }
     }
     for (const id of Object.keys(UNREADABLE_WHEN)) say(unreadableSeen.has(id), `${id}: a reading missing what its clauses need reads UNREADABLE, never a pass or a failure`);
+    // PHASE 382: the readings before it of the three arms it moved (SH, ES, EP), each of which must no longer pass.
+    {
+      const moved = fixtures.moved382 ?? null;
+      say(moved !== null && typeof moved === 'object' && J(Object.keys(moved).sort()) === J(['EP', 'ES', 'SH']), `the fixtures hold the reading before Phase 382 of each arm it moved (${J(Object.keys(moved ?? {}))})`);
+      for (const id of ['SH', 'ES', 'EP']) {
+        let v;
+        try {
+          v = verdictOf(id, structuredClone(moved?.[id] ?? null));
+        } catch (err) {
+          v = { state: 'unreadable', failed: [], why: String(err?.message ?? err) };
+        }
+        say(moved?.[id] !== undefined && v.state === 'fail', `${id} (the reading before Phase 382): no longer passes, because Phase 382 moved this arm on purpose (${v.state}${v.state === 'fail' ? ` on ${J(v.failed)}` : `: ${String(v.why)}`})`);
+      }
+    }
   }
   // THIS FILE'S OWN READERS, over made-up inputs.
   {
@@ -1478,6 +1590,15 @@ async function graderSelfTest() {
       const withMark = { els: { [rowK]: { r: { x: 0, y: 0, w: 220, h: 18 }, t: 'Link open until Thu 16:02' }, [markK]: { r: { x: 200, y: 2, w: 14, h: 14 }, t: null }, [`${markK} > span.gmux-icon.sharing-glyph#0`]: { r: { x: 200, y: 2, w: 14, h: 14 }, t: null } }, wordList: ['Link', 'open', 'until', 'Thu', '16:02'] };
       const taken = withoutShellMark(withMark);
       say(J(Object.keys(taken.els)) === J([rowK]) && J(shellMarksOf(withMark)) === J([markK]) && shellMarkWords(withMark) === 0 && shellMarksOf({ els: { [`${sec} > span.set-shared-claude#0`]: { r: {}, t: null } } }).length === 0 && shellMarkWords({ els: { [markK]: { r: {}, t: 'Shell sessions too' } } }) === 3 && withoutShellMark(null) === null, 'withoutShellMark takes the shell mark and what it holds out of a page and nothing else; shellMarksOf finds the mark itself and never the Claude Code mark; shellMarkWords counts any word drawn inside it');
+      // PHASE 382's own readers: the box taken out of HEAD's sheet with what lies below it moved up by its footprint,
+      // the line's files and history taken out, and the files mark taken out of HEAD's page and found where it is.
+      const box = `${'S'} > div.field.sharing-files#0`;
+      const sheetH = { wordList: ['Mode', 'Files', 'and', 'history', 'Lets', 'sessions,', 'files', 'and', 'history', 'of', 'p1'], words: 11, line: 'Lets sessions, files and history of p1', els: { S: { r: { x: 0, y: 0, w: 400, h: 200 }, t: null }, 'S > div.sharing-mode#0': { r: { x: 0, y: 10, w: 400, h: 28 }, t: null }, [box]: { r: { x: 0, y: 50, w: 400, h: 20 }, t: null }, [`${box} > label.preset-row#0 > span.preset-label#0`]: { r: { x: 20, y: 51, w: 100, h: 18 }, t: 'Files and history' }, 'S > p.sharing-glyph-line#0': { r: { x: 0, y: 82, w: 400, h: 40 }, t: 'Lets sessions, files and history of p1' }, 'S > div.modal-actions#0': { r: { x: 0, y: 150, w: 400, h: 28 }, t: null } } };
+      const nb = withoutFilesWords(withoutFilesBox(sheetH));
+      say(J(Object.keys(nb.els)) === J(['S', 'S > div.sharing-mode#0', 'S > p.sharing-glyph-line#0', 'S > div.modal-actions#0']) && nb.els.S.r.h === 168 && nb.els['S > div.sharing-mode#0'].r.y === 10 && nb.els['S > p.sharing-glyph-line#0'].r.y === 50 && nb.els['S > div.modal-actions#0'].r.y === 118 && nb.line === 'Lets sessions of p1' && nb.els['S > p.sharing-glyph-line#0'].t === 'Lets sessions of p1' && J(nb.wordList) === J(['Mode', 'Lets', 'sessions', 'of', 'p1']) && nb.words === 5 && J(filesBoxesOf(sheetH)) === J([box]) && withoutFilesBox({ els: { S: { r: {}, t: null } } }).els.S !== undefined, "withoutFilesBox takes the box out and moves what lay below it up by its footprint, what holds it shorter by the same; withoutFilesWords takes the line's files and history out");
+      const fmK = `${rowK} > span.set-shared-files#0`;
+      const withFiles = { els: { ...withMark.els, [fmK]: { r: { x: 218, y: 2, w: 14, h: 14 }, t: null }, [`${fmK} > span.gmux-icon.sharing-glyph#0`]: { r: { x: 218, y: 2, w: 14, h: 14 }, t: null } } };
+      say(J(Object.keys(withoutFilesMark(withFiles).els)) === J(Object.keys(withMark.els)) && J(filesMarksOf(withFiles)) === J([fmK]) && filesMarkWords(withFiles) === 0 && filesMarksOf(withMark).length === 0 && J(trimmedArgs(filesDraftArgs('/p1'))) === J(['/p1', { '<undefined>': true }, true]), "withoutFilesMark takes the files mark and what it holds out of a row and leaves the rest; filesDraftArgs is the ticked box's draft, kept whole by trimmedArgs");
     }
     say(shareableByProbe({ machineId: undefined }) && shareableByProbe({ machineId: 'local' }) && shareableByProbe({}) && !shareableByProbe({ machineId: 'studio' }) && !shareableByProbe({ machineId: 'share:0123' }) && !shareableByProbe({ machineId: 'SHARE:x' }), "shareableByProbe keeps this Mac's projects and refuses another machine's and a joined one");
     const list = [
@@ -2014,7 +2135,8 @@ function kitSource() {
       if (drops.some((s) => s.contains(e))) continue;
       // A leaf, its text read; since Phase 380.1 a label whose only child elements are shell marks (D13, which draw no
       // text of their own) is still read as a leaf, so its words compare with the parent's label, which holds none.
-      const leaf = [...e.children].every((c) => c.classList.contains('set-shared-shell'));
+      // Since Phase 382 the files mark is such a mark too (D31).
+      const leaf = [...e.children].every((c) => c.classList.contains('set-shared-shell') || c.classList.contains('set-shared-files'));
       const row = { r: rel(e), t: leaf ? (e.textContent || '').trim() : null };
       if (e.tagName === 'BUTTON') row.b = { checked: e.getAttribute('aria-checked'), label: e.getAttribute('aria-label'), disabled: e.disabled };
       if (e.tagName === 'INPUT' || e.tagName === 'TEXTAREA' || e.tagName === 'SELECT') row.v = String(e.value);
@@ -2259,6 +2381,8 @@ function kitSource() {
         words: words.length,
         wordList: words,
         text: m.innerText || '',
+        // PHASE 382 (D30): the Files and history box, each as drawn.
+        filesBox: [...m.querySelectorAll('input[data-sharing-files]')].map((i) => ({ checked: i.checked === true, disabled: i.disabled === true })),
         door: doorFacts(m),
         els: mapOf(m, null).els
       };

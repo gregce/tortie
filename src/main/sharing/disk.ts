@@ -117,6 +117,17 @@
  * Should the old working directory have gone meanwhile, `/` is the one taken
  * (an app started by Finder runs in `/`), and one line says so.
  *
+ * ## A shared project's folder, held (Phase 382)
+ *
+ * Since Phase 382 (build/p382/SPEC.md D7, D10) the owner's files door reads a
+ * folder he shared with another Mac through three more calls, each by a place's
+ * real path with `O_NOFOLLOW_ANY` and each descriptor closed in a `finally`:
+ * {@link holdFolder} keeps the folder open across a read, {@link sameFolder}
+ * proves after it that the real path still names that very folder, and
+ * {@link readShownAt} reads one file by descriptor, `O_NONBLOCK`, a regular
+ * file alone, at most a cap of bytes. None enters a window or moves the
+ * working directory.
+ *
  * ## What it does not do
  *
  * It runs nothing, follows no link, enters no other volume and logs only
@@ -142,8 +153,12 @@ import {
   unlinkSync,
   writeSync,
   lstatSync,
+  type BigIntStats,
   type Stats
 } from 'node:fs';
+
+/** `fstatSync(fd, { bigint: true })`'s answer, as the hold reads it. */
+type BigIntStatsLike = BigIntStats;
 import { lstat, opendir, realpath, rmdir, unlink } from 'node:fs/promises';
 import { basename, dirname, isAbsolute, join } from 'node:path';
 import { app } from 'electron';
@@ -889,6 +904,141 @@ export function kindAt(path: string): 'none' | 'folder' | 'link' | 'file' | 'oth
     });
   } catch {
     return 'unknown';
+  }
+}
+
+// ---------------------------------------------------------------------------
+// PHASE 382: a shared project's folder HELD, and its files read (build/p382/SPEC.md D7, D10)
+// ---------------------------------------------------------------------------
+
+/**
+ * A folder held open (D7): the identity its descriptor answered, kept until
+ * {@link HeldFolder.release}, so the inode cannot be freed and reused while a
+ * read of the folder runs. `release` closes it once; a second call does nothing.
+ * `ctimeNs` is the held folder's change time as the hold read it: APFS moves a
+ * folder's change time when the folder itself is renamed (measured, the
+ * builder's own, on node 22.23.1: a rename away and back moved it and left its
+ * modified time), so a folder renamed away and back during a read is seen.
+ */
+export interface HeldFolder {
+  readonly dev: number;
+  readonly ino: number;
+  readonly ctimeNs: bigint;
+  /** The change time the HELD descriptor answers now, or null when it cannot say. */
+  ctimeNow(): bigint | null;
+  release(): void;
+}
+
+/**
+ * D7: HOLD a place's folder: its real path opened `O_RDONLY|O_DIRECTORY|
+ * O_NOFOLLOW_ANY`, through no link at any component, its device and inode read
+ * from that descriptor, the descriptor kept open until released. Null when it
+ * cannot be opened (gone, a link, not a folder). Synchronous.
+ */
+export function holdFolder(place: Place): HeldFolder | null {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return null;
+  }
+  let st: BigIntStatsLike;
+  try {
+    st = fstatSync(fd, { bigint: true });
+  } catch {
+    closeSync(fd);
+    return null;
+  }
+  let open = true;
+  return Object.freeze({
+    dev: Number(st.dev),
+    ino: Number(st.ino),
+    ctimeNs: st.ctimeNs,
+    ctimeNow: (): bigint | null => {
+      if (!open) return null;
+      try {
+        return fstatSync(fd, { bigint: true }).ctimeNs;
+      } catch {
+        return null;
+      }
+    },
+    release: (): void => {
+      if (!open) return;
+      open = false;
+      try {
+        closeSync(fd);
+      } catch {
+        // already closed: nothing to give back
+      }
+    }
+  });
+}
+
+/**
+ * D7: is a place's real path, opened again the same way NOW, the very folder
+ * that was held (its device and inode), and has the held folder's change time
+ * not moved (no rename of it, away and back, since the hold)? False when it
+ * cannot be opened, so a folder renamed with another, renamed away and back,
+ * or replaced by a link, reads as moved. A folder whose entries changed during
+ * the read reads as moved too (APFS moves the change time for that as well),
+ * which is the safe side. The descriptor is closed in a `finally`.
+ */
+export function sameFolder(place: Place, held: HeldFolder): boolean {
+  if (held.ctimeNow() !== held.ctimeNs) return false;
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return false;
+  }
+  try {
+    const st = fstatSync(fd);
+    return st.dev === held.dev && st.ino === held.ino;
+  } catch {
+    return false;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+/**
+ * D10: one file under a place, read by DESCRIPTOR: `<place.real>/<segments>`
+ * opened `O_RDONLY|O_NONBLOCK|O_NOFOLLOW_ANY`, synchronously, so a link at ANY
+ * component refuses (`ELOOP`, answered `link`) and a FIFO put there never holds
+ * main; `fstat` must say a regular file before a byte is read (else `notfile`:
+ * a FIFO, a socket, a device or a folder); then at most `cap` bytes from its
+ * start. Answers the bytes read (`head`, at most `cap`), the file's size and its
+ * modified time, or null when it is not there or cannot be read. The
+ * descriptor is closed in a `finally`. Logs nothing.
+ */
+export function readShownAt(
+  place: Place,
+  segments: readonly string[],
+  cap: number
+): { head: Buffer; size: number; mtimeMs: number } | 'link' | 'notfile' | null {
+  if (segments.length === 0 || !segments.every((segment) => isName(segment))) return null;
+  let fd: number;
+  try {
+    fd = openSync(join(place.real, ...segments), O_READ);
+  } catch (err) {
+    return errnoOf(err) === 'ELOOP' ? 'link' : null;
+  }
+  try {
+    const st = fstatSync(fd);
+    if (!st.isFile()) return 'notfile';
+    const want = Math.max(0, Math.min(st.size, cap));
+    const head = Buffer.alloc(want);
+    let at = 0;
+    while (at < want) {
+      const got = readSync(fd, head, at, want - at, at);
+      if (got === 0) break;
+      at += got;
+    }
+    return { head: at === want ? head : head.subarray(0, at), size: st.size, mtimeMs: st.mtimeMs };
+  } catch {
+    return null;
+  } finally {
+    closeSync(fd);
   }
 }
 

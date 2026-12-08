@@ -301,6 +301,17 @@
  * 0.119.0 to 0.122.0 drop a `'*+shell'` row and invite whole, so a downgrade
  * reads `changed`, asks one Allow and unpairs that Mac: never wider (D7).
  *
+ * ## Files and history (Phase 382, build/p382/SPEC.md D2 to D4)
+ *
+ * A Sessions invite made with the box ticked stores the five files routes
+ * beside its level's list (`./device-scope.ts`'s `POCKET_FILES_ROUTES`), and
+ * its join copies them. The tuples do not change shape (the routes are already
+ * hashed), so a share made without the box hashes and draws byte for byte as
+ * before. {@link pocketInviteOf} and {@link isPocketFulfilment} refuse ANY of
+ * the five without all five, or beside a peer route (`filesRoutesWhole`), as
+ * the scope's reader does; and both lines name them through ONE composer,
+ * {@link filesWordsOf}.
+ *
  * ## What this module does not do
  *
  * It spawns nothing and it has no import that could. It opens no socket, binds
@@ -339,7 +350,9 @@ import {
   POCKET_DEVICE_AGENT,
   POCKET_EVERY_AGENT,
   POCKET_EVERY_AGENT_AND_SHELL,
+  filesRoutesWhole,
   holdsAnyOrchestratorRoute,
+  holdsFilesRoutes,
   holdsOrchestratorRoutes,
   isLowerHex,
   isOrchestratorScope,
@@ -371,7 +384,7 @@ import {
   type PocketSealedPresentation
 } from './door-crypto';
 import { isP256SpkiDer } from './tls';
-import { DOOR_PINS_MAX } from './door/wire';
+import { DOOR_PINS_MAX, type DoorPin } from './door/wire';
 import {
   readConfirmRecords,
   writeConfirmRecords,
@@ -741,6 +754,18 @@ export function agentWordsOf(agent: PocketDeviceAgent): string {
 }
 
 /**
+ * PHASE 382 (build/p382/SPEC.md D4): the words a line names the files routes
+ * with, the ONE composer both hashed lines ask: `files and history` when the
+ * stored routes hold all five (`./device-scope.ts`'s `holdsFilesRoutes`), and
+ * `''` otherwise, so every line without them is drawn byte for byte as before.
+ * The share line reads `…sessions, files and history of…` and a scoped device's
+ * `…sessions in <folder>, and read its files and history`.
+ */
+export function filesWordsOf(routes: readonly string[]): string {
+  return holdsFilesRoutes(routes) ? 'files and history' : '';
+}
+
+/**
  * PHASE 377 (build/p377/SPEC.md §5, D6): the one line a scoped device draws,
  * its hashed facts in words. The agent's words are {@link agentWordsOf}'s
  * (Claude Code's before Phase 380, and every Orchestrator device's); the level
@@ -756,7 +781,13 @@ function scopedDeviceLine(phone: PocketPhoneFields, scope: PocketDeviceScope): s
     phone.signingKey,
     phone.exchangeKey,
     phone.clientKey
-  )}, to ${reach} the ${agentWordsOf(scope.agent)} sessions in ${scope.project}${isOrchestratorScope(scope) ? SHARED_FOLDER_CLAUSE : ''}`;
+  )}, to ${reach} the ${agentWordsOf(scope.agent)} sessions in ${scope.project}${isOrchestratorScope(scope) ? SHARED_FOLDER_CLAUSE : ''}${filesClauseOf(scope.routes)}`;
+}
+
+/** PHASE 382 (D4): a scoped device's files clause, `''` without the five. */
+function filesClauseOf(routes: readonly string[]): string {
+  const words = filesWordsOf(routes);
+  return words === '' ? '' : `, and read its ${words}`;
 }
 
 /** The day a share line names, by `Date#getDay`, in English whatever the Mac's language (D3). */
@@ -789,9 +820,11 @@ export function shareLineOf(invite: PocketInviteFields): string {
   const day = SHARE_LINE_DAYS[end.getDay()] ?? '';
   const orchestrator = holdsOrchestratorRoutes(invite.routes);
   const whose = invite.agent === POCKET_EVERY_AGENT_AND_SHELL ? '' : 'your ';
+  // PHASE 382 (D4): a link made with the box names its files and history.
+  const files = filesWordsOf(invite.routes);
   return (
     `Lets the first Mac that opens your link before ${day} ${two(end.getHours())}:${two(end.getMinutes())} ` +
-    `read ${whose}${agentWordsOf(invite.agent)} sessions of ${invite.name} (${invite.project})${orchestrator ? SHARED_FOLDER_CLAUSE : ''}.`
+    `read ${whose}${agentWordsOf(invite.agent)} sessions${files === '' ? '' : `, ${files}`} of ${invite.name} (${invite.project})${orchestrator ? SHARED_FOLDER_CLAUSE : ''}.`
   );
 }
 
@@ -1199,6 +1232,8 @@ export function isPocketFulfilment(
   // agent but Claude Code beside a peer route.
   if (!isPocketDeviceAgent(invite.agent)) return false;
   if (invite.agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(invite.routes)) return false;
+  // PHASE 382 (D2): the files routes all five or none, never beside a peer route.
+  if (!filesRoutesWhole(invite.routes)) return false;
   if (device.id !== phoneIdOf(device.signingKey)) return false;
   if (device.pushToken !== '' || device.pushEnvironment !== '') return false;
   const scope = device.scope === undefined ? null : pocketDeviceScopeOf(device.scope);
@@ -1864,6 +1899,8 @@ export function pocketInviteOf(raw: unknown): PocketStoredInvite | null {
   if (routes === null || !isInviteEnd(end)) return null;
   // PHASE 380 (D2), 380.1 (D2): Orchestrator stays Claude Code's.
   if (agent !== POCKET_DEVICE_AGENT && holdsAnyOrchestratorRoute(routes)) return null;
+  // PHASE 382 (D2): the files routes all five or none, never beside a peer route.
+  if (!filesRoutesWhole(routes)) return null;
   const beforeShare = keptRecordOf(raw['beforeShare']);
   if (beforeShare === null) return null;
   // In the order the press writes one (`./invites.ts`), so a store read back
@@ -2205,6 +2242,20 @@ function heldDevice(phones: readonly PocketPhoneFields[], signingKey: string): b
  */
 export function clientKeyPinOf(clientKey: string): string {
   return b64u(createHash('sha256').update(unb64u(clientKey)).digest());
+}
+
+/**
+ * THE PINS THE DOOR PROCESS CHECKS, one per paired device (Phase 330), each
+ * saying `files: true` exactly when its device's stored scope holds the five
+ * files routes (Phase 382's third round, his ruling of 2026-12-08, "Redesign:
+ * own line"; build/p382/SPEC.md D23): only such a device may hold a files line,
+ * counted apart from its source's four. Main's `postPins` and every test that
+ * stands a door up compose them here, so the door and its tests read one rule.
+ */
+export function doorPinsOf(phones: readonly PocketPhoneFields[]): DoorPin[] {
+  return phones.map((p) =>
+    holdsFilesRoutes(p.scope?.routes ?? []) ? { phoneId: p.id, spkiSha256: clientKeyPinOf(p.clientKey), files: true } : { phoneId: p.id, spkiSha256: clientKeyPinOf(p.clientKey) }
+  );
 }
 
 /**

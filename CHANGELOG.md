@@ -4,6 +4,12 @@ Each commit appears once under Added, Changed or Fixed. Every bullet stays on on
 
 The operator set the style on 2026-08-23 by rewriting every entry, and it binds every entry after. An item is one or two sentences. It says what a person can now do or what no longer goes wrong, in plain words, and then stops. A limit that a person will hit goes in the same item in one clause, e.g. "Saves have no undo", and a limit nobody will hit stays in the commit body. No measured numbers unless the number is the point. No build story, no file names, no gate names. The lead paragraph says what the release is about in two or three sentences and lists nothing.
 
+## Unreleased
+
+### Added
+
+- A project you share for its sessions can now include its files and git history, which the other Mac browses read only in its Explorer and Source Control and sees update while its tab is open, with nothing copied to its disk. It is on by default on the share sheet and a project shared before needs sharing again, while ignored files such as `.env` are never shown.
+
 ## 0.124.0 (2026-12-07)
 
 This release puts the projects your Mac has joined on your phone, so you can follow and answer another person's shared sessions away from your desk. It needs phone build 14.

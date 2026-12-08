@@ -24,6 +24,17 @@
  *    returns rows and does nothing else.
  *  - There is no channel that sets a session's status.
  *
+ * ## Phase 382: a joined project's seven reads, and every other refused
+ *
+ * A project this Mac joined (`share:<id>`, build/p382/SPEC.md D20) has no
+ * machine context and no ssh: the seven reads of the remote face
+ * (`listTree`, `reviewFiles`, `reviewFile`, `readHistory`, `readCommitFiles`,
+ * `readCommitFile`, `readBranch`) ask `isSharedMachineId` as their FIRST
+ * statement and hand a shared input to `../sharing/files.ts`, which reads the
+ * owner's door; every other handler that takes a machine id refuses a shared
+ * one as its first statement ({@link SHARED_PROJECT_READ_ONLY}). No channel is
+ * added.
+ *
  * Four channels start a process, and every one is a person pressing a button.
  * `machines:tailscaleNames` runs the pinned Tailscale program once.
  * `machines:test` runs ssh once. `machines:prepare` runs ssh and starts the
@@ -180,8 +191,20 @@ import {
   EVT_MACHINE_STATE,
   EVT_MACHINE_TEST
 } from '@shared/ipc';
+import { isSharedMachineId } from '@shared/shared-projects';
 import { gmuxError } from '../errors';
 import { handle } from '../typed-ipc';
+// PHASE 382 (build/p382/SPEC.md D20). A joined project's seven reads go to the
+// owner's door through the joining Mac's reader; nothing here composes them.
+import {
+  sharedListTree,
+  sharedReadBranch,
+  sharedReadCommitFile,
+  sharedReadCommitFiles,
+  sharedReadHistory,
+  sharedReviewFile,
+  sharedReviewFiles
+} from '../sharing/files';
 // PHASE 340 (build/p340/SPEC.md D13). The one helper that raises the app window
 // and sends it `open-folder-on:<id>`. It sends a menu action and starts nothing.
 import { openFolderOnMachine } from '../menu';
@@ -635,6 +658,24 @@ function recordAgreement(
  */
 let stateSubscribed = false;
 
+/**
+ * PHASE 382 (build/p382/SPEC.md D20, D26): a joined project's files are read
+ * only, through its owner's door, and only by the seven reads that ask
+ * `isSharedMachineId` first and hand it to `../sharing/files.ts`. Every other
+ * handler here that takes a machine id asks this as its FIRST statement, so a
+ * `share:` id is refused with this sentence before anything is composed,
+ * spawned or written, on either Mac.
+ */
+export const SHARED_PROJECT_READ_ONLY =
+  'This project is on another Mac and can only be read here. Nothing was changed.';
+
+/** D20: refuse a shared machine id first, with {@link SHARED_PROJECT_READ_ONLY}. Any other id passes. */
+function refuseSharedMachine(machineId: unknown): void {
+  if (typeof machineId === 'string' && isSharedMachineId(machineId)) {
+    throw gmuxError('INVALID_INPUT', SHARED_PROJECT_READ_ONLY, 'a joined project is read only on this Mac');
+  }
+}
+
 export function registerMachinesIpc(ipc: IpcMain): void {
   handle(ipc, 'machines:rows', (): MachinesResult => resultOf());
 
@@ -680,6 +721,7 @@ export function registerMachinesIpc(ipc: IpcMain): void {
     ipc,
     'machines:agents',
     async (_event, id: string | null, fresh: boolean) => {
+      refuseSharedMachine(id);
       if (!fresh) {
         return id === null ? allMachineAgentsViews() : [machineAgentsView(id)];
       }
@@ -805,6 +847,7 @@ export function registerMachinesIpc(ipc: IpcMain): void {
   // existing Open a Folder on a Machine sheet with this machine chosen. It
   // starts no process on either computer and asks the machine nothing.
   handle(ipc, 'machines:openFolder', (_event, id: string): boolean => {
+    refuseSharedMachine(id);
     if (typeof id !== 'string' || id.length === 0) return false;
     const row = machineRow(id);
     if (row === null) return false;
@@ -951,12 +994,14 @@ export function registerMachinesIpc(ipc: IpcMain): void {
       _event,
       input: MachineFilePutInput
     ): Promise<MachineFilePutResult> => {
+      refuseSharedMachine(input.machineId);
       return putFileOnMachine(input);
     }
   );
   // ---- END PHASE 101 BLOCK ----
 
   handle(ipc, 'machines:forget', (_event, id: string): MachineRowView => {
+    refuseSharedMachine(id);
     // PHASE 83. The accepted version goes with the agreement, and it has to.
     // The version is one of the five facts the hash covers, so a row that kept
     // it after the agreement was dropped would ask to be confirmed again on a
@@ -1003,6 +1048,7 @@ export function registerMachinesIpc(ipc: IpcMain): void {
   });
 
   handle(ipc, 'machines:remove', (_event, id: string): MachinesResult => {
+    refuseSharedMachine(id);
     // PHASE 118. ONE call, and the order inside it is `./removal.ts`'s own.
     // The tombstones are written FIRST, in one durable transaction, and the
     // label a person read is in machines.json and nowhere else, so a removal
@@ -1040,6 +1086,7 @@ export function registerMachinesIpc(ipc: IpcMain): void {
     ipc,
     'machines:prepare',
     async (_event, id: string): Promise<MachinePrepareResult> => {
+      refuseSharedMachine(id);
       const row = rowOrThrow(id);
       // PHASE 83. Preparing a machine is a person pressing a button, so it is
       // the one act that takes that machine back off the greeting deadline set.
@@ -1155,12 +1202,14 @@ export function registerMachinesIpc(ipc: IpcMain): void {
     async (
       _event,
       input: MachineImagePutInput
-    ): Promise<MachineImagePlacement[]> =>
-      putImagesOnMachine({
+    ): Promise<MachineImagePlacement[]> => {
+      refuseSharedMachine(input.machineId);
+      return putImagesOnMachine({
         machineId: input.machineId,
         sessionId: input.sessionId,
         paths: input.paths
-      })
+      });
+    }
   );
   // ---- END PHASE 73 BLOCK B ----
 
@@ -1182,20 +1231,24 @@ export function registerMachinesIpc(ipc: IpcMain): void {
   handle(
     ipc,
     'machines:reviewFiles',
-    async (_event, input: MachineReviewInput): Promise<MachineReviewList> =>
-      reviewFilesOn({ machineId: input.machineId, cwd: input.cwd })
+    async (_event, input: MachineReviewInput): Promise<MachineReviewList> => {
+      if (isSharedMachineId(input.machineId)) return sharedReviewFiles(input);
+      return reviewFilesOn({ machineId: input.machineId, cwd: input.cwd });
+    }
   );
 
   handle(
     ipc,
     'machines:reviewFile',
-    async (_event, input: MachineReviewFileInput): Promise<MachineReviewPair> =>
-      reviewFileOn({
+    async (_event, input: MachineReviewFileInput): Promise<MachineReviewPair> => {
+      if (isSharedMachineId(input.machineId)) return sharedReviewFile(input);
+      return reviewFileOn({
         machineId: input.machineId,
         repoPath: input.repoPath,
         path: input.path,
         origPath: input.origPath
-      })
+      });
+    }
   );
   // ---- END PHASE 73 BLOCK C ----
 
@@ -1221,8 +1274,10 @@ export function registerMachinesIpc(ipc: IpcMain): void {
   handle(
     ipc,
     'machines:listDir',
-    async (_event, input: RemoteDirListInput): Promise<RemoteDirListing> =>
-      listRemoteDir({ machineId: input.machineId, path: input.path })
+    async (_event, input: RemoteDirListInput): Promise<RemoteDirListing> => {
+      refuseSharedMachine(input.machineId);
+      return listRemoteDir({ machineId: input.machineId, path: input.path });
+    }
   );
   // ---- END PHASE 84 ----
 
@@ -1250,11 +1305,13 @@ export function registerMachinesIpc(ipc: IpcMain): void {
     async (
       _event,
       input: RemoteProjectFindInput
-    ): Promise<RemoteProjectFindResult> =>
-      findProjectOnMachine({
+    ): Promise<RemoteProjectFindResult> => {
+      refuseSharedMachine(input.machineId);
+      return findProjectOnMachine({
         machineId: input.machineId,
         localPath: input.localPath
-      })
+      });
+    }
   );
 
   // PHASE 90.2, item 3. The channel that WRITES, and it is the second write
@@ -1275,13 +1332,15 @@ export function registerMachinesIpc(ipc: IpcMain): void {
   handle(
     ipc,
     'machines:cloneProject',
-    async (_event, input: RemoteCloneInput): Promise<RemoteCloneResult> =>
-      cloneProjectOnMachine({
+    async (_event, input: RemoteCloneInput): Promise<RemoteCloneResult> => {
+      refuseSharedMachine(input.machineId);
+      return cloneProjectOnMachine({
         machineId: input.machineId,
         localPath: input.localPath,
         expectUrl: input.expectUrl,
         path: input.path
-      })
+      });
+    }
   );
   // ---- END PHASE 90.2 ----
 
@@ -1308,12 +1367,14 @@ export function registerMachinesIpc(ipc: IpcMain): void {
   handle(
     ipc,
     'machines:listTree',
-    async (_event, input: RemoteTreeListInput): Promise<RemoteTreeListing> =>
-      listRemoteTree({
+    async (_event, input: RemoteTreeListInput): Promise<RemoteTreeListing> => {
+      if (isSharedMachineId(input.machineId)) return sharedListTree(input);
+      return listRemoteTree({
         machineId: input.machineId,
         root: input.root,
         ...(input.depth === undefined ? {} : { depth: input.depth })
-      })
+      });
+    }
   );
   // ---- END PHASE 90.3 ----
 
@@ -1358,7 +1419,10 @@ export function registerMachinesIpc(ipc: IpcMain): void {
     async (
       _event,
       input: MachineMakeDirInput
-    ): Promise<MachineMakeDirResult> => makeRemoteDir(input)
+    ): Promise<MachineMakeDirResult> => {
+      refuseSharedMachine(input.machineId);
+      return makeRemoteDir(input);
+    }
   );
   handle(
     ipc,
@@ -1366,7 +1430,10 @@ export function registerMachinesIpc(ipc: IpcMain): void {
     async (
       _event,
       input: MachineRenameInput
-    ): Promise<MachineRenameResult> => renameRemoteEntry(input)
+    ): Promise<MachineRenameResult> => {
+      refuseSharedMachine(input.machineId);
+      return renameRemoteEntry(input);
+    }
   );
   // ---- END PHASE 102 BLOCK ----
 
@@ -1405,7 +1472,10 @@ export function registerMachinesIpc(ipc: IpcMain): void {
     async (
       _event,
       input: MachineIndexWriteInput
-    ): Promise<MachineIndexWriteResult> => stageOnMachine(input)
+    ): Promise<MachineIndexWriteResult> => {
+      refuseSharedMachine(input.machineId);
+      return stageOnMachine(input);
+    }
   );
   handle(
     ipc,
@@ -1413,7 +1483,10 @@ export function registerMachinesIpc(ipc: IpcMain): void {
     async (
       _event,
       input: MachineIndexWriteInput
-    ): Promise<MachineIndexWriteResult> => unstageOnMachine(input)
+    ): Promise<MachineIndexWriteResult> => {
+      refuseSharedMachine(input.machineId);
+      return unstageOnMachine(input);
+    }
   );
   // ---- END PHASE 103 BLOCK ----
 
@@ -1454,7 +1527,10 @@ export function registerMachinesIpc(ipc: IpcMain): void {
     async (
       _event,
       input: MachineCommitInput
-    ): Promise<MachineCommitResult> => commitOnMachine(input)
+    ): Promise<MachineCommitResult> => {
+      refuseSharedMachine(input.machineId);
+      return commitOnMachine(input);
+    }
   );
   // ---- END PHASE 104 BLOCK ----
 
@@ -1482,8 +1558,9 @@ export function registerMachinesIpc(ipc: IpcMain): void {
   handle(
     ipc,
     'machines:searchContent',
-    async (_event, input: MachineSearchInput): Promise<MachineSearchResult> =>
-      searchOnMachine({
+    async (_event, input: MachineSearchInput): Promise<MachineSearchResult> => {
+      refuseSharedMachine(input.machineId);
+      return searchOnMachine({
         machineId: input.machineId,
         cwd: input.cwd,
         query: input.query,
@@ -1491,7 +1568,8 @@ export function registerMachinesIpc(ipc: IpcMain): void {
         isCaseSensitive: input.isCaseSensitive,
         matchWholeWord: input.matchWholeWord,
         ...(input.maxResults === undefined ? {} : { maxResults: input.maxResults })
-      })
+      });
+    }
   );
   // ---- END PHASE 98 ----
 
@@ -1519,12 +1597,14 @@ export function registerMachinesIpc(ipc: IpcMain): void {
   handle(
     ipc,
     'machines:listFiles',
-    async (_event, input: MachineFileListInput): Promise<MachineFileListResult> =>
-      listFilesOnMachine({
+    async (_event, input: MachineFileListInput): Promise<MachineFileListResult> => {
+      refuseSharedMachine(input.machineId);
+      return listFilesOnMachine({
         machineId: input.machineId,
         cwd: input.cwd,
         ...(input.maxPaths === undefined ? {} : { maxPaths: input.maxPaths })
-      })
+      });
+    }
   );
   // ---- END PHASE 99 ----
 
@@ -1561,12 +1641,14 @@ export function registerMachinesIpc(ipc: IpcMain): void {
   handle(
     ipc,
     'machines:readRuns',
-    async (_event, input: MachineRunsInput): Promise<MachineRunsResult> =>
-      readRunsOnMachine({
+    async (_event, input: MachineRunsInput): Promise<MachineRunsResult> => {
+      refuseSharedMachine(input.machineId);
+      return readRunsOnMachine({
         machineId: input.machineId,
         cwd: input.cwd,
         ...(input.limit === undefined ? {} : { limit: input.limit })
-      })
+      });
+    }
   );
   // ---- END PHASE 105 ----
 
@@ -1602,8 +1684,10 @@ export function registerMachinesIpc(ipc: IpcMain): void {
   handle(
     ipc,
     'machines:readBranch',
-    async (_event, input: MachineBranchInput): Promise<MachineBranchResult> =>
-      readBranchOnMachine({ machineId: input.machineId, cwd: input.cwd })
+    async (_event, input: MachineBranchInput): Promise<MachineBranchResult> => {
+      if (isSharedMachineId(input.machineId)) return sharedReadBranch(input);
+      return readBranchOnMachine({ machineId: input.machineId, cwd: input.cwd });
+    }
   );
   // ---- END PHASE 106 ----
 
@@ -1648,12 +1732,14 @@ export function registerMachinesIpc(ipc: IpcMain): void {
   handle(
     ipc,
     'machines:readHistory',
-    async (_event, input: MachineHistoryInput): Promise<MachineHistoryResult> =>
-      readHistoryOnMachine({
+    async (_event, input: MachineHistoryInput): Promise<MachineHistoryResult> => {
+      if (isSharedMachineId(input.machineId)) return sharedReadHistory(input);
+      return readHistoryOnMachine({
         machineId: input.machineId,
         cwd: input.cwd,
         ...(input.maxCount === undefined ? {} : { maxCount: input.maxCount })
-      })
+      });
+    }
   );
   // ---- END PHASE 107 ----
 
@@ -1689,12 +1775,14 @@ export function registerMachinesIpc(ipc: IpcMain): void {
     async (
       _event,
       input: MachineCommitFilesInput
-    ): Promise<MachineCommitFilesResult> =>
-      readCommitFilesOnMachine({
+    ): Promise<MachineCommitFilesResult> => {
+      if (isSharedMachineId(input.machineId)) return sharedReadCommitFiles(input);
+      return readCommitFilesOnMachine({
         machineId: input.machineId,
         cwd: input.cwd,
         sha: input.sha
-      })
+      });
+    }
   );
   handle(
     ipc,
@@ -1702,14 +1790,16 @@ export function registerMachinesIpc(ipc: IpcMain): void {
     async (
       _event,
       input: MachineCommitFileInput
-    ): Promise<MachineCommitFilePair> =>
-      readCommitFileOnMachine({
+    ): Promise<MachineCommitFilePair> => {
+      if (isSharedMachineId(input.machineId)) return sharedReadCommitFile(input);
+      return readCommitFileOnMachine({
         machineId: input.machineId,
         cwd: input.cwd,
         sha: input.sha,
         path: input.path,
         origPath: input.origPath
-      })
+      });
+    }
   );
   // ---- END PHASE 233 ----
 
@@ -1747,8 +1837,10 @@ export function registerMachinesIpc(ipc: IpcMain): void {
   handle(
     ipc,
     'machines:readContext',
-    async (_event, input: MachineContextInput): Promise<MachineContextResult> =>
-      readContextOnMachine({ machineId: input.machineId, cwd: input.cwd })
+    async (_event, input: MachineContextInput): Promise<MachineContextResult> => {
+      refuseSharedMachine(input.machineId);
+      return readContextOnMachine({ machineId: input.machineId, cwd: input.cwd });
+    }
   );
   // ---- END PHASE 108 ----
 }

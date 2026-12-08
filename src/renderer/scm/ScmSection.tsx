@@ -102,6 +102,8 @@ import { groupRemoteFiles, isConflict } from './groups';
 import { RemoteBranchSection } from './RemoteBranchSection';
 import { RemoteHistorySection } from './RemoteHistorySection';
 import { RemoteRunsSection } from './RemoteRunsSection';
+import { isSharedMachineId } from '@shared/shared-projects';
+import { useSharedPlace } from '../sharing/place';
 import { HistorySection } from './HistorySection';
 import { FileHistorySection } from './FileHistorySection';
 import { BranchesView } from './BranchesView';
@@ -1090,6 +1092,12 @@ function remoteGroupBadge(
  * new tab kind for it. CLICKING A COMMIT DOES NOTHING, because the files one
  * commit changed are not read for a folder on another machine. The History
  * group says so under itself.
+ *
+ * PHASE 382 (build/p382/SPEC.md D26, D29). A project another Mac shared, whose
+ * owner shared its files and history, is drawn here too, READ ONLY at both
+ * levels: Changes (the rows open, nothing stages or unstages), History and the
+ * Branch group's name. No commit box, no Stage or Unstage, and no Runs group,
+ * whose read starts gh on this Mac about a repository that is not here.
  */
 function RemoteScmSection({
   target
@@ -1098,7 +1106,11 @@ function RemoteScmSection({
 }): React.JSX.Element {
   const machineStates = useApp((s) => s.machineStates);
   const projects = useApp((s) => s.projects);
-  const label = machineLabelFor(machineStates, target.machineId);
+  // PHASE 382 (D26). A joined project: read only, whatever this build carries.
+  const shared = isSharedMachineId(target.machineId);
+  // PHASE 382 (D28). Subscribed, so the join's From draws once main lists it.
+  const sharedLabel = useSharedPlace(target.machineId)?.label ?? null;
+  const label = sharedLabel ?? machineLabelFor(machineStates, target.machineId);
   // PHASE 336. This folder as main's own rule reads it, for the sentences
   // about a stage or unstage refused for the FOLDER rather than for git: which
   // folder main bound it by, and whether that folder is on the never-list.
@@ -1181,8 +1193,8 @@ function RemoteScmSection({
    * because main sends it as its own array with its own count.
    */
   const groups = useMemo(() => groupRemoteFiles(entry.files), [entry.files]);
-  /** True when this build carries the two verbs at all. */
-  const canWrite = remoteIndexWriteAvailable();
+  /** True when this build carries the two verbs at all, and (PHASE 382) the folder is no share. */
+  const canWrite = !shared && remoteIndexWriteAvailable();
   /** True while a stage or an unstage for this folder is in flight. */
   const busy = entry.writing;
 
@@ -1485,7 +1497,8 @@ function RemoteScmSection({
           no commit member, a folder that is not a repository, a read that has
           not happened yet and a read that failed each draw no box, because a
           box in any of those states would offer a press that cannot land. */}
-      {remoteCommitAvailable() &&
+      {!shared &&
+      remoteCommitAvailable() &&
       remoteChangesAvailable() &&
       !entry.failed &&
       !entry.notRepo &&
@@ -1572,7 +1585,8 @@ function RemoteScmSection({
           and starts no gh process on this Mac. It owns its own band, its own
           Refresh button and its own store. PHASE 106 MOVED IT DOWN ONE PLACE
           and changed nothing else about it. */}
-      <RemoteRunsSection target={target} label={label} />
+      {/* PHASE 382 (D26). No Runs for a joined project. */}
+      {shared ? null : <RemoteRunsSection target={target} label={label} />}
       {/* PHASE 228 TOOK THE SECTIONS NOTE OFF. A sentence saying what this
           view shows and what it does not sat under the four groups. A section
           that is not drawn is drawn as absent, the way a folder that is not a

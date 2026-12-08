@@ -11,10 +11,17 @@
  * Only SPLIT mode wants the unsaved buffer, and it takes it through the one
  * `useLiveTabText()` hook the diff surface also uses — so the dependency runs
  * one way and dies with Monaco rather than with this file.
+ *
+ * PHASE 382 (build/p382/SPEC.md D27). The one caller that hands the resolvers
+ * a tab's place. A tab of a project another Mac shared has the joined tab's
+ * token for its root, so `./asset-url.ts` loads no image for it and answers a
+ * link only inside the share; such a link opens THROUGH THE SHARE (the tab's
+ * own `remote`), read only, never as a path on this Mac.
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { requestOpenFile } from '../../state/open-file';
+import { isSharedMachineId } from '@shared/shared-projects';
+import { requestOpenFile, type OpenFileRemoteRef, type OpenFileRequest } from '../../state/open-file';
 import { useLiveTabText } from '../live-text';
 import { OpeningSkeleton } from '../MonacoHost';
 import type { EditorTab } from '../store';
@@ -33,6 +40,28 @@ export interface MarkdownPreviewProps {
   live: boolean;
   /** Show the heading ruler (the minimap toggle drives both surfaces). */
   ruler: boolean;
+}
+
+/**
+ * PHASE 382 (D27). The open a shared document's link asks for: a path inside
+ * the share (`<token>/<relative>`, as ./asset-url.ts answers it) opens THROUGH
+ * the share, read only, and anything else opens nothing. Pure, for its test.
+ */
+export function sharedLinkRequest(
+  absPath: string,
+  repoPath: string,
+  share: OpenFileRemoteRef
+): OpenFileRequest | null {
+  if (!absPath.startsWith(`${repoPath}/`)) return null;
+  return {
+    repoPath,
+    relPath: absPath.slice(repoPath.length + 1),
+    path: absPath,
+    mode: 'file',
+    source: 'tree',
+    preview: false,
+    remote: { machineId: share.machineId, machineLabel: share.machineLabel, repoPath: share.repoPath }
+  };
 }
 
 export function MarkdownPreview({
@@ -121,8 +150,17 @@ export function MarkdownPreview({
   // that map, so a new function here each render would re-render the whole
   // drawn page on every streamed batch.
   const repoPath = tab.repoPath;
+  // PHASE 382 (D27). The share a shared tab's links open through, or null.
+  const shared = tab.remote !== undefined && isSharedMachineId(tab.remote.machineId) ? tab.remote : null;
   const onOpenFile = useCallback(
     (absPath: string): void => {
+      // PHASE 382 (D27). A shared document's link is answered only inside the
+      // share (./asset-url.ts), and opens through it, read only.
+      if (shared !== null) {
+        const req = sharedLinkRequest(absPath, repoPath, shared);
+        if (req !== null) requestOpenFile(req);
+        return;
+      }
       // A relative link inside a document is a deliberate navigation, so it
       // opens for keeps rather than recycling the preview tab the reader
       // arrived in.
@@ -137,7 +175,7 @@ export function MarkdownPreview({
         preview: false
       });
     },
-    [repoPath]
+    [repoPath, shared]
   );
 
   // -- scroll region ---------------------------------------------------------

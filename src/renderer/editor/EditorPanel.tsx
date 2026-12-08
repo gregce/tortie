@@ -89,6 +89,10 @@ import {
   remoteSaveCapChipOver
 } from '../machines/editor';
 import { remoteWriteFolderIn } from '../state/machines-slice';
+import { isSharedMachineId } from '@shared/shared-projects';
+import { REMOTE_FILE_MAX_BYTES } from '@shared/ipc';
+import { sharedPlaceOf } from '../sharing/place';
+import { sharedFileCut, sharedFilesReadOnly } from '../sharing/sharing-copy';
 import { focusTerminal as focusSessionTerminal } from '../app/session-focus';
 import './editor.css';
 
@@ -741,16 +745,24 @@ export function EditorPanel(): React.JSX.Element | null {
    * NO band, and behaves like a file on this Mac. A tab of one commit is
    * neither: it draws the commit band below (Phase 233).
    */
+  // PHASE 382 (build/p382/SPEC.md D26). A file of a project another Mac
+  // shared draws ONE band, the share's, and never a remote write sentence.
+  const sharedBand =
+    activeTab.remote !== undefined && isSharedMachineId(activeTab.remote.machineId)
+      ? sharedFilesReadOnly(sharedPlaceOf(activeTab.remote.machineId)?.label ?? activeTab.remote.machineLabel)
+      : null;
   const remoteFolder =
     activeTab.remote === undefined || activeTab.commit !== null
       ? null
-      : remoteWriteFolderIn(
-          machineStates,
-          projects,
-          activeTab.remote.machineId,
-          activeTab.path,
-          'file'
-        );
+      : sharedBand !== null
+        ? null
+        : remoteWriteFolderIn(
+            machineStates,
+            projects,
+            activeTab.remote.machineId,
+            activeTab.path,
+            'file'
+          );
   const remoteRefusedBand =
     remoteFolder !== null &&
     'refused' in remoteFolder &&
@@ -1041,6 +1053,15 @@ activeTab.error !== null ? (
           <div className="banner ed-banner-readonly">
             <Codicon name="lock" size="md" />
             <span className="banner-text">Read only · opened through a link</span>
+          </div>
+        ) : sharedBand !== null && activeTab.commit === null ? (
+          // PHASE 382 (D26). The share's one band: read only at both levels.
+          <div className="banner ed-banner-readonly" data-shared-files-band="">
+            <Codicon name="lock" size="md" />
+            <span className="banner-text">
+              {sharedBand}
+              {activeTab.sharedSize !== undefined ? ` ${sharedFileCut(REMOTE_FILE_MAX_BYTES, activeTab.sharedSize)}` : ''}
+            </span>
           </div>
         ) : remoteCapBand !== null ? (
           // PHASE 336. A file larger than Tortie can save on that machine,

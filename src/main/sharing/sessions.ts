@@ -130,6 +130,15 @@
  * (`withoutSharedFacts`) still name no joined session, so an alert or the way
  * back never does.
  *
+ * ## Files and history (Phase 382, build/p382/SPEC.md D19, D24)
+ *
+ * Whether an open Sessions join's owner lets this Mac read the folder's files
+ * and history is held IN MEMORY ONLY ({@link setJoinFiles}, which `./files.ts`
+ * alone asks after the owner's door answered its probe) and handed to the
+ * window as {@link sharedJoins}' `files` and `filesRevision`; nothing of it is
+ * written to the joins store, so a build before this phase reads nothing new.
+ * {@link sessionsJoinForFiles} is what `./files.ts` reads of a join.
+ *
  * ## What it does not do
  *
  * It starts no process and sets no status: a shared session's status is the
@@ -419,6 +428,15 @@ const holdOffs = new Map<string, () => void>();
 /** The list read in flight per join, so a refresh asked while one runs reads once more after it. */
 const readsInFlight = new Map<string, Promise<void>>();
 const leftListeners = new Set<(joinId: string) => void>();
+/**
+ * PHASE 382 (build/p382/SPEC.md D19, D24): what each Sessions join's owner
+ * said of its files, IN MEMORY ONLY, never written to the joins store: `files`
+ * once the owner's door answered the files probe, and `revision`, which moves
+ * by one each time the owner's working changes moved while the tab was open.
+ * Set only through {@link setJoinFiles}, by `./files.ts`; forgotten with the
+ * join's lines.
+ */
+const filesOf = new Map<string, { files: boolean; revision: number }>();
 
 /** The way back's sessions on his Mac (D31), handed in once by `installMainCapabilities`. */
 export interface WaybackSessionsSource {
@@ -703,6 +721,7 @@ function quiet(joinId: string): void {
   clients.get(joinId)?.close();
   clients.delete(joinId);
   listed.delete(joinId);
+  filesOf.delete(joinId);
 }
 
 /**
@@ -949,9 +968,65 @@ export function sharedJoins(): SharedJoin[] {
       answering: (l?.answering ?? false) && holdAnswersFor(j) !== false,
       level: l?.level ?? null,
       flavor,
-      give: isOrchestrator(j) ? j.orchestrator.give : null
+      give: isOrchestrator(j) ? j.orchestrator.give : null,
+      // PHASE 382 (D19, D24): in memory only, and only once the owner said so.
+      ...filesFieldsOf(j)
     };
   });
+}
+
+/** PHASE 382 (D19): a Sessions join's in-memory files fields, or none: never an Orchestrator join's. */
+function filesFieldsOf(j: SharedJoinRecord): { files?: true; filesRevision?: number } {
+  const known = filesOf.get(j.id);
+  if (known === undefined || !known.files || isOrchestrator(j)) return {};
+  return known.revision > 0 ? { files: true, filesRevision: known.revision } : { files: true };
+}
+
+/**
+ * PHASE 382 (build/p382/SPEC.md D19, D24): THE ONE SETTER of a Sessions join's
+ * files fields, asked by `./files.ts` alone. `files` sets whether the owner's
+ * door answered the files probe; `moved` adds one to the revision. Nothing is
+ * written to the joins store; the joins are pushed only when a field moved.
+ * Answers false for a join that is not an open Sessions join.
+ */
+export function setJoinFiles(joinId: string, change: { files?: boolean; moved?: true }): boolean {
+  const join = joinOf(joinId);
+  if (join === null || isOrchestrator(join)) return false;
+  const before = filesOf.get(joinId) ?? { files: false, revision: 0 };
+  const files = change.files ?? before.files;
+  const revision = change.moved === true && files ? before.revision + 1 : before.revision;
+  if (files === before.files && revision === before.revision) return true;
+  filesOf.set(joinId, { files, revision });
+  notifyJoins();
+  return true;
+}
+
+/**
+ * PHASE 382 (D19 to D24): what `./files.ts` reads of ONE Sessions join, or
+ * null for any other: its folder token (the tab's root), the owner's Mac as
+ * the link named it, whether its tab is open and its list answers, whether the
+ * owner said it carries files, and its client, the join's own line to the
+ * owner's door. Never an Orchestrator join (it has its own copy).
+ */
+export function sessionsJoinForFiles(joinId: string): {
+  readonly folder: string;
+  readonly from: string;
+  readonly open: boolean;
+  readonly answering: boolean;
+  readonly files: boolean;
+  readonly client: ShareClient;
+} | null {
+  ensureStore();
+  const join = joinOf(joinId);
+  if (join === null || isOrchestrator(join) || !join.open) return null;
+  return {
+    folder: join.folder,
+    from: join.from,
+    open: join.open,
+    answering: listed.get(joinId)?.answering ?? false,
+    files: filesOf.get(joinId)?.files ?? false,
+    client: clientFor(join)
+  };
 }
 
 /**

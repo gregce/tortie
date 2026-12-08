@@ -188,7 +188,20 @@ export function matchPocketRoute(method: string, pathname: string): PocketRoute 
  * `conformance:pocket` N1's words.
  */
 export const POCKET_PEER_ROUTE_IDS = ['hold', 'pull', 'propose', 'answer'] as const;
-export type PocketPeerRouteId = (typeof POCKET_PEER_ROUTE_IDS)[number];
+
+/**
+ * PHASE 382 (build/p382/SPEC.md D1): the five FILES routes' ids, in the
+ * table's order, a list of their own. A Mac that joined a Sessions share made
+ * with the box ticked (Files and history) reads the shared folder's files and
+ * git history through them, read only. `POCKET_PEER_ROUTE_IDS` stays the
+ * Orchestrator's four, and no files id is a phone route: none is in
+ * {@link POCKET_ROUTES}, an allowed set, the route ledger or a frozen set.
+ */
+export const POCKET_FILES_ROUTE_IDS = ['tree', 'file', 'changes', 'log', 'commit'] as const;
+export type PocketFilesRouteId = (typeof POCKET_FILES_ROUTE_IDS)[number];
+
+/** Every id of the peer table: the Orchestrator's four, then (Phase 382) the five files routes. */
+export type PocketPeerRouteId = (typeof POCKET_PEER_ROUTE_IDS)[number] | PocketFilesRouteId;
 
 /**
  * One peer route. Every one is SIGNED by the device it serves, exactly as a
@@ -214,12 +227,25 @@ export interface PocketPeerRoute { readonly id: PocketPeerRouteId; readonly meth
  *     one queue (D4). An op, never git objects.
  *   - `answer`, `POST /v1/answer`: the orchestrator Mac's answers to his asks of
  *     its own sessions, the way back (D30, D31).
+ *
+ * PHASE 382 (build/p382/SPEC.md D1) appends five signed GETs after the four,
+ * which do not move, each read only and alive outside any window, its body the
+ * signed read cap: `tree` (`GET /v1/tree`, one folder's listing), `file`
+ * (`GET /v1/file`, one shown file's two sides), `changes` (`GET
+ * /v1/changes`, the working changes), `log` (`GET /v1/log`, a page of HEAD's
+ * history) and `commit` (`GET /v1/commit`, one commit's files or one file of
+ * it). Main answers them through `../peer-server.ts`'s files port alone.
  */
 export const POCKET_PEER_ROUTES: readonly PocketPeerRoute[] = Object.freeze([
   { id: 'hold', method: 'GET', path: '/v1/hold' },
   { id: 'pull', method: 'GET', path: '/v1/pull' },
   { id: 'propose', method: 'POST', path: '/v1/propose' },
-  { id: 'answer', method: 'POST', path: '/v1/answer' }
+  { id: 'answer', method: 'POST', path: '/v1/answer' },
+  { id: 'tree', method: 'GET', path: '/v1/tree' },
+  { id: 'file', method: 'GET', path: '/v1/file' },
+  { id: 'changes', method: 'GET', path: '/v1/changes' },
+  { id: 'log', method: 'GET', path: '/v1/log' },
+  { id: 'commit', method: 'GET', path: '/v1/commit' }
 ]);
 
 /**

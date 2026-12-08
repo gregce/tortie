@@ -67,7 +67,7 @@ export const words = ['node:fs', 'unlinkSync'];
 // expect: green
 // the door's shape, every rule kept
 // file: src/main/sharing/disk.ts
-import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
 import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -169,6 +169,67 @@ export async function reapOne(path: string): Promise<boolean> {
   await unlinkGone(path);
   await rmdir(path);
   return false;
+}
+
+// Phase 382 (build/p382/SPEC.md D7, D10): a shared project's folder held, and its files read by descriptor.
+export interface Place {
+  readonly real: string;
+}
+
+export interface HeldFolder {
+  readonly dev: number;
+  readonly ino: number;
+  release(): void;
+}
+
+export function holdFolder(place: Place): HeldFolder | null {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return null;
+  }
+  let st;
+  try {
+    st = fstatSync(fd);
+  } catch {
+    closeSync(fd);
+    return null;
+  }
+  return { dev: st.dev, ino: st.ino, release: () => closeSync(fd) };
+}
+
+export function sameFolder(place: Place, held: HeldFolder): boolean {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return false;
+  }
+  try {
+    const st = fstatSync(fd);
+    return st.dev === held.dev && st.ino === held.ino;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readShownAt(place: Place, segments: readonly string[], cap: number): Buffer | 'notfile' | null {
+  let fd: number;
+  try {
+    fd = openSync(join(place.real, ...segments), O_READ);
+  } catch {
+    return null;
+  }
+  try {
+    const st = fstatSync(fd);
+    if (!st.isFile()) return 'notfile';
+    const head = Buffer.alloc(Math.min(st.size, cap));
+    readSync(fd, head, 0, head.length, 0);
+    return head;
+  } finally {
+    closeSync(fd);
+  }
 }
 
 // fixture: c5-red-a-read-without-o-nofollow-any
@@ -1717,7 +1778,7 @@ export async function reapOne(path: string): Promise<boolean> {
 // expect: green
 // words in a comment move no rule
 // file: src/main/sharing/disk.ts
-import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
 import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -1824,6 +1885,67 @@ export async function reapOne(path: string): Promise<boolean> {
 
 // The ways round a named import, which the third fix round's reverify planted past clause 5a (his ruling of
 // 2026-12-04, "Land with limits stated": the gate's gaps closed before 379 lands).
+
+// Phase 382 (build/p382/SPEC.md D7, D10): a shared project's folder held, and its files read by descriptor.
+export interface Place {
+  readonly real: string;
+}
+
+export interface HeldFolder {
+  readonly dev: number;
+  readonly ino: number;
+  release(): void;
+}
+
+export function holdFolder(place: Place): HeldFolder | null {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return null;
+  }
+  let st;
+  try {
+    st = fstatSync(fd);
+  } catch {
+    closeSync(fd);
+    return null;
+  }
+  return { dev: st.dev, ino: st.ino, release: () => closeSync(fd) };
+}
+
+export function sameFolder(place: Place, held: HeldFolder): boolean {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return false;
+  }
+  try {
+    const st = fstatSync(fd);
+    return st.dev === held.dev && st.ino === held.ino;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readShownAt(place: Place, segments: readonly string[], cap: number): Buffer | 'notfile' | null {
+  let fd: number;
+  try {
+    fd = openSync(join(place.real, ...segments), O_READ);
+  } catch {
+    return null;
+  }
+  try {
+    const st = fstatSync(fd);
+    if (!st.isFile()) return 'notfile';
+    const head = Buffer.alloc(Math.min(st.size, cap));
+    readSync(fd, head, 0, head.length, 0);
+    return head;
+  } finally {
+    closeSync(fd);
+  }
+}
 
 // fixture: c5-red-a-require-made-by-node-module
 // clause: 5
@@ -2004,3 +2126,1177 @@ export async function drop(p: string): Promise<void> {
   const { removeDatabaseFiles } = await import('../manifest/recovery');
   removeDatabaseFiles(p);
 }
+
+// The fixtures below are Phase 382's (build/p382/SPEC.md §8.5): clause 5's (5g), the three calls that read a shared
+// project's folder for another Mac, each broken one way, beside a caller that keeps every rule.
+
+// fixture: c5-green-a-held-folder-released-in-a-finally
+// clause: 5
+// expect: green
+// a caller of the files door releases the hold in a finally
+// file: src/main/sharing/files-door.ts
+import { holdFolder, sameFolder, type Place } from './disk';
+
+export function readOnce(place: Place): boolean {
+  const held = holdFolder(place);
+  if (held === null) return false;
+  try {
+    return sameFolder(place, held);
+  } finally {
+    held.release();
+  }
+}
+
+
+// fixture: c5-red-a-held-folder-never-released-in-a-finally
+// clause: 5
+// expect: red
+// a caller releases the hold on its happy path alone
+// file: src/main/sharing/files-door.ts
+import { holdFolder, sameFolder, type Place } from './disk';
+
+export function readOnce(place: Place): boolean {
+  const held = holdFolder(place);
+  if (held === null) return false;
+  const same = sameFolder(place, held);
+  held.release();
+  return same;
+}
+
+
+// fixture: c5-red-a-held-folder-opened-by-a-built-path
+// clause: 5
+// expect: red
+// holdFolder opens a path its caller built, not the place it was handed
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// Phase 382 (build/p382/SPEC.md D7, D10): a shared project's folder held, and its files read by descriptor.
+export interface Place {
+  readonly real: string;
+}
+
+export interface HeldFolder {
+  readonly dev: number;
+  readonly ino: number;
+  release(): void;
+}
+
+export function holdFolder(place: Place, folder = place.real): HeldFolder | null {
+  let fd: number;
+  try {
+    fd = openSync(folder, O_FOLDER);
+  } catch {
+    return null;
+  }
+  let st;
+  try {
+    st = fstatSync(fd);
+  } catch {
+    closeSync(fd);
+    return null;
+  }
+  return { dev: st.dev, ino: st.ino, release: () => closeSync(fd) };
+}
+
+export function sameFolder(place: Place, held: HeldFolder): boolean {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return false;
+  }
+  try {
+    const st = fstatSync(fd);
+    return st.dev === held.dev && st.ino === held.ino;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readShownAt(place: Place, segments: readonly string[], cap: number): Buffer | 'notfile' | null {
+  let fd: number;
+  try {
+    fd = openSync(join(place.real, ...segments), O_READ);
+  } catch {
+    return null;
+  }
+  try {
+    const st = fstatSync(fd);
+    if (!st.isFile()) return 'notfile';
+    const head = Buffer.alloc(Math.min(st.size, cap));
+    readSync(fd, head, 0, head.length, 0);
+    return head;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+
+// fixture: c5-red-a-held-folder-left-open-when-its-fstat-fails
+// clause: 5
+// expect: red
+// holdFolder returns on a failed fstat with the descriptor open
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// Phase 382 (build/p382/SPEC.md D7, D10): a shared project's folder held, and its files read by descriptor.
+export interface Place {
+  readonly real: string;
+}
+
+export interface HeldFolder {
+  readonly dev: number;
+  readonly ino: number;
+  release(): void;
+}
+
+export function holdFolder(place: Place): HeldFolder | null {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return null;
+  }
+  let st;
+  try {
+    st = fstatSync(fd);
+  } catch {
+    return null;
+  }
+  return { dev: st.dev, ino: st.ino, release: () => closeSync(fd) };
+}
+
+export function sameFolder(place: Place, held: HeldFolder): boolean {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return false;
+  }
+  try {
+    const st = fstatSync(fd);
+    return st.dev === held.dev && st.ino === held.ino;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readShownAt(place: Place, segments: readonly string[], cap: number): Buffer | 'notfile' | null {
+  let fd: number;
+  try {
+    fd = openSync(join(place.real, ...segments), O_READ);
+  } catch {
+    return null;
+  }
+  try {
+    const st = fstatSync(fd);
+    if (!st.isFile()) return 'notfile';
+    const head = Buffer.alloc(Math.min(st.size, cap));
+    readSync(fd, head, 0, head.length, 0);
+    return head;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+
+// fixture: c5-red-the-same-folder-check-closing-outside-a-finally
+// clause: 5
+// expect: red
+// sameFolder closes its descriptor on its happy path alone
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// Phase 382 (build/p382/SPEC.md D7, D10): a shared project's folder held, and its files read by descriptor.
+export interface Place {
+  readonly real: string;
+}
+
+export interface HeldFolder {
+  readonly dev: number;
+  readonly ino: number;
+  release(): void;
+}
+
+export function holdFolder(place: Place): HeldFolder | null {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return null;
+  }
+  let st;
+  try {
+    st = fstatSync(fd);
+  } catch {
+    closeSync(fd);
+    return null;
+  }
+  return { dev: st.dev, ino: st.ino, release: () => closeSync(fd) };
+}
+
+export function sameFolder(place: Place, held: HeldFolder): boolean {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return false;
+  }
+  const st = fstatSync(fd);
+  closeSync(fd);
+  return st.dev === held.dev && st.ino === held.ino;
+}
+
+export function readShownAt(place: Place, segments: readonly string[], cap: number): Buffer | 'notfile' | null {
+  let fd: number;
+  try {
+    fd = openSync(join(place.real, ...segments), O_READ);
+  } catch {
+    return null;
+  }
+  try {
+    const st = fstatSync(fd);
+    if (!st.isFile()) return 'notfile';
+    const head = Buffer.alloc(Math.min(st.size, cap));
+    readSync(fd, head, 0, head.length, 0);
+    return head;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+
+// fixture: c5-red-a-shown-file-opened-without-o-nonblock
+// clause: 5
+// expect: red
+// readShownAt opens a file that may be a FIFO without O_NONBLOCK
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// Phase 382 (build/p382/SPEC.md D7, D10): a shared project's folder held, and its files read by descriptor.
+export interface Place {
+  readonly real: string;
+}
+
+export interface HeldFolder {
+  readonly dev: number;
+  readonly ino: number;
+  release(): void;
+}
+
+export function holdFolder(place: Place): HeldFolder | null {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return null;
+  }
+  let st;
+  try {
+    st = fstatSync(fd);
+  } catch {
+    closeSync(fd);
+    return null;
+  }
+  return { dev: st.dev, ino: st.ino, release: () => closeSync(fd) };
+}
+
+export function sameFolder(place: Place, held: HeldFolder): boolean {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return false;
+  }
+  try {
+    const st = fstatSync(fd);
+    return st.dev === held.dev && st.ino === held.ino;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readShownAt(place: Place, segments: readonly string[], cap: number): Buffer | 'notfile' | null {
+  let fd: number;
+  try {
+    fd = openSync(join(place.real, ...segments), constants.O_RDONLY | O_NOFOLLOW_ANY);
+  } catch {
+    return null;
+  }
+  try {
+    const st = fstatSync(fd);
+    if (!st.isFile()) return 'notfile';
+    const head = Buffer.alloc(Math.min(st.size, cap));
+    readSync(fd, head, 0, head.length, 0);
+    return head;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+
+// fixture: c5-red-a-shown-file-read-before-its-kind
+// clause: 5
+// expect: red
+// readShownAt reads before it asked whether the file is a regular one
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// Phase 382 (build/p382/SPEC.md D7, D10): a shared project's folder held, and its files read by descriptor.
+export interface Place {
+  readonly real: string;
+}
+
+export interface HeldFolder {
+  readonly dev: number;
+  readonly ino: number;
+  release(): void;
+}
+
+export function holdFolder(place: Place): HeldFolder | null {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return null;
+  }
+  let st;
+  try {
+    st = fstatSync(fd);
+  } catch {
+    closeSync(fd);
+    return null;
+  }
+  return { dev: st.dev, ino: st.ino, release: () => closeSync(fd) };
+}
+
+export function sameFolder(place: Place, held: HeldFolder): boolean {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return false;
+  }
+  try {
+    const st = fstatSync(fd);
+    return st.dev === held.dev && st.ino === held.ino;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readShownAt(place: Place, segments: readonly string[], cap: number): Buffer | 'notfile' | null {
+  let fd: number;
+  try {
+    fd = openSync(join(place.real, ...segments), O_READ);
+  } catch {
+    return null;
+  }
+  try {
+    const head = Buffer.alloc(cap);
+    readSync(fd, head, 0, head.length, 0);
+    const st = fstatSync(fd);
+    if (!st.isFile()) return 'notfile';
+    return head;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+
+// fixture: c5-red-a-shown-file-read-by-a-path-the-caller-built
+// clause: 5
+// expect: red
+// readShownAt opens a joined path that does not begin with the place
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// Phase 382 (build/p382/SPEC.md D7, D10): a shared project's folder held, and its files read by descriptor.
+export interface Place {
+  readonly real: string;
+}
+
+export interface HeldFolder {
+  readonly dev: number;
+  readonly ino: number;
+  release(): void;
+}
+
+export function holdFolder(place: Place): HeldFolder | null {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return null;
+  }
+  let st;
+  try {
+    st = fstatSync(fd);
+  } catch {
+    closeSync(fd);
+    return null;
+  }
+  return { dev: st.dev, ino: st.ino, release: () => closeSync(fd) };
+}
+
+export function sameFolder(place: Place, held: HeldFolder): boolean {
+  let fd: number;
+  try {
+    fd = openSync(place.real, O_FOLDER);
+  } catch {
+    return false;
+  }
+  try {
+    const st = fstatSync(fd);
+    return st.dev === held.dev && st.ino === held.ino;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readShownAt(place: Place, segments: readonly string[], cap: number): Buffer | 'notfile' | null {
+  let fd: number;
+  try {
+    fd = openSync(join(...segments), O_READ);
+  } catch {
+    return null;
+  }
+  try {
+    const st = fstatSync(fd);
+    if (!st.isFile()) return 'notfile';
+    const head = Buffer.alloc(Math.min(st.size, cap));
+    readSync(fd, head, 0, head.length, 0);
+    return head;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+
+// fixture: c5-red-a-held-read-the-door-does-not-declare
+// clause: 5
+// expect: red
+// a file of the domain reads a shared folder by a call the door does not declare
+// file: src/main/sharing/disk.ts
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { lstat, opendir, rmdir, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const O_NOFOLLOW_ANY = 0x20000000;
+const O_FOLDER = constants.O_RDONLY | constants.O_DIRECTORY | O_NOFOLLOW_ANY;
+const O_READ = constants.O_RDONLY | constants.O_NONBLOCK | O_NOFOLLOW_ANY;
+
+let trashReal: string | null = null;
+
+function placeOrCode(path: string): string | null {
+  const real = realpathSync(path);
+  return statSync(real).isDirectory() ? real : null;
+}
+
+function restoreCwd(saved: string): void {
+  process.chdir(saved);
+}
+
+export class Pinned {
+  private check(name: string): void {
+    if (name.includes('/')) throw new Error('name');
+  }
+  lstat(name: string) {
+    this.check(name);
+    return lstatSync(name);
+  }
+  list(): string[] {
+    return readdirSync('.');
+  }
+  unlink(name: string): void {
+    this.check(name);
+    unlinkSync(name);
+  }
+  takeAway(name: string): string {
+    const st = this.lstat(name);
+    if (!st.isDirectory()) {
+      this.unlink(name);
+      return 'gone';
+    }
+    const trash = trashFolder();
+    if (trash === null) return 'left';
+    const into = join(trash, 'x');
+    renameSync(name, into);
+    return 'trash';
+  }
+}
+
+export function inFolder<T>(abs: string, body: (at: Pinned) => T): T {
+  const fd = openSync(abs, O_FOLDER);
+  try {
+    const id = fstatSync(fd);
+    const saved = process.cwd();
+    process.chdir(abs);
+    try {
+      const here = statSync('.');
+      if (here.dev !== id.dev || here.ino !== id.ino) throw new Error('link');
+      return body(new Pinned());
+    } finally {
+      restoreCwd(saved);
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+export function readFile(abs: string): number {
+  return openSync(abs, O_READ);
+}
+
+function trashFolder(): string | null {
+  mkdirSync('/profile/trash', { recursive: true, mode: 0o700 });
+  trashReal = realpathSync('/profile/trash');
+  for (const n of readdirSync(trashReal)) lstatSync(join(trashReal, n));
+  return trashReal;
+}
+
+export function ownFolder(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+}
+
+async function lstatGone(path: string) {
+  return await lstat(path);
+}
+
+async function unlinkGone(path: string): Promise<void> {
+  await unlink(path);
+}
+
+async function namesIn(folder: string): Promise<string[]> {
+  const handle = await opendir(folder);
+  await handle.close();
+  return [];
+}
+
+export async function reapOne(path: string): Promise<boolean> {
+  if (trashReal === null || !path.startsWith(`${trashReal}/`)) throw new Error('window');
+  await lstatGone(path);
+  await namesIn(path);
+  await unlinkGone(path);
+  await rmdir(path);
+  return false;
+}
+
+// file: src/main/sharing/extra-p382.ts
+import { readShownAt, type Place } from './disk';
+
+export const readme = (place: Place): unknown => readShownAt(place, ['README.md'], 90_000);
+

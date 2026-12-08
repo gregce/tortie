@@ -1,5 +1,5 @@
 {
- "about": "probe:p378 grader fixtures (build/p378/probe-p378.mjs --grader-self-test): one honest reading per arm, one broken reading per clause red on that clause alone, and one reading per arm missing what it needs. Phase 380 added E0, E1 and DG and moved SH, LK, JN, RD, LV and RUN. Every path, name and key is made up. Phase 380.1 added S0 and DS and moved E0 (its count), E1, SH, JN, RD, LV and DG (build/p3801/SPEC.md §10.1); Phase 380's own honest reading of each of those seven is kept as moved3801, and each must now read otherwise. Phase 380.1's fix round prints three rows (a colour and a wide character among them) into the P1 shell before RD reads it, and RD holds them.",
+ "about": "probe:p378 grader fixtures (build/p378/probe-p378.mjs --grader-self-test): one honest reading per arm, one broken reading per clause red on that clause alone, and one reading per arm missing what it needs. Phase 380 added E0, E1 and DG and moved SH, LK, JN, RD, LV and RUN. Every path, name and key is made up. Phase 380.1 added S0 and DS and moved E0 (its count), E1, SH, JN, RD, LV and DG (build/p3801/SPEC.md §10.1); Phase 380's own honest reading of each of those seven is kept as moved3801, and each must now read otherwise. Phase 380.1's fix round prints three rows (a colour and a wide character among them) into the P1 shell before RD reads it, and RD holds them. Phase 382 moved SH on purpose (build/p382/SPEC.md D4, D30): the box is on by default, so the honest reading's line names files and history and its sheet holds six words more; the reading before it is moved382.SH in graders-p382.json.",
  "readings": 263,
  "honest": {
   "PA": {
@@ -457,8 +457,8 @@
    "pressedAt": 1800000000000,
    "before": {
     "title": true,
-    "line": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).",
-    "words": 29,
+    "line": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions, files and history of p1 (/Users/someone/p1).",
+    "words": 35,
     "reachable": true,
     "makeLink": true,
     "cancel": true,
@@ -470,8 +470,8 @@
    },
    "after": {
     "title": true,
-    "line": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).",
-    "words": 33,
+    "line": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions, files and history of p1 (/Users/someone/p1).",
+    "words": 39,
     "reachable": true,
     "makeLink": false,
     "cancel": false,
@@ -481,7 +481,7 @@
     "inviteLink": true,
     "marks": 0
    },
-   "expectLine": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions of p1 (/Users/someone/p1).",
+   "expectLine": "Lets the first Mac that opens your link before Thu 16:02 read agent and shell sessions, files and history of p1 (/Users/someone/p1).",
    "returnMadeLink": false,
    "link": {
     "ok": true,
@@ -2258,13 +2258,13 @@
    "ops": [
     {
      "set": "before.line",
-     "value": "Lets the first Mac that opens your link before Thu 16:03 read agent and shell sessions of p1 (/Users/someone/p1)."
+     "value": "Lets the first Mac that opens your link before Thu 16:03 read agent and shell sessions, files and history of p1 (/Users/someone/p1)."
     }
    ]
   },
   {
    "arm": "SH",
-   "name": "the sheet before the press holds 38 words",
+   "name": "the sheet before the press holds 44 words (Phase 382: the brief's 37 and the box's six)",
    "expect": "fail",
    "mustFail": [
     "before the press the sheet holds its words and no more than the brief's"
@@ -2272,7 +2272,7 @@
    "ops": [
     {
      "set": "before.words",
-     "value": 38
+     "value": 44
     }
    ]
   },
@@ -3626,7 +3626,7 @@
    ],
    "expect": "fail",
    "mustFail": [
-    "the line says agent and shell sessions, with no Claude Code mark before it, before the press and after"
+    "the line says agent and shell sessions, files and history, with no Claude Code mark before it, before the press and after"
    ]
   },
   {
@@ -3648,7 +3648,7 @@
    ],
    "expect": "fail",
    "mustFail": [
-    "the line says agent and shell sessions, with no Claude Code mark before it, before the press and after"
+    "the line says agent and shell sessions, files and history, with no Claude Code mark before it, before the press and after"
    ]
   },
   {
@@ -5140,7 +5140,7 @@
    "name": "Phase 380.1: HEAD's line says 0.122.0's agent sessions",
    "expect": "fail",
    "mustFail": [
-    "the line says agent and shell sessions, with no Claude Code mark before it, before the press and after",
+    "the line says agent and shell sessions, files and history, with no Claude Code mark before it, before the press and after",
     "the sheet draws D3's line, naming the folder and the minute the link stops"
    ],
    "ops": [

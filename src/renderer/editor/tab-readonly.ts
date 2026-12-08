@@ -12,6 +12,7 @@
  */
 
 import type { MachineStateView } from '@shared/ipc';
+import { isSharedMachineId } from '@shared/shared-projects';
 import type { Project } from '@shared/types';
 import { remoteWriteFolderIn, writeFolderOf } from '../state/machines-slice';
 import type { EditorTab } from './tab-types';
@@ -48,6 +49,10 @@ import type { EditorTab } from './tab-types';
  * Tortie can save there now OPENS, read only, where Phase 101 refused it at
  * open on a machine with saving on.
  *
+ * PHASE 382 ADDED THE SHARE, not conditional either: a file of a project
+ * another Mac shared is read only here at both levels (build/p382/SPEC.md
+ * D26), asked before the write folder, so no list can make it an edit surface.
+ *
  * PHASE 343 ADDED `throughLink`, which is not conditional either: a file the
  * Explorer opened through a link to a folder is read only on this Mac and on
  * another machine, and it is asked in the first `if` so it wins over a write
@@ -80,6 +85,9 @@ export function tabIsReadOnly(
     return true;
   }
   if (tab.remote === undefined) return false;
+  // PHASE 382 (build/p382/SPEC.md D26). A file of a project another Mac shared
+  // is read only at both levels, whatever any folder list says.
+  if (isSharedMachineId(tab.remote.machineId)) return true;
   if (tab.saveCapped !== undefined) return true;
   return remoteWriteFolder === null || remoteWriteFolder.length === 0;
 }
