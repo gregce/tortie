@@ -8,7 +8,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ### Added
 
-- A project you share for its sessions can now include its files and git history, which the other Mac browses read only in its Explorer and Source Control and sees update while its tab is open, with nothing copied to its disk. It is on by default on the share sheet and a project shared before needs sharing again, while ignored files such as `.env` are never shown.
+- A project you share for its sessions can now include its files and git history, which the other Mac browses read only in its Explorer and Source Control and sees update while its tab is open, with nothing copied to its disk. It is on by default on the share sheet and a project shared before needs sharing again, while ignored files such as `.env` are never shown ([`8cf6e2aa`](https://github.com/gregce/tortie/commit/8cf6e2aa))
 
 ## 0.124.0 (2026-12-07)
 
