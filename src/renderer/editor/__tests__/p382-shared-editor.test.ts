@@ -228,15 +228,15 @@ describe('SE5: hostile markdown is inert', () => {
   const FILE = `${TOKEN}/docs/README.md`;
   it('SE5: no image of any kind loads in a shared document', () => {
     for (const src of ['shot.png', '../../../Users/someone/x.png', '/etc/hosts', 'https://example.invalid/a.png', 'data:image/svg+xml;base64,PHN2Zz4=', 'gmux-asset://local/Users/x']) {
-      expect(resolveAssetSrc(src, FILE, TOKEN), src).toEqual({ kind: 'unsupported' });
+      expect(resolveAssetSrc(src, FILE, TOKEN, true), src).toEqual({ kind: 'unsupported' });
     }
   });
 
   it('SE5: a link opens only inside the share', () => {
-    expect(resolveLinkPath('../src/a.txt', FILE, TOKEN)).toBe(`${TOKEN}/src/a.txt`);
-    expect(resolveLinkPath('./b.md', FILE, TOKEN)).toBe(`${TOKEN}/docs/b.md`);
+    expect(resolveLinkPath('../src/a.txt', FILE, TOKEN, true)).toBe(`${TOKEN}/src/a.txt`);
+    expect(resolveLinkPath('./b.md', FILE, TOKEN, true)).toBe(`${TOKEN}/docs/b.md`);
     for (const href of ['../../etc/hosts', '../../../Users/someone/x', '/etc/hosts', '/src/a.txt', 'file:///etc/hosts', '..', '#top']) {
-      expect(resolveLinkPath(href, FILE, TOKEN), href).toBeNull();
+      expect(resolveLinkPath(href, FILE, TOKEN, true), href).toBeNull();
     }
   });
 
@@ -257,8 +257,8 @@ describe('SE5: hostile markdown is inert', () => {
     const { renderToStaticMarkup } = await import('react-dom/server');
     const React = await import('react');
     const opened: string[] = [];
-    const shared = previewComponents(FILE, TOKEN, (abs) => opened.push(abs));
-    const local = previewComponents('/Users/someone/p1/README.md', '/Users/someone/p1', (abs) => opened.push(abs));
+    const shared = previewComponents(FILE, TOKEN, (abs) => opened.push(abs), true);
+    const local = previewComponents('/Users/someone/p1/README.md', '/Users/someone/p1', (abs) => opened.push(abs), false);
     const draw = (components: typeof shared, href: string): string =>
       renderToStaticMarkup(React.createElement(components.a as React.FC<Record<string, unknown>>, { href, node: undefined }, 'x'));
     for (const href of ['https://example.invalid/a', 'HTTP://example.invalid', 'mailto:someone@example.invalid', 'file:///etc/hosts']) {
@@ -270,11 +270,11 @@ describe('SE5: hostile markdown is inert', () => {
   });
 
   it('SE5, the control: a document on this Mac resolves as before', () => {
-    expect(resolveAssetSrc('shot.png', '/Users/someone/p1/docs/README.md', '/Users/someone/p1')).toEqual({
+    expect(resolveAssetSrc('shot.png', '/Users/someone/p1/docs/README.md', '/Users/someone/p1', false)).toEqual({
       kind: 'local',
       url: 'gmux-asset://local/Users/someone/p1/docs/shot.png'
     });
-    expect(resolveLinkPath('/etc/hosts', '/Users/someone/p1/README.md', '/Users/someone/p1')).toBe('/Users/someone/p1/etc/hosts');
+    expect(resolveLinkPath('/etc/hosts', '/Users/someone/p1/README.md', '/Users/someone/p1', false)).toBe('/Users/someone/p1/etc/hosts');
   });
 });
 

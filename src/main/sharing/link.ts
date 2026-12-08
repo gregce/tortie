@@ -45,6 +45,8 @@
  *     surrogate), because the join sheet draws it beside the From row and a
  *     bidi override could reorder the two. That is exactly the name the
  *     composer will put in a link (`isInviteName`, src/main/pocket/pairing.ts).
+ *     Since Phase 382.1 (build/p3821/SPEC.md D1) a name holding `/` is refused
+ *     too, but for `/` itself, the name a volume root is shared under.
  *   - `m`, when present, is exactly `o`: the link is an ORCHESTRATOR invite's
  *     (Phase 379, build/p379/SPEC.md D18), and {@link JoinLink.flavor} says
  *     so. Absent, the link is a Sessions invite's and its keys, their order and
@@ -341,7 +343,10 @@ function projectNameOf(text: string | undefined): string | null {
   if (name.length === 0 || name.length > JOIN_LINK_NAME_MAX_UNITS) return null;
   // As the one composer writes it: already trimmed, and passing the session name rule.
   if (trimmedSessionName(name) !== name) return null;
-  return sessionNameRefusal(name) === null ? name : null;
+  if (sessionNameRefusal(name) !== null) return null;
+  // PHASE 382.1 (D1). No `/` in a name, but for `/` itself (a volume root's).
+  if (name !== '/' && name.includes('/')) return null;
+  return name;
 }
 
 /** The minute `e` spells, or null. */

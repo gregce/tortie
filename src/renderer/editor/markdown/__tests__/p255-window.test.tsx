@@ -267,6 +267,7 @@ function Doc({ source, highlighter = null }: { source: string; highlighter?: unk
       source={source}
       filePath="/repo/docs/readme.md"
       rootPath="/repo"
+      shared={false}
       highlighter={highlighter as never}
       onOpenFile={noop}
     />
@@ -278,7 +279,7 @@ function OldDoc({ source }: { source: string }): React.JSX.Element {
     <Markdown
       remarkPlugins={[remarkGfm]}
       rehypePlugins={markdownRehypePlugins(null, GMUX_THEME_NAME)}
-      components={previewComponents('/repo/docs/readme.md', '/repo', noop)}
+      components={previewComponents('/repo/docs/readme.md', '/repo', noop, false)}
     >
       {source}
     </Markdown>

@@ -1471,3 +1471,22 @@ describe('the link and the secret', () => {
     expect(recordFile()).toBe(file);
   });
 });
+
+// ---------------------------------------------------------------------------
+// N2b — Phase 382.1 (build/p3821/SPEC.md D1, §0.1 R): a volume root's honest link
+// ---------------------------------------------------------------------------
+
+describe('N2b', () => {
+  it('N2b: a project at the volume root is shared as `/`, and the shipping parser still reads that link', async () => {
+    const { parseJoinLink } = await import('../../sharing/link');
+    const { projectNameForPath } = await import('../../projects/name');
+    const h = host();
+    const name = projectNameForPath('/');
+    expect(name).toBe('/');
+    const made = share(h, '/', name);
+    expect(Buffer.from(new URL(made.link).searchParams.get('n') ?? '', 'base64url').toString('utf8')).toBe('/');
+    const read = parseJoinLink(made.link);
+    expect(read.ok).toBe(true);
+    if (read.ok) expect(read.link.name).toBe('/');
+  });
+});

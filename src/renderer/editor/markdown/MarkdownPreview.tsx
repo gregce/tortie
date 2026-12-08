@@ -17,6 +17,10 @@
  * token for its root, so `./asset-url.ts` loads no image for it and answers a
  * link only inside the share; such a link opens THROUGH THE SHARE (the tab's
  * own `remote`), read only, never as a path on this Mac.
+ *
+ * PHASE 382.1 (build/p3821/SPEC.md D3). The tab is told to be a share's by its
+ * own `remote` ({@link sharedRemoteOf}), and that fact is handed to the
+ * document as `shared`, never left to how its root is spelled.
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -62,6 +66,17 @@ export function sharedLinkRequest(
     preview: false,
     remote: { machineId: share.machineId, machineLabel: share.machineLabel, repoPath: share.repoPath }
   };
+}
+
+/**
+ * PHASE 382.1 (D3). The share a tab's document belongs to, read from the tab's
+ * OWN `remote` (a `share:` machine id), or null. Never from the list of joins
+ * main still holds, which would answer null for a join it dropped and read
+ * that share's document as this Mac's.
+ */
+export function sharedRemoteOf(tab: Pick<EditorTab, 'remote'>): OpenFileRemoteRef | null {
+  const remote = tab.remote;
+  return remote !== undefined && isSharedMachineId(remote.machineId) ? remote : null;
 }
 
 export function MarkdownPreview({
@@ -151,7 +166,7 @@ export function MarkdownPreview({
   // drawn page on every streamed batch.
   const repoPath = tab.repoPath;
   // PHASE 382 (D27). The share a shared tab's links open through, or null.
-  const shared = tab.remote !== undefined && isSharedMachineId(tab.remote.machineId) ? tab.remote : null;
+  const shared = sharedRemoteOf(tab);
   const onOpenFile = useCallback(
     (absPath: string): void => {
       // PHASE 382 (D27). A shared document's link is answered only inside the
@@ -236,6 +251,7 @@ export function MarkdownPreview({
               source={source}
               filePath={tab.path}
               rootPath={tab.repoPath}
+              shared={shared !== null}
               highlighter={highlighter}
               onOpenFile={onOpenFile}
               onRenderProgress={onRenderProgress}

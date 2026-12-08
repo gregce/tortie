@@ -45,7 +45,7 @@ import type { HighlighterGeneric } from '@shikijs/types';
 import { Codicon } from '../../icons';
 import { GMUX_THEME_NAME } from '../../pierre/theme-bridge';
 import { answerRehypePlugins, markdownRehypePlugins } from './pipeline';
-import { isSharedDocRoot, resolveAssetSrc, resolveLinkPath } from './asset-url';
+import { readsAsShared, resolveAssetSrc, resolveLinkPath } from './asset-url';
 import {
   NO_REFERENCES,
   chunkToHast,
@@ -195,13 +195,17 @@ function scrollingTable({
  * The file preview's components map — headings with ids, links routed to the
  * system browser or to another file, images through the asset protocol, the
  * read-only task box and the scrolling table. Both of the preview's paths
- * hand their tree to exactly this map.
+ * hand their tree to exactly this map. `shared` is whether the TAB is a
+ * share's (Phase 382.1, build/p3821/SPEC.md D3), required and never defaulted.
  */
 export function previewComponents(
   filePath: string,
   rootPath: string,
-  onOpenFile: (absPath: string) => void
+  onOpenFile: (absPath: string) => void,
+  shared: boolean
 ): Components {
+  // PHASE 382.1 (D3, D4). Asked once: the tab's flag, or a root naming no folder.
+  const sharedDoc = readsAsShared(shared, rootPath);
   const heading =
     (level: 1 | 2 | 3 | 4 | 5 | 6) =>
     ({
@@ -244,8 +248,9 @@ export function previewComponents(
       // PHASE 382's FIX ROUND (build/p382/SPEC.md D27). In a document of a
       // project another Mac shared, a link that names a scheme (a web address
       // among them) is drawn and does nothing: only a path inside the share
-      // opens, through it. Asked before the web branch below.
-      if (isSharedDocRoot(rootPath) && /^[a-z][a-z0-9+.-]*:/i.test(target)) {
+      // opens, through it. Asked before the web branch below. Since Phase
+      // 382.1 the tab decides (D3), never the root's spelling.
+      if (sharedDoc && /^[a-z][a-z0-9+.-]*:/i.test(target)) {
         return <span {...rest}>{children}</span>;
       }
       if (/^https?:\/\//i.test(target)) {
@@ -266,7 +271,7 @@ export function previewComponents(
           </a>
         );
       }
-      const abs = resolveLinkPath(target, filePath, rootPath);
+      const abs = resolveLinkPath(target, filePath, rootPath, shared);
       if (abs === null) {
         return <span {...rest}>{children}</span>;
       }
@@ -289,7 +294,8 @@ export function previewComponents(
       const resolved = resolveAssetSrc(
         typeof src === 'string' ? src : '',
         filePath,
-        rootPath
+        rootPath,
+        shared
       );
       if (resolved.kind === 'remote') {
         // Deliberate: gmux opens arbitrary checked-out repositories, and a
@@ -320,7 +326,14 @@ export function previewComponents(
     },
 
     input: readOnlyTaskInput,
-    table: scrollingTable
+    table: scrollingTable,
+
+    // PHASE 382.1's FIX ROUND (build/p3821/SPEC.md §As built). The sanitizer
+    // keeps a `<picture>`'s `<source srcset>`, which only an `<img>` beside it
+    // ever loads, and a shared document's `<img>` is the placeholder above. As
+    // a second refusal, a shared document draws no `<source>` at all; any
+    // other document is handed no `source` entry, so it draws as before.
+    ...(sharedDoc ? { source: () => null } : {})
   };
 }
 
@@ -483,6 +496,12 @@ export interface MarkdownDocumentProps {
   filePath: string;
   /** Absolute project root (a leading `/` in a README means repo root). */
   rootPath: string;
+  /**
+   * PHASE 382.1 (build/p3821/SPEC.md D3). The tab is a share's: its document
+   * loads no image and opens only inside the share, whatever its root is
+   * spelled. Required, so a caller that forgot cannot read a share as local.
+   */
+  shared: boolean;
   highlighter: MarkdownHighlighter | null;
   /** Clicking a relative link to another file in the repo. */
   onOpenFile: (absPath: string) => void;
@@ -494,6 +513,7 @@ export function MarkdownDocument({
   source,
   filePath,
   rootPath,
+  shared,
   highlighter,
   onOpenFile,
   onRenderProgress
@@ -515,8 +535,8 @@ export function MarkdownDocument({
   }, [whole, source, onRenderProgress]);
 
   const components = useMemo(
-    () => previewComponents(filePath, rootPath, onOpenFile),
-    [filePath, rootPath, onOpenFile]
+    () => previewComponents(filePath, rootPath, onOpenFile, shared),
+    [filePath, rootPath, onOpenFile, shared]
   );
 
   if (!whole) {

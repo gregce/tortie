@@ -7,16 +7,24 @@
  *
  * PHASE 382 (build/p382/SPEC.md D27). A markdown file of a project another Mac
  * shared is that Mac's bytes, drawn here. Its root is the joined tab's token
- * (`<name> on <From>`), never an absolute path: it names no folder on THIS
- * Mac, so nothing in it may resolve to one. Both resolvers ask
- * {@link isSharedDocRoot} first: no image loads at all (each is drawn as the
- * preview's blocked placeholder, a `data:` URI and an honest `docs/shot.png`
- * included, because the shot would be a file on this disk), and a link opens
+ * (`<name> on <From>`), which names no folder on THIS Mac, so nothing in it
+ * may resolve to one.
+ *
+ * PHASE 382.1 (build/p3821/SPEC.md D3, D4). Such a document is told by WHERE
+ * ITS TAB CAME FROM, never by how its root is spelled: the caller hands every
+ * resolver a required `shared` flag, true when the tab's machine is a share
+ * (`MarkdownPreview.tsx`'s `sharedRemoteOf`), because a project's name is the
+ * link's and a token can begin with `/` (a volume root is shared as `/`). A
+ * root that names no folder at all still reads as shared, a second refusal
+ * that only ever adds one. Both resolvers ask {@link readsAsShared} first: no
+ * image loads at all (each is drawn as the preview's blocked placeholder, a
+ * `data:` URI and an honest `docs/shot.png` included, because the shot would
+ * be a file on this disk), and a link opens
  * only a document-relative path that stays inside the share, answered as
  * `<token>/<relative>`, which the preview opens through the share, read only.
  * A link that leaves it, or begins with `/`, is drawn and does nothing. A
- * root that is an absolute path (this Mac, or a machine's folder) resolves
- * exactly as before.
+ * tab that is not a share, whose root is an absolute path (this Mac, or a
+ * machine's folder), resolves exactly as before.
  */
 
 import { dirOf } from '../paths';
@@ -35,12 +43,13 @@ export type ResolvedAsset =
   | { kind: 'unsupported' };
 
 /**
- * PHASE 382 (D27). Whether a document's root is a joined project's token
- * rather than a folder path: every folder Tortie opens, on this Mac or on a
- * machine, is an absolute path, and a joined tab's root is `<name> on <From>`.
+ * PHASE 382.1 (D4). Whether a document reads as a shared one: its TAB is a
+ * share's (`shared`, the one decision), or its root names no folder (every
+ * folder Tortie opens, on this Mac or on a machine, is an absolute path), a
+ * second refusal that never takes one away.
  */
-export function isSharedDocRoot(rootPath: string): boolean {
-  return !rootPath.startsWith('/');
+export function readsAsShared(shared: boolean, rootPath: string): boolean {
+  return shared || !rootPath.startsWith('/');
 }
 
 /**
@@ -95,16 +104,18 @@ function assetUrl(absPath: string): string {
  *                 its directory, exactly like every markdown renderer)
  * @param rootPath absolute project root — a leading `/` in a README means the
  *                 repository root, not the filesystem root
+ * @param shared   the TAB is a share's (Phase 382.1): required, never defaulted
  */
 export function resolveAssetSrc(
   src: string,
   filePath: string,
-  rootPath: string
+  rootPath: string,
+  shared: boolean
 ): ResolvedAsset {
   const value = src.trim();
   if (value === '') return { kind: 'unsupported' };
   // PHASE 382 (D27). A shared document loads no image, of any kind.
-  if (isSharedDocRoot(rootPath)) return { kind: 'unsupported' };
+  if (readsAsShared(shared, rootPath)) return { kind: 'unsupported' };
   if (value.startsWith('data:')) return { kind: 'inline', url: value };
   if (/^https?:\/\//i.test(value)) return { kind: 'remote', url: value };
   if (/^[a-z][a-z0-9+.-]*:/i.test(value)) return { kind: 'unsupported' };
@@ -122,12 +133,14 @@ export function resolveAssetSrc(
 /**
  * Absolute filesystem path a document-relative LINK points at (used to open
  * a sibling `.md` in the editor instead of navigating). Returns null for
- * anything that is not a document-relative path.
+ * anything that is not a document-relative path. `shared` as
+ * {@link resolveAssetSrc} takes it.
  */
 export function resolveLinkPath(
   href: string,
   filePath: string,
-  rootPath: string
+  rootPath: string,
+  shared: boolean
 ): string | null {
   const value = href.trim();
   if (value === '' || value.startsWith('#')) return null;
@@ -135,7 +148,7 @@ export function resolveLinkPath(
   const clean = value.split(/[?#]/)[0] ?? '';
   if (clean === '') return null;
   // PHASE 382 (D27). A shared document's link stays inside the share, or is inert.
-  if (isSharedDocRoot(rootPath)) return sharedLinkPath(clean, filePath, rootPath);
+  if (readsAsShared(shared, rootPath)) return sharedLinkPath(clean, filePath, rootPath);
   return clean.startsWith('/')
     ? normalizeAbsolute(`${rootPath}/${clean}`)
     : normalizeAbsolute(`${dirOf(filePath)}/${clean}`);
