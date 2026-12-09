@@ -57,12 +57,14 @@
  * link arriving starts no git), and its press (`CopyChoice`) reads main's
  * copies once and opens a NATIVE menu: each copy with its branch and its
  * changes, a fresh copy, and `Use a folder I already have…`. Once a press read
- * or answered, Into is drawn from main's copies (`intoFromCopies`: the first
- * copy Tortie can name by the repository's name, `~/code/p1 or ~/p1`, with the
- * same hover; after Join a copy chosen here that is not this project's code
- * goes the fresh folder's way, so the `or` holds), and main's one sentence for a folder it refused is
- * drawn under the rows. Nothing is read before the press, and the window never
- * sends a path. JOIN'S INERT WINDOW RE-ARMS WHEN THE INTO TEXT CHANGES
+ * or answered, Into is drawn from main's copies once the person CHOSE one
+ * (`intoFromCopies`: the copy chosen, `~/code/p1 or ~/p1`, with the same
+ * hover; after Join a copy chosen here that is not this project's code goes
+ * the fresh folder's way, so the `or` holds). Since Phase 383.1
+ * (build/p3831/SPEC.md D6) a press that chose nothing leaves the arrival's
+ * words, because Tortie's default never takes an open copy. Main's one
+ * sentence for a folder it refused is drawn under the rows. Nothing is read
+ * before the press, and the window never sends a path. JOIN'S INERT WINDOW RE-ARMS WHEN THE INTO TEXT CHANGES
  * (`intoTextOf` beside the arrival in the arm), because that is what Join
  * would mean.
  */
@@ -113,16 +115,20 @@ export interface JoinRow {
 
 /**
  * PURE. Into from main's copies once a press read them (Phase 383, D8): the
- * copy the person chose, else the first copy main offered, else the fresh
- * folder. Before Join main cannot be sure a copy is this project's (`sure`
- * false), so a copy is named with the fresh folder after it and the 379.2
- * hover, exactly as main's arrival names one. Null when main named neither,
- * and the arrival's words stand.
+ * copy the person chose, or the fresh folder when they chose a fresh copy.
+ * Before Join main cannot be sure a copy is this project's (`sure` false), so
+ * a copy is named with the fresh folder after it and the 379.2 hover, exactly
+ * as main's arrival names one. Since Phase 383.1 (build/p3831/SPEC.md D6) a
+ * reading with no choice, or a choice it does not hold, answers null and the
+ * arrival's words stand, because Tortie's default never takes an open copy:
+ * Into at rest says what will happen.
  */
 export function intoFromCopies(copies: SharedCopies): { value: string; title?: string } | null {
-  const named = copies.chosen !== null && copies.chosen !== 'fresh' ? copies.copies.find((c) => c.id === copies.chosen) : undefined;
-  const copy = copies.chosen === 'fresh' ? null : (named ?? copies.copies[0] ?? null);
-  if (copy === null) return copies.fresh === null || copies.fresh === '' ? null : { value: copies.fresh };
+  if (copies.chosen === 'fresh') return copies.fresh === null || copies.fresh === '' ? null : { value: copies.fresh };
+  // Phase 383.1 (build/p3831/SPEC.md D6): no choice, or an id this reading does not hold, is Tortie's default, which
+  // never takes an open copy, so the arrival's words stand. Never the first copy offered.
+  const copy = copies.chosen === null ? undefined : copies.copies.find((c) => c.id === copies.chosen);
+  if (copy === undefined) return null;
   if (copies.sure || copies.fresh === null || copies.fresh === '' || copies.fresh === copy.folder) return { value: copy.folder };
   return { value: intoEither(copy.folder, copies.fresh), title: intoExistingNote(copy.folder) };
 }
@@ -133,8 +139,8 @@ export function intoFromCopies(copies: SharedCopies): { value: string; title?: s
  * and where the code goes. One composer, so the sheet and its test cannot
  * disagree on an order. Since Phase 379.2 (D7, D10) Into names main's
  * `intoExisting` first when main sends one, with its own hover. Since Phase
- * 383 (D8) main's copies, once a press read them, decide Into instead; with
- * none, every row is the arrival's as before.
+ * 383 (D8) main's copies, once a press chose from them, decide Into instead;
+ * with no choice (Phase 383.1, D6), every row is the arrival's as before.
  */
 export function joinRowsOf(arrival: SharedArrival, copies: SharedCopies | null = null): JoinRow[] {
   if (!arrivalIsOrchestrator(arrival)) {

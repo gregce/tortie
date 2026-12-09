@@ -17,6 +17,12 @@
  * in and every argument it is handed is recorded), and, for CC20, the shipping
  * coordinator `../orchestrator.ts` over a planted member cache.
  *
+ * PHASE 383.1 (build/p3831/SPEC.md D1 to D6, §6; his ruling "Press
+ * required"): Tortie's default after Join asks only `~/<name>` and the folder
+ * the join recorded in Tortie's own spelling, and every other copy waits for a
+ * press. CC2, CC13 P0b and P0c, CC21, CC36 and CC41 moved on purpose (each
+ * title says what it now expects); CC42 to CC49 are new.
+ *
  * Every path, name and remote is invented; nothing reaches past this file's
  * scratch folder; no agent runs; no panel opens (the panel is a fake seam).
  */
@@ -438,7 +444,7 @@ describe('CC1: the candidates, one order', () => {
 });
 
 describe('CC2: nothing outside the list is ever asked about', () => {
-  it('CC2 a home holding twenty clones of the remote: git runs only in the candidates, the walk and the press alike', async () => {
+  it('CC2 a home holding twenty clones of the remote (Phase 383.1): the default asks git nowhere and lists no project, cloning ~/p1; the press asks ~/code/p1 alone and offers it', async () => {
     const w = world();
     for (let i = 0; i < 20; i += 1) cloneTo(w.bare, join(w.home, `x${String(i)}`));
     const code = cloneTo(w.bare, join(w.home, 'code', 'p1'));
@@ -446,9 +452,10 @@ describe('CC2: nothing outside the list is ever asked about', () => {
     core.projects = [local(code)];
     const from = hoisted.gitIn.length;
     const got = await drive(w, { core });
-    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/code/p1' });
-    expect(got.cloner.starts).toEqual([]);
-    expect(gitFoldersSince(from)).toEqual([realpathSync(code)]);
+    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/p1' });
+    expect(got.cloner.starts.map((s) => s.name)).toEqual(['p1']);
+    expect(gitFoldersSince(from)).toEqual([]);
+    expect(core.listed).toBe(0);
     const pressFrom = hoisted.gitIn.length;
     const answer = await setup.copiesFor(JOIN_ID);
     expect(answer?.copies.map((c) => c.folder)).toEqual(['~/code/p1']);
@@ -807,30 +814,36 @@ describe('CC9 to CC12: copyStateOf, through filesGit alone', () => {
 // CC13 to CC15: the default, and the copies before Join
 // ---------------------------------------------------------------------------
 
-describe('CC13, CC14: the default is the first copy, else a fresh copy', () => {
-  it('CC13 P0b: no ~/p1 and ~/code/p1 open, a copy: adopted, nothing cloned, nothing written, its line drawn', async () => {
+describe('CC13, CC14: the default is ~/<name> or the recorded folder when a copy, else a fresh copy (Phase 383.1)', () => {
+  it('CC13 P0b (Phase 383.1): no ~/p1 and ~/code/p1 open, a copy: a fresh clone ~/p1, ~/code/p1 byte for byte and never asked, no choice', async () => {
     const w = world();
     const code = cloneTo(w.bare, join(w.home, 'code', 'p1'));
     const before = snapshot(code);
     const core = new Core();
     core.projects = [local(code)];
+    const from = hoisted.gitIn.length;
     const got = await drive(w, { core });
-    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/code/p1', sub: 'main · no changes' });
-    expect(got.cloner.starts).toEqual([]);
-    expect(readdirSync(w.home)).toEqual(['code']);
+    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/p1' });
+    expect(got.cloner.starts.map((s) => s.name)).toEqual(['p1']);
+    expect(readdirSync(w.home).sort()).toEqual(['code', 'p1']);
     expect(snapshot(code)).toEqual(before);
-    expect(got.record).toMatchObject({ clone: code, hold: true, choice: null });
+    expect(gitFoldersSince(from)).not.toContain(realpathSync(code));
+    expect(core.listed).toBe(0);
+    expect(got.record).toMatchObject({ clone: join(w.home, 'p1'), hold: false, choice: null });
   });
 
-  it('CC13 P0c: ~/p1 another remote’s clone and ~/code/p1 open: ~/code/p1 adopted, nothing cloned', async () => {
+  it('CC13 P0c (Phase 383.1): ~/p1 another remote’s clone and ~/code/p1 open: a fresh clone ~/p1-2, ~/code/p1 never asked', async () => {
     const w = world();
     cloneTo(w.bare, join(w.home, 'p1'), ELSEWHERE);
     const code = cloneTo(w.bare, join(w.home, 'code', 'p1'));
     const core = new Core();
     core.projects = [local(code)];
+    const from = hoisted.gitIn.length;
     const got = await drive(w, { core });
-    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/code/p1' });
-    expect(got.cloner.starts).toEqual([]);
+    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/p1-2' });
+    expect(got.cloner.starts.map((s) => s.name)).toEqual(['p1-2']);
+    expect(gitFoldersSince(from)).not.toContain(realpathSync(code));
+    expect(core.listed).toBe(0);
   });
 
   it('CC13 P0a: ~/p1 and ~/code/p1 both copies, ~/other another remote’s, all open: ~/p1 adopted (it is first), git in ~/p1 alone', async () => {
@@ -1086,12 +1099,26 @@ describe('CC20, CC21: nothing is written into an adopted copy before Start', () 
     }
   });
 
-  it('CC21 through the setup: no .tortie-shared before Start, this share’s after it; a fresh clone handed to the coordinator at once, as today', async () => {
+  it('CC21 through the setup (Phase 383.1: ~/p1 by the default, ~/code/p1 by its press): no .tortie-shared before Start, this share’s after it; a fresh clone handed to the coordinator at once, as today', async () => {
+    const w0 = world();
+    const p1 = cloneTo(w0.bare, join(w0.home, 'p1'));
+    const byDefault = await drive(w0);
+    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/p1' });
+    expect(byDefault.record.hold).toBe(true);
+    expect(existsSync(join(p1, '.tortie-shared'))).toBe(false);
+    expect(await start()).toMatchObject({ ok: true });
+    expect(byDefault.record.hold).toBe(false);
+    expect(readFileSync(join(p1, '.tortie-shared', '.tortie'), 'utf8')).toBe(`${SHARE}\n`);
+    expect(byDefault.core.created.map((c) => c.projectPath)).toEqual([p1]);
+    setup.resetSetupForTests();
     const w = world();
     const code = cloneTo(w.bare, join(w.home, 'code', 'p1'));
     const core = new Core();
     core.projects = [local(code)];
     const got = await drive(w, { core });
+    const offered = await setup.copiesFor(JOIN_ID);
+    await setup.chooseCopy(JOIN_ID, { copy: offered?.copies.find((c) => c.folder === '~/code/p1')?.id ?? '' });
+    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/code/p1' });
     expect(got.record.hold).toBe(true);
     expect(existsSync(join(code, '.tortie-shared'))).toBe(false);
     expect(await start()).toMatchObject({ ok: true });
@@ -1466,7 +1493,7 @@ describe('CC35: a copy swapped while Start’s re-check runs git is refused', ()
 });
 
 describe('CC36: a hostile copy through the setup’s own reading, its default asks unreplaced', () => {
-  it('CC36 adopted by the walk, read by the press, picked through the panel and Started: no canary, the index unmoved', async () => {
+  it('CC36 (Phase 383.1) not adopted by the walk and asked nothing by it; read by the press, picked through the panel and Started: no canary, the index unmoved', async () => {
     const w = world();
     const h = hostile(join(w.root, 'cc36'));
     git(h.repo, ['remote', 'add', 'origin', REMOTE]);
@@ -1475,7 +1502,9 @@ describe('CC36: a hostile copy through the setup’s own reading, its default as
     core.projects = [local(h.repo)];
     const from = hoisted.gitIn.length;
     await drive(w, { core });
-    expect(codeRow()).toMatchObject({ state: 'done', detail: shownOf(h.repo, w.home) });
+    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/p1' });
+    expect(gitFoldersSince(from)).not.toContain(realpathSync(h.repo));
+    expect(readdirSync(h.canaries)).toEqual([]);
     copies.configureCopies({ home: () => w.home, userData: () => hoisted.userData, projects: () => core.listProjects(), pickFolder: async () => h.repo });
     const read = await setup.copiesFor(JOIN_ID);
     expect(read?.copies.map((c) => c.branch)).toEqual(['main']);
@@ -1596,18 +1625,17 @@ describe('CC40: a copy chosen before Join that is not this project’s code goes
 });
 
 describe('CC41: the default walk has the reading’s own bound', () => {
-  it('CC41 a project whose reading took past 20 s, listed before a copy: the walk stops, a fresh copy cloned as at the parent; within the bound the copy is adopted', async () => {
+  it('CC41 (Phase 383.1, over the default’s two folders) ~/p1 another remote’s, its reading past 20 s, the recorded ~/p1-2 a copy: the walk stops and ~/p1-3 is cloned; within the bound ~/p1-2 is adopted', async () => {
     for (const slow of [25_000, 5_000]) {
       setup.resetSetupForTests();
       const w = world();
-      const first = cloneTo(w.bare, join(w.home, 'a', 'p1'), ELSEWHERE);
-      const code = cloneTo(w.bare, join(w.home, 'code', 'p1'));
-      const core = new Core();
-      core.projects = [local(first), local(code)];
+      const first = cloneTo(w.bare, join(w.home, 'p1'), ELSEWHERE);
+      const code = cloneTo(w.bare, join(w.home, 'p1-2'));
+      const record: Rec = { setup: null, clone: code, choice: null, hold: false };
       let t = 1_800_000_000_000;
       const asked: string[] = [];
       const got = await drive(w, {
-        core,
+        record,
         deps: {
           now: () => t,
           isCloneOf: async (folder, remote) => {
@@ -1618,13 +1646,293 @@ describe('CC41: the default walk has the reading’s own bound', () => {
         }
       });
       if (slow > 20_000) {
-        expect(codeRow(), String(slow)).toMatchObject({ state: 'done', detail: '~/p1' });
-        expect(got.cloner.starts.map((s) => s.name)).toEqual(['p1']);
+        expect(codeRow(), String(slow)).toMatchObject({ state: 'done', detail: '~/p1-3' });
+        expect(got.cloner.starts.map((s) => s.name)).toEqual(['p1-3']);
         expect(asked).not.toContain(code);
       } else {
-        expect(codeRow(), String(slow)).toMatchObject({ state: 'done', detail: '~/code/p1' });
+        expect(codeRow(), String(slow)).toMatchObject({ state: 'done', detail: '~/p1-2' });
         expect(got.cloner.starts).toEqual([]);
+        expect(got.record).toMatchObject({ clone: code, hold: true, choice: null });
       }
     }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Phase 383.1 (build/p3831/SPEC.md D1 to D6, his ruling "Press required"):
+// the default adopts only ~/<name> and the folder the join recorded; every
+// other copy waits for a press.
+// ---------------------------------------------------------------------------
+
+/** The function declaration, by name, that holds a node, or null. */
+function enclosingFunctionName(node: ts.Node): string | null {
+  for (let n: ts.Node | undefined = node.parent; n !== undefined; n = n.parent) {
+    if (ts.isFunctionDeclaration(n)) return n.name?.text ?? null;
+  }
+  return null;
+}
+
+describe('CC42: a hostile owner who names the remote of a repository the joiner has open', () => {
+  it('CC42 ~/notes (and ~/work/notes) open, its origin the share’s remote, no press: ONE fresh clone, ~/notes never asked and byte for byte, Start makes the session in the clone and none in ~/notes', async () => {
+    for (const shape of ['no ~/p1', '~/p1 another remote’s'] as const) {
+      setup.resetSetupForTests();
+      const w = world();
+      if (shape !== 'no ~/p1') cloneTo(w.bare, join(w.home, 'p1'), ELSEWHERE);
+      const notes = cloneTo(w.bare, shape === 'no ~/p1' ? join(w.home, 'notes') : join(w.home, 'work', 'notes'));
+      const before = snapshot(notes);
+      const core = new Core();
+      core.projects = [local(notes)];
+      const from = hoisted.gitIn.length;
+      const got = await drive(w, { core });
+      const into = shape === 'no ~/p1' ? 'p1' : 'p1-2';
+      expect(codeRow(), shape).toMatchObject({ state: 'done', detail: `~/${into}` });
+      expect(got.cloner.starts.map((s) => s.name), shape).toEqual([into]);
+      expect(gitFoldersSince(from), shape).not.toContain(realpathSync(notes));
+      expect(core.listed, shape).toBe(0);
+      expect(got.core.added, shape).not.toContain(notes);
+      expect(got.record, shape).toMatchObject({ clone: join(w.home, into), hold: false, choice: null });
+      expect(await start(), shape).toMatchObject({ ok: true });
+      expect(got.core.created.map((c) => c.projectPath), shape).toEqual([join(w.home, into)]);
+      expect(existsSync(join(notes, '.tortie-shared')), shape).toBe(false);
+      expect(snapshot(notes), shape).toEqual(before);
+    }
+  });
+});
+
+describe('CC43: the default lists no project, read with the TypeScript parser', () => {
+  it('CC43 chooseFolder walks defaultCandidatesAfterJoin alone; candidatesAfterJoin is the press’s; openFolders and localProjectFolders where they were; open: [] and picked: null literally', () => {
+    const sf = parse('setup.ts', read('main/sharing/setup.ts'));
+    const fns = all(sf, ts.isFunctionDeclaration);
+    const choose = fns.find((f) => f.name?.text === 'chooseFolder');
+    if (choose === undefined) throw new Error('no chooseFolder');
+    const chooseCalls = all(choose, ts.isCallExpression).map(calleeOf);
+    for (const banned of ['candidatesAfterJoin', 'openFolders', 'localProjectFolders']) expect(chooseCalls, banned).not.toContain(banned);
+    const branch = all(choose, ts.isIfStatement).find((i) => i.expression.getText(sf) === 'run.choice === null');
+    if (branch === undefined) throw new Error('no default branch');
+    const walk = all(branch.thenStatement, ts.isVariableDeclaration).find((v) => v.name.getText(sf) === 'walk');
+    expect(walk?.initializer?.getText(sf)).toBe('defaultCandidatesAfterJoin(run, remote, plan)');
+    expect(all(branch.thenStatement, ts.isForOfStatement).map((f) => f.expression.getText(sf))).toEqual(['walk.folders']);
+    const callersOf = (name: string): string[] =>
+      [...new Set(all(sf, ts.isCallExpression).filter((c) => calleeOf(c) === name).map((c) => enclosingFunctionName(c) ?? '<top>'))].sort();
+    expect(callersOf('candidatesAfterJoin')).toEqual(['copiesFor']);
+    expect(callersOf('openFolders')).toEqual(['candidatesAfterJoin']);
+    expect(callersOf('localProjectFolders')).toEqual(['copiesBeforeJoin', 'openFolders']);
+    expect(callersOf('defaultCandidatesAfterJoin')).toEqual(['chooseFolder']);
+    const dflt = fns.find((f) => f.name?.text === 'defaultCandidatesAfterJoin');
+    if (dflt === undefined) throw new Error('no defaultCandidatesAfterJoin');
+    const lists = all(dflt, ts.isCallExpression).filter((c) => calleeOf(c) === 'candidateFolders');
+    expect(lists).toHaveLength(1);
+    const arg = lists[0]?.arguments[0];
+    if (arg === undefined || !ts.isObjectLiteralExpression(arg)) throw new Error('not an object literal');
+    const prop = (name: string): string | undefined =>
+      arg.properties.find((p): p is ts.PropertyAssignment => ts.isPropertyAssignment(p) && p.name.getText(sf) === name)?.initializer.getText(sf);
+    expect(prop('open')).toBe('[]');
+    expect(prop('picked')).toBe('null');
+    expect(prop('exclude')).toBe('otherJoinFolders(run.joinId)');
+  });
+});
+
+describe('CC44: an open copy is adopted only on its press after Join', () => {
+  it('CC44 the default clones ~/p1; the press offers ~/code/p1 and A fresh copy in ~/p1; its press: done there, held, its line, Start makes ONE session there, ~/p1 as Tortie made it', async () => {
+    const w = world();
+    const code = cloneTo(w.bare, join(w.home, 'code', 'p1'));
+    const core = new Core();
+    core.projects = [local(code)];
+    const got = await drive(w, { core });
+    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/p1' });
+    const answer = await setup.copiesFor(JOIN_ID);
+    expect(answer?.copies.map((c) => [c.folder, c.branch, c.changes])).toEqual([['~/code/p1', 'main', 0]]);
+    expect(answer?.fresh).toBe('~/p1');
+    const p1 = join(w.home, 'p1');
+    const p1Before = snapshot(p1);
+    await setup.chooseCopy(JOIN_ID, { copy: answer?.copies[0]?.id ?? '' });
+    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/code/p1', sub: 'main · no changes' });
+    expect(got.record).toMatchObject({ clone: code, hold: true, choice: { folder: code } });
+    expect(existsSync(join(code, '.tortie-shared'))).toBe(false);
+    expect(await start()).toMatchObject({ ok: true });
+    expect(got.core.created.map((c) => c.projectPath)).toEqual([code]);
+    expect(readFileSync(join(code, '.tortie-shared', '.tortie'), 'utf8')).toBe(`${SHARE}\n`);
+    expect(snapshot(p1)).toEqual(p1Before);
+    expect(got.cloner.starts.map((s) => s.name)).toEqual(['p1']);
+  });
+
+  it('CC44 the in-flight case: an open copy listed from the start, the default’s clone runs, and the press cancels it and uses the copy', async () => {
+    const w = world();
+    const cloner = new HeldCloner();
+    const code = cloneTo(w.bare, join(w.home, 'code', 'p1'));
+    const core = new Core();
+    core.projects = [local(code)];
+    const got = await drive(w, { cloner, core });
+    expect(codeRow()?.state).toBe('running');
+    expect(cloner.starts.map((s) => s.name)).toEqual(['p1']);
+    const answer = await setup.copiesFor(JOIN_ID);
+    await setup.chooseCopy(JOIN_ID, { copy: answer?.copies.find((c) => c.folder === '~/code/p1')?.id ?? '' });
+    expect(cloner.cancelled).toEqual([cloner.starts[0]?.cloneId]);
+    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/code/p1' });
+    expect(got.record).toMatchObject({ choice: { folder: code }, hold: true });
+  });
+});
+
+/** The pre-Join press of CC45: ~/code/p1 chosen on Into's menu and taken as the join's first hold takes it. */
+async function pressedBeforeJoin(w: { home: string }, code: string): Promise<SharedCopyChoice | null> {
+  copies.configureCopies({ home: () => w.home, userData: () => hoisted.userData, projects: () => [local(code)] });
+  setup.configureSetup({ home: () => w.home, joinIds: () => [], join: () => null });
+  const answer = await setup.copiesBeforeJoin('p1', w.home, HANDLE);
+  expect(answer?.chosen).toBeNull();
+  const chosen = await setup.chooseCopyBeforeJoin(HANDLE, 'p1', w.home, { copy: answer?.copies[0]?.id ?? '' });
+  expect(chosen?.copies.find((c) => c.id === chosen.chosen)?.folder).toBe('~/code/p1');
+  return copies.takeChoiceFor(HANDLE);
+}
+
+describe('CC45: an open copy pressed on Into before Join', () => {
+  it('CC45 the press held beside the link reaches the record at the first hold, and the setup adopts ~/code/p1: nothing cloned, held', async () => {
+    const w = world();
+    const code = cloneTo(w.bare, join(w.home, 'code', 'p1'));
+    const before = snapshot(code);
+    const choice = await pressedBeforeJoin(w, code);
+    expect(choice).toEqual({ folder: code });
+    const core = new Core();
+    core.projects = [local(code)];
+    const record: Rec = { setup: null, clone: join(w.home, 'p1'), choice, hold: false };
+    const got = await drive(w, { core, record });
+    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/code/p1', sub: 'main · no changes' });
+    expect(got.cloner.starts).toEqual([]);
+    expect(got.record).toMatchObject({ clone: code, hold: true, choice: { folder: code } });
+    expect(snapshot(code)).toEqual(before);
+  });
+});
+
+describe('CC46: a relaunch keeps a press', () => {
+  it('CC46 the Code row’s press and Into’s press before Join, each read back after a relaunch: on ~/code/p1, nothing cloned, held, the choice kept', async () => {
+    for (const how of ['Code row', 'Into'] as const) {
+      setup.resetSetupForTests();
+      copies.resetCopiesForTests();
+      const w = world();
+      const code = cloneTo(w.bare, join(w.home, 'code', 'p1'));
+      const core = new Core();
+      core.projects = [local(code)];
+      let got: Drive;
+      if (how === 'Code row') {
+        got = await drive(w, { core });
+        expect(codeRow(), how).toMatchObject({ state: 'done', detail: '~/p1' });
+        const answer = await setup.copiesFor(JOIN_ID);
+        await setup.chooseCopy(JOIN_ID, { copy: answer?.copies.find((c) => c.folder === '~/code/p1')?.id ?? '' });
+      } else {
+        const choice = await pressedBeforeJoin(w, code);
+        got = await drive(w, { core, record: { setup: null, clone: join(w.home, 'p1'), choice, hold: false } });
+      }
+      expect(codeRow(), how).toMatchObject({ state: 'done', detail: '~/code/p1' });
+      const record = got.record;
+      setup.resetSetupForTests();
+      const again = await drive(w, { core, record });
+      expect(codeRow(), how).toMatchObject({ state: 'done', detail: '~/code/p1' });
+      expect(again.cloner.starts, how).toEqual([]);
+      expect(again.record, how).toMatchObject({ clone: code, choice: { folder: code }, hold: true });
+    }
+  });
+});
+
+describe('CC47: ~/<name> and the recorded folder are adopted as 0.125.0 adopts them, an open copy beside them never asked', () => {
+  it('CC47 ~/notes open: ~/p1 a copy adopted with git in ~/p1 alone; ~/p1 another remote’s and the recorded ~/p1-2 a copy adopted; no project listed in either', async () => {
+    for (const shape of ['~/p1', 'recorded ~/p1-2'] as const) {
+      setup.resetSetupForTests();
+      const w = world();
+      const notes = cloneTo(w.bare, join(w.home, 'notes'));
+      const p1 = cloneTo(w.bare, join(w.home, 'p1'), shape === '~/p1' ? REMOTE : ELSEWHERE);
+      const p12 = shape === '~/p1' ? null : cloneTo(w.bare, join(w.home, 'p1-2'));
+      const core = new Core();
+      core.projects = [local(notes)];
+      const record: Rec = { setup: null, clone: p12 ?? join(w.home, 'p1-2'), choice: null, hold: false };
+      const from = hoisted.gitIn.length;
+      const got = await drive(w, { core, record });
+      const want = p12 ?? p1;
+      expect(codeRow(), shape).toMatchObject({ state: 'done', detail: shownOf(want, w.home) });
+      expect(got.cloner.starts, shape).toEqual([]);
+      expect(got.record, shape).toMatchObject({ clone: want, hold: true, choice: null });
+      expect(gitFoldersSince(from), shape).toEqual(p12 === null ? [realpathSync(p1)] : [realpathSync(p1), realpathSync(p12)].sort());
+      expect(core.listed, shape).toBe(0);
+    }
+  });
+});
+
+describe('CC48: Tortie’s own spelling, and a record the parent’s default wrote', () => {
+  it('CC48 defaultFolderShape: ~/p1, ~/p1-2 and ~/p1-99 yes; ~/p1-100, ~/p1-02, ~/p1-x, ~/P1, ~/code/p1 and ~/notes no', () => {
+    const home = '/h/someone';
+    const cases: Array<[string, boolean]> = [
+      ['p1', true],
+      ['p1-2', true],
+      ['p1-99', true],
+      ['p1-100', false],
+      ['p1-02', false],
+      ['p1-x', false],
+      ['P1', false],
+      ['code/p1', false],
+      ['notes', false],
+      ['p1-1', false],
+      ['p1-', false]
+    ];
+    for (const [rel, yes] of cases) expect(setup.defaultFolderShape(join(home, rel), home, ['p1']), rel).toBe(yes);
+    expect(setup.defaultFolderShape(join(home, 'q-3'), home, ['p1', 'q'])).toBe(true);
+    expect(setup.defaultFolderShape(join(home, 'p1'), home, [null])).toBe(false);
+  });
+
+  it('CC48 a held record with no choice on ~/notes or ~/code/p1, relaunched: chosen again (a fresh ~/p1, or ~/p1 adopted when a copy), the open project byte for byte; ~/p1 and ~/p1-2 held are kept', async () => {
+    const cases: Array<{ held: 'notes' | 'code/p1' | 'p1' | 'p1-2'; p1Copy: boolean; want: string; cloned: string[] }> = [
+      { held: 'notes', p1Copy: false, want: 'p1', cloned: ['p1'] },
+      { held: 'notes', p1Copy: true, want: 'p1', cloned: [] },
+      { held: 'code/p1', p1Copy: false, want: 'p1', cloned: ['p1'] },
+      { held: 'p1', p1Copy: true, want: 'p1', cloned: [] },
+      { held: 'p1-2', p1Copy: false, want: 'p1-2', cloned: [] }
+    ];
+    for (const c of cases) {
+      const label = `${c.held}${c.p1Copy ? ' with ~/p1 a copy' : ''}`;
+      setup.resetSetupForTests();
+      const w = world();
+      // A setup block whose Code row is done in a held copy, as a pass of this build writes it.
+      const seed = cloneTo(w.bare, join(w.home, 'p1'));
+      const seeded = await drive(w);
+      expect(codeRow(), label).toMatchObject({ state: 'done', detail: '~/p1' });
+      setup.resetSetupForTests();
+      if (!c.p1Copy) rmSync(seed, { recursive: true, force: true });
+      const heldAt = c.held === 'p1' ? seed : cloneTo(w.bare, join(w.home, c.held));
+      const before = snapshot(heldAt);
+      const core = new Core();
+      core.projects = [local(heldAt)];
+      // The saved Code row is drawn with a word no pass composes, so the row read below is the relaunch's own pass.
+      // The block's folder is the held copy's, as the parent's default writes it.
+      const block = JSON.parse(JSON.stringify(seeded.record.setup)) as { folder: string; rows: Array<{ id: string; detail: string }> };
+      expect(block.folder, label).toBe(seed);
+      block.folder = heldAt;
+      const saved = block.rows.find((r) => r.id === 'code');
+      if (saved === undefined) throw new Error('no saved Code row');
+      saved.detail = 'seeded';
+      const record: Rec = { setup: block, clone: heldAt, choice: null, hold: true };
+      const from = hoisted.gitIn.length;
+      const again = await drive(w, { core, record });
+      await until(() => codeRow()?.state === 'done' && codeRow()?.detail !== 'seeded');
+      expect(codeRow(), label).toMatchObject({ state: 'done', detail: `~/${c.want}` });
+      expect(again.cloner.starts.map((s) => s.name), label).toEqual(c.cloned);
+      if (c.want !== c.held) {
+        expect(snapshot(heldAt), label).toEqual(before);
+        expect(gitFoldersSince(from), label).not.toContain(realpathSync(heldAt));
+        expect(again.record.clone, label).toBe(join(w.home, c.want));
+      } else {
+        expect(again.record, label).toMatchObject({ clone: heldAt, hold: true, choice: null });
+      }
+      expect(core.listed, label).toBe(0);
+    }
+  });
+});
+
+describe('CC49: the default leaves out a folder another join of this Mac records', () => {
+  it('CC49 ~/p1 a copy another Orchestrator join records as its clone: not adopted, a fresh copy ~/p1-2, ~/p1 byte for byte', async () => {
+    const w = world();
+    const p1 = cloneTo(w.bare, join(w.home, 'p1'));
+    const before = snapshot(p1);
+    const got = await drive(w, { others: { [OTHER_JOIN]: { clone: p1, choice: null } } });
+    expect(codeRow()).toMatchObject({ state: 'done', detail: '~/p1-2' });
+    expect(got.cloner.starts.map((s) => s.name)).toEqual(['p1-2']);
+    expect(got.record).toMatchObject({ hold: false, choice: null });
+    expect(snapshot(p1)).toEqual(before);
   });
 });

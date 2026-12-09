@@ -12,7 +12,12 @@
  * native folder panel. De-duplicated by real path, and never a folder another
  * Orchestrator join of this Mac records, so two joins never offer one copy.
  * NOTHING ELSE IS EVER HANDED A PATH: no parent, sibling, child or search of
- * the disk (his ruling of 2026-12-08: C is out).
+ * the disk (his ruling of 2026-12-08: C is out). This order is THE PRESS'S
+ * (Into's menu before Join, the Code row's after it). Since Phase 383.1
+ * (build/p3831/SPEC.md D1, his ruling "Press required") Tortie's default after
+ * Join asks only the first two, `~/<name>` and the recorded folder in
+ * Tortie's own spelling (`./setup.ts`'s `defaultCandidatesAfterJoin`), so an
+ * open project or a picked folder is used only on its press.
  *
  * ## What a copy is (D3), read in this order, stopping at the first no
  *

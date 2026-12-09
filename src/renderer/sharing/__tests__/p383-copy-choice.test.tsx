@@ -11,6 +11,11 @@
  * DOM, no word spelled in a component) the file is read with the TypeScript
  * parser, comments never counted.
  *
+ * PHASE 383.1 (build/p3831/SPEC.md D6, §6): a reading with no choice leaves
+ * Into on the arrival's words, because Tortie's default never takes an open
+ * copy. CU2 and CU6's reading of a press that chose nothing moved on purpose;
+ * CU10 is new.
+ *
  * Every folder, branch and id is invented.
  */
 
@@ -164,24 +169,28 @@ describe('CU1, CU2: the join sheet’s Into row', () => {
     expect(joinView({ ...ORCH, refusal: 'That link has ended.' })).not.toContain('data-sharing-press="copy"');
   });
 
-  it('CU2: once a press read main’s copies, Into names the first copy then the fresh folder, with the 379.2 hover', () => {
-    expect(join.joinRowsOf(ORCH, COPIES).at(-1)).toEqual({
-      label: 'Into',
-      value: '~/code/p1 or ~/p1',
-      title: '~/code/p1 if it is already a clone of this project'
-    });
-    expect(intoOf(joinView(ORCH, COPIES))).toEqual({ title: '~/code/p1 if it is already a clone of this project', text: '~/code/p1 or ~/p1', button: true });
+  it('CU2 (Phase 383.1): with no choice Into is the arrival’s row byte for byte on both 379.2 faces, whatever the press read; a chosen copy names itself then the fresh folder, with the 379.2 hover', () => {
+    // No choice, or an id the reading does not hold: Tortie's default, which never takes an open copy.
+    for (const arrival of [ORCH, ORCH_EITHER]) {
+      for (const copies of [COPIES, { ...COPIES, chosen: 'ffffffffffffffff' }, { ...COPIES, sure: true }, { ...COPIES, fresh: null }]) {
+        expect(join.joinRowsOf(arrival, copies)).toEqual(join.joinRowsOf(arrival));
+        expect(intoOf(joinView(arrival, copies))).toEqual(intoOf(joinView(arrival)));
+      }
+    }
     // The person's choice: a copy, a fresh copy.
     expect(join.intoFromCopies({ ...COPIES, chosen: C3 })).toEqual({ value: '~/work/p1 or ~/p1', title: '~/work/p1 if it is already a clone of this project' });
+    expect(join.joinRowsOf(ORCH, { ...COPIES, chosen: C3 }).at(-1)).toEqual({
+      label: 'Into',
+      value: '~/work/p1 or ~/p1',
+      title: '~/work/p1 if it is already a clone of this project'
+    });
+    expect(intoOf(joinView(ORCH, { ...COPIES, chosen: C1 }))).toEqual({ title: '~/code/p1 if it is already a clone of this project', text: '~/code/p1 or ~/p1', button: true });
     expect(join.intoFromCopies({ ...COPIES, chosen: 'fresh' })).toEqual({ value: '~/p1' });
-    // A chosen id the reading does not hold reads as Tortie's choice.
-    expect(join.intoFromCopies({ ...COPIES, chosen: 'ffffffffffffffff' })).toEqual({ value: '~/code/p1 or ~/p1', title: '~/code/p1 if it is already a clone of this project' });
-    // Main sure (after Join), or no folder free: the copy alone.
-    expect(join.intoFromCopies({ ...COPIES, sure: true })).toEqual({ value: '~/code/p1' });
-    expect(join.intoFromCopies({ ...COPIES, fresh: null })).toEqual({ value: '~/code/p1' });
-    // No copy: the fresh folder alone; nothing at all: the arrival's words stand.
-    expect(join.intoFromCopies({ ...COPIES, copies: [] })).toEqual({ value: '~/p1' });
-    expect(join.intoFromCopies({ ...COPIES, copies: [], fresh: null })).toBeNull();
+    // Main sure (after Join), or no folder free: the chosen copy alone.
+    expect(join.intoFromCopies({ ...COPIES, chosen: C1, sure: true })).toEqual({ value: '~/code/p1' });
+    expect(join.intoFromCopies({ ...COPIES, chosen: C1, fresh: null })).toEqual({ value: '~/code/p1' });
+    // A fresh copy chosen with no folder free: the arrival's words stand.
+    expect(join.intoFromCopies({ ...COPIES, chosen: 'fresh', fresh: null })).toBeNull();
     expect(join.joinRowsOf(ORCH_EITHER, { ...COPIES, copies: [], fresh: null }).at(-1)).toEqual(join.joinRowsOf(ORCH_EITHER).at(-1));
     // Main named no folder before Join: no Into, whatever a reading holds.
     expect(join.joinRowsOf({ ...ORCH, into: null }, COPIES).map((r) => r.label)).not.toContain('Into');
@@ -359,7 +368,9 @@ describe('CU6: Join stays inert after the Into words change', () => {
   it('CU6: the words the sheet arms on are the Into words it draws, and null with no Into', () => {
     expect(join.intoTextOf(ORCH, null)).toBe('~/p1');
     expect(join.intoTextOf(ORCH_EITHER, null)).toBe('~/p1 or ~/p1-2');
-    expect(join.intoTextOf(ORCH, COPIES)).toBe('~/code/p1 or ~/p1');
+    // Phase 383.1: a press that chose nothing leaves the arrival's words; a chosen copy names itself.
+    expect(join.intoTextOf(ORCH, COPIES)).toBe('~/p1');
+    expect(join.intoTextOf(ORCH, { ...COPIES, chosen: C1 })).toBe('~/code/p1 or ~/p1');
     expect(join.intoTextOf(ORCH, { ...COPIES, chosen: 'fresh' })).toBe('~/p1');
     expect(join.intoTextOf(ARRIVAL, COPIES)).toBeNull();
     expect(join.intoTextOf({ ...ORCH, refusal: 'x' }, COPIES)).toBeNull();
@@ -392,6 +403,29 @@ describe('CU6: Join stays inert after the Into words change', () => {
     expect(keys).toBe('{(e) => sheetKeyDown(e, onCancel)}');
     // The press is a plain button: Return on it opens the menu and never reaches Join.
     expect(read('src/renderer/sharing/CopyChoice.tsx')).toMatch(/<button\s+type="button"/);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// CU10 (Phase 383.1, build/p3831/SPEC.md D6): a press that chose nothing changes no Into word
+// ---------------------------------------------------------------------------
+
+describe('CU10: a press that chose nothing leaves Into as it was at rest', () => {
+  it('CU10: intoFromCopies is null for every reading with no choice, and the drawn Into after a dismissed press is the Into at rest, so Join is not re-armed', () => {
+    const readings: SharedCopies[] = [
+      COPIES,
+      { ...COPIES, copies: [] },
+      { ...COPIES, fresh: null },
+      { ...COPIES, copies: [], fresh: null },
+      { ...COPIES, sure: true }
+    ];
+    for (const r of readings) expect(join.intoFromCopies(r)).toBeNull();
+    for (const arrival of [ORCH, ORCH_EITHER]) {
+      for (const r of readings) {
+        expect(join.intoTextOf(arrival, r)).toBe(join.intoTextOf(arrival, null));
+        expect(intoOf(joinView(arrival, r))).toEqual(intoOf(joinView(arrival)));
+      }
+    }
   });
 });
 

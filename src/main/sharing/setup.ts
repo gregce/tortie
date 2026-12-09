@@ -28,12 +28,17 @@
  *      written, and the code goes into the first free folder. A join not yet
  *      started whose Code row is done in such a folder (stuck on 0.120.0 to
  *      0.122.0) chooses again; after Start nothing chooses again. SINCE
- *      PHASE 383 (build/p383/SPEC.md D1 to D16) the candidates are ONE order,
- *      `./copies.ts`'s: `~/<name>`, the recorded folder, each LOCAL project
- *      Tortie has open (at most 32 asked), and a folder the person picked
- *      through the native folder panel; the first COPY in that order is the
- *      default (a fresh clone when there is none), so no clone starts while
- *      a copy exists. A copy is a real folder whose `.git` is a folder or a
+ *      PHASE 383 (build/p383/SPEC.md D1 to D16) the press's candidates are
+ *      ONE order, `./copies.ts`'s: `~/<name>`, the recorded folder, each LOCAL
+ *      project Tortie has open (at most 32 asked), and a folder the person
+ *      picked through the native folder panel. SINCE PHASE 383.1
+ *      (build/p3831/SPEC.md D1 to D5, his ruling "Press required") the
+ *      DEFAULT asks only 0.125.0's two, `~/<name>` and the recorded folder in
+ *      Tortie's own spelling ({@link defaultFolderShape}), adopts the first
+ *      that is a copy and otherwise clones a fresh one; it lists no project,
+ *      so every other copy is used only on its press, and a held folder with
+ *      no choice outside that spelling (left by 383's default) is chosen
+ *      again before Start. A copy is a real folder whose `.git` is a folder or a
  *      file, whose `.tortie-shared` is absent or this share's, whose origin is
  *      the share's remote, and which git's own top and worktree list name;
  *      git there runs only the parent's origin read and `./files-git.ts`'s
@@ -114,7 +119,9 @@
  * the file monitor turned off, and only once `sharedFolderAdmits` (`./folder.ts`,
  * a read through the same door) said that folder's `.tortie-shared` is absent
  * or this share's; since Phase 383 the candidates are `./copies.ts`'s order
- * alone, and beside that read git runs only through `./files-git.ts`'s
+ * alone (since Phase 383.1 the default's are `~/<name>` and the recorded
+ * folder alone, and an open project is asked only on a press), and beside
+ * that read git runs only through `./files-git.ts`'s
  * `filesGit` (`copyStateOf`), which runs nothing the repository names. It
  * never pulls, fetches, checks out, switches, stashes, resets, merges, adds,
  * commits or cleans in a copy. Nothing starts on a change of the folder or of
@@ -233,7 +240,7 @@ import {
   type SetupStep,
   type TreeFile
 } from './state-files';
-import { SHARED_SETUP_MAX_BYTES, cloneFolderFor, pathTaken, type SharedCopyChoice } from './store';
+import { SHARED_CLONE_SUFFIX_MAX, SHARED_SETUP_MAX_BYTES, cloneFolderFor, pathTaken, type SharedCopyChoice } from './store';
 
 const sharingLog = getLog('sharing');
 
@@ -1448,11 +1455,13 @@ function sentenceOf(err: unknown): string {
  *     chose is adopted when it reads as a copy now, and otherwise answered
  *     with its sentence, never replaced; a fresh copy goes into the clone
  *     Tortie finished for it in this process, else the fresh folder;
- *   - else Tortie's default: the first candidate (`~/<name>`, the recorded
- *     folder, each local project Tortie has open) that is a COPY of the
- *     share's remote, else the fresh folder (the recorded folder when it is
- *     free, else the first free `~/<name>-<n>`), so no clone starts while a
- *     copy exists.
+ *   - else Tortie's default: since Phase 383.1 (build/p3831/SPEC.md D1, D2,
+ *     his ruling "Press required") the first of 0.125.0's two folders,
+ *     `~/<name>` and the folder the join recorded in Tortie's own spelling,
+ *     that is a COPY of the share's remote, else the fresh folder (the
+ *     recorded folder when it is free, else the first free `~/<name>-<n>`).
+ *     An open project or a picked folder is never the default: it is used
+ *     only on its press.
  *
  * A copy another share holds is passed over and never written, and a walk that
  * passed one over says so once, with no path.
@@ -1549,10 +1558,11 @@ function openFolders(): string[] {
 }
 
 /**
- * D1 after Join: the candidates in order, the person's chosen folder last as
- * `picked`, and the two the parent already adopted from (`~/<name>` and the
- * recorded folder), which are read as it reads them (`./copies.ts`'s
- * `asToday`).
+ * D1 after Join, FOR THE PRESS ALONE (`copiesFor`; Phase 383.1, D1): the
+ * candidates in order, the person's chosen folder last as `picked`, and the
+ * two the parent already adopted from (`~/<name>` and the recorded folder),
+ * which are read as it reads them (`./copies.ts`'s `asToday`). The default
+ * walks {@link defaultCandidatesAfterJoin} instead, which lists no project.
  */
 function candidatesAfterJoin(
   run: Run,
@@ -1570,6 +1580,56 @@ function candidatesAfterJoin(
   return { folders, asToday: recorded === null ? [bare] : [bare, recorded] };
 }
 
+/**
+ * Phase 383.1 (build/p3831/SPEC.md D2): whether a folder has the spelling of
+ * a folder Tortie itself names for this project: directly in the home, its
+ * name `<n>` or `<n>-<k>` for `n` one of `names` (the clone name and the
+ * project's own) and `k` a whole number from 2 to
+ * {@link SHARED_CLONE_SUFFIX_MAX} with no leading zero, compared as spelled.
+ * Every folder 0.125.0 recorded has it (`cloneFolderFor`); an open project the
+ * parent's default adopted elsewhere does not. Pure string work.
+ */
+export function defaultFolderShape(folder: string, home: string, names: readonly (string | null)[]): boolean {
+  if (typeof folder !== 'string' || dirname(folder) !== home) return false;
+  const base = basename(folder);
+  for (const n of names) {
+    if (n === null || n.length === 0) continue;
+    if (base === n) return true;
+    if (!base.startsWith(`${n}-`)) continue;
+    const k = base.slice(n.length + 1);
+    if (!/^[1-9][0-9]*$/.test(k)) continue;
+    const value = Number(k);
+    if (value >= 2 && value <= SHARED_CLONE_SUFFIX_MAX) return true;
+  }
+  return false;
+}
+
+/** The two names a folder of Tortie's own may carry for this join (D2): the clone name, then the project's own. */
+function defaultNamesOf(run: Run, remote: string): string[] {
+  const clone = cloneNameOf(run.join.name, remote);
+  const own = ownFolderNameOf(run.join.name);
+  return own === null || own === clone ? [clone] : [clone, own];
+}
+
+/**
+ * Phase 383.1 (build/p3831/SPEC.md D1 to D3, his ruling "Press required"):
+ * THE DEFAULT'S candidates, exactly 0.125.0's two: `~/<name>`, then the
+ * folder the join recorded when it has Tortie's own spelling
+ * ({@link defaultFolderShape}). No open project and no picked folder: the
+ * default lists no project and runs git nowhere else, so an owner who names
+ * the remote of another repository this Mac has open never gets it adopted
+ * without a press. Another join's folders are left out, as 383's D1 leaves
+ * them. Both are read as the parent reads them (`asToday`).
+ */
+function defaultCandidatesAfterJoin(run: Run, remote: string, plan: CloneFolderPlan | null): { folders: string[]; asToday: string[] } {
+  const home = deps.home();
+  const bare = join(home, cloneNameOf(run.join.name, remote));
+  const planned = plan?.recorded ?? null;
+  const recorded = planned !== null && defaultFolderShape(planned, home, defaultNamesOf(run, remote)) ? planned : null;
+  const folders = candidateFolders({ bare, recorded, open: [], picked: null, exclude: otherJoinFolders(run.joinId) });
+  return { folders, asToday: recorded === null ? [bare] : [bare, recorded] };
+}
+
 async function chooseFolder(run: Run, remote: string): Promise<Chosen | null> {
   const want = wantAfterJoin(run, remote);
   const choice = run.choice;
@@ -1580,7 +1640,7 @@ async function chooseFolder(run: Run, remote: string): Promise<Chosen | null> {
   );
   let said: string | undefined;
   if (choice !== null && 'folder' in choice) {
-    const asToday = candidatesAfterJoin(run, remote, plan, null, []).asToday.includes(choice.folder);
+    const asToday = defaultCandidatesAfterJoin(run, remote, plan).asToday.includes(choice.folder);
     const reading = await readCandidate(choice.folder, want, copyAsk(), asToday);
     if (reading.verdict === 'copy') return { folder: choice.folder, adopt: true, reading };
     const sentence = copySentenceOf(reading.verdict) ?? COPY_CHANGED;
@@ -1594,11 +1654,11 @@ async function chooseFolder(run: Run, remote: string): Promise<Chosen | null> {
     said = sentence;
   }
   if (run.choice === null) {
-    // Tortie's default: the first copy in the one order.
+    // Tortie's default (Phase 383.1, D1): the first copy of 0.125.0's two folders, never an open project.
     let passedOver = false;
-    const walk = candidatesAfterJoin(run, remote, plan, null, []);
-    // THE FIX ROUND (the matrix's M19): the walk has the reading's own bound (D6), so a slow or hostile project
-    // listed before a copy delays the Code row by at most that, then the fresh folder is used, as at the parent.
+    const walk = defaultCandidatesAfterJoin(run, remote, plan);
+    // THE FIX ROUND (the matrix's M19): the walk has the reading's own bound (D6), so a slow or hostile folder
+    // read before a copy delays the Code row by at most that, then the fresh folder is used, as at the parent.
     const began = deps.now();
     for (const folder of walk.folders) {
       if (deps.now() - began >= COPIES_READ_MS) break;
@@ -1619,10 +1679,20 @@ async function chooseFolder(run: Run, remote: string): Promise<Chosen | null> {
   return fresh === null ? null : { folder: fresh, adopt: false, ...(said === undefined ? {} : { said }) };
 }
 
-/** Whether the Code row's done folder is the one the person's choice names (no choice: whatever the default chose). */
+/**
+ * Whether the Code row's done folder is the one the person's choice names.
+ * With no choice, since Phase 383.1 (build/p3831/SPEC.md D5) a HELD folder
+ * agrees only while it has Tortie's own spelling (`~/<name>` or a recorded
+ * `~/<name>-<k>`), so a join the parent's default left in an open project
+ * chooses again before Start; Tortie's own clone (not held) agrees.
+ */
 function agreesWithChoice(run: Run): boolean {
   const choice = run.choice;
-  if (choice === null) return true;
+  if (choice === null) {
+    if (!run.hold) return true;
+    const remote = run.remote;
+    return remote !== null && run.folder !== null && defaultFolderShape(run.folder, deps.home(), defaultNamesOf(run, remote));
+  }
   if ('folder' in choice) return run.folder === choice.folder && run.hold;
   return !run.hold;
 }

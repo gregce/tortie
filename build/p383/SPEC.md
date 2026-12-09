@@ -488,6 +488,7 @@ then `probe:p379` once over every default arm plus CP to CX.
 4. **A copy on `/Volumes/…` is refused.** **Default: refused** until a later entry measures external and network volumes.
 5. **The default adopts an open copy without asking** (nothing is written before Start, and the setup sheet shows it).
    **Default: it does**; the other way waits for a press whenever there is more than one way.
+   Answered by Phase 383.1 (his ruling, press required): build/p3831/SPEC.md D1 to D6.
 
 ## §As built
 
@@ -701,3 +702,4 @@ sockets; 0 lock slots held; 0 processes of the fixer's; the ablation clone remov
   done in it, reads after a relaunch as a choice carried from before Join: it goes the default's way with its sentence
   said, rather than failing the row (in-process it is never replaced).
 - Into at rest is the parent's words (above); his ruling, §15 question 1.
+- Into at rest: gone in Phase 383.1 (build/p3831/SPEC.md D6).

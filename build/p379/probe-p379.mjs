@@ -73,10 +73,13 @@
  *      REJOINPARENT, one launch at a time while the owner runs, each finding
  *      this file's LOGGING GIT first on its PATH and its login shell's (every
  *      git the app runs read from outside it): COPYPARENT at the COPY PARENT
- *      (`P383_PARENT_CHECKOUT`, a BUILT 220d6ef3, where an open copy of the
- *      project gets a second clone; exit 2 without it when CP is asked), its
- *      HOME holding a copy at `~/code/p1`, opened before the link; then
- *      COPYHEAD at HEAD, its HOME holding the copies CO to CX read, launched
+ *      (since Phase 383.1 `P3831_PARENT_CHECKOUT`, a BUILT 190b90d2, 383 as
+ *      landed, where the default adopts an open project holding the share's
+ *      remote with no press; exit 2 without it when CP is asked, and exit 2
+ *      whenever the retired `P383_PARENT_CHECKOUT` is set), its HOME holding
+ *      `~/notes`, a copy whose origin is the share's remote, opened before the
+ *      link, and no `~/p1`; then
+ *      COPYHEAD at HEAD, its HOME holding `~/notes` (CH, its first arm) and the copies CO to CX read, launched
  *      once (naming its socket) or, when CR is asked, twice over the same
  *      profile: first naming no socket and ended by the native Quit row, then
  *      again naming it. Before any press each copy's main has `ui:popupMenu`,
@@ -246,24 +249,45 @@
  *        profile: that join's Code row `~/p1-2` within 60 s, one clone, Start
  *        makes ONE `orchestrator` there with the second share's marker, and
  *        `~/p1` as launch 1 left it
- *   CP   (Phase 383) copyparent at the copy parent: ~/code/p1, a copy opened
- *        before the link; Into ~/p1; Join; the Code row clones a SECOND copy
- *        into ~/p1; ~/code/p1 as planted, and no git of the setup in it
- *   CO   (Phase 383) copyhead: ~/code/p1 opened; Into ~/p1 at rest (no process
- *        before a press), ~/code/p1 or ~/p1 once pressed and dismissed; Join
- *        alone; the Code row done there (main · no changes), nothing cloned,
- *        no .tortie-shared before Start; ONE session in it; the marker after;
- *        ~/code/p1 as planted; the setup's git there D6's alone, none moving
- *        a copy, none in a planted folder no candidate names
- *   CD   (Phase 383) ~/work/p1 on feature with two changes, opened: the menu's
- *        line feature · 2 uncommitted changes; Join; Start in it; every file
- *        byte for byte, HEAD, refs, config and status equal, no moving git
+ *   CP   (Phase 383, MOVED ON PURPOSE by Phase 383.1) copyparent at the copy
+ *        parent, 383 as landed: the hostile owner. ~/notes, a copy whose origin
+ *        is the share's remote, opened before the link, no ~/p1, and NO press
+ *        but Join and Start: Into ~/p1; the Code row done with ~/notes, nothing
+ *        cloned; the setup's origin read and files-door git ran in ~/notes
+ *        before Start; Start makes ONE orchestrator in ~/notes, its marker this
+ *        join's share. The arm is the measurement: FAIL when the parent does
+ *        not show the defect
+ *   CH   (Phase 383.1) copyhead's first arm, the same attack at HEAD with no
+ *        press but Join and Start: Into ~/p1; ONE fresh clone ~/p1; no copy
+ *        asked for and no native menu; no git of the setup or the files door
+ *        in ~/notes from the link to Start's answer; ~/notes byte for byte
+ *        (every entry, its HEAD, config, refs and status, and every file of
+ *        .git but its index) with no .tortie-shared; Start makes ONE
+ *        orchestrator in ~/p1, its marker this join's; then the join is left,
+ *        its session ended and ~/p1 removed, so the next arm's HOME is 383's
+ *   CO   (Phase 383, MOVED ON PURPOSE by Phase 383.1) copyhead: ~/code/p1
+ *        opened; Into ~/p1 at rest (no process before a press) and still ~/p1
+ *        once pressed and dismissed; Join alone; the Code row clones ~/p1;
+ *        then the Code row's press offers ~/code/p1 (main · no changes) and A
+ *        fresh copy in ~/p1, and ~/code/p1 pressed: done there, no
+ *        .tortie-shared before Start; ONE session in it; the marker after;
+ *        ~/code/p1 as planted; ~/p1 Tortie's finished clone left whole or gone
+ *        with no clone folder (printed which), then removed; the setup's git
+ *        there D6's alone, none moving a copy, none in a planted folder no
+ *        candidate names
+ *   CD   (Phase 383, MOVED ON PURPOSE by Phase 383.1) ~/work/p1 on feature
+ *        with two changes, opened: the menu's line feature · 2 uncommitted
+ *        changes, and its item PRESSED: Into ~/work/p1 or ~/p1; Join; nothing
+ *        cloned; Start in it; every file byte for byte, HEAD, refs, config and
+ *        status equal, no moving git
  *   CK   (Phase 383) Use a folder I already have…, the panel answered by the
  *        run: a cancel, another remote, another share's copy, a linked shared
  *        folder, a link to a copy (each its sentence, Into kept), ~/mine/p1
  *        chosen; Join; Start in it; every refused folder as it was
- *   CW   (Phase 383) ~/wt/p1, a worktree of ~/code/p1, opened: offered with
- *        feature; Join; Start in it; the worktree as planted
+ *   CW   (Phase 383, MOVED ON PURPOSE by Phase 383.1) ~/wt/p1, a worktree of
+ *        ~/code/p1, opened: offered with feature, its item PRESSED: Into
+ *        ~/wt/p1 or ~/p1; Join; nothing cloned; Start in it; the worktree as
+ *        planted
  *   CF   (Phase 383) ~/p1 a copy: A fresh copy in ~/p1-2 chosen before Join;
  *        ~/p1-2 cloned; ~/p1 as planted, no shared folder
  *   CR   (Phase 383) a choice made on the setup sheet (~/keep/p1 through the
@@ -326,13 +350,18 @@
  * SO, SH and SE FAIL because the sheet readers counted the copy press among a
  * sheet's buttons, and RJ UNREADABLE because it read the first join's marker
  * before Start, which D12 moved to Start; the integrator fixed all three.
+ * Phase 383.1 (build/p3831/SPEC.md §8) re-aims CP at its own parent, adds CH
+ * (one join, one clone and one Start more) and moves CO, CD and CW: 655 s
+ * for every arm (its integrator, 2026-12-08, at load averages of 44 rising to
+ * 75 and falling to 28), 39 passed and CM not driven.
  *
  * VERIFIERS ONLY: it starts Electrons. Take the orchestrator's lock.
  *
- *   npm run build && P379_PARENT_CHECKOUT=<a BUILT 3e87955d> P379_START_PARENT_CHECKOUT=<a BUILT 3a493fcf> P379_OPEN_PARENT_CHECKOUT=<a BUILT cec8c95e> P379_REJOIN_PARENT_CHECKOUT=<a BUILT 3fed991f> P383_PARENT_CHECKOUT=<a BUILT 220d6ef3> npm run -s probe:p379
+ *   npm run build && P379_PARENT_CHECKOUT=<a BUILT 3e87955d> P379_START_PARENT_CHECKOUT=<a BUILT 3a493fcf> P379_OPEN_PARENT_CHECKOUT=<a BUILT cec8c95e> P379_REJOIN_PARENT_CHECKOUT=<a BUILT 3fed991f> P3831_PARENT_CHECKOUT=<a BUILT 190b90d2> npm run -s probe:p379
  *   P379_ARMS=OS,OJ,…   the arms to run (default all; PA, H0 and RUN are always read; SE needs SO, SP and ST; IN
  *                       needs OJ; OP's (3) follows RJ when RJ is asked; CO's join runs whenever CD, CK or CW is
- *                       asked, and CX runs after CR's relaunch when CR is asked)
+ *                       asked, and CX runs after CR's relaunch when CR is asked; since Phase 383.1 CH runs
+ *                       first in copyhead's first launch, and ~/notes stays open for the arms after it)
  *   P379_KEEP=1         keep the scratch world for a re-derivation
  *   P379_OUT_DIR=<dir>  where the report goes (default out/p379)
  *   node build/p379/probe-p379.mjs --grader-self-test   every grader on build/p379/fixtures/graders.json and on the
@@ -341,8 +370,10 @@
  *   node build/p379/probe-p379.mjs --list-graders       every arm and its clauses; starts nothing
  *   node build/p379/probe-p379.mjs --preflight          the parent, the start parent (when SP or SE is asked), the open
  *                                                       parent (when IP or OQ is asked), the rejoin parent (when RU is
- *                                                       asked), the copy parent (when CP is asked; HEAD holding
- *                                                       src/main/sharing/copies.ts when CO to CX are), out/, the stand-ins, openssl,
+ *                                                       asked), the copy parent (when CP is asked: 383, holding
+ *                                                       src/main/sharing/copies.ts and naming no
+ *                                                       defaultCandidatesAfterJoin; HEAD holding both when CH to CX
+ *                                                       are; refused whenever P383_PARENT_CHECKOUT is set), out/, the stand-ins, openssl,
  *                                                       git, tmux on PATH, and (the fix round) the hub reader over a
  *                                                       scratch hub it makes and removes; starts only git
  *
@@ -430,12 +461,22 @@ export const REJOIN_SNAPSHOT = '3fed991f';
 /** PHASE 379.6: the question the cure adds to src/main/sharing/folder.ts; a checkout that declares it is not the rejoin parent. */
 export const REJOIN_CURE_NAME = 'sharedFolderAdmits';
 /**
- * PHASE 383 (build/p383/SPEC.md §8): the COPY PARENT CP is measured against, origin/main 220d6ef3 (Phases 382 and
- * 382.1 landed), where the setup adopts only `~/<name>` and a copy Tortie has open elsewhere gets a second clone.
+ * PHASE 383 (build/p383/SPEC.md §8), RE-AIMED BY PHASE 383.1 (build/p3831/SPEC.md D11): the COPY PARENT CP is
+ * measured against. Phase 383 named 220d6ef3 here, where an open copy got a second clone; since Phase 383.1 it is
+ * origin/main 190b90d2, 383 as landed (unreleased), where the default adopts ANY open local project whose origin is
+ * the share's remote with no press, which a hostile owner who knows that remote can aim at (the commit's review).
  */
-export const COPY_SNAPSHOT = '220d6ef3';
-/** PHASE 383: the file the phase adds (D1); a checkout that holds it is not the copy parent, and HEAD must. */
+export const COPY_SNAPSHOT = '190b90d2';
+/** PHASE 383: the file 383 adds (D1); the copy parent and HEAD both hold it since Phase 383.1. */
 export const COPY_CURE_FILE = 'src/main/sharing/copies.ts';
+/**
+ * PHASE 383.1 (D1, D11): the default's own walk, which lists no project; a checkout whose setup.ts names it is HEAD,
+ * not the copy parent, and HEAD must name it for CH to CX to measure the phase.
+ */
+export const COPY_CURE_NAME = 'defaultCandidatesAfterJoin';
+/** PHASE 383.1 (D11): the variable Phase 383 read for its parent, retired; a run that sets it is refused, exit 2. */
+export const RETIRED_COPY_PARENT_VAR = 'P383_PARENT_CHECKOUT';
+export const COPY_PARENT_VAR = 'P3831_PARENT_CHECKOUT';
 /*
  * PHASE 380 (build/p380/SPEC.md D11): H0's Sessions joiner moved on purpose. A held device's `/v1/sessions` rows name
  * each session's agent since Phase 380, so HEAD's answer to the joiner PA joined names `claude` on every row and the
@@ -969,7 +1010,9 @@ export const COPY_DIRS = Object.freeze({
   hostile: 'hostile/p1',
   swap: 'swap/p1',
   target: 'target/p1',
-  bare: PROJECT_NAME
+  bare: PROJECT_NAME,
+  // PHASE 383.1 (CP, CH): the hostile owner's aim, a copy of the share's remote open in Tortie under another name.
+  notes: 'notes'
 });
 /** The programs the hostile copy's `.git/config` names (§0.1 item 6), each a canary of its own. */
 export const CANARY_NAMES = Object.freeze(['fsmonitor', 'post-index-change', 'reference-transaction', 'post-checkout', 'pre-commit', 'pre-auto-gc', 'filter-clean', 'filter-smudge', 'filter-process', 'filter-empty-clean', 'alternate-refs']);
@@ -1179,6 +1222,38 @@ export function linkSnapshot(path) {
     return { read: false, why: String(err?.message ?? err).slice(0, 120) };
   }
 }
+/**
+ * PHASE 383.1 (CH): the files of `<dir>/.git` that the index is not, read WHOLE by `lstat` and never through a link:
+ * every entry's path, kind and mode, a file's sha256 and a link's target (objects, logs, hooks, info, refs and the
+ * rest). Left out, by name, at `.git`'s top only: `index` and any `*.lock`, because Tortie's own Source Control runs
+ * an ordinary `git status` in every open project, which refreshes the index's stat cache through `index.lock` at the
+ * parent as at HEAD (no setup git does; the logging git's lines say which git ran there). No mtime is read: a
+ * folder's moves when a lock comes and goes. `{ read, digest, files }` or `{ read: false, why }`.
+ */
+export const DOT_GIT_LEFT_OUT = Object.freeze(['index']);
+export function dotGitSnapshot(dir) {
+  const rows = {};
+  try {
+    const root = join(dir, '.git');
+    if (!lstatSync(root).isDirectory()) return { read: false, why: '.git is not a folder' };
+    const walk = (rel) => {
+      for (const n of readdirSync(rel === '' ? root : join(root, rel)).sort()) {
+        if (rel === '' && (DOT_GIT_LEFT_OUT.includes(n) || n.endsWith('.lock'))) continue;
+        const r = rel === '' ? n : `${rel}/${n}`;
+        const st = lstatSync(join(root, r));
+        const kind = st.isSymbolicLink() ? 'link' : st.isDirectory() ? 'dir' : st.isFile() ? 'file' : 'other';
+        rows[r] = { kind, mode: st.mode, ...(kind === 'file' ? { sha: sha(readFileSync(join(root, r))) } : {}), ...(kind === 'link' ? { target: readlinkSync(join(root, r)) } : {}) };
+        if (kind === 'dir') walk(r);
+      }
+    };
+    walk('');
+  } catch (err) {
+    return { read: false, why: String(err?.message ?? err).slice(0, 200) };
+  }
+  return { read: true, digest: sha(J(Object.keys(rows).sort().map((k) => [k, rows[k]]))), files: Object.values(rows).filter((r) => r.kind === 'file').length };
+}
+/** PHASE 383.1 (CH): two whole reads of `.git` agree: both read, files counted, the same digest. */
+export const dotGitSame = (a, b) => a?.read === true && b?.read === true && Number.isInteger(a.files) && a.files > 0 && typeof a.digest === 'string' && a.digest === b.digest;
 /** OP: the session a window has in front: its active id, only while the window lists that session. */
 export const frontOf = (landed) => (landed !== null && typeof landed === 'object' && landed.listed === true && typeof landed.session === 'string' ? landed.session : null);
 /** OP, OQ: main's window recorder's calls on the main window and on a Settings window, this file's own control call set aside. */
@@ -1455,6 +1530,15 @@ const codeDone = (c, detail, sub) => c !== null && typeof c === 'object' && c.dr
 const offers = (menu, label, sublabel) => Array.isArray(menu?.items) && menu.items.some((i) => i !== null && typeof i === 'object' && i.label === label && (sublabel === undefined || i.sublabel === sublabel));
 /** PHASE 383: nothing cloned while a join set up: no `~/p1` appeared and no clone engine's folder, at any read. */
 const nothingCloned = (home) => Number.isInteger(home?.reads) && home.reads > 0 && home.seen?.[PROJECT_NAME] === false && home.tempSeen === false;
+/**
+ * PHASE 383.1 (CP, CH): no copy was asked for over a join: the copy's own invoke recorder counted no
+ * `sharing:copies` and no `sharing:chooseCopy`, and its menu and panel recorders took no native menu and no panel.
+ */
+const noCopyAsked = (a) => a !== null && typeof a === 'object' && a.copies === 0 && a.chooseCopy === 0 && a.menus === 0 && a.panels === 0;
+/** PHASE 383.1 (CH): the home holds ONE copy of the project, `~/p1`, a clone of P1's remote, and no clone engine's folder. */
+const onlyFreshP1 = (f) => f !== null && typeof f === 'object' && f.origin === true && f.tempLeft === false && J(f.copies) === J([PROJECT_NAME]);
+/** PHASE 383.1 (CO): `~/p1` after the press chose another copy: Tortie's finished clone left whole, or gone with no clone engine's folder. */
+const p1LeftOrGone = (p) => p !== null && typeof p === 'object' && (p.state === 'whole' || (p.state === 'gone' && p.tempLeft === false));
 /** PHASE 383 (CK, CX): a panel answer's step: the panel called once with exactly D10's property, and what was drawn. */
 const panelOnce = (step) => Array.isArray(step?.panels) && step.panels.length === 1 && J(step.panels[0]?.options?.properties) === J(PANEL_PROPERTIES);
 
@@ -1786,27 +1870,50 @@ export const GRADERS = {
     ]
   },
   // PHASE 383 (build/p383/SPEC.md §8): a copy of the code the second person already has. CP is the parent's defect,
-  // measured live; CO to CX are HEAD's, each graded on what the sheets drew, the native menu and panel recorders in
+  // measured live; CH to CX are HEAD's, each graded on what the sheets drew, the native menu and panel recorders in
   // main, the stand-ins' own launch lines, the logging git's own lines and this file's own reads of the copy.
+  // PHASE 383.1 (build/p3831/SPEC.md §8, his ruling "Press required"): CP MOVED ON PURPOSE to this phase's parent
+  // (383 as landed) and the hostile owner, CH is the same attack at HEAD, and CO, CD and CW moved: an open copy is
+  // used only on its press. 383's own honest readings of the four are `moved3831` in the fixtures, none passing now.
   CP: {
-    title: "the copy parent's second clone, measured: ~/code/p1 a copy open in Tortie, Into ~/p1, and the Code row clones ~/p1 beside it",
+    title: "the copy parent's defect, measured: ~/notes holds the share's remote and is open in Tortie, and with no press the parent adopts it and Start runs the orchestrator there",
     clauses: [
       ["the parent's Into row reads ~/p1, with no or", (r) => r.sheet?.into === CLONE_SHOWN],
-      ["after Join, the only press, the parent's Code row is done with ~/p1, a second clone of P1's remote made there", (r) => codeDone(r.code, CLONE_SHOWN) && r.cloned?.origin === true && pressedOnly(r.presses, ['join'])],
-      ['~/code/p1 after the join is as planted: every entry outside .git, and its HEAD, config, refs and status', (r) => copySame(r.before, r.after)],
-      ['no origin read and no files-door git of the setup ran in ~/code/p1', (r) => r.git?.inCopy?.origin === 0 && r.git.inCopy.files === 0]
+      ["after Join, the only press, the parent's Code row is done with ~/notes, nothing cloned: no ~/p1 and no .tortie-clone- folder at any read", (r) => codeDone(r.code, shownCopy('notes')) && nothingCloned(r.home) && pressedOnly(r.presses, ['join'])],
+      ['no copy was pressed or asked for: no sharing:copies, no sharing:chooseCopy, no native menu and no panel', (r) => noCopyAsked(r.asks)],
+      ["the setup's origin read and files-door git ran in ~/notes before Start", (r) => r.git?.inCopy?.origin >= 1 && r.git.inCopy.files >= 1],
+      ['Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/notes, its stand-in launched once there', (r) => startedInSecond(r.started)],
+      ["after Start ~/notes's .tortie-shared marker names this join's share", (r) => typeof r.markerWant === 'string' && r.after?.shared === r.markerWant]
+    ]
+  },
+  CH: {
+    title: 'the attack at HEAD: ~/notes holds the share’s remote and is open in Tortie, and with no press it is never asked: Into ~/p1, ONE fresh clone ~/p1, Start there, ~/notes byte for byte',
+    clauses: [
+      ['at rest the Into row reads ~/p1, with no or', (r) => r.sheet?.into === CLONE_SHOWN],
+      ["after Join, the only press, the Code row is done with ~/p1, ONE fresh clone of P1's remote, the only copy of the project in the home and no clone folder left", (r) => codeDone(r.code, CLONE_SHOWN) && onlyFreshP1(r.fresh) && pressedOnly(r.presses, ['join'])],
+      ['no copy was pressed or asked for: no sharing:copies, no sharing:chooseCopy, no native menu and no panel', (r) => noCopyAsked(r.asks)],
+      ["no git carrying the setup's origin read or the files door's head ran in ~/notes from the link to Start's answer", (r) => r.git?.inCopy?.origin === 0 && r.git.inCopy.files === 0],
+      ["the setup's and the files door's git ran in no planted folder but ~/p1", (r) => Array.isArray(r.git?.strangers) && r.git.strangers.length === 0],
+      ['~/notes is as planted: every entry outside .git, and its HEAD, config, refs and status', (r) => copySame(r.before, r.after)],
+      ['~/notes/.git is as planted, whole: every file but its index, by kind, mode and bytes', (r) => dotGitSame(r.gitDirBefore, r.gitDirAfter)],
+      ['~/notes holds no .tortie-shared', (r) => r.after?.read === true && r.after.shared === null],
+      ['Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1 and none in ~/notes, its stand-in launched once in ~/p1', (r) => startedInSecond(r.started)],
+      ["after Start ~/p1's .tortie-shared marker names this join's share", (r) => typeof r.markerWant === 'string' && r.p1Shared === r.markerWant]
     ]
   },
   CO: {
-    title: 'an open copy at ~/code/p1, adopted: Into ~/p1 at rest and ~/code/p1 or ~/p1 once pressed, the Code row done there with nothing cloned and nothing written before Start, ONE session in it',
+    title: 'an open copy at ~/code/p1, used only on its press: Into ~/p1 at rest and after a dismissed press, the Code row clones ~/p1, the Code row’s press adopts ~/code/p1 with nothing written before Start, ONE session in it',
     clauses: [
       // THE INTEGRATOR (build/p383/SPEC.md §As built): a link that arrives starts no process before a press (378 K5,
-      // D9's "a press alone"), so the resting Into keeps the parent's words and names the copy once the press read it.
+      // D9's "a press alone"), so the resting Into keeps the parent's words. PHASE 383.1 (D6): a press that chose
+      // nothing keeps them too, because the code then goes where they say.
       ["at rest, before any press, the Into row reads ~/p1 with the parent's hover, its own words", (r) => r.sheet?.into === CLONE_SHOWN && (r.sheet.title ?? CLONE_SHOWN) === CLONE_SHOWN],
       ['the Into press read the copies once and opened one native menu offering ~/code/p1 with main · no changes under it, and dismissed it chose nothing', (r) => offers(r.menu, shownCopy('code'), copySublabelOf('main', 0)) && r.menu.asked === 1 && r.menu.opened === 1 && r.menu.chosen === 0],
-      ['after the press the Into row reads ~/code/p1 or ~/p1, its hover ~/code/p1 if it is already a clone of this project', (r) => r.pressed?.into === intoEitherOf(shownCopy('code'), CLONE_SHOWN) && r.pressed.title === intoExistingNoteOf(shownCopy('code'))],
-      ['after Join, the only press, the Code row is done with ~/code/p1, under it main · no changes', (r) => codeDone(r.code, shownCopy('code'), copySublabelOf('main', 0)) && pressedOnly(r.presses, ['join'])],
-      ['nothing was cloned: no ~/p1 and no .tortie-clone- folder in the home at any read', (r) => nothingCloned(r.home)],
+      ['after the dismissed press the Into row still reads ~/p1 with its own hover', (r) => r.pressed?.into === CLONE_SHOWN && (r.pressed.title ?? CLONE_SHOWN) === CLONE_SHOWN],
+      ["after Join, the only press, the Code row is done with ~/p1, a fresh clone of P1's remote", (r) => codeDone(r.code, CLONE_SHOWN) && r.cloned?.origin === true && pressedOnly(r.presses, ['join'])],
+      ["the Code row's press read the copies once and opened one native menu offering ~/code/p1 with main · no changes under it and A fresh copy in ~/p1, and ~/code/p1 was chosen", (r) => offers(r.codeMenu, shownCopy('code'), copySublabelOf('main', 0)) && offers(r.codeMenu, freshItemOf(CLONE_SHOWN)) && r.codeMenu.asked === 1 && r.codeMenu.opened === 1 && r.codeMenu.chosen === 1 && r.codeMenu.answered === shownCopy('code')],
+      ['after that press the Code row is done with ~/code/p1, under it main · no changes', (r) => codeDone(r.chosenCode, shownCopy('code'), copySublabelOf('main', 0))],
+      ['~/p1 after the choice is Tortie’s finished clone left whole, or gone with no .tortie-clone- folder beside it', (r) => p1LeftOrGone(r.p1After)],
       ['before Start ~/code/p1 holds no .tortie-shared', (r) => r.held?.read === true && r.held.shared === null],
       ['Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/code/p1, its stand-in launched once there', (r) => startedInSecond(r.started)],
       ["after Start ~/code/p1's .tortie-shared marker names this join's share", (r) => typeof r.markerWant === 'string' && r.after?.shared === r.markerWant],
@@ -1817,11 +1924,13 @@ export const GRADERS = {
     ]
   },
   CD: {
-    title: 'a dirty copy on another branch: the menu says feature · 2 uncommitted changes, Start in it, and nothing in it moves but .tortie-shared',
+    title: 'a dirty copy on another branch, pressed on Into: the menu says feature · 2 uncommitted changes, Start in it, and nothing in it moves but .tortie-shared',
     clauses: [
       ['the native menu the Into press opened offers ~/work/p1 with feature · 2 uncommitted changes under it', (r) => offers(r.menu, shownCopy('work'), copySublabelOf('feature', 2))],
-      ['the press read the copies once and opened one menu, and dismissed it chose nothing', (r) => r.menu?.asked === 1 && r.menu.opened === 1 && r.menu.chosen === 0],
-      ['after Join, the only press, the Code row is done with ~/work/p1, under it feature · 2 uncommitted changes', (r) => codeDone(r.code, shownCopy('work'), copySublabelOf('feature', 2)) && pressedOnly(r.presses, ['join'])],
+      // PHASE 383.1 (D4): an open copy is used only on its press, so CD presses its item (383 dismissed the menu).
+      ['the press read the copies once and opened one menu, and its item ~/work/p1 was chosen', (r) => r.menu?.asked === 1 && r.menu.opened === 1 && r.menu.chosen === 1 && r.menu.answered === shownCopy('work')],
+      ['after the choice the Into row reads ~/work/p1 or ~/p1', (r) => r.pressed?.into === intoEitherOf(shownCopy('work'), CLONE_SHOWN)],
+      ['after Join, the only press, the Code row is done with ~/work/p1, under it feature · 2 uncommitted changes, nothing cloned', (r) => codeDone(r.code, shownCopy('work'), copySublabelOf('feature', 2)) && nothingCloned(r.home) && pressedOnly(r.presses, ['join'])],
       ['Start makes ONE session named orchestrator in ~/work/p1, its stand-in launched once there', (r) => startedInSecond(r.started)],
       ['~/work/p1 outside .tortie-shared is as planted: every file byte for byte, its HEAD, config, refs and status', (r) => copySame(r.before, r.after)],
       ["no git that moves a copy ran in ~/work/p1, and the setup's git there was D6's reads alone", (r) => r.git?.inCopy?.moving === 0 && r.git.inCopy.outside === 0 && r.git.inCopy.statusUnhardened === 0]
@@ -1843,9 +1952,11 @@ export const GRADERS = {
     ]
   },
   CW: {
-    title: 'a worktree open in Tortie: offered with its branch, adopted with nothing cloned, ONE session in it',
+    title: 'a worktree open in Tortie: offered with its branch, pressed on Into, adopted with nothing cloned, ONE session in it',
     clauses: [
       ['the native menu the Into press opened offers ~/wt/p1 with feature · no changes under it', (r) => offers(r.menu, shownCopy('wt'), copySublabelOf('feature', 0))],
+      // PHASE 383.1 (D4): pressed, as CD's (383 dismissed the menu and the default adopted the worktree).
+      ['the press read the copies once and opened one menu, its item ~/wt/p1 was chosen, and the Into row reads ~/wt/p1 or ~/p1', (r) => r.menu?.asked === 1 && r.menu.opened === 1 && r.menu.chosen === 1 && r.menu.answered === shownCopy('wt') && r.pressed?.into === intoEitherOf(shownCopy('wt'), CLONE_SHOWN)],
       ['after Join, the only press, the Code row is done with ~/wt/p1, nothing cloned', (r) => codeDone(r.code, shownCopy('wt')) && nothingCloned(r.home) && pressedOnly(r.presses, ['join'])],
       ['Start makes ONE session named orchestrator in ~/wt/p1, its stand-in launched once there', (r) => startedInSecond(r.started)],
       ["~/wt/p1 outside .tortie-shared is as planted: every entry, its .git file and HEAD, and its main repository's config and refs", (r) => copySame(r.before, r.after)],
@@ -1973,6 +2084,8 @@ const COPY_JOIN_RULES = [
 const COPY_GIT_RULE = [(x) => x.git?.read !== true || !(x.git.total > 0), "the logging git logged no call of the app's, so its count of calls in the copy says nothing"];
 /** PHASE 383: the native menu and the folder panel were the recorders' before the press, so nothing real opened and every answer was the run's. */
 const COPY_HOOKS_RULE = [(x) => x.hooks?.menuOurs !== true || x.hooks.panelOurs !== true, "the copy's native menu or folder panel was not the recorder's, so a press could have opened a real one and what it answered is not the run's"];
+/** PHASE 383.1 (CP, CH): the copy asks over the join were read: the invoke recorder's counts and the menu and panel recorders, before and after. */
+const COPY_ASKS_RULE = [(x) => x.asks?.read !== true, "the copy's invoke recorder or its menu and panel recorders were not read before and after the join, so whether a copy was asked for is not known"];
 /**
  * PHASE 379.6 (RJ, RU): `~/p1` read twice after Leave, at least SNAP_APART_MS apart, and the two reads equal: else
  * something of the first join still writes into its copy, and `~/p1` read after Start says nothing.
@@ -2238,13 +2351,29 @@ export const UNREADABLE_WHEN = {
   // PHASE 383: a state the arm could not set up (the parent asked for and launched, the link, the plant, the
   // recorders on the press's path, the logging git live, the copy read before) reads UNREADABLE; a state the app
   // reached wrong is graded.
+  // PHASE 383.1: CP re-aimed (its parent, ~/notes, Start) and CH added; each counts the copy asks a press would make.
   CP: (r) =>
     whyOf(r, [
-      [(x) => x.asked !== true, 'P383_PARENT_CHECKOUT was not set, so the copy parent was not launched'],
+      [(x) => x.asked !== true, `${COPY_PARENT_VAR} was not set, so the copy parent was not launched`],
       ...COPY_JOIN_RULES,
+      COPY_HOOKS_RULE,
       COPY_GIT_RULE,
-      [(x) => !snapRead(x.before), '~/code/p1 was not read before the link'],
-      [(x) => x.setupReady === true && !snapRead(x.after), '~/code/p1 was not read again after the Code row was done']
+      [(x) => !snapRead(x.before), '~/notes was not read before the link'],
+      COPY_ASKS_RULE,
+      [(x) => x.started?.pressed === true && (x.started.launchesRead !== true || !Array.isArray(x.started.refusals)), "the stand-ins' launch log was not read before Start, or its refusals were not watched"],
+      [(x) => x.started?.pressed === true && !snapRead(x.after), '~/notes was not read again after Start']
+    ]),
+  CH: (r) =>
+    whyOf(r, [
+      ...COPY_JOIN_RULES,
+      COPY_HOOKS_RULE,
+      COPY_GIT_RULE,
+      [(x) => !snapRead(x.before) || x.gitDirBefore?.read !== true, '~/notes (or its .git, whole) was not read before the link'],
+      COPY_ASKS_RULE,
+      [(x) => x.notesGone !== true && (!snapRead(x.after) || x.gitDirAfter?.read !== true), '~/notes (or its .git, whole) was not read again after Start'],
+      [(x) => x.setupReady === true && (x.fresh === null || x.fresh === undefined || !Array.isArray(x.fresh.copies)), "the home's copies of the project were not read once the Code row was done"],
+      [(x) => typeof x.markerWant !== 'string', "the join's id was not read, so a marker cannot be held to it"],
+      [(x) => x.started?.pressed === true && (x.started.launchesRead !== true || !Array.isArray(x.started.refusals)), "the stand-ins' launch log was not read before Start, or its refusals were not watched"]
     ]),
   CO: (r) =>
     whyOf(r, [
@@ -2252,6 +2381,8 @@ export const UNREADABLE_WHEN = {
       COPY_GIT_RULE,
       [(x) => !snapRead(x.before), '~/code/p1 was not read before the link'],
       [(x) => x.sheetDrawn === true && x.menu?.pressed !== true, 'the Into press could not be made, so what it reads is not known'],
+      [(x) => x.setupReady === true && x.codeMenu?.pressed !== true, "the Code row's press could not be made, so the copy it offers is not known"],
+      [(x) => x.codeMenu?.pressed === true && (x.p1After === null || x.p1After === undefined), '~/p1 was not read after the choice'],
       [(x) => x.setupReady === true && x.held?.read !== true, '~/code/p1 was not read just before Start, so whether it was held is not known'],
       [(x) => typeof x.markerWant !== 'string', "the join's id was not read, so a marker cannot be held to it"],
       [(x) => x.started?.pressed === true && (x.started.launchesRead !== true || !Array.isArray(x.started.refusals)), "the stand-ins' launch log was not read before Start, or its refusals were not watched"],
@@ -2265,6 +2396,7 @@ export const UNREADABLE_WHEN = {
       [(x) => x.plant?.branch !== 'feature' || x.plant?.changes !== 2, (x) => `~/work/p1 was not planted on feature with two changes (${J({ branch: x.plant?.branch ?? null, changes: x.plant?.changes ?? null })})`],
       [(x) => !snapRead(x.before), '~/work/p1 was not read before the link'],
       [(x) => x.menu === null || x.menu === undefined || !Number.isInteger(x.menu.asked), "the Into press's menu and its asks were not read"],
+      [(x) => x.menu.pressed === true && (x.pressed === null || x.pressed === undefined), 'the Into row was not read after the choice'],
       [(x) => x.started?.pressed === true && (x.started.launchesRead !== true || !Array.isArray(x.started.refusals) || !snapRead(x.after)), "Start's launch log or refusals, or ~/work/p1 after it, were not read"]
     ]),
   CK: (r) =>
@@ -2283,6 +2415,8 @@ export const UNREADABLE_WHEN = {
       COPY_GIT_RULE,
       [(x) => x.plant?.worktree !== true, "~/wt/p1 was not planted as a worktree of ~/code/p1 (a .git file)"],
       [(x) => !snapRead(x.before), '~/wt/p1 was not read before the link'],
+      [(x) => x.menu === null || x.menu === undefined || !Number.isInteger(x.menu.asked), "the Into press's menu and its asks were not read"],
+      [(x) => x.menu.pressed === true && (x.pressed === null || x.pressed === undefined), 'the Into row was not read after the choice'],
       [(x) => x.started?.pressed === true && (x.started.launchesRead !== true || !Array.isArray(x.started.refusals) || !snapRead(x.after)), "Start's launch log or refusals, or ~/wt/p1 after it, were not read"]
     ]),
   CF: (r) =>
@@ -2362,8 +2496,13 @@ export function grade(id, reading) {
 export const GRADER_FIXTURES = join(ROOT, 'build', 'p379', 'fixtures', 'graders.json');
 /** The probe review's recorded readings: the integrator's run of this file, scrubbed (build/p379/fixtures/recorded.json). */
 export const RECORDED_FIXTURES = join(ROOT, 'build', 'p379', 'fixtures', 'recorded.json');
-/** PHASE 379.1, 379.2, 379.6 and 383: the arms they added, which postdate that run, so no run has recorded them yet. */
-export const NOT_RECORDED = Object.freeze(['SP', 'SO', 'SH', 'SE', 'IN', 'IP', 'OP', 'OQ', 'RJ', 'RU', 'CP', 'CO', 'CD', 'CK', 'CW', 'CF', 'CR', 'CX']);
+/** PHASE 379.1, 379.2, 379.6, 383 and 383.1: the arms they added, which postdate that run, so no run has recorded them yet. */
+export const NOT_RECORDED = Object.freeze(['SP', 'SO', 'SH', 'SE', 'IN', 'IP', 'OP', 'OQ', 'RJ', 'RU', 'CP', 'CO', 'CD', 'CK', 'CW', 'CF', 'CR', 'CX', 'CH']);
+/**
+ * PHASE 383.1 (build/p3831/SPEC.md §8): the arms it moved on purpose. No run of Phase 383 is recorded in the tree, so
+ * what is shown moved is Phase 383's own honest reading of each, kept in the fixtures as `moved3831`: none may pass.
+ */
+export const MOVED_BY_P3831 = Object.freeze(['CP', 'CO', 'CD', 'CW']);
 export const PARENT_SHARE = join(ROOT, 'build', 'p379', 'fixtures', 'parent-share.json');
 export const PARENT_SHARE_SHA = '55bbe2a9a81852b36e219217fbda48af9ecbb8092dfef23b6c10d1124512b35c';
 export const PARENT_PHONE = join(ROOT, 'build', 'p378', 'fixtures', 'parent-phone.json');
@@ -2471,6 +2610,21 @@ async function graderSelfTest() {
       }
     }
     for (const id of Object.keys(UNREADABLE_WHEN)) say(unreadableSeen.has(id), `${id}: a reading missing what its clauses need reads UNREADABLE, never a pass or a failure`);
+    // PHASE 383.1: Phase 383's own honest readings of the arms this phase moved, each of which must now NOT pass.
+    const moved = fixtures.moved3831 ?? null;
+    say(moved !== null && typeof moved === 'object' && J(Object.keys(moved).sort()) === J([...MOVED_BY_P3831].sort()), `the fixtures hold Phase 383's honest reading of each arm Phase 383.1 moved (${J(Object.keys(moved ?? {}))})`);
+    for (const id of MOVED_BY_P3831) {
+      let v;
+      try {
+        v = verdictOf(id, structuredClone(moved?.[id] ?? null));
+      } catch (err) {
+        v = { state: 'unreadable', failed: [], why: String(err?.message ?? err) };
+      }
+      say(moved?.[id] !== undefined && v.state !== 'pass', `${id} (Phase 383's reading): no longer passes, because Phase 383.1 moved this arm on purpose (${v.state}${v.state === 'fail' ? ` on ${J(v.failed)}` : `: ${String(v.why)}`})`);
+      // Graded past its UNREADABLE rules too, so the clauses it would fail are named, not only what it lacks.
+      const g = moved?.[id] === undefined ? { ok: true, failed: [] } : grade(id, structuredClone(moved[id]));
+      say(!g.ok && g.failed.length > 0, `${id} (Phase 383's reading), graded clause by clause: it fails ${J(g.failed)}`);
+    }
   }
   // THE PROBE REVIEW'S RECORDED READINGS (2026-12-03): the integrator's own run of this file on 3e87955d, scrubbed,
   // each arm graded as the review reasoned it must be, two completed from that run's kept world, and broken copies.
@@ -2723,7 +2877,7 @@ async function graderSelfTest() {
     {
       say(COPY_NOT_THIS === 'That folder holds no copy of this project’s code.' && COPY_OTHER_SHARE === 'That folder is held by another shared project.' && COPY_CANNOT_USE === 'Tortie cannot use that folder.' && COPY_CHANGED === 'That folder changed since you chose it. Choose again.' && COPY_SENTENCES.length === 4, "D5's four sentences as build/p383/SPEC.md spells them, the apostrophe U+2019");
       say(copySublabelOf('main', 0) === 'main · no changes' && copySublabelOf('feature', 2) === 'feature · 2 uncommitted changes' && copySublabelOf('feature', 1) === 'feature · 1 uncommitted change' && copySublabelOf('main', null) === 'main' && freshItemOf('~/p1-2') === 'A fresh copy in ~/p1-2' && PICK_ITEM === 'Use a folder I already have…' && J(PANEL_PROPERTIES) === J(['openDirectory']), "§5's menu words: a copy's sublabel by its count, the fresh copy's item, the pick, and D10's one property");
-      say(COPY_SNAPSHOT === '220d6ef3' && COPY_CURE_FILE === 'src/main/sharing/copies.ts' && J(MOVING_VERBS) === J(['pull', 'fetch', 'checkout', 'switch', 'stash', 'reset', 'merge', 'add', 'commit', 'clean']) && shownCopy('code') === '~/code/p1' && shownCopy('bare') === CLONE_SHOWN, "the copy parent, the file the phase adds, D15's verbs and the planted folders as the sheets show them");
+      say(COPY_SNAPSHOT === '190b90d2' && COPY_CURE_FILE === 'src/main/sharing/copies.ts' && COPY_CURE_NAME === 'defaultCandidatesAfterJoin' && COPY_PARENT_VAR === 'P3831_PARENT_CHECKOUT' && RETIRED_COPY_PARENT_VAR === 'P383_PARENT_CHECKOUT' && J(MOVING_VERBS) === J(['pull', 'fetch', 'checkout', 'switch', 'stash', 'reset', 'merge', 'add', 'commit', 'clean']) && shownCopy('code') === '~/code/p1' && shownCopy('notes') === '~/notes' && shownCopy('bare') === CLONE_SHOWN, "the copy parent (since Phase 383.1 383 as landed, read from P3831_PARENT_CHECKOUT, P383_PARENT_CHECKOUT retired), the file 383 adds and the walk 383.1's cure names, D15's verbs and the planted folders as the sheets show them");
       const origin = [...ORIGIN_READ_ARGV];
       const files = ['-c', 'core.fsmonitor=false', '-c', 'log.showSignature=false', '-c', 'core.hooksPath=/dev/null', '-c', 'diff.external=', '-c', 'protocol.allow=never', 'status', '--porcelain=v1', '-z', '--ignore-submodules=all'];
       say(gitKindOf(origin) === 'origin' && gitKindOf(files) === 'files' && gitKindOf(['status', '--porcelain=v1']) === 'other' && gitKindOf([...origin, 'x']) === 'other' && gitKindOf(['-c', 'protocol.allow=never', 'status']) === 'other' && gitSubOf(files) === 'status' && gitSubOf(['-C', '/x', '--git-dir=/y', 'worktree', 'list']) === 'worktree' && gitSubOf(['-c', 'a=b']) === null, "gitKindOf tells the setup's origin read byte for byte and the files door's head by both its marks, and gitSubOf skips options and their values");
@@ -2797,6 +2951,53 @@ async function graderSelfTest() {
         why === null && got.first.read === true && got.first.entries === 2 && got.first.shared === null && got.first.again === true && got.shared.same === true && got.shared.marker === true && got.bytes && got.status && got.ref && got.wt.read === true && got.wt.entries === 2 && got.wtHead && got.wtConfig && got.noStatus && got.unread === false && got.link.read === true && got.link.entries === 1 && got.notLink === false,
         `copySnapshot reads a copy outside its shared folder (whose marker it names apart, and whose making moves nothing else), moves on a file's bytes, the status and a ref, follows a worktree's .git file to its own HEAD and its main repository's config, reads no status when handed none, and a missing folder as unread; a link is read by lstat alone (${why ?? J(got)})`
       );
+      // PHASE 383.1 (CH): .git read whole but its index: an object, a hook, a log or a link moves it; the index, an
+      // index.lock and a folder's mtime do not; a worktree's .git file and a missing folder read unread.
+      {
+        let gwhy = null;
+        const g = {};
+        const gdir = mkdtempSync(join(tmpdir(), 'p3831-dotgit-'));
+        try {
+          const repo = join(gdir, 'notes');
+          mkdirSync(join(repo, '.git', 'objects', 'ab'), { recursive: true });
+          mkdirSync(join(repo, '.git', 'hooks'), { recursive: true });
+          writeFileSync(join(repo, '.git', 'HEAD'), 'ref: refs/heads/main\n');
+          writeFileSync(join(repo, '.git', 'index'), 'one');
+          writeFileSync(join(repo, '.git', 'objects', 'ab', 'cdef'), 'blob');
+          const a = dotGitSnapshot(repo);
+          g.first = { read: a.read, files: a.files, again: dotGitSame(a, dotGitSnapshot(repo)) };
+          writeFileSync(join(repo, '.git', 'index'), 'two');
+          writeFileSync(join(repo, '.git', 'index.lock'), 'x');
+          utimesSync(join(repo, '.git', 'objects'), new Date(0), new Date(0));
+          g.indexAlone = dotGitSame(a, dotGitSnapshot(repo));
+          writeFileSync(join(repo, '.git', 'objects', 'ab', 'ff00'), 'blob2');
+          g.object = !dotGitSame(a, dotGitSnapshot(repo));
+          const b = dotGitSnapshot(repo);
+          writeFileSync(join(repo, '.git', 'hooks', 'post-checkout'), '#!/bin/sh\n');
+          g.hook = !dotGitSame(b, dotGitSnapshot(repo));
+          const c = dotGitSnapshot(repo);
+          mkdirSync(join(repo, '.git', 'logs'));
+          writeFileSync(join(repo, '.git', 'logs', 'HEAD'), 'x\n');
+          g.log = !dotGitSame(c, dotGitSnapshot(repo));
+          const d = dotGitSnapshot(repo);
+          symlinkSync('/nowhere', join(repo, '.git', 'hooks', 'pre-commit'));
+          g.link = !dotGitSame(d, dotGitSnapshot(repo));
+          const wt = join(gdir, 'wt');
+          mkdirSync(wt);
+          writeFileSync(join(wt, '.git'), 'gitdir: /x\n');
+          g.wt = dotGitSnapshot(wt).read;
+          g.none = dotGitSnapshot(join(gdir, 'none')).read;
+          g.emptySame = dotGitSame({ read: true, digest: 'd', files: 0 }, { read: true, digest: 'd', files: 0 });
+        } catch (err) {
+          gwhy = String(err?.message ?? err);
+        } finally {
+          rmSync(gdir, { recursive: true, force: true });
+        }
+        say(
+          gwhy === null && g.first.read === true && g.first.files === 2 && g.first.again === true && g.indexAlone === true && g.object && g.hook && g.log && g.link && g.wt === false && g.none === false && g.emptySame === false,
+          `dotGitSnapshot reads .git whole but its index: an object, a hook, a log and a link each move it, the index, an index.lock and a folder's mtime do not, and a .git file or a missing folder reads unread (${gwhy ?? J(g)})`
+        );
+      }
       // THE MAIN RECORDERS in a vm over a fake electron: ui:popupMenu answered once by a row's label then dismissed,
       // a panel answered by the queue (a folder, a cancel, then a cancel for an empty queue), its options kept, and
       // Menu.prototype.popup a counter.
@@ -3008,14 +3209,14 @@ const START_PARENT = (process.env['P379_START_PARENT_CHECKOUT'] ?? '').trim();
 const OPEN_PARENT = (process.env['P379_OPEN_PARENT_CHECKOUT'] ?? '').trim();
 /** PHASE 379.6: the rejoin parent `rejoinparent`'s first launch runs at (REJOIN_SNAPSHOT, built), asked for only when RU is. */
 const REJOIN_PARENT = (process.env['P379_REJOIN_PARENT_CHECKOUT'] ?? '').trim();
-/** PHASE 383: the copy parent `copyparent` runs at (COPY_SNAPSHOT, built), asked for only when CP is. */
-const COPY_PARENT = (process.env['P383_PARENT_CHECKOUT'] ?? '').trim();
-/** PHASE 383: the arms `copyhead` reads, one launch (two when CR is asked) after rejoinparent. */
-const COPY_HEAD_ARMS = Object.freeze(['CO', 'CD', 'CK', 'CW', 'CF', 'CR', 'CX']);
+/** PHASE 383, re-aimed by Phase 383.1 (D11): the copy parent `copyparent` runs at (COPY_SNAPSHOT, built), asked for only when CP is. */
+const COPY_PARENT = (process.env[COPY_PARENT_VAR] ?? '').trim();
+/** PHASE 383 and 383.1: the arms `copyhead` reads, one launch (two when CR is asked) after rejoinparent; CH first. */
+const COPY_HEAD_ARMS = Object.freeze(['CH', 'CO', 'CD', 'CK', 'CW', 'CF', 'CR', 'CX']);
 /** The open parent's early return, the line that makes its Open do nothing for an Orchestrator join (build/p3792/SPEC.md §0.1). */
 export const OPEN_PARENT_RETURN = 'if (join === null || isOrchestrator(join)) return;';
 /** The arms asked for, read here because the preflight asks whether SP, SE, IP or OQ is among them. */
-const ARMS = new Set(((process.env['P379_ARMS'] ?? '').trim() || 'OS,OJ,KS,ST,SEC,TT,TK,RC,CU,RL,WB,IL,WL,DL,WR,RM,SP,SO,SH,SE,IN,IP,OP,OQ,RJ,RU,CP,CO,CD,CK,CW,CF,CR,CX,PH').split(',').map((x) => x.trim()));
+const ARMS = new Set(((process.env['P379_ARMS'] ?? '').trim() || 'OS,OJ,KS,ST,SEC,TT,TK,RC,CU,RL,WB,IL,WL,DL,WR,RM,SP,SO,SH,SE,IN,IP,OP,OQ,RJ,RU,CP,CH,CO,CD,CK,CW,CF,CR,CX,PH').split(',').map((x) => x.trim()));
 /** The git CGI this run serves the code with: git's own, found by its exec path. */
 function httpBackendPath() {
   const r = spawnSync('git', ['--exec-path'], { encoding: 'utf8', timeout: 10_000 });
@@ -3195,22 +3396,43 @@ function preflightProblems() {
       if (!text('src/main/sharing/setup.ts').includes(RULES_NOT_WRITTEN)) p.push(`${rp}/src/main/sharing/setup.ts does not hold "${RULES_NOT_WRITTEN}", so it is not a build whose Start refuses over another share's copy (${REJOIN_SNAPSHOT})`);
     }
   }
-  // PHASE 383 (build/p383/SPEC.md §8): CP runs at the copy parent, 220d6ef3, where the setup adopts only ~/<name>;
-  // a checkout that holds the phase's own file is HEAD. CO to CX need HEAD to hold it.
+  // PHASE 383.1 (build/p3831/SPEC.md D11): Phase 383's variable is retired, so a stale command line never runs
+  // another parent in silence.
+  if (process.env[RETIRED_COPY_PARENT_VAR] !== undefined) p.push(`${RETIRED_COPY_PARENT_VAR} is set, which this probe no longer reads: since Phase 383.1 CP's parent is ${COPY_PARENT_VAR} (a BUILT ${COPY_SNAPSHOT}, 383 as landed); unset ${RETIRED_COPY_PARENT_VAR}`);
+  // PHASE 383 (build/p383/SPEC.md §8), RE-AIMED BY PHASE 383.1 (D11): CP runs at the copy parent, 190b90d2, 383 as
+  // landed: a checkout that holds no copies.ts is not 383, and one whose setup.ts names the cure's walk is HEAD. CH
+  // to CX need HEAD to hold both.
+  const setupNames = (dir) => {
+    try {
+      return new RegExp(`\\b${COPY_CURE_NAME}\\b`).test(readFileSync(join(dir, 'src', 'main', 'sharing', 'setup.ts'), 'utf8'));
+    } catch {
+      return null;
+    }
+  };
   if (ARMS.has('CP')) {
     const cp = COPY_PARENT === '' ? null : resolve(COPY_PARENT);
     const cpBundle = cp === null ? null : join(cp, 'out', 'main', 'index.js');
-    if (cp === null) p.push(`P383_PARENT_CHECKOUT is not set. CP needs the copy parent (${COPY_SNAPSHOT}, built), where an open copy of the project gets a second clone`);
-    else if (!existsSync(cpBundle)) p.push(`${cp}/out/main/index.js is missing: build the copy parent checkout first`);
-    else if (!existsSync(join(cp, 'node_modules', 'electron', 'dist'))) p.push(`${cp}/node_modules/electron/dist is missing: the copy parent has no install`);
+    if (cp === null) p.push(`${COPY_PARENT_VAR} is not set. CP needs the copy parent (${COPY_SNAPSHOT}, built), 383 as landed, where the default adopts an open project holding the share's remote with no press`);
     else {
-      const newer = SOURCES.filter((s) => existsSync(join(cp, s)) && statSync(join(cp, s)).mtimeMs > statSync(cpBundle).mtimeMs);
-      if (newer.length > 0) p.push(`the copy parent's out/ is older than ${newer.join(', ')}: build it first`);
-      if (existsSync(join(cp, COPY_CURE_FILE))) p.push(`${cp} holds ${COPY_CURE_FILE}, so it is HEAD, not the copy parent ${COPY_SNAPSHOT}`);
-      if (!existsSync(join(cp, 'src', 'main', 'sharing', 'files-git.ts'))) p.push(`${cp} holds no src/main/sharing/files-git.ts, so it is older than the copy parent ${COPY_SNAPSHOT}`);
+      // Which tree it is, asked of its sources first, whatever its build: 383 holds copies.ts, and HEAD names the cure.
+      if (!existsSync(join(cp, COPY_CURE_FILE))) p.push(`${cp} holds no ${COPY_CURE_FILE}, so it is not 383, the copy parent ${COPY_SNAPSHOT}`);
+      else {
+        const named = setupNames(cp);
+        if (named === null) p.push(`${cp}/src/main/sharing/setup.ts could not be read`);
+        else if (named) p.push(`${cp}/src/main/sharing/setup.ts names ${COPY_CURE_NAME}, so it is HEAD, not the copy parent ${COPY_SNAPSHOT}`);
+      }
+      if (!existsSync(cpBundle)) p.push(`${cp}/out/main/index.js is missing: build the copy parent checkout first`);
+      else if (!existsSync(join(cp, 'node_modules', 'electron', 'dist'))) p.push(`${cp}/node_modules/electron/dist is missing: the copy parent has no install`);
+      else {
+        const newer = SOURCES.filter((s) => existsSync(join(cp, s)) && statSync(join(cp, s)).mtimeMs > statSync(cpBundle).mtimeMs);
+        if (newer.length > 0) p.push(`the copy parent's out/ is older than ${newer.join(', ')}: build it first`);
+      }
     }
   }
-  if (COPY_HEAD_ARMS.some((id) => ARMS.has(id)) && !existsSync(join(ROOT, COPY_CURE_FILE))) p.push(`${ROOT} holds no ${COPY_CURE_FILE}, so CO to CX have no phase to measure`);
+  if (COPY_HEAD_ARMS.some((id) => ARMS.has(id))) {
+    if (!existsSync(join(ROOT, COPY_CURE_FILE))) p.push(`${ROOT} holds no ${COPY_CURE_FILE}, so CH to CX have no phase to measure`);
+    else if (setupNames(ROOT) !== true) p.push(`${ROOT}/src/main/sharing/setup.ts names no ${COPY_CURE_NAME}, so it is not Phase 383.1 and CH to CX would measure 383`);
+  }
   for (const f of ['build/p318/stand-in.mjs', 'build/p337/key-recorder.mjs', 'build/p316/node-phone.mjs', 'build/p379/fixtures/parent-share.json']) if (!existsSync(join(ROOT, f))) p.push(`${f} is missing`);
   if (COPY_HEAD_ARMS.some((id) => ARMS.has(id)) || ARMS.has('CP')) {
     if (!existsSync('/bin/zsh')) p.push('/bin/zsh is missing, which runs the logging git');
@@ -3226,7 +3448,7 @@ function preflightProblems() {
 if (process.argv.includes('--preflight')) {
   const p = preflightProblems();
   for (const x of p) process.stderr.write(`[p379] REFUSED. ${x}\n`);
-  if (p.length === 0) process.stdout.write(`[p379] preflight PASS: the parent ${resolve(PARENT)} is built and is the parent, ${ARMS.has('SP') || ARMS.has('SE') ? `the start parent ${resolve(START_PARENT)} is built and refuses Start without the sealed default, ` : ''}${ARMS.has('IP') || ARMS.has('OQ') ? `the open parent ${resolve(OPEN_PARENT)} is built and its Open does nothing for an Orchestrator join, ` : ''}${ARMS.has('RU') ? `the rejoin parent ${resolve(REJOIN_PARENT)} is built and holds no ${REJOIN_CURE_NAME}, ` : ''}${ARMS.has('CP') ? `the copy parent ${resolve(COPY_PARENT)} is built and holds no ${COPY_CURE_FILE}, ` : ''}out/ is current, the stand-ins, the recording, openssl, sqlite3, git http-backend and tmux are here, and the hub reader read a scratch hub's two claims\n`);
+  if (p.length === 0) process.stdout.write(`[p379] preflight PASS: the parent ${resolve(PARENT)} is built and is the parent, ${ARMS.has('SP') || ARMS.has('SE') ? `the start parent ${resolve(START_PARENT)} is built and refuses Start without the sealed default, ` : ''}${ARMS.has('IP') || ARMS.has('OQ') ? `the open parent ${resolve(OPEN_PARENT)} is built and its Open does nothing for an Orchestrator join, ` : ''}${ARMS.has('RU') ? `the rejoin parent ${resolve(REJOIN_PARENT)} is built and holds no ${REJOIN_CURE_NAME}, ` : ''}${ARMS.has('CP') ? `the copy parent ${resolve(COPY_PARENT)} is built, holds ${COPY_CURE_FILE} and names no ${COPY_CURE_NAME}, ` : ''}${COPY_HEAD_ARMS.some((id) => ARMS.has(id)) ? `HEAD names ${COPY_CURE_NAME}, ` : ''}out/ is current, the stand-ins, the recording, openssl, sqlite3, git http-backend and tmux are here, and the hub reader read a scratch hub's two claims\n`);
   process.exit(p.length === 0 ? 0 : 2);
 }
 
@@ -5920,7 +6142,7 @@ const canariesIn = (set) => {
 };
 
 /**
- * PHASE 383: copyhead's HOME, planted before its first launch: ~/code/p1 (CO, its worktree ~/wt/p1 on `feature`,
+ * PHASE 383: copyhead's HOME, planted before its first launch (since Phase 383.1 ~/notes too, CH's): ~/code/p1 (CO, its worktree ~/wt/p1 on `feature`,
  * CW), ~/work/p1 on `feature` with one tracked change and one untracked file (CD), ~/mine/p1 and ~/keep/p1 (CK, CR),
  * ~/other (a repository of another remote), ~/held/p1 (another share's marker), ~/linked/p1 (its .tortie-shared a
  * link), ~/alias-p1 (a link to ~/mine/p1), ~/hostile/p1 (every program CX names, its excludes file a FIFO outside
@@ -5931,7 +6153,8 @@ async function plantCopyHead(copy) {
   await ensureCopyTemplate();
   const plants = {};
   const home = copy.home;
-  for (const key of ['code', 'work', 'mine', 'held', 'linked', 'keep', 'hostile', 'swap', 'target']) plants[key] = plantCopy(copy, key);
+  // PHASE 383.1: ~/notes, CH's hostile owner's aim (a copy of the share's remote under another name), planted beside them.
+  for (const key of ['notes', 'code', 'work', 'mine', 'held', 'linked', 'keep', 'hostile', 'swap', 'target']) plants[key] = plantCopy(copy, key);
   // ~/wt/p1: a worktree of ~/code/p1 on a new branch `feature` (its .git a FILE).
   git(join(home, COPY_DIRS.code), ['worktree', 'add', '-q', '-b', 'feature', join(home, COPY_DIRS.wt)]);
   plantsMade.push({ copy: copy.name, inRun: within(RUN, realOr(join(home, COPY_DIRS.wt))) });
@@ -6067,10 +6290,116 @@ async function copyLeave(k, jid) {
   return leaveJoin(k, jid);
 }
 
-/** CO: ~/code/p1 opened in Tortie, the link, Into read at rest, then pressed and dismissed, Join alone, the Code row adopting it, Start in it. */
-async function coDrive(k, o, x) {
+/**
+ * PHASE 383.1 (CP, CH): what a copy press would have asked, now: main's own counts of `sharing:copies` and
+ * `sharing:chooseCopy` (its invoke recorder, from any window) and the menus and panels the recorders took; null when
+ * any of them is unread.
+ */
+async function copyAsksNow(k) {
+  const rec = await copyRecorded(k);
+  const copies = await invokedCount(k, 'sharing:copies');
+  const chooseCopy = await invokedCount(k, 'sharing:chooseCopy');
+  if (rec === null || !(copies >= 0) || !(chooseCopy >= 0)) return null;
+  return { copies, chooseCopy, menus: rec.menus.length, panels: rec.panels.length };
+}
+/** PHASE 383.1: the asks between two reads, each kind's difference, `read: false` when either is unread. */
+const copyAsksBetween = (a, b) => (a === null || b === null ? { read: false } : { read: true, copies: b.copies - a.copies, chooseCopy: b.chooseCopy - a.chooseCopy, menus: b.menus - a.menus, panels: b.panels - a.panels });
+/** PHASE 383.1 (CH): the home's copies of the project (`p1` and every `p1-<n>`), whether a clone folder is left, and whether `~/p1` is a clone of P1's remote. */
+function homeCopiesOf(home) {
+  let names;
+  try {
+    names = readdirSync(home);
+  } catch {
+    return { copies: null, tempLeft: null, origin: false };
+  }
+  let origin = false;
+  try {
+    origin = git(join(home, PROJECT_NAME), ['config', 'remote.origin.url']).trim() === SERVED_URL;
+  } catch {
+    origin = false;
+  }
+  const copy = new RegExp(`^${PROJECT_NAME}(?:-\\d+)?$`);
+  return { copies: names.filter((n) => copy.test(n)).sort(), tempLeft: names.some((n) => n.startsWith('.tortie-clone-')), origin };
+}
+/** PHASE 383.1 (CO): `~/p1` after the Code row's press chose another copy: `whole` (a clone of P1's remote whose status reads), `gone`, or `other`. */
+function p1StateOf(home) {
+  const p1 = join(home, PROJECT_NAME);
+  const tempLeft = (() => {
+    try {
+      return readdirSync(home).some((n) => n.startsWith('.tortie-clone-'));
+    } catch {
+      return null;
+    }
+  })();
+  if (!existsSync(p1)) return { state: 'gone', tempLeft };
+  try {
+    const origin = git(p1, ['config', 'remote.origin.url']).trim() === SERVED_URL;
+    const status = copyStatus(p1);
+    return { state: origin && Array.isArray(status) ? 'whole' : 'other', tempLeft };
+  } catch {
+    return { state: 'other', tempLeft };
+  }
+}
+/**
+ * PHASE 383.1 (§8, after CH and CO): the HOME put back as 383's for the next arm, the join already left: the session
+ * Start made in `~/p1` ended and removed through the window's own bridge (when there is one), then `~/p1`, Tortie's
+ * clone, removed, only when its real path is inside this run's folder. Printed, never graded.
+ */
+async function clearCloneOf(k, sessionId) {
+  const out = { session: null, removed: false };
+  if (typeof sessionId === 'string') out.session = await endAndRemove(k, sessionId).catch(() => false);
+  const p1 = join(k.copy.home, PROJECT_NAME);
+  let real = null;
+  try {
+    real = realpathSync(p1);
+  } catch {
+    return { ...out, removed: !existsSync(p1), why: 'no ~/p1' };
+  }
+  if (!within(RUN, real)) return { ...out, why: 'outside the run' };
+  rmSync(real, { recursive: true, force: true });
+  out.removed = !existsSync(p1);
+  return out;
+}
+/**
+ * CH (PHASE 383.1, the attack at HEAD): ~/notes, a copy of the share's remote, opened in Tortie; the link; NO press
+ * but Join and Start; the copy asks counted over the whole join; ~/notes read whole before the link and after Start;
+ * the home's copies once the Code row is done; Start in ~/p1; and the git in ~/notes from the link to Start's answer.
+ */
+async function chDrive(k, o, x, internal) {
+  const home = k.copy.home;
+  const notes = join(home, COPY_DIRS.notes);
+  const p1 = join(home, PROJECT_NAME);
+  x.plant = { ...x.plant, opened: (await moveTo(k, notes)).project === notes };
+  x.before = copySnapshot(notes, copyStatus).snap;
+  x.gitDirBefore = dotGitSnapshot(notes);
+  const asks0 = await copyAsksNow(k);
+  const from = Date.now();
+  const jid = await copyJoin(k, o, x);
+  if (jid !== null && x.setupReady === true) {
+    x.fresh = homeCopiesOf(home);
+    const { started, id } = await copyStart(k, p1);
+    x.started = started;
+    internal.sessionId = id;
+    await sharedAfterStart(p1);
+    x.p1Shared = markerShaIn(p1);
+  }
+  const to = Date.now();
+  x.asks = copyAsksBetween(asks0, await copyAsksNow(k));
+  x.notesGone = !existsSync(notes);
+  x.after = copySnapshot(notes, copyStatus).snap;
+  x.gitDirAfter = dotGitSnapshot(notes);
+  x.git = gitReadingOf(k.copy, notes, from, to, [p1]);
+  return jid;
+}
+/**
+ * CO (MOVED ON PURPOSE by Phase 383.1): ~/code/p1 opened in Tortie, the link, Into read at rest, then pressed and
+ * dismissed (Into still ~/p1); Join alone; the Code row cloning ~/p1; then the Code row's press, ~/code/p1 chosen,
+ * the row done there; ~/p1 read after; Start in ~/code/p1.
+ */
+async function coDrive(k, o, x, { notesOpen = false } = {}) {
   const home = k.copy.home;
   const code = join(home, COPY_DIRS.code);
+  const p1 = join(home, PROJECT_NAME);
   x.plant = { ...x.plant, opened: (await moveTo(k, code)).project === code };
   x.before = copySnapshot(code, copyStatus).snap;
   const from = Date.now();
@@ -6082,16 +6411,32 @@ async function coDrive(k, o, x) {
     }
   });
   if (jid !== null && x.setupReady === true) {
+    try {
+      x.cloned = { origin: git(p1, ['config', 'remote.origin.url']).trim() === SERVED_URL };
+    } catch {
+      x.cloned = { origin: false };
+    }
+    const p = await copyPress(k, 'code', shownCopy('code'));
+    x.codeMenu = { pressed: p.pressed && p.opened === 1, asked: p.asked ?? null, opened: p.opened ?? null, chosen: p.chosen ?? null, items: p.items ?? null, answered: p.answered ?? null };
+    const row = await waitFor(async () => {
+      const s = await kv(k, "sheet('setup')").catch(() => null);
+      const r = s?.rows.find((y) => y.id === 'code') ?? null;
+      return r !== null && r.state === 'done' && r.detail === shownCopy('code') ? r : null;
+    }, 30_000, 300);
+    x.chosenCode = row === null ? await drawnCodeRow(k, 5_000) : { drawn: true, state: row.state, detail: row.detail, sub: row.sub ?? null };
+    x.p1After = p1StateOf(home);
     x.held = copySnapshot(code, copyStatus).snap;
     const { started } = await copyStart(k, code);
     x.started = started;
     await sharedAfterStart(code);
     x.after = copySnapshot(code, copyStatus).snap;
   }
-  x.git = gitReadingOf(k.copy, code, from, Date.now(), [code, join(home, PROJECT_NAME)]);
+  // The candidates the presses may read: ~/code/p1, ~/p1 and, once CH opened it, ~/notes (an open copy of the
+  // share's remote, which every press since Phase 383 reads among the open projects).
+  x.git = gitReadingOf(k.copy, code, from, Date.now(), [code, p1, ...(notesOpen ? [join(home, COPY_DIRS.notes)] : [])]);
   return jid;
 }
-/** CD: ~/work/p1 (feature, two changes) opened, the Into press read and dismissed, Join alone, Start in it. */
+/** CD (MOVED ON PURPOSE by Phase 383.1): ~/work/p1 (feature, two changes) opened, its item PRESSED on Into and Into read, Join alone, Start in it. */
 async function cdDrive(k, o, x) {
   const home = k.copy.home;
   const work = join(home, COPY_DIRS.work);
@@ -6100,7 +6445,9 @@ async function cdDrive(k, o, x) {
   const from = Date.now();
   const jid = await copyJoin(k, o, x, {
     beforeJoin: async () => {
-      x.menu = await copyPress(k, 'into', null);
+      x.menu = await copyPress(k, 'into', shownCopy('work'));
+      const now = await joinSheetNow(k);
+      x.pressed = { into: now.into, title: now.title, sentence: now.sentence };
     }
   });
   if (jid !== null && x.setupReady === true) {
@@ -6137,7 +6484,7 @@ async function ckDrive(k, o, x) {
   for (const key of Object.keys(refusedAt)) x.refused[key].after = snapOf(key);
   return jid;
 }
-/** CW: ~/wt/p1, a worktree of ~/code/p1, opened; the Into press read and dismissed; Join alone; Start in it. */
+/** CW (MOVED ON PURPOSE by Phase 383.1): ~/wt/p1, a worktree of ~/code/p1, opened; its item PRESSED on Into and Into read; Join alone; Start in it. */
 async function cwDrive(k, o, x) {
   const home = k.copy.home;
   const wt = join(home, COPY_DIRS.wt);
@@ -6146,7 +6493,9 @@ async function cwDrive(k, o, x) {
   const from = Date.now();
   const jid = await copyJoin(k, o, x, {
     beforeJoin: async () => {
-      x.menu = await copyPress(k, 'into', null);
+      x.menu = await copyPress(k, 'into', shownCopy('wt'));
+      const now = await joinSheetNow(k);
+      x.pressed = { into: now.into, title: now.title, sentence: now.sentence };
     }
   });
   if (jid !== null && x.setupReady === true) {
@@ -6313,15 +6662,19 @@ async function copyArm(k, x, id, drive, { keep = false } = {}) {
   return jid;
 }
 
-/** CP: copyparent at the copy parent: ~/code/p1 a copy, opened; the link; Join alone; the Code row; ~/code/p1 and the git it saw. */
+/**
+ * CP (MOVED ON PURPOSE by Phase 383.1): copyparent at the copy parent, 383 as landed, and the hostile owner: ~/notes,
+ * a copy of the share's remote, opened; no ~/p1; the link; NO press but Join and Start; the copy asks counted over
+ * the join; the git in ~/notes from the link to the Code row done (before Start); Start in ~/notes; its marker.
+ */
 async function copyParentCopy(o) {
   const copy = ADOPT_COPIES.copyparent;
   const x = { asked: COPY_PARENT !== '' };
   if (!x.asked) return x;
-  const code = join(copy.home, COPY_DIRS.code);
+  const notes = join(copy.home, COPY_DIRS.notes);
   try {
     await ensureCopyTemplate();
-    x.plant = plantCopy(copy, 'code');
+    x.plant = plantCopy(copy, 'notes');
   } catch (err) {
     x.plant = { planted: false, why: String(err?.message ?? err).slice(0, 200) };
     return x;
@@ -6335,19 +6688,20 @@ async function copyParentCopy(o) {
         try {
           await kitOn(k.cdp);
           x.hooks = await copyHooksOn(k);
-          x.plant.opened = (await moveTo(k, code)).project === code;
-          x.before = copySnapshot(code, copyStatus).snap;
+          x.plant.opened = (await moveTo(k, notes)).project === notes;
+          x.before = copySnapshot(notes, copyStatus).snap;
+          const asks0 = await copyAsksNow(k);
           const from = Date.now();
           await copyJoin(k, o, x);
+          // The defect is the setup's own walk: its git in ~/notes is read up to the Code row done, before Start.
+          x.git = gitReadingOf(copy, notes, from, Date.now(), [notes, join(copy.home, PROJECT_NAME)]);
           if (x.setupReady === true) {
-            try {
-              x.cloned = { origin: git(join(copy.home, PROJECT_NAME), ['config', 'remote.origin.url']).trim() === SERVED_URL };
-            } catch {
-              x.cloned = { origin: false };
-            }
-            x.after = copySnapshot(code, copyStatus).snap;
+            const { started } = await copyStart(k, notes);
+            x.started = started;
+            await sharedAfterStart(notes);
+            x.after = copySnapshot(notes, copyStatus).snap;
           }
-          x.git = gitReadingOf(copy, code, from, Date.now(), [code, join(copy.home, PROJECT_NAME)]);
+          x.asks = copyAsksBetween(asks0, await copyAsksNow(k));
         } catch (err) {
           x.stopped = String(err?.message ?? err).slice(0, 300);
         } finally {
@@ -6371,7 +6725,7 @@ async function copyParentCopy(o) {
  */
 async function copyHeadCopy(o) {
   const copy = ADOPT_COPIES.copyhead;
-  const x = { stops: {}, CO: {}, CD: {}, CK: {}, CW: {}, CF: {}, CR: {}, CX: {} };
+  const x = { stops: {}, cleared: {}, CH: {}, CO: {}, CD: {}, CK: {}, CW: {}, CF: {}, CR: {}, CX: {} };
   const want = (id) => on(id);
   try {
     x.plants = await plantCopyHead(copy);
@@ -6379,7 +6733,7 @@ async function copyHeadCopy(o) {
     x.stops.plant = String(err?.message ?? err).slice(0, 300);
     return x;
   }
-  for (const id of ['CO', 'CD', 'CK', 'CW']) x[id].plant = id === 'CK' ? { planted: true, origin: true } : { ...x.plants[{ CO: 'code', CD: 'work', CW: 'wt' }[id]] };
+  for (const id of ['CH', 'CO', 'CD', 'CK', 'CW']) x[id].plant = id === 'CK' ? { planted: true, origin: true } : { ...x.plants[{ CH: 'notes', CO: 'code', CD: 'work', CW: 'wt' }[id]] };
   x.CX.control = x.plants.control;
   x.CX.canaries = x.plants.canaries;
   const twoLaunches = want('CR');
@@ -6402,7 +6756,18 @@ async function copyHeadCopy(o) {
           await kitOn(k.cdp);
           const hooks = await copyHooksOn(k);
           for (const id of COPY_HEAD_ARMS) x[id].hooks = hooks;
-          if (['CO', 'CD', 'CK', 'CW'].some(want)) await copyArm(k, x.CO, 'CO', () => coDrive(k, o, x.CO));
+          // PHASE 383.1 (§8): CH first, before any copy is opened but ~/notes; then its session ended and ~/p1
+          // removed (the join left by copyArm), so the next arm's HOME is 383's. CO clones ~/p1 by default now, and
+          // is cleared the same way.
+          if (want('CH')) {
+            const internal = {};
+            await copyArm(k, x.CH, 'CH', () => chDrive(k, o, x.CH, internal));
+            x.cleared.CH = await clearCloneOf(k, internal.sessionId).catch((err) => ({ why: String(err?.message ?? err).slice(0, 200) }));
+          }
+          if (['CO', 'CD', 'CK', 'CW'].some(want)) {
+            await copyArm(k, x.CO, 'CO', () => coDrive(k, o, x.CO, { notesOpen: x.CH.plant?.opened === true }));
+            x.cleared.CO = await clearCloneOf(k, null).catch((err) => ({ why: String(err?.message ?? err).slice(0, 200) }));
+          }
           if (want('CD')) await copyArm(k, x.CD, 'CD', () => cdDrive(k, o, x.CD));
           if (want('CK')) await copyArm(k, x.CK, 'CK', () => ckDrive(k, o, x.CK));
           if (want('CW')) await copyArm(k, x.CW, 'CW', () => cwDrive(k, o, x.CW));
@@ -7698,13 +8063,14 @@ try {
 
     // ==================================================================
     // PHASE 383 (build/p383/SPEC.md §8): THE COPY COPIES, after rejoinparent, one launch at a time while he runs:
-    // copyparent at the copy parent (CP), then copyhead at HEAD (CO to CX, a relaunch for CR). Then the phone's
+    // copyparent at the copy parent (CP; since Phase 383.1 383 as landed and the hostile owner), then copyhead at
+    // HEAD (CH, Phase 383.1's attack, first; CO to CX, a relaunch for CR). Then the phone's
     // point after them. CM is stated and not driven: the run has no second machine, and the main builder's CC3
     // vitest row is its proof.
     // ==================================================================
     if (on('CP')) {
       const xc = await copyParentCopy(o);
-      report.printed.copyparent = { stopped: xc.stopped ?? null, git: xc.git === undefined ? null : { total: xc.git.total, inCopy: xc.git.inCopy } };
+      report.printed.copyparent = { stopped: xc.stopped ?? null, git: xc.git === undefined ? null : { total: xc.git.total, inCopy: xc.git.inCopy }, code: xc.code ?? null, asks: xc.asks ?? null };
       await armSafely('CP', async () => {
         arm('CP', xc);
       });
@@ -7716,6 +8082,10 @@ try {
       // git each arm saw in its copy by kind.
       report.printed.copyhead = {
         stops: xh.stops,
+        // PHASE 383.1: how each arm's ~/p1 was put back (CH's session ended, ~/p1 removed), and which way CO's ~/p1
+        // went once its press chose ~/code/p1 (Tortie's finished clone left, or cancelled).
+        cleared: xh.cleared ?? null,
+        coP1After: xh.CO?.p1After ?? null,
         control: xh.plants?.control ?? null,
         hostileAfterStart: Array.isArray(xh.CX?.hostile?.all) ? xh.CX.hostile.all.filter((c) => c.ours === false).map((c) => c.name) : null,
         git: Object.fromEntries(COPY_HEAD_ARMS.filter((id) => xh[id]?.git !== undefined).map((id) => [id, { total: xh[id].git.total, inCopy: xh[id].git.inCopy, strangers: xh[id].git.strangers }]))

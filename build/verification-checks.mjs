@@ -2120,12 +2120,16 @@ export const CHECKS = [
   // required when RU is asked) and then at HEAD over the same profile (RU).
   // Since Phase 383 (build/p383/SPEC.md §8) two more joiners after rejoinparent,
   // each with a logging git first on its PATH: copyparent at a fifth parent
-  // (P383_PARENT_CHECKOUT, a built 220d6ef3, required when CP is asked) and
-  // copyhead at HEAD (CO to CX: a copy of the code the second person already
+  // and copyhead at HEAD (CO to CX: a copy of the code the second person already
   // has, the native menu and the folder panel answered through main's inspector).
+  // Since Phase 383.1 (build/p3831/SPEC.md D11, §8) copyparent runs at that
+  // phase's own parent (P3831_PARENT_CHECKOUT, a built 190b90d2, required when
+  // CP is asked; a run that sets the retired P383_PARENT_CHECKOUT is refused),
+  // CP is the hostile owner's open ~/notes adopted with no press, and copyhead's
+  // first arm, CH, is the same attack at HEAD.
   electron(
     'probe:p379',
-    `${NEEDS.electron}; a built parent checkout (P379_PARENT_CHECKOUT), when SP or SE is asked a built start parent (P379_START_PARENT_CHECKOUT), when IP or OQ is asked a built open parent (P379_OPEN_PARENT_CHECKOUT), when RU is asked a built rejoin parent (P379_REJOIN_PARENT_CHECKOUT), and when CP is asked a built copy parent (P383_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
+    `${NEEDS.electron}; a built parent checkout (P379_PARENT_CHECKOUT), when SP or SE is asked a built start parent (P379_START_PARENT_CHECKOUT), when IP or OQ is asked a built open parent (P379_OPEN_PARENT_CHECKOUT), when RU is asked a built rejoin parent (P379_REJOIN_PARENT_CHECKOUT), and when CP is asked a built copy parent (P3831_PARENT_CHECKOUT); an arm whose input is absent reads UNREADABLE`
   ),
   // PHASE 378.2 (build/p3782/SPEC.md §8): Settings groups Machines and Shared
   // Projects under Remote Access, and Share Project… and Settings, Shared

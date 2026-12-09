@@ -22,7 +22,9 @@
  *
  * WHAT IT ANSWERS. Main's copies, read or answered, go to the sheet that
  * mounts it (`onCopies`), which draws its row and main's sentence from them;
- * a press that read nothing draws nothing. One press at a time: a second
+ * a press that read nothing draws nothing. Since Phase 383.1
+ * (build/p3831/SPEC.md D6) a dismissed menu, which chose nothing, leaves the
+ * join sheet's Into on the arrival's words. One press at a time: a second
  * click while one runs is that one.
  *
  * IT IMPORTS NO STORE. The Settings window draws the setup sheet too and must

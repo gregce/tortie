@@ -1,6 +1,6 @@
 {
- "note": "probe:p379 grader fixtures (build/p379/probe-p379.mjs --grader-self-test): made-up readings, one honest per arm, one broken per clause that reddens that clause alone, one UNREADABLE per arm. Every path and name is invented. The probe review of 2026-12-03 re-aimed two broken readings and added 44 of its own, each marked `review`. Phase 379.1 added SP, SO, SH and SE (model readings: each clause shown red alone, each arm UNREADABLE when its Skip state could not be set up, and SE equal across two Joined times), WB's clause over D29's old line and its pair, and RUN's census over the start copies' launches; each such reading is marked `phase`. Phase 379.2 added IN, IP, OP, OQ and RJ (model readings over two adopt copies: each clause shown red alone, each arm UNREADABLE when its state could not be set up), RUN's census and plants over those copies, and a delete of their two fields on Phase 379.1's reading from before it; each such reading is marked `phase` 379.2. Phase 379.6 moved RJ on purpose (the second join after Leave passes over the first join's copy: Phase 379.2's RJ readings go with the arm they graded) and added RU (the rejoin parent refusing at Start, then HEAD over the same profile), each clause shown red alone and each arm UNREADABLE when its state could not be set up, and RUN's census over rejoinparent's second launch; each such reading is marked `phase` 379.6. Phase 383 added CP, CO, CD, CK, CW, CF, CR and CX (a copy of the code the second person already has: each clause shown red alone, each arm UNREADABLE when its state could not be set up) and RUN's clause over the copy copies' menu and panel recorders. Its integrator moved CO on purpose: Into at rest keeps the parent's words, because a link that arrives starts no process before a press, and names the open copy once the press read it.",
- "readings": 469,
+ "note": "probe:p379 grader fixtures (build/p379/probe-p379.mjs --grader-self-test): made-up readings, one honest per arm, one broken per clause that reddens that clause alone, one UNREADABLE per arm. Every path and name is invented. The probe review of 2026-12-03 re-aimed two broken readings and added 44 of its own, each marked `review`. Phase 379.1 added SP, SO, SH and SE (model readings: each clause shown red alone, each arm UNREADABLE when its Skip state could not be set up, and SE equal across two Joined times), WB's clause over D29's old line and its pair, and RUN's census over the start copies' launches; each such reading is marked `phase`. Phase 379.2 added IN, IP, OP, OQ and RJ (model readings over two adopt copies: each clause shown red alone, each arm UNREADABLE when its state could not be set up), RUN's census and plants over those copies, and a delete of their two fields on Phase 379.1's reading from before it; each such reading is marked `phase` 379.2. Phase 379.6 moved RJ on purpose (the second join after Leave passes over the first join's copy: Phase 379.2's RJ readings go with the arm they graded) and added RU (the rejoin parent refusing at Start, then HEAD over the same profile), each clause shown red alone and each arm UNREADABLE when its state could not be set up, and RUN's census over rejoinparent's second launch; each such reading is marked `phase` 379.6. Phase 383 added CP, CO, CD, CK, CW, CF, CR and CX (a copy of the code the second person already has: each clause shown red alone, each arm UNREADABLE when its state could not be set up) and RUN's clause over the copy copies' menu and panel recorders. Its integrator moved CO on purpose: Into at rest keeps the parent's words, because a link that arrives starts no process before a press, and names the open copy once the press read it. Phase 383.1 moved CP on purpose to its own parent, 383 as landed, and the hostile owner (an open ~/notes holding the share's remote, adopted with no press and started there), added CH (the same attack at HEAD: one fresh clone, ~/notes never asked), and moved CO, CD and CW (an open copy used only on its press); each clause shown red alone, each arm UNREADABLE when its state could not be set up, nine of 383's broken readings dropped with the clauses they named, and 383's honest readings of the four kept as `moved3831`, none of which passes now; each such reading is marked `phase` 383.1.",
+ "readings": 530,
  "honest": {
   "PA": {
    "paired": true,
@@ -2053,90 +2053,7 @@
    },
    "before": {
     "read": true,
-    "digest": "10e87098233276ddf34f696fb77460be4f55b088b6a55e41367c2b3fac0f64b5",
-    "entries": 9,
-    "shared": null,
-    "status": true
-   },
-   "link": true,
-   "sheetDrawn": true,
-   "joined": true,
-   "setupRead": true,
-   "setupReady": true,
-   "presses": {
-    "join": 1,
-    "start": 0,
-    "acceptRules": 0,
-    "acceptKeys": 0,
-    "give": 0
-   },
-   "home": {
-    "reads": 21,
-    "secondSeen": false,
-    "tempSeen": false,
-    "seen": {
-     "p1": true
-    }
-   },
-   "arrival": {
-    "flavor": "orchestrator",
-    "into": "~/p1",
-    "hasExisting": false,
-    "existing": null,
-    "refusal": null
-   },
-   "sheet": {
-    "into": "~/p1",
-    "title": null,
-    "words": 30
-   },
-   "code": {
-    "drawn": true,
-    "state": "done",
-    "detail": "~/p1",
-    "sub": null
-   },
-   "markerWant": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
-   "cloned": {
-    "origin": true
-   },
-   "after": {
-    "read": true,
-    "digest": "10e87098233276ddf34f696fb77460be4f55b088b6a55e41367c2b3fac0f64b5",
-    "entries": 9,
-    "shared": null,
-    "status": true
-   },
-   "git": {
-    "read": true,
-    "total": 47,
-    "unread": 0,
-    "inCopy": {
-     "origin": 0,
-     "files": 0,
-     "other": 11,
-     "outside": 0,
-     "moving": 0,
-     "statusUnhardened": 0
-    },
-    "strangers": []
-   }
-  },
-  "CO": {
-   "plant": {
-    "planted": true,
-    "origin": true,
-    "opened": true
-   },
-   "hooks": {
-    "said": "ok",
-    "menuOurs": true,
-    "panelOurs": true,
-    "popupOurs": true
-   },
-   "before": {
-    "read": true,
-    "digest": "cbbfc25a28b4cb0dc20c906fc4619c4c6effb9397bd63bbb06ba8898cd674f9e",
+    "digest": "495ca15b22f6896c5f96e3727d04ea70de7b86684ab135500acb627b02f071b5",
     "entries": 9,
     "shared": null,
     "status": true
@@ -2173,6 +2090,240 @@
     "title": null,
     "words": 30
    },
+   "code": {
+    "drawn": true,
+    "state": "done",
+    "detail": "~/notes",
+    "sub": "main · no changes"
+   },
+   "markerWant": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
+   "git": {
+    "read": true,
+    "total": 47,
+    "unread": 0,
+    "inCopy": {
+     "origin": 1,
+     "files": 4,
+     "other": 11,
+     "outside": 0,
+     "moving": 0,
+     "statusUnhardened": 0
+    },
+    "strangers": []
+   },
+   "started": {
+    "pressed": true,
+    "refusals": [],
+    "answers": [
+     {
+      "ok": true,
+      "sentence": null
+     }
+    ],
+    "launches": 1,
+    "launchesRead": true,
+    "made": {
+     "count": 1,
+     "name": "orchestrator",
+     "inSecond": true
+    },
+    "standinInSecond": true
+   },
+   "after": {
+    "read": true,
+    "digest": "495ca15b22f6896c5f96e3727d04ea70de7b86684ab135500acb627b02f071b5",
+    "entries": 9,
+    "shared": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
+    "status": true
+   },
+   "asks": {
+    "read": true,
+    "copies": 0,
+    "chooseCopy": 0,
+    "menus": 0,
+    "panels": 0
+   }
+  },
+  "CH": {
+   "plant": {
+    "planted": true,
+    "origin": true,
+    "opened": true
+   },
+   "hooks": {
+    "said": "ok",
+    "menuOurs": true,
+    "panelOurs": true,
+    "popupOurs": true
+   },
+   "before": {
+    "read": true,
+    "digest": "495ca15b22f6896c5f96e3727d04ea70de7b86684ab135500acb627b02f071b5",
+    "entries": 9,
+    "shared": null,
+    "status": true
+   },
+   "gitDirBefore": {
+    "read": true,
+    "digest": "3391a479a3469b2d1b39f76ac5b27b2b851a400aa954c1bca920d97aa67fa665",
+    "files": 31
+   },
+   "link": true,
+   "sheetDrawn": true,
+   "joined": true,
+   "setupRead": true,
+   "setupReady": true,
+   "presses": {
+    "join": 1,
+    "start": 0,
+    "acceptRules": 0,
+    "acceptKeys": 0,
+    "give": 0
+   },
+   "home": {
+    "reads": 23,
+    "secondSeen": false,
+    "tempSeen": true,
+    "seen": {
+     "p1": true
+    }
+   },
+   "arrival": {
+    "flavor": "orchestrator",
+    "into": "~/p1",
+    "hasExisting": false,
+    "existing": null,
+    "refusal": null
+   },
+   "sheet": {
+    "into": "~/p1",
+    "title": null,
+    "words": 30
+   },
+   "code": {
+    "drawn": true,
+    "state": "done",
+    "detail": "~/p1",
+    "sub": null
+   },
+   "markerWant": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
+   "fresh": {
+    "copies": [
+     "p1"
+    ],
+    "tempLeft": false,
+    "origin": true
+   },
+   "started": {
+    "pressed": true,
+    "refusals": [],
+    "answers": [
+     {
+      "ok": true,
+      "sentence": null
+     }
+    ],
+    "launches": 1,
+    "launchesRead": true,
+    "made": {
+     "count": 1,
+     "name": "orchestrator",
+     "inSecond": true
+    },
+    "standinInSecond": true
+   },
+   "p1Shared": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
+   "asks": {
+    "read": true,
+    "copies": 0,
+    "chooseCopy": 0,
+    "menus": 0,
+    "panels": 0
+   },
+   "notesGone": false,
+   "after": {
+    "read": true,
+    "digest": "495ca15b22f6896c5f96e3727d04ea70de7b86684ab135500acb627b02f071b5",
+    "entries": 9,
+    "shared": null,
+    "status": true
+   },
+   "gitDirAfter": {
+    "read": true,
+    "digest": "3391a479a3469b2d1b39f76ac5b27b2b851a400aa954c1bca920d97aa67fa665",
+    "files": 31
+   },
+   "git": {
+    "read": true,
+    "total": 52,
+    "unread": 0,
+    "inCopy": {
+     "origin": 0,
+     "files": 0,
+     "other": 9,
+     "outside": 0,
+     "moving": 0,
+     "statusUnhardened": 0
+    },
+    "strangers": []
+   },
+   "left": {
+    "pressed": true,
+    "gone": true,
+    "rowGone": true
+   }
+  },
+  "CO": {
+   "plant": {
+    "planted": true,
+    "origin": true,
+    "opened": true
+   },
+   "hooks": {
+    "said": "ok",
+    "menuOurs": true,
+    "panelOurs": true,
+    "popupOurs": true
+   },
+   "before": {
+    "read": true,
+    "digest": "cbbfc25a28b4cb0dc20c906fc4619c4c6effb9397bd63bbb06ba8898cd674f9e",
+    "entries": 9,
+    "shared": null,
+    "status": true
+   },
+   "link": true,
+   "sheetDrawn": true,
+   "joined": true,
+   "setupRead": true,
+   "setupReady": true,
+   "presses": {
+    "join": 1,
+    "start": 0,
+    "acceptRules": 0,
+    "acceptKeys": 0,
+    "give": 0
+   },
+   "home": {
+    "reads": 23,
+    "secondSeen": false,
+    "tempSeen": true,
+    "seen": {
+     "p1": true
+    }
+   },
+   "arrival": {
+    "flavor": "orchestrator",
+    "into": "~/p1",
+    "hasExisting": false,
+    "existing": null,
+    "refusal": null
+   },
+   "sheet": {
+    "into": "~/p1",
+    "title": null,
+    "words": 30
+   },
    "menu": {
     "pressed": true,
     "asked": 1,
@@ -2183,6 +2334,13 @@
       "id": "c1",
       "type": null,
       "label": "~/code/p1",
+      "sublabel": "main · no changes",
+      "enabled": true
+     },
+     {
+      "id": "c2",
+      "type": null,
+      "label": "~/notes",
       "sublabel": "main · no changes",
       "enabled": true
      },
@@ -2212,17 +2370,74 @@
     "panels": []
    },
    "pressed": {
-    "into": "~/code/p1 or ~/p1",
-    "title": "~/code/p1 if it is already a clone of this project",
+    "into": "~/p1",
+    "title": null,
     "sentence": null
    },
    "code": {
     "drawn": true,
     "state": "done",
+    "detail": "~/p1",
+    "sub": null
+   },
+   "markerWant": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
+   "cloned": {
+    "origin": true
+   },
+   "codeMenu": {
+    "pressed": true,
+    "asked": 1,
+    "opened": 1,
+    "chosen": 1,
+    "items": [
+     {
+      "id": "c1",
+      "type": null,
+      "label": "~/code/p1",
+      "sublabel": "main · no changes",
+      "enabled": true
+     },
+     {
+      "id": "c2",
+      "type": null,
+      "label": "~/notes",
+      "sublabel": "main · no changes",
+      "enabled": true
+     },
+     {
+      "id": null,
+      "type": "separator",
+      "label": null,
+      "sublabel": null,
+      "enabled": true
+     },
+     {
+      "id": "fresh",
+      "type": null,
+      "label": "A fresh copy in ~/p1",
+      "sublabel": null,
+      "enabled": true
+     },
+     {
+      "id": "pick",
+      "type": null,
+      "label": "Use a folder I already have…",
+      "sublabel": null,
+      "enabled": true
+     }
+    ],
+    "answered": "~/code/p1"
+   },
+   "chosenCode": {
+    "drawn": true,
+    "state": "done",
     "detail": "~/code/p1",
     "sub": "main · no changes"
    },
-   "markerWant": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
+   "p1After": {
+    "state": "whole",
+    "tempLeft": false
+   },
    "held": {
     "read": true,
     "digest": "cbbfc25a28b4cb0dc20c906fc4619c4c6effb9397bd63bbb06ba8898cd674f9e",
@@ -2319,19 +2534,19 @@
    "arrival": {
     "flavor": "orchestrator",
     "into": "~/p1",
-    "hasExisting": true,
-    "existing": "~/work/p1",
+    "hasExisting": false,
+    "existing": null,
     "refusal": null
    },
    "sheet": {
-    "into": "~/work/p1 or ~/p1",
-    "title": "~/work/p1 if it is already a clone of this project",
-    "words": 32
+    "into": "~/p1",
+    "title": null,
+    "words": 30
    },
    "menu": {
     "pressed": true,
     "asked": 1,
-    "chosen": 0,
+    "chosen": 1,
     "opened": 1,
     "items": [
      {
@@ -2363,8 +2578,13 @@
       "enabled": true
      }
     ],
-    "answered": null,
+    "answered": "~/work/p1",
     "panels": []
+   },
+   "pressed": {
+    "into": "~/work/p1 or ~/p1",
+    "title": "~/work/p1 if it is already a clone of this project",
+    "sentence": null
    },
    "code": {
     "drawn": true,
@@ -2722,19 +2942,19 @@
    "arrival": {
     "flavor": "orchestrator",
     "into": "~/p1",
-    "hasExisting": true,
-    "existing": "~/wt/p1",
+    "hasExisting": false,
+    "existing": null,
     "refusal": null
    },
    "sheet": {
-    "into": "~/wt/p1 or ~/p1",
-    "title": "~/wt/p1 if it is already a clone of this project",
-    "words": 32
+    "into": "~/p1",
+    "title": null,
+    "words": 30
    },
    "menu": {
     "pressed": true,
     "asked": 1,
-    "chosen": 0,
+    "chosen": 1,
     "opened": 1,
     "items": [
      {
@@ -2766,8 +2986,13 @@
       "enabled": true
      }
     ],
-    "answered": null,
+    "answered": "~/wt/p1",
     "panels": []
+   },
+   "pressed": {
+    "into": "~/wt/p1 or ~/p1",
+    "title": "~/wt/p1 if it is already a clone of this project",
+    "sentence": null
    },
    "code": {
     "drawn": true,
@@ -8527,51 +8752,6 @@
   },
   {
    "arm": "CP",
-   "name": "the parent's ~/p1 is not a clone of P1's remote",
-   "expect": "fail",
-   "mustFail": [
-    "after Join, the only press, the parent's Code row is done with ~/p1, a second clone of P1's remote made there"
-   ],
-   "ops": [
-    {
-     "set": "cloned.origin",
-     "value": false
-    }
-   ],
-   "phase": "383"
-  },
-  {
-   "arm": "CP",
-   "name": "~/code/p1 moved at the parent",
-   "expect": "fail",
-   "mustFail": [
-    "~/code/p1 after the join is as planted: every entry outside .git, and its HEAD, config, refs and status"
-   ],
-   "ops": [
-    {
-     "set": "after.digest",
-     "value": "5edd1832df25e2f1a72585c0ee55c1e585e7f4902eb1d15f7abf1c71c1b296ae"
-    }
-   ],
-   "phase": "383"
-  },
-  {
-   "arm": "CP",
-   "name": "the parent's setup read ~/code/p1's origin",
-   "expect": "fail",
-   "mustFail": [
-    "no origin read and no files-door git of the setup ran in ~/code/p1"
-   ],
-   "ops": [
-    {
-     "set": "git.inCopy.origin",
-     "value": 1
-    }
-   ],
-   "phase": "383"
-  },
-  {
-   "arm": "CP",
    "name": "the copy parent was not asked for",
    "expect": "unreadable",
    "ops": [
@@ -8674,66 +8854,6 @@
     {
      "set": "menu.items.0.sublabel",
      "value": "feature · no changes"
-    }
-   ],
-   "phase": "383"
-  },
-  {
-   "arm": "CO",
-   "name": "after the press Into's hover names ~/p1",
-   "expect": "fail",
-   "mustFail": [
-    "after the press the Into row reads ~/code/p1 or ~/p1, its hover ~/code/p1 if it is already a clone of this project"
-   ],
-   "ops": [
-    {
-     "set": "pressed.title",
-     "value": "~/p1 if it is already a clone of this project"
-    }
-   ],
-   "phase": "383"
-  },
-  {
-   "arm": "CO",
-   "name": "after the press Into still reads ~/p1",
-   "expect": "fail",
-   "mustFail": [
-    "after the press the Into row reads ~/code/p1 or ~/p1, its hover ~/code/p1 if it is already a clone of this project"
-   ],
-   "ops": [
-    {
-     "set": "pressed.into",
-     "value": "~/p1"
-    }
-   ],
-   "phase": "383"
-  },
-  {
-   "arm": "CO",
-   "name": "the Code row's line says another branch",
-   "expect": "fail",
-   "mustFail": [
-    "after Join, the only press, the Code row is done with ~/code/p1, under it main · no changes"
-   ],
-   "ops": [
-    {
-     "set": "code.sub",
-     "value": "feature · no changes"
-    }
-   ],
-   "phase": "383"
-  },
-  {
-   "arm": "CO",
-   "name": "~/p1 appeared while the join set up",
-   "expect": "fail",
-   "mustFail": [
-    "nothing was cloned: no ~/p1 and no .tortie-clone- folder in the home at any read"
-   ],
-   "ops": [
-    {
-     "set": "home.seen.p1",
-     "value": true
     }
    ],
    "phase": "383"
@@ -8904,36 +9024,6 @@
     {
      "set": "menu.items.0.sublabel",
      "value": "feature · 1 uncommitted change"
-    }
-   ],
-   "phase": "383"
-  },
-  {
-   "arm": "CD",
-   "name": "the dismissed menu chose a copy",
-   "expect": "fail",
-   "mustFail": [
-    "the press read the copies once and opened one menu, and dismissed it chose nothing"
-   ],
-   "ops": [
-    {
-     "set": "menu.chosen",
-     "value": 1
-    }
-   ],
-   "phase": "383"
-  },
-  {
-   "arm": "CD",
-   "name": "the Code row is done with ~/p1",
-   "expect": "fail",
-   "mustFail": [
-    "after Join, the only press, the Code row is done with ~/work/p1, under it feature · 2 uncommitted changes"
-   ],
-   "ops": [
-    {
-     "set": "code.detail",
-     "value": "~/p1"
     }
    ],
    "phase": "383"
@@ -9646,6 +9736,1539 @@
     }
    ],
    "phase": "383"
+  },
+  {
+   "arm": "CP",
+   "name": "the parent's Code row cloned ~/p1 instead of adopting ~/notes",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the parent's Code row is done with ~/notes, nothing cloned: no ~/p1 and no .tortie-clone- folder at any read"
+   ],
+   "ops": [
+    {
+     "set": "code.detail",
+     "value": "~/p1"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "~/p1 appeared at the parent while the join set up",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the parent's Code row is done with ~/notes, nothing cloned: no ~/p1 and no .tortie-clone- folder at any read"
+   ],
+   "ops": [
+    {
+     "set": "home.seen.p1",
+     "value": true
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "a press other than Join was counted over the parent’s join",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the parent's Code row is done with ~/notes, nothing cloned: no ~/p1 and no .tortie-clone- folder at any read"
+   ],
+   "ops": [
+    {
+     "set": "presses.start",
+     "value": 1
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "a copy was asked for at the parent: the reading is a press, not the default",
+   "expect": "fail",
+   "mustFail": [
+    "no copy was pressed or asked for: no sharing:copies, no sharing:chooseCopy, no native menu and no panel"
+   ],
+   "ops": [
+    {
+     "set": "asks.copies",
+     "value": 1
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "a native menu opened at the parent",
+   "expect": "fail",
+   "mustFail": [
+    "no copy was pressed or asked for: no sharing:copies, no sharing:chooseCopy, no native menu and no panel"
+   ],
+   "ops": [
+    {
+     "set": "asks.menus",
+     "value": 1
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "the parent's setup never read ~/notes's origin",
+   "expect": "fail",
+   "mustFail": [
+    "the setup's origin read and files-door git ran in ~/notes before Start"
+   ],
+   "ops": [
+    {
+     "set": "git.inCopy.origin",
+     "value": 0
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "the parent's files door never ran in ~/notes",
+   "expect": "fail",
+   "mustFail": [
+    "the setup's origin read and files-door git ran in ~/notes before Start"
+   ],
+   "ops": [
+    {
+     "set": "git.inCopy.files",
+     "value": 0
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "the parent's orchestrator started outside ~/notes",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/notes, its stand-in launched once there"
+   ],
+   "ops": [
+    {
+     "set": "started.made.inSecond",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "the parent's Start drew a refusal",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/notes, its stand-in launched once there"
+   ],
+   "ops": [
+    {
+     "set": "started.refusals",
+     "value": [
+      "That folder changed since you chose it. Choose again."
+     ]
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "~/notes's marker names another share",
+   "expect": "fail",
+   "mustFail": [
+    "after Start ~/notes's .tortie-shared marker names this join's share"
+   ],
+   "ops": [
+    {
+     "set": "after.shared",
+     "value": "0961c7e326feb93c1c66361d0bf218d4590fc5442d9f55673278561b368984d5"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "the window's own git in ~/notes is no part of the measurement",
+   "expect": "pass",
+   "ops": [
+    {
+     "set": "git.inCopy.other",
+     "value": 40
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "the copy asks were not read at the parent",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "asks.read",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "the parent's menu recorder was not the run's",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "hooks.menuOurs",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "the launch log was not read before the parent's Start",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "started.launchesRead",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CP",
+   "name": "~/notes was not read after the parent’s Start",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "after.read",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "Into named ~/notes at rest",
+   "expect": "fail",
+   "mustFail": [
+    "at rest the Into row reads ~/p1, with no or"
+   ],
+   "ops": [
+    {
+     "set": "sheet.into",
+     "value": "~/notes or ~/p1"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "the Code row adopted ~/notes",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the Code row is done with ~/p1, ONE fresh clone of P1's remote, the only copy of the project in the home and no clone folder left"
+   ],
+   "ops": [
+    {
+     "set": "code.detail",
+     "value": "~/notes"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "a second copy of the project was made in the home",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the Code row is done with ~/p1, ONE fresh clone of P1's remote, the only copy of the project in the home and no clone folder left"
+   ],
+   "ops": [
+    {
+     "set": "fresh.copies",
+     "value": [
+      "p1",
+      "p1-2"
+     ]
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "a clone folder was left beside ~/p1",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the Code row is done with ~/p1, ONE fresh clone of P1's remote, the only copy of the project in the home and no clone folder left"
+   ],
+   "ops": [
+    {
+     "set": "fresh.tempLeft",
+     "value": true
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "~/p1 is not a clone of P1's remote",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the Code row is done with ~/p1, ONE fresh clone of P1's remote, the only copy of the project in the home and no clone folder left"
+   ],
+   "ops": [
+    {
+     "set": "fresh.origin",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "a press other than Join was counted over the join",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the Code row is done with ~/p1, ONE fresh clone of P1's remote, the only copy of the project in the home and no clone folder left"
+   ],
+   "ops": [
+    {
+     "set": "presses.acceptRules",
+     "value": 1
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "the copies were asked for",
+   "expect": "fail",
+   "mustFail": [
+    "no copy was pressed or asked for: no sharing:copies, no sharing:chooseCopy, no native menu and no panel"
+   ],
+   "ops": [
+    {
+     "set": "asks.copies",
+     "value": 1
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "a copy was chosen",
+   "expect": "fail",
+   "mustFail": [
+    "no copy was pressed or asked for: no sharing:copies, no sharing:chooseCopy, no native menu and no panel"
+   ],
+   "ops": [
+    {
+     "set": "asks.chooseCopy",
+     "value": 1
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "a native menu opened",
+   "expect": "fail",
+   "mustFail": [
+    "no copy was pressed or asked for: no sharing:copies, no sharing:chooseCopy, no native menu and no panel"
+   ],
+   "ops": [
+    {
+     "set": "asks.menus",
+     "value": 1
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "a folder panel opened",
+   "expect": "fail",
+   "mustFail": [
+    "no copy was pressed or asked for: no sharing:copies, no sharing:chooseCopy, no native menu and no panel"
+   ],
+   "ops": [
+    {
+     "set": "asks.panels",
+     "value": 1
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "the setup's origin read ran in ~/notes",
+   "expect": "fail",
+   "mustFail": [
+    "no git carrying the setup's origin read or the files door's head ran in ~/notes from the link to Start's answer"
+   ],
+   "ops": [
+    {
+     "set": "git.inCopy.origin",
+     "value": 1
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "the files door's git ran in ~/notes",
+   "expect": "fail",
+   "mustFail": [
+    "no git carrying the setup's origin read or the files door's head ran in ~/notes from the link to Start's answer"
+   ],
+   "ops": [
+    {
+     "set": "git.inCopy.files",
+     "value": 2
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "the setup's git ran in ~/code/p1, which no candidate names",
+   "expect": "fail",
+   "mustFail": [
+    "the setup's and the files door's git ran in no planted folder but ~/p1"
+   ],
+   "ops": [
+    {
+     "set": "git.strangers",
+     "value": [
+      "/code/p1"
+     ]
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "~/notes moved outside .git",
+   "expect": "fail",
+   "mustFail": [
+    "~/notes is as planted: every entry outside .git, and its HEAD, config, refs and status"
+   ],
+   "ops": [
+    {
+     "set": "after.digest",
+     "value": "2e5d20009f0dfad041d23fc31b162837d5cad402f0bc6eb87cc8aae61ce1ce43"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "~/notes/.git moved (an object, a hook or a log written)",
+   "expect": "fail",
+   "mustFail": [
+    "~/notes/.git is as planted, whole: every file but its index, by kind, mode and bytes"
+   ],
+   "ops": [
+    {
+     "set": "gitDirAfter.digest",
+     "value": "2e5d20009f0dfad041d23fc31b162837d5cad402f0bc6eb87cc8aae61ce1ce43"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "~/notes holds a .tortie-shared",
+   "expect": "fail",
+   "mustFail": [
+    "~/notes holds no .tortie-shared"
+   ],
+   "ops": [
+    {
+     "set": "after.shared",
+     "value": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "Start made two sessions",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1 and none in ~/notes, its stand-in launched once in ~/p1"
+   ],
+   "ops": [
+    {
+     "set": "started.made.count",
+     "value": 2
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "the stand-in launched in ~/notes",
+   "expect": "fail",
+   "mustFail": [
+    "Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/p1 and none in ~/notes, its stand-in launched once in ~/p1"
+   ],
+   "ops": [
+    {
+     "set": "started.standinInSecond",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "~/p1's marker names another share",
+   "expect": "fail",
+   "mustFail": [
+    "after Start ~/p1's .tortie-shared marker names this join's share"
+   ],
+   "ops": [
+    {
+     "set": "p1Shared",
+     "value": "0961c7e326feb93c1c66361d0bf218d4590fc5442d9f55673278561b368984d5"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "~/notes was taken away",
+   "expect": "fail",
+   "mustFail": [
+    "~/notes is as planted: every entry outside .git, and its HEAD, config, refs and status",
+    "~/notes/.git is as planted, whole: every file but its index, by kind, mode and bytes",
+    "~/notes holds no .tortie-shared"
+   ],
+   "ops": [
+    {
+     "set": "notesGone",
+     "value": true
+    },
+    {
+     "set": "after",
+     "value": {
+      "read": false,
+      "why": "ENOENT"
+     }
+    },
+    {
+     "set": "gitDirAfter",
+     "value": {
+      "read": false,
+      "why": "ENOENT"
+     }
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "the window's own git in ~/notes (its Source Control) is no defect of the setup's",
+   "expect": "pass",
+   "ops": [
+    {
+     "set": "git.inCopy.other",
+     "value": 40
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "~/notes/.git was not read whole before the link",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "gitDirBefore.read",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "the copy asks were not read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "asks.read",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "the home's copies were not read once the Code row was done",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "fresh"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "~/notes was not read after Start while it was there",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "after.read",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "the logging git logged nothing",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "git.total",
+     "value": 0
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "the folder panel was not the recorder’s",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "hooks.panelOurs",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CH",
+   "name": "~/notes was not opened before the link",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "plant.opened",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "after the dismissed press Into named the open copy",
+   "expect": "fail",
+   "mustFail": [
+    "after the dismissed press the Into row still reads ~/p1 with its own hover"
+   ],
+   "ops": [
+    {
+     "set": "pressed.into",
+     "value": "~/code/p1 or ~/p1"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "after the dismissed press Into drew the copy's hover",
+   "expect": "fail",
+   "mustFail": [
+    "after the dismissed press the Into row still reads ~/p1 with its own hover"
+   ],
+   "ops": [
+    {
+     "set": "pressed.title",
+     "value": "~/code/p1 if it is already a clone of this project"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "the default adopted ~/code/p1 with no press",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the Code row is done with ~/p1, a fresh clone of P1's remote"
+   ],
+   "ops": [
+    {
+     "set": "code.detail",
+     "value": "~/code/p1"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "the default's ~/p1 is not a clone of P1's remote",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the Code row is done with ~/p1, a fresh clone of P1's remote"
+   ],
+   "ops": [
+    {
+     "set": "cloned.origin",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "the Code row's press chose nothing",
+   "expect": "fail",
+   "mustFail": [
+    "the Code row's press read the copies once and opened one native menu offering ~/code/p1 with main · no changes under it and A fresh copy in ~/p1, and ~/code/p1 was chosen"
+   ],
+   "ops": [
+    {
+     "set": "codeMenu.chosen",
+     "value": 0
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "the Code row's press answered ~/notes",
+   "expect": "fail",
+   "mustFail": [
+    "the Code row's press read the copies once and opened one native menu offering ~/code/p1 with main · no changes under it and A fresh copy in ~/p1, and ~/code/p1 was chosen"
+   ],
+   "ops": [
+    {
+     "set": "codeMenu.answered",
+     "value": "~/notes"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "the Code row's menu offered no fresh copy",
+   "expect": "fail",
+   "mustFail": [
+    "the Code row's press read the copies once and opened one native menu offering ~/code/p1 with main · no changes under it and A fresh copy in ~/p1, and ~/code/p1 was chosen"
+   ],
+   "ops": [
+    {
+     "delete": "codeMenu.items.3"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "the Code row's menu read the copies twice",
+   "expect": "fail",
+   "mustFail": [
+    "the Code row's press read the copies once and opened one native menu offering ~/code/p1 with main · no changes under it and A fresh copy in ~/p1, and ~/code/p1 was chosen"
+   ],
+   "ops": [
+    {
+     "set": "codeMenu.asked",
+     "value": 2
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "after the press the Code row stayed on ~/p1",
+   "expect": "fail",
+   "mustFail": [
+    "after that press the Code row is done with ~/code/p1, under it main · no changes"
+   ],
+   "ops": [
+    {
+     "set": "chosenCode.detail",
+     "value": "~/p1"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "after the press the Code row's line says another branch",
+   "expect": "fail",
+   "mustFail": [
+    "after that press the Code row is done with ~/code/p1, under it main · no changes"
+   ],
+   "ops": [
+    {
+     "set": "chosenCode.sub",
+     "value": "feature · no changes"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "~/p1 left half made",
+   "expect": "fail",
+   "mustFail": [
+    "~/p1 after the choice is Tortie’s finished clone left whole, or gone with no .tortie-clone- folder beside it"
+   ],
+   "ops": [
+    {
+     "set": "p1After.state",
+     "value": "other"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "~/p1 gone with a clone folder left beside it",
+   "expect": "fail",
+   "mustFail": [
+    "~/p1 after the choice is Tortie’s finished clone left whole, or gone with no .tortie-clone- folder beside it"
+   ],
+   "ops": [
+    {
+     "set": "p1After",
+     "value": {
+      "state": "gone",
+      "tempLeft": true
+     }
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "~/p1 cancelled and gone, no clone folder left",
+   "expect": "pass",
+   "ops": [
+    {
+     "set": "p1After",
+     "value": {
+      "state": "gone",
+      "tempLeft": false
+     }
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "the Code row's press could not be made",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "set": "codeMenu.pressed",
+     "value": false
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CO",
+   "name": "~/p1 was not read after the choice",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "p1After"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CD",
+   "name": "the Into menu was dismissed, as 383 did",
+   "expect": "fail",
+   "mustFail": [
+    "the press read the copies once and opened one menu, and its item ~/work/p1 was chosen"
+   ],
+   "ops": [
+    {
+     "set": "menu.chosen",
+     "value": 0
+    },
+    {
+     "set": "menu.answered",
+     "value": null
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CD",
+   "name": "the press answered another copy",
+   "expect": "fail",
+   "mustFail": [
+    "the press read the copies once and opened one menu, and its item ~/work/p1 was chosen"
+   ],
+   "ops": [
+    {
+     "set": "menu.answered",
+     "value": "~/code/p1"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CD",
+   "name": "after the choice Into still reads ~/p1",
+   "expect": "fail",
+   "mustFail": [
+    "after the choice the Into row reads ~/work/p1 or ~/p1"
+   ],
+   "ops": [
+    {
+     "set": "pressed.into",
+     "value": "~/p1"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CD",
+   "name": "the Code row is done with ~/p1",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the Code row is done with ~/work/p1, under it feature · 2 uncommitted changes, nothing cloned"
+   ],
+   "ops": [
+    {
+     "set": "code.detail",
+     "value": "~/p1"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CD",
+   "name": "~/p1 appeared while the join set up",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the Code row is done with ~/work/p1, under it feature · 2 uncommitted changes, nothing cloned"
+   ],
+   "ops": [
+    {
+     "set": "home.seen.p1",
+     "value": true
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CD",
+   "name": "the Into row was not read after the choice",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "pressed"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CW",
+   "name": "the Into menu was dismissed, as 383 did",
+   "expect": "fail",
+   "mustFail": [
+    "the press read the copies once and opened one menu, its item ~/wt/p1 was chosen, and the Into row reads ~/wt/p1 or ~/p1"
+   ],
+   "ops": [
+    {
+     "set": "menu.chosen",
+     "value": 0
+    },
+    {
+     "set": "menu.answered",
+     "value": null
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CW",
+   "name": "after the choice Into still reads ~/p1",
+   "expect": "fail",
+   "mustFail": [
+    "the press read the copies once and opened one menu, its item ~/wt/p1 was chosen, and the Into row reads ~/wt/p1 or ~/p1"
+   ],
+   "ops": [
+    {
+     "set": "pressed.into",
+     "value": "~/p1"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CW",
+   "name": "~/p1 appeared while the join set up",
+   "expect": "fail",
+   "mustFail": [
+    "after Join, the only press, the Code row is done with ~/wt/p1, nothing cloned"
+   ],
+   "ops": [
+    {
+     "set": "home.seen.p1",
+     "value": true
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CW",
+   "name": "the Into press's menu was not read",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "menu"
+    }
+   ],
+   "phase": "383.1"
+  },
+  {
+   "arm": "CW",
+   "name": "the Into row was not read after the choice",
+   "expect": "unreadable",
+   "ops": [
+    {
+     "delete": "pressed"
+    }
+   ],
+   "phase": "383.1"
   }
- ]
+ ],
+ "moved3831": {
+  "CP": {
+   "asked": true,
+   "plant": {
+    "planted": true,
+    "origin": true,
+    "opened": true
+   },
+   "hooks": {
+    "said": "ok",
+    "menuOurs": true,
+    "panelOurs": true,
+    "popupOurs": true
+   },
+   "before": {
+    "read": true,
+    "digest": "10e87098233276ddf34f696fb77460be4f55b088b6a55e41367c2b3fac0f64b5",
+    "entries": 9,
+    "shared": null,
+    "status": true
+   },
+   "link": true,
+   "sheetDrawn": true,
+   "joined": true,
+   "setupRead": true,
+   "setupReady": true,
+   "presses": {
+    "join": 1,
+    "start": 0,
+    "acceptRules": 0,
+    "acceptKeys": 0,
+    "give": 0
+   },
+   "home": {
+    "reads": 21,
+    "secondSeen": false,
+    "tempSeen": false,
+    "seen": {
+     "p1": true
+    }
+   },
+   "arrival": {
+    "flavor": "orchestrator",
+    "into": "~/p1",
+    "hasExisting": false,
+    "existing": null,
+    "refusal": null
+   },
+   "sheet": {
+    "into": "~/p1",
+    "title": null,
+    "words": 30
+   },
+   "code": {
+    "drawn": true,
+    "state": "done",
+    "detail": "~/p1",
+    "sub": null
+   },
+   "markerWant": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
+   "cloned": {
+    "origin": true
+   },
+   "after": {
+    "read": true,
+    "digest": "10e87098233276ddf34f696fb77460be4f55b088b6a55e41367c2b3fac0f64b5",
+    "entries": 9,
+    "shared": null,
+    "status": true
+   },
+   "git": {
+    "read": true,
+    "total": 47,
+    "unread": 0,
+    "inCopy": {
+     "origin": 0,
+     "files": 0,
+     "other": 11,
+     "outside": 0,
+     "moving": 0,
+     "statusUnhardened": 0
+    },
+    "strangers": []
+   }
+  },
+  "CO": {
+   "plant": {
+    "planted": true,
+    "origin": true,
+    "opened": true
+   },
+   "hooks": {
+    "said": "ok",
+    "menuOurs": true,
+    "panelOurs": true,
+    "popupOurs": true
+   },
+   "before": {
+    "read": true,
+    "digest": "cbbfc25a28b4cb0dc20c906fc4619c4c6effb9397bd63bbb06ba8898cd674f9e",
+    "entries": 9,
+    "shared": null,
+    "status": true
+   },
+   "link": true,
+   "sheetDrawn": true,
+   "joined": true,
+   "setupRead": true,
+   "setupReady": true,
+   "presses": {
+    "join": 1,
+    "start": 0,
+    "acceptRules": 0,
+    "acceptKeys": 0,
+    "give": 0
+   },
+   "home": {
+    "reads": 21,
+    "secondSeen": false,
+    "tempSeen": false,
+    "seen": {
+     "p1": false
+    }
+   },
+   "arrival": {
+    "flavor": "orchestrator",
+    "into": "~/p1",
+    "hasExisting": false,
+    "existing": null,
+    "refusal": null
+   },
+   "sheet": {
+    "into": "~/p1",
+    "title": null,
+    "words": 30
+   },
+   "menu": {
+    "pressed": true,
+    "asked": 1,
+    "chosen": 0,
+    "opened": 1,
+    "items": [
+     {
+      "id": "c1",
+      "type": null,
+      "label": "~/code/p1",
+      "sublabel": "main · no changes",
+      "enabled": true
+     },
+     {
+      "id": null,
+      "type": "separator",
+      "label": null,
+      "sublabel": null,
+      "enabled": true
+     },
+     {
+      "id": "fresh",
+      "type": null,
+      "label": "A fresh copy in ~/p1",
+      "sublabel": null,
+      "enabled": true
+     },
+     {
+      "id": "pick",
+      "type": null,
+      "label": "Use a folder I already have…",
+      "sublabel": null,
+      "enabled": true
+     }
+    ],
+    "answered": null,
+    "panels": []
+   },
+   "pressed": {
+    "into": "~/code/p1 or ~/p1",
+    "title": "~/code/p1 if it is already a clone of this project",
+    "sentence": null
+   },
+   "code": {
+    "drawn": true,
+    "state": "done",
+    "detail": "~/code/p1",
+    "sub": "main · no changes"
+   },
+   "markerWant": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
+   "held": {
+    "read": true,
+    "digest": "cbbfc25a28b4cb0dc20c906fc4619c4c6effb9397bd63bbb06ba8898cd674f9e",
+    "entries": 9,
+    "shared": null,
+    "status": true
+   },
+   "started": {
+    "pressed": true,
+    "refusals": [],
+    "answers": [
+     {
+      "ok": true,
+      "sentence": null
+     }
+    ],
+    "launches": 1,
+    "launchesRead": true,
+    "made": {
+     "count": 1,
+     "name": "orchestrator",
+     "inSecond": true
+    },
+    "standinInSecond": true
+   },
+   "after": {
+    "read": true,
+    "digest": "cbbfc25a28b4cb0dc20c906fc4619c4c6effb9397bd63bbb06ba8898cd674f9e",
+    "entries": 9,
+    "shared": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
+    "status": true
+   },
+   "git": {
+    "read": true,
+    "total": 47,
+    "unread": 0,
+    "inCopy": {
+     "origin": 2,
+     "files": 8,
+     "other": 11,
+     "outside": 0,
+     "moving": 0,
+     "statusUnhardened": 0
+    },
+    "strangers": []
+   },
+   "left": {
+    "pressed": true,
+    "gone": true,
+    "rowGone": true
+   }
+  },
+  "CD": {
+   "plant": {
+    "planted": true,
+    "origin": true,
+    "branch": "feature",
+    "changes": 2,
+    "opened": true
+   },
+   "hooks": {
+    "said": "ok",
+    "menuOurs": true,
+    "panelOurs": true,
+    "popupOurs": true
+   },
+   "before": {
+    "read": true,
+    "digest": "c705724b74e236e6d4afe4b8cb30f83c113fdaa0b75f49e73df06e2c7b9f13e4",
+    "entries": 9,
+    "shared": null,
+    "status": true
+   },
+   "link": true,
+   "sheetDrawn": true,
+   "joined": true,
+   "setupRead": true,
+   "setupReady": true,
+   "presses": {
+    "join": 1,
+    "start": 0,
+    "acceptRules": 0,
+    "acceptKeys": 0,
+    "give": 0
+   },
+   "home": {
+    "reads": 21,
+    "secondSeen": false,
+    "tempSeen": false,
+    "seen": {
+     "p1": false
+    }
+   },
+   "arrival": {
+    "flavor": "orchestrator",
+    "into": "~/p1",
+    "hasExisting": true,
+    "existing": "~/work/p1",
+    "refusal": null
+   },
+   "sheet": {
+    "into": "~/work/p1 or ~/p1",
+    "title": "~/work/p1 if it is already a clone of this project",
+    "words": 32
+   },
+   "menu": {
+    "pressed": true,
+    "asked": 1,
+    "chosen": 0,
+    "opened": 1,
+    "items": [
+     {
+      "id": "c1",
+      "type": null,
+      "label": "~/work/p1",
+      "sublabel": "feature · 2 uncommitted changes",
+      "enabled": true
+     },
+     {
+      "id": null,
+      "type": "separator",
+      "label": null,
+      "sublabel": null,
+      "enabled": true
+     },
+     {
+      "id": "fresh",
+      "type": null,
+      "label": "A fresh copy in ~/p1",
+      "sublabel": null,
+      "enabled": true
+     },
+     {
+      "id": "pick",
+      "type": null,
+      "label": "Use a folder I already have…",
+      "sublabel": null,
+      "enabled": true
+     }
+    ],
+    "answered": null,
+    "panels": []
+   },
+   "code": {
+    "drawn": true,
+    "state": "done",
+    "detail": "~/work/p1",
+    "sub": "feature · 2 uncommitted changes"
+   },
+   "markerWant": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
+   "started": {
+    "pressed": true,
+    "refusals": [],
+    "answers": [
+     {
+      "ok": true,
+      "sentence": null
+     }
+    ],
+    "launches": 1,
+    "launchesRead": true,
+    "made": {
+     "count": 1,
+     "name": "orchestrator",
+     "inSecond": true
+    },
+    "standinInSecond": true
+   },
+   "after": {
+    "read": true,
+    "digest": "c705724b74e236e6d4afe4b8cb30f83c113fdaa0b75f49e73df06e2c7b9f13e4",
+    "entries": 9,
+    "shared": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
+    "status": true
+   },
+   "git": {
+    "read": true,
+    "total": 47,
+    "unread": 0,
+    "inCopy": {
+     "origin": 2,
+     "files": 8,
+     "other": 11,
+     "outside": 0,
+     "moving": 0,
+     "statusUnhardened": 0
+    },
+    "strangers": []
+   },
+   "left": {
+    "pressed": true,
+    "gone": true,
+    "rowGone": true
+   }
+  },
+  "CW": {
+   "plant": {
+    "planted": true,
+    "origin": true,
+    "worktree": true,
+    "opened": true
+   },
+   "hooks": {
+    "said": "ok",
+    "menuOurs": true,
+    "panelOurs": true,
+    "popupOurs": true
+   },
+   "before": {
+    "read": true,
+    "digest": "282f4346db924ebc45fd1fdbe6c6266ac84622dbc72e7f5f0a829d810c589062",
+    "entries": 9,
+    "shared": null,
+    "status": true
+   },
+   "link": true,
+   "sheetDrawn": true,
+   "joined": true,
+   "setupRead": true,
+   "setupReady": true,
+   "presses": {
+    "join": 1,
+    "start": 0,
+    "acceptRules": 0,
+    "acceptKeys": 0,
+    "give": 0
+   },
+   "home": {
+    "reads": 21,
+    "secondSeen": false,
+    "tempSeen": false,
+    "seen": {
+     "p1": false
+    }
+   },
+   "arrival": {
+    "flavor": "orchestrator",
+    "into": "~/p1",
+    "hasExisting": true,
+    "existing": "~/wt/p1",
+    "refusal": null
+   },
+   "sheet": {
+    "into": "~/wt/p1 or ~/p1",
+    "title": "~/wt/p1 if it is already a clone of this project",
+    "words": 32
+   },
+   "menu": {
+    "pressed": true,
+    "asked": 1,
+    "chosen": 0,
+    "opened": 1,
+    "items": [
+     {
+      "id": "c1",
+      "type": null,
+      "label": "~/wt/p1",
+      "sublabel": "feature · no changes",
+      "enabled": true
+     },
+     {
+      "id": null,
+      "type": "separator",
+      "label": null,
+      "sublabel": null,
+      "enabled": true
+     },
+     {
+      "id": "fresh",
+      "type": null,
+      "label": "A fresh copy in ~/p1",
+      "sublabel": null,
+      "enabled": true
+     },
+     {
+      "id": "pick",
+      "type": null,
+      "label": "Use a folder I already have…",
+      "sublabel": null,
+      "enabled": true
+     }
+    ],
+    "answered": null,
+    "panels": []
+   },
+   "code": {
+    "drawn": true,
+    "state": "done",
+    "detail": "~/wt/p1",
+    "sub": "feature · no changes"
+   },
+   "markerWant": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
+   "started": {
+    "pressed": true,
+    "refusals": [],
+    "answers": [
+     {
+      "ok": true,
+      "sentence": null
+     }
+    ],
+    "launches": 1,
+    "launchesRead": true,
+    "made": {
+     "count": 1,
+     "name": "orchestrator",
+     "inSecond": true
+    },
+    "standinInSecond": true
+   },
+   "after": {
+    "read": true,
+    "digest": "282f4346db924ebc45fd1fdbe6c6266ac84622dbc72e7f5f0a829d810c589062",
+    "entries": 9,
+    "shared": "a3f84fc7ef5d4dbadbcf59a29b36b857fc1b466acb27ed9ccd68aa9650235504",
+    "status": true
+   },
+   "git": {
+    "read": true,
+    "total": 47,
+    "unread": 0,
+    "inCopy": {
+     "origin": 2,
+     "files": 8,
+     "other": 11,
+     "outside": 0,
+     "moving": 0,
+     "statusUnhardened": 0
+    },
+    "strangers": []
+   },
+   "left": {
+    "pressed": true,
+    "gone": true,
+    "rowGone": true
+   }
+  }
+ }
 }
