@@ -46452,6 +46452,30 @@ REMOTE ACCESS
 
 **What is NOT in this phase.** No change to what a share serves, to the files line, to the owner's door or to the phone. No change to main's `gmux-asset:` handler (a document on this Mac keeps loading its own images). No new word on screen. No rename of a join already stored. Nothing about Orchestrator folders (Phase 383).
 
+## Phase 383.1 — "Press required" (his answer of 2026-12-08 to the commit security review of `60d3ec02`, "authorization / trust boundary (attacker-chosen remote selects a local repository)") — Shared Projects, Orchestrator: an open copy outside `~/<name>` is used only when the person picks it (operator, 2026-12-08) QUEUED 2026-12-08
+
+**Subject.** `fix(sharing): an orchestrator join uses another open copy only when you pick it`
+
+**First body line.** `Phase 383.1: the default adopts only ~/<name> and Tortie's own clone; every other copy waits for a press`
+
+**Semver.** No version of its own: Phase 383 is unreleased, so its Added item changes its words in this commit if they no longer say what happens (the spec decides and says), and the follow-up adds this commit as the item's second link. Not released without his word.
+
+**Tier 3.** It decides which folder of the second person's an agent is started in. The gates, a per-row matrix over real copies at HEAD and at the parent (`60d3ec02`), and two independent methods, one an attack (a hostile owner's remote equal to a repository the joiner has open).
+
+**His ruling, 2026-12-08.** The automated security review of `60d3ec02` found that `chooseFolder`'s default walk in `src/main/sharing/setup.ts` (`candidatesAfterJoin`, then `readCandidate` per folder, the first `copy` verdict adopted) adopts ANY open local project whose origin equals the share's remote, and the owner chooses that remote: an owner who knows the remote of a repository the joiner has open makes Tortie start the orchestrator there, under the owner's rules (`.tortie-shared/rules`) and with a note path back to the owner's hub. Start is still a press and the setup sheet names the folder, but 0.125.0 trusted only `~/<name>` this way and 383 widened it to every open project. Offered three ways (press required, keep auto-adopt, confirm at Start), he chose **press required**: it is 383 §15 Q5's "other way".
+
+**Mechanism.**
+1. The default walk adopts automatically only what 0.125.0 adopted: `~/<name>` (when it is a copy and `sharedFolderAdmits` holds) and the folder the join recorded, Tortie's own clone. An open local project or a picked folder is never the default; with neither of the first two a copy, the default is a fresh copy, exactly as 0.125.0 chooses.
+2. Every other copy is still listed in the Code row's and the Into row's native menu with its folder, branch and count, and is adopted only on that press (`{copy:id}`, `choiceSure`) or through Use a folder I already have…; a press is kept across a relaunch as 383 keeps it.
+3. The join sheet's Into row at rest then says what will happen, so 383's stated limit (Into at rest naming `~/<name>` while the code went into an open copy) is gone; the spec reads every Into and Code row word again and says which move.
+4. Nothing else of 383 moves: the hardened git, the re-check at Start, the hold, the panel, the channels, the record.
+
+**Proof (run, not read).** The parent (`60d3ec02`) measured: a hostile remote equal to an open project's adopts it with no press. HEAD: the same row adopts nothing and clones fresh; the open copy appears in the menu and is adopted only on its press; `~/<name>` and Tortie's own clone adopted as 0.125.0 does; a relaunch after a press keeps it. probe:p379's arms CO and those 383 added moved on purpose (the open copy now pressed), beside the four recorded parents and this phase's; the attack lens's hostile owner; the vitest rows of `p383-copies.test.ts` that assumed the default moved, each new clause red on its ablation. `gate:sharedfolder`, `conformance:pocket`, `gate:contract` (no channel moves), `gate:onlyadd` green.
+
+**Menus.** None move.
+
+**What is NOT in this phase.** A confirmation sheet at Start. Any change to what a press may adopt, to the panel, to the hardened git or to the record. 383 §15's other four questions. The phone.
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47927,3 +47951,4 @@ cycle rather than only the evening it was written.
 - 2026-12-08, **PHASE 383 STARTED — Shared Projects, Orchestrator: join with a copy of the code you already have** (`wf_88c969a4-36b`, keep/scripts/p383.js; worktree wt-p383 at `220d6ef3`, parent wt-p383-parent at `220d6ef3`, probe:p379's four recorded parents). Spec (the parent measured), three builders (main, renderer, probe), integrator, an attack lens and a per-row matrix lens over real copies, fix once, reverify.
 - 2026-12-08, **0.125.0 PUBLISHED as Latest** (382, 382.1: a joined project's files and git history, read only), on his word ("should we cut a release with 382 and 382.1 in it please"): `37b4a58b`, tag `v0.125.0`, release run 48173887006 green first time; sha512s match latest-mac.yml, codesign strict, Notarized Developer ID, app and DMG stapled, arm64, the `tortie` scheme, skills CLI packed; notes set to the CHANGELOG entry; the public feed serves 0.125.0. Fresh skills install (1.5.22) packaged unsigned before the tag. tortie.sh `70f752f`. 383 still running.
 - 2026-12-08, **PHASE 383 LANDED, `60d3ec02` — Shared Projects, Orchestrator: join with a copy of the code you already have** (Tier 3; `wf_88c969a4-36b`; one CHANGELOG item under Unreleased, Added, linked). After Join the setup sheet's Code row offers each copy of the share's remote Tortie knows (~/<name>, the recorded folder, open local projects) with branch and uncommitted count, a fresh copy, and Use a folder I already have… (native panel); the first copy is the default; only `.tortie-shared/` is written, at Start, which re-checks the copy. Both lenses needs_work (a failed Start dropped the hold, so the next skipped the re-check; a swap during the re-check; a fresh-copy item that named the wrong folder; a pre-Join choice that failed the Code row), fixed once, reverify approved. probe:p379 38 of 38 beside five parents; battery fully green. Stated: the join sheet's Into at rest still shows ~/<name> until pressed (reading copies when a link arrives would run git in his projects, 378 K5); §15 holds five questions for him, built on their defaults. Two invoke channels added. Unreleased; waits on his word.
+- 2026-12-08, **PHASE 383.1 QUEUED — an open copy outside `~/<name>` is used only when the person picks it** (Tier 3), his answer "Press required" to the commit security review of `60d3ec02`: the default adopts only `~/<name>` and Tortie's own clone, as 0.125.0 does; every other copy waits for a press in the Code row's menu.
