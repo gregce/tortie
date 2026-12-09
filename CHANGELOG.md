@@ -8,7 +8,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ### Added
 
-- Joining a project as an orchestrator can now use a copy of its code you already have, one Tortie has open or a folder you pick, instead of cloning another, and nothing in your copy changes but Tortie's own shared folder. Without a pick Tortie uses only the copy in your home folder named for the project, and clones a fresh one otherwise ([`60d3ec02`](https://github.com/gregce/tortie/commit/60d3ec02))
+- Joining a project as an orchestrator can now use a copy of its code you already have, one Tortie has open or a folder you pick, instead of cloning another, and nothing in your copy changes but Tortie's own shared folder. Without a pick Tortie uses only the copy in your home folder named for the project, and clones a fresh one otherwise ([`60d3ec02`](https://github.com/gregce/tortie/commit/60d3ec02)), ([`fdb24921`](https://github.com/gregce/tortie/commit/fdb24921))
 
 ## 0.125.0 (2026-12-08)
 
