@@ -92,7 +92,9 @@
  * is served (D18): the join is stored at once, its tab closed, and the attempt
  * asks the owner's door one hold with nothing held; a 200 writes the record's
  * `orchestrator` block (the clone's folder, `give: read`, no setup yet, keys
- * generation 0) and hands the setup its start, while a 404 (a door that serves
+ * generation 0, and since Phase 383 the folder the person chose on the join
+ * sheet, taken from beside the link through the `takeCopyChoice` seam) and
+ * hands the setup its start, while a 404 (a door that serves
  * no hold, a 0.119.0 Mac among them) opens it as a Sessions join, which the
  * joining sheet says as `Joined for sessions only.` once it reads the joins
  * (the arrival said Orchestrator, the join says Sessions). A link with no `m`
@@ -186,6 +188,7 @@ import {
   readSharedStore,
   sharedOrchestratorOf,
   writeSharedStore,
+  type SharedCopyChoice,
   type SharedJoinRecord,
   type SharedOrchestratorRecord,
   type SharedStore
@@ -383,6 +386,14 @@ export interface SharedProjectsDeps {
   home(): string;
   /** Phase 379: whether anything, a link included, is at a path (D18's free folder). */
   taken(path: string): boolean;
+  /**
+   * Phase 383 (build/p383/SPEC.md D9, D16): the folder (or fresh copy) the
+   * person chose on the join sheet for the link a Join claimed, taken out of
+   * where it was held beside the link (`./copies.ts`, composed by
+   * `installMainCapabilities`, never imported here), or null. Asked once, as
+   * the join's first hold writes the block, which then carries it.
+   */
+  takeCopyChoice(handle: string): SharedCopyChoice | null;
 }
 
 const DEFAULT_DEPS: SharedProjectsDeps = {
@@ -399,7 +410,8 @@ const DEFAULT_DEPS: SharedProjectsDeps = {
   beginSetup: () => undefined,
   openOrchestrator: () => undefined,
   home: () => homedir(),
-  taken: (path) => pathTaken(path)
+  taken: (path) => pathTaken(path),
+  takeCopyChoice: () => null
 };
 
 let deps: SharedProjectsDeps = DEFAULT_DEPS;
@@ -1424,7 +1436,14 @@ async function runAttempt(a: Attempt, link: JoinLink): Promise<void> {
       notifyJoins();
       return endAttempt(a, 'stopped');
     }
-    const block: SharedOrchestratorRecord = { clone, give: 'read', setup: null, keysGen: 0 };
+    // Phase 383 (D16): the person's choice on the join sheet, when they made one, rides in the block from its first write.
+    let choice: SharedCopyChoice | null = null;
+    try {
+      choice = deps.takeCopyChoice(a.handle);
+    } catch {
+      choice = null;
+    }
+    const block: SharedOrchestratorRecord = { clone, give: 'read', setup: null, keysGen: 0, ...(choice === null ? {} : { choice }) };
     if (served && withJoin(joinId, (j) => ({ ...j, open: true, orchestrator: block }))) {
       notifyJoins();
       try {

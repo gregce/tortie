@@ -20,6 +20,11 @@
  * presses Send keys, and never sends or receives a key's value; a press that
  * records (Start, either Accept, You give's Allow) sends back what the sheet
  * READ, and main compares it with what it would record now (refusal 8).
+ *
+ * PHASE 383 (build/p383/SPEC.md D9) adds two methods: `copies`, the copies of
+ * the code an Orchestrator join may use, and `chooseCopy`, the person's press
+ * on one. The window names a copy by main's opaque id, a new copy or the
+ * folder panel, and never sends a path.
  */
 
 import type { GmuxSharingExtras } from '../shared/ipc';
@@ -88,5 +93,8 @@ export const sharing: GmuxSharingExtras['sharing'] = {
   onReview: (cb) => on(EVT_SHARING_REVIEW, cb),
   // Phase 379's fix round (lens C): Start made a session, and a link was taken back.
   onStarted: (cb) => on(EVT_SHARING_STARTED, cb),
-  onTakenBack: (cb) => on(EVT_SHARING_TAKEN_BACK, cb)
+  onTakenBack: (cb) => on(EVT_SHARING_TAKEN_BACK, cb),
+  // Phase 383: the copy of the code an Orchestrator join uses, before Join and until Start.
+  copies: (input) => invoke('sharing:copies', input),
+  chooseCopy: (input) => invoke('sharing:chooseCopy', input)
 };

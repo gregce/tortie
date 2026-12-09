@@ -370,9 +370,11 @@ function joinView(arrival: SharedArrival): string {
 }
 
 describe('U2: the join sheet', () => {
+  // MOVED BY PHASE 383 (build/p383/SPEC.md D9): Into's words are the copy choice's text, inside its button,
+  // so a row's drawn text is read with the tags taken away; the words and their order are the parent's.
   it('U2: an Orchestrator link draws You get, You give and Into, in that order, after Project and From', () => {
     const html = joinView(ORCHESTRATOR_ARRIVAL);
-    const rows = [...html.matchAll(/<dt>([^<]*)<\/dt><dd[^>]*>([^<]*)<\/dd>/g)].map((m) => [m[1], m[2]]);
+    const rows = [...html.matchAll(/<dt>([^<]*)<\/dt><dd[^>]*>([\s\S]*?)<\/dd>/g)].map((m) => [m[1], (m[2] ?? '').replace(/<[^>]+>/g, '')]);
     expect(rows).toEqual([
       [copy.ROW_PROJECT, 'p1'],
       [copy.ROW_FROM, 'mac'],
@@ -406,10 +408,13 @@ describe('U2: the join sheet', () => {
     expect(join.joinRowsOf({ ...ORCHESTRATOR_ARRIVAL, into: '' }).map((r) => r.label)).not.toContain(copy.ROW_INTO);
   });
 
+  // MOVED BY PHASE 383 (D9): the <dd> keeps the parent's hover, and its words are the copy choice's text.
   it('IN4 (U2 extended, Phase 379.2 D7, D10): with ~/p1 already holding a git repository, Into reads ~/p1 or ~/p1-2, its hover saying when the first is used, 32 words', () => {
     const html = joinView({ ...ORCHESTRATOR_ARRIVAL, into: '~/p1-2', intoExisting: '~/p1' });
-    expect(html).toContain(`<dt>${copy.ROW_INTO}</dt><dd title="~/p1 if it is already a clone of this project">~/p1 or ~/p1-2</dd>`);
-    const rows = [...html.matchAll(/<dt>([^<]*)<\/dt><dd[^>]*>([^<]*)<\/dd>/g)].map((m) => m[1]);
+    expect(html).toContain(
+      `<dt>${copy.ROW_INTO}</dt><dd title="~/p1 if it is already a clone of this project"><button type="button" class="sharing-copy-choice" data-sharing-press="copy" aria-haspopup="menu"><span class="sharing-copy-text">~/p1 or ~/p1-2</span>`
+    );
+    const rows = [...html.matchAll(/<dt>([^<]*)<\/dt><dd[^>]*>([\s\S]*?)<\/dd>/g)].map((m) => m[1]);
     expect(rows).toEqual([copy.ROW_PROJECT, copy.ROW_FROM, copy.ROW_YOU_GET, copy.ROW_YOU_GIVE, copy.ROW_INTO]);
     expect(wordsOf(html)).toHaveLength(32);
     expect(join.joinRowsOf({ ...ORCHESTRATOR_ARRIVAL, into: '~/p1-2', intoExisting: '~/p1' }).at(-1)).toEqual({
@@ -419,10 +424,11 @@ describe('U2: the join sheet', () => {
     });
   });
 
+  // MOVED BY PHASE 383 (D9): the parent's <dd> and hover byte for byte, its words now the copy choice's text.
   it('IN4 with no existing folder the Into row is the parent’s markup byte for byte, its hover the folder, 30 words', () => {
     for (const intoExisting of [undefined, null, '']) {
       const html = joinView({ ...ORCHESTRATOR_ARRIVAL, ...(intoExisting === undefined ? {} : { intoExisting }) });
-      expect(html).toContain(`<dt>${copy.ROW_INTO}</dt><dd title="~/p1">~/p1</dd>`);
+      expect(html).toContain(`<dt>${copy.ROW_INTO}</dt><dd title="~/p1"><button type="button" class="sharing-copy-choice" data-sharing-press="copy" aria-haspopup="menu"><span class="sharing-copy-text">~/p1</span>`);
       expect(html).not.toContain(' or ');
       expect(wordsOf(html)).toHaveLength(30);
     }

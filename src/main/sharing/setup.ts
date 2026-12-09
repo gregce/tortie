@@ -27,7 +27,22 @@
  *      share holds (the first join's, after Leave) is passed over, never
  *      written, and the code goes into the first free folder. A join not yet
  *      started whose Code row is done in such a folder (stuck on 0.120.0 to
- *      0.122.0) chooses again; after Start nothing chooses again. Its
+ *      0.122.0) chooses again; after Start nothing chooses again. SINCE
+ *      PHASE 383 (build/p383/SPEC.md D1 to D16) the candidates are ONE order,
+ *      `./copies.ts`'s: `~/<name>`, the recorded folder, each LOCAL project
+ *      Tortie has open (at most 32 asked), and a folder the person picked
+ *      through the native folder panel; the first COPY in that order is the
+ *      default (a fresh clone when there is none), so no clone starts while
+ *      a copy exists. A copy is a real folder whose `.git` is a folder or a
+ *      file, whose `.tortie-shared` is absent or this share's, whose origin is
+ *      the share's remote, and which git's own top and worktree list name;
+ *      git there runs only the parent's origin read and `./files-git.ts`'s
+ *      `copyStateOf`, through `filesGit`. A choice the person made (the Code
+ *      row's press, or Into's before Join) is kept in the join record and
+ *      never replaced by the default. An ADOPTED copy is HELD: nothing is
+ *      written into it before Start, which checks it again by every rule and
+ *      by its identity, refuses with a sentence if it moved, and then writes
+ *      `.tortie-shared/` alone; no pull, checkout or stash, ever. Its
  *      progress is `cloning · <p>%` with a bar and `<what git received>, into <folder>`: git's own byte
  *      figure in git's own unit, and never `of <total>`, because git prints no
  *      total and a number nothing produced is not drawn (research 35 §3.10,
@@ -98,7 +113,11 @@
  * remote.origin.url` in a folder it is about to adopt, with the hook path and
  * the file monitor turned off, and only once `sharedFolderAdmits` (`./folder.ts`,
  * a read through the same door) said that folder's `.tortie-shared` is absent
- * or this share's. Nothing starts on a change of the folder or of
+ * or this share's; since Phase 383 the candidates are `./copies.ts`'s order
+ * alone, and beside that read git runs only through `./files-git.ts`'s
+ * `filesGit` (`copyStateOf`), which runs nothing the repository names. It
+ * never pulls, fetches, checks out, switches, stashes, resets, merges, adds,
+ * commits or cleans in a copy. Nothing starts on a change of the folder or of
  * a rule alone: Start and Accept are presses, each over the version READ. It
  * reads no keychain, installs no tool, and logs a reason word and never a
  * name, a path, a key or a rule.
@@ -127,7 +146,12 @@
  * {@link openOrchestratorProject} through the seam `./sessions.ts` is handed
  * (`openOrchestrator`, composed by `../capabilities.ts`, which raises the main
  * window once it answers true), and the join sheet's Into row reads
- * {@link intoOf}, handed to `./arrival.ts` by `../capabilities.ts`.
+ * {@link intoOf}, handed to `./arrival.ts` by `../capabilities.ts`. Since
+ * Phase 383 (D9) the two presses: {@link copiesBeforeJoin} and
+ * {@link chooseCopyBeforeJoin} for the join sheet's Into (by the link's
+ * handle), {@link copiesFor} and {@link chooseCopy} for the Code row (by the
+ * join), each composed into the `sharing:copies` and `sharing:chooseCopy`
+ * port by `../capabilities.ts`.
  */
 
 import { randomBytes } from 'node:crypto';
@@ -137,6 +161,9 @@ import { app } from 'electron';
 
 import type { CloneDone, CloneProgress, CloneStartInput } from '@shared/ipc/projects';
 import type {
+  SharedCopies,
+  SharedCopy,
+  SharedCopyPress,
   SharedReviewPending,
   SharedRulesReview,
   SharedSetup,
@@ -164,7 +191,31 @@ import { runGit } from '../git/exec';
 import { getLog } from '../log';
 import { sharedProjectIdOf } from '../manifest/shared-projects-repository';
 import { getSettings, onSettingsUpdated } from '../settings/store';
-import { kindAt, ownList, ownRead, ownRemove, ownWrite } from './disk';
+import {
+  COPIES_READ_MS,
+  COPY_CHANGED,
+  candidateFolders,
+  choiceHeldFor,
+  copiesDeps,
+  copyIdFor,
+  copyLineOf,
+  copySentenceOf,
+  folderOfCopyId,
+  forgetCopyIds,
+  holdChoiceFor,
+  identityOf,
+  isLocalProject,
+  keepCopyIds,
+  localProjectFolders,
+  readCandidate,
+  readCopies,
+  type CopyAsk,
+  type CopyIdentity,
+  type CopyReading,
+  type CopyWant
+} from './copies';
+import { kindAt, ownList, ownRead, ownRemove, ownWrite, placeOf, realPathOf, type Place } from './disk';
+import { copyStateOf, type CopyState } from './files-git';
 import { ensureSharedFolder, linkedVersion, materialize, sharedFolderAdmits } from './folder';
 import { heldKeyNames } from './keys';
 import { acceptedKeyNames, sharedKeysConfirmRecord } from './keys-env';
@@ -182,7 +233,7 @@ import {
   type SetupStep,
   type TreeFile
 } from './state-files';
-import { SHARED_SETUP_MAX_BYTES, cloneFolderFor, pathTaken } from './store';
+import { SHARED_SETUP_MAX_BYTES, cloneFolderFor, pathTaken, type SharedCopyChoice } from './store';
 
 const sharingLog = getLog('sharing');
 
@@ -302,6 +353,10 @@ export interface SetupJoin {
   readonly clone: string | null;
   /** The setup block the record keeps: this module's own, read by {@link setupRecordOf}. */
   readonly setup: unknown;
+  /** Phase 383 (D16): the folder the person chose for the code, or a fresh copy; null or absent for Tortie's default. */
+  readonly choice?: SharedCopyChoice | null;
+  /** Phase 383 (D12): true while the code is in an adopted copy and Start has not run. */
+  readonly hold?: boolean;
 }
 
 /** The member's last pulled tree for a join (D9): every file of the hub's tree and its tip. */
@@ -347,7 +402,10 @@ export interface SetupDeps {
    * `./sessions.ts`'s own writer, so its copy of the store is never overwritten
    * by a stale one. False when it could not be written.
    */
-  saveJoin(joinId: string, change: { setup: unknown; clone: string | null }): boolean;
+  saveJoin(
+    joinId: string,
+    change: { setup: unknown; clone: string | null; choice?: SharedCopyChoice | null; hold?: boolean }
+  ): boolean;
   /** The member's last pulled tree, or null before the first pull landed (D9). */
   tree(joinId: string): SetupTree | null;
   /** The key names the second family holds for a join, or null before a release (never a value). */
@@ -374,6 +432,19 @@ export interface SetupDeps {
   core(): SetupCore | null;
   /** Whether `folder` is a git clone whose origin is `remote` (both normalized). */
   isCloneOf(folder: string, remote: string): Promise<boolean>;
+  /**
+   * Phase 383 (D8): the repository name `folder`'s origin carries
+   * (`normalizeCloneUrl(...).suggestedName`), by the same read as
+   * {@link SetupDeps.isCloneOf}, or null. Asked before Join, when the remote
+   * is not known.
+   */
+  originName(folder: string): Promise<string | null>;
+  /**
+   * Phase 383 (D6): git's own word on a candidate (its top, its worktree list,
+   * its branch and its count), `./files-git.ts`'s `copyStateOf`, every call
+   * through `filesGit`. A test's world may hand its own.
+   */
+  copyState(place: Place): Promise<CopyState>;
   /** Whether anything, a dangling link included, is at a path. */
   taken(path: string): boolean;
   records: { read(): ConfirmRecordState; write(rows: Record<string, ConfirmRecord>): boolean };
@@ -410,7 +481,9 @@ function sessionsJoin(joinId: string): SetupJoin | null {
     name: found.join.name,
     joinedAt: found.join.joinedAt,
     clone: found.orchestrator.clone,
-    setup: found.orchestrator.setup
+    setup: found.orchestrator.setup,
+    choice: found.orchestrator.choice ?? null,
+    hold: found.orchestrator.hold === true
   };
 }
 
@@ -442,19 +515,35 @@ function claudeCatalog(): AgentFlagCatalogs {
  */
 async function isCloneOfDefault(folder: string, remote: string): Promise<boolean> {
   if (!holdsClone(folder)) return false;
+  const have = await originOf(folder);
+  const want = normalizeCloneUrl(remote);
+  return have !== null && want !== null && have.url === want.url;
+}
+
+/**
+ * The ONE origin read (Phase 379.2's, byte for byte; Phase 383 D6 measured it
+ * to run nothing in a repository naming every program git can run): `config
+ * --get remote.origin.url` with the hook path and the file monitor off,
+ * normalized, or null. Asked only of a folder {@link holdsClone} took.
+ */
+async function originOf(folder: string): Promise<ReturnType<typeof normalizeCloneUrl>> {
   try {
     const answer = await runGit(
       folder,
       ['-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', 'config', '--get', 'remote.origin.url'],
       { timeoutMs: 10_000, maxOutputBytes: 64 * 1024 }
     );
-    if (answer.code !== 0) return false;
-    const have = normalizeCloneUrl(answer.stdout.toString('utf8').trim());
-    const want = normalizeCloneUrl(remote);
-    return have !== null && want !== null && have.url === want.url;
+    if (answer.code !== 0) return null;
+    return normalizeCloneUrl(answer.stdout.toString('utf8').trim());
   } catch {
-    return false;
+    return null;
   }
+}
+
+/** Phase 383 (D8): the repository name a folder's origin carries, by the one read, or null. */
+async function originNameDefault(folder: string): Promise<string | null> {
+  if (!holdsClone(folder)) return null;
+  return (await originOf(folder))?.suggestedName ?? null;
 }
 
 const DEFAULT_DEPS: SetupDeps = {
@@ -464,8 +553,20 @@ const DEFAULT_DEPS: SetupDeps = {
   joinIds: () => orchestratorJoins().map((o) => o.join.id),
   // Through the joins' own writer, which reads the file again first and holds
   // the block to the store's reader before it writes (`updateOrchestratorJoin`).
+  // Phase 383 (D16): the choice and the hold ride in the block, each kept as it was when the change names none.
   saveJoin: (joinId, change) =>
-    updateOrchestratorJoin(joinId, (o) => ({ ...o, setup: change.setup, clone: change.clone ?? o.clone })),
+    updateOrchestratorJoin(joinId, (o) => {
+      const { choice: wasChoice, hold: wasHold, ...rest } = o;
+      const choice = change.choice === undefined ? wasChoice : (change.choice ?? undefined);
+      const hold = change.hold === undefined ? wasHold === true : change.hold;
+      return {
+        ...rest,
+        setup: change.setup,
+        clone: change.clone ?? o.clone,
+        ...(choice === undefined ? {} : { choice }),
+        ...(hold ? { hold: true as const } : {})
+      };
+    }),
   tree: (joinId) => memberTreeFor(joinId),
   keyNames: async (joinId) => (await heldKeyNames(joinId))?.names ?? null,
   claudeVersion: async () => {
@@ -486,6 +587,8 @@ const DEFAULT_DEPS: SetupDeps = {
   cloner: () => null,
   core: () => null,
   isCloneOf: isCloneOfDefault,
+  originName: originNameDefault,
+  copyState: (place) => copyStateOf(place),
   taken: pathTaken,
   records: {
     read: () => readConfirmRecords(RULES_VERSION_ALGORITHM),
@@ -722,13 +825,15 @@ export function cloneNameOf(name: string, remote: string | null): string {
 // ---------------------------------------------------------------------------
 
 /**
- * Whether a folder holds its own `.git` FOLDER, read through `./disk.ts`
- * (`kindAt`): the adoption test's first half. A worktree's `.git` file is not
- * one, nor a `.git` that is itself a link; the folder itself is read where it
- * really is, as `./disk.ts` reads every folder.
+ * Whether a folder holds its own `.git`, read through `./disk.ts` (`kindAt`):
+ * the adoption test's first half. Since Phase 383 (build/p383/SPEC.md D3 c) a
+ * `.git` FOLDER or a worktree's `.git` FILE, whose worktree git's own list must
+ * then name (`./copies.ts`); never a `.git` that is itself a link. The folder
+ * itself is read where it really is, as `./disk.ts` reads every folder.
  */
 export function holdsClone(folder: string): boolean {
-  return kindAt(join(folder, '.git')) === 'folder';
+  const kind = kindAt(join(folder, '.git'));
+  return kind === 'folder' || kind === 'file';
 }
 
 /** The folders the code may go in, in the order the setup tries them. */
@@ -908,6 +1013,32 @@ interface Run {
   /** The setup last published, as JSON. */
   published: string | null;
   reported: { step: SetupStep; percent: number | null } | null;
+  /** The pass in flight, which a press awaits so its answer is read after the pass that saw it (Phase 383). */
+  passDone: Promise<void> | null;
+  // ---- Phase 383 (build/p383/SPEC.md D7 to D16) ----
+  /** The person's choice (the record's), or null for Tortie's default (D7). Never replaced by the default. */
+  choice: SharedCopyChoice | null;
+  /** True while the code is in a copy the setup ADOPTED and Start has not run: nothing is written there (D12). */
+  hold: boolean;
+  /** The adopted folder's identity as the setup read it when it chose it, in this process (D14). */
+  identity: CopyIdentity | null;
+  /** The adopted folder is a link at its name (`~/<name>` or the recorded folder, read as the parent reads them). */
+  viaLink: boolean;
+  /** The adopted copy's `<branch> · …` line, the Code row's second line (§5). */
+  copyLine: string | null;
+  /** The adopted copy's branch and count as this process read them, or null (a relaunch keeps the line alone). */
+  copyState: { branch: string | null; changes: number | null } | null;
+  /** The sentence a choice that does not pass is said with, under the rows (D5, D14), or null. */
+  copySentence: string | null;
+  /** A clone Tortie finished for a fresh choice in this process: a fresh choice again goes back to it (D11). */
+  ownClone: string | null;
+  /** The last reading's copies for this join, as the press was answered (D9). */
+  lastCopies: SharedCopies | null;
+  /**
+   * THE FIX ROUND (the matrix's M18): the choice was pressed after Join in this process, over copies read against
+   * the share's remote, so it is never replaced; a choice carried from before Join is not, until it is the code's folder.
+   */
+  choiceSure: boolean;
 }
 
 const runs = new Map<string, Run>();
@@ -964,10 +1095,26 @@ function runOf(join: SetupJoin): Run {
     startLine: undefined,
     reviewKey: null,
     materialized: null,
-    saved: record === null ? null : JSON.stringify(record),
+    saved: record === null ? null : savedTextOf(record, join.choice ?? null, join.hold === true),
     published: null,
-    reported: null
+    reported: null,
+    passDone: null,
+    choice: join.choice ?? null,
+    hold: join.hold === true,
+    identity: null,
+    viaLink: false,
+    copyLine: record?.rows.find((r) => r.id === 'code')?.sub ?? null,
+    copyState: null,
+    copySentence: null,
+    ownClone: null,
+    lastCopies: null,
+    choiceSure: false
   };
+}
+
+/** What a write of the record is compared by: the setup block, the choice and the hold (Phase 383, D16). */
+function savedTextOf(record: SetupRecord, choice: SharedCopyChoice | null, hold: boolean): string {
+  return JSON.stringify([record, choice, hold]);
 }
 
 /** Each row's own label, drawn when a composed one (a host, his Mac's name) is not text Tortie draws. */
@@ -1017,8 +1164,42 @@ function setupOf(run: Run): SharedSetup {
     ready,
     started: run.started,
     // Phase 379.1 (D3): the line is the argv's, read at every publish, never `launchDefaults`'.
-    line: ready && !run.started ? lineFor(argsNow()) : null
+    line: ready && !run.started ? lineFor(argsNow()) : null,
+    // Phase 383 (D9): appended, only before Start once the remote is known.
+    ...(copiesOnSheet(run) ? { copies: setupCopiesOf(run) } : {})
   };
+}
+
+/** Phase 383 (D9): the Code row draws its press before Start, once the share's remote is known. */
+function copiesOnSheet(run: Run): boolean {
+  return !run.started && run.remote !== null && rowState(run, 'remote') === 'done';
+}
+
+/**
+ * Phase 383 (D9): what the setup sheet is handed between presses: the copy the
+ * code is in when it was adopted, the fresh folder, the person's choice and
+ * any sentence. The whole list is read at the press ({@link copiesFor}).
+ */
+function setupCopiesOf(run: Run): SharedCopies {
+  const target = `j:${run.joinId}`;
+  const home = deps.home();
+  const copies: SharedCopy[] = [];
+  if (run.hold && run.folder !== null && rowState(run, 'code') === 'done') {
+    copies.push({
+      id: copyIdFor(target, run.folder),
+      folder: shownFolder(run.folder, home),
+      branch: run.copyState?.branch ?? null,
+      changes: run.copyState?.changes ?? null
+    });
+  }
+  return { copies, fresh: freshShownOf(run), chosen: chosenOf(run, target), sentence: run.copySentence, sure: true };
+}
+
+/** D9: what the person chose, as the press answers it: a copy's id, `fresh`, or null for Tortie's own choice. */
+function chosenOf(run: Run, target: string): string | null {
+  if (run.choice === null) return null;
+  if ('fresh' in run.choice) return 'fresh';
+  return copyIdFor(target, run.choice.folder);
 }
 
 /**
@@ -1069,22 +1250,30 @@ function recordOf(run: Run): SetupRecord {
   };
 }
 
-/** Write the record when a state changed (never for a progress tick), within the join record's bound. */
-function persist(run: Run): void {
-  if (disposed) return;
+/**
+ * Write the record when a state changed (never for a progress tick), within
+ * the join record's bound: the setup block, the folder, and since Phase 383
+ * (D16) the person's choice and the hold. True when the record holds it.
+ */
+function persist(run: Run): boolean {
+  if (disposed) return false;
   const record = recordOf(run);
-  const text = JSON.stringify(record);
-  if (text === run.saved) return;
+  const text = savedTextOf(record, run.choice, run.hold);
+  if (text === run.saved) return true;
   // The client's own bound: a block past it would make the joins file drop the whole orchestrator block.
-  if (Buffer.byteLength(text, 'utf8') > SHARED_SETUP_MAX_BYTES) {
+  if (Buffer.byteLength(JSON.stringify(record), 'utf8') > SHARED_SETUP_MAX_BYTES) {
     sharingLog.warn('the setup rows were too long to keep');
-    return;
+    return false;
   }
   try {
-    if (deps.saveJoin(run.joinId, { setup: record, clone: run.folder ?? run.join.clone })) run.saved = text;
+    if (deps.saveJoin(run.joinId, { setup: record, clone: run.folder ?? run.join.clone, choice: run.choice, hold: run.hold })) {
+      run.saved = text;
+      return true;
+    }
   } catch {
     sharingLog.warn('could not keep the setup rows');
   }
+  return false;
 }
 
 /** Report the step to his Mac's hub when it moved; the coordinator spaces the ops (`noteMemberSetup`), each one hub commit. */
@@ -1133,23 +1322,31 @@ function resend(run: Run): void {
 // Advancing the rows
 // ---------------------------------------------------------------------------
 
-/** One pass at a time per join; a call during a pass asks for one more. */
-async function advance(run: Run): Promise<void> {
+/**
+ * One pass at a time per join; a call during a pass asks for one more, and
+ * answers the pass in flight, which runs that one more before it ends (so a
+ * press that awaits it reads what the pass that saw it did, Phase 383).
+ */
+function advance(run: Run): Promise<void> {
   if (run.advancing) {
     run.again = true;
-    return;
+    return run.passDone ?? Promise.resolve();
   }
   run.advancing = true;
-  try {
-    do {
-      run.again = false;
-      await advanceOnce(run);
-    } while (run.again && !disposed && runs.get(run.joinId) === run);
-  } catch {
-    sharingLog.warn('a setup pass failed');
-  } finally {
-    run.advancing = false;
-  }
+  const done = (async (): Promise<void> => {
+    try {
+      do {
+        run.again = false;
+        await advanceOnce(run);
+      } while (run.again && !disposed && runs.get(run.joinId) === run);
+    } catch {
+      sharingLog.warn('a setup pass failed');
+    } finally {
+      run.advancing = false;
+    }
+  })();
+  run.passDone = done;
+  return done;
 }
 
 async function advanceOnce(run: Run): Promise<void> {
@@ -1164,6 +1361,11 @@ async function advanceOnce(run: Run): Promise<void> {
   const tree = deps.tree(run.joinId);
   run.tree = tree;
   advanceFolder(run, tree);
+  // Phase 383: a done Code row the pass will not keep (another share's copy, or not what the person chose) is
+  // drawn as next at once, never as done while the walk that replaces it runs.
+  if (run.remote !== null && rowState(run, 'code') === 'done' && run.cloneId === null && !codeKept(run)) {
+    setRow(run, 'code', 'next', ROW_CODE, WORD_NEXT);
+  }
   publish(run);
   const remoteDone = await advanceRemote(run, tree);
   publish(run);
@@ -1239,53 +1441,218 @@ function sentenceOf(err: unknown): string {
 }
 
 /**
- * The folder the code goes in (D18), walking the one plan ({@link
- * cloneFolderPlan}; Phase 379.2, D6): adopt `~/<name>` when it is a clone of
- * the remote; else the recorded folder when it is free, or adopted when it is
- * a clone of the remote; else the first free. Since Phase 379.6
- * (build/p3796/SPEC.md D3, D8) neither existing folder is adopted, nor is git
- * asked in it, unless `sharedFolderAdmits` says its `.tortie-shared` is absent
- * or this join's share's; a walk that passed one over says so once, with no
- * path.
+ * The folder the code goes in (D18; Phase 379.2 D6; Phase 379.6 D3, D8), since
+ * Phase 383 (build/p383/SPEC.md D1, D7, D9, D11) by ONE order, `./copies.ts`'s:
+ *
+ *   - the person's choice, when there is one, and nothing else: a folder they
+ *     chose is adopted when it reads as a copy now, and otherwise answered
+ *     with its sentence, never replaced; a fresh copy goes into the clone
+ *     Tortie finished for it in this process, else the fresh folder;
+ *   - else Tortie's default: the first candidate (`~/<name>`, the recorded
+ *     folder, each local project Tortie has open) that is a COPY of the
+ *     share's remote, else the fresh folder (the recorded folder when it is
+ *     free, else the first free `~/<name>-<n>`), so no clone starts while a
+ *     copy exists.
+ *
+ * A copy another share holds is passed over and never written, and a walk that
+ * passed one over says so once, with no path.
  */
-async function chooseFolder(run: Run, remote: string): Promise<{ folder: string; adopt: boolean } | null> {
-  let passedOver = false;
-  const admits = (folder: string): boolean => {
-    const yes = sharedFolderAdmits(folder, memberShareIdOf(run.joinId));
-    if (!yes) passedOver = true;
-    return yes;
+type Chosen =
+  | { folder: string; adopt: true; reading: CopyReading; said?: string }
+  | { folder: string; adopt: false; said?: string }
+  | { folder: string; refusal: string };
+
+/**
+ * The one plan (Phase 379.2, D6) as the walk reads it after Join: its recorded
+ * folder and its first free one. Since Phase 383 the candidates are read by
+ * `./copies.ts`, so the plan is asked here only for those two folders.
+ */
+function walkPlanOf(run: Run, remote: string | null): CloneFolderPlan | null {
+  return cloneFolderPlan(
+    { name: run.join.name, home: deps.home(), remote, recorded: run.folder ?? run.join.clone },
+    { taken: (path) => deps.taken(path), holdsClone, admits: () => false }
+  );
+}
+
+/** D7: the folder a fresh copy goes in: the recorded folder when it is free, else the first free one; null when none is. */
+function freshFolderOf(plan: CloneFolderPlan | null): string | null {
+  if (plan === null) return null;
+  if (plan.recorded !== null && !deps.taken(plan.recorded)) return plan.recorded;
+  return plan.free;
+}
+
+/** D9: the fresh folder as the menu names it: Tortie's own finished clone when the code is in one, else the next fresh folder. */
+function freshShownOf(run: Run): string | null {
+  const home = deps.home();
+  if (!run.hold && run.folder !== null && rowState(run, 'code') === 'done') return shownFolder(run.folder, home);
+  if (run.cloneId !== null && run.folder !== null) return shownFolder(run.folder, home);
+  // THE FIX ROUND (the matrix's M12b): a fresh choice goes back to the clone Tortie finished for it in this process
+  // (`chooseFolder`), so the menu names that clone, never a folder the press would not make.
+  const own = ownCloneOf(run);
+  if (own !== null) return shownFolder(own, home);
+  const fresh = freshFolderOf(walkPlanOf(run, run.remote));
+  return fresh === null ? null : shownFolder(fresh, home);
+}
+
+/** The clone Tortie finished for a fresh choice in this process, while it still stands, or null (D11). */
+function ownCloneOf(run: Run): string | null {
+  return run.ownClone !== null && kindAt(run.ownClone) === 'folder' ? run.ownClone : null;
+}
+
+/** The asks a reading makes of git, this module's own (the parent's origin read). */
+function copyAsk(): CopyAsk {
+  return {
+    isCloneOf: (folder, remote) => deps.isCloneOf(folder, remote),
+    originName: (folder) => deps.originName(folder),
+    copyState: (place) => deps.copyState(place)
   };
-  const said = (choice: { folder: string; adopt: boolean } | null): { folder: string; adopt: boolean } | null => {
-    if (passedOver) sharingLog.info('the setup passed over a copy another share holds');
-    return choice;
-  };
+}
+
+/** What a candidate must be after Join (D3): this join's share's marker or none, and the share's remote. */
+function wantAfterJoin(run: Run, remote: string): CopyWant {
+  return { shareId: memberShareIdOf(run.joinId), remote, repoName: null };
+}
+
+/** Every folder ANOTHER Orchestrator join of this Mac records, its code's and its choice's (D1's `exclude`). */
+function otherJoinFolders(except: string | null): string[] {
+  const out: string[] = [];
+  let ids: readonly string[] = [];
+  try {
+    ids = deps.joinIds();
+  } catch {
+    ids = [];
+  }
+  for (const id of ids) {
+    if (id === except) continue;
+    let other: SetupJoin | null = null;
+    try {
+      other = deps.join(id);
+    } catch {
+      other = null;
+    }
+    if (other === null) continue;
+    if (other.clone !== null) out.push(other.clone);
+    const choice = other.choice ?? null;
+    if (choice !== null && 'folder' in choice) out.push(choice.folder);
+  }
+  return out;
+}
+
+/** The folders of this Mac's own open projects after Join, through the setup's own core seam (D2), local only. */
+function openFolders(): string[] {
+  try {
+    const core = deps.core();
+    return core === null ? [] : localProjectFolders(core.listProjects());
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * D1 after Join: the candidates in order, the person's chosen folder last as
+ * `picked`, and the two the parent already adopted from (`~/<name>` and the
+ * recorded folder), which are read as it reads them (`./copies.ts`'s
+ * `asToday`).
+ */
+function candidatesAfterJoin(
+  run: Run,
+  remote: string,
+  plan: CloneFolderPlan | null,
+  picked: string | null,
+  leaveOut: readonly (string | null)[]
+): { folders: string[]; asToday: string[] } {
+  const name = cloneNameOf(run.join.name, remote);
+  const bare = join(deps.home(), name);
+  const exclude = otherJoinFolders(run.joinId);
+  for (const folder of leaveOut) if (folder !== null) exclude.push(folder);
+  const recorded = plan?.recorded ?? null;
+  const folders = candidateFolders({ bare, recorded, open: openFolders(), picked, exclude });
+  return { folders, asToday: recorded === null ? [bare] : [bare, recorded] };
+}
+
+async function chooseFolder(run: Run, remote: string): Promise<Chosen | null> {
+  const want = wantAfterJoin(run, remote);
+  const choice = run.choice;
+  // THE ONE PLAN (Phase 379.2, D6): the recorded folder and the first free one, as Into reads them before Join.
   const plan = cloneFolderPlan(
     { name: run.join.name, home: deps.home(), remote, recorded: run.folder ?? run.join.clone },
-    { taken: (path) => deps.taken(path), holdsClone, admits }
+    { taken: (path) => deps.taken(path), holdsClone, admits: () => false }
   );
-  if (plan === null) return said(null);
-  if (plan.adopt !== null && (await deps.isCloneOf(plan.adopt, remote))) return said({ folder: plan.adopt, adopt: true });
-  if (plan.recorded !== null) {
-    if (!deps.taken(plan.recorded)) return said({ folder: plan.recorded, adopt: false });
-    if (admits(plan.recorded) && (await deps.isCloneOf(plan.recorded, remote))) return said({ folder: plan.recorded, adopt: true });
+  let said: string | undefined;
+  if (choice !== null && 'folder' in choice) {
+    const asToday = candidatesAfterJoin(run, remote, plan, null, []).asToday.includes(choice.folder);
+    const reading = await readCandidate(choice.folder, want, copyAsk(), asToday);
+    if (reading.verdict === 'copy') return { folder: choice.folder, adopt: true, reading };
+    const sentence = copySentenceOf(reading.verdict) ?? COPY_CHANGED;
+    // THE FIX ROUND (the matrix's M18): a copy chosen BEFORE Join was named by its repository's name alone (D8),
+    // and Into promised `<copy> or <fresh>`: one that is not this share's copy once the remote is known goes the
+    // default's way, its sentence said. A choice read as a copy of this share's remote (pressed after Join in this
+    // process, or the folder the code is already in) is never replaced: its sentence is said (D7, D14).
+    if (runs.get(run.joinId) !== run) return null;
+    if (run.choiceSure || run.folder === choice.folder) return { folder: choice.folder, refusal: sentence };
+    run.choice = null;
+    said = sentence;
   }
-  return said(plan.free === null ? null : { folder: plan.free, adopt: false });
+  if (run.choice === null) {
+    // Tortie's default: the first copy in the one order.
+    let passedOver = false;
+    const walk = candidatesAfterJoin(run, remote, plan, null, []);
+    // THE FIX ROUND (the matrix's M19): the walk has the reading's own bound (D6), so a slow or hostile project
+    // listed before a copy delays the Code row by at most that, then the fresh folder is used, as at the parent.
+    const began = deps.now();
+    for (const folder of walk.folders) {
+      if (deps.now() - began >= COPIES_READ_MS) break;
+      const reading = await readCandidate(folder, want, copyAsk(), walk.asToday.includes(folder));
+      if (runs.get(run.joinId) !== run) return null;
+      if (reading.verdict === 'otherShare') passedOver = true;
+      if (reading.verdict === 'copy') {
+        if (passedOver) sharingLog.info('the setup passed over a copy another share holds');
+        return { folder, adopt: true, reading, ...(said === undefined ? {} : { said }) };
+      }
+    }
+    if (passedOver) sharingLog.info('the setup passed over a copy another share holds');
+  } else if (ownCloneOf(run) !== null) {
+    // A fresh copy chosen again: the clone Tortie finished for it in this process, where it stands (D11).
+    return { folder: ownCloneOf(run) as string, adopt: false };
+  }
+  const fresh = freshFolderOf(plan);
+  return fresh === null ? null : { folder: fresh, adopt: false, ...(said === undefined ? {} : { said }) };
+}
+
+/** Whether the Code row's done folder is the one the person's choice names (no choice: whatever the default chose). */
+function agreesWithChoice(run: Run): boolean {
+  const choice = run.choice;
+  if (choice === null) return true;
+  if ('folder' in choice) return run.folder === choice.folder && run.hold;
+  return !run.hold;
+}
+
+/**
+ * Phase 379.6 (build/p3796/SPEC.md D7): a done row keeps its folder after
+ * Start, and before Start only while that folder's `.tortie-shared` is still
+ * absent or this share's, so a join stuck on 0.120.0 to 0.122.0 in another
+ * share's copy chooses again once, after the update. Since Phase 383 (D9)
+ * before Start it also keeps it only while it is what the person chose.
+ */
+function codeKept(run: Run): boolean {
+  return (
+    rowState(run, 'code') === 'done' &&
+    run.folder !== null &&
+    deps.taken(run.folder) &&
+    (run.started || (sharedFolderAdmits(run.folder, memberShareIdOf(run.joinId)) && agreesWithChoice(run)))
+  );
 }
 
 async function advanceCode(run: Run): Promise<void> {
   const remote = run.remote;
   if (remote === null) return;
-  // Phase 379.6 (build/p3796/SPEC.md D7): a done row keeps its folder after
-  // Start, and before Start only while that folder's `.tortie-shared` is still
-  // absent or this share's, so a join stuck on 0.120.0 to 0.122.0 in another
-  // share's copy chooses again once, after the update.
-  if (
-    rowState(run, 'code') === 'done' &&
-    run.folder !== null &&
-    deps.taken(run.folder) &&
-    (run.started || sharedFolderAdmits(run.folder, memberShareIdOf(run.joinId)))
-  ) {
-    setRow(run, 'code', 'done', ROW_CODE, shownFolder(run.folder, deps.home()));
+  if (codeKept(run) && run.folder !== null) {
+    // D14: a relaunch reads the held copy's identity at its first pass.
+    if (run.hold && run.identity === null) {
+      run.viaLink = kindAt(run.folder) === 'link';
+      run.identity = identityOf(run.folder, run.viaLink);
+    }
+    setRow(run, 'code', 'done', ROW_CODE, shownFolder(run.folder, deps.home()), null, run.hold ? run.copyLine : null);
     return;
   }
   if (run.cloneId !== null) return; // a clone is in flight: its frames move the row
@@ -1300,9 +1667,22 @@ async function advanceCode(run: Run): Promise<void> {
     setRow(run, 'code', 'failed', ROW_CODE, CODE_NO_FOLDER);
     return;
   }
+  if ('refusal' in chosen) {
+    // D9, D14: the person's choice does not pass now: said, never replaced by another folder.
+    run.copySentence = chosen.refusal;
+    setRow(run, 'code', 'failed', ROW_CODE, shownFolder(chosen.folder, deps.home()));
+    return;
+  }
+  run.copySentence = chosen.said ?? null;
   run.folder = chosen.folder;
   const shown = shownFolder(chosen.folder, deps.home());
   if (chosen.adopt) {
+    // D12: an adopted copy is HELD until Start: the coordinator writes nothing into it.
+    run.hold = !run.started;
+    run.identity = chosen.reading.identity;
+    run.viaLink = chosen.reading.viaLink;
+    run.copyState = { branch: chosen.reading.branch, changes: chosen.reading.changes };
+    run.copyLine = copyLineOf(chosen.reading.branch, chosen.reading.changes);
     const core = deps.core();
     if (core !== null) {
       try {
@@ -1311,6 +1691,17 @@ async function advanceCode(run: Run): Promise<void> {
         sharingLog.warn('could not open the adopted clone as a project');
       }
     }
+    setRow(run, 'code', 'done', ROW_CODE, shown, null, run.hold ? run.copyLine : null);
+    codeDone(run);
+    return;
+  }
+  run.hold = false;
+  run.identity = null;
+  run.viaLink = false;
+  run.copyState = null;
+  run.copyLine = null;
+  if (deps.taken(chosen.folder)) {
+    // Tortie's own clone, finished for a fresh choice in this process: where it stands (D11).
     setRow(run, 'code', 'done', ROW_CODE, shown);
     codeDone(run);
     return;
@@ -1363,6 +1754,9 @@ function sinkFor(run: Run, cloneId: string, folder: string): SetupCloneSink {
         } else {
           const path = typeof done.path === 'string' && done.path.length > 0 ? done.path : folder;
           run.folder = path;
+          // Phase 383 (D11, D12): Tortie's own clone is not held, and a fresh choice made again goes back to it.
+          run.hold = false;
+          run.ownClone = path;
           setRow(run, 'code', 'done', ROW_CODE, shownFolder(path, deps.home()));
           codeDone(run);
         }
@@ -1568,6 +1962,7 @@ export function forgetSetup(named: string): void {
   if (joinId === null) return;
   const run = runs.get(joinId);
   if (run !== undefined) dropRun(run);
+  forgetCopyIds(`j:${joinId}`);
   ownRemove(deps.acceptedPath(joinId));
 }
 
@@ -1660,8 +2055,11 @@ function recordKeys(run: Run, names: readonly string[]): boolean {
 /** Accept a changed rule (D21): the version READ, recorded, then its files. False when it moved or could not be recorded. */
 export function acceptRules(named: string, versionRead: string): boolean {
   const run = runFor(named);
-  const tree = run === null ? null : currentTree(run);
-  if (run === null || tree === null || typeof versionRead !== 'string') return false;
+  // THE FIX ROUND (the attack's A5): the review is offered after Start alone; before it, Start records the rules and
+  // a held copy is written nothing (D12), so a press through the channel alone accepts nothing.
+  if (run === null || !run.started || run.hold) return false;
+  const tree = currentTree(run);
+  if (tree === null || typeof versionRead !== 'string') return false;
   const rules = rulesFilesOf(tree.files);
   if (rulesProblem(rules) !== null) return false;
   const version = rulesVersionOf(rules);
@@ -1756,24 +2154,61 @@ async function startOnce(run: Run, input: { versionRead: string; namesRead: stri
   if (unread.length > 0) return refused(setupNewKeys(run.join.from, unread.length));
   const core = deps.core();
   if (core === null) return refused(null);
+  // Phase 383 (D14): a HELD copy is read again by every rule and by its identity before anything is recorded; one
+  // that moved is refused with its sentence, nothing recorded, written or created, and never another folder chosen.
+  const moved = await heldCopyMoved(run);
+  if (runs.get(run.joinId) !== run || run.started || run.folder === null) return refused(null);
+  if (moved !== null) {
+    run.copySentence = moved;
+    resend(run);
+    return refused(moved);
+  }
+  // THE FIX ROUND (the attack's A2a): the re-check's identity was read when its reading first held the folder,
+  // before its git calls, so a folder swapped while git ran passed it. The identity is read again here, after the
+  // re-check's last await and synchronously, and must still be the one chosen.
+  if (run.hold && !sameIdentity(identityOf(run.folder, run.viaLink), run.identity)) {
+    run.copySentence = COPY_CHANGED;
+    resend(run);
+    return refused(COPY_CHANGED);
+  }
+  // After the re-check's last await nothing is awaited before the record, the hold cleared, the rules and the
+  // coordinator told (D14), in that order.
   // Refusal 8: the version and the names the sheet READ are recorded before anything runs.
   if (!recordRules(run, version, rules, rulesLinesOf(rules))) return refused(SETUP_START_NOT_SAVED);
   if (names.length > 0 && !recordKeys(run, names)) return refused(SETUP_START_NOT_SAVED);
-  if (!writeRules(run, version, rules)) return refused(SETUP_START_RULES_NOT_WRITTEN);
+  // THE FIX ROUND (the attack's A2b, A2c): a Start that clears the hold and then fails gives it back, so the next
+  // Start reads the copy again (D14) and the coordinator writes nothing more in it until a Start succeeds (D12).
+  const wasHeld = run.hold;
+  const refusedHeld = (result: SharedStartResult): SharedStartResult => {
+    if (wasHeld && !run.started) holdAgain(run);
+    return result;
+  };
+  if (run.hold) {
+    run.hold = false;
+    run.copySentence = null;
+    if (!persist(run)) {
+      run.hold = true;
+      return refused(SETUP_START_NOT_SAVED);
+    }
+  }
+  if (!writeRules(run, version, rules)) return refusedHeld(refused(SETUP_START_RULES_NOT_WRITTEN));
   run.materialized = version;
+  try {
+    deps.cloneReady(run.joinId);
+  } catch {
+    sharingLog.warn('could not hand the clone to the coordinator');
+  }
   let session: Session;
   try {
     const folder = run.folder;
-    const project =
-      core.listProjects().find((p) => p.path === folder && (p.machineId === undefined || p.machineId === 'local')) ??
-      (await core.addProject(folder));
+    const project = core.listProjects().find((p) => p.path === folder && isLocalProject(p)) ?? (await core.addProject(folder));
     // Phase 379.1's fix round: read again after the add's wait, right before the create, which is handed this
     // later read, as the parent's create was. A line it does not draw is not the line the sheet drew, whichever
     // way it moved: nothing is created and the setup goes to every window again. What was recorded above stays,
     // as after a create that failed, and the next press records it again.
     const extraArgs = argsNow();
-    if (extraArgs === null) return refused(null);
-    if (input.lineRead !== lineFor(extraArgs)) return lineMoved(run);
+    if (extraArgs === null) return refusedHeld(refused(null));
+    if (input.lineRead !== lineFor(extraArgs)) return refusedHeld(lineMoved(run));
     const created: CreateSessionInput = {
       name: SETUP_ORCHESTRATOR_NAME,
       projectPath: project.path,
@@ -1783,7 +2218,7 @@ async function startOnce(run: Run, input: { versionRead: string; namesRead: stri
     };
     session = await core.createSession(created);
   } catch (err) {
-    return refused(rowText(sentenceOf(err)) || null);
+    return refusedHeld(refused(rowText(sentenceOf(err)) || null));
   }
   run.started = true;
   run.session = session.id;
@@ -1794,6 +2229,59 @@ async function startOnce(run: Run, input: { versionRead: string; namesRead: stri
   // window opens it (its project's tab, the session in front).
   tellStarted({ joinId: run.join.id, sessionId: session.id });
   return { ok: true, sessionId: session.id, sentence: null };
+}
+
+/**
+ * Phase 383 (D14): the HELD copy Start would write into, read again: null when
+ * it is still the copy chosen (every rule of D3 over the share's remote, then
+ * its identity against the one read when it was chosen); else the sentence:
+ * {@link COPY_CHANGED} for a folder gone, turned into a link or another folder,
+ * D5's otherwise. A folder not held (a fresh clone of Tortie's, a join from
+ * before Phase 383) is not asked.
+ */
+async function heldCopyMoved(run: Run): Promise<string | null> {
+  if (!run.hold || run.folder === null || run.remote === null) return null;
+  const folder = run.folder;
+  const remote = run.remote;
+  const kind = kindAt(folder);
+  // Gone, turned into a link (or a link turned into a folder), or a link now aimed at another folder: changed.
+  if (kind !== (run.viaLink ? 'link' : 'folder')) return COPY_CHANGED;
+  const place = placeOf(folder);
+  if (place === null || (await realPathOf(folder)) !== place.real) return COPY_CHANGED;
+  const reading = await readCandidate(folder, wantAfterJoin(run, remote), copyAsk(), run.viaLink);
+  if (reading.verdict !== 'copy') return copySentenceOf(reading.verdict) ?? COPY_CHANGED;
+  const was = run.identity;
+  const now = reading.identity;
+  if (now === null) return COPY_CHANGED;
+  // A relaunch whose first pass has not read it yet: this reading is that first read (D14).
+  if (was === null) {
+    run.identity = now;
+    return null;
+  }
+  return was.dev !== now.dev || was.ino !== now.ino ? COPY_CHANGED : null;
+}
+
+/** Two identities of one folder (D14): both read, and the same device and inode. */
+function sameIdentity(now: CopyIdentity | null, was: CopyIdentity | null): boolean {
+  return now !== null && was !== null && now.dev === was.dev && now.ino === was.ino;
+}
+
+/**
+ * THE FIX ROUND: a Start that cleared the hold of an adopted copy and then
+ * failed (the rules not written, the line moved, the create refused) holds the
+ * copy again, kept in the record, and tells the coordinator, which then serves
+ * and writes nothing more in it (D12); the next Start reads it again (D14).
+ * What the failed Start already wrote stays, as after any failed create.
+ */
+function holdAgain(run: Run): void {
+  if (runs.get(run.joinId) !== run || run.started || run.folder === null) return;
+  run.hold = true;
+  if (!persist(run)) sharingLog.warn('could not keep the copy held after a Start that failed');
+  try {
+    deps.cloneReady(run.joinId);
+  } catch {
+    sharingLog.warn('could not hand the clone to the coordinator');
+  }
 }
 
 /** Tell every {@link onStarted} listener, each on its own: the one loop Start's tell and Open's both run. */
@@ -1847,8 +2335,205 @@ export function onStarted(cb: (started: SharedStarted) => void): () => void {
   return () => startedListeners.delete(cb);
 }
 
+// ---------------------------------------------------------------------------
+// PHASE 383 (build/p383/SPEC.md D8 to D11): THE TWO PRESSES. Each reads the
+// candidates ONCE, at the press, never from an effect or a timer; the window
+// never sends a path: a copy is an opaque id minted here, a picked folder
+// comes from main's own panel.
+// ---------------------------------------------------------------------------
+
+/** The copies one reading found, as the menu draws them, the target's ids kept to that reading. */
+function sharedCopiesOf(
+  target: string,
+  readings: readonly CopyReading[],
+  rest: { fresh: string | null; choice: SharedCopyChoice | null; sentence: string | null; sure: boolean }
+): SharedCopies {
+  const home = deps.home();
+  const copies = readings.map((r) => ({ id: copyIdFor(target, r.folder), folder: shownFolder(r.folder, home), branch: r.branch, changes: r.changes }));
+  keepCopyIds(target, readings.map((r) => r.folder));
+  let chosen: string | null = null;
+  if (rest.choice !== null) {
+    if ('fresh' in rest.choice) chosen = 'fresh';
+    else {
+      const folder = rest.choice.folder;
+      chosen = readings.some((r) => r.folder === folder) ? copyIdFor(target, folder) : null;
+    }
+  }
+  return { copies, fresh: rest.fresh, chosen, sentence: rest.sentence, sure: rest.sure };
+}
+
+/** The last answer the join sheet's press was given, per link (one link is held at a time). */
+let arrivalCopies: { readonly handle: string; readonly copies: SharedCopies } | null = null;
+
+/**
+ * D8: BEFORE JOIN, the copies Tortie can name for a link: D1's candidates with
+ * no recorded folder (the join has recorded nothing) and the share's remote not
+ * known, each read by D3 with its NAME test (the origin's repository name is
+ * the project's own folder name) and no share (no marker can be the join's
+ * yet). `fresh` is the Into row's own folder ({@link intoOf}); `sure` false.
+ * Null when the project's name is no folder name (Into names none either).
+ */
+export async function copiesBeforeJoin(name: string, home: string, handle: string | null = null): Promise<SharedCopies | null> {
+  const repoName = ownFolderNameOf(name);
+  if (repoName === null) return null;
+  const held = handle === null ? null : choiceHeldFor(handle);
+  const picked = held !== null && 'folder' in held ? held.folder : null;
+  let open: string[] = [];
+  try {
+    open = localProjectFolders(copiesDeps().projects());
+  } catch {
+    open = [];
+  }
+  const bare = join(home, repoName);
+  const folders = candidateFolders({ bare, recorded: null, open, picked, exclude: otherJoinFolders(null) });
+  const { copies } = await readCopies(folders, picked, { shareId: null, remote: null, repoName }, copyAsk(), [bare]);
+  const answer = sharedCopiesOf(`h:${handle ?? ''}`, copies, { fresh: intoOf(name, home)?.folder ?? null, choice: held, sentence: null, sure: false });
+  if (handle !== null) arrivalCopies = { handle, copies: answer };
+  return answer;
+}
+
+/**
+ * D9, D10: BEFORE JOIN, the person's press on Into's menu, held beside the link
+ * in main (`./copies.ts`) and carried into the join's record at its first
+ * hold. A stale id answers the copies again with no sentence; a picked folder
+ * is held to every rule of D3 with the name test, and one that does not pass
+ * answers its sentence with the choice unchanged; a cancel changes nothing.
+ */
+export async function chooseCopyBeforeJoin(handle: string, name: string, home: string, press: SharedCopyPress): Promise<SharedCopies | null> {
+  const target = `h:${handle}`;
+  const last = arrivalCopies !== null && arrivalCopies.handle === handle ? arrivalCopies.copies : null;
+  const again = (): Promise<SharedCopies | null> => copiesBeforeJoin(name, home, handle);
+  if ('copy' in press) {
+    const folder = folderOfCopyId(target, press.copy);
+    if (folder === null || last === null) return again();
+    holdChoiceFor(handle, { folder });
+    return remember(handle, { ...last, chosen: press.copy, sentence: null });
+  }
+  if ('fresh' in press) {
+    holdChoiceFor(handle, { fresh: true });
+    return last === null ? again() : remember(handle, { ...last, chosen: 'fresh', sentence: null });
+  }
+  const repoName = ownFolderNameOf(name);
+  if (repoName === null) return null;
+  const picked = await copiesDeps().pickFolder(name);
+  if (picked === null) return last ?? again();
+  const sentence = await pickedRefusal(picked, otherJoinFolders(null), { shareId: null, remote: null, repoName });
+  if (sentence !== null) return remember(handle, { ...(last ?? (await again()) ?? emptyCopies(false)), sentence });
+  holdChoiceFor(handle, { folder: picked });
+  return again();
+}
+
+/** The join sheet's last answer kept, then handed back. */
+function remember(handle: string, copies: SharedCopies): SharedCopies {
+  arrivalCopies = { handle, copies };
+  return copies;
+}
+
+function emptyCopies(sure: boolean): SharedCopies {
+  return { copies: [], fresh: null, chosen: null, sentence: null, sure };
+}
+
+/** D10: a picked folder's sentence when it does not pass D3 (another join of this Mac's folder is another share's), else null. */
+async function pickedRefusal(picked: string, others: readonly string[], want: CopyWant): Promise<string | null> {
+  // THE FIX ROUND: only a folder another join of this Mac records is another share's; any other path the order
+  // drops (one not absolute) cannot be used.
+  if (candidateFolders({ bare: null, recorded: null, open: [], picked, exclude: [] }).length === 0) return copySentenceOf('cannot');
+  if (candidateFolders({ bare: null, recorded: null, open: [], picked, exclude: others }).length === 0) return copySentenceOf('otherShare');
+  return copySentenceOf((await readCandidate(picked, want, copyAsk())).verdict);
+}
+
+/**
+ * D9: AFTER JOIN, before Start, once the share's remote is known: every copy
+ * of D1's order that IS the share's remote (`sure`), the fresh folder (or
+ * Tortie's own finished clone, which is never listed as a copy), and the
+ * person's choice. Null after Start, before the remote is known, or for a
+ * join that is not an Orchestrator.
+ */
+export async function copiesFor(named: string): Promise<SharedCopies | null> {
+  const run = runFor(named);
+  if (run === null || !copiesOnSheet(run) || run.remote === null) return null;
+  const remote = run.remote;
+  const choice = run.choice;
+  const picked = choice !== null && 'folder' in choice ? choice.folder : null;
+  const ownFolder = !run.hold && run.folder !== null && (rowState(run, 'code') === 'done' || run.cloneId !== null) ? run.folder : null;
+  // THE FIX ROUND (the matrix's M12b): Tortie's own finished clone is the fresh item, never listed as a copy, even
+  // while the code is in a copy the person chose.
+  const walk = candidatesAfterJoin(run, remote, walkPlanOf(run, remote), picked, [ownFolder, ownCloneOf(run)]);
+  const { copies } = await readCopies(walk.folders, picked, wantAfterJoin(run, remote), copyAsk(), walk.asToday);
+  if (runs.get(run.joinId) !== run || run.started) return null;
+  const held = run.hold && run.folder !== null ? copies.find((c) => c.folder === run.folder) : undefined;
+  if (held !== undefined) {
+    run.copyState = { branch: held.branch, changes: held.changes };
+    run.copyLine = copyLineOf(held.branch, held.changes);
+  }
+  const answer = sharedCopiesOf(`j:${run.joinId}`, copies, { fresh: freshShownOf(run), choice, sentence: run.copySentence, sure: true });
+  run.lastCopies = answer;
+  return answer;
+}
+
+/**
+ * D9 to D11: AFTER JOIN, the person's press on the Code row's menu. A copy:
+ * the Code row is done in it at once, nothing cloned and nothing written (a
+ * clone in flight for another choice is cancelled through the engine, which
+ * removes its temporary sibling). Fresh: the clone starts (or the one Tortie
+ * finished for it stands). Pick: the panel, the folder held to every rule.
+ * Kept in the join record. Null after Start: nothing chooses again (379.6 D7).
+ */
+export async function chooseCopy(named: string, press: SharedCopyPress): Promise<SharedCopies | null> {
+  const run = runFor(named);
+  // copiesOnSheet holds "not started": after Start nothing chooses again (379.6 D7).
+  if (run === null || !copiesOnSheet(run) || run.remote === null) return null;
+  const target = `j:${run.joinId}`;
+  let choice: SharedCopyChoice;
+  if ('copy' in press) {
+    const folder = folderOfCopyId(target, press.copy);
+    if (folder === null) return copiesFor(run.joinId);
+    choice = { folder };
+  } else if ('fresh' in press) {
+    choice = { fresh: true };
+  } else {
+    const picked = await copiesDeps().pickFolder(run.join.name);
+    if (runs.get(run.joinId) !== run || run.started || run.remote === null) return null;
+    if (picked === null) return run.lastCopies ?? copiesFor(run.joinId);
+    const sentence = await pickedRefusal(picked, otherJoinFolders(run.joinId), wantAfterJoin(run, run.remote));
+    if (sentence !== null) {
+      const last = run.lastCopies ?? (await copiesFor(run.joinId)) ?? emptyCopies(true);
+      return { ...last, sentence };
+    }
+    // THE FIX ROUND: Tortie's own finished clone picked through the panel is the fresh item it already is.
+    const own = ownCloneOf(run);
+    choice = own !== null && placeOf(own)?.real === placeOf(picked)?.real ? { fresh: true } : { folder: picked };
+  }
+  await applyChoice(run, choice);
+  if (runs.get(run.joinId) !== run || run.started) return null;
+  if ('pick' in press || run.lastCopies === null) return copiesFor(run.joinId);
+  run.lastCopies = { ...run.lastCopies, fresh: freshShownOf(run), chosen: chosenOf(run, target), sentence: run.copySentence };
+  return run.lastCopies;
+}
+
+/** D11: the choice taken, the record written, and the pass that honours it awaited. */
+async function applyChoice(run: Run, choice: SharedCopyChoice): Promise<void> {
+  run.choice = choice;
+  run.choiceSure = true;
+  run.copySentence = null;
+  if (run.cloneId !== null && 'folder' in choice) {
+    // A clone in flight for another choice: cancelled through the engine, which removes its temporary sibling.
+    const cloneId = run.cloneId;
+    run.cloneId = null;
+    try {
+      deps.cloner()?.cancel(cloneId);
+    } catch {
+      sharingLog.warn('the setup clone could not be cancelled');
+    }
+    setRow(run, 'code', 'next', ROW_CODE, WORD_NEXT);
+  }
+  publish(run);
+  await advance(run);
+}
+
 /** Tests only: forget every run and listener, and put the defaults back. */
 export function resetSetupForTests(): void {
+  arrivalCopies = null;
   for (const run of runs.values()) dropRun(run);
   runs.clear();
   setupListeners.clear();

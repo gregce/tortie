@@ -497,6 +497,8 @@ describe('OP2: openOrchestratorProject tells the started listeners exactly when 
     configureSetupWorld({
       tree: (id) => (id === START ? tree : null),
       isCloneOf: async () => true,
+      // Phase 383 (build/p383/SPEC.md D6): git's own word on the folder, answered here as the origin is, so no process starts.
+      copyState: async () => ({ toplevel: true, listed: true, branch: 'main', changes: 0 }),
       core: () => ({
         listProjects: () => [...projects],
         listSessions: () => [],

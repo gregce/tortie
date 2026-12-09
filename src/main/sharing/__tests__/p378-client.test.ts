@@ -1004,8 +1004,9 @@ describe('p378 — the sharing registrar', () => {
     const owner = fakeOwner();
     ipcHandlers.clear();
     registerSharingIpc({} as never, { owner: () => owner.port as never });
-    // Phase 379 registers its 13 channels beside Phase 378's 23 (build/p379/SPEC.md §7.1).
-    expect([...ipcHandlers.keys()].filter((c) => c.startsWith('sharing:')).length).toBe(36);
+    // Phase 379 registers its 13 channels beside Phase 378's 23 (build/p379/SPEC.md §7.1), and Phase 383 its 2
+    // (`sharing:copies`, `sharing:chooseCopy`; build/p383/SPEC.md D9).
+    expect([...ipcHandlers.keys()].filter((c) => c.startsWith('sharing:')).length).toBe(38);
     expect(await call('sharing:status')).toBe(owner.status);
     await call('sharing:proposeShare', P1);
     await call('sharing:removeMac', 'dev-1');

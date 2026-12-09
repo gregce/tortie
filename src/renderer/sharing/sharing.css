@@ -31,6 +31,11 @@
  * phone-section.css's two-class overrides decide inside a step exactly as on
  * the Phone page, and in the Settings window the two equal rules change
  * nothing. settings.css itself is never loaded in the main window.
+ *
+ * PHASE 383 (build/p383/SPEC.md D9) adds the copy choice's button, drawn in
+ * the join sheet's Into row and the setup sheet's Code row: the row's own
+ * words at the row's own size and colour, with a chevron after them, so the
+ * resting face reads as it did and the press shows it opens a menu.
  */
 
 .modal.sharing-sheet {
@@ -606,4 +611,35 @@
 :where(.modal.sharing-sheet) .set-inline-btn:focus-visible {
   border-radius: var(--r-sm);
   box-shadow: var(--focus-ring);
+}
+
+/* ------------------------------------------------- the copy choice (383) */
+
+/* The row's words are the button's text: it keeps the row's size, colour and
+   ellipsis, and the chevron says a menu opens. */
+.sharing-copy-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 var(--space-1);
+  border-radius: var(--r-sm);
+  font: inherit;
+  vertical-align: baseline;
+}
+
+.sharing-copy-choice:hover {
+  color: var(--text-primary);
+}
+
+.sharing-copy-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sharing-copy-choice > .sharing-copy-mark {
+  flex: 0 0 auto;
 }

@@ -27,9 +27,16 @@
  * the way back's two halves and the wiring's subscriptions on the first
  * synchronous lines, the coordinator joined after the door's join and before
  * the core's dispose, the setup's clone beside the window's (row I3).
+ *
+ * PHASE 383 (build/p383/SPEC.md D2, D10, D13) composes the copies of a share's
+ * code the second Mac already has over this Mac's own open projects, and opens
+ * the native folder panel for `Use a folder I already have…` HERE, because the
+ * sharing domain takes only `app` from electron: folders only, on that press
+ * alone, called as a member, and never in a harness launch whose panel is still
+ * Electron's own.
  */
 
-import { app, BrowserWindow, powerMonitor, session, type IpcMain } from 'electron';
+import { app, BrowserWindow, dialog, powerMonitor, session, type IpcMain, type OpenDialogOptions } from 'electron';
 import { writeSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { disposeActionsIpc, registerActionsIpc } from './actions';
@@ -157,7 +164,7 @@ import { PocketHost, registerPocketIpc, type PocketSharingPort } from './pocket/
 // (started here and stopped in the ordered disposer below), and the filters
 // that keep a joined project's sessions out of everything this Mac's own door,
 // alerts, start and logins read (build/p378/SPEC.md D30).
-import { setJoinLinkReaders } from './sharing/arrival';
+import { setJoinLinkReaders, takeJoinArrival } from './sharing/arrival';
 import { broadcastSharing, registerSharingIpc, type SharingOrchestratorPort } from './sharing/ipc';
 import {
   clientForJoin,
@@ -207,11 +214,19 @@ import {
   stopKeys
 } from './sharing/keys';
 import { builderKeysEnvFor } from './sharing/keys-env';
+// PHASE 383 (build/p383/SPEC.md D2, D9, D10, D13): the copies of a share's code this Mac already has, read over
+// this Mac's own open projects, and the native folder panel, opened here because the sharing domain takes only
+// `app` from electron.
+import { configureCopies, takeChoiceFor } from './sharing/copies';
 import {
   acceptKeys as acceptSharedKeys,
   acceptRules as acceptSharedRules,
   beginSetup,
+  chooseCopy as chooseSharedCopy,
+  chooseCopyBeforeJoin,
   configureSetup,
+  copiesBeforeJoin,
+  copiesFor as sharedCopiesFor,
   disposeSetup,
   intoOf,
   onReview as onSharedReview,
@@ -368,6 +383,62 @@ export interface MainCapabilityDeps {
 export type MainDisposeOutcome = 'proceed' | 'killed';
 
 /**
+ * PHASE 383 (build/p383/SPEC.md D13): Electron's own `dialog.showOpenDialog`,
+ * as {@link installMainCapabilities} found it, which runs once at app ready
+ * (read there and not at load, so a test's electron with no `dialog` loads
+ * this module as before). Never called through this reference: it is
+ * compared, so a harness launch whose panel is still Electron's opens none, a
+ * harness launch that never installed opens none, and a probe that replaced the
+ * member through main's inspector after the app was ready gets its recorder.
+ */
+let shippedShowOpenDialog: unknown;
+
+/** Electron's own panel as it is now, or undefined when this process's electron has no `dialog`. */
+function panelNow(): unknown {
+  try {
+    return dialog.showOpenDialog;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * PHASE 383 (D10, D13): the native folder panel, folders only, opened on the
+ * press of `Use a folder I already have…` alone (the copies' `pickFolder`
+ * seam). Called as a MEMBER at the press, never a held reference. Null for a
+ * cancel; and in a harness launch whose panel is still Electron's own, null
+ * with one line and no panel at all, so no run opens one on his screen.
+ */
+async function pickCopyFolder(name: string): Promise<string | null> {
+  if (isHarnessLaunch(process.env) && (shippedShowOpenDialog === undefined || panelNow() === shippedShowOpenDialog)) {
+    getLog('sharing').info('the folder panel was not opened: a harness launch');
+    return null;
+  }
+  const options: OpenDialogOptions = {
+    properties: ['openDirectory'],
+    defaultPath: homedir(),
+    buttonLabel: 'Use',
+    message: `Choose your copy of ${name}.`
+  };
+  const win = BrowserWindow.getFocusedWindow();
+  const answer = win !== null && !win.isDestroyed() ? await dialog.showOpenDialog(win, options) : await dialog.showOpenDialog(options);
+  if (answer.canceled) return null;
+  const folder = answer.filePaths[0];
+  return typeof folder === 'string' && folder.length > 0 ? folder : null;
+}
+
+/**
+ * PHASE 383 (D9): the project's name of the Orchestrator link the slot holds
+ * under `handle`, as the Into row reads it (the link's name, else its Mac's),
+ * or null when the slot holds no such link, or a link the judge refused.
+ */
+function orchestratorArrivalName(handle: string): string | null {
+  const arrival = takeJoinArrival();
+  if (arrival === null || arrival.handle !== handle || arrival.refusal !== null || arrival.flavor !== 'orchestrator') return null;
+  return arrival.project.length > 0 ? arrival.project : arrival.from;
+}
+
+/**
  * Install every app-ready capability, in the pre-move order, and hand back
  * the one ordered disposer. Handlers are lazy (each awaits getGmuxCore()),
  * so installing them in every mode is free and keeps harness renderers from
@@ -377,6 +448,8 @@ export function installMainCapabilities(
   deps: MainCapabilityDeps
 ): () => Promise<MainDisposeOutcome> {
   const { ipcMain } = deps;
+  // PHASE 383 (D13): Electron's own panel, as installed, before anything could ask for it.
+  shippedShowOpenDialog = panelNow();
 
   // Native menu bar (About / Edit roles for terminal copy-paste / every
   // DESIGN.md §4 shortcut mirrored; ⌘W = close editor tab, never the
@@ -767,7 +840,19 @@ export function installMainCapabilities(
     onReview: (cb) => onSharedReview(cb),
     onWrote: (cb) => onWaybackWrote(cb),
     // THE FIX ROUND (lens C): Start made a session; the main window opens it.
-    onStarted: (cb) => onSharedStarted(cb)
+    onStarted: (cb) => onSharedStarted(cb),
+    // PHASE 383 (D9): the copies the press reads and the press. Before Join by the link the slot holds now (an
+    // Orchestrator link the judge passed, by its handle), after Join by the join.
+    copies: async (input) => {
+      if ('joinId' in input) return sharedCopiesFor(input.joinId);
+      const name = orchestratorArrivalName(input.handle);
+      return name === null ? null : copiesBeforeJoin(name, homedir(), input.handle);
+    },
+    chooseCopy: async (input) => {
+      if ('joinId' in input) return chooseSharedCopy(input.joinId, input.choice);
+      const name = orchestratorArrivalName(input.handle);
+      return name === null ? null : chooseCopyBeforeJoin(input.handle, name, homedir(), input.choice);
+    }
   };
   registerSharingIpc(ipcMain, { owner: sharingOwner, orchestrator: sharingOrchestrator });
   stopSharingBroadcasts = broadcastSharing({ owner: sharingOwner, orchestrator: sharingOrchestrator });
@@ -791,6 +876,17 @@ export function installMainCapabilities(
   // projects and sessions alone. A join stored by its first hold begins its
   // setup through the one seam the joins hand on.
   const setupClones = new CloneEngine();
+  // PHASE 383 (D2, D10, D13): the copies' candidates read this Mac's own open projects (joined tabs dropped, a
+  // project on another machine left out by the copies' one local test), and the panel is the one below.
+  configureCopies({
+    projects: () => {
+      const core = pocketCore;
+      return core === null ? [] : ownProjectsOf(core.listProjects());
+    },
+    pickFolder: (name) => pickCopyFolder(name),
+    home: () => homedir(),
+    userData: () => app.getPath('userData')
+  });
   configureSetup({
     cloner: () => ({
       start: (input, sink) => setupClones.start(input, sink),
@@ -815,6 +911,8 @@ export function installMainCapabilities(
   startSharedProjects({
     ownPublicName,
     beginSetup: (joinId) => beginSetup(joinId),
+    // PHASE 383 (D9, D16): the choice the join sheet's press held beside the link, carried into the join's record.
+    takeCopyChoice: (handle) => takeChoiceFor(handle),
     openOrchestrator: (joinId) => {
       if (openOrchestratorProject(joinId)) raiseAppWindow();
     }

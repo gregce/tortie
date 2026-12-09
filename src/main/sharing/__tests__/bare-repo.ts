@@ -29,7 +29,9 @@ export function makeBare(root: string, git: (cwd: string, args: string[]) => str
   git(work, ['init', '--quiet', '-b', 'main']);
   writeFileSync(join(work, 'README.md'), 'p1\n');
   git(work, ['-c', 'user.name=t', '-c', 'user.email=t@invalid', 'add', 'README.md']);
-  git(work, ['-c', 'user.name=t', '-c', 'user.email=t@invalid', 'commit', '--quiet', '-m', 'one']);
+  // Phase 383 (build/p383/SPEC.md §0): every fixture commit with automatic gc and maintenance off, so no detached
+  // `git gc --auto` outlives the commit and runs a program the repository later names.
+  git(work, ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'user.name=t', '-c', 'user.email=t@invalid', 'commit', '--quiet', '-m', 'one']);
   const bare = join(root, 'p1.git');
   git(root, ['clone', '--quiet', '--bare', work, bare]);
   return bare;

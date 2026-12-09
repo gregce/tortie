@@ -58,6 +58,20 @@
  * `git check-ignore --no-index` does not match it. A secret committed, renamed
  * and then ignored is hidden on both sides.
  *
+ * ## A copy the second Mac may adopt (Phase 383)
+ *
+ * And since Phase 383 (build/p383/SPEC.md D6), the second Mac's reading of a
+ * copy it may adopt: {@link copyStateOf} asks git, through {@link filesGit}
+ * alone, whether a folder is its repository's own top (`rev-parse
+ * --show-toplevel`) and named by its own worktree list (`worktree list
+ * --porcelain -z`), then its branch (`symbolic-ref --quiet --short HEAD`, or a
+ * detached HEAD's short id) and how many changes it holds (`status
+ * --porcelain=v1 -z --ignore-submodules=all --no-renames
+ * --untracked-files=normal`, its records counted, untracked files among them).
+ * A call that fails or passes its bound answers null for its field; nothing
+ * throws to the caller. Measured over a repository naming an fsmonitor, hooks
+ * and filter drivers: none ran and the index did not move (§0.1 item 6).
+ *
  * It starts nothing but git, and logs nothing.
  */
 
@@ -310,4 +324,71 @@ export async function historyShows(place: Place, paths: readonly string[]): Prom
   if (checked.code !== 0 && checked.code !== 1) return paths.map(() => false);
   for (const record of recordsOf(checked.stdout)) ignored.add(record);
   return paths.map((path, i) => shaped[i] === true && (tracked.has(path) || !ignored.has(path)));
+}
+
+// ---------------------------------------------------------------------------
+// PHASE 383 (build/p383/SPEC.md D6): a copy the second Mac may adopt
+// ---------------------------------------------------------------------------
+
+/** What the second Mac reads of a copy it may adopt: each field null when git could not say. */
+export interface CopyState {
+  /** git's own top of the repository is the place's real path itself. */
+  readonly toplevel: boolean;
+  /** git's own worktree list names the place's real path. */
+  readonly listed: boolean;
+  /** The branch, or a detached HEAD's short id; null when git could not say. */
+  readonly branch: string | null;
+  /** How many records `git status` gives (untracked files among them); null when git could not say in its bound. */
+  readonly changes: number | null;
+}
+
+/** The most a worktree list or a status may hold here before it is read as unknown. */
+const COPY_ANSWER_BYTES = 4 * 1024 * 1024;
+
+/** One git call of a copy's reading, settled: null when it failed or passed its bound, never a throw. */
+async function settled(call: Promise<GitResult>): Promise<GitResult | null> {
+  try {
+    return await call;
+  } catch {
+    return null;
+  }
+}
+
+/** The first line of an answer, trimmed, when it is exact text; else null. */
+function firstLineOf(output: Buffer): string | null {
+  const text = exactText(output);
+  if (text === null) return null;
+  const line = text.split('\n')[0]?.trim() ?? '';
+  return line.length === 0 ? null : line;
+}
+
+/**
+ * PHASE 383, D6: what a copy is, by git alone, every call through
+ * {@link filesGit} (so FD8 reads it: the head, the emptied drivers,
+ * `GIT_NO_LAZY_FETCH`, `--ignore-submodules=all` on its status). The branch and
+ * the count are asked only once the folder is its repository's own top AND is
+ * named by its worktree list (a planted `.git` file passes the first and fails
+ * the second; `core.worktree` aimed elsewhere fails the first, §0.1 item 6).
+ * Never throws; logs nothing.
+ */
+export async function copyStateOf(place: Place): Promise<CopyState> {
+  const top = await settled(filesGit(place, ['rev-parse', '--show-toplevel'], SMALL_ANSWER_BYTES));
+  const toplevel = top !== null && top.code === 0 && firstLineOf(top.stdout) === place.real;
+  if (!toplevel) return { toplevel: false, listed: false, branch: null, changes: null };
+  const list = await settled(filesGit(place, ['worktree', 'list', '--porcelain', '-z'], COPY_ANSWER_BYTES));
+  const listed = list !== null && list.code === 0 && recordsOf(list.stdout).includes(`worktree ${place.real}`);
+  if (!listed) return { toplevel: true, listed: false, branch: null, changes: null };
+  let branch: string | null = null;
+  const named = await settled(filesGit(place, ['symbolic-ref', '--quiet', '--short', 'HEAD'], SMALL_ANSWER_BYTES));
+  if (named !== null && named.code === 0) branch = firstLineOf(named.stdout);
+  else if (named !== null && named.code === 1) {
+    // Exit 1 is a detached HEAD: drawn as its short id.
+    const id = await settled(filesGit(place, ['rev-parse', '--short', 'HEAD'], SMALL_ANSWER_BYTES));
+    if (id !== null && id.code === 0) branch = firstLineOf(id.stdout);
+  }
+  const status = await settled(
+    filesGit(place, ['status', '--porcelain=v1', '-z', '--ignore-submodules=all', '--no-renames', '--untracked-files=normal'], COPY_ANSWER_BYTES)
+  );
+  const changes = status !== null && status.code === 0 ? status.stdout.toString('latin1').split('\0').filter((r) => r.length > 0).length : null;
+  return { toplevel: true, listed: true, branch, changes };
 }

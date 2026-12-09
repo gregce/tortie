@@ -33,6 +33,9 @@
  * - AD7 a join stuck before this phase chooses again once; a started one never.
  * - AD8 the rule as written, read with the TypeScript parser, each clause
  *   asked again over an in-memory copy with it broken, red beside a comment.
+ *   MOVED BY PHASE 383 (build/p383/SPEC.md D1, D3, D4, D7): the shape is asked
+ *   in `../copies.ts`'s `readCandidate` before any git, and the done row's
+ *   keep is `codeKept`'s.
  *
  * Every path and name is invented; nothing reaches past this file's scratch
  * folder; no agent runs.
@@ -810,6 +813,7 @@ describe('AD7: a join stuck in another share’s copy chooses again once, before
 
 const SETUP = join(__dirname, '..', 'setup.ts');
 const FOLDER = join(__dirname, '..', 'folder.ts');
+const COPIES = join(__dirname, '..', 'copies.ts');
 
 function parse(name: string, text: string): ts.SourceFile {
   return ts.createSourceFile(name, text, ts.ScriptTarget.Latest, true);
@@ -838,32 +842,36 @@ function enclosingFunction(n: ts.Node): string | null {
   return null;
 }
 
-/** Up through parentheses and awaits. */
-function outward(n: ts.Node): ts.Node {
-  let at = n;
-  while (at.parent !== undefined && (ts.isParenthesizedExpression(at.parent) || ts.isAwaitExpression(at.parent))) at = at.parent;
-  return at;
-}
-
 function isCallTo(n: ts.Node, name: string): boolean {
   let at = n;
   while (ts.isParenthesizedExpression(at) || ts.isAwaitExpression(at)) at = at.expression;
   return ts.isCallExpression(at) && calleeOf(at) === name;
 }
 
-/** AD8's rule, as problems. */
-function ruleProblems(setupText: string, folderText: string): string[] {
+/**
+ * AD8's rule, as problems. MOVED BY PHASE 383 (build/p383/SPEC.md D1, D3, D4,
+ * D7): the walk reads its candidates through `../copies.ts`'s `readCandidate`,
+ * which asks `../folder.ts`'s `sharedFolderShape` (what `sharedFolderAdmits`
+ * now reads through) BEFORE any git, so the recorded folder's ask moved there;
+ * the done row's keep moved into `codeKept`, which also asks the person's
+ * choice.
+ */
+function ruleProblems(setupText: string, folderText: string, copiesText: string): string[] {
   const problems: string[] = [];
   const sf = parse('setup.ts', setupText);
   const asks = all(sf, ts.isCallExpression).filter((c) => calleeOf(c) === 'sharedFolderAdmits');
   const where = asks.map((c) => enclosingFunction(c)).sort();
-  if (JSON.stringify(where) !== JSON.stringify(['advanceCode', 'chooseFolder', 'intoOf'])) problems.push(`sharedFolderAdmits( is asked in ${JSON.stringify(where)}`);
+  if (JSON.stringify(where) !== JSON.stringify(['codeKept', 'intoOf'])) problems.push(`sharedFolderAdmits( is asked in ${JSON.stringify(where)}`);
   for (const c of asks) {
     const fn = enclosingFunction(c);
     const second = c.arguments[1];
     if (fn === 'intoOf' && second?.kind !== ts.SyntaxKind.NullKeyword) problems.push('intoOf asks with a share');
-    if ((fn === 'chooseFolder' || fn === 'advanceCode') && second?.getText(sf) !== 'memberShareIdOf(run.joinId)') problems.push(`${String(fn)} asks of another share`);
+    if (fn === 'codeKept' && second?.getText(sf) !== 'memberShareIdOf(run.joinId)') problems.push(`${String(fn)} asks of another share`);
   }
+  // After Join every candidate is read with this join's own share (wantAfterJoin).
+  const wantFn = all(sf, ts.isFunctionDeclaration).find((f) => f.name?.text === 'wantAfterJoin');
+  const shareProp = wantFn === undefined ? undefined : all(wantFn, ts.isPropertyAssignment).find((p) => ts.isIdentifier(p.name) && p.name.text === 'shareId');
+  if (shareProp === undefined || shareProp.initializer.getText(sf) !== 'memberShareIdOf(run.joinId)') problems.push('the walk reads its candidates with another share');
   // The plan: adopt is `holdsClone(bare) && admits(bare) ? bare : null`, in that order.
   const plan = all(sf, ts.isFunctionDeclaration).find((f) => f.name?.text === 'cloneFolderPlan');
   const adopt = plan === undefined ? undefined : all(plan, ts.isPropertyAssignment).find((p) => ts.isIdentifier(p.name) && p.name.text === 'adopt');
@@ -877,39 +885,41 @@ function ruleProblems(setupText: string, folderText: string): string[] {
   ) {
     problems.push('the plan’s adopt is not holdsClone(bare) && admits(bare)');
   }
-  // chooseFolder: every git ask of the recorded folder is the right of an && whose left asks admits(.
-  const choose = all(sf, ts.isFunctionDeclaration).find((f) => f.name?.text === 'chooseFolder');
-  const recordedAsks = choose === undefined ? [] : all(choose, ts.isCallExpression).filter((c) => calleeOf(c) === 'isCloneOf' && c.arguments[0]?.getText(sf) === 'plan.recorded');
-  if (recordedAsks.length === 0) problems.push('chooseFolder asks git of no recorded folder');
-  for (const c of recordedAsks) {
-    const at = outward(c);
-    const parent = at.parent;
-    if (
-      parent === undefined ||
-      !ts.isBinaryExpression(parent) ||
-      parent.operatorToken.kind !== ts.SyntaxKind.AmpersandAmpersandToken ||
-      parent.right !== at ||
-      !isCallTo(parent.left, 'admits')
-    ) {
-      problems.push('chooseFolder asks git of the recorded folder before admits');
-    }
+  // copies.ts readCandidate: the shared folder's shape, for the wanted share, is asked before every git ask.
+  const cf = parse('copies.ts', copiesText);
+  const read = all(cf, ts.isFunctionDeclaration).find((f) => f.name?.text === 'readCandidate');
+  const calls = read === undefined ? [] : all(read, ts.isCallExpression);
+  const shape = calls.filter((c) => calleeOf(c) === 'sharedFolderShape');
+  const gits = calls.filter((c) => ['isCloneOf', 'originName', 'copyState'].includes(calleeOf(c) ?? ''));
+  if (shape.length !== 1) problems.push(`readCandidate asks sharedFolderShape ${String(shape.length)} times, not once`);
+  else {
+    if (shape[0]?.arguments[1]?.getText(cf) !== 'want.shareId') problems.push('readCandidate asks the shape of another share');
+    if (gits.length === 0) problems.push('readCandidate asks git nothing');
+    for (const g of gits) if ((shape[0]?.getStart(cf) ?? 0) > g.getStart(cf)) problems.push('readCandidate asks git before the shape');
   }
-  // advanceCode: the done row's early return holds `run.started || sharedFolderAdmits(…)`.
-  const advance = all(sf, ts.isFunctionDeclaration).find((f) => f.name?.text === 'advanceCode');
-  const ors = advance === undefined ? [] : all(advance, ts.isBinaryExpression).filter((b) => b.operatorToken.kind === ts.SyntaxKind.BarBarToken);
-  const heal = ors.find((b) => b.left.getText(sf) === 'run.started' && isCallTo(b.right, 'sharedFolderAdmits'));
-  if (heal === undefined) problems.push('advanceCode’s early return does not ask run.started || sharedFolderAdmits(');
-  // folder.ts: the question reads the marker through markerOf alone, and writes nothing.
+  // codeKept: the done row's keep holds `run.started || (sharedFolderAdmits(…) && …)`.
+  const kept = all(sf, ts.isFunctionDeclaration).find((f) => f.name?.text === 'codeKept');
+  const ors = kept === undefined ? [] : all(kept, ts.isBinaryExpression).filter((b) => b.operatorToken.kind === ts.SyntaxKind.BarBarToken);
+  const leftOfAnd = (n: ts.Node): ts.Node => {
+    let at = n;
+    while (ts.isParenthesizedExpression(at)) at = at.expression;
+    return ts.isBinaryExpression(at) && at.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken ? at.left : at;
+  };
+  const heal = ors.find((b) => b.left.getText(sf) === 'run.started' && isCallTo(leftOfAnd(b.right), 'sharedFolderAdmits'));
+  if (heal === undefined) problems.push('codeKept does not ask run.started || (sharedFolderAdmits( …)');
+  // folder.ts: the question reads the marker through markerOf alone, and writes nothing; admits reads through it.
   const ff = parse('folder.ts', folderText);
-  const question = all(ff, ts.isFunctionDeclaration).find((f) => f.name?.text === 'sharedFolderAdmits');
-  if (question === undefined) {
-    problems.push('folder.ts declares no sharedFolderAdmits');
+  const question = all(ff, ts.isFunctionDeclaration).find((f) => f.name?.text === 'sharedFolderShape');
+  const admits = all(ff, ts.isFunctionDeclaration).find((f) => f.name?.text === 'sharedFolderAdmits');
+  if (question === undefined || admits === undefined) {
+    problems.push('folder.ts declares no sharedFolderShape or no sharedFolderAdmits');
   } else {
-    const calls = all(question, ts.isCallExpression).map(calleeOf);
-    if (!calls.includes('markerOf')) problems.push('the question does not read the marker through markerOf');
+    const qcalls = all(question, ts.isCallExpression).map(calleeOf);
+    if (!qcalls.includes('markerOf')) problems.push('the question does not read the marker through markerOf');
     for (const banned of ['readAt', 'readSmall', 'replaceAt', 'writeNewAt', 'takeAwayAt', 'mkdir', 'takeAway']) {
-      if (calls.includes(banned)) problems.push(`the question calls ${banned}`);
+      if (qcalls.includes(banned)) problems.push(`the question calls ${banned}`);
     }
+    if (!all(admits, ts.isCallExpression).map(calleeOf).includes('sharedFolderShape')) problems.push('sharedFolderAdmits does not read through sharedFolderShape');
   }
   return problems;
 }
@@ -923,38 +933,51 @@ function edit(text: string, from: string, to: string): string {
 describe('AD8: the rule as written (read with the TypeScript parser)', () => {
   const setupText = readFileSync(SETUP, 'utf8');
   const folderText = readFileSync(FOLDER, 'utf8');
+  const copiesText = readFileSync(COPIES, 'utf8');
   const PLAN = 'adopt: ask.holdsClone(bare) && ask.admits(bare) ? bare : null,';
-  const RECORDED = 'if (admits(plan.recorded) && (await deps.isCloneOf(plan.recorded, remote)))';
+  // Phase 383 moved these anchors on purpose (build/p383/SPEC.md D1, D3, D4, D7).
+  const SHAPE = `      const shape = sharedFolderShape(folder, want.shareId);
+      if (shape === 'other') return no('otherShare');
+      if (shape === 'refused') return no('cannot');
+`;
   const INTO = 'admits: (folder) => sharedFolderAdmits(folder, null)';
-  const HEAL = '(run.started || sharedFolderAdmits(run.folder, memberShareIdOf(run.joinId)))';
-  const MARKER = 'return shareId !== null && markerOf({ place, at: [SHARED_FOLDER_NAME] }) === shareId;';
+  const HEAL = '(run.started || (sharedFolderAdmits(run.folder, memberShareIdOf(run.joinId)) && agreesWithChoice(run)))';
+  const MARKER = 'const marker = markerOf({ place, at: [SHARED_FOLDER_NAME] });';
 
   it('AD8 the shipping files hold the rule', () => {
-    for (const anchor of [PLAN, RECORDED, INTO, HEAL]) expect(setupText).toContain(anchor);
+    for (const anchor of [PLAN, INTO, HEAL]) expect(setupText).toContain(anchor);
+    expect(copiesText).toContain(SHAPE);
     expect(folderText).toContain(MARKER);
-    expect(ruleProblems(setupText, folderText)).toEqual([]);
+    expect(ruleProblems(setupText, folderText, copiesText)).toEqual([]);
   });
 
   it('AD8 each clause broken reads red; a comment beside each reads green', () => {
-    const broken: Record<string, [string, string]> = {
-      planWithoutAdmits: [edit(setupText, PLAN, 'adopt: ask.holdsClone(bare) ? bare : null,'), folderText],
-      planAdmitsFirst: [edit(setupText, PLAN, 'adopt: ask.admits(bare) && ask.holdsClone(bare) ? bare : null,'), folderText],
-      recordedGitFirst: [edit(setupText, RECORDED, 'if ((await deps.isCloneOf(plan.recorded, remote)) && admits(plan.recorded))'), folderText],
-      recordedWithoutAdmits: [edit(setupText, RECORDED, 'if (await deps.isCloneOf(plan.recorded, remote))'), folderText],
-      intoHandedAShare: [edit(setupText, INTO, "admits: (folder) => sharedFolderAdmits(folder, memberShareIdOf('0'.repeat(16)))"), folderText],
-      healWithoutTheQuestion: [edit(setupText, HEAL, 'true'), folderText],
-      healWithoutStarted: [edit(setupText, HEAL, 'sharedFolderAdmits(run.folder, memberShareIdOf(run.joinId))'), folderText],
+    const afterGit = edit(edit(copiesText, SHAPE, ''), '      // (f) git', `${SHAPE}      // (f) git`);
+    const broken: Record<string, [string, string, string]> = {
+      planWithoutAdmits: [edit(setupText, PLAN, 'adopt: ask.holdsClone(bare) ? bare : null,'), folderText, copiesText],
+      planAdmitsFirst: [edit(setupText, PLAN, 'adopt: ask.admits(bare) && ask.holdsClone(bare) ? bare : null,'), folderText, copiesText],
+      shapeAfterGit: [setupText, folderText, afterGit],
+      shapeDropped: [setupText, folderText, edit(copiesText, SHAPE, '')],
+      shapeOfNoShare: [setupText, folderText, edit(copiesText, 'sharedFolderShape(folder, want.shareId)', 'sharedFolderShape(folder, null)')],
+      walkOfNoShare: [edit(setupText, 'return { shareId: memberShareIdOf(run.joinId), remote, repoName: null };', 'return { shareId: null, remote, repoName: null };'), folderText, copiesText],
+      intoHandedAShare: [edit(setupText, INTO, "admits: (folder) => sharedFolderAdmits(folder, memberShareIdOf('0'.repeat(16)))"), folderText, copiesText],
+      healWithoutTheQuestion: [edit(setupText, HEAL, 'true'), folderText, copiesText],
+      healWithoutStarted: [edit(setupText, HEAL, '(sharedFolderAdmits(run.folder, memberShareIdOf(run.joinId)) && agreesWithChoice(run))'), folderText, copiesText],
       questionReadsDirectly: [
         setupText,
-        edit(folderText, MARKER, "return shareId !== null && readAt(place, [SHARED_FOLDER_NAME], SHARED_MARKER, 64)?.body.toString('utf8').trim() === shareId;")
+        edit(folderText, MARKER, "const marker = readAt(place, [SHARED_FOLDER_NAME], SHARED_MARKER, 64)?.body.toString('utf8').trim() ?? null;"),
+        copiesText
       ]
     };
-    for (const [name, [s, f]] of Object.entries(broken)) {
-      expect(ruleProblems(s, f).length, name).toBeGreaterThan(0);
+    for (const [name, [s, f, c]] of Object.entries(broken)) {
+      expect(ruleProblems(s, f, c).length, name).toBeGreaterThan(0);
     }
     let commented = setupText;
-    for (const anchor of [PLAN, RECORDED, HEAL]) commented = edit(commented, anchor, `/* a comment changes nothing */ ${anchor}`);
-    const commentedFolder = edit(folderText, MARKER, `// A comment beside the read changes nothing.\n    ${MARKER}`);
-    expect(ruleProblems(commented, commentedFolder)).toEqual([]);
+    for (const anchor of [PLAN, HEAL]) commented = edit(commented, anchor, `/* a comment changes nothing */ ${anchor}`);
+    const commentedFolder = edit(folderText, MARKER, `// A comment beside the read changes nothing.
+    ${MARKER}`);
+    const commentedCopies = edit(copiesText, SHAPE, `      // A comment beside the shape changes nothing.
+${SHAPE}`);
+    expect(ruleProblems(commented, commentedFolder, commentedCopies)).toEqual([]);
   });
 });

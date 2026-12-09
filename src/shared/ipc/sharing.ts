@@ -414,7 +414,44 @@ export interface SharedSetup {
    * when Start is pressed.
    */
   line: string | null;
+  /**
+   * APPENDED (Phase 383, build/p383/SPEC.md D9): present only before Start,
+   * once the share's remote is known, so the Code row draws its press. The
+   * full list is read at the press (`sharing:copies`).
+   */
+  copies?: SharedCopies;
 }
+
+/**
+ * PHASE 383 (build/p383/SPEC.md D9): one copy of a share's code this Mac
+ * already has, as the press's native menu draws it. `id` is opaque, minted by
+ * main for this reading; the window never sends a path back.
+ */
+export interface SharedCopy {
+  id: string;
+  /** The folder as the rows draw it (`~/code/p1`). */
+  folder: string;
+  /** Its branch, or a detached HEAD's short id; null when git could not say. */
+  branch: string | null;
+  /** How many changes it holds (untracked files among them); null when git could not say in its bound. */
+  changes: number | null;
+}
+
+/** PHASE 383 (D9): what one press reads: the copies in D1's order, the fresh folder, the choice and any sentence. */
+export interface SharedCopies {
+  copies: SharedCopy[];
+  /** The folder a fresh copy goes in, as the rows draw it; null when no folder is free. */
+  fresh: string | null;
+  /** The person's choice: a copy's id, `fresh`, or null for Tortie's own choice (the first copy, else fresh). */
+  chosen: string | null;
+  /** One of main's sentences about the last choice (a picked folder that does not pass), or null. */
+  sentence: string | null;
+  /** False before Join, when a copy is named by its repository's name; true once the share's remote is known. */
+  sure: boolean;
+}
+
+/** PHASE 383 (D9): a press on the menu: a copy by its id, a fresh copy, or the folder panel. */
+export type SharedCopyPress = { copy: string } | { fresh: true } | { pick: true };
 
 /**
  * What Review shows before Accept (D20, D21): the pending rules version and
@@ -595,6 +632,13 @@ export interface SharingInvokeChannelMap {
   'sharing:confirmGive': { req: [input: { joinId: string; lineRead: string }]; res: SharedJoin[] };
   /** Lower You give to Read: a narrowing, no press beyond this one (D29). */
   'sharing:lowerGive': { req: [joinId: string]; res: SharedJoin[] };
+  /**
+   * PHASE 383 (build/p383/SPEC.md D9), appended: the copies of the code this Mac already has, read ONCE at a press,
+   * before Join by the link's `handle`, after Join by the `joinId`. Null when there is nothing to choose.
+   */
+  'sharing:copies': { req: [input: { handle: string } | { joinId: string }]; res: SharedCopies | null };
+  /** PHASE 383 (D9 to D11), appended: the person's press on that menu; null after Start, when nothing chooses again. */
+  'sharing:chooseCopy': { req: [input: ({ handle: string } | { joinId: string }) & { choice: SharedCopyPress }]; res: SharedCopies | null };
 }
 
 /** The `sharing:*` channels under the spec's own name (build/p378/SPEC.md §6.1). */
@@ -744,5 +788,8 @@ export interface GmuxSharingExtras {
     // Phase 379's fix round (lens C), appended.
     onStarted(cb: (started: SharedStarted) => void): () => void;
     onTakenBack(cb: (takenBack: SharedTakenBack) => void): () => void;
+    // Phase 383 (build/p383/SPEC.md D9), appended.
+    copies(input: { handle: string } | { joinId: string }): Promise<SharedCopies | null>;
+    chooseCopy(input: ({ handle: string } | { joinId: string }) & { choice: SharedCopyPress }): Promise<SharedCopies | null>;
   };
 }

@@ -83,6 +83,12 @@
  * Main's line drops its `your` for that reach (its fix round), so the share
  * sheet reads 34 words before the press and 37 after it, his brief's 37, and
  * the three Sessions sheets 73.
+ *
+ * PHASE 383 APPENDS THE COPY CHOICE'S WORDS (build/p383/SPEC.md D9, §5), at the
+ * end: the native menu's fresh copy and folder items and a copy's line under
+ * its folder. They are drawn behind a press alone, so no resting face gains a
+ * word and every count above stands. The sentences a choice answers with are
+ * main's (`src/main/sharing/copies.ts`, D5), drawn as given.
  */
 
 import type { SharedFlavor, SharedLevel } from '@shared/shared-projects';
@@ -535,3 +541,30 @@ export const FILES_AND_HISTORY = 'Files and history';
 export const sharedFilesReadOnly = (from: string): string => `Read only. These files are on ${from}.`;
 /** PHASE 382's FIX ROUND: beside the band, a shared file past the cap says how much of it is drawn. */
 export const sharedFileCut = (shown: number, size: number): string => `Showing the first ${shown.toLocaleString('en-US')} of ${size.toLocaleString('en-US')} bytes.`;
+
+// ---------------------------------------------------------------------------
+// Phase 383: the copy of the code an Orchestrator join uses (build/p383/SPEC.md
+// D9, §5). Behind the Into row's and the Code row's press, in the NATIVE menu
+// alone: no resting face gains a word. The four sentences a choice can answer
+// with are main's (`src/main/sharing/copies.ts`, D5) and are drawn as given.
+// ---------------------------------------------------------------------------
+
+/** The menu's item for a new copy, after the copies Tortie found, when a folder is free. */
+export const freshCopyIn = (folder: string): string => `A fresh copy in ${folder}`;
+/** The menu's last item, which opens the folder panel from main. */
+export const USE_A_FOLDER_I_HAVE = 'Use a folder I already have…';
+/** A copy's line under its folder when nothing in it is changed. */
+export const NO_CHANGES = 'no changes';
+/** A copy's changes, as git's status counts them (untracked files among them, §15 question 3). */
+export const uncommittedChanges = (n: number): string => (n === 1 ? '1 uncommitted change' : `${String(n)} uncommitted changes`);
+/**
+ * A copy's line under its folder in the menu: its branch and its changes, each
+ * left out when main could not read it (D6 answers null for a call that failed
+ * or ran past its bound). Null when neither was read.
+ */
+export function copySublabel(branch: string | null, changes: number | null): string | null {
+  const parts: string[] = [];
+  if (branch !== null && branch !== '') parts.push(branch);
+  if (changes !== null && Number.isInteger(changes) && changes >= 0) parts.push(changes === 0 ? NO_CHANGES : uncommittedChanges(changes));
+  return parts.length === 0 ? null : parts.join(' · ');
+}

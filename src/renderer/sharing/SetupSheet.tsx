@@ -41,12 +41,22 @@
  * window's stores with it, the rule the share sheet keeps. Every colour and
  * measure is a token; its two inline styles (the bar's width, a failed row's
  * mark) are token-only because the phase gives it no stylesheet of its own.
+ *
+ * THE CODE ROW'S PRESS (Phase 383, build/p383/SPEC.md D9, D11). Before Start,
+ * while main sends the copies a join may use (`SharedSetup.copies`), the Code
+ * row's right-hand words are a press (`CopyChoice`) with main's words as its
+ * text: it reads main's copies once and opens a NATIVE menu of them, a fresh
+ * copy and `Use a folder I already have…`, and sends the one item pressed.
+ * Main's sentence for a folder it would not use is drawn under the rows, as
+ * given, until the next press answers. After Start nothing chooses again
+ * (379.6 D7): the row is main's words, drawn as before, with no press.
  */
 
 import React, { useEffect, useRef, useState } from 'react';
-import type { SharedRulesReview, SharedSetup, SharedSetupRow } from '@shared/ipc';
+import type { SharedCopies, SharedRulesReview, SharedSetup, SharedSetupRow } from '@shared/ipc';
 import { gmuxBridge } from '../bridge';
 import { AgentIcon, Codicon } from '../icons';
+import { CopyChoice } from './CopyChoice';
 import { RulesReviewBody, bareJoinId } from './RuleSheet';
 import { sheetKeyDown } from './ShareSheet';
 import { BTN_HIDE, BTN_LATER, BTN_REVIEW, BTN_START, readyTitle, setupTitle } from './sharing-copy';
@@ -87,8 +97,12 @@ function RowMark({ row, index }: { row: SharedSetupRow; index: number }): React.
   }
 }
 
-/** One of the six rows, as main composed it. */
-function SetupRowView({ row, index }: { row: SharedSetupRow; index: number }): React.JSX.Element {
+/**
+ * One of the six rows, as main composed it. `choice`, the Code row's press
+ * before Start, is drawn in the place of its right-hand words, which it
+ * carries as its own text (Phase 383).
+ */
+function SetupRowView({ row, index, choice = null }: { row: SharedSetupRow; index: number; choice?: React.ReactNode }): React.JSX.Element {
   const bar = row.state === 'running' && row.percent !== null;
   return (
     <div
@@ -104,7 +118,11 @@ function SetupRowView({ row, index }: { row: SharedSetupRow; index: number }): R
           {row.id === 'claude' ? <AgentIcon agent="claude" size={14} className="sharing-glyph" /> : null}
           {row.label}
         </span>
-        {row.detail.length > 0 ? (
+        {choice !== null ? (
+          <span className="phone-step-state" title={row.detail}>
+            {choice}
+          </span>
+        ) : row.detail.length > 0 ? (
           <span className="phone-step-state" title={row.detail}>
             {row.detail}
           </span>
@@ -142,6 +160,10 @@ export interface SetupSheetViewProps {
   busy: boolean;
   /** The last press's refusal, main's one sentence, or null (a refusal with nothing to say draws none). */
   refused: string | null;
+  /** Main's sentence from the Code row's last press (Phase 383, D5), or null. */
+  copySentence?: string | null;
+  /** Main's copies after the Code row's press read or answered them. */
+  onCopies?(copies: SharedCopies): void;
   onHide(): void;
   onLater(): void;
   onReview(): void;
@@ -153,10 +175,23 @@ export function startMayPress(props: Pick<SetupSheetViewProps, 'setup' | 'review
   return props.setup.ready && !props.setup.started && props.review !== null && !props.busy;
 }
 
+/**
+ * PURE. Whether the Code row draws its press (Phase 383, D11): main sent the
+ * copies, which it does only before Start, and Start has not run.
+ */
+export function codeRowChooses(setup: SharedSetup): boolean {
+  return !setup.started && setup.copies !== undefined && setup.copies !== null;
+}
+
+/** A view with no listener: what a press answered is dropped. */
+const noCopies = (): void => undefined;
+
 /** The sheet as drawn, from props alone (the tests render this). */
 export function SetupSheetView(props: SetupSheetViewProps): React.JSX.Element {
   const { setup, review, reviewing } = props;
   const ready = setup.ready && !setup.started;
+  const chooses = codeRowChooses(setup);
+  const copySentence = chooses && props.copySentence !== undefined && props.copySentence !== null && props.copySentence !== '' ? props.copySentence : null;
   const title = ready ? readyTitle(setup.name) : setupTitle(setup.name);
   return (
     <div className="modal-scrim">
@@ -173,9 +208,24 @@ export function SetupSheetView(props: SetupSheetViewProps): React.JSX.Element {
         <h2 className="modal-title">{title}</h2>
         <div className="sharing-steps phone-steps">
           {setup.rows.map((row, i) => (
-            <SetupRowView key={row.id} row={row} index={i} />
+            <SetupRowView
+              key={row.id}
+              row={row}
+              index={i}
+              choice={
+                chooses && row.id === 'code' ? (
+                  <CopyChoice target={{ joinId: setup.joinId }} text={row.detail} onCopies={props.onCopies ?? noCopies} />
+                ) : null
+              }
+            />
           ))}
         </div>
+        {copySentence !== null ? (
+          // Main's sentence for a folder it would not use (D5), as given.
+          <p className="sharing-sentence" data-setup-copy-sentence="">
+            {copySentence}
+          </p>
+        ) : null}
         {ready ? (
           props.refused !== null ? (
             <p className="sharing-sentence" data-setup-refusal="">
@@ -243,6 +293,7 @@ export function SetupSheet(props: { joinId: string; onClose: () => void }): Reac
   const [reviewing, setReviewing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [refused, setRefused] = useState<string | null>(null);
+  const [copySentence, setCopySentence] = useState<string | null>(null);
 
   // The setup, read on open and followed.
   useEffect(() => {
@@ -329,6 +380,21 @@ export function SetupSheet(props: { joinId: string; onClose: () => void }): Reac
       reviewing={reviewing}
       busy={busy}
       refused={refused}
+      copySentence={copySentence}
+      onCopies={(copies) => {
+        // Main's word on the press; the next press's answer replaces it.
+        setCopySentence(copies.sentence);
+        // The Code row is main's: read the setup once more, so the row draws
+        // the choice whether or not main's `sharing:setup` has come yet.
+        const api = sharingApi();
+        if (api === null) return;
+        void api.setup(joinId).then(
+          (next) => {
+            if (next !== null) setSetup(next);
+          },
+          () => undefined
+        );
+      }}
       onHide={() => closeRef.current()}
       onLater={() => closeRef.current()}
       onReview={() => setReviewing((r) => !r)}

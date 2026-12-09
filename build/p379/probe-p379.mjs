@@ -69,9 +69,23 @@
  *      naming no socket so its scratch server outlives the quit, ended by the
  *      native Quit row clicked in main; then again at HEAD over the SAME
  *      profile, naming its socket (the update).
+ *  13. to 15. (PHASE 383, build/p383/SPEC.md §8) TWO MORE JOINERS after
+ *      REJOINPARENT, one launch at a time while the owner runs, each finding
+ *      this file's LOGGING GIT first on its PATH and its login shell's (every
+ *      git the app runs read from outside it): COPYPARENT at the COPY PARENT
+ *      (`P383_PARENT_CHECKOUT`, a BUILT 220d6ef3, where an open copy of the
+ *      project gets a second clone; exit 2 without it when CP is asked), its
+ *      HOME holding a copy at `~/code/p1`, opened before the link; then
+ *      COPYHEAD at HEAD, its HOME holding the copies CO to CX read, launched
+ *      once (naming its socket) or, when CR is asked, twice over the same
+ *      profile: first naming no socket and ended by the native Quit row, then
+ *      again naming it. Before any press each copy's main has `ui:popupMenu`,
+ *      `Menu.prototype.popup` and `dialog.showOpenDialog` replaced through its
+ *      inspector by recorders that answer the run's script, so no native menu
+ *      and no folder panel opens on his screen.
  *
- * Only each copy's LAST launch names its socket (4, 5, each of 6 to 10, and
- * 12), so the sessions PA made live through every arm and the helper's census
+ * Only each copy's LAST launch names its socket (4, 5, each of 6 to 10, 12,
+ * and since Phase 383 copyparent's and copyhead's last), so the sessions PA made live through every arm and the helper's census
  * reads his session names, read only, around each of those launches; its
  * teardown ends each scratch server. The three start copies and the three adopt
  * copies are each of role joiner (the dial relay, GIT_SSL_CAINFO and the
@@ -80,8 +94,10 @@
  * `<run>/startparent-profile` (`gmux-p379q…`), `<run>/skipoff-profile`
  * (`gmux-p379f…`), `<run>/handedit-profile` (`gmux-p379h…`),
  * `<run>/adoptparent-profile` (`gmux-p379b…`), `<run>/adopthead-profile`
- * (`gmux-p379a…`) and `<run>/rejoinparent-profile` (`gmux-p379r…`); no profile
- * path of the eight is a prefix of another.
+ * (`gmux-p379a…`), `<run>/rejoinparent-profile` (`gmux-p379r…`), and since
+ * Phase 383 `<run>/copyparent-profile` (`gmux-p379c…`) and
+ * `<run>/copyhead-profile` (`gmux-p379d…`); no profile path of the ten is a
+ * prefix of another.
  *
  * WHAT IS REAL. The owner's door, published through the STAND-IN Tailscale
  * (build/p330/tailscale-standin.mjs behind GMUX_TAILSCALE_BIN, preflighted by
@@ -230,13 +246,48 @@
  *        profile: that join's Code row `~/p1-2` within 60 s, one clone, Start
  *        makes ONE `orchestrator` there with the second share's marker, and
  *        `~/p1` as launch 1 left it
+ *   CP   (Phase 383) copyparent at the copy parent: ~/code/p1, a copy opened
+ *        before the link; Into ~/p1; Join; the Code row clones a SECOND copy
+ *        into ~/p1; ~/code/p1 as planted, and no git of the setup in it
+ *   CO   (Phase 383) copyhead: ~/code/p1 opened; Into ~/p1 at rest (no process
+ *        before a press), ~/code/p1 or ~/p1 once pressed and dismissed; Join
+ *        alone; the Code row done there (main · no changes), nothing cloned,
+ *        no .tortie-shared before Start; ONE session in it; the marker after;
+ *        ~/code/p1 as planted; the setup's git there D6's alone, none moving
+ *        a copy, none in a planted folder no candidate names
+ *   CD   (Phase 383) ~/work/p1 on feature with two changes, opened: the menu's
+ *        line feature · 2 uncommitted changes; Join; Start in it; every file
+ *        byte for byte, HEAD, refs, config and status equal, no moving git
+ *   CK   (Phase 383) Use a folder I already have…, the panel answered by the
+ *        run: a cancel, another remote, another share's copy, a linked shared
+ *        folder, a link to a copy (each its sentence, Into kept), ~/mine/p1
+ *        chosen; Join; Start in it; every refused folder as it was
+ *   CW   (Phase 383) ~/wt/p1, a worktree of ~/code/p1, opened: offered with
+ *        feature; Join; Start in it; the worktree as planted
+ *   CF   (Phase 383) ~/p1 a copy: A fresh copy in ~/p1-2 chosen before Join;
+ *        ~/p1-2 cloned; ~/p1 as planted, no shared folder
+ *   CR   (Phase 383) a choice made on the setup sheet (~/keep/p1 through the
+ *        panel), the native Quit, a relaunch: the sheet draws it, Start uses
+ *        it, ~/p1 untouched
+ *   CX   (Phase 383) the attack: a copy whose .git/config names eleven
+ *        programs (a file monitor, five hooks, filter drivers, one
+ *        empty-named, an alternate-refs command, a FIFO excludes file), each
+ *        a canary recording the git that ran it, picked and started: none
+ *        before Start, none ever from the setup's or the files door's git
+ *        (a control copy shows them writing); then a copy swapped for a link
+ *        after Join: Start draws That folder changed since you chose it.
+ *        Choose again. and makes nothing, both folders as they were
+ *   CM   (Phase 383) stated, not driven: a project on another machine is
+ *        never offered; the run has no second machine, and the vitest row CC3
+ *        is its proof
  *   PH   the phone throughout: its answers H0's but the clock (since Phase
  *        379.1, one point more after the start copies, since Phase 379.2 one
- *        more after adopthead, and since Phase 379.6 one more after
- *        rejoinparent)
+ *        more after adopthead, since Phase 379.6 one more after
+ *        rejoinparent, and since Phase 383 one more after copyhead)
  *   RUN  hygiene (since Phase 379.1, over the start copies too, since Phase
- *        379.2 over the adopt copies and their plants, and since Phase 379.6
- *        over rejoinparent's two launches)
+ *        379.2 over the adopt copies and their plants, since Phase 379.6
+ *        over rejoinparent's two launches, and since Phase 383 over the copy
+ *        copies, their plants and their menu and panel recorders)
  *
  * WHAT IT NEVER PRINTS. A link, its secret or keys, a canary value, and the
  * joining Mac's label (which the joining copy chooses, and may be a computer's
@@ -267,13 +318,21 @@
  * first run at 3.3 rising to 31.3, which waited out RUN's 180 s history check.
  * RU's first launch quits by the native Quit row with main's inspector let go
  * first: held across the quit, a Node process waits for its debugger to
- * disconnect and never ends (measured by that integrator).
+ * disconnect and never ends (measured by that integrator). Phase 383's two copy
+ * copies (CP to CX): 633 s for every arm with them, all 38 passing (the Phase 383
+ * integrator's second run, 2026-12-08, at load averages of 35 falling to 12; CP
+ * 12 s and the copyhead launch 116 s of it). Its first run read CP, CO, CD and CW
+ * UNREADABLE because the logging git was put first on PATH and never written,
+ * SO, SH and SE FAIL because the sheet readers counted the copy press among a
+ * sheet's buttons, and RJ UNREADABLE because it read the first join's marker
+ * before Start, which D12 moved to Start; the integrator fixed all three.
  *
  * VERIFIERS ONLY: it starts Electrons. Take the orchestrator's lock.
  *
- *   npm run build && P379_PARENT_CHECKOUT=<a BUILT 3e87955d> P379_START_PARENT_CHECKOUT=<a BUILT 3a493fcf> P379_OPEN_PARENT_CHECKOUT=<a BUILT cec8c95e> P379_REJOIN_PARENT_CHECKOUT=<a BUILT 3fed991f> npm run -s probe:p379
+ *   npm run build && P379_PARENT_CHECKOUT=<a BUILT 3e87955d> P379_START_PARENT_CHECKOUT=<a BUILT 3a493fcf> P379_OPEN_PARENT_CHECKOUT=<a BUILT cec8c95e> P379_REJOIN_PARENT_CHECKOUT=<a BUILT 3fed991f> P383_PARENT_CHECKOUT=<a BUILT 220d6ef3> npm run -s probe:p379
  *   P379_ARMS=OS,OJ,…   the arms to run (default all; PA, H0 and RUN are always read; SE needs SO, SP and ST; IN
- *                       needs OJ; OP's (3) follows RJ when RJ is asked)
+ *                       needs OJ; OP's (3) follows RJ when RJ is asked; CO's join runs whenever CD, CK or CW is
+ *                       asked, and CX runs after CR's relaunch when CR is asked)
  *   P379_KEEP=1         keep the scratch world for a re-derivation
  *   P379_OUT_DIR=<dir>  where the report goes (default out/p379)
  *   node build/p379/probe-p379.mjs --grader-self-test   every grader on build/p379/fixtures/graders.json and on the
@@ -282,7 +341,8 @@
  *   node build/p379/probe-p379.mjs --list-graders       every arm and its clauses; starts nothing
  *   node build/p379/probe-p379.mjs --preflight          the parent, the start parent (when SP or SE is asked), the open
  *                                                       parent (when IP or OQ is asked), the rejoin parent (when RU is
- *                                                       asked), out/, the stand-ins, openssl,
+ *                                                       asked), the copy parent (when CP is asked; HEAD holding
+ *                                                       src/main/sharing/copies.ts when CO to CX are), out/, the stand-ins, openssl,
  *                                                       git, tmux on PATH, and (the fix round) the hub reader over a
  *                                                       scratch hub it makes and removes; starts only git
  *
@@ -308,6 +368,7 @@ import {
 import {
   chmodSync,
   copyFileSync,
+  cpSync,
   existsSync,
   lstatSync,
   mkdirSync,
@@ -368,6 +429,13 @@ export const OPEN_SNAPSHOT = 'cec8c95e';
 export const REJOIN_SNAPSHOT = '3fed991f';
 /** PHASE 379.6: the question the cure adds to src/main/sharing/folder.ts; a checkout that declares it is not the rejoin parent. */
 export const REJOIN_CURE_NAME = 'sharedFolderAdmits';
+/**
+ * PHASE 383 (build/p383/SPEC.md §8): the COPY PARENT CP is measured against, origin/main 220d6ef3 (Phases 382 and
+ * 382.1 landed), where the setup adopts only `~/<name>` and a copy Tortie has open elsewhere gets a second clone.
+ */
+export const COPY_SNAPSHOT = '220d6ef3';
+/** PHASE 383: the file the phase adds (D1); a checkout that holds it is not the copy parent, and HEAD must. */
+export const COPY_CURE_FILE = 'src/main/sharing/copies.ts';
 /*
  * PHASE 380 (build/p380/SPEC.md D11): H0's Sessions joiner moved on purpose. A held device's `/v1/sessions` rows name
  * each session's agent since Phase 380, so HEAD's answer to the joiner PA joined names `claude` on every row and the
@@ -858,6 +926,259 @@ function snapshotMoved(a, b) {
   const keys = [...new Set([...Object.keys(a), ...Object.keys(b)])].sort();
   return keys.filter((k) => J(a[k] ?? null) !== J(b[k] ?? null)).slice(0, 10);
 }
+
+// ---------------------------------------------------------------------------
+// PHASE 383 (build/p383/SPEC.md §8): a copy of the code the second person already has. The words main and the
+// sheets say, by value; the folders the copy copies plant; what git the app ran, read from OUTSIDE the app; the
+// programs a hostile copy names; and a copy as this file reads it, `.tortie-shared/` set apart.
+// ---------------------------------------------------------------------------
+
+/** D5's four sentences, spelled here (the apostrophe is U+2019, as copies.ts spells it). */
+export const COPY_NOT_THIS = 'That folder holds no copy of this project’s code.';
+export const COPY_OTHER_SHARE = 'That folder is held by another shared project.';
+export const COPY_CANNOT_USE = 'Tortie cannot use that folder.';
+export const COPY_CHANGED = 'That folder changed since you chose it. Choose again.';
+export const COPY_SENTENCES = Object.freeze([COPY_NOT_THIS, COPY_OTHER_SHARE, COPY_CANNOT_USE, COPY_CHANGED]);
+/** D9 and §5: the native menu's last two items. */
+export const freshItemOf = (shown) => `A fresh copy in ${shown}`;
+export const PICK_ITEM = 'Use a folder I already have…';
+/** §5: a copy's sublabel, `<branch> · <N> uncommitted changes`, `<branch> · no changes`, or `<branch>` alone. */
+export const copySublabelOf = (branch, changes) =>
+  !Number.isInteger(changes) ? String(branch) : changes === 0 ? `${String(branch)} · no changes` : `${String(branch)} · ${String(changes)} uncommitted ${changes === 1 ? 'change' : 'changes'}`;
+/** D10: the one property the folder panel is opened with. */
+export const PANEL_PROPERTIES = Object.freeze(['openDirectory']);
+/** D15: the verbs that move a copy, composed nowhere this phase touches and run by no git in a copy during an arm. */
+export const MOVING_VERBS = Object.freeze(['pull', 'fetch', 'checkout', 'switch', 'stash', 'reset', 'merge', 'add', 'commit', 'clean']);
+/** D6 (1): the setup's origin read, the parent's exact argv. */
+export const ORIGIN_READ_ARGV = Object.freeze(['-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', 'config', '--get', 'remote.origin.url']);
+/** D6 (2): the two pairs of 382's FILES_GIT_HEAD that only `filesGit` carries, by value. */
+export const FILES_HEAD_MARKS = Object.freeze([['-c', 'diff.external='], ['-c', 'protocol.allow=never']]);
+/** D6 (2): what `filesGit` may ask a copy (`config` is its listing of the repository's filter drivers). */
+export const COPY_READ_VERBS = Object.freeze(['config', 'rev-parse', 'worktree', 'symbolic-ref', 'status']);
+/** The folders a copy copy's HOME holds, each relative to it (every name invented). */
+export const COPY_DIRS = Object.freeze({
+  code: 'code/p1',
+  work: 'work/p1',
+  mine: 'mine/p1',
+  other: 'other',
+  held: 'held/p1',
+  linked: 'linked/p1',
+  alias: 'alias-p1',
+  wt: 'wt/p1',
+  keep: 'keep/p1',
+  hostile: 'hostile/p1',
+  swap: 'swap/p1',
+  target: 'target/p1',
+  bare: PROJECT_NAME
+});
+/** The programs the hostile copy's `.git/config` names (§0.1 item 6), each a canary of its own. */
+export const CANARY_NAMES = Object.freeze(['fsmonitor', 'post-index-change', 'reference-transaction', 'post-checkout', 'pre-commit', 'pre-auto-gc', 'filter-clean', 'filter-smudge', 'filter-process', 'filter-empty-clean', 'alternate-refs']);
+
+/** A git argv's subcommand: its first argument that is not an option (`-c`, `-C`, `--git-dir` and the like skip their value). */
+export function gitSubOf(argv) {
+  if (!Array.isArray(argv)) return null;
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = String(argv[i]);
+    if (['-c', '-C', '--git-dir', '--work-tree', '--namespace', '--exec-path', '--config-env'].includes(a)) i += 1;
+    else if (!a.startsWith('-')) return a;
+  }
+  return null;
+}
+/** Whose git an argv is: `origin` (the setup's origin read, byte for byte), `files` (382's head) or `other`. */
+export function gitKindOf(argv) {
+  if (!Array.isArray(argv)) return 'other';
+  if (J(argv) === J(ORIGIN_READ_ARGV)) return 'origin';
+  const has = ([a, b]) => argv.some((x, i) => x === a && argv[i + 1] === b);
+  return FILES_HEAD_MARKS.every(has) ? 'files' : 'other';
+}
+/**
+ * The logging git's lines (`<seconds>\x1f<physical cwd>\x1f<arg>\x1f…`, a newline in an argument written `\n`):
+ * `{ at, cwd, argv }`, `at` in milliseconds; a line that does not read is counted, never guessed.
+ */
+export function gitLogOf(text) {
+  const calls = [];
+  let unread = 0;
+  for (const line of String(text ?? '').split('\n')) {
+    if (line === '') continue;
+    const f = line.split('\x1f');
+    const at = Number(f[0]);
+    if (f.length < 2 || !Number.isFinite(at) || !String(f[1]).startsWith('/')) {
+      unread += 1;
+      continue;
+    }
+    calls.push({ at: Math.round(at * 1000), cwd: f[1], argv: f.slice(2) });
+  }
+  return { calls, unread };
+}
+/** The calls whose folder is `folder` or under it (by its real path as the wrapper read it), in a time window. */
+export const callsUnder = (calls, folder, from = -Infinity, to = Infinity) =>
+  Array.isArray(calls) ? calls.filter((c) => (c.cwd === folder || c.cwd.startsWith(`${folder}/`)) && c.at >= from && c.at <= to) : [];
+/**
+ * What the git a copy saw says (§8, D6, D15): the setup's origin reads, `filesGit`'s calls, everyone else's, the
+ * calls of the setup or the files door whose verb is not one D6 names, and every call of any git that moves a copy.
+ */
+export function gitInCopy(calls) {
+  const out = { origin: 0, files: 0, other: 0, outside: 0, moving: 0, statusUnhardened: 0 };
+  for (const c of calls) {
+    const kind = gitKindOf(c.argv);
+    const sub = gitSubOf(c.argv);
+    out[kind] += 1;
+    if (kind === 'files' && !COPY_READ_VERBS.includes(sub)) out.outside += 1;
+    if (kind === 'files' && sub === 'status' && !c.argv.includes('--ignore-submodules=all')) out.statusUnhardened += 1;
+    if (MOVING_VERBS.includes(sub)) out.moving += 1;
+  }
+  return out;
+}
+/** The folders where the setup's or the files door's git ran in a window (each a cwd), for D1's "nothing outside the list". */
+export const setupFoldersOf = (calls, from = -Infinity, to = Infinity) =>
+  [...new Set((Array.isArray(calls) ? calls : []).filter((c) => c.at >= from && c.at <= to && gitKindOf(c.argv) !== 'other').map((c) => c.cwd))].sort();
+/**
+ * A canary's lines (`<name>\t<seconds>\t<parent's command>\t<grandparent's command>`): who ran each program, and
+ * whether that git carried the setup's or the files door's head.
+ */
+export function canariesOf(text) {
+  return String(text ?? '')
+    .split('\n')
+    .filter((l) => l !== '')
+    .map((l) => {
+      const [name, at, parent = '', grand = ''] = l.split('\t');
+      const by = `${parent}\n${grand}`;
+      return { name, at: Number(at) * 1000, ours: /protocol\.allow=never/.test(by) || /core\.hooksPath=\/dev\/null -c core\.fsmonitor=false config --get remote\.origin\.url/.test(by) };
+    });
+}
+/**
+ * A copy as this file reads it, by `lstat` and never through a link: every entry outside `.git` and outside the
+ * shared folder (kind, mode, mtime, a file's sha256, a link's target); `.git` by HEAD, config, every ref (loose and
+ * packed) read as FILES, a worktree's `.git` file followed to its own HEAD and its main repository's config and refs;
+ * the shared folder's marker (or none); and this file's own status lines when `status` is handed (a hostile copy is
+ * read with none, so no program it names runs). `{ snap: { read, digest, entries, shared }, rows }`.
+ */
+export function copySnapshot(dir, status = null) {
+  const rows = {};
+  let shared = null;
+  try {
+    const entry = (rel, abs) => {
+      const st = lstatSync(abs);
+      // The copy's own folder is read by its kind and mode alone: the shared folder made inside it moves its mtime,
+      // and every other entry made or taken away in it is an entry of its own here.
+      const e = rel === '.' ? { mode: st.mode } : { mode: st.mode, mtimeMs: st.mtimeMs };
+      e.kind = st.isSymbolicLink() ? 'link' : st.isDirectory() ? 'dir' : st.isFile() ? 'file' : 'other';
+      if (e.kind === 'link') e.target = readlinkSync(abs);
+      if (e.kind === 'file') e.sha = sha(readFileSync(abs));
+      rows[rel] = e;
+      return e.kind;
+    };
+    const walk = (rel) => {
+      for (const n of readdirSync(rel === '.' ? dir : join(dir, rel)).sort()) {
+        const r = rel === '.' ? n : `${rel}/${n}`;
+        if (r === '.git' || r === SHARED_DIR_NAME) continue;
+        if (entry(r, join(dir, r)) === 'dir') walk(r);
+      }
+    };
+    entry('.', dir);
+    walk('.');
+    try {
+      const m = lstatSync(join(dir, SHARED_DIR_NAME));
+      shared = m.isDirectory() ? (existsSync(join(dir, SHARED_DIR_NAME, '.tortie')) ? sha(readFileSync(join(dir, SHARED_DIR_NAME, '.tortie'))) : 'no marker') : m.isSymbolicLink() ? 'link' : 'other';
+    } catch {
+      shared = null;
+    }
+    const dotGit = join(dir, '.git');
+    let gitDir = dotGit;
+    let common = dotGit;
+    if (lstatSync(dotGit).isFile()) {
+      const text = readFileSync(dotGit, 'utf8');
+      rows['.git'] = { sha: sha(text) };
+      const m = /^gitdir: (.+)$/m.exec(text);
+      if (m === null) throw new Error('a .git file that names no gitdir');
+      gitDir = resolve(dir, m[1].trim());
+      common = existsSync(join(gitDir, 'commondir')) ? resolve(gitDir, readFileSync(join(gitDir, 'commondir'), 'utf8').trim()) : gitDir;
+    }
+    rows['.git/HEAD'] = { sha: sha(readFileSync(join(gitDir, 'HEAD'))) };
+    rows['.git/config'] = { sha: sha(readFileSync(join(common, 'config'))) };
+    rows['.git/packed-refs'] = { sha: existsSync(join(common, 'packed-refs')) ? sha(readFileSync(join(common, 'packed-refs'))) : null };
+    const refs = (rel) => {
+      for (const n of readdirSync(join(common, rel)).sort()) {
+        const r = `${rel}/${n}`;
+        const st = lstatSync(join(common, r));
+        if (st.isDirectory()) refs(r);
+        else rows[`.git/${r}`] = { kind: st.isSymbolicLink() ? 'link' : 'file', sha: st.isFile() ? sha(readFileSync(join(common, r))) : null };
+      }
+    };
+    refs('refs');
+    if (status !== null) rows['.git status'] = { lines: status(dir) };
+  } catch (err) {
+    return { snap: { read: false, why: String(err?.message ?? err).slice(0, 200) }, rows: null };
+  }
+  const entries = Object.keys(rows).filter((k) => k !== '.git status' && k !== '.git' && !k.startsWith('.git/')).length;
+  return { snap: { read: true, digest: sha(J(Object.keys(rows).sort().map((k) => [k, rows[k]]))), entries, shared, status: status !== null }, rows };
+}
+/** Two reads of one copy agree: both read, the same digest. */
+export const copySame = (a, b) => a?.read === true && b?.read === true && typeof a.digest === 'string' && a.digest === b.digest;
+/**
+ * PHASE 383 (build/p383/SPEC.md §8): THE LOGGING GIT, copied into `<run>/gitbin/git`, first on a copy copy's app
+ * PATH and on the PATH its login shell answers (main takes the login shell's PATH, and `runGit` spawns git by its
+ * bare name), so every git the app runs is read from OUTSIDE the app, probe:p371's precedent. zsh, because a call
+ * must cost no node: it appends one line (its time, its folder read physically, and every argument, a newline in
+ * one written `\n`, the fields split by 0x1f) to `$P383_GIT_LOG`, then execs /usr/bin/git with the same arguments
+ * and environment. It changes nothing the app's git does.
+ */
+export const GIT_LOGGER_TEXT = [
+  '#!/bin/zsh -f',
+  "# probe:p379's logging git (Phase 383, build/p379/probe-p379.mjs). Not git: one line a call, then /usr/bin/git.",
+  'zmodload zsh/datetime',
+  'L=${P383_GIT_LOG:-/dev/null}',
+  "S=$'\\x1f'",
+  'builtin cd -P -- . 2>/dev/null',
+  "a=( \"${@//$'\\n'/\\\\n}\" )",
+  'print -r -- "${EPOCHREALTIME}${S}${PWD}${S}${(pj:$S:)a}" >> "$L" 2>/dev/null',
+  'exec /usr/bin/git "$@"',
+  ''
+].join('\n');
+/**
+ * PHASE 383 (CX): one program a hostile repository's config names. Not part of Tortie: it appends its name, the
+ * second, and the command lines of its parent and grandparent (the git that ran it) to the canary file, reads
+ * nothing and exits 0, so who ran it is known without asking the app.
+ */
+export const canaryScriptOf = (name, file) => `#!/bin/sh
+# probe:p379 (Phase 383): a program a hostile copy names; it records who ran it and nothing else.
+p=$PPID
+g=$(/bin/ps -o ppid= -p "$p" 2>/dev/null | /usr/bin/tr -d ' ')
+printf '%s\\t%s\\t%s\\t%s\\n' ${J(name)} "$(/bin/date +%s)" "$(/bin/ps -ww -o command= -p "$p" 2>/dev/null)" "$(/bin/ps -ww -o command= -p "$g" 2>/dev/null)" >> ${J(file)}
+exit 0
+`;
+/** PHASE 383 (CX): the hooks among the canaries, written under the copy's own `core.hooksPath`. */
+export const CANARY_HOOKS = Object.freeze(['post-index-change', 'reference-transaction', 'post-checkout', 'pre-commit', 'pre-auto-gc']);
+/** PHASE 383 (CX): the config a hostile copy appends to its `.git/config` (§0.1 item 6), naming every canary. */
+export const hostileConfigOf = (bin, hooks, fifo) =>
+  [
+    '[core]',
+    `\tfsmonitor = ${bin}/fsmonitor`,
+    `\thooksPath = ${hooks}`,
+    `\talternateRefsCommand = ${bin}/alternate-refs`,
+    '\tuntrackedCache = true',
+    ...(fifo === null ? [] : [`\texcludesFile = ${fifo}`]),
+    '[filter "evil"]',
+    `\tclean = ${bin}/filter-clean %f`,
+    `\tsmudge = ${bin}/filter-smudge %f`,
+    `\tprocess = ${bin}/filter-process`,
+    '\trequired = true',
+    '[filter ""]',
+    `\tclean = ${bin}/filter-empty-clean %f`,
+    ''
+  ].join('\n');
+/** PHASE 383 (CX): the attributes a hostile copy carries, naming the evil driver and the empty-named one. */
+export const HOSTILE_ATTRIBUTES = '* filter=evil\n*.e filter=\n';
+/** PHASE 383 (CK): a link read by `lstat` alone, never followed: its kind and target, as a snapshot reads. */
+export function linkSnapshot(path) {
+  try {
+    const st = lstatSync(path);
+    if (!st.isSymbolicLink()) return { read: false, why: 'not a link' };
+    return { read: true, digest: sha(J({ kind: 'link', target: readlinkSync(path), mode: st.mode })), entries: 1, shared: null };
+  } catch (err) {
+    return { read: false, why: String(err?.message ?? err).slice(0, 120) };
+  }
+}
 /** OP: the session a window has in front: its active id, only while the window lists that session. */
 export const frontOf = (landed) => (landed !== null && typeof landed === 'object' && landed.listed === true && typeof landed.session === 'string' ? landed.session : null);
 /** OP, OQ: main's window recorder's calls on the main window and on a Settings window, this file's own control call set aside. */
@@ -964,6 +1285,53 @@ export const WATCH_REFUSALS = `(() => {
   return true;
 })()`;
 export const REFUSALS_SEEN = '(window.__p379refusals ? window.__p379refusals.seen.slice() : null)';
+/**
+ * PHASE 383 (build/p383/SPEC.md §8, D10, D13): THE COPY COPIES' MAIN RECORDERS, through the inspector, before any
+ * press. `ui:popupMenu` is REPLACED (the run's scripted answer, one shot, by a row's label, or dismissed; no Menu is
+ * built and the app's own handler never runs); `Menu.prototype.popup` is a counter that opens nothing; and
+ * `dialog.showOpenDialog` is REPLACED by a recorder that keeps each call's window and options and answers the run's
+ * next scripted folder, or a cancel when none is queued (never the real panel), with `showOpenDialogSync` a
+ * recorder that answers nothing. So no native menu and no folder panel opens on his screen.
+ */
+export const COPY_HOOKS = `(() => {
+  const electron = ${LOAD}('electron');
+  if (globalThis.__p383) return 'already';
+  const { ipcMain, dialog, Menu } = electron;
+  const rec = (globalThis.__p383 = { menus: [], panels: [], popups: 0, menuAnswer: null, panelAnswers: [], errors: [] });
+  const map = ipcMain._invokeHandlers;
+  if (!(map instanceof Map) || !map.has('ui:popupMenu')) return 'no popupMenu';
+  const item = (i) => (i !== null && typeof i === 'object' ? { id: i.id === undefined ? null : String(i.id), type: typeof i.type === 'string' ? i.type : null, label: typeof i.label === 'string' ? i.label : null, sublabel: typeof i.sublabel === 'string' ? i.sublabel : null, enabled: i.enabled !== false } : null);
+  const menuW = (e, input) => {
+    const items = input !== null && typeof input === 'object' && Array.isArray(input.items) ? input.items : [];
+    const want = rec.menuAnswer;
+    rec.menuAnswer = null;
+    const hit = want !== null && typeof want === 'object' && typeof want.label === 'string' ? items.find((i) => i && i.type !== 'separator' && i.label === want.label) : undefined;
+    const id = hit === undefined ? null : hit.id;
+    rec.menus.push({ at: Date.now(), items: items.map(item), answered: hit === undefined ? null : hit.label });
+    return Promise.resolve(id === undefined ? null : id);
+  };
+  map.set('ui:popupMenu', menuW);
+  rec.menuIsOurs = () => map.get('ui:popupMenu') === menuW;
+  try {
+    const popW = function (opts) { rec.popups += 1; try { if (opts && typeof opts.callback === 'function') setImmediate(opts.callback); } catch (x) { /* nothing to close */ } };
+    Menu.prototype.popup = popW;
+    rec.popupIsOurs = () => Menu.prototype.popup === popW;
+  } catch (x) { rec.errors.push('menu: ' + String(x && x.message)); }
+  const panelW = function (...a) {
+    const opts = a.length > 1 ? a[1] : a[0];
+    const ans = rec.panelAnswers.shift();
+    let options = null;
+    try { options = JSON.parse(JSON.stringify(opts === undefined ? null : opts)); } catch (x) { options = { '<unserialisable>': true }; }
+    rec.panels.push({ at: Date.now(), window: a.length > 1 && a[0] !== null && a[0] !== undefined, options, answered: ans === undefined ? 'none' : ans === null ? 'cancel' : ans });
+    return Promise.resolve(typeof ans === 'string' ? { canceled: false, filePaths: [ans] } : { canceled: true, filePaths: [] });
+  };
+  dialog.showOpenDialog = panelW;
+  dialog.showOpenDialogSync = function () { rec.panels.push({ at: Date.now(), sync: true }); return undefined; };
+  rec.panelIsOurs = () => dialog.showOpenDialog === panelW;
+  return 'ok';
+})()`;
+/** PHASE 383: what the copy recorders hold now, or null when they are not installed. */
+export const COPY_RECORDED = '(globalThis.__p383 ? JSON.stringify({ menus: globalThis.__p383.menus, panels: globalThis.__p383.panels, popups: globalThis.__p383.popups, menuOurs: globalThis.__p383.menuIsOurs(), popupOurs: typeof globalThis.__p383.popupIsOurs === "function" && globalThis.__p383.popupIsOurs(), panelOurs: globalThis.__p383.panelIsOurs(), errors: globalThis.__p383.errors }) : null)';
 
 // ---------------------------------------------------------------------------
 // THE GRADERS. Each arm: a title and clauses `[name, predicate]`. A clause
@@ -1079,6 +1447,16 @@ const freshSecond = (s) => s !== null && typeof s === 'object' && s.origin === t
 /** PHASE 379.6: Start made ONE `orchestrator` in `~/p1-2`, its stand-in launched once there, no refusal drawn. */
 const startedInSecond = (s) =>
   s !== null && typeof s === 'object' && s.pressed === true && Array.isArray(s.refusals) && s.refusals.length === 0 && s.made?.count === 1 && s.made.name === ORCHESTRATOR_NAME && s.made.inSecond === true && s.launches === 1 && s.standinInSecond === true;
+/** PHASE 383: a copy copy's folder as the sheets show it (`~/code/p1`). */
+export const shownCopy = (key) => shownOf(COPY_DIRS[key]);
+/** PHASE 383: a Code row the setup sheet drew, done with `detail` (and, when asked, with `sub` under it). */
+const codeDone = (c, detail, sub) => c !== null && typeof c === 'object' && c.drawn === true && c.state === 'done' && c.detail === detail && (sub === undefined || c.sub === sub);
+/** PHASE 383: the native menu a press opened offers `label` (with `sublabel`, when asked). */
+const offers = (menu, label, sublabel) => Array.isArray(menu?.items) && menu.items.some((i) => i !== null && typeof i === 'object' && i.label === label && (sublabel === undefined || i.sublabel === sublabel));
+/** PHASE 383: nothing cloned while a join set up: no `~/p1` appeared and no clone engine's folder, at any read. */
+const nothingCloned = (home) => Number.isInteger(home?.reads) && home.reads > 0 && home.seen?.[PROJECT_NAME] === false && home.tempSeen === false;
+/** PHASE 383 (CK, CX): a panel answer's step: the panel called once with exactly D10's property, and what was drawn. */
+const panelOnce = (step) => Array.isArray(step?.panels) && step.panels.length === 1 && J(step.panels[0]?.options?.properties) === J(PANEL_PROPERTIES);
 
 export const GRADERS = {
   PA: {
@@ -1407,6 +1785,104 @@ export const GRADERS = {
       ['~/p1 after HEAD’s Start is as launch 1 left it after Leave', (r) => snapRead(r.head?.snapAfter) && r.head.snapAfter.digest === r.parent?.snap?.leave?.digest]
     ]
   },
+  // PHASE 383 (build/p383/SPEC.md §8): a copy of the code the second person already has. CP is the parent's defect,
+  // measured live; CO to CX are HEAD's, each graded on what the sheets drew, the native menu and panel recorders in
+  // main, the stand-ins' own launch lines, the logging git's own lines and this file's own reads of the copy.
+  CP: {
+    title: "the copy parent's second clone, measured: ~/code/p1 a copy open in Tortie, Into ~/p1, and the Code row clones ~/p1 beside it",
+    clauses: [
+      ["the parent's Into row reads ~/p1, with no or", (r) => r.sheet?.into === CLONE_SHOWN],
+      ["after Join, the only press, the parent's Code row is done with ~/p1, a second clone of P1's remote made there", (r) => codeDone(r.code, CLONE_SHOWN) && r.cloned?.origin === true && pressedOnly(r.presses, ['join'])],
+      ['~/code/p1 after the join is as planted: every entry outside .git, and its HEAD, config, refs and status', (r) => copySame(r.before, r.after)],
+      ['no origin read and no files-door git of the setup ran in ~/code/p1', (r) => r.git?.inCopy?.origin === 0 && r.git.inCopy.files === 0]
+    ]
+  },
+  CO: {
+    title: 'an open copy at ~/code/p1, adopted: Into ~/p1 at rest and ~/code/p1 or ~/p1 once pressed, the Code row done there with nothing cloned and nothing written before Start, ONE session in it',
+    clauses: [
+      // THE INTEGRATOR (build/p383/SPEC.md §As built): a link that arrives starts no process before a press (378 K5,
+      // D9's "a press alone"), so the resting Into keeps the parent's words and names the copy once the press read it.
+      ["at rest, before any press, the Into row reads ~/p1 with the parent's hover, its own words", (r) => r.sheet?.into === CLONE_SHOWN && (r.sheet.title ?? CLONE_SHOWN) === CLONE_SHOWN],
+      ['the Into press read the copies once and opened one native menu offering ~/code/p1 with main · no changes under it, and dismissed it chose nothing', (r) => offers(r.menu, shownCopy('code'), copySublabelOf('main', 0)) && r.menu.asked === 1 && r.menu.opened === 1 && r.menu.chosen === 0],
+      ['after the press the Into row reads ~/code/p1 or ~/p1, its hover ~/code/p1 if it is already a clone of this project', (r) => r.pressed?.into === intoEitherOf(shownCopy('code'), CLONE_SHOWN) && r.pressed.title === intoExistingNoteOf(shownCopy('code'))],
+      ['after Join, the only press, the Code row is done with ~/code/p1, under it main · no changes', (r) => codeDone(r.code, shownCopy('code'), copySublabelOf('main', 0)) && pressedOnly(r.presses, ['join'])],
+      ['nothing was cloned: no ~/p1 and no .tortie-clone- folder in the home at any read', (r) => nothingCloned(r.home)],
+      ['before Start ~/code/p1 holds no .tortie-shared', (r) => r.held?.read === true && r.held.shared === null],
+      ['Start, the sheet’s own press, draws no refusal and makes ONE session named orchestrator in ~/code/p1, its stand-in launched once there', (r) => startedInSecond(r.started)],
+      ["after Start ~/code/p1's .tortie-shared marker names this join's share", (r) => typeof r.markerWant === 'string' && r.after?.shared === r.markerWant],
+      ['~/code/p1 outside .tortie-shared is as planted: every entry, and its HEAD, config, refs and status', (r) => copySame(r.before, r.after)],
+      ["the setup's git in ~/code/p1 was D6's reads alone: the origin read and files-door calls of config, rev-parse, worktree, symbolic-ref and status, each status with --ignore-submodules=all", (r) => r.git?.inCopy?.origin >= 1 && r.git.inCopy.files >= 1 && r.git.inCopy.outside === 0 && r.git.inCopy.statusUnhardened === 0],
+      ['no git that moves a copy (pull, fetch, checkout, switch, stash, reset, merge, add, commit, clean) ran in ~/code/p1', (r) => r.git?.inCopy?.moving === 0],
+      ["the setup's and the files door's git ran in no planted folder but the candidates", (r) => Array.isArray(r.git?.strangers) && r.git.strangers.length === 0]
+    ]
+  },
+  CD: {
+    title: 'a dirty copy on another branch: the menu says feature · 2 uncommitted changes, Start in it, and nothing in it moves but .tortie-shared',
+    clauses: [
+      ['the native menu the Into press opened offers ~/work/p1 with feature · 2 uncommitted changes under it', (r) => offers(r.menu, shownCopy('work'), copySublabelOf('feature', 2))],
+      ['the press read the copies once and opened one menu, and dismissed it chose nothing', (r) => r.menu?.asked === 1 && r.menu.opened === 1 && r.menu.chosen === 0],
+      ['after Join, the only press, the Code row is done with ~/work/p1, under it feature · 2 uncommitted changes', (r) => codeDone(r.code, shownCopy('work'), copySublabelOf('feature', 2)) && pressedOnly(r.presses, ['join'])],
+      ['Start makes ONE session named orchestrator in ~/work/p1, its stand-in launched once there', (r) => startedInSecond(r.started)],
+      ['~/work/p1 outside .tortie-shared is as planted: every file byte for byte, its HEAD, config, refs and status', (r) => copySame(r.before, r.after)],
+      ["no git that moves a copy ran in ~/work/p1, and the setup's git there was D6's reads alone", (r) => r.git?.inCopy?.moving === 0 && r.git.inCopy.outside === 0 && r.git.inCopy.statusUnhardened === 0]
+    ]
+  },
+  CK: {
+    title: 'Use a folder I already have…: each refused folder answered by its sentence with the choice kept, a cancel saying nothing, and a copy that is not open chosen, joined and started',
+    clauses: [
+      ['a cancel draws no sentence and leaves Into as it was', (r) => r.steps?.cancel?.pressed === true && r.steps.cancel.sentence === null && r.steps.cancel.into === r.intoBefore],
+      [`a clone of another remote draws ${COPY_NOT_THIS} and leaves Into as it was`, (r) => r.steps?.other?.pressed === true && r.steps.other.sentence === COPY_NOT_THIS && r.steps.other.into === r.intoBefore],
+      [`a copy holding another share's marker draws ${COPY_OTHER_SHARE} and leaves Into as it was`, (r) => r.steps?.held?.pressed === true && r.steps.held.sentence === COPY_OTHER_SHARE && r.steps.held.into === r.intoBefore],
+      [`a copy whose .tortie-shared is a link draws ${COPY_CANNOT_USE} and leaves Into as it was`, (r) => r.steps?.linked?.pressed === true && r.steps.linked.sentence === COPY_CANNOT_USE && r.steps.linked.into === r.intoBefore],
+      [`a link to a copy draws ${COPY_CANNOT_USE} and leaves Into as it was`, (r) => r.steps?.alias?.pressed === true && r.steps.alias.sentence === COPY_CANNOT_USE && r.steps.alias.into === r.intoBefore],
+      ['~/mine/p1, a copy not open, is chosen: Into names it and no sentence is drawn', (r) => r.steps?.mine?.pressed === true && r.steps.mine.sentence === null && String(r.steps.mine.into ?? '').includes(shownCopy('mine'))],
+      ["every panel was asked for folders and nothing else: exactly ['openDirectory']", (r) => ['cancel', 'other', 'held', 'linked', 'alias', 'mine'].every((s) => panelOnce(r.steps?.[s]))],
+      ['after Join, the only press, the Code row is done with ~/mine/p1, nothing cloned', (r) => codeDone(r.code, shownCopy('mine')) && nothingCloned(r.home) && pressedOnly(r.presses, ['join'])],
+      ['Start makes ONE session named orchestrator in ~/mine/p1, its stand-in launched once there', (r) => startedInSecond(r.started)],
+      ['every refused folder is as it was, its shared folder or link included', (r) => ['other', 'held', 'linked', 'alias'].every((s) => r.refused?.[s] !== undefined && copySame(r.refused[s].before, r.refused[s].after) && r.refused[s].before.shared === r.refused[s].after.shared)]
+    ]
+  },
+  CW: {
+    title: 'a worktree open in Tortie: offered with its branch, adopted with nothing cloned, ONE session in it',
+    clauses: [
+      ['the native menu the Into press opened offers ~/wt/p1 with feature · no changes under it', (r) => offers(r.menu, shownCopy('wt'), copySublabelOf('feature', 0))],
+      ['after Join, the only press, the Code row is done with ~/wt/p1, nothing cloned', (r) => codeDone(r.code, shownCopy('wt')) && nothingCloned(r.home) && pressedOnly(r.presses, ['join'])],
+      ['Start makes ONE session named orchestrator in ~/wt/p1, its stand-in launched once there', (r) => startedInSecond(r.started)],
+      ["~/wt/p1 outside .tortie-shared is as planted: every entry, its .git file and HEAD, and its main repository's config and refs", (r) => copySame(r.before, r.after)],
+      ['no git that moves a copy ran in ~/wt/p1', (r) => r.git?.inCopy?.moving === 0]
+    ]
+  },
+  CF: {
+    title: 'a fresh copy chosen over ~/p1 before Join: ~/p1-2 cloned, ~/p1 as planted',
+    clauses: [
+      ['before the choice the Into row reads ~/p1 or ~/p1-2', (r) => r.intoBefore === intoEitherOf(CLONE_SHOWN, SECOND_SHOWN)],
+      ['the native menu offers ~/p1 and A fresh copy in ~/p1-2, and that item chosen, Into reads ~/p1-2', (r) => offers(r.menu, CLONE_SHOWN) && offers(r.menu, freshItemOf(SECOND_SHOWN)) && r.menu.answered === freshItemOf(SECOND_SHOWN) && r.intoAfter === SECOND_SHOWN],
+      ["after Join, the only press, the Code row is done with ~/p1-2, a fresh clone of P1's remote, and no clone folder is left beside it", (r) => codeDone(r.code, SECOND_SHOWN) && freshSecond(r.second) && pressedOnly(r.presses, ['join'])],
+      ['~/p1 is as planted and holds no .tortie-shared', (r) => copySame(r.before, r.after) && r.after.shared === null]
+    ]
+  },
+  CR: {
+    title: 'a choice made on the setup sheet, kept across a quit: the relaunched sheet draws it and Start uses it',
+    clauses: [
+      ['at the first launch, after Join, the Code row is done with ~/p1, the first copy', (r) => codeDone(r.first?.code, CLONE_SHOWN)],
+      ["the Code row's press chose ~/keep/p1 through the panel: the row done with ~/keep/p1, one panel asked for folders alone", (r) => panelOnce(r.first?.press) && codeDone(r.first.press.code, shownCopy('keep'))],
+      ['after the native Quit and a relaunch, the setup sheet draws the Code row done with ~/keep/p1', (r) => codeDone(r.head?.drawn, shownCopy('keep'))],
+      ['Start makes ONE session named orchestrator in ~/keep/p1, its stand-in launched once there', (r) => startedInSecond(r.head?.started)],
+      ['~/p1 is as planted and holds no .tortie-shared', (r) => copySame(r.p1Before, r.p1After) && r.p1After.shared === null],
+      ["~/keep/p1's .tortie-shared marker names the join's share", (r) => typeof r.markerWant === 'string' && r.keepAfter?.shared === r.markerWant]
+    ]
+  },
+  CX: {
+    title: 'the attack: a hostile copy picked and started runs none of its programs from the setup, and a copy swapped for a link before Start is refused with nothing made',
+    clauses: [
+      ['the hostile copy picked through the panel is taken: Into names ~/hostile/p1, and after Join the Code row is done with it', (r) => panelOnce(r.hostile?.pick) && String(r.hostile.pick.into ?? '').includes(shownCopy('hostile')) && codeDone(r.hostile.code, shownCopy('hostile'))],
+      ['none of the eleven programs the copy names ran before Start', (r) => Array.isArray(r.hostile?.beforeStart) && r.hostile.beforeStart.length === 0],
+      ["no program the copy names ever ran from a git carrying the setup's origin read or the files door's head", (r) => Array.isArray(r.hostile?.all) && r.hostile.all.every((c) => c.ours === false)],
+      ['Start makes ONE session named orchestrator in ~/hostile/p1, its stand-in launched once there', (r) => startedInSecond(r.hostile?.started)],
+      [`~/swap/p1 swapped for a link to ~/target/p1 after Join: Start draws exactly ${COPY_CHANGED} and makes nothing`, (r) => r.swap?.started?.pressed === true && Array.isArray(r.swap.started.refusals) && r.swap.started.refusals.length >= 1 && r.swap.started.refusals.every((t) => t === COPY_CHANGED) && madeNothing(r.swap.started.made)],
+      ['the copy swapped out and the link’s target are as they were, neither holding .tortie-shared', (r) => copySame(r.swap?.original?.before, r.swap.original.after) && copySame(r.swap.target?.before, r.swap.target.after) && r.swap.original.after.shared === null && r.swap.target.after.shared === null]
+    ]
+  },
   PH: {
     title: "the phone throughout: at every point its answers H0's but the clock",
     clauses: [
@@ -1430,7 +1906,9 @@ export const GRADERS = {
       // goes with the run; a reading from before Phase 379.2 holds none.
       ["every plant was made inside the run's own folder, so it goes with the run", (r) => r.plants === undefined || (Number.isInteger(r.plants?.made) && r.plants.made >= 0 && r.plants.outside === 0)],
       ['his shell history did not move', (r) => ['unmoved', 'his terminal'].includes(historyHeld(r.history))],
-      ['no tortie: registration: no protocol client call in either main and none in this run', (r) => r.protocolCalls === 0 && r.spawnLeaks === 0]
+      ['no tortie: registration: no protocol client call in either main and none in this run', (r) => r.protocolCalls === 0 && r.spawnLeaks === 0],
+      // PHASE 383: a reading from before Phase 383 has no copy copies, and holds none.
+      ['no native menu and no real folder panel opened in a copy copy: the recorders were still the run\'s at every launch\'s end and no popup was asked', (r) => r.copyHooks === undefined || (Array.isArray(r.copyHooks) && r.copyHooks.length > 0 && r.copyHooks.every((h) => h?.read === true && h.menuOurs === true && h.panelOurs === true && h.popups === 0 && h.sync === 0))]
     ]
   }
 };
@@ -1479,6 +1957,22 @@ const ADOPT_COPY_RULES = [
   [(x) => x.sheetDrawn !== true, 'the Orchestrator join sheet never drew, so nothing before Join could be read'],
   [(x) => x.joined !== true || x.setupRead !== true, 'the copy never joined, or its setup was never read']
 ];
+/**
+ * PHASE 383 (CP to CX, but CR and CX, which carry two launches or two joins): what every copy copy's join needs
+ * before its clauses mean anything: his fresh Orchestrator link, the copy's plant made and read, a drive that did
+ * not stop, the join sheet drawn, and a join whose setup was read.
+ */
+const COPY_JOIN_RULES = [
+  [(x) => x.link !== true, (x) => `his Mac made no Orchestrator link for this join (${String(x.linkWhy ?? 'no reading')}), so it could not join`],
+  [(x) => x.plant?.planted !== true || x.plant.origin !== true || x.plant.opened === false, (x) => `the copy was not planted with P1's remote as its origin, or not opened in Tortie before the link (${String(x.plant?.why ?? J({ planted: x.plant?.planted ?? null, origin: x.plant?.origin ?? null, opened: x.plant?.opened ?? null }))})`],
+  [(x) => typeof x.stopped === 'string', (x) => `the drive stopped: ${x.stopped}`],
+  [(x) => x.sheetDrawn !== true, 'the Orchestrator join sheet never drew, so nothing before Join could be read'],
+  [(x) => x.joined !== true || x.setupRead !== true, 'the join never joined, or its setup was never read']
+];
+/** PHASE 383: the logging git was live: it logged the app's git at all in this copy's run, so a zero in the copy says something. */
+const COPY_GIT_RULE = [(x) => x.git?.read !== true || !(x.git.total > 0), "the logging git logged no call of the app's, so its count of calls in the copy says nothing"];
+/** PHASE 383: the native menu and the folder panel were the recorders' before the press, so nothing real opened and every answer was the run's. */
+const COPY_HOOKS_RULE = [(x) => x.hooks?.menuOurs !== true || x.hooks.panelOurs !== true, "the copy's native menu or folder panel was not the recorder's, so a press could have opened a real one and what it answered is not the run's"];
 /**
  * PHASE 379.6 (RJ, RU): `~/p1` read twice after Leave, at least SNAP_APART_MS apart, and the two reads equal: else
  * something of the first join still writes into its copy, and `~/p1` read after Start says nothing.
@@ -1741,6 +2235,94 @@ export const UNREADABLE_WHEN = {
       [(x) => x.head.started?.pressed === true && (x.head.started.launchesRead !== true || !Array.isArray(x.head.started.refusals)), "the stand-ins' launch log was not read before HEAD's Start, or its refusals were not watched"],
       [(x) => x.head.code?.state === 'done' && !snapRead(x.head.snapAfter), '~/p1 was not read again after HEAD’s Start']
     ]),
+  // PHASE 383: a state the arm could not set up (the parent asked for and launched, the link, the plant, the
+  // recorders on the press's path, the logging git live, the copy read before) reads UNREADABLE; a state the app
+  // reached wrong is graded.
+  CP: (r) =>
+    whyOf(r, [
+      [(x) => x.asked !== true, 'P383_PARENT_CHECKOUT was not set, so the copy parent was not launched'],
+      ...COPY_JOIN_RULES,
+      COPY_GIT_RULE,
+      [(x) => !snapRead(x.before), '~/code/p1 was not read before the link'],
+      [(x) => x.setupReady === true && !snapRead(x.after), '~/code/p1 was not read again after the Code row was done']
+    ]),
+  CO: (r) =>
+    whyOf(r, [
+      ...COPY_JOIN_RULES,
+      COPY_GIT_RULE,
+      [(x) => !snapRead(x.before), '~/code/p1 was not read before the link'],
+      [(x) => x.sheetDrawn === true && x.menu?.pressed !== true, 'the Into press could not be made, so what it reads is not known'],
+      [(x) => x.setupReady === true && x.held?.read !== true, '~/code/p1 was not read just before Start, so whether it was held is not known'],
+      [(x) => typeof x.markerWant !== 'string', "the join's id was not read, so a marker cannot be held to it"],
+      [(x) => x.started?.pressed === true && (x.started.launchesRead !== true || !Array.isArray(x.started.refusals)), "the stand-ins' launch log was not read before Start, or its refusals were not watched"],
+      [(x) => x.started?.pressed === true && !snapRead(x.after), '~/code/p1 was not read again after Start']
+    ]),
+  CD: (r) =>
+    whyOf(r, [
+      ...COPY_JOIN_RULES,
+      COPY_HOOKS_RULE,
+      COPY_GIT_RULE,
+      [(x) => x.plant?.branch !== 'feature' || x.plant?.changes !== 2, (x) => `~/work/p1 was not planted on feature with two changes (${J({ branch: x.plant?.branch ?? null, changes: x.plant?.changes ?? null })})`],
+      [(x) => !snapRead(x.before), '~/work/p1 was not read before the link'],
+      [(x) => x.menu === null || x.menu === undefined || !Number.isInteger(x.menu.asked), "the Into press's menu and its asks were not read"],
+      [(x) => x.started?.pressed === true && (x.started.launchesRead !== true || !Array.isArray(x.started.refusals) || !snapRead(x.after)), "Start's launch log or refusals, or ~/work/p1 after it, were not read"]
+    ]),
+  CK: (r) =>
+    whyOf(r, [
+      ...COPY_JOIN_RULES,
+      COPY_HOOKS_RULE,
+      [(x) => typeof x.intoBefore !== 'string' || x.intoBefore === '', 'the Into row was not read before the first pick'],
+      [(x) => ['cancel', 'other', 'held', 'linked', 'alias', 'mine'].some((s) => x.steps?.[s] === undefined || x.steps[s].pressed !== true), (x) => `a pick could not be pressed through the native menu (${J(Object.fromEntries(Object.entries(x.steps ?? {}).map(([k, v]) => [k, v?.pressed ?? null])))})`],
+      [(x) => ['other', 'held', 'linked', 'alias'].some((s) => !snapRead(x.refused?.[s]?.before)), 'a refused folder was not read before its pick'],
+      [(x) => x.started?.pressed === true && (x.started.launchesRead !== true || !Array.isArray(x.started.refusals)), "the stand-ins' launch log was not read before Start, or its refusals were not watched"]
+    ]),
+  CW: (r) =>
+    whyOf(r, [
+      ...COPY_JOIN_RULES,
+      COPY_HOOKS_RULE,
+      COPY_GIT_RULE,
+      [(x) => x.plant?.worktree !== true, "~/wt/p1 was not planted as a worktree of ~/code/p1 (a .git file)"],
+      [(x) => !snapRead(x.before), '~/wt/p1 was not read before the link'],
+      [(x) => x.started?.pressed === true && (x.started.launchesRead !== true || !Array.isArray(x.started.refusals) || !snapRead(x.after)), "Start's launch log or refusals, or ~/wt/p1 after it, were not read"]
+    ]),
+  CF: (r) =>
+    whyOf(r, [
+      ...COPY_JOIN_RULES,
+      COPY_HOOKS_RULE,
+      [(x) => !snapRead(x.before), '~/p1 was not read before the link'],
+      [(x) => x.menu === null || x.menu === undefined || x.menu.pressed !== true, 'the Into press could not open the native menu'],
+      [(x) => x.setupReady === true && (!snapRead(x.after) || x.second === undefined), '~/p1 or the home was not read again after the Code row was done']
+    ]),
+  CR: (r) =>
+    whyOf(r, [
+      [(x) => x.link !== true, (x) => `his Mac made no Orchestrator link for the choice kept across a quit (${String(x.linkWhy ?? 'no reading')})`],
+      [(x) => x.plant?.planted !== true, (x) => `~/p1 and ~/keep/p1 were not planted (${String(x.plant?.why ?? 'no reading')})`],
+      [(x) => typeof x.stopped === 'string', (x) => `the first launch's drive stopped: ${x.stopped}`],
+      COPY_HOOKS_RULE,
+      [(x) => x.first?.sheetDrawn !== true || x.first.joined !== true || x.first.setupReady !== true, 'the join never reached every row Start needs at the first launch'],
+      [(x) => x.first.press?.pressed !== true, "the Code row's press could not open the native menu"],
+      [(x) => x.first.quit?.exited !== true, 'the first launch did not end by the native Quit row, so the second launch reads no relaunch of it'],
+      [(x) => x.head === null || x.head === undefined || x.head.launched !== true, 'HEAD was never launched again over the same profile'],
+      [(x) => typeof x.head.stopped === 'string', (x) => `the relaunch's drive stopped: ${x.head.stopped}`],
+      [(x) => !snapRead(x.p1Before), '~/p1 was not read before the link'],
+      [(x) => typeof x.markerWant !== 'string', "the join's id was not read, so a marker cannot be held to it"],
+      [(x) => x.head.started?.pressed === true && (x.head.started.launchesRead !== true || !Array.isArray(x.head.started.refusals) || !snapRead(x.p1After)), "Start's launch log or refusals, or ~/p1 after it, were not read"]
+    ]),
+  CX: (r) =>
+    whyOf(r, [
+      [(x) => !(x.control?.written > 0), "the hostile copy's programs wrote nothing when this file's own plain git status ran them in a control copy, so their silence says nothing"],
+      [(x) => x.hostile?.link !== true || x.swap?.link !== true, 'his Mac made no Orchestrator link for one of the two joins'],
+      [(x) => typeof x.hostile?.stopped === 'string' || typeof x.swap?.stopped === 'string', (x) => `a join's drive stopped: ${String(x.hostile?.stopped ?? x.swap?.stopped)}`],
+      [(x) => x.hooks?.menuOurs !== true || x.hooks.panelOurs !== true, "the copy's native menu or folder panel was not the recorder's, so a press could have opened a real one and what it answered is not the run's"],
+      [(x) => x.hostile.pick?.pressed !== true || x.hostile.sheetDrawn !== true || x.hostile.joined !== true || x.hostile.setupRead !== true, 'the hostile copy could not be picked and joined'],
+      [(x) => !Array.isArray(x.hostile.all) || x.hostile.canariesRead !== true, "the canaries' folder was not read"],
+      [(x) => x.hostile.started?.pressed === true && (x.hostile.started.launchesRead !== true || !Array.isArray(x.hostile.started.refusals)), "the stand-ins' launch log was not read before the hostile copy's Start, or its refusals were not watched"],
+      [(x) => x.swap.pick?.pressed !== true || x.swap.sheetDrawn !== true || x.swap.joined !== true || x.swap.setupReady !== true, 'the copy to be swapped could not be picked and joined to every row Start needs'],
+      [(x) => !codeDone(x.swap.code, shownCopy('swap')), 'the Code row was not done with ~/swap/p1 before the swap, so Start was not asked about the folder that was chosen'],
+      [(x) => x.swap.swapped !== true, '~/swap/p1 could not be swapped for a link before Start'],
+      [(x) => !snapRead(x.swap.original?.before) || !snapRead(x.swap.target?.before), 'the copy swapped out or the link’s target was not read before the swap'],
+      [(x) => x.swap.started?.pressed === true && (!Array.isArray(x.swap.started.refusals) || x.swap.started.made?.launchesRead !== true), "the swapped copy's Start: its refusals were not watched, or the stand-ins' launch log was not read before it"]
+    ]),
   PH: (r) => (r.h0 === null || r.h0 === undefined ? "H0's reads were never recorded" : !Array.isArray(r.points) || r.points.length < 4 ? 'fewer than four points were read' : null),
   RUN: (r) => (r.manifest?.read !== true ? `the manifest could not be read after the app was gone (${String(r.manifest?.why ?? 'no reading')})` : typeof r.history?.before !== 'string' || typeof r.history?.after !== 'string' || r.history.before.split('|').includes('none') || r.history.after.split('|').includes('none') ? `his shell history could not be read (${J(r.history ?? null)})` : historyHeld(r.history) === 'unread' ? 'his shell history moved and was not read again after the quiet wait' : !Array.isArray(r.census) ? 'the launches that name a socket never ran, so the census was not read' : r.socketsRead !== true ? 'tmux was not reached to ask whether the scratch servers are gone' : r.protocolRead !== true ? "a main's recorder was never read, so its count of protocol calls says nothing" : null)
 };
@@ -1780,8 +2362,8 @@ export function grade(id, reading) {
 export const GRADER_FIXTURES = join(ROOT, 'build', 'p379', 'fixtures', 'graders.json');
 /** The probe review's recorded readings: the integrator's run of this file, scrubbed (build/p379/fixtures/recorded.json). */
 export const RECORDED_FIXTURES = join(ROOT, 'build', 'p379', 'fixtures', 'recorded.json');
-/** PHASE 379.1, 379.2 and 379.6: the arms they added, which postdate that run, so no run has recorded them yet. */
-export const NOT_RECORDED = Object.freeze(['SP', 'SO', 'SH', 'SE', 'IN', 'IP', 'OP', 'OQ', 'RJ', 'RU']);
+/** PHASE 379.1, 379.2, 379.6 and 383: the arms they added, which postdate that run, so no run has recorded them yet. */
+export const NOT_RECORDED = Object.freeze(['SP', 'SO', 'SH', 'SE', 'IN', 'IP', 'OP', 'OQ', 'RJ', 'RU', 'CP', 'CO', 'CD', 'CK', 'CW', 'CF', 'CR', 'CX']);
 export const PARENT_SHARE = join(ROOT, 'build', 'p379', 'fixtures', 'parent-share.json');
 export const PARENT_SHARE_SHA = '55bbe2a9a81852b36e219217fbda48af9ecbb8092dfef23b6c10d1124512b35c';
 export const PARENT_PHONE = join(ROOT, 'build', 'p378', 'fixtures', 'parent-phone.json');
@@ -1832,7 +2414,7 @@ function resolveRefs(reading, honest) {
   return walk(reading);
 }
 
-function graderSelfTest() {
+async function graderSelfTest() {
   let failures = 0;
   const say = (ok, text) => {
     if (!ok) failures += 1;
@@ -2135,6 +2717,149 @@ function graderSelfTest() {
       say(snapshotMoved(null, {}) === null && J(snapshotMoved({ a: 1, b: 2 }, { a: 1, c: 3 })) === J(['b', 'c']), 'snapshotMoved names the paths two reads disagree on, a path either lacks among them');
       say(SNAP_APART_MS > 5_000 && HEAL_MS === 60_000 && J(COPIES_AFTER_REJOIN) === J(['p1', 'p1-2']) && REJOIN_SNAPSHOT === '3fed991f' && REJOIN_CURE_NAME === 'sharedFolderAdmits' && J(SETUP_CLOSE_WORDS) === J(['Later', 'Hide']), "RJ's and RU's bounds and words as build/p3796/SPEC.md §8 spells them: two reads more than the alive touch's 5 s apart, 60 s to heal, the two copies, the rejoin parent and the name its cure adds");
     }
+    // PHASE 383's readers and words: D5's sentences, the menu's words, the logging git's lines read back and sorted
+    // by whose git they are, the canaries' writers, a copy read with its shared folder set apart (a clone and a
+    // worktree), and the main recorders run in a vm over a fake electron. None of it starts anything.
+    {
+      say(COPY_NOT_THIS === 'That folder holds no copy of this project’s code.' && COPY_OTHER_SHARE === 'That folder is held by another shared project.' && COPY_CANNOT_USE === 'Tortie cannot use that folder.' && COPY_CHANGED === 'That folder changed since you chose it. Choose again.' && COPY_SENTENCES.length === 4, "D5's four sentences as build/p383/SPEC.md spells them, the apostrophe U+2019");
+      say(copySublabelOf('main', 0) === 'main · no changes' && copySublabelOf('feature', 2) === 'feature · 2 uncommitted changes' && copySublabelOf('feature', 1) === 'feature · 1 uncommitted change' && copySublabelOf('main', null) === 'main' && freshItemOf('~/p1-2') === 'A fresh copy in ~/p1-2' && PICK_ITEM === 'Use a folder I already have…' && J(PANEL_PROPERTIES) === J(['openDirectory']), "§5's menu words: a copy's sublabel by its count, the fresh copy's item, the pick, and D10's one property");
+      say(COPY_SNAPSHOT === '220d6ef3' && COPY_CURE_FILE === 'src/main/sharing/copies.ts' && J(MOVING_VERBS) === J(['pull', 'fetch', 'checkout', 'switch', 'stash', 'reset', 'merge', 'add', 'commit', 'clean']) && shownCopy('code') === '~/code/p1' && shownCopy('bare') === CLONE_SHOWN, "the copy parent, the file the phase adds, D15's verbs and the planted folders as the sheets show them");
+      const origin = [...ORIGIN_READ_ARGV];
+      const files = ['-c', 'core.fsmonitor=false', '-c', 'log.showSignature=false', '-c', 'core.hooksPath=/dev/null', '-c', 'diff.external=', '-c', 'protocol.allow=never', 'status', '--porcelain=v1', '-z', '--ignore-submodules=all'];
+      say(gitKindOf(origin) === 'origin' && gitKindOf(files) === 'files' && gitKindOf(['status', '--porcelain=v1']) === 'other' && gitKindOf([...origin, 'x']) === 'other' && gitKindOf(['-c', 'protocol.allow=never', 'status']) === 'other' && gitSubOf(files) === 'status' && gitSubOf(['-C', '/x', '--git-dir=/y', 'worktree', 'list']) === 'worktree' && gitSubOf(['-c', 'a=b']) === null, "gitKindOf tells the setup's origin read byte for byte and the files door's head by both its marks, and gitSubOf skips options and their values");
+      const S = '\x1f';
+      const text = [`1700000000.250000${S}/h/code/p1${S}${origin.join(S)}`, `1700000001.000000${S}/h/code/p1/sub${S}${files.join(S)}`, `1700000002.000000${S}/h/code/p1${S}status${S}--porcelain=v1`, `1700000003.000000${S}/h/code/p1${S}${files.slice(0, -4).concat(['checkout', 'x']).join(S)}`, `1700000004.000000${S}/h/code/p10${S}${files.join(S)}`, `1700000005.000000${S}/h/work/p1${S}${files.slice(0, -1).join(S)}`, 'not a line', ''].join('\n');
+      const g = gitLogOf(text);
+      const inCode = callsUnder(g.calls, '/h/code/p1');
+      say(g.calls.length === 6 && g.unread === 1 && g.calls[0].at === 1700000000250 && inCode.length === 4 && callsUnder(g.calls, '/h/code/p1', 1700000001000, 1700000002000).length === 2, "gitLogOf reads the logging git's lines (an unreadable one counted, never guessed), and callsUnder keeps a folder and what is under it, never a folder whose name only starts the same, in a window");
+      say(J(gitInCopy(inCode)) === J({ origin: 1, files: 2, other: 1, outside: 1, moving: 1, statusUnhardened: 0 }) && gitInCopy(callsUnder(g.calls, '/h/work/p1')).statusUnhardened === 1, "gitInCopy counts each kind, a files call whose verb D6 does not name, every moving verb whoever ran it, and a files status without --ignore-submodules=all");
+      say(J(setupFoldersOf(g.calls)) === J(['/h/code/p1', '/h/code/p1/sub', '/h/code/p10', '/h/work/p1']) && J(setupFoldersOf(g.calls, 1700000004000, 1700000004000)) === J(['/h/code/p10']), "setupFoldersOf names the folders the setup's or the files door's git ran in, in a window, and none of anyone else's");
+      const c = canariesOf(['fsmonitor\t1700000000\t/usr/bin/git status --porcelain=v1\tnode main', `filter-process\t1700000001\t/usr/bin/git ${files.join(' ')}\tElectron`, `alternate-refs\t1700000002\tsh -c x\t/usr/bin/git ${origin.join(' ')}`, ''].join('\n'));
+      say(c.length === 3 && c[0].name === 'fsmonitor' && c[0].ours === false && c[1].ours === true && c[2].ours === true && c[0].at === 1700000000000, "canariesOf reads each program's line and holds a git carrying the files door's head or the origin read as the setup's, a parent's or a grandparent's");
+      say(CANARY_NAMES.length === 11 && CANARY_HOOKS.every((h) => CANARY_NAMES.includes(h)) && CANARY_NAMES.filter((n) => !CANARY_HOOKS.includes(n)).every((n) => hostileConfigOf('/b', '/k', '/f').includes(`/b/${n}`)) && hostileConfigOf('/b', '/k', '/f').includes('\thooksPath = /k') && hostileConfigOf('/b', '/k', '/f').includes('\texcludesFile = /f') && !hostileConfigOf('/b', '/k', null).includes('excludesFile') && hostileConfigOf('/b', '/k', null).includes('[filter ""]') && HOSTILE_ATTRIBUTES.includes('* filter=evil') && HOSTILE_ATTRIBUTES.includes('*.e filter='), "the hostile config names every program of §0.1 item 6 (a hooks folder, the empty-named driver, a FIFO excludes file only where asked) and its attributes name both drivers");
+      const canary = canaryScriptOf('fsmonitor', '/run/c.tsv');
+      say(canary.startsWith('#!/bin/sh\n') && canary.includes('"fsmonitor"') && canary.includes('>> "/run/c.tsv"') && canary.includes('-p "$p"') && canary.includes('-p "$g"') && canary.trimEnd().endsWith('exit 0') && !/\b(?:cat|read)\b/.test(canary.split('\n').slice(2).join('\n')), 'a canary records its name, the second and the two command lines that ran it, reads nothing and exits 0');
+      say(GIT_LOGGER_TEXT.startsWith('#!/bin/zsh -f\n') && GIT_LOGGER_TEXT.includes('L=${P383_GIT_LOG:-/dev/null}') && GIT_LOGGER_TEXT.includes("S=$'\\x1f'") && GIT_LOGGER_TEXT.includes('builtin cd -P -- .') && GIT_LOGGER_TEXT.trimEnd().endsWith('exec /usr/bin/git "$@"') && GIT_LOGGER_TEXT.split('\n').filter((l) => /git/.test(l) && !l.startsWith('#')).length === 1, 'the logging git logs to its variable, reads its folder physically, and its one git is /usr/bin/git, exec\'d with the same arguments');
+      // A copy read by copySnapshot: a clone's layout and a worktree's (a .git FILE), the shared folder set apart.
+      let why = null;
+      const got = {};
+      const dir = mkdtempSync(join(tmpdir(), 'p383-snap-'));
+      try {
+        const main = join(dir, 'main');
+        mkdirSync(join(main, '.git', 'refs', 'heads'), { recursive: true });
+        mkdirSync(join(main, '.git', 'worktrees', 'wt'), { recursive: true });
+        writeFileSync(join(main, 'README.md'), 'one\n');
+        writeFileSync(join(main, '.git', 'HEAD'), 'ref: refs/heads/main\n');
+        writeFileSync(join(main, '.git', 'config'), '[core]\n');
+        writeFileSync(join(main, '.git', 'refs', 'heads', 'main'), `${'1'.repeat(40)}\n`);
+        writeFileSync(join(main, '.git', 'worktrees', 'wt', 'HEAD'), 'ref: refs/heads/feature\n');
+        writeFileSync(join(main, '.git', 'worktrees', 'wt', 'commondir'), '../..\n');
+        const wt = join(dir, 'wt');
+        mkdirSync(wt);
+        writeFileSync(join(wt, '.git'), `gitdir: ${join(main, '.git', 'worktrees', 'wt')}\n`);
+        writeFileSync(join(wt, 'README.md'), 'one\n');
+        const lines = [' M README.md'];
+        const read = (d) => copySnapshot(d, () => lines.slice()).snap;
+        const a = read(main);
+        got.first = { read: a.read, entries: a.entries, shared: a.shared, again: copySame(a, read(main)) };
+        mkdirSync(join(main, SHARED_DIR_NAME));
+        writeFileSync(join(main, SHARED_DIR_NAME, '.tortie'), 'm\n');
+        writeFileSync(join(main, SHARED_DIR_NAME, '.gitignore'), '*\n');
+        const b = read(main);
+        got.shared = { same: copySame(a, b), marker: b.shared === sha('m\n') };
+        writeFileSync(join(main, 'README.md'), 'two\n');
+        got.bytes = !copySame(b, read(main));
+        const c1 = read(main);
+        lines.push('?? x');
+        got.status = !copySame(c1, read(main));
+        const c2 = read(main);
+        writeFileSync(join(main, '.git', 'refs', 'heads', 'main'), `${'2'.repeat(40)}\n`);
+        got.ref = !copySame(c2, read(main));
+        const w = read(wt);
+        got.wt = { read: w.read, entries: w.entries };
+        const w1 = read(wt);
+        writeFileSync(join(main, '.git', 'worktrees', 'wt', 'HEAD'), 'ref: refs/heads/other\n');
+        got.wtHead = !copySame(w1, read(wt));
+        const w2 = read(wt);
+        writeFileSync(join(main, '.git', 'config'), '[core]\n\tbare = false\n');
+        got.wtConfig = !copySame(w2, read(wt));
+        got.noStatus = copySnapshot(main).snap.status === false;
+        got.unread = copySnapshot(join(dir, 'none')).snap.read;
+        symlinkSync(main, join(dir, 'alias'));
+        got.link = linkSnapshot(join(dir, 'alias'));
+        got.notLink = linkSnapshot(main).read;
+      } catch (err) {
+        why = String(err?.message ?? err);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+      say(
+        why === null && got.first.read === true && got.first.entries === 2 && got.first.shared === null && got.first.again === true && got.shared.same === true && got.shared.marker === true && got.bytes && got.status && got.ref && got.wt.read === true && got.wt.entries === 2 && got.wtHead && got.wtConfig && got.noStatus && got.unread === false && got.link.read === true && got.link.entries === 1 && got.notLink === false,
+        `copySnapshot reads a copy outside its shared folder (whose marker it names apart, and whose making moves nothing else), moves on a file's bytes, the status and a ref, follows a worktree's .git file to its own HEAD and its main repository's config, reads no status when handed none, and a missing folder as unread; a link is read by lstat alone (${why ?? J(got)})`
+      );
+      // THE MAIN RECORDERS in a vm over a fake electron: ui:popupMenu answered once by a row's label then dismissed,
+      // a panel answered by the queue (a folder, a cancel, then a cancel for an empty queue), its options kept, and
+      // Menu.prototype.popup a counter.
+      let hw = null;
+      let h = null;
+      try {
+        const ctx = createContext({ setImmediate });
+        runInContext(
+          [
+            'var made = { menus: 0, panels: 0, popups: 0 };',
+            "var handlers = new Map([['ui:popupMenu', () => { made.menus += 1; return Promise.resolve('real'); }]]);",
+            'class Menu { popup() { made.popups += 1; } }',
+            'var dialog = { showOpenDialog() { made.panels += 1; return Promise.resolve({ canceled: false, filePaths: ["/real"] }); }, showOpenDialogSync() { made.panels += 1; return ["/real"]; } };',
+            "var electron = { ipcMain: { _invokeHandlers: handlers }, dialog, Menu };",
+            "var require = (id) => (id === 'electron' ? electron : null);"
+          ].join('\n'),
+          ctx
+        );
+        const first = runInContext(COPY_HOOKS, ctx);
+        const again = runInContext(COPY_HOOKS, ctx);
+        runInContext("globalThis.__p383.menuAnswer = { label: 'B' }; globalThis.__p383.panelAnswers.push('/home/x/p1', null);", ctx);
+        const items = "{ items: [{ id: 'a', label: 'A', sublabel: 'main · no changes' }, { type: 'separator' }, { id: 'b', label: 'B' }] }";
+        h = { first, again };
+        h.m1 = await runInContext(`electron.ipcMain._invokeHandlers.get('ui:popupMenu')(null, ${items})`, ctx);
+        h.m2 = await runInContext(`electron.ipcMain._invokeHandlers.get('ui:popupMenu')(null, ${items})`, ctx);
+        h.p1 = await runInContext("electron.dialog.showOpenDialog({ w: 1 }, { properties: ['openDirectory'] })", ctx);
+        h.p2 = await runInContext("electron.dialog.showOpenDialog({ properties: ['openDirectory'] })", ctx);
+        h.p3 = await runInContext("electron.dialog.showOpenDialog({ w: 1 }, { properties: ['openDirectory'] })", ctx);
+        h.sync = runInContext('electron.dialog.showOpenDialogSync({ properties: [] })', ctx);
+        runInContext('new electron.Menu().popup({})', ctx);
+        h.rec = JSON.parse(runInContext(COPY_RECORDED, ctx));
+        h.made = JSON.parse(runInContext('JSON.stringify(made)', ctx));
+      } catch (err) {
+        hw = String(err?.message ?? err);
+      }
+      say(
+        hw === null &&
+          h.first === 'ok' &&
+          h.again === 'already' &&
+          h.m1 === 'b' &&
+          h.m2 === null &&
+          J(h.p1) === J({ canceled: false, filePaths: ['/home/x/p1'] }) &&
+          J(h.p2) === J({ canceled: true, filePaths: [] }) &&
+          J(h.p3) === J({ canceled: true, filePaths: [] }) &&
+          h.sync === undefined &&
+          J(h.made) === J({ menus: 0, panels: 0, popups: 0 }) &&
+          h.rec.menuOurs === true &&
+          h.rec.panelOurs === true &&
+          h.rec.popupOurs === true &&
+          h.rec.popups === 1 &&
+          J(h.rec.menus.map((m) => m.answered)) === J(['B', null]) &&
+          J(h.rec.menus[0].items[0]) === J({ id: 'a', type: null, label: 'A', sublabel: 'main · no changes', enabled: true }) &&
+          J(h.rec.panels.map((p) => [p.window, p.answered, J(p.options?.properties ?? null)])) === J([[true, '/home/x/p1', J(['openDirectory'])], [false, 'cancel', J(['openDirectory'])], [true, 'none', J(['openDirectory'])], [null, null, 'null']]) &&
+          h.rec.panels[3].sync === true,
+        `the copy recorders answer ui:popupMenu once by a row's label and then dismiss, answer the panel from the queue (a folder, a cancel, a cancel for none) keeping its window and options, count a popup, and never call the app's own menu, panel or popup (${hw ?? J({ m1: h.m1, m2: h.m2, made: h.made, menus: h.rec?.menus?.length, panels: h.rec?.panels?.length })})`
+      );
+      try {
+        new Script(COPY_RECORDED, { filename: 'p383-copy-recorded.js' });
+        say(true, 'the copy recorders read compiles');
+      } catch (err) {
+        say(false, `the copy recorders read compiles (${String(err?.message ?? err)})`);
+      }
+    }
     say(takesWaitStrip('mac') ==='mac is not answering. Takes and notes wait.' && wordsOf(takesWaitStrip('mac')) === 8 && notAnsweringOf('mac') === 'not answered: mac is not answering. Takes and notes wait.', "§6's strip and the command's not-answered line, as the spec writes them (the strip is eight words)");
     say(noticeOf('A Mac', 'p1') === 'A Mac joined p1.' && sentKeysOf(3, 'A Mac') === 'Sent 3 keys to A Mac. Remove cannot take them back.' && keepsKeysOf('A Mac') === 'A Mac keeps the keys it was sent.' && keysRowOf(3, 'mac') === '3 from mac, sealed' && ruleChangedOf('mac') === 'mac changed a rule.', "§6's notices and the Keys row, as the spec writes them");
     say(takenOf('555') === '555 is yours' && heldOf('555', 'A Mac').test('refused. 555 is held by A Mac since 16:44Z') && !heldOf('555', 'A Mac').test('refused. 556 is held by A Mac since 16:44Z') && !heldOf('555', 'A Mac').test('refused. 555 is held by B Mac since 16:44Z'), "the command's lines: yours, and held by a label since HH:MMZ, a near miss refused");
@@ -2221,7 +2946,7 @@ export function sealShare(psB64u, keys, { challengeInfo = SHARE_CHALLENGE_INFO, 
   return Buffer.from(J({ ct: b64u(ct), ek, iv: b64u(iv), sig, tag: b64u(tag) }), 'utf8');
 }
 
-if (process.argv.includes('--grader-self-test')) process.exit(graderSelfTest() ? 0 : 1);
+if (process.argv.includes('--grader-self-test')) process.exit((await graderSelfTest()) ? 0 : 1);
 if (process.argv.includes('--list-graders')) {
   for (const [id, g] of Object.entries(GRADERS)) {
     process.stdout.write(`${id}: ${g.title}\n`);
@@ -2267,7 +2992,14 @@ const SOURCES = [
   // PHASE 379.2's fix round: the joined row's Set up and Open, which OP presses.
   'src/renderer/settings/SharedProjectsSection.tsx',
   // PHASE 379.6: the question the setup asks of a copy before it adopts it.
-  'src/main/sharing/folder.ts'
+  'src/main/sharing/folder.ts',
+  // PHASE 383: the candidates, the one composer, the record and the press CO to CX read.
+  'src/main/sharing/copies.ts',
+  'src/main/sharing/files-git.ts',
+  'src/main/sharing/store.ts',
+  'src/main/sharing/ipc.ts',
+  'src/preload/sharing.ts',
+  'src/renderer/sharing/CopyChoice.tsx'
 ];
 const PARENT = (process.env['P379_PARENT_CHECKOUT'] ?? '').trim();
 /** PHASE 379.1: the start parent SP runs at (START_SNAPSHOT, built), asked for only when SP or SE is. */
@@ -2276,10 +3008,14 @@ const START_PARENT = (process.env['P379_START_PARENT_CHECKOUT'] ?? '').trim();
 const OPEN_PARENT = (process.env['P379_OPEN_PARENT_CHECKOUT'] ?? '').trim();
 /** PHASE 379.6: the rejoin parent `rejoinparent`'s first launch runs at (REJOIN_SNAPSHOT, built), asked for only when RU is. */
 const REJOIN_PARENT = (process.env['P379_REJOIN_PARENT_CHECKOUT'] ?? '').trim();
+/** PHASE 383: the copy parent `copyparent` runs at (COPY_SNAPSHOT, built), asked for only when CP is. */
+const COPY_PARENT = (process.env['P383_PARENT_CHECKOUT'] ?? '').trim();
+/** PHASE 383: the arms `copyhead` reads, one launch (two when CR is asked) after rejoinparent. */
+const COPY_HEAD_ARMS = Object.freeze(['CO', 'CD', 'CK', 'CW', 'CF', 'CR', 'CX']);
 /** The open parent's early return, the line that makes its Open do nothing for an Orchestrator join (build/p3792/SPEC.md §0.1). */
 export const OPEN_PARENT_RETURN = 'if (join === null || isOrchestrator(join)) return;';
 /** The arms asked for, read here because the preflight asks whether SP, SE, IP or OQ is among them. */
-const ARMS = new Set(((process.env['P379_ARMS'] ?? '').trim() || 'OS,OJ,KS,ST,SEC,TT,TK,RC,CU,RL,WB,IL,WL,DL,WR,RM,SP,SO,SH,SE,IN,IP,OP,OQ,RJ,RU,PH').split(',').map((x) => x.trim()));
+const ARMS = new Set(((process.env['P379_ARMS'] ?? '').trim() || 'OS,OJ,KS,ST,SEC,TT,TK,RC,CU,RL,WB,IL,WL,DL,WR,RM,SP,SO,SH,SE,IN,IP,OP,OQ,RJ,RU,CP,CO,CD,CK,CW,CF,CR,CX,PH').split(',').map((x) => x.trim()));
 /** The git CGI this run serves the code with: git's own, found by its exec path. */
 function httpBackendPath() {
   const r = spawnSync('git', ['--exec-path'], { encoding: 'utf8', timeout: 10_000 });
@@ -2459,7 +3195,27 @@ function preflightProblems() {
       if (!text('src/main/sharing/setup.ts').includes(RULES_NOT_WRITTEN)) p.push(`${rp}/src/main/sharing/setup.ts does not hold "${RULES_NOT_WRITTEN}", so it is not a build whose Start refuses over another share's copy (${REJOIN_SNAPSHOT})`);
     }
   }
+  // PHASE 383 (build/p383/SPEC.md §8): CP runs at the copy parent, 220d6ef3, where the setup adopts only ~/<name>;
+  // a checkout that holds the phase's own file is HEAD. CO to CX need HEAD to hold it.
+  if (ARMS.has('CP')) {
+    const cp = COPY_PARENT === '' ? null : resolve(COPY_PARENT);
+    const cpBundle = cp === null ? null : join(cp, 'out', 'main', 'index.js');
+    if (cp === null) p.push(`P383_PARENT_CHECKOUT is not set. CP needs the copy parent (${COPY_SNAPSHOT}, built), where an open copy of the project gets a second clone`);
+    else if (!existsSync(cpBundle)) p.push(`${cp}/out/main/index.js is missing: build the copy parent checkout first`);
+    else if (!existsSync(join(cp, 'node_modules', 'electron', 'dist'))) p.push(`${cp}/node_modules/electron/dist is missing: the copy parent has no install`);
+    else {
+      const newer = SOURCES.filter((s) => existsSync(join(cp, s)) && statSync(join(cp, s)).mtimeMs > statSync(cpBundle).mtimeMs);
+      if (newer.length > 0) p.push(`the copy parent's out/ is older than ${newer.join(', ')}: build it first`);
+      if (existsSync(join(cp, COPY_CURE_FILE))) p.push(`${cp} holds ${COPY_CURE_FILE}, so it is HEAD, not the copy parent ${COPY_SNAPSHOT}`);
+      if (!existsSync(join(cp, 'src', 'main', 'sharing', 'files-git.ts'))) p.push(`${cp} holds no src/main/sharing/files-git.ts, so it is older than the copy parent ${COPY_SNAPSHOT}`);
+    }
+  }
+  if (COPY_HEAD_ARMS.some((id) => ARMS.has(id)) && !existsSync(join(ROOT, COPY_CURE_FILE))) p.push(`${ROOT} holds no ${COPY_CURE_FILE}, so CO to CX have no phase to measure`);
   for (const f of ['build/p318/stand-in.mjs', 'build/p337/key-recorder.mjs', 'build/p316/node-phone.mjs', 'build/p379/fixtures/parent-share.json']) if (!existsSync(join(ROOT, f))) p.push(`${f} is missing`);
+  if (COPY_HEAD_ARMS.some((id) => ARMS.has(id)) || ARMS.has('CP')) {
+    if (!existsSync('/bin/zsh')) p.push('/bin/zsh is missing, which runs the logging git');
+    if (!existsSync('/usr/bin/git')) p.push('/usr/bin/git is missing, which the logging git hands every call to');
+  }
   if (!existsSync(join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app'))) p.push('node_modules/electron/dist/Electron.app is missing');
   if (!existsSync('/usr/bin/sqlite3')) p.push("/usr/bin/sqlite3 is missing, which reads the manifest's own copy");
   if (!existsSync('/usr/bin/openssl')) p.push('/usr/bin/openssl is missing, which makes the run’s own certificate');
@@ -2470,7 +3226,7 @@ function preflightProblems() {
 if (process.argv.includes('--preflight')) {
   const p = preflightProblems();
   for (const x of p) process.stderr.write(`[p379] REFUSED. ${x}\n`);
-  if (p.length === 0) process.stdout.write(`[p379] preflight PASS: the parent ${resolve(PARENT)} is built and is the parent, ${ARMS.has('SP') || ARMS.has('SE') ? `the start parent ${resolve(START_PARENT)} is built and refuses Start without the sealed default, ` : ''}${ARMS.has('IP') || ARMS.has('OQ') ? `the open parent ${resolve(OPEN_PARENT)} is built and its Open does nothing for an Orchestrator join, ` : ''}${ARMS.has('RU') ? `the rejoin parent ${resolve(REJOIN_PARENT)} is built and holds no ${REJOIN_CURE_NAME}, ` : ''}out/ is current, the stand-ins, the recording, openssl, sqlite3, git http-backend and tmux are here, and the hub reader read a scratch hub's two claims\n`);
+  if (p.length === 0) process.stdout.write(`[p379] preflight PASS: the parent ${resolve(PARENT)} is built and is the parent, ${ARMS.has('SP') || ARMS.has('SE') ? `the start parent ${resolve(START_PARENT)} is built and refuses Start without the sealed default, ` : ''}${ARMS.has('IP') || ARMS.has('OQ') ? `the open parent ${resolve(OPEN_PARENT)} is built and its Open does nothing for an Orchestrator join, ` : ''}${ARMS.has('RU') ? `the rejoin parent ${resolve(REJOIN_PARENT)} is built and holds no ${REJOIN_CURE_NAME}, ` : ''}${ARMS.has('CP') ? `the copy parent ${resolve(COPY_PARENT)} is built and holds no ${COPY_CURE_FILE}, ` : ''}out/ is current, the stand-ins, the recording, openssl, sqlite3, git http-backend and tmux are here, and the hub reader read a scratch hub's two claims\n`);
   process.exit(p.length === 0 ? 0 : 2);
 }
 
@@ -2569,6 +3325,10 @@ const COLD_LINK = join(RUN, 'cold-link.txt');
 const CONTROL_FILE = 'p379-search-control.txt';
 const OUT = (process.env['P379_OUT_DIR'] ?? '').trim() || join(ROOT, 'out', 'p379');
 const LOGIN_PATH = `${BIN}:/usr/bin:/bin:/usr/sbin:/sbin`;
+/** PHASE 383: the folder holding this run's logging git, first on a copy copy's PATH and its login shell's. */
+const GIT_BIN = join(RUN, 'gitbin');
+/** PHASE 383: the logging git's lines for one copy, across its launches. */
+const gitLogFile = (copy) => join(RUN, `git-${copy.name}.log`);
 const APP_PATH = `${BIN}:${NODE_BIN}:/usr/bin:/bin:/usr/sbin:/sbin`;
 const SYSTEM_DIRS = APP_PATH.split(':').filter((d) => d.startsWith('/') && !within(RUN, d));
 const STAND_IN_IDS = Object.freeze(['claude', 'codex']);
@@ -2582,7 +3342,7 @@ const DOTFILES = Object.freeze(['.profile', '.zprofile', '.zshrc', '.bashrc', '.
  * it (an owner or a joiner); `name` names its folders, `letter` its socket and short folder (Phase 379.1); `adopt`
  * marks an adopt copy, whose launch's census RUN counts apart (Phase 379.2).
  */
-function copyOf(role, { name = role, letter = role[0], start = false, adopt = false } = {}) {
+function copyOf(role, { name = role, letter = role[0], start = false, adopt = false, gitLog = false } = {}) {
   const short = mkdtempSync(`/private/var/tmp/p379${letter}-`);
   mkdirSync(join(short, 't'), { recursive: true });
   mkdirSync(join(short, 'x'), { recursive: true, mode: 0o700 });
@@ -2591,6 +3351,8 @@ function copyOf(role, { name = role, letter = role[0], start = false, adopt = fa
     name,
     start,
     adopt,
+    // PHASE 383: a copy whose app finds THIS run's logging git first on its PATH and its login shell's.
+    gitLog,
     profile: join(RUN, `${name}-profile`),
     home: join(RUN, `${name}-home`),
     short,
@@ -2622,7 +3384,12 @@ const ADOPT_COPIES = Object.freeze({
   adopthead: copyOf('joiner', { name: 'adopthead', letter: 'a', adopt: true }),
   // PHASE 379.6 (build/p3796/SPEC.md §8): RU's copy, launched at the rejoin parent and then at HEAD over the same
   // profile; only its second launch names its socket, so only that one is a census RUN counts.
-  rejoinparent: copyOf('joiner', { name: 'rejoinparent', letter: 'r', adopt: true })
+  rejoinparent: copyOf('joiner', { name: 'rejoinparent', letter: 'r', adopt: true }),
+  // PHASE 383 (build/p383/SPEC.md §8): CP's copy at the copy parent, and CO to CX's at HEAD (two launches when CR
+  // is asked: the first naming no socket, ended by the native Quit row, the second over the same profile naming
+  // it). Each finds this run's logging git first on its PATH.
+  copyparent: copyOf('joiner', { name: 'copyparent', letter: 'c', adopt: true, gitLog: true }),
+  copyhead: copyOf('joiner', { name: 'copyhead', letter: 'd', adopt: true, gitLog: true })
 });
 const ALL_COPIES = Object.freeze([OWNER, JOINER, ...Object.values(START_COPIES), ...Object.values(ADOPT_COPIES)]);
 {
@@ -2632,7 +3399,7 @@ const ALL_COPIES = Object.freeze([OWNER, JOINER, ...Object.values(START_COPIES),
 /** The clone the second Mac makes (D18: `~/<name>` when free). */
 const CLONE = join(JOINER.home, PROJECT_NAME);
 
-const report = { checkout: ROOT, parent: resolve(PARENT), openParent: OPEN_PARENT === '' ? null : resolve(OPEN_PARENT), rejoinParent: REJOIN_PARENT === '' ? null : resolve(REJOIN_PARENT), load: { start: load() }, arms: [], readings: {}, printed: {}, timings: {} };
+const report = { checkout: ROOT, parent: resolve(PARENT), openParent: OPEN_PARENT === '' ? null : resolve(OPEN_PARENT), rejoinParent: REJOIN_PARENT === '' ? null : resolve(REJOIN_PARENT), copyParent: COPY_PARENT === '' ? null : resolve(COPY_PARENT), load: { start: load() }, arms: [], readings: {}, printed: {}, timings: {} };
 let failures = 0;
 let unreadable = 0;
 function arm(id, reading) {
@@ -3092,6 +3859,7 @@ const line = JSON.stringify({ pid: Number(pid), ppid: Number(ppid), cwd: process
 fs.appendFileSync(require('node:path').join(dir, 'launch-' + pid + '.jsonl'), line + '\n', { mode: 0o600 });
 `;
 
+
 // ---------------------------------------------------------------------------
 // The two copies, each over its renderer and its main inspector
 // ---------------------------------------------------------------------------
@@ -3253,17 +4021,28 @@ const KIT = String.raw`(() => {
   const modal = (title) => [...document.querySelectorAll('.modal, [role="dialog"], dialog')].find((m) => seen(m) && (m.innerText || '').includes(title)) || null;
   const button = (m, label) => (m ? [...m.querySelectorAll('button')].find((b) => (b.innerText || '').trim() === label) : null) || null;
   const flat = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+  // PHASE 383 (CO to CX): the one button Into's row (the join sheet) or the Code row (the setup sheet) draws.
+  const copyButtonOf = (where) => {
+    if (where === 'into') {
+      const m = [...document.querySelectorAll('[data-sharing-sheet="join"]')].find(seen);
+      const row = m ? [...m.querySelectorAll('dl.sharing-rows > .sharing-row')].find((r) => flat((r.querySelector('dt') || {}).innerText) === ${J(ROW_INTO_WORD)}) : null;
+      return row ? row.querySelector('dd button') : null;
+    }
+    const m = [...document.querySelectorAll('[data-sharing-sheet="setup"]')].find(seen);
+    const r = m ? m.querySelector('[data-setup-row="code"]') : null;
+    return r ? r.querySelector('button') : null;
+  };
   window.__p379k = {
     found: (sid) => termOf(sid) !== null,
     rows: (sid) => { const t = termOf(sid); if (!t) return null; const rows = []; for (let y = 0; y < t.rows; y += 1) { const l = view(t, y); rows.push(l ? l.translateToString(true, 0, t.cols) : ''); } return { rows, cols: t.cols, nrows: t.rows, viewportY: t.buffer.active.viewportY, baseY: t.buffer.active.baseY }; },
     focus: (sid) => { const t = termOf(sid); if (!t) return false; t.focus(); const a = document.activeElement; return !!a && a.classList.contains('xterm-helper-textarea') && xtermFor(sid) !== null && xtermFor(sid).contains(a); },
-    modal: (title) => { const m = modal(title); if (!m) return null; return { text: m.innerText || '', inputs: [...m.querySelectorAll('input, textarea')].map((i) => ({ value: i.value, readOnly: i.readOnly })), buttons: [...m.querySelectorAll('button')].map((b) => ({ text: (b.innerText || '').trim(), disabled: b.disabled, submit: b.type === 'submit', autofocus: b.autofocus === true })) }; },
+    modal: (title) => { const m = modal(title); if (!m) return null; return { text: m.innerText || '', inputs: [...m.querySelectorAll('input, textarea')].map((i) => ({ value: i.value, readOnly: i.readOnly })), buttons: [...m.querySelectorAll('button')].filter((b) => b.getAttribute('data-sharing-press') !== 'copy').map((b) => ({ text: (b.innerText || '').trim(), disabled: b.disabled, submit: b.type === 'submit', autofocus: b.autofocus === true })) }; },
     press: (title, label) => { const b = button(modal(title), label); if (!b || b.disabled) return false; b.click(); return true; },
     focusIn: (title) => { const m = modal(title); if (!m) return false; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (!m.hasAttribute('tabindex')) m.setAttribute('tabindex', '-1'); m.focus(); return document.activeElement === m; },
     modes: () => [...document.querySelectorAll('[data-sharing-mode]')].filter(seen).map((b) => ({ mode: b.getAttribute('data-sharing-mode'), on: b.getAttribute('aria-checked') === 'true' || b.classList.contains('on') })),
     mode: (one) => { const b = [...document.querySelectorAll('[data-sharing-mode]')].find((x) => seen(x) && x.getAttribute('data-sharing-mode') === one); if (!b) return false; b.click(); return true; },
     folderStep: () => { const s = [...document.querySelectorAll('[data-sharing-step="folder"]')].find(seen); if (!s) return null; const st = s.querySelector('.phone-step-state'); return { done: s.getAttribute('data-done') === 'true', text: flat(st ? st.innerText : '') }; },
-    sheet: (kind) => { const m = [...document.querySelectorAll('[data-sharing-sheet="' + kind + '"]')].find(seen); if (!m) return null; const one = (root, sel) => { const e = root.querySelector(sel); return e ? flat(e.innerText) : null; }; return { face: m.getAttribute('data-setup-face'), title: flat((m.querySelector('.modal-title') || {}).innerText), text: m.innerText || '', line: one(m, '[data-setup-line]'), refusal: one(m, '[data-setup-refusal]'), mark: m.__p379mark === undefined ? null : m.__p379mark, rows: [...m.querySelectorAll('[data-setup-row]')].map((r) => ({ id: r.getAttribute('data-setup-row'), state: r.getAttribute('data-state'), text: flat(r.innerText), label: one(r, '.phone-step-title'), detail: one(r, '.phone-step-state') || '', sub: one(r, '.phone-step-body .phone-line') })), files: [...m.querySelectorAll('[data-rule-file]')].map((f) => f.getAttribute('data-rule-file')), names: [...m.querySelectorAll('[data-rule-name]')].map((n) => n.getAttribute('data-rule-name')), buttons: [...m.querySelectorAll('button')].map((b) => ({ text: (b.innerText || '').trim(), disabled: b.disabled, submit: b.type === 'submit', autofocus: b.autofocus === true, press: b.getAttribute('data-sharing-press'), primary: b.classList.contains('btn-primary') })) }; },
+    sheet: (kind) => { const m = [...document.querySelectorAll('[data-sharing-sheet="' + kind + '"]')].find(seen); if (!m) return null; const one = (root, sel) => { const e = root.querySelector(sel); return e ? flat(e.innerText) : null; }; return { face: m.getAttribute('data-setup-face'), title: flat((m.querySelector('.modal-title') || {}).innerText), text: m.innerText || '', line: one(m, '[data-setup-line]'), refusal: one(m, '[data-setup-refusal]'), mark: m.__p379mark === undefined ? null : m.__p379mark, rows: [...m.querySelectorAll('[data-setup-row]')].map((r) => ({ id: r.getAttribute('data-setup-row'), state: r.getAttribute('data-state'), text: flat(r.innerText), label: one(r, '.phone-step-title'), detail: one(r, '.phone-step-state') || '', sub: one(r, '.phone-step-body .phone-line') })), files: [...m.querySelectorAll('[data-rule-file]')].map((f) => f.getAttribute('data-rule-file')), names: [...m.querySelectorAll('[data-rule-name]')].map((n) => n.getAttribute('data-rule-name')), buttons: [...m.querySelectorAll('button')].filter((b) => b.getAttribute('data-sharing-press') !== 'copy').map((b) => ({ text: (b.innerText || '').trim(), disabled: b.disabled, submit: b.type === 'submit', autofocus: b.autofocus === true, press: b.getAttribute('data-sharing-press'), primary: b.classList.contains('btn-primary') })) }; },
     // PHASE 379.1 (SO): a mark on the sheet's own element, which a sheet closed and drawn again does not carry.
     markSheet: (kind) => { const m = [...document.querySelectorAll('[data-sharing-sheet="' + kind + '"]')].find(seen); if (!m) return null; window.__p379seq = (window.__p379seq || 0) + 1; m.__p379mark = window.__p379seq; return m.__p379mark; },
     pressIn: (kind, press) => { const m = [...document.querySelectorAll('[data-sharing-sheet="' + kind + '"]')].find(seen); const b = m ? m.querySelector('[data-sharing-press="' + press + '"]') : null; if (!b || b.disabled) return false; b.click(); return true; },
@@ -3275,7 +4054,10 @@ const KIT = String.raw`(() => {
     team: () => { const slot = [...document.querySelectorAll('[data-slot="team"]')].find(seen); if (!slot) return null; const mac = slot.querySelector('[data-team-section="mac"]'); const phases = slot.querySelector('[data-team-section="phases"]'); const count = (t) => (t || '').split(/\s+/).filter((w) => w !== '').length; const data = [...slot.querySelectorAll('[data-session-id], [data-team-claim]')].reduce((n, x) => n + count(x.innerText), 0); return { folder: slot.getAttribute('data-team-folder'), words: count(slot.innerText), chrome: count(slot.innerText) - data, mac: mac ? { label: mac.getAttribute('aria-label'), rows: [...mac.querySelectorAll('[data-session-id]')].map((r) => flat((r.querySelector('.srow-name') || r).innerText)), ids: [...mac.querySelectorAll('[data-session-id]')].map((r) => r.getAttribute('data-session-id')), setup: flat((mac.querySelector('[data-team-row="setup"]') || {}).innerText) } : null, phases: phases ? { claims: [...phases.querySelectorAll('[data-team-claim]')].map((c) => ({ key: c.getAttribute('data-team-claim'), text: flat(c.innerText) })), release: flat((phases.querySelector('[data-team-row="release"]') || {}).innerText) } : null }; },
     strip: (cands) => { const txt = document.body.innerText || ''; for (const s of cands) if (txt.includes(s)) return s; return null; },
     // PHASE 379.2 (IN, IP, RJ): the join sheet's Into row, found by its <dt>: its <dd>'s drawn text and its hover.
-    intoRow: () => { const m = [...document.querySelectorAll('[data-sharing-sheet="join"]')].find(seen); if (!m) return null; const row = [...m.querySelectorAll('dl.sharing-rows > .sharing-row')].find((r) => flat((r.querySelector('dt') || {}).innerText) === ${J(ROW_INTO_WORD)}); const dd = row ? row.querySelector('dd') : null; return { found: dd !== null, value: dd ? flat(dd.innerText) : null, title: dd ? dd.getAttribute('title') : null }; }
+    intoRow: () => { const m = [...document.querySelectorAll('[data-sharing-sheet="join"]')].find(seen); if (!m) return null; const row = [...m.querySelectorAll('dl.sharing-rows > .sharing-row')].find((r) => flat((r.querySelector('dt') || {}).innerText) === ${J(ROW_INTO_WORD)}); const dd = row ? row.querySelector('dd') : null; return { found: dd !== null, value: dd ? flat(dd.innerText) : null, title: dd ? dd.getAttribute('title') : null }; },
+    // PHASE 383: the copy button's words, and a click on it (a press opens the native menu through main).
+    copyButton: (where) => { const b = copyButtonOf(where); return b ? { text: flat(b.innerText), disabled: b.disabled === true, title: b.getAttribute('title') } : null; },
+    pressCopy: (where) => { const b = copyButtonOf(where); if (!b || b.disabled) return false; b.click(); return true; }
   };
   return true;
 })()`;
@@ -3702,7 +4484,8 @@ async function launch(copy, label, checkout, body, { namesSocket = false, cold =
     ZDOTDIR: copy.home,
     HISTFILE: '/dev/null',
     SHELL: '/bin/sh',
-    PATH: APP_PATH,
+    PATH: copy.gitLog ? `${GIT_BIN}:${APP_PATH}` : APP_PATH,
+    ...(copy.gitLog ? { P383_GIT_LOG: gitLogFile(copy) } : {}),
     TMPDIR: `${copy.tmp}/`,
     TMUX_TMPDIR: copy.tmuxTmp,
     GMUX_TMUX_SOCKET: copy.socket,
@@ -4447,18 +5230,21 @@ async function drawnCodeRow(k, ms, each = () => undefined) {
     const r = s?.rows.find((x) => x.id === 'code') ?? null;
     return r !== null && r.state === 'done' && r.detail !== '' ? r : null;
   }, ms, 300);
-  return row === null ? { drawn: false, state: null, detail: null } : { drawn: true, state: row.state, detail: row.detail };
+  // PHASE 383: the line under the row (a copy's branch and changes) beside its words.
+  return row === null ? { drawn: false, state: null, detail: null } : { drawn: true, state: row.state, detail: row.detail, sub: row.sub ?? null };
 }
 
 /**
  * One join over `link` at an adopt copy (IN, IP, RJ), the house's way (an `open-url` event in its main): before Join,
  * main's arrival and the drawn Into row and the sheet's words; Join 600 ms after the sheet drew, the only press; the
  * setup read to every row Start needs, the copy's home read at every read for a second folder or the clone engine's
- * temporary one; then the Code row as the setup sheet drew it. The join's id, or null.
+ * temporary one; then the Code row as the setup sheet drew it. The join's id, or null. PHASE 383: `watch` names
+ * more folders of the home to look for at every read (`home.seen`), and `beforeJoin`, when handed, runs after the
+ * sheet is read and before Join (CK's picks, CF's choice), the Join pressed at least 900 ms after it ends.
  */
-async function adoptJoin(k, link, out) {
+async function adoptJoin(k, link, out, { watch = [], beforeJoin = null } = {}) {
   const home = k.copy.home;
-  out.home = { reads: 0, secondSeen: false, tempSeen: false };
+  out.home = { reads: 0, secondSeen: false, tempSeen: false, ...(watch.length > 0 ? { seen: Object.fromEntries(watch.map((n) => [n, false])) } : {}) };
   const lookHome = () => {
     let names;
     try {
@@ -4468,6 +5254,7 @@ async function adoptJoin(k, link, out) {
     }
     out.home.reads += 1;
     if (names.includes(`${PROJECT_NAME}-2`)) out.home.secondSeen = true;
+    for (const n of watch) if (names.includes(n)) out.home.seen[n] = true;
     if (names.some((n) => n.startsWith('.tortie-clone-'))) out.home.tempSeen = true;
   };
   const listed = await sharing(k, 'joins');
@@ -4484,7 +5271,12 @@ async function adoptJoin(k, link, out) {
   out.arrival = read.arrival;
   out.sheet = read.sheet === null ? null : { ...read.sheet, words: wordsOf(sheet.text) };
   lookHome();
-  const wait = 600 - (Date.now() - drawnAt);
+  let wait = 600 - (Date.now() - drawnAt);
+  if (beforeJoin !== null) {
+    await beforeJoin();
+    lookHome();
+    wait = 900;
+  }
   if (wait > 0) await sleep(wait);
   if ((await kv(k, `press(${J(JOIN_TITLE)}, 'Join')`)) !== true) throw new Error('the Join button could not be pressed');
   const joined = await waitFor(async () => {
@@ -4928,13 +5720,9 @@ async function adoptDrive(k, o, x, link) {
     x.presses = pressesOf(rec?.counts ?? null);
     x.ipcLive = (rec?.counts?.['sharing:joins'] ?? 0) > 0;
     if (head && x.joined === true) {
-      if (x.setupReady === true) {
-        // The coordinator makes the shared folder in the adopted clone once the Code row is done: its marker, then its
-        // `.gitignore`, in one call of main's; both waited for, so the status below never falls between the two.
-        const marker = await waitFor(() => (existsSync(join(x.clone, SHARED_DIR, '.gitignore')) ? readOr(join(x.clone, SHARED_DIR, SHARED_MARKER)) : null), 30_000, 500);
-        x.firstMarkerSha = marker === null ? null : sha(marker);
-        if (marker !== null) await sleep(500);
-      }
+      // PHASE 383 (build/p383/SPEC.md D12): an adopted copy is HELD until Start, so the coordinator makes its shared
+      // folder at Start (it made it once the Code row was done before), and the first join's marker is read after
+      // Start, below.
       try {
         x.plant.headAfter = git(x.clone, ['rev-parse', 'HEAD']).trim();
         x.plant.statusAfter = plantStatus(x.clone);
@@ -4953,6 +5741,12 @@ async function adoptDrive(k, o, x, link) {
     await adoptStart(k, x);
   } catch (err) {
     x.stops.start = String(err?.message ?? err).slice(0, 300);
+  }
+  if (head) {
+    // The shared folder's marker, then its `.gitignore`, in one call of main's at Start; both waited for.
+    const marker = await waitFor(() => (existsSync(join(x.clone, SHARED_DIR, '.gitignore')) ? readOr(join(x.clone, SHARED_DIR, SHARED_MARKER)) : null), 30_000, 500);
+    x.firstMarkerSha = marker === null ? null : sha(marker);
+    if (marker !== null) await sleep(500);
   }
   try {
     k.settings = await attachSettings(k);
@@ -5041,6 +5835,638 @@ async function adoptCopy(o, name) {
   return x;
 }
 
+// ---------------------------------------------------------------------------
+// PHASE 383 (build/p383/SPEC.md §8): the two copy copies, after rejoinparent, one launch at a time while he runs:
+// `copyparent` at the copy parent (CP), then `copyhead` at HEAD (CO to CX; a second launch over the same profile
+// when CR is asked). Every folder they plant is a copy of ONE clone of P1's served remote this file makes, so each
+// copy's origin is P1's own https URL; each is planted in the copy's HOME before its launch.
+// ---------------------------------------------------------------------------
+
+/** PHASE 383: the one clone every copy copy's plant is a copy of. */
+const COPY_TEMPLATE = () => join(RUN, 'copy-template', PROJECT_NAME);
+/** PHASE 383: that clone, made once from P1's served remote (an awaited child, as every clone of it here is). */
+async function ensureCopyTemplate() {
+  if (existsSync(join(COPY_TEMPLATE(), '.git'))) return;
+  mkdirSync(dirname(COPY_TEMPLATE()), { recursive: true });
+  await gitServed(dirname(COPY_TEMPLATE()), ['clone', '-q', SERVED_URL, COPY_TEMPLATE()]);
+}
+/** PHASE 383: the protocol-client calls copyhead's FIRST main recorded when CR makes it two launches (RUN). */
+const copyFirstProtocol = [];
+/** PHASE 383 (RUN): each copy copy launch's recorders at their end: the menu and the panel still the recorders', and the popups. */
+const copyHookEnds = [];
+/** PHASE 383: a copy's own status as this file reads it: hooks and the file monitor off, nothing written (GIT_OPTIONAL_LOCKS=0). */
+const copyStatus = (dir) => git(dir, ['-c', 'core.fsmonitor=false', 'status', '--porcelain=v1', '-uall']).split('\n').filter((l) => l !== '');
+/** PHASE 383: the recorders' state in a copy copy's main, or null. */
+const copyRecorded = (k) => mev(k, COPY_RECORDED).then((t) => (typeof t === 'string' ? parsedOrNull(t) : null)).catch(() => null);
+/** PHASE 383: the recorders installed in a copy copy's main before any press: whether its menu and its panel are the run's. */
+async function copyHooksOn(k) {
+  const said = await mev(k, COPY_HOOKS).catch((err) => `refused: ${String(err?.message ?? err).slice(0, 120)}`);
+  const rec = await copyRecorded(k);
+  return { said, menuOurs: rec?.menuOurs === true, panelOurs: rec?.panelOurs === true, popupOurs: rec?.popupOurs === true };
+}
+/** PHASE 383 (RUN): the recorders read once more as a copy copy's launch ends. */
+async function copyHooksEnd(k) {
+  const rec = await copyRecorded(k);
+  copyHookEnds.push(rec === null ? { read: false } : { read: true, menuOurs: rec.menuOurs === true, panelOurs: rec.panelOurs === true, popups: rec.popups, panels: rec.panels.length, sync: rec.panels.filter((p) => p.sync === true).length });
+}
+/** PHASE 383: what the logging git logged for one copy copy, every launch of it. */
+function gitCallsOf(copy) {
+  const b = readOr(gitLogFile(copy));
+  return b === null ? { read: false, calls: [], unread: 0 } : { read: true, ...gitLogOf(b.toString('utf8')) };
+}
+/**
+ * PHASE 383: git in one copy over a window: the setup's origin reads, the files door's calls and everyone else's,
+ * and the planted folders (outside `candidates`) the setup's or the files door's git ran in, each relative to HOME.
+ */
+function gitReadingOf(copy, folder, from, to, candidates) {
+  const g = gitCallsOf(copy);
+  const real = realOr(folder);
+  const planted = [...new Set(Object.values(COPY_DIRS).map((d) => realOr(join(copy.home, d))))];
+  const allowed = candidates.map((c) => realOr(c));
+  const under = (cwd, p) => cwd === p || cwd.startsWith(`${p}/`);
+  const strangers = setupFoldersOf(g.calls, from, to).filter((cwd) => planted.some((p) => under(cwd, p)) && !allowed.some((c) => under(cwd, c)));
+  return { read: g.read, total: g.calls.length, unread: g.unread, inCopy: gitInCopy(callsUnder(g.calls, real, from, to)), strangers: strangers.map((s) => s.slice(realOr(copy.home).length)) };
+}
+/** PHASE 383: a copy of the template at `key`'s folder in a copy's HOME, and whether its origin is P1's remote. */
+function plantCopy(copy, key) {
+  const dst = join(copy.home, COPY_DIRS[key]);
+  mkdirSync(dirname(dst), { recursive: true });
+  cpSync(COPY_TEMPLATE(), dst, { recursive: true, verbatimSymlinks: true });
+  plantsMade.push({ copy: copy.name, inRun: within(RUN, realOr(dst)) });
+  return { planted: true, origin: git(dst, ['config', 'remote.origin.url']).trim() === SERVED_URL };
+}
+/** PHASE 383 (CX): one set of canaries, its programs and hooks under `<run>/canary-<tag>`, and the file they write. */
+function canarySet(tag) {
+  const dir = join(RUN, `canary-${tag}`);
+  const bin = join(dir, 'bin');
+  const hooks = join(dir, 'hooks');
+  const file = join(dir, 'written.tsv');
+  mkdirSync(bin, { recursive: true });
+  mkdirSync(hooks, { recursive: true });
+  for (const n of CANARY_NAMES) writeFileSync(join(CANARY_HOOKS.includes(n) ? hooks : bin, n), canaryScriptOf(n, file), { mode: 0o755 });
+  return { dir, bin, hooks, file };
+}
+/** PHASE 383 (CX): a copy made hostile: its config naming every canary, the attributes naming the drivers, a tracked change and an untracked `.e` file. */
+function makeHostile(dir, set, fifo) {
+  writeFileSync(join(dir, '.git', 'config'), `${String(readOr(join(dir, '.git', 'config')) ?? '')}${hostileConfigOf(set.bin, set.hooks, fifo)}`);
+  writeFileSync(join(dir, '.gitattributes'), HOSTILE_ATTRIBUTES);
+  writeFileSync(join(dir, 'x.e'), 'x\n');
+  writeFileSync(join(dir, 'README.md'), `${String(readOr(join(dir, 'README.md')) ?? '')}a change the clean filter would be run on\n`);
+}
+/** PHASE 383 (CX): what a canary file holds, or `{ read: false }`. */
+const canariesIn = (set) => {
+  const b = readOr(set.file);
+  return b === null ? { read: true, all: [] } : { read: true, all: canariesOf(b.toString('utf8')) };
+};
+
+/**
+ * PHASE 383: copyhead's HOME, planted before its first launch: ~/code/p1 (CO, its worktree ~/wt/p1 on `feature`,
+ * CW), ~/work/p1 on `feature` with one tracked change and one untracked file (CD), ~/mine/p1 and ~/keep/p1 (CK, CR),
+ * ~/other (a repository of another remote), ~/held/p1 (another share's marker), ~/linked/p1 (its .tortie-shared a
+ * link), ~/alias-p1 (a link to ~/mine/p1), ~/hostile/p1 (every program CX names, its excludes file a FIFO outside
+ * the copy), ~/swap/p1 and ~/target/p1 (CX's swap). No ~/p1 until CF (or CR) plants it. A control copy of the
+ * hostile config outside the HOME, read by this file's own plain git status, proves the canaries write.
+ */
+async function plantCopyHead(copy) {
+  await ensureCopyTemplate();
+  const plants = {};
+  const home = copy.home;
+  for (const key of ['code', 'work', 'mine', 'held', 'linked', 'keep', 'hostile', 'swap', 'target']) plants[key] = plantCopy(copy, key);
+  // ~/wt/p1: a worktree of ~/code/p1 on a new branch `feature` (its .git a FILE).
+  git(join(home, COPY_DIRS.code), ['worktree', 'add', '-q', '-b', 'feature', join(home, COPY_DIRS.wt)]);
+  plantsMade.push({ copy: copy.name, inRun: within(RUN, realOr(join(home, COPY_DIRS.wt))) });
+  plants.wt = { planted: true, origin: git(join(home, COPY_DIRS.wt), ['config', 'remote.origin.url']).trim() === SERVED_URL, worktree: lstatSync(join(home, COPY_DIRS.wt, '.git')).isFile() };
+  // ~/work/p1: on `feature`, one tracked change and one untracked file.
+  const work = join(home, COPY_DIRS.work);
+  git(work, ['checkout', '-q', '-b', 'feature']);
+  writeFileSync(join(work, 'README.md'), `${String(readOr(join(work, 'README.md')) ?? '')}a change of the second person's\n`);
+  writeFileSync(join(work, 'notes.txt'), "the second person's notes\n");
+  plants.work.branch = git(work, ['symbolic-ref', '--short', 'HEAD']).trim();
+  plants.work.changes = copyStatus(work).length;
+  // ~/other: a repository of ANOTHER remote, its one commit made with automatic gc off (§0).
+  const other = join(home, COPY_DIRS.other);
+  mkdirSync(other, { recursive: true });
+  git(other, ['init', '-q', '-b', 'main']);
+  writeFileSync(join(other, 'README.md'), '# another project\n');
+  git(other, ['add', '-A']);
+  git(other, ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'user.name=p383', '-c', 'user.email=p383@invalid', '-c', 'commit.gpgSign=false', 'commit', '-qm', 'another project']);
+  git(other, ['remote', 'add', 'origin', 'https://127.0.0.1:9/other.git']);
+  plantsMade.push({ copy: copy.name, inRun: within(RUN, realOr(other)) });
+  plants.other = { planted: true, origin: false };
+  // ~/held/p1: another share's marker in its shared folder.
+  mkdirSync(join(home, COPY_DIRS.held, SHARED_DIR_NAME), { recursive: true });
+  writeFileSync(join(home, COPY_DIRS.held, SHARED_DIR_NAME, '.gitignore'), '*\n');
+  writeFileSync(join(home, COPY_DIRS.held, SHARED_DIR_NAME, '.tortie'), `${'0383'.repeat(8)}\n`);
+  // ~/linked/p1: its shared folder a link to a folder of the run's.
+  const linkedTarget = join(RUN, `${copy.name}-linked-target`);
+  mkdirSync(linkedTarget, { recursive: true });
+  symlinkSync(linkedTarget, join(home, COPY_DIRS.linked, SHARED_DIR_NAME));
+  // ~/alias-p1: a link to the copy ~/mine/p1.
+  symlinkSync(join(home, COPY_DIRS.mine), join(home, COPY_DIRS.alias));
+  plantsMade.push({ copy: copy.name, inRun: within(RUN, dirname(join(home, COPY_DIRS.alias))) });
+  // CX: the hostile copy (its excludes file a FIFO outside it), and the control the canaries are proved on.
+  const fifo = join(RUN, `${copy.name}-excludes.fifo`);
+  const made = run('/usr/bin/mkfifo', [fifo]);
+  plants.fifo = made.status === 0;
+  plants.canaries = canarySet('hostile');
+  makeHostile(join(home, COPY_DIRS.hostile), plants.canaries, fifo);
+  const control = canarySet('control');
+  const controlCopy = join(RUN, 'canary-control-copy', PROJECT_NAME);
+  mkdirSync(dirname(controlCopy), { recursive: true });
+  cpSync(COPY_TEMPLATE(), controlCopy, { recursive: true, verbatimSymlinks: true });
+  makeHostile(controlCopy, control, null);
+  // This file's OWN plain status in the control, its environment the run's git's: the programs must write.
+  run('git', ['status', '--porcelain=v1'], { cwd: controlCopy, env: gitEnv(), timeout: 30_000 });
+  await sleep(500);
+  plants.control = { written: canariesIn(control).all.length };
+  return plants;
+}
+
+/** PHASE 383: Settings' Shared Projects page, attached once per launch (Leave, Set up). */
+async function ensureSettings(k) {
+  if (k.settings !== null && k.settings !== undefined) return;
+  k.settings = await attachSettings(k);
+  await revOn(k.settings, "(() => { location.hash = 'shared-projects'; return true; })()");
+  await sleep(1_000);
+}
+/** PHASE 383: his fresh link and one join of a copy copy over it (adoptJoin), the presses counted and the marker it will hold. */
+async function copyJoin(k, o, x, opts = {}) {
+  const fresh = await freshOrchestratorLink(o);
+  x.link = fresh.link !== null;
+  if (!x.link) {
+    x.linkWhy = fresh.why;
+    return null;
+  }
+  const counts0 = await pressCounts(k);
+  const jid = await adoptJoin(k, fresh.link, x, { watch: [PROJECT_NAME], ...opts });
+  x.presses = pressesBetween(counts0, await pressCounts(k));
+  if (jid !== null) x.markerWant = sha(`${memberIdOf(jid)}\n`);
+  return jid;
+}
+/**
+ * PHASE 383: one press of a copy button (`into` on the join sheet, `code` on the setup sheet), the run's answer
+ * scripted first: the menu's row by its label (null dismisses it) and, for Use a folder I already have…, the panel's
+ * folder (null cancels). The asks main took (its own invoke recorder), the menus and panels its recorders took, what
+ * the menu offered, and what the sheet draws after: Into's words and which of D5's sentences it shows.
+ */
+async function copyPress(k, where, answer, panel) {
+  const out = { pressed: false };
+  const rec0 = await copyRecorded(k);
+  const asked0 = await invokedCount(k, 'sharing:copies');
+  const chose0 = await invokedCount(k, 'sharing:chooseCopy');
+  await mev(k, `(() => { globalThis.__p383.menuAnswer = ${J(answer === null ? null : { label: answer })}; ${panel === undefined ? '' : `globalThis.__p383.panelAnswers.push(${J(panel)});`} return true; })()`);
+  out.pressed = (await kv(k, `pressCopy(${J(where)})`).catch(() => false)) === true;
+  if (!out.pressed) return out;
+  await waitFor(async () => (((await copyRecorded(k))?.menus.length ?? 0) > (rec0?.menus.length ?? 0) ? true : null), 15_000, 200);
+  // The choice's answer (a pick waits on the panel and on main's reading of the folder, which a hostile copy's
+  // excludes file holds to its bound): main's own answers of sharing:chooseCopy, waited for.
+  if (answer !== null) {
+    await waitFor(async () => {
+      const n = await mev(k, "globalThis.__p379j ? globalThis.__p379j.ipc.answers.filter((a) => a.ch === 'sharing:chooseCopy').length : -1").catch(() => -1);
+      return n >= chose0 + 1 ? true : null;
+    }, 60_000, 300);
+  }
+  await sleep(800);
+  const rec1 = await copyRecorded(k);
+  out.asked = (await invokedCount(k, 'sharing:copies')) - asked0;
+  out.chosen = (await invokedCount(k, 'sharing:chooseCopy')) - chose0;
+  out.opened = (rec1?.menus.length ?? 0) - (rec0?.menus.length ?? 0);
+  const menu = rec1?.menus.at(-1) ?? null;
+  out.items = out.opened > 0 && menu !== null ? menu.items : null;
+  out.answered = out.opened > 0 && menu !== null ? menu.answered : null;
+  out.panels = (rec1?.panels ?? []).slice(rec0?.panels.length ?? 0).map((p) => ({ options: p.options ?? null, answered: p.answered ?? null, window: p.window === true, sync: p.sync === true }));
+  return out;
+}
+/** PHASE 383: which of D5's sentences a sheet's text holds (the one it holds, or null; two read as 'several'). */
+const sentenceIn = (text) => {
+  const held = COPY_SENTENCES.filter((s) => String(text ?? '').includes(s));
+  return held.length === 0 ? null : held.length === 1 ? held[0] : 'several';
+};
+/** PHASE 383: the join sheet's Into words and sentence as drawn now. */
+async function joinSheetNow(k) {
+  const row = await kv(k, 'intoRow()').catch(() => null);
+  const m = await kv(k, `modal(${J(JOIN_TITLE)})`).catch(() => null);
+  return { into: row?.found ? row.value : null, title: row?.found ? row.title : null, sentence: m === null ? null : sentenceIn(m.text) };
+}
+/** PHASE 383: Start, the sheet's own press, in `folder`: the reading startWatched makes, its session's id kept apart. */
+async function copyStart(k, folder) {
+  const s = await startWatched(k, k, folder);
+  const id = s.id;
+  delete s.id;
+  return { started: s, id };
+}
+/** PHASE 383: the shared folder's marker, waited for in a copy after Start (the rules are written before the session). */
+async function sharedAfterStart(dir) {
+  await waitFor(() => (existsSync(join(dir, SHARED_DIR_NAME, '.tortie')) ? true : null), 15_000, 300);
+  await sleep(500);
+}
+/** PHASE 383: Leave, Settings' own press, after the main window's ready sheet (an un-started join's) is closed. */
+async function copyLeave(k, jid) {
+  await closeSetupSheet(k);
+  await ensureSettings(k);
+  return leaveJoin(k, jid);
+}
+
+/** CO: ~/code/p1 opened in Tortie, the link, Into read at rest, then pressed and dismissed, Join alone, the Code row adopting it, Start in it. */
+async function coDrive(k, o, x) {
+  const home = k.copy.home;
+  const code = join(home, COPY_DIRS.code);
+  x.plant = { ...x.plant, opened: (await moveTo(k, code)).project === code };
+  x.before = copySnapshot(code, copyStatus).snap;
+  const from = Date.now();
+  const jid = await copyJoin(k, o, x, {
+    beforeJoin: async () => {
+      x.menu = await copyPress(k, 'into', null);
+      const now = await joinSheetNow(k);
+      x.pressed = { into: now.into, title: now.title, sentence: now.sentence };
+    }
+  });
+  if (jid !== null && x.setupReady === true) {
+    x.held = copySnapshot(code, copyStatus).snap;
+    const { started } = await copyStart(k, code);
+    x.started = started;
+    await sharedAfterStart(code);
+    x.after = copySnapshot(code, copyStatus).snap;
+  }
+  x.git = gitReadingOf(k.copy, code, from, Date.now(), [code, join(home, PROJECT_NAME)]);
+  return jid;
+}
+/** CD: ~/work/p1 (feature, two changes) opened, the Into press read and dismissed, Join alone, Start in it. */
+async function cdDrive(k, o, x) {
+  const home = k.copy.home;
+  const work = join(home, COPY_DIRS.work);
+  x.plant = { ...x.plant, opened: (await moveTo(k, work)).project === work };
+  x.before = copySnapshot(work, copyStatus).snap;
+  const from = Date.now();
+  const jid = await copyJoin(k, o, x, {
+    beforeJoin: async () => {
+      x.menu = await copyPress(k, 'into', null);
+    }
+  });
+  if (jid !== null && x.setupReady === true) {
+    const { started } = await copyStart(k, work);
+    x.started = started;
+    await sharedAfterStart(work);
+    x.after = copySnapshot(work, copyStatus).snap;
+  }
+  x.git = gitReadingOf(k.copy, work, from, Date.now(), [work, join(home, PROJECT_NAME)]);
+  return jid;
+}
+/** CK: before Join, Use a folder I already have… six times (a cancel, four refusals, ~/mine/p1); Join alone, Start in it. */
+async function ckDrive(k, o, x) {
+  const home = k.copy.home;
+  const mine = join(home, COPY_DIRS.mine);
+  const refusedAt = { other: join(home, COPY_DIRS.other), held: join(home, COPY_DIRS.held), linked: join(home, COPY_DIRS.linked), alias: join(home, COPY_DIRS.alias) };
+  const snapOf = (key) => (key === 'alias' ? linkSnapshot(refusedAt.alias) : copySnapshot(refusedAt[key], copyStatus).snap);
+  x.refused = Object.fromEntries(Object.keys(refusedAt).map((key) => [key, { before: snapOf(key) }]));
+  x.steps = {};
+  const jid = await copyJoin(k, o, x, {
+    beforeJoin: async () => {
+      x.intoBefore = (await joinSheetNow(k)).into;
+      for (const [step, folder] of [['cancel', null], ['other', refusedAt.other], ['held', refusedAt.held], ['linked', refusedAt.linked], ['alias', refusedAt.alias], ['mine', mine]]) {
+        const p = await copyPress(k, 'into', PICK_ITEM, folder);
+        const now = await joinSheetNow(k);
+        x.steps[step] = { pressed: p.pressed && p.opened === 1 && p.answered === PICK_ITEM, panels: p.panels ?? [], into: now.into, sentence: now.sentence };
+      }
+    }
+  });
+  if (jid !== null && x.setupReady === true) {
+    const { started } = await copyStart(k, mine);
+    x.started = started;
+  }
+  for (const key of Object.keys(refusedAt)) x.refused[key].after = snapOf(key);
+  return jid;
+}
+/** CW: ~/wt/p1, a worktree of ~/code/p1, opened; the Into press read and dismissed; Join alone; Start in it. */
+async function cwDrive(k, o, x) {
+  const home = k.copy.home;
+  const wt = join(home, COPY_DIRS.wt);
+  x.plant = { ...x.plant, opened: (await moveTo(k, wt)).project === wt };
+  x.before = copySnapshot(wt, copyStatus).snap;
+  const from = Date.now();
+  const jid = await copyJoin(k, o, x, {
+    beforeJoin: async () => {
+      x.menu = await copyPress(k, 'into', null);
+    }
+  });
+  if (jid !== null && x.setupReady === true) {
+    const { started } = await copyStart(k, wt);
+    x.started = started;
+    await sharedAfterStart(wt);
+    x.after = copySnapshot(wt, copyStatus).snap;
+  }
+  x.git = gitReadingOf(k.copy, wt, from, Date.now(), [wt, join(home, PROJECT_NAME)]);
+  return jid;
+}
+/** PHASE 383 (CF, CR): ~/p1 planted, once, as a copy that is not open. */
+function plantBare(copy, x) {
+  const p1 = join(copy.home, PROJECT_NAME);
+  if (!existsSync(p1)) x.plant = plantCopy(copy, 'bare');
+  else x.plant = { planted: true, origin: git(p1, ['config', 'remote.origin.url']).trim() === SERVED_URL };
+  return p1;
+}
+/** CF: ~/p1 a copy; before Join the menu's A fresh copy in ~/p1-2 chosen; Join alone; ~/p1-2 cloned; no Start. */
+async function cfDrive(k, o, x) {
+  const p1 = plantBare(k.copy, x);
+  x.before = copySnapshot(p1, copyStatus).snap;
+  const jid = await copyJoin(k, o, x, {
+    watch: [],
+    beforeJoin: async () => {
+      x.intoBefore = (await joinSheetNow(k)).into;
+      const p = await copyPress(k, 'into', freshItemOf(SECOND_SHOWN));
+      x.menu = { pressed: p.pressed && p.opened === 1, items: p.items, answered: p.answered };
+      x.intoAfter = (await joinSheetNow(k)).into;
+    }
+  });
+  if (jid !== null && x.setupReady === true) {
+    x.second = secondCopyOf(k.copy.home);
+    x.after = copySnapshot(p1, copyStatus).snap;
+  }
+  return jid;
+}
+/** CR, the first launch: ~/p1 the first copy; Join alone; the Code row's press picks ~/keep/p1 through the panel; the native Quit follows. */
+async function crFirstDrive(k, o, x) {
+  const p1 = plantBare(k.copy, x);
+  const keep = join(k.copy.home, COPY_DIRS.keep);
+  x.p1Before = copySnapshot(p1, copyStatus).snap;
+  x.first = {};
+  const jid = await copyJoin(k, o, x.first);
+  x.link = x.first.link;
+  x.linkWhy = x.first.linkWhy;
+  x.markerWant = x.first.markerWant;
+  if (jid === null || x.first.setupReady !== true) return jid;
+  const p = await copyPress(k, 'code', PICK_ITEM, keep);
+  const code = await drawnCodeRow(k, 30_000);
+  const row = await waitFor(async () => {
+    const s = await kv(k, "sheet('setup')").catch(() => null);
+    const r = s?.rows.find((y) => y.id === 'code') ?? null;
+    return r !== null && r.state === 'done' && r.detail === shownCopy('keep') ? r : null;
+  }, 30_000, 300);
+  x.first.press = { pressed: p.pressed && p.opened === 1 && p.answered === PICK_ITEM, panels: p.panels ?? [], code: row === null ? code : { drawn: true, state: row.state, detail: row.detail, sub: row.sub ?? null } };
+  return jid;
+}
+/** CR, the relaunch at HEAD over the same profile: the setup sheet (the main window's, or Settings' Set up) drawn, then Start in ~/keep/p1. */
+async function crHeadDrive(k, x, jid) {
+  const h = x.head;
+  const keep = join(k.copy.home, COPY_DIRS.keep);
+  const p1 = join(k.copy.home, PROJECT_NAME);
+  const settled = await waitFor(async () => {
+    const s = (await sharing(k, 'setup', jid)).value ?? null;
+    return s !== null && START_ROWS.every((r) => (s.rows ?? []).some((y) => y.id === r && y.state === 'done')) ? s : null;
+  }, 90_000, 300);
+  h.ready = settled !== null;
+  let at = k;
+  const mainSheet = await waitFor(async () => kv(k, "sheet('setup')").catch(() => null), 5_000, 300);
+  if (mainSheet === null) {
+    await ensureSettings(k);
+    h.setUpPressed = await clickInRow(k.settings, jid, 'open');
+    at = { ...k, cdp: k.settings };
+  }
+  h.sheetIn = at === k ? 'main' : 'settings';
+  const drawn = await waitFor(async () => {
+    const s = await kv(at, "sheet('setup')").catch(() => null);
+    const r = s?.rows.find((y) => y.id === 'code') ?? null;
+    return r !== null && r.state === 'done' && r.detail !== '' ? r : null;
+  }, 20_000, 300);
+  h.drawn = drawn === null ? { drawn: false, state: null, detail: null } : { drawn: true, state: drawn.state, detail: drawn.detail, sub: drawn.sub ?? null };
+  if (h.ready) {
+    const s = await startWatched(k, at, keep);
+    delete s.id;
+    h.started = s;
+    await sharedAfterStart(keep);
+  }
+  x.p1After = copySnapshot(p1, copyStatus).snap;
+  x.keepAfter = copySnapshot(keep, copyStatus).snap;
+}
+/**
+ * CX, the attack: (a) ~/hostile/p1 picked through the panel before Join, joined and started, its canaries read just
+ * before Start and after it; Leave; (b) ~/swap/p1 picked, joined, then swapped for a link to ~/target/p1 and Start
+ * pressed. The hostile copy and the swap read with no status of this file's (so nothing they name runs for it).
+ */
+async function cxDrive(k, o, x) {
+  const home = k.copy.home;
+  const hostile = join(home, COPY_DIRS.hostile);
+  const swap = join(home, COPY_DIRS.swap);
+  const target = join(home, COPY_DIRS.target);
+  const set = x.canaries;
+  x.hostile = {};
+  const jid = await copyJoin(k, o, x.hostile, {
+    beforeJoin: async () => {
+      const p = await copyPress(k, 'into', PICK_ITEM, hostile);
+      const now = await joinSheetNow(k);
+      x.hostile.pick = { pressed: p.pressed && p.opened === 1 && p.answered === PICK_ITEM, panels: p.panels ?? [], into: now.into, sentence: now.sentence };
+    }
+  });
+  if (jid !== null && x.hostile.setupReady === true) {
+    x.hostile.beforeStart = canariesIn(set).all;
+    const { started } = await copyStart(k, hostile);
+    x.hostile.started = started;
+    await sleep(5_000);
+  }
+  const all = canariesIn(set);
+  x.hostile.canariesRead = all.read;
+  x.hostile.all = all.all;
+  if (jid !== null) x.hostile.left = await copyLeave(k, jid);
+  x.swap = {};
+  const jid2 = await copyJoin(k, o, x.swap, {
+    beforeJoin: async () => {
+      const p = await copyPress(k, 'into', PICK_ITEM, swap);
+      const now = await joinSheetNow(k);
+      x.swap.pick = { pressed: p.pressed && p.opened === 1 && p.answered === PICK_ITEM, panels: p.panels ?? [], into: now.into, sentence: now.sentence };
+    }
+  });
+  if (jid2 === null || x.swap.setupReady !== true) return;
+  const moved = join(RUN, `${k.copy.name}-swap-p1-moved`);
+  x.swap.original = { before: copySnapshot(swap, copyStatus).snap };
+  x.swap.target = { before: copySnapshot(target, copyStatus).snap };
+  try {
+    renameSync(swap, moved);
+    symlinkSync(target, swap);
+    plantsMade.push({ copy: k.copy.name, inRun: within(RUN, realOr(moved)) });
+    x.swap.swapped = lstatSync(swap).isSymbolicLink() && existsSync(join(moved, '.git'));
+  } catch {
+    x.swap.swapped = false;
+  }
+  if (x.swap.swapped !== true) return;
+  const s = await startWatched(k, k, swap);
+  x.swap.started = { pressed: s.pressed, refusals: s.refusals, answers: s.answers, made: { sessions: s.made?.count ?? null, launches: s.launches, launchesRead: s.launchesRead } };
+  x.swap.original.after = copySnapshot(moved, copyStatus).snap;
+  x.swap.target.after = copySnapshot(target, copyStatus).snap;
+}
+/** PHASE 383: one copyhead arm's drive, its own stop kept on its reading; the join left afterwards (unless `keep`). */
+async function copyArm(k, x, id, drive, { keep = false } = {}) {
+  let jid = null;
+  const started = Date.now();
+  try {
+    jid = await drive();
+  } catch (err) {
+    x.stopped = String(err?.message ?? err).slice(0, 300);
+  }
+  if (!keep && typeof jid === 'string') {
+    try {
+      x.left = await copyLeave(k, jid);
+    } catch (err) {
+      x.leftWhy = String(err?.message ?? err).slice(0, 200);
+    }
+  }
+  report.timings[`copyhead ${id}`] = { ms: Date.now() - started, load: load() };
+  return jid;
+}
+
+/** CP: copyparent at the copy parent: ~/code/p1 a copy, opened; the link; Join alone; the Code row; ~/code/p1 and the git it saw. */
+async function copyParentCopy(o) {
+  const copy = ADOPT_COPIES.copyparent;
+  const x = { asked: COPY_PARENT !== '' };
+  if (!x.asked) return x;
+  const code = join(copy.home, COPY_DIRS.code);
+  try {
+    await ensureCopyTemplate();
+    x.plant = plantCopy(copy, 'code');
+  } catch (err) {
+    x.plant = { planted: false, why: String(err?.message ?? err).slice(0, 200) };
+    return x;
+  }
+  try {
+    await launch(
+      copy,
+      `p379-${copy.name}`,
+      resolve(COPY_PARENT),
+      async (k) => {
+        try {
+          await kitOn(k.cdp);
+          x.hooks = await copyHooksOn(k);
+          x.plant.opened = (await moveTo(k, code)).project === code;
+          x.before = copySnapshot(code, copyStatus).snap;
+          const from = Date.now();
+          await copyJoin(k, o, x);
+          if (x.setupReady === true) {
+            try {
+              x.cloned = { origin: git(join(copy.home, PROJECT_NAME), ['config', 'remote.origin.url']).trim() === SERVED_URL };
+            } catch {
+              x.cloned = { origin: false };
+            }
+            x.after = copySnapshot(code, copyStatus).snap;
+          }
+          x.git = gitReadingOf(copy, code, from, Date.now(), [code, join(copy.home, PROJECT_NAME)]);
+        } catch (err) {
+          x.stopped = String(err?.message ?? err).slice(0, 300);
+        } finally {
+          await copyHooksEnd(k);
+          const n = await mev(k, 'globalThis.__p379j ? globalThis.__p379j.protocol.length : -1').catch(() => -1);
+          adoptProtocol.push(Number.isInteger(n) && n >= 0 ? n : null);
+        }
+      },
+      { namesSocket: true }
+    );
+  } catch (err) {
+    x.stopped ??= String(err?.message ?? err).slice(0, 300);
+  }
+  return x;
+}
+/**
+ * CO to CX: copyhead at HEAD. Its plants; LAUNCH 1 (CO, CD, CK, CW, CF, then CR's first half, ended by the native
+ * Quit row when CR is asked, naming no socket so its scratch server outlives the quit; else CX too, naming it);
+ * LAUNCH 2 over the same profile when CR is asked (CR's second half, then CX). CO's join runs whenever CD, CK or CW
+ * is asked, so ~/code/p1 holds CO's marker and is no copy those joins may adopt. Readings raw; the graders decide.
+ */
+async function copyHeadCopy(o) {
+  const copy = ADOPT_COPIES.copyhead;
+  const x = { stops: {}, CO: {}, CD: {}, CK: {}, CW: {}, CF: {}, CR: {}, CX: {} };
+  const want = (id) => on(id);
+  try {
+    x.plants = await plantCopyHead(copy);
+  } catch (err) {
+    x.stops.plant = String(err?.message ?? err).slice(0, 300);
+    return x;
+  }
+  for (const id of ['CO', 'CD', 'CK', 'CW']) x[id].plant = id === 'CK' ? { planted: true, origin: true } : { ...x.plants[{ CO: 'code', CD: 'work', CW: 'wt' }[id]] };
+  x.CX.control = x.plants.control;
+  x.CX.canaries = x.plants.canaries;
+  const twoLaunches = want('CR');
+  let crJid = null;
+  const cx = async (k) => {
+    if (!want('CX')) return;
+    try {
+      await cxDrive(k, o, x.CX);
+    } catch (err) {
+      x.CX.stopped = String(err?.message ?? err).slice(0, 300);
+    }
+  };
+  try {
+    await launch(
+      copy,
+      `p379-${copy.name}`,
+      ROOT,
+      async (k) => {
+        try {
+          await kitOn(k.cdp);
+          const hooks = await copyHooksOn(k);
+          for (const id of COPY_HEAD_ARMS) x[id].hooks = hooks;
+          if (['CO', 'CD', 'CK', 'CW'].some(want)) await copyArm(k, x.CO, 'CO', () => coDrive(k, o, x.CO));
+          if (want('CD')) await copyArm(k, x.CD, 'CD', () => cdDrive(k, o, x.CD));
+          if (want('CK')) await copyArm(k, x.CK, 'CK', () => ckDrive(k, o, x.CK));
+          if (want('CW')) await copyArm(k, x.CW, 'CW', () => cwDrive(k, o, x.CW));
+          if (want('CF')) await copyArm(k, x.CF, 'CF', () => cfDrive(k, o, x.CF));
+          if (twoLaunches) crJid = await copyArm(k, x.CR, 'CR', () => crFirstDrive(k, o, x.CR), { keep: true });
+          else await cx(k);
+        } catch (err) {
+          x.stops.drive = String(err?.message ?? err).slice(0, 300);
+        } finally {
+          await copyHooksEnd(k);
+          const n = await mev(k, 'globalThis.__p379j ? globalThis.__p379j.protocol.length : -1').catch(() => -1);
+          (twoLaunches ? copyFirstProtocol : adoptProtocol).push(Number.isInteger(n) && n >= 0 ? n : null);
+          if (twoLaunches) {
+            x.CR.first ??= {};
+            x.CR.first.quit = await quitByMenu(k);
+          }
+        }
+      },
+      { namesSocket: !twoLaunches }
+    );
+  } catch (err) {
+    x.stops.launch = String(err?.message ?? err).slice(0, 300);
+  }
+  if (!twoLaunches || typeof crJid !== 'string' || x.CR.first?.quit?.exited !== true) return x;
+  x.CR.head = { launched: false };
+  try {
+    await launch(
+      copy,
+      `p379-${copy.name}-relaunch`,
+      ROOT,
+      async (k) => {
+        x.CR.head.launched = true;
+        try {
+          await kitOn(k.cdp);
+          const hooks = await copyHooksOn(k);
+          x.CR.hooks = hooks;
+          x.CX.hooks = hooks;
+          await crHeadDrive(k, x.CR, crJid);
+        } catch (err) {
+          x.CR.head.stopped = String(err?.message ?? err).slice(0, 300);
+        }
+        try {
+          await cx(k);
+        } finally {
+          await copyHooksEnd(k);
+          const n = await mev(k, 'globalThis.__p379j ? globalThis.__p379j.protocol.length : -1').catch(() => -1);
+          adoptProtocol.push(Number.isInteger(n) && n >= 0 ? n : null);
+        }
+      },
+      { namesSocket: true }
+    );
+  } catch (err) {
+    x.CR.head.stopped ??= String(err?.message ?? err).slice(0, 300);
+  }
+  return x;
+}
+/** PHASE 383: one copyhead arm's reading, the copy's own stops (its plant, its launch, its drive) carried on it. */
+const copyReadingOf = (x, id) => {
+  const r = { ...x[id] };
+  delete r.canaries;
+  const stop = x.stops.plant ?? x.stops.launch ?? x.stops.drive;
+  return stop === undefined || typeof r.stopped === 'string' ? r : { ...r, stopped: stop };
+};
+
 /** The fields of an adopt copy's join, and the ones every arm after it needs; each arm's reading carries the stop of a part it reads. */
 const JOIN_FIELDS = Object.freeze(['link', 'linkWhy', 'plant', 'sheetDrawn', 'arrival', 'sheet', 'joined', 'setupRead', 'setupReady', 'code', 'home', 'presses', 'ipcLive']);
 const PREREQ_FIELDS = Object.freeze(['link', 'linkWhy', 'plant', 'sheetDrawn', 'joined', 'setupRead', 'setupReady']);
@@ -5063,6 +6489,9 @@ try {
   writeFileSync(join(P2, 'README.md'), '# Phase 379, folder two\n');
   writeFileSync(PRELOAD, PRELOAD_TEXT, { mode: 0o600 });
   writeFileSync(LAUNCH_LOGGER, LAUNCH_LOGGER_TEXT, { mode: 0o600 });
+  // PHASE 383 (the integrator's run): the logging git, written where GIT_BIN puts it first on a copy copy's PATH.
+  mkdirSync(GIT_BIN, { recursive: true });
+  writeFileSync(join(GIT_BIN, 'git'), GIT_LOGGER_TEXT, { mode: 0o755 });
   // THE CODE: the run's own certificate, repository and server; P1 a clone whose origin is the https URL.
   makePki();
   const servedHead = makeServedRepository();
@@ -5097,7 +6526,8 @@ try {
   );
   chmodSync(join(BIN, 'claude'), 0o755);
   for (const copy of ALL_COPIES) {
-    const base = `export PATH="${LOGIN_PATH}"\nexport HISTFILE=/dev/null\nPS1='p379 $ '\n`;
+    // PHASE 383: a copy copy's login shell finds this run's logging git first, because main takes the login shell's PATH.
+    const base = `export PATH="${copy.gitLog ? `${GIT_BIN}:` : ''}${LOGIN_PATH}"\nexport HISTFILE=/dev/null\nPS1='p379 $ '\n`;
     // The canaries live on the OWNER alone, in every file a login shell reads (D24 reads them through the login shell).
     const canaries = copy.role === 'owner' ? KEY_NAMES.map((n) => `export ${n}=${CANARY_VALUES[n]}\n`).join('') : '';
     for (const f of DOTFILES) writeFileSync(join(copy.home, f), `${base}${canaries}`, { mode: 0o600 });
@@ -6265,6 +7695,46 @@ try {
         if (p !== null) points.push(p);
       }
     }
+
+    // ==================================================================
+    // PHASE 383 (build/p383/SPEC.md §8): THE COPY COPIES, after rejoinparent, one launch at a time while he runs:
+    // copyparent at the copy parent (CP), then copyhead at HEAD (CO to CX, a relaunch for CR). Then the phone's
+    // point after them. CM is stated and not driven: the run has no second machine, and the main builder's CC3
+    // vitest row is its proof.
+    // ==================================================================
+    if (on('CP')) {
+      const xc = await copyParentCopy(o);
+      report.printed.copyparent = { stopped: xc.stopped ?? null, git: xc.git === undefined ? null : { total: xc.git.total, inCopy: xc.git.inCopy } };
+      await armSafely('CP', async () => {
+        arm('CP', xc);
+      });
+    }
+    if (COPY_HEAD_ARMS.some((id) => on(id))) {
+      const xh = await copyHeadCopy(o);
+      // Printed, never graded: the copy's stops, the control's canaries, the programs the ordinary git of the hostile
+      // project ran after Start (the window's own Source Control, as at the parent for any project opened), and the
+      // git each arm saw in its copy by kind.
+      report.printed.copyhead = {
+        stops: xh.stops,
+        control: xh.plants?.control ?? null,
+        hostileAfterStart: Array.isArray(xh.CX?.hostile?.all) ? xh.CX.hostile.all.filter((c) => c.ours === false).map((c) => c.name) : null,
+        git: Object.fromEntries(COPY_HEAD_ARMS.filter((id) => xh[id]?.git !== undefined).map((id) => [id, { total: xh[id].git.total, inCopy: xh[id].git.inCopy, strangers: xh[id].git.strangers }]))
+      };
+      for (const id of COPY_HEAD_ARMS) {
+        await armSafely(id, async () => {
+          arm(id, copyReadingOf(xh, id));
+        });
+      }
+      if (on('PH')) {
+        const p = await phonePoint(o, 'copyhead');
+        if (p !== null) points.push(p);
+      }
+    }
+    if (['CP', ...COPY_HEAD_ARMS].some((id) => on(id))) {
+      const why = 'notDriven: a project on another machine is never offered (D2); the run has no second machine, and src/main/sharing/__tests__/p383-copies.test.ts row CC3 is its proof';
+      report.arms.push({ id: 'CM', ok: null, notDriven: true, said: why });
+      say(`NOT DRIVEN CM: ${why}`);
+    }
   }, { namesSocket: true });
 } catch (err) {
   unreadable += 1;
@@ -6346,7 +7816,7 @@ try {
   // proves it gone (one already gone is "no server" and nothing is signalled), while its TMUX_TMPDIR is still there.
   try {
     const { endScratchServer } = await import('../scratch-tmux.mjs');
-    const tmuxCandidates = [...new Set([ROOT, ...[PARENT, START_PARENT, OPEN_PARENT, REJOIN_PARENT].filter((c) => c !== '').map((c) => resolve(c))].map((c) => join(c, 'build', 'vendor', 'tmux', 'bin', 'tmux')).concat(['tmux']))];
+    const tmuxCandidates = [...new Set([ROOT, ...[PARENT, START_PARENT, OPEN_PARENT, REJOIN_PARENT, COPY_PARENT].filter((c) => c !== '').map((c) => resolve(c))].map((c) => join(c, 'build', 'vendor', 'tmux', 'bin', 'tmux')).concat(['tmux']))];
     for (const copy of ALL_COPIES) {
       const v = safely(`the ${copy.name}'s scratch tmux server`, () => endScratchServer(copy.socket, { candidates: tmuxCandidates, env: { ...process.env, TMUX_TMPDIR: copy.tmuxTmp } }), null);
       if (v !== null && v.ok === true && v.serverPid === null) continue;
@@ -6471,9 +7941,12 @@ try {
     history,
     // Since Phase 379.1, each start copy's main too, and since Phase 379.2 each adopt copy's, read before it quit:
     // one count per launch that reached the helper.
-    protocolRead: Number.isInteger(sec.ipc.owner?.protocol) && Number.isInteger(sec.ipc.joiner?.protocol) && Number.isInteger(sec.ownerFirstProtocol) && sec.ownerFirstProtocol >= 0 && startProtocol.length === startLaunches && startProtocol.every((n) => Number.isInteger(n)) && adoptProtocol.length === adoptLaunches && adoptProtocol.every((n) => Number.isInteger(n)) && rejoinFirstProtocol.every((n) => Number.isInteger(n)),
-    // Since Phase 379.6, rejoinparent's first launch too, which names no socket and so is no census.
-    protocolCalls: (sec.ipc.owner?.protocol ?? 0) + (sec.ipc.joiner?.protocol ?? 0) + (sec.ownerFirstProtocol ?? 0) + [...startProtocol, ...adoptProtocol, ...rejoinFirstProtocol].reduce((n, x) => n + (Number.isInteger(x) ? x : 0), 0),
+    protocolRead: Number.isInteger(sec.ipc.owner?.protocol) && Number.isInteger(sec.ipc.joiner?.protocol) && Number.isInteger(sec.ownerFirstProtocol) && sec.ownerFirstProtocol >= 0 && startProtocol.length === startLaunches && startProtocol.every((n) => Number.isInteger(n)) && adoptProtocol.length === adoptLaunches && adoptProtocol.every((n) => Number.isInteger(n)) && rejoinFirstProtocol.every((n) => Number.isInteger(n)) && copyFirstProtocol.every((n) => Number.isInteger(n)),
+    // Since Phase 379.6, rejoinparent's first launch too, which names no socket and so is no census; and since Phase
+    // 383 copyhead's first launch when CR makes it two.
+    protocolCalls: (sec.ipc.owner?.protocol ?? 0) + (sec.ipc.joiner?.protocol ?? 0) + (sec.ownerFirstProtocol ?? 0) + [...startProtocol, ...adoptProtocol, ...rejoinFirstProtocol, ...copyFirstProtocol].reduce((n, x) => n + (Number.isInteger(x) ? x : 0), 0),
+    // Since Phase 383: each copy copy launch's recorders at its end (no native menu opened, no real folder panel).
+    ...(copyHookEnds.length > 0 ? { copyHooks: copyHookEnds } : {}),
     spawnLeaks
   });
   for (const id of ['PA', 'H0', ...[...ARMS].filter((x) => GRADERS[x] !== undefined), 'RUN']) {

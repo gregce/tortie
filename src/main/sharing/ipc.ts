@@ -52,6 +52,12 @@
  * PHASE 382 (build/p382/SPEC.md D3): `sharing:proposeShare` takes a third,
  * optional argument, the share sheet's Files and history box, handed on ONLY
  * when it is exactly `true`; any other value is the draft before this phase.
+ *
+ * PHASE 383 (build/p383/SPEC.md D9) ADDS TWO CHANNELS, handed to the same
+ * port: `sharing:copies` and `sharing:chooseCopy`, the copies of the code this
+ * Mac already has and the person's press on them. Each names EXACTLY a link's
+ * handle (32 hex) or a join, and the press EXACTLY one of `{ copy: <16 hex> }`,
+ * `{ fresh: true }` or `{ pick: true }`: the window never sends a path.
  */
 
 import type { IpcMain } from 'electron';
@@ -83,6 +89,8 @@ import {
   EVT_SHARING_STARTED,
   EVT_SHARING_TAKEN_BACK,
   EVT_SHARING_TEAM,
+  type SharedCopies,
+  type SharedCopyPress,
   type SharedJoin,
   type SharedKeysState,
   type SharedReviewPending,
@@ -171,6 +179,14 @@ export interface SharingOrchestratorPort {
    * folder appended. Optional: a port with none sends no such event, as before.
    */
   onStarted?(cb: (started: SharedStarted) => void): () => void;
+  /**
+   * PHASE 383 (build/p383/SPEC.md D9): the copies of the code this Mac already
+   * has, read once at a press, before Join by the link's handle, after Join by
+   * the join. Optional: a port with none answers null, as before.
+   */
+  copies?(input: { handle: string } | { joinId: string }): Promise<SharedCopies | null>;
+  /** PHASE 383 (D9 to D11): the person's press on that menu, its one of three shapes already bounded here. */
+  chooseCopy?(input: ({ handle: string } | { joinId: string }) & { choice: SharedCopyPress }): Promise<SharedCopies | null>;
 }
 
 export interface SharingIpcDeps {
@@ -510,6 +526,55 @@ export function registerSharingIpc(ipcMain: IpcMain, deps: SharingIpcDeps): void
     if (orchestrator !== undefined && id !== null) orchestrator.lowerGive(id);
     return sharedJoins();
   });
+
+  // PHASE 383 (build/p383/SPEC.md D9): the copies the press reads, and the press. Each bounded here and handed on;
+  // the window names a link or a join and an opaque id, never a path.
+  handle(ipcMain, 'sharing:copies', async (_e, input): Promise<SharedCopies | null> => {
+    const target = copiesTargetIn(input, null);
+    if (orchestrator?.copies === undefined || target === null) return null;
+    return orchestrator.copies(target);
+  });
+  handle(ipcMain, 'sharing:chooseCopy', async (_e, input): Promise<SharedCopies | null> => {
+    const target = copiesTargetIn(input, 'choice');
+    const choice = copyPressIn(objectIn(input)?.['choice']);
+    if (orchestrator?.chooseCopy === undefined || target === null || choice === null) return null;
+    return orchestrator.chooseCopy({ ...target, choice });
+  });
+}
+
+/** PHASE 383 (D9): a link's handle, as the slot mints it: 32 lowercase hex. */
+const HANDLE_HEX = /^[0-9a-f]{32}$/;
+/** PHASE 383 (D9): a copy's id, as main mints it for one reading: 16 lowercase hex. */
+const COPY_ID_HEX = /^[0-9a-f]{16}$/;
+
+/**
+ * PHASE 383 (D9): whom a copies channel names: EXACTLY a link's `handle` (32
+ * hex) or a `joinId` (its 16 hex or its `share:` id), never both; null for
+ * anything else. `extra` names the one other key the object may carry.
+ */
+function copiesTargetIn(raw: unknown, extra: string | null): { handle: string } | { joinId: string } | null {
+  const fields = objectIn(raw);
+  if (fields === null) return null;
+  const keys = Object.keys(fields).filter((k) => k !== extra);
+  if (keys.length !== 1) return null;
+  if (keys[0] === 'handle') return typeof fields['handle'] === 'string' && HANDLE_HEX.test(fields['handle']) ? { handle: fields['handle'] } : null;
+  if (keys[0] === 'joinId') {
+    const id = joinIdIn(fields['joinId']);
+    return id === null ? null : { joinId: id };
+  }
+  return null;
+}
+
+/** PHASE 383 (D9): a press, EXACTLY one of `{ copy: <16 hex> }`, `{ fresh: true }` or `{ pick: true }`; null for anything else. */
+function copyPressIn(raw: unknown): SharedCopyPress | null {
+  const fields = objectIn(raw);
+  if (fields === null) return null;
+  const keys = Object.keys(fields);
+  if (keys.length !== 1) return null;
+  if (keys[0] === 'copy') return typeof fields['copy'] === 'string' && COPY_ID_HEX.test(fields['copy']) ? { copy: fields['copy'] } : null;
+  if (keys[0] === 'fresh') return fields['fresh'] === true ? { fresh: true } : null;
+  if (keys[0] === 'pick') return fields['pick'] === true ? { pick: true } : null;
+  return null;
 }
 
 /** An object the window sent, its fields readable one by one; null for anything else. */

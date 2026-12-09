@@ -52,7 +52,10 @@
  *   2. **A tip that moved is pulled** (D9): pages of the changed paths since the
  *      cache's tip, or the whole tree, into the member cache under Tortie's own
  *      data (`<userData>/gmux/sharing/folders/<join id>/`), then materialized
- *      into the clone's folder once the clone exists. A Mac that missed fifty
+ *      into the clone's folder once the clone exists, and since Phase 383
+ *      (build/p383/SPEC.md D12) not while the join's block holds `hold` (a
+ *      copy the setup adopted, before Start): nothing is written or served in
+ *      the person's own copy until Start clears it. A Mac that missed fifty
  *      commits catches up in one pull (row Y5). Rules are materialized only from
  *      the version the second person ACCEPTED, which `./setup.ts` does from
  *      {@link memberTreeFor}; a pull never writes `rules`.
@@ -489,6 +492,12 @@ interface MemberSite {
   readonly hisMember: string;
   readonly ownMember: string;
   clone: string;
+  /**
+   * Phase 383 (build/p383/SPEC.md D12): the join's block holds `hold`, so the
+   * code is in a copy the setup adopted and Start has not run: nothing is
+   * written into it, and no spool is served there, until Start clears it.
+   */
+  hold: boolean;
   readonly cacheDir: string;
   cache: { tip: string | null; files: TreeFile[] };
   /** What the last hold answer SAID: the next hold names it (D32). */
@@ -1112,6 +1121,8 @@ function cloneExists(clone: string): boolean {
 
 /** Make (once the clone exists) and read the clone's shared folder, writing its names and serving its spool. */
 function ensureMemberFolder(site: MemberSite): string | null {
+  // Phase 383 (D12): a HELD copy is the person's own until Start: nothing is made or served in it.
+  if (site.hold) return null;
   if (!cloneExists(site.clone)) return null;
   const made = ensureSharedFolder(site.clone, site.shareId);
   if (!made.ok) {
@@ -1299,6 +1310,7 @@ function startMember(join: SharedJoinRecord, orchestrator: SharedOrchestratorRec
     hisMember: memberIdOf(join.dk),
     ownMember: memberIdOf(join.device.signingKey),
     clone: orchestrator.clone,
+    hold: orchestrator.hold === true,
     cacheDir,
     cache,
     known: { hub: cache.tip, keys: orchestrator.keysGen, list: null },
@@ -1414,8 +1426,11 @@ function reconcileMembers(): void {
     }
     site.from = join.from;
     site.label = join.label;
-    if (site.clone !== orchestrator.clone) {
+    const hold = orchestrator.hold === true;
+    if (site.clone !== orchestrator.clone || site.hold !== hold) {
+      // Phase 383 (D12): a hold taken or cleared moves where the folder is served as a new clone does.
       site.clone = orchestrator.clone;
+      site.hold = hold;
       site.materialized = null;
       site.stopSpool?.();
       site.stopSpool = null;

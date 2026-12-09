@@ -49,6 +49,10 @@
  * follows no link and never waits on a FIFO. The second Mac's setup
  * (`./setup.ts`) asks it before it adopts a copy, so a copy another share
  * holds (the first join's, after Leave) is passed over and never written.
+ * Since Phase 383 (build/p383/SPEC.md D4) it reads through
+ * `sharedFolderShape`, which reads the same way and answers in four words
+ * (`absent`, `this`, `other`, `refused`), so the copy a person picks is told
+ * "held by another shared project" apart from "not a folder Tortie can use".
  *
  * ## Materializing (D7)
  *
@@ -378,17 +382,36 @@ export function ensureSharedFolder(project: string, shareId: string): { ok: true
  * removes and logs nothing, and never throws.
  */
 export function sharedFolderAdmits(project: string, shareId: string | null): boolean {
+  const shape = sharedFolderShape(project, shareId);
+  return shape === 'absent' || shape === 'this';
+}
+
+/**
+ * PHASE 383 (build/p383/SPEC.md D4): the same question as {@link
+ * sharedFolderAdmits}, read EXACTLY as it reads (the place, one `lstat` in a
+ * window, {@link markerOf}), answered in four words, so a copy a person picks
+ * can be told "held by another shared project" apart from "not a folder Tortie
+ * can use": `absent` (no `.tortie-shared`), `this` (a real folder whose marker
+ * is `shareId`), `other` (a real folder whose marker reads and is not
+ * `shareId`, or any marker when `shareId` is null), `refused` (a link, a file,
+ * a FIFO, a folder with no marker or one nobody can read, a malformed share,
+ * a path that names no project folder, and every error). It makes, writes,
+ * renames, removes and logs nothing, and never throws.
+ */
+export function sharedFolderShape(project: string, shareId: string | null): 'absent' | 'this' | 'other' | 'refused' {
   try {
-    if (shareId !== null && (typeof shareId !== 'string' || !SHARE_ID.test(shareId))) return false;
+    if (shareId !== null && (typeof shareId !== 'string' || !SHARE_ID.test(shareId))) return 'refused';
     // Only an absolute path: `resolve('')` is the working directory, which is no project a setup asks about.
     const place = typeof project === 'string' && project.startsWith('/') ? placeOf(resolve(project)) : null;
-    if (place === null) return false;
+    if (place === null) return 'refused';
     const st = inFolder(place, [], (at) => at.lstat(SHARED_FOLDER_NAME));
-    if (st === null) return true;
-    if (st.isSymbolicLink() || !st.isDirectory()) return false;
-    return shareId !== null && markerOf({ place, at: [SHARED_FOLDER_NAME] }) === shareId;
+    if (st === null) return 'absent';
+    if (st.isSymbolicLink() || !st.isDirectory()) return 'refused';
+    const marker = markerOf({ place, at: [SHARED_FOLDER_NAME] });
+    if (marker === null) return 'refused';
+    return shareId !== null && marker === shareId ? 'this' : 'other';
   } catch {
-    return false;
+    return 'refused';
   }
 }
 

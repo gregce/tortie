@@ -23,6 +23,10 @@
  *   of its own, read with the TypeScript parser, each asked again over an
  *   in-memory copy with it broken, red beside a copy with a comment added.
  *
+ * Phase 383 moved two things on purpose (build/p383/SPEC.md D3 c, D6, D7):
+ * IN1's `worktreeFile` row (a `.git` file now names `~/p1` first, as a fork
+ * does) and IN2's walk anchor and origin read (`originOf`).
+ *
  * Every path and name is invented; nothing reaches past this file's scratch
  * folder; no agent runs.
  */
@@ -200,7 +204,10 @@ describe('IN1: the Code row’s folder is always the one Into named', () => {
     { kind: 'otherRepository', name: 'p1', into: { folder: '~/p1-2', existing: '~/p1' }, code: '~/p1-2', cloned: ['p1-2'], adopted: false },
     { kind: 'plainFolder', name: 'p1', into: { folder: '~/p1-2', existing: null }, code: '~/p1-2', cloned: ['p1-2'], adopted: false },
     { kind: 'dotName', name: '.zsh-hooks', into: null, code: '~/p1', cloned: ['p1'], adopted: false },
-    { kind: 'worktreeFile', name: 'p1', into: { folder: '~/p1-2', existing: null }, code: '~/p1-2', cloned: ['p1-2'], adopted: false },
+    // MOVED BY PHASE 383 (build/p383/SPEC.md D3 c): a `.git` FILE is a worktree's, which may be adopted when git's own
+    // worktree list names it, so Into names ~/p1 first, as it does for a fork; this one's repository is not there, so
+    // the setup clones ~/p1-2, as at the parent.
+    { kind: 'worktreeFile', name: 'p1', into: { folder: '~/p1-2', existing: '~/p1' }, code: '~/p1-2', cloned: ['p1-2'], adopted: false },
     { kind: 'linkToClone', name: 'p1', into: { folder: '~/p1-2', existing: '~/p1' }, code: '~/p1', cloned: [], adopted: true },
     { kind: 'gitLink', name: 'p1', into: { folder: '~/p1-2', existing: null }, code: '~/p1-2', cloned: ['p1-2'], adopted: false }
   ];
@@ -334,7 +341,9 @@ function oneRuleProblems(setupText: string, capabilitiesText: string): string[] 
   } else {
     const calls = all(isClone, ts.isCallExpression);
     const holds = calls.find((c) => calleeOf(c) === 'holdsClone');
-    const gitCall = calls.find((c) => calleeOf(c) === 'runGit');
+    // Phase 383 (D6): the origin read moved, byte for byte, into its own function, `originOf`, which the name test before
+    // Join reads too; isCloneOfDefault asks it after holdsClone, as it asked runGit.
+    const gitCall = calls.find((c) => calleeOf(c) === 'runGit' || calleeOf(c) === 'originOf');
     if (holds === undefined) problems.push('isCloneOfDefault does not ask holdsClone');
     else if (gitCall === undefined || holds.getStart(sf) > gitCall.getStart(sf)) problems.push('isCloneOfDefault asks git before holdsClone');
     else {
@@ -386,9 +395,11 @@ describe('IN2: Into and the setup read ONE folder rule (read with the TypeScript
     { name, home, remote: null, recorded: null },
     { taken: (path) => deps.taken(path), holdsClone, admits: (folder) => sharedFolderAdmits(folder, null) }
   );`;
+  // Phase 383 moved this anchor on purpose: the walk reads the plan for its recorded and free folders, and the
+  // candidates through `./copies.ts` (build/p383/SPEC.md D1, D7).
   const WALK_PLAN = `  const plan = cloneFolderPlan(
     { name: run.join.name, home: deps.home(), remote, recorded: run.folder ?? run.join.clone },
-    { taken: (path) => deps.taken(path), holdsClone, admits }
+    { taken: (path) => deps.taken(path), holdsClone, admits: () => false }
   );`;
 
   it('IN2 the shipping files: one rule, read by both, the adoption check asking its first half first', () => {

@@ -60,6 +60,13 @@
  * key and builds its record from the fields it names (row K8), so neither a
  * downgrade nor a damaged block can make a join wider than the second person
  * agreed to: no block, no way back to his Mac, no hold.
+ *
+ * Since Phase 383 (build/p383/SPEC.md D16) the block may carry two optional
+ * fields more, each read whole or the block dropped: `choice`, the folder the
+ * person chose for the code (or a fresh copy), and `hold`, set while the code
+ * is in a copy the setup adopted and Start has not run, so nothing is written
+ * into that copy before Start. A block without them reads as it always did,
+ * and a build before Phase 383 drops both keys and keeps the join.
  */
 
 import { join, posix } from 'node:path';
@@ -112,7 +119,23 @@ export interface SharedOrchestratorRecord {
   readonly setup: unknown;
   /** The keys generation this Mac holds (D25, D26): 0 before his first Send keys. */
   readonly keysGen: number;
+  /**
+   * APPENDED (Phase 383, build/p383/SPEC.md D16): the folder the person CHOSE
+   * for the code, or a fresh copy; absent means Tortie's own default (D7).
+   * Never replaced by the default. A build before Phase 383 reads the block
+   * without it (it drops a key it does not know) and keeps the join.
+   */
+  readonly choice?: SharedCopyChoice;
+  /**
+   * APPENDED (Phase 383, D12): present, and exactly `true`, while the code is
+   * in a copy the setup ADOPTED and Start has not run: the coordinator writes
+   * nothing into that folder (`.tortie-shared/` among it) until Start clears it.
+   */
+  readonly hold?: true;
 }
+
+/** What the person chose for an Orchestrator join's code (Phase 383, D16): a folder they already have, or a fresh copy. */
+export type SharedCopyChoice = { readonly folder: string } | { readonly fresh: true };
 
 /** The most bytes the setup's rows may hold in a join record (six short rows, with room). */
 export const SHARED_SETUP_MAX_BYTES = 16_384;
@@ -251,7 +274,36 @@ export function sharedOrchestratorOf(raw: unknown): SharedOrchestratorRecord | n
   const keysGen = r['keysGen'];
   if (typeof keysGen !== 'number' || !Number.isSafeInteger(keysGen) || keysGen < 0) return null;
   if (!('setup' in r) || !isSetupRows(r['setup'])) return null;
-  return { clone: r['clone'], give: r['give'], setup: r['setup'], keysGen };
+  // Phase 383 (D16): two optional fields, each read whole; one that is there and not what this file writes drops the block.
+  let choice: SharedCopyChoice | null = null;
+  if (r['choice'] !== undefined) {
+    choice = sharedCopyChoiceOf(r['choice']);
+    if (choice === null) return null;
+  }
+  if (r['hold'] !== undefined && r['hold'] !== true) return null;
+  return {
+    clone: r['clone'],
+    give: r['give'],
+    setup: r['setup'],
+    keysGen,
+    ...(choice === null ? {} : { choice }),
+    ...(r['hold'] === true ? { hold: true as const } : {})
+  };
+}
+
+/**
+ * The person's choice of folder (Phase 383, D16), read whole, or null: exactly
+ * `{ folder }` with an absolute folder in its one spelling, or exactly
+ * `{ fresh: true }`.
+ */
+export function sharedCopyChoiceOf(raw: unknown): SharedCopyChoice | null {
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const keys = Object.keys(raw);
+  if (keys.length !== 1) return null;
+  const r = raw as Record<string, unknown>;
+  if (keys[0] === 'folder' && isCloneFolder(r['folder'])) return { folder: r['folder'] };
+  if (keys[0] === 'fresh' && r['fresh'] === true) return { fresh: true };
+  return null;
 }
 
 /**

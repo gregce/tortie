@@ -448,8 +448,10 @@ const HOSTILE: Case[] = [
 describe('I1: the sharing registrar registers every channel once and hands the port only bounded values', () => {
   it('I1 every channel of the sharing contract is registered exactly once, the thirteen Phase 379 channels among them, port or none', async () => {
     const declared = declaredSharingChannels();
-    expect(declared, 'Phase 378’s 23 and the 13 of build/p379/SPEC.md §7.1').toHaveLength(36);
+    // Moved by Phase 383 (build/p383/SPEC.md D9): its two channels appended.
+    expect(declared, 'Phase 378’s 23, the 13 of build/p379/SPEC.md §7.1 and the 2 of build/p383/SPEC.md D9').toHaveLength(38);
     for (const channel of NEW_CHANNELS) expect(declared).toContain(channel);
+    for (const channel of ['sharing:copies', 'sharing:chooseCopy']) expect(declared).toContain(channel);
     for (const deps of [{ orchestrator: fakePort([]).port }, {}]) {
       await register(deps);
       expect([...rec.registrations].sort()).toEqual([...declared].sort());

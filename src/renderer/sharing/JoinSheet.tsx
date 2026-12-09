@@ -51,12 +51,27 @@
  * and nothing typed, exactly as the empty field did, so the sheet no longer looks as if the link never
  * arrived. The text is a constant: nothing of the link reaches this window, as
  * D20 holds. A link main refused, or none, leaves the field empty.
+ *
+ * PHASE 383 (build/p383/SPEC.md D8, D9): Into is a press. Its words at rest are
+ * still main's arrival, the parent's (main reads no copy before a press, so a
+ * link arriving starts no git), and its press (`CopyChoice`) reads main's
+ * copies once and opens a NATIVE menu: each copy with its branch and its
+ * changes, a fresh copy, and `Use a folder I already have…`. Once a press read
+ * or answered, Into is drawn from main's copies (`intoFromCopies`: the first
+ * copy Tortie can name by the repository's name, `~/code/p1 or ~/p1`, with the
+ * same hover; after Join a copy chosen here that is not this project's code
+ * goes the fresh folder's way, so the `or` holds), and main's one sentence for a folder it refused is
+ * drawn under the rows. Nothing is read before the press, and the window never
+ * sends a path. JOIN'S INERT WINDOW RE-ARMS WHEN THE INTO TEXT CHANGES
+ * (`intoTextOf` beside the arrival in the arm), because that is what Join
+ * would mean.
  */
 
-import React, { useEffect, useRef } from 'react';
-import type { SharedArrival } from '@shared/ipc';
+import React, { useEffect, useRef, useState } from 'react';
+import type { SharedArrival, SharedCopies } from '@shared/ipc';
 import { gmuxBridge } from '../bridge';
 import { AgentIcon } from '../icons';
+import { CopyChoice } from './CopyChoice';
 import { sheetKeyDown } from './ShareSheet';
 import {
   cancelJoinSheet,
@@ -97,13 +112,31 @@ export interface JoinRow {
 }
 
 /**
+ * PURE. Into from main's copies once a press read them (Phase 383, D8): the
+ * copy the person chose, else the first copy main offered, else the fresh
+ * folder. Before Join main cannot be sure a copy is this project's (`sure`
+ * false), so a copy is named with the fresh folder after it and the 379.2
+ * hover, exactly as main's arrival names one. Null when main named neither,
+ * and the arrival's words stand.
+ */
+export function intoFromCopies(copies: SharedCopies): { value: string; title?: string } | null {
+  const named = copies.chosen !== null && copies.chosen !== 'fresh' ? copies.copies.find((c) => c.id === copies.chosen) : undefined;
+  const copy = copies.chosen === 'fresh' ? null : (named ?? copies.copies[0] ?? null);
+  if (copy === null) return copies.fresh === null || copies.fresh === '' ? null : { value: copies.fresh };
+  if (copies.sure || copies.fresh === null || copies.fresh === '' || copies.fresh === copy.folder) return { value: copy.folder };
+  return { value: intoEither(copy.folder, copies.fresh), title: intoExistingNote(copy.folder) };
+}
+
+/**
  * The rows a readable link fills, in order (D18, D43): what Phase 378 drew for
  * a Sessions link, and for an Orchestrator link what it gets, what it gives
  * and where the code goes. One composer, so the sheet and its test cannot
  * disagree on an order. Since Phase 379.2 (D7, D10) Into names main's
- * `intoExisting` first when main sends one, with its own hover.
+ * `intoExisting` first when main sends one, with its own hover. Since Phase
+ * 383 (D8) main's copies, once a press read them, decide Into instead; with
+ * none, every row is the arrival's as before.
  */
-export function joinRowsOf(arrival: SharedArrival): JoinRow[] {
+export function joinRowsOf(arrival: SharedArrival, copies: SharedCopies | null = null): JoinRow[] {
   if (!arrivalIsOrchestrator(arrival)) {
     return [
       { label: ROW_PROJECT, value: arrival.project },
@@ -118,7 +151,10 @@ export function joinRowsOf(arrival: SharedArrival): JoinRow[] {
     { label: ROW_YOU_GIVE, value: YOU_GIVE_READ }
   ];
   const into = arrival.into ?? null;
-  if (into !== null && into !== '') {
+  const chosen = copies === null ? null : intoFromCopies(copies);
+  if (into !== null && into !== '' && chosen !== null) {
+    rows.push(chosen.title === undefined ? { label: ROW_INTO, value: chosen.value } : { label: ROW_INTO, value: chosen.value, title: chosen.title });
+  } else if (into !== null && into !== '') {
     const existing = arrival.intoExisting ?? null;
     if (existing !== null && existing !== '' && existing !== into) {
       rows.push({ label: ROW_INTO, value: intoEither(existing, into), title: intoExistingNote(existing) });
@@ -132,6 +168,19 @@ export function joinRowsOf(arrival: SharedArrival): JoinRow[] {
 /** How long Join stays inert after the sheet draws or its rows change (D23). */
 export const JOIN_INERT_MS = 600;
 
+/** When Join may first land, and what the sheet drew when it was armed. */
+export interface JoinArm {
+  arrival: SharedArrival | null;
+  into: string | null;
+  at: number;
+}
+
+/** The Into words a sheet draws for an arrival, or null when it draws no Into. */
+export function intoTextOf(arrival: SharedArrival | null, copies: SharedCopies | null): string | null {
+  if (arrival === null || arrival.refusal !== null) return null;
+  return joinRowsOf(arrival, copies).find((r) => r.label === ROW_INTO)?.value ?? null;
+}
+
 /**
  * Whether a press at `now` lands on Join. Pure, so the rule is held by a test
  * rather than by a timer: a press inside the inert window is dropped, and a
@@ -144,6 +193,10 @@ export function joinPressLands(arrival: SharedArrival | null, armedAt: number, n
 
 export interface JoinSheetViewProps {
   arrival: SharedArrival | null;
+  /** Main's copies once Into's press read them (Phase 383); null or absent before. */
+  copies?: SharedCopies | null;
+  /** Main's copies after a press on Into read or answered them. */
+  onCopies?(copies: SharedCopies): void;
   /** Join's press, already held to the inert window by the caller. */
   onJoin(): void;
   onCancel(): void;
@@ -152,10 +205,14 @@ export interface JoinSheetViewProps {
   fieldRef?: React.Ref<HTMLInputElement>;
 }
 
+/** A view with no listener: what a press answered is dropped. */
+const noCopies = (): void => undefined;
+
 /** The sheet as drawn, from props alone (the tests render this). */
-export function JoinSheetView({ arrival, onJoin, onCancel, onPasteText, fieldRef }: JoinSheetViewProps): React.JSX.Element {
+export function JoinSheetView({ arrival, copies = null, onCopies, onJoin, onCancel, onPasteText, fieldRef }: JoinSheetViewProps): React.JSX.Element {
   const refusal = arrival?.refusal ?? null;
   const readable = arrival !== null && refusal === null;
+  const copySentence = readable && copies !== null && copies.sentence !== null && copies.sentence !== '' ? copies.sentence : null;
   return (
     <div
       className="modal-scrim"
@@ -200,13 +257,26 @@ export function JoinSheetView({ arrival, onJoin, onCancel, onPasteText, fieldRef
           </p>
         ) : readable ? (
           <dl className="sharing-rows">
-            {joinRowsOf(arrival).map((row) => (
+            {joinRowsOf(arrival, copies).map((row) => (
               <div key={row.label} className="sharing-row">
                 <dt>{row.label}</dt>
-                <dd title={row.title ?? (row.label === ROW_INTO ? row.value : undefined)}>{row.value}</dd>
+                <dd title={row.title ?? (row.label === ROW_INTO ? row.value : undefined)}>
+                  {row.label === ROW_INTO && arrivalIsOrchestrator(arrival) ? (
+                    // Phase 383 (D9): the press that chooses the copy; its words are the row's.
+                    <CopyChoice target={{ handle: arrival.handle }} text={row.value} onCopies={onCopies ?? noCopies} />
+                  ) : (
+                    row.value
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
+        ) : null}
+        {copySentence !== null ? (
+          // Main's sentence for a folder it would not use (D5), as given.
+          <p className="sharing-sentence" data-sharing-refusal="copy">
+            {copySentence}
+          </p>
         ) : null}
         {arrivalIsOrchestrator(arrival) ? (
           // Phase 380 (D18): an Orchestrator link alone says Claude Code.
@@ -239,12 +309,18 @@ export function JoinSheet(): React.JSX.Element | null {
   const sheet = useSharing((s) => s.sheet);
   const arrival = sheet?.kind === 'join' ? sheet.arrival : null;
   const fieldRef = useRef<HTMLInputElement | null>(null);
+  // Main's copies from Into's press, held with the arrival they were read for,
+  // so another arrival draws its own Into rather than this one's (Phase 383).
+  const [read, setRead] = useState<{ handle: string; copies: SharedCopies } | null>(null);
+  const copies = arrival !== null && read !== null && read.handle === arrival.handle ? read.copies : null;
   // When Join may first land: the render that draws the sheet, then every
-  // render that draws a different arrival. Set DURING that render rather than
-  // in an effect after it, so no press can fall between the draw and the arm.
-  const armed = useRef<{ arrival: SharedArrival | null; at: number } | null>(null);
-  if (armed.current === null || armed.current.arrival !== arrival) {
-    armed.current = { arrival, at: performance.now() + JOIN_INERT_MS };
+  // render that draws a different arrival or other Into words (Phase 383).
+  // Set DURING that render rather than in an effect after it, so no press can
+  // fall between the draw and the arm.
+  const armed = useRef<JoinArm | null>(null);
+  const into = intoTextOf(arrival, copies);
+  if (armed.current === null || armed.current.arrival !== arrival || armed.current.into !== into) {
+    armed.current = { arrival, into, at: performance.now() + JOIN_INERT_MS };
   }
 
   useEffect(() => {
@@ -256,6 +332,10 @@ export function JoinSheet(): React.JSX.Element | null {
   return (
     <JoinSheetView
       arrival={arrival}
+      copies={copies}
+      onCopies={(next) => {
+        if (arrival !== null) setRead({ handle: arrival.handle, copies: next });
+      }}
       fieldRef={fieldRef}
       onCancel={cancelJoinSheet}
       onJoin={() => {
