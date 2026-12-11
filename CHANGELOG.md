@@ -12,7 +12,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ### Fixed
 
-- A file opened from the Explorer of a project on another Mac, or of a project shared with you, now shows the file itself (a shared project's markdown rendered) instead of an empty "No changes" diff, and opens as a diff only when the Explorer marks it changed. A link in a markdown file on another Mac now opens that Mac's file, not the same path on this one
+- A file opened from the Explorer of a project on another Mac, or of a project shared with you, now shows the file itself (a shared project's markdown rendered) instead of an empty "No changes" diff, and opens as a diff only when the Explorer marks it changed. A link in a markdown file on another Mac now opens that Mac's file, not the same path on this one ([`fe7d46bf`](https://github.com/gregce/tortie/commit/fe7d46bf))
 
 ## 0.125.0 (2026-12-08)
 
