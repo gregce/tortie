@@ -13,7 +13,10 @@
  * ONLY here:
  *   worktree — loadContents + loadHead, refreshed by `refreshRepo`
  *   history  — loadCommitDiff fills both sides once and nothing else runs
- *   review   — loadRemoteDiff fills both sides once, from another computer
+ *   review   — loadRemoteDiff fills both sides, from another computer, once
+ *              at open (and again for a shared project's tab each time its
+ *              owner's files move, Phase 382, which moves a clean File view's
+ *              text too, Phase 382.2)
  *   history on a machine (Phase 233) — loadRemoteCommitDiff fills both sides
  *              once, from that computer's object database; the tab carries
  *              both `commit` and `remote` and every refusal of either applies
@@ -584,6 +587,14 @@ export function createTabIo(deps: TabIoDeps): TabIo {
       });
       return;
     }
+    // PHASE 382.2 (build/p3822/SPEC.md D4 to D6). What the tab was when this
+    // read began. A tab that was still loading is on its FIRST read, which is
+    // the only read that may demote a large markdown to Source (D4). A tab
+    // that had loaded is being read AGAIN, which today is a share following
+    // its owner (Phase 382 D24), and its working model may follow only while
+    // it shows bytes a read brought and nothing typed (D6).
+    const firstRead = tab.loading;
+    const savedBefore = tab.savedContents;
     try {
       const pair = await machines.reviewFile({
         machineId: remote.machineId,
@@ -598,6 +609,44 @@ export function createTabIo(deps: TabIoDeps): TabIo {
         });
         return;
       }
+      const current = deps.byId(id);
+      // D4. A remote markdown whose source draws in one piece opens in Source
+      // with Preview deferred, as `loadContents` opens a local one, in the
+      // same patch that lands the bytes and on the first read only, so a mode
+      // the person picks afterwards stays.
+      const opened =
+        firstRead && current !== undefined
+          ? openedProseMode(current.mode, current.markdown, pair.newContents)
+          : null;
+      // D6. Since this phase a remote tab lands in File, whose Monaco model is
+      // built once from the first read, so a re-read that moved only
+      // `savedContents` would leave stale text on screen while the Diff and
+      // Preview views moved. Asked of this read: not the first read, clean
+      // when it began and now, and the model's text one a read brought, the
+      // bytes the tab held when this read began or the bytes it holds now,
+      // and not these bytes already.
+      //
+      // THE FIX ROUND (build/p3822/SPEC.md §As built, "The fix round"). The
+      // build asked `refreshRepo`'s identity clause, the baseline still the
+      // one this read began from. A share is read again on every move of its
+      // owner's files, and an owner slower than that leaves two reads out at
+      // once: the later read began before the earlier one moved the
+      // baseline, so it moved nothing and the File view stayed one version
+      // behind until the owner's next change, where the parent's Diff
+      // landing showed the latest. What a clean model must hold is bytes a
+      // read brought, which is what this asks; typing marks the tab dirty in
+      // the same turn (MonacoHost's change listener), so a model holding
+      // other text, or a dirty tab, is never moved.
+      const model = getWorkingModel(id);
+      const shown = model === null ? null : model.getValue();
+      const moveModel =
+        !firstRead &&
+        !tab.dirty &&
+        current !== undefined &&
+        !current.dirty &&
+        shown !== null &&
+        (shown === current.savedContents || shown === savedBefore) &&
+        pair.newContents !== shown;
       /**
        * PHASE 336. A file larger than Tortie can save on that machine OPENS,
        * read only, where Phase 101 refused the open on a machine with saving
@@ -629,8 +678,15 @@ export function createTabIo(deps: TabIoDeps): TabIo {
             ? { bytes: pair.bytes, over: pair.truncated }
             : undefined,
         // PHASE 382's FIX ROUND: the band says how much of a large shared file is drawn.
-        sharedSize: pair.bytes > REMOTE_FILE_MAX_BYTES && isSharedMachineId(remote.machineId) ? pair.bytes : undefined
+        sharedSize: pair.bytes > REMOTE_FILE_MAX_BYTES && isSharedMachineId(remote.machineId) ? pair.bytes : undefined,
+        ...(opened !== null && current !== undefined && opened !== current.mode
+          ? { mode: opened }
+          : {})
       });
+      // After the patch, as `refreshRepo` does it, so MonacoHost's change
+      // event compares the new text with the new `savedContents` and the tab
+      // stays clean.
+      if (moveModel) resetWorkingModel(id, pair.newContents);
       // The cap is a fact about what is on screen, so it is said once here
       // rather than drawn as a permanent banner. `truncated` also puts the tab
       // into its existing read-only state, which a review already is.

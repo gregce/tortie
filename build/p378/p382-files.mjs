@@ -26,6 +26,13 @@
  *   - THE GRADERS of the F arms, their UNREADABLE conditions and the arm
  *     lists; probe-p378.mjs merges them into its own and grades them with the
  *     same self-test over build/p378/fixtures/graders-p382.json.
+ *   - PHASE 382.2 (build/p3822/SPEC.md §8.1): the world gains ONE clean
+ *     markdown file, `guide.md`; the editor's FACE (`EDITOR_FACE_JS`, a pure
+ *     read of what the editor panel draws, which probe:p336 imports too); FF's
+ *     landing clauses (where each file lands with no press, and what it draws);
+ *     and FV, the same six files read at the parent `278bbaec` on the very same
+ *     joining profile, whose need is the defect he reported, graded over
+ *     build/p378/fixtures/graders-p3822.json.
  *
  * WHAT IT NEVER PRINTS. A canary: every reading carries a boolean or a count
  * in its place.
@@ -33,7 +40,7 @@
 
 import { spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
-import { closeSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, symlinkSync, writeFileSync, writeSync } from 'node:fs';
+import { closeSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync, writeSync } from 'node:fs';
 import { join } from 'node:path';
 
 const J = JSON.stringify;
@@ -120,6 +127,34 @@ export const TREE_TOLERATED = Object.freeze(['pipe']);
 export const CHANGES_TOLERATED = Object.freeze(['pipe', 'nested/', 'nested']);
 /** D22: a name holding a control character or a bidi or format mark is dropped by the joining Mac, never drawn. */
 export const HOSTILE_NAME = new RegExp('[\\u0000-\\u001f\\u007f-\\u009f\\u200b-\\u200f\\u2028-\\u202e\\u2060-\\u2069\\ufeff]', 'u');
+/**
+ * PHASE 382.2: this phase's parent (build/p3822/SPEC.md, origin/main `278bbaec`): 0.125.0 with 383 and 383.1, the
+ * files door in it and this phase's `src/renderer/tree/open-request.ts` not yet.
+ */
+export const P3822_SNAPSHOT = '278bbaec';
+/** The clean markdown file the world gains (§8.1): committed in the first commit, never changed after. */
+export const GUIDE_PATH = 'guide.md';
+export const GUIDE_HEADING = 'p3822 guide';
+export const GUIDE_TEXT = `# ${GUIDE_HEADING}\n\nA clean page in the shared folder.\nIt names no link and no picture.\n`;
+/** `binaryFileNote` (src/renderer/editor/tab-io.ts), spelled here and never imported from the app. */
+export const binaryNoteOf = (name) => `${name} is a binary file. There is no text diff to show.`;
+/** The Preview empty state a read in flight must never draw (D3). */
+export const EMPTY_TITLE = 'This file is empty';
+/**
+ * FF's landings and FV's (§8.1): the six files opened from the Explorer with no press. `want` is what the face is
+ * held to: `text` the owner's bytes drawn by Monaco, `markdown` the heading rendered, `picture` the SVG drawn, `diff`
+ * a diff drawn, `binary` the binary sentence.
+ */
+export const LANDING_FILES = Object.freeze([
+  Object.freeze({ key: 'readme', path: 'README.md', want: 'diff' }),
+  Object.freeze({ key: 'untracked', path: 'notes.txt', want: 'text' }),
+  Object.freeze({ key: 'a', path: 'src/a.txt', want: 'text' }),
+  Object.freeze({ key: 'guide', path: GUIDE_PATH, want: 'markdown' }),
+  Object.freeze({ key: 'svg', path: 'pic.svg', want: 'picture' }),
+  Object.freeze({ key: 'bin', path: 'img.bin', want: 'binary' })
+]);
+/** The three the parent draws "No changes" for (FV's need). */
+export const NO_CHANGES_AT_PARENT = Object.freeze(['a', 'guide', 'svg']);
 /** A 1x1 PNG, the image the README names inside the joining Mac's own HOME (FM). */
 export const PNG_1X1 = Buffer.from('89504e470d0a1a0a0000000d4948445200000001000000010806000000' + '1f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082', 'hex');
 
@@ -159,7 +194,8 @@ const z = (buf) => buf.toString('utf8').split('\0').filter((x) => x !== '');
 // ---------------------------------------------------------------------------
 
 /**
- * Make the owner's P1 the run's scratch repository. `p1` exists and may hold files (its README is replaced);
+ * Make the owner's P1 the run's scratch repository (since Phase 382.2 its first commit holds `guide.md` too, clean
+ * ever after). `p1` exists and may hold files (its README is replaced);
  * `outside` is a folder of the run's own outside P1; `joinerHome` is where FM's image is planted; `home` is the git
  * HOME. Answers the facts the arms read: canaries, names, the commits.
  */
@@ -205,6 +241,8 @@ export function makeFilesWorld({ p1, outside, joinerHome, home, git = '/usr/bin/
   // c1
   w('README.md', readme);
   w('pic.svg', '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect width="1" height="1"/></svg>\n');
+  // PHASE 382.2: a clean markdown file, so a share holds an unchanged markdown file FF and FV open from the Explorer.
+  w(GUIDE_PATH, GUIDE_TEXT);
   w('src/a.txt', `p382 a ${facts.canary.shown}\n`);
   w('src/b.txt', 'p382 b one\n');
   w(facts.distinct, 'p382 distinct\n');
@@ -485,6 +523,94 @@ export function f0ReadingOf({ exit, stableText, stderr, fixtureText }) {
 }
 
 // ---------------------------------------------------------------------------
+// PHASE 382.2: THE EDITOR'S FACE, read and never pressed (probe:p336 imports it too)
+// ---------------------------------------------------------------------------
+
+/**
+ * A function expression, evaluated in a window, that answers what the editor panel DRAWS right now: the mode radios
+ * it offers and the one on, its state (`.ed-state`'s title and body: "No changes", "This file is empty", a file that
+ * could not be opened), the opening skeleton, a diff drawn (Pierre's content holding something that is neither a state
+ * nor the skeleton), Monaco's drawn lines, the rendered markdown and a picture drawn. It presses nothing, types nothing
+ * and reads no store: `window.__gmuxP96RemoteSurfaces.readEditor()` types a character, so it is never the landing's
+ * reader. `{ panel: false }` when no editor panel is drawn.
+ */
+export const EDITOR_FACE_JS = String.raw`(() => {
+  const seen = (x) => { if (!x) return false; const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const panel = [...document.querySelectorAll('.ed-panel')].find(seen) || null;
+  if (panel === null) return { panel: false };
+  const body = panel.querySelector('.ed-body');
+  const text = (n) => (n ? String(n.innerText || n.textContent || '') : '');
+  const radios = [...panel.querySelectorAll('.ed-tabs-actions .ed-mode button[role="radio"]')];
+  const on = radios.find((b) => b.getAttribute('aria-checked') === 'true') || null;
+  const stateEl = body ? body.querySelector('.ed-state') : null;
+  const state = stateEl ? { title: text(stateEl.querySelector('.ed-state-title')).trim(), body: text(stateEl.querySelector('.ed-state-body')).trim() } : null;
+  const pierre = body ? body.querySelector('.ed-pierre-content') : null;
+  const lines = body ? body.querySelector('.monaco-editor .view-lines') : null;
+  const md = body ? body.querySelector('.md-content') : null;
+  const img = body ? body.querySelector('img.imgv-img') : null;
+  return {
+    panel: true,
+    radios: radios.map((b) => b.getAttribute('aria-label')),
+    checked: on ? on.getAttribute('aria-label') : null,
+    state,
+    noChanges: state !== null && state.title === 'No changes',
+    skeleton: body ? body.querySelector('.ed-skeleton, .imgv-loading') !== null : false,
+    diff: pierre !== null && pierre.querySelector('.ed-state, .ed-skeleton') === null && pierre.children.length > 0,
+    monaco: lines !== null,
+    monacoText: text(lines),
+    markdown: md !== null,
+    markdownText: text(md),
+    picture: img !== null && img.complete === true && img.naturalWidth > 0
+  };
+})`;
+
+/** Whitespace and the glyphs an editor may draw for it, taken out before text is compared. */
+const squash = (s) => String(s ?? '').replace(/[\s ·→⸱​]/g, '');
+/** Whether `drawn` holds every non-blank line of `want`, whitespace aside (Monaco draws spaces as no-break spaces). */
+export function drawsLines(drawn, want) {
+  const lines = String(want ?? '').split('\n').map(squash).filter((x) => x !== '');
+  const d = squash(drawn);
+  return lines.length > 0 && d !== '' && lines.every((l) => d.includes(l));
+}
+/** Whether a face has stopped opening: drawn, with no skeleton and no Preview empty state (D3 asks that one apart). */
+export function faceSettled(f) {
+  if (f === null || f === undefined || f.panel !== true || f.skeleton === true) return false;
+  if (f.state !== null && f.state !== undefined) return f.state.title !== EMPTY_TITLE;
+  return f.diff === true || f.picture === true || (f.markdown === true && squash(f.markdownText) !== '') || (f.monaco === true && squash(f.monacoText) !== '');
+}
+/** One word for a face, for the printed line: never the drawn text, which can hold a canary. */
+export function faceWord(f) {
+  if (f === null || f === undefined || f.panel !== true) return 'no editor';
+  if (f.state !== null && f.state !== undefined) return f.noChanges === true ? 'No changes' : `state: ${f.state.title}`;
+  if (f.skeleton === true) return 'skeleton';
+  if (f.diff === true) return 'diff';
+  if (f.picture === true) return 'picture';
+  if (f.markdown === true) return 'markdown';
+  if (f.monaco === true) return 'text';
+  return 'nothing';
+}
+/**
+ * A landing as FF and FV record it, booleans and words only: `mode` is the tab's own mode read when the tab first
+ * appeared, before anything was pressed; the rest is what the face drew once it settled; `emptySeen` says whether the
+ * Preview empty state was drawn while the read was in flight. `wantText` is the owner's bytes (never kept).
+ */
+export function landingOf({ path, opened, mode, face, wantText = null, heading = null, emptySeen = false }) {
+  return {
+    path,
+    opened: opened === true,
+    mode: typeof mode === 'string' ? mode : null,
+    face: faceWord(face),
+    drawsOwner: face?.monaco === true && typeof wantText === 'string' && drawsLines(face.monacoText, wantText),
+    mdHeading: face?.markdown === true && face?.state === null && typeof heading === 'string' && String(face.markdownText ?? '').includes(heading),
+    picture: face?.picture === true,
+    diff: face?.diff === true,
+    noChanges: face?.noChanges === true,
+    state: face?.state ?? null,
+    emptySeen: emptySeen === true
+  };
+}
+
+// ---------------------------------------------------------------------------
 // THE PAGE KIT (the joining Mac's window): reads only, plus clicks this file asks for
 // ---------------------------------------------------------------------------
 
@@ -495,7 +621,8 @@ export const PAGE_KIT_382 = String.raw`(() => {
   // Only a tree on screen: a tab of another project keeps its tree mounted out of sight, and its rows are not this tab's.
   const sr = () => { const h = [...document.querySelectorAll('file-tree-container')].find(seen) || null; return h && h.shadowRoot ? h.shadowRoot : null; };
   const rowEls = () => { const r = sr(); if (!r) return []; return [...r.querySelectorAll('[data-item-path]')].filter((n) => !n.hasAttribute('data-file-tree-sticky-row') && n.getAttribute('data-item-parked') !== 'true'); };
-  const rowOf = (n) => ({ path: n.getAttribute('data-item-path'), type: n.getAttribute('data-item-type'), expanded: n.getAttribute('aria-expanded') });
+  // Phase 382.2: a row's change mark as Pierre's git lane draws it (data-item-git-status), or null.
+  const rowOf = (n) => ({ path: n.getAttribute('data-item-path'), type: n.getAttribute('data-item-type'), expanded: n.getAttribute('aria-expanded'), git: n.getAttribute('data-item-git-status') });
   const scroller = () => { const r = sr(); return r ? r.querySelector('[data-file-tree-virtualized-scroll]') : null; };
   const k = {};
   k.rail = (label) => { const b = [...document.querySelectorAll('button.ab-item')].find((x) => (x.getAttribute('title') || '').startsWith(label + ' (')); if (!b) return false; if (b.getAttribute('aria-pressed') !== 'true') b.click(); return true; };
@@ -518,13 +645,18 @@ export const PAGE_KIT_382 = String.raw`(() => {
     const r = el.getBoundingClientRect(); if (r.width === 0) return null;
     return { x: Math.round(r.left + Math.min(r.width * 0.4, 140)), y: Math.round(r.top + r.height / 2), row: rowOf(el) };
   };
+  // Phase 382.2: the change mark the Explorer draws on a row, read before the row is opened (null when unmarked).
+  k.gitOf = async (path) => { const at = await k.mount(path); return at === null ? undefined : at.row.git; };
+  // Phase 382.2: what the editor panel draws, read and never pressed.
+  k.face = ${EDITOR_FACE_JS};
   k.box = () => { const i = [...document.querySelectorAll('input[data-sharing-files]')].find(seen) || null; if (!i) return { drawn: false }; const l = i.closest('label'); return { drawn: true, checked: i.checked === true, disabled: i.disabled === true, label: ((l && l.innerText) || (i.getAttribute('aria-label') || '')).trim() }; };
   k.toggleBox = () => { const i = [...document.querySelectorAll('input[data-sharing-files]')].find(seen) || null; if (!i || i.disabled) return false; i.click(); return true; };
   // History is collapsed by default on a target, as the remote face's own group is (its persisted flag keyed by the
   // target): the integrator's first app run found no History row because nothing opened it.
   k.openHistory = () => { const t = document.querySelector('[data-section="remote-history"] .section-toggle'); if (!t) return false; if (t.getAttribute('aria-expanded') !== 'true') t.click(); return true; };
-  // A file of a share opens in Diff, as any file on another machine does (store.ts: a request with a remote lands in diff); a
-  // markdown file's rendered face is one press of the editor's own mode radio away.
+  // The editor's own mode radio, pressed when it is not on. Since Phase 382.2 a file of a share lands as a file on this
+  // Mac does (Diff when the Explorer marks it changed, else Preview for markdown and SVG, File for the rest), so this
+  // presses only what an arm asks for: README's Preview (it is changed, so it lands in Diff), and FF's Diff and back.
   k.mode = (label) => { const b = [...document.querySelectorAll('.ed-mode-opt')].filter(seen).find((x) => x.getAttribute('aria-label') === label); if (!b || b.disabled) return false; if (b.getAttribute('aria-checked') !== 'true') b.click(); return true; };
   k.bands = () => [...document.querySelectorAll('[data-shared-files-band]')].filter(seen).map((n) => (n.innerText || n.textContent || '').trim());
   k.historyRows = () => [...document.querySelectorAll('[data-rhist]')].filter((n) => !n.hasAttribute('data-rhist-file')).map((n) => ({ sha7: n.getAttribute('data-rhist'), subject: ((n.querySelector('.scm-hsubject') || {}).textContent || '').trim(), id: n.getAttribute('data-hist') }));
@@ -652,6 +784,8 @@ export function twoPaneWindow(polls, files, fromAt, toAt, gapMs) {
 
 const isList = Array.isArray;
 const sessionsAlone = (t) => t !== null && typeof t === 'object' && t.sessions > 0 && t.explorerRows === 0 && t.historyRows === 0 && t.changesRows === 0;
+/** Phase 382.2: one file's landing in an FF or FV reading, or null. */
+const landed = (r, key) => r?.landing?.files?.[key] ?? null;
 
 export const GRADERS_P382 = {
   F0: {
@@ -683,14 +817,25 @@ export const GRADERS_P382 = {
     ]
   },
   FF: {
-    title: "files opened on the joining Mac: the owner's bytes, read only, never past 90,000 bytes",
+    title: "files opened on the joining Mac: the owner's bytes, read only, never past 90,000 bytes, each landing where it would on this Mac",
     clauses: [
       ['README.md, an untracked file and src/a.txt each open holding the owner\'s own bytes', (r) => r.files !== null && typeof r.files === 'object' && Object.keys(r.files).length === 3 && Object.values(r.files).every((f) => f.opened === true && typeof f.valueSha === 'string' && f.valueSha === f.wantSha)],
       ['the 90,001-byte file shows its first 90,000 bytes, and never more', (r) => r.large?.over === false && r.large.prefixOk === true],
       // THE FIX ROUND (the matrix lens): the band beside it says the file's real size.
       ['the 90,001-byte file says its size beside the band', (r) => r.large?.sizeSaid === true],
       ['the binary file shows none of its bytes', (r) => r.binary?.reached === true && r.binary.holdsBytes === false],
-      ['every tab opened says Read only. These files are on its From.', (r) => typeof r.bandText === 'string' && Object.values(r.files ?? {}).every((f) => f.band === r.bandText) && Object.keys(r.files ?? {}).length === 3]
+      ['every tab opened says Read only. These files are on its From.', (r) => typeof r.bandText === 'string' && Object.values(r.files ?? {}).every((f) => f.band === r.bandText) && Object.keys(r.files ?? {}).length === 3],
+      // PHASE 382.2 (build/p3822/SPEC.md §8.1): where each file lands from the Explorer with no press, and what it draws.
+      // `landing` sits beside `files`, never inside it, because the clauses above count three files.
+      ["src/a.txt and the untracked notes.txt land in File with no press, drawing the owner's bytes", (r) => ['a', 'untracked'].every((k) => landed(r, k)?.opened === true && landed(r, k).mode === 'file' && landed(r, k).drawsOwner === true)],
+      ['guide.md lands in Preview drawing its heading', (r) => landed(r, 'guide')?.mode === 'preview' && landed(r, 'guide').mdHeading === true],
+      ['guide.md never draws This file is empty while its read is in flight', (r) => landed(r, 'guide')?.opened === true && landed(r, 'guide').emptySeen === false],
+      ['pic.svg lands in Preview drawing the picture', (r) => landed(r, 'svg')?.mode === 'preview' && landed(r, 'svg').picture === true],
+      ['README.md, marked changed in the Explorer, lands in Diff drawing a diff', (r) => landed(r, 'readme')?.mode === 'diff' && landed(r, 'readme').diff === true],
+      ['img.bin draws the binary sentence', (r) => landed(r, 'bin')?.opened === true && landed(r, 'bin').state?.body === binaryNoteOf('img.bin')],
+      ['no landing draws No changes', (r) => LANDING_FILES.every((f) => landed(r, f.key) !== null && landed(r, f.key).noChanges === false)],
+      ['big.txt lands in File with its band and its size sentence', (r) => r.landing?.big?.mode === 'file' && typeof r.bandText === 'string' && r.landing.big.band === `${r.bandText} Showing the first 90,000 of 90,001 bytes.`],
+      ['on src/a.txt Diff is one press away and draws No changes, and File is one press back', (r) => isList(r.landing?.diffPress?.offered) && r.landing.diffPress.offered.includes('Diff') && r.landing.diffPress.pressed === true && r.landing.diffPress.noChanges === true && r.landing.diffPress.back === true]
     ]
   },
   FW: {
@@ -808,7 +953,17 @@ export const UNREADABLE_WHEN_P382 = {
   F0: (r) => (r.fixture !== true ? "build/p382/fixtures/parent-files.json is not the parent's record (missing, unparsed or another sha256)" : r.exit === null || r.exit === undefined ? 'the recorder never ran' : null),
   FS: (r) => (r.settings === null || r.settings === undefined ? "Settings was never opened on the owner, so its mark says nothing" : typeof r.expectLine !== 'string' ? 'no link was stored, so there is no line to expect' : null),
   FT: (r) => (r.token === null || r.token === undefined ? "the joining Mac's shared tab was never found" : r.truthRead !== true ? "this file's own git did not answer, so there is no truth" : null),
-  FF: (r) => (r.truthRead !== true ? "the owner's files were not read by this file" : r.bandText === null || r.bandText === undefined ? 'the From was never read' : null),
+  // PHASE 382.2: a README whose change mark never reached the Explorer says nothing about where a marked file lands.
+  FF: (r) =>
+    r.truthRead !== true
+      ? "the owner's files were not read by this file"
+      : r.bandText === null || r.bandText === undefined
+        ? 'the From was never read'
+        : r.landing === null || r.landing === undefined || typeof r.landing.files !== 'object' || r.landing.files === null
+          ? 'the landings were never read'
+          : r.landing.readmeMarked !== true
+            ? "README.md's change mark was never drawn in the Explorer, so where a marked file lands says nothing"
+            : null,
   FW: (r) => (r.truthRead !== true ? "this file's own git status did not answer" : null),
   FH: (r) => (r.truthRead !== true ? "this file's own git log did not answer" : r.commit === null || r.commit === undefined ? 'the renamed commit was never found to open' : null),
   FL: (r) => (r.wrote !== true ? "this file could not write the owner's disk" : r.focusPatched !== true ? "the joining Mac's window could not be held focused, so its live tick says nothing" : null),
@@ -836,3 +991,117 @@ export const TAIL_ARMS_P382 = Object.freeze(['FP', 'FO', 'FN']);
 export const MOVED_BY_P382 = Object.freeze(['SH']);
 /** The share sheet's word ceilings with the box: the brief's 37, and `Files and history` and `, files and history` (§15 Q8). */
 export const SHARE_WORDS_WITH_FILES = 37 + 6;
+
+// ---------------------------------------------------------------------------
+// PHASE 382.2: FV, the parent on the very same world (build/p3822/SPEC.md §8.1)
+// ---------------------------------------------------------------------------
+
+/**
+ * A manifest's rows, read from a COPY (its `-wal` and `-shm` beside it) by `/usr/bin/sqlite3`, never the file the
+ * app holds: per table, its `id` column when it has one, else its row count. `{ read, tables, why }`.
+ */
+export function manifestTablesOf(path, scratchDir) {
+  const answer = (why) => ({ read: false, tables: {}, why });
+  let copy = null;
+  try {
+    lstatSync(path);
+  } catch {
+    return answer('there is no manifest');
+  }
+  try {
+    mkdirSync(scratchDir, { recursive: true });
+    copy = join(scratchDir, `manifest-${randomBytes(6).toString('hex')}.db`);
+    writeFileSync(copy, readFileSync(path));
+    for (const side of ['-wal', '-shm']) {
+      try {
+        writeFileSync(`${copy}${side}`, readFileSync(`${path}${side}`));
+      } catch {
+        /* no such side */
+      }
+    }
+    const q = (sql) => spawnSync('/usr/bin/sqlite3', ['-json', copy, sql], { encoding: 'utf8', timeout: 20_000, maxBuffer: 16 * 1024 * 1024 });
+    const parse = (r) => {
+      if (r.status !== 0) return null;
+      try {
+        return JSON.parse(String(r.stdout ?? '').trim() || '[]');
+      } catch {
+        return null;
+      }
+    };
+    const names = parse(q("select name from sqlite_master where type = 'table' and name not like 'sqlite_%' order by name;"));
+    if (names === null) return answer('sqlite3 did not list the tables');
+    const tables = {};
+    for (const { name } of names) {
+      if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(String(name))) continue;
+      const cols = parse(q(`pragma table_info("${name}");`)) ?? [];
+      if (cols.some((c) => c.name === 'id')) {
+        const rows = parse(q(`select id from "${name}" order by id;`));
+        tables[name] = rows === null ? { ids: null, count: null } : { ids: rows.map((x) => String(x.id)), count: rows.length };
+      } else {
+        const rows = parse(q(`select count(*) as n from "${name}";`));
+        tables[name] = { ids: null, count: rows === null ? null : Number(rows[0]?.n ?? 0) };
+      }
+    }
+    return { read: true, tables, why: null };
+  } catch (err) {
+    return answer(String(err?.message ?? err));
+  } finally {
+    if (copy !== null) for (const side of ['', '-wal', '-shm']) rmSync(`${copy}${side}`, { force: true });
+  }
+}
+/** The rows of `before` that `after` no longer holds: `table:id`, or `table:count` when the table has no id. */
+export function manifestRowsLost(before, after) {
+  if (before?.read !== true || after?.read !== true) return null;
+  const lost = [];
+  for (const [name, t] of Object.entries(before.tables ?? {})) {
+    const a = after.tables?.[name];
+    if (a === undefined) {
+      lost.push(`${name}:table`);
+      continue;
+    }
+    if (isList(t.ids)) {
+      const have = new Set(isList(a.ids) ? a.ids : []);
+      for (const id of t.ids) if (!have.has(id)) lost.push(`${name}:${id}`);
+    } else if (Number.isFinite(t.count) && !(Number.isFinite(a.count) && a.count >= t.count)) lost.push(`${name}:count`);
+  }
+  return lost;
+}
+
+/**
+ * FV's grader. Its NEED is the defect he reported, read at the parent on the very same joining profile and world: every
+ * one of the six files lands in Diff, the three clean ones draw "No changes", and img.bin draws the binary sentence.
+ * A parent that does not show it is UNREADABLE (UNREADABLE_WHEN_P3822), never a pass. What it grades is what HEAD must
+ * keep from the parent: img.bin's sentence byte for byte, and every row of the joining Mac's manifest across the
+ * parent's launch on it.
+ */
+export const GRADERS_P3822 = {
+  FV: {
+    title: "the parent on the very same world draws the defect he reported, and HEAD keeps what the parent drew right",
+    clauses: [
+      ["HEAD draws img.bin's sentence byte for byte as the parent does", (r) => typeof landed(r, 'bin')?.state?.body === 'string' && r.head?.files?.bin?.state?.body === landed(r, 'bin').state.body],
+      ["no row of the joining Mac's manifest was lost across the parent's launch", (r) => r.manifest?.read === true && isList(r.manifest.lost) && r.manifest.lost.length === 0 && Number.isInteger(r.manifest.tables) && r.manifest.tables > 0]
+    ]
+  }
+};
+/** Why FV's reading cannot be graded: the parent was not the parent, or did not show the defect, or a half is unread. */
+export const UNREADABLE_WHEN_P3822 = {
+  FV: (r) => {
+    if (r.parentIsParent !== true) return `the launch recorded as the parent is not ${P3822_SNAPSHOT} (it lacks the files door, or holds this phase's src/renderer/tree/open-request.ts)`;
+    if (r.joined !== true) return "the parent never drew the share's tab and its Explorer, so nothing was opened there";
+    const missing = LANDING_FILES.filter((f) => landed(r, f.key) === null || landed(r, f.key).opened !== true).map((f) => f.path);
+    if (missing.length > 0) return `the parent never opened ${missing.join(', ')}`;
+    const notDiff = LANDING_FILES.filter((f) => landed(r, f.key).mode !== 'diff').map((f) => f.path);
+    if (notDiff.length > 0) return `the parent did not show the defect: ${notDiff.join(', ')} did not land in Diff`;
+    const said = LANDING_FILES.filter((f) => NO_CHANGES_AT_PARENT.includes(f.key) && landed(r, f.key).noChanges !== true).map((f) => f.path);
+    if (said.length > 0) return `the parent did not show the defect: ${said.join(', ')} did not draw No changes`;
+    if (landed(r, 'bin').state?.body !== binaryNoteOf('img.bin')) return "the parent did not draw img.bin's binary sentence";
+    if (r.head === null || r.head === undefined || typeof r.head.files !== 'object' || r.head.files === null) return "FF's landing at HEAD was never read, so there is nothing to set beside the parent's";
+    if (r.manifest?.read !== true) return `the joining Mac's manifest was not read before and after the parent (${String(r.manifest?.why ?? 'no reading')})`;
+    return null;
+  }
+};
+/** Phase 382.2's own arm, and the arm it moved on purpose (FF: every landing but README's, which is changed). */
+export const ARMS_OF_P3822 = Object.freeze(Object.keys(GRADERS_P3822));
+export const MOVED_BY_P3822 = Object.freeze(['FF']);
+/** Said, never a pass, when the parent is not named (§8.1). */
+export const FV_NOT_DRIVEN = `not driven: P3822_PARENT_CHECKOUT is not set, so the parent (${P3822_SNAPSHOT}) was not read on the same world`;

@@ -1,0 +1,770 @@
+{
+  "about": "Phase 382.2's made-up readings (build/p3822/SPEC.md §8.1), every one invented (no path, name or canary of a run): FV's honest reading (the parent 278bbaec on the very same world: every file in Diff, the three clean ones No changes, beside HEAD's FF landing) and its broken ones, among them a parent that shows no defect, which must read UNREADABLE; FF's new landing clauses each broken on a reading of its own, among them the hostile HEAD reading (a clean file landing in Diff drawing No changes); and moved3822, FF as the parent reads it, which must no longer pass.",
+  "readings": 31,
+  "honest": {
+    "FV": {
+      "parentIsParent": true,
+      "joined": true,
+      "landing": {
+        "files": {
+          "readme": {
+            "path": "README.md",
+            "opened": true,
+            "mode": "diff",
+            "face": "diff",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": true,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "untracked": {
+            "path": "notes.txt",
+            "opened": true,
+            "mode": "diff",
+            "face": "diff",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": true,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "a": {
+            "path": "src/a.txt",
+            "opened": true,
+            "mode": "diff",
+            "face": "No changes",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": true,
+            "state": {
+              "title": "No changes",
+              "body": "a.txt matches HEAD. Edits made in File mode will show up here."
+            },
+            "emptySeen": false
+          },
+          "guide": {
+            "path": "guide.md",
+            "opened": true,
+            "mode": "diff",
+            "face": "No changes",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": true,
+            "state": {
+              "title": "No changes",
+              "body": "guide.md matches HEAD. Edits made in File mode will show up here."
+            },
+            "emptySeen": false
+          },
+          "svg": {
+            "path": "pic.svg",
+            "opened": true,
+            "mode": "diff",
+            "face": "No changes",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": true,
+            "state": {
+              "title": "No changes",
+              "body": "pic.svg matches HEAD. Edits made in File mode will show up here."
+            },
+            "emptySeen": false
+          },
+          "bin": {
+            "path": "img.bin",
+            "opened": true,
+            "mode": "diff",
+            "face": "state: Could not open this file",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": false,
+            "state": {
+              "title": "Could not open this file",
+              "body": "img.bin is a binary file. There is no text diff to show."
+            },
+            "emptySeen": false
+          }
+        }
+      },
+      "head": {
+        "files": {
+          "readme": {
+            "path": "README.md",
+            "opened": true,
+            "mode": "diff",
+            "face": "diff",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": true,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "untracked": {
+            "path": "notes.txt",
+            "opened": true,
+            "mode": "file",
+            "face": "text",
+            "drawsOwner": true,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "a": {
+            "path": "src/a.txt",
+            "opened": true,
+            "mode": "file",
+            "face": "text",
+            "drawsOwner": true,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "guide": {
+            "path": "guide.md",
+            "opened": true,
+            "mode": "preview",
+            "face": "markdown",
+            "drawsOwner": false,
+            "mdHeading": true,
+            "picture": false,
+            "diff": false,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "svg": {
+            "path": "pic.svg",
+            "opened": true,
+            "mode": "preview",
+            "face": "picture",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": true,
+            "diff": false,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "bin": {
+            "path": "img.bin",
+            "opened": true,
+            "mode": "file",
+            "face": "state: Could not open this file",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": false,
+            "state": {
+              "title": "Could not open this file",
+              "body": "img.bin is a binary file. There is no text diff to show."
+            },
+            "emptySeen": false
+          }
+        }
+      },
+      "manifest": {
+        "read": true,
+        "why": null,
+        "tables": 9,
+        "lost": []
+      }
+    }
+  },
+  "broken": [
+    {
+      "arm": "FF",
+      "name": "src/a.txt landed in Diff (the defect he reported)",
+      "expect": "fail",
+      "mustFail": [
+        "src/a.txt and the untracked notes.txt land in File with no press, drawing the owner's bytes"
+      ],
+      "ops": [
+        {
+          "set": "landing.files.a.mode",
+          "value": "diff"
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "the untracked notes.txt landed in File but Monaco drew another file",
+      "expect": "fail",
+      "mustFail": [
+        "src/a.txt and the untracked notes.txt land in File with no press, drawing the owner's bytes"
+      ],
+      "ops": [
+        {
+          "set": "landing.files.untracked.drawsOwner",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "guide.md landed in Diff",
+      "expect": "fail",
+      "mustFail": [
+        "guide.md lands in Preview drawing its heading"
+      ],
+      "ops": [
+        {
+          "set": "landing.files.guide.mode",
+          "value": "diff"
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "guide.md landed in Preview but drew no heading",
+      "expect": "fail",
+      "mustFail": [
+        "guide.md lands in Preview drawing its heading"
+      ],
+      "ops": [
+        {
+          "set": "landing.files.guide.mdHeading",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "guide.md drew This file is empty while its read was in flight",
+      "expect": "fail",
+      "mustFail": [
+        "guide.md never draws This file is empty while its read is in flight"
+      ],
+      "ops": [
+        {
+          "set": "landing.files.guide.emptySeen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "pic.svg drew no picture",
+      "expect": "fail",
+      "mustFail": [
+        "pic.svg lands in Preview drawing the picture"
+      ],
+      "ops": [
+        {
+          "set": "landing.files.svg.picture",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "README.md, marked changed, landed in File",
+      "expect": "fail",
+      "mustFail": [
+        "README.md, marked changed in the Explorer, lands in Diff drawing a diff"
+      ],
+      "ops": [
+        {
+          "set": "landing.files.readme.mode",
+          "value": "file"
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "README.md landed in Diff and drew no diff",
+      "expect": "fail",
+      "mustFail": [
+        "README.md, marked changed in the Explorer, lands in Diff drawing a diff"
+      ],
+      "ops": [
+        {
+          "set": "landing.files.readme.diff",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "img.bin drew another sentence",
+      "expect": "fail",
+      "mustFail": [
+        "img.bin draws the binary sentence"
+      ],
+      "ops": [
+        {
+          "set": "landing.files.bin.state",
+          "value": {
+            "title": "Could not open this file",
+            "body": "img.bin could not be shown."
+          }
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "a landing drew No changes",
+      "expect": "fail",
+      "mustFail": [
+        "no landing draws No changes"
+      ],
+      "ops": [
+        {
+          "set": "landing.files.untracked.noChanges",
+          "value": true
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "big.txt landed in Diff",
+      "expect": "fail",
+      "mustFail": [
+        "big.txt lands in File with its band and its size sentence"
+      ],
+      "ops": [
+        {
+          "set": "landing.big.mode",
+          "value": "diff"
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "big.txt's band lost its size sentence",
+      "expect": "fail",
+      "mustFail": [
+        "big.txt lands in File with its band and its size sentence"
+      ],
+      "ops": [
+        {
+          "set": "landing.big.band",
+          "value": "Read only. These files are on p378-owner."
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "Diff was not offered on src/a.txt",
+      "expect": "fail",
+      "mustFail": [
+        "on src/a.txt Diff is one press away and draws No changes, and File is one press back"
+      ],
+      "ops": [
+        {
+          "set": "landing.diffPress.offered",
+          "value": [
+            "File"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "Diff drew a diff, not No changes, on the clean src/a.txt",
+      "expect": "fail",
+      "mustFail": [
+        "on src/a.txt Diff is one press away and draws No changes, and File is one press back"
+      ],
+      "ops": [
+        {
+          "set": "landing.diffPress.noChanges",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "File was not one press back",
+      "expect": "fail",
+      "mustFail": [
+        "on src/a.txt Diff is one press away and draws No changes, and File is one press back"
+      ],
+      "ops": [
+        {
+          "set": "landing.diffPress.back",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "the hostile HEAD reading: src/a.txt landed in Diff drawing No changes",
+      "expect": "fail",
+      "mustFail": [
+        "src/a.txt and the untracked notes.txt land in File with no press, drawing the owner's bytes",
+        "no landing draws No changes"
+      ],
+      "ops": [
+        {
+          "set": "landing.files.a",
+          "value": {
+            "path": "src/a.txt",
+            "opened": true,
+            "mode": "diff",
+            "face": "No changes",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": true,
+            "state": {
+              "title": "No changes",
+              "body": "a.txt matches HEAD. Edits made in File mode will show up here."
+            },
+            "emptySeen": false
+          }
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "README.md's change mark never drawn in the Explorer",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "landing.readmeMarked",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FF",
+      "name": "the landings never read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "delete": "landing"
+        }
+      ]
+    },
+    {
+      "arm": "FV",
+      "name": "HEAD drew another img.bin sentence than the parent's",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD draws img.bin's sentence byte for byte as the parent does"
+      ],
+      "ops": [
+        {
+          "set": "head.files.bin.state",
+          "value": {
+            "title": "Could not open this file",
+            "body": "img.bin cannot be shown."
+          }
+        }
+      ]
+    },
+    {
+      "arm": "FV",
+      "name": "a row of the joining Mac's manifest lost across the parent's launch",
+      "expect": "fail",
+      "mustFail": [
+        "no row of the joining Mac's manifest was lost across the parent's launch"
+      ],
+      "ops": [
+        {
+          "set": "manifest.lost",
+          "value": [
+            "projects:p-1"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "FV",
+      "name": "a manifest read that holds no table",
+      "expect": "fail",
+      "mustFail": [
+        "no row of the joining Mac's manifest was lost across the parent's launch"
+      ],
+      "ops": [
+        {
+          "set": "manifest.tables",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "arm": "FV",
+      "name": "the hostile parent reading: src/a.txt landed in File (no defect shown)",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "landing.files.a",
+          "value": {
+            "path": "src/a.txt",
+            "opened": true,
+            "mode": "file",
+            "face": "text",
+            "drawsOwner": true,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          }
+        }
+      ]
+    },
+    {
+      "arm": "FV",
+      "name": "the parent drew guide.md rather than No changes",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "landing.files.guide.noChanges",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FV",
+      "name": "the parent landed the untracked notes.txt in File (no defect shown, and no No changes asked of it)",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "landing.files.untracked.mode",
+          "value": "file"
+        }
+      ]
+    },
+    {
+      "arm": "FV",
+      "name": "the parent never drew img.bin's sentence",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "landing.files.bin.state",
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "FV",
+      "name": "the launch was not the parent",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "parentIsParent",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FV",
+      "name": "the parent never drew the share's tab",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "joined",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FV",
+      "name": "the parent never opened pic.svg",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "landing.files.svg.opened",
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "FV",
+      "name": "FF's landing at HEAD never read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "head",
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "FV",
+      "name": "the manifest unread after the parent",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": "manifest.read",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "moved3822": {
+    "FF": {
+      "truthRead": true,
+      "bandText": "Read only. These files are on p378-owner.",
+      "landing": {
+        "readmeMarked": true,
+        "files": {
+          "readme": {
+            "path": "README.md",
+            "opened": true,
+            "mode": "diff",
+            "face": "diff",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": true,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "untracked": {
+            "path": "notes.txt",
+            "opened": true,
+            "mode": "diff",
+            "face": "diff",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": true,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "a": {
+            "path": "src/a.txt",
+            "opened": true,
+            "mode": "diff",
+            "face": "No changes",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": true,
+            "state": {
+              "title": "No changes",
+              "body": "a.txt matches HEAD. Edits made in File mode will show up here."
+            },
+            "emptySeen": false
+          },
+          "guide": {
+            "path": "guide.md",
+            "opened": true,
+            "mode": "diff",
+            "face": "No changes",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": true,
+            "state": {
+              "title": "No changes",
+              "body": "guide.md matches HEAD. Edits made in File mode will show up here."
+            },
+            "emptySeen": false
+          },
+          "svg": {
+            "path": "pic.svg",
+            "opened": true,
+            "mode": "diff",
+            "face": "No changes",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": true,
+            "state": {
+              "title": "No changes",
+              "body": "pic.svg matches HEAD. Edits made in File mode will show up here."
+            },
+            "emptySeen": false
+          },
+          "bin": {
+            "path": "img.bin",
+            "opened": true,
+            "mode": "diff",
+            "face": "state: Could not open this file",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": false,
+            "state": {
+              "title": "Could not open this file",
+              "body": "img.bin is a binary file. There is no text diff to show."
+            },
+            "emptySeen": false
+          }
+        },
+        "big": {
+          "mode": "diff",
+          "face": "diff",
+          "band": "Read only. These files are on p378-owner. Showing the first 90,000 of 90,001 bytes."
+        },
+        "diffPress": {
+          "offered": [
+            "File",
+            "Diff"
+          ],
+          "pressed": true,
+          "noChanges": true,
+          "back": true
+        }
+      },
+      "files": {
+        "readme": {
+          "path": "README.md",
+          "opened": true,
+          "valueSha": "a1",
+          "wantSha": "a1",
+          "band": "Read only. These files are on p378-owner."
+        },
+        "untracked": {
+          "path": "notes.txt",
+          "opened": true,
+          "valueSha": "b1",
+          "wantSha": "b1",
+          "band": "Read only. These files are on p378-owner."
+        },
+        "a": {
+          "path": "src/a.txt",
+          "opened": true,
+          "valueSha": "c1",
+          "wantSha": "c1",
+          "band": "Read only. These files are on p378-owner."
+        }
+      },
+      "large": {
+        "opened": true,
+        "over": false,
+        "prefixOk": true,
+        "sizeSaid": true,
+        "valueLen": 90000
+      },
+      "binary": {
+        "reached": true,
+        "holdsBytes": false
+      }
+    }
+  }
+}

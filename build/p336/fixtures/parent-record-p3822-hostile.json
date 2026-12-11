@@ -1,0 +1,98 @@
+{
+  "_note": "HAND-WRITTEN hostile copy of parent-record-p3822.json: a 'parent' that shows NO defect (every file landing as HEAD lands it, no File press needed), which RP must read UNREADABLE, never a pass (build/p3822/SPEC.md §8.2). Read by --grader-self-test only.",
+  "build": "parent-3822",
+  "far": "loopback",
+  "parentIsParent": true,
+  "arms": {
+    "R": {
+      "editor": {
+        "missing": false,
+        "tabId": "tab-a",
+        "mode": "file",
+        "remote": true,
+        "readOnly": false,
+        "before": "a\n",
+        "after": "Xa\n",
+        "accepted": true,
+        "dirtyBefore": false,
+        "dirtyAfter": true
+      },
+      "save": "wrote",
+      "farHasTyped": true,
+      "headerButtonsEnabled": true,
+      "bigFile": {
+        "opened": true,
+        "mode": "file",
+        "readOnly": true,
+        "remote": true,
+        "tabId": "tab-big",
+        "chip": "That file is 150,000 bytes and Tortie saves files up to 90,000 bytes on P336 Machine, so it is shown read only.",
+        "error": null
+      },
+      "drawnSettings": [],
+      "bundleNamesBrowseWrites": false,
+      "bundleNamesLetTortie": false,
+      "explorer": {
+        "shown": true,
+        "rows": 5,
+        "why": null
+      },
+      "editorMode": {
+        "present": true,
+        "pressed": false,
+        "offered": [
+          "File",
+          "Diff"
+        ]
+      },
+      "bigMode": {
+        "present": true,
+        "pressed": true,
+        "offered": [
+          "File",
+          "Diff"
+        ]
+      },
+      "landing": {
+        "a": {
+          "mode": "file",
+          "face": "text",
+          "noChanges": false
+        },
+        "big": {
+          "mode": "file",
+          "face": "text",
+          "noChanges": false
+        }
+      },
+      "notes": {
+        "opened": true,
+        "landing": "preview",
+        "face": "markdown",
+        "drawsNotes": true,
+        "noChangesAtLanding": false,
+        "diffOffered": true,
+        "diffPressed": true,
+        "diffNoChanges": true,
+        "back": true
+      },
+      "reopen": {
+        "closed": true,
+        "marked": true,
+        "opened": true,
+        "landing": "diff",
+        "face": "diff",
+        "diff": true,
+        "noChanges": false
+      },
+      "link": {
+        "previewed": true,
+        "clicked": true,
+        "opened": true,
+        "tabId": "this Mac: the path",
+        "onMachine": false,
+        "onThisMac": true
+      }
+    }
+  }
+}

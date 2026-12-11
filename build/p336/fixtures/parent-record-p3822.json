@@ -1,0 +1,98 @@
+{
+  "_note": "HAND-WRITTEN to the shape an honest run of build/p336/probe-p336.mjs records for RP (build/p3822/SPEC.md §8.2): R's drive at Phase 382.2's parent 278bbaec, on its own profile and far repository, every Explorer open landing in Diff (a.txt and notes.md drawing No changes), a File press needed before typing. No builder launches Electron in this phase: P336_KEEP=1 keeps a real run's parent-record-p3822.json, which may replace this file. Read by --grader-self-test only.",
+  "build": "parent-3822",
+  "far": "loopback",
+  "parentIsParent": true,
+  "arms": {
+    "R": {
+      "editor": {
+        "missing": false,
+        "tabId": "tab-a",
+        "mode": "file",
+        "remote": true,
+        "readOnly": false,
+        "before": "a\n",
+        "after": "Xa\n",
+        "accepted": true,
+        "dirtyBefore": false,
+        "dirtyAfter": true
+      },
+      "save": "wrote",
+      "farHasTyped": true,
+      "headerButtonsEnabled": true,
+      "bigFile": {
+        "opened": true,
+        "mode": "file",
+        "readOnly": true,
+        "remote": true,
+        "tabId": "tab-big",
+        "chip": "That file is 150,000 bytes and Tortie saves files up to 90,000 bytes on P336 Machine, so it is shown read only.",
+        "error": null
+      },
+      "drawnSettings": [],
+      "bundleNamesBrowseWrites": false,
+      "bundleNamesLetTortie": false,
+      "explorer": {
+        "shown": true,
+        "rows": 5,
+        "why": null
+      },
+      "editorMode": {
+        "present": true,
+        "pressed": true,
+        "offered": [
+          "File",
+          "Diff"
+        ]
+      },
+      "bigMode": {
+        "present": true,
+        "pressed": true,
+        "offered": [
+          "File",
+          "Diff"
+        ]
+      },
+      "landing": {
+        "a": {
+          "mode": "diff",
+          "face": "No changes",
+          "noChanges": true
+        },
+        "big": {
+          "mode": "diff",
+          "face": "diff",
+          "noChanges": false
+        }
+      },
+      "notes": {
+        "opened": true,
+        "landing": "diff",
+        "face": "No changes",
+        "drawsNotes": false,
+        "noChangesAtLanding": true,
+        "diffOffered": true,
+        "diffPressed": false,
+        "diffNoChanges": true,
+        "back": true
+      },
+      "reopen": {
+        "closed": true,
+        "marked": true,
+        "opened": true,
+        "landing": "diff",
+        "face": "diff",
+        "diff": true,
+        "noChanges": false
+      },
+      "link": {
+        "previewed": true,
+        "clicked": true,
+        "opened": true,
+        "tabId": "this Mac: the path",
+        "onMachine": false,
+        "onThisMac": true
+      }
+    }
+  }
+}

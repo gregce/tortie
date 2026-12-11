@@ -10,6 +10,10 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 - Joining a project as an orchestrator can now use a copy of its code you already have, one Tortie has open or a folder you pick, instead of cloning another, and nothing in your copy changes but Tortie's own shared folder. Without a pick Tortie uses only the copy in your home folder named for the project, and clones a fresh one otherwise ([`60d3ec02`](https://github.com/gregce/tortie/commit/60d3ec02)), ([`fdb24921`](https://github.com/gregce/tortie/commit/fdb24921))
 
+### Fixed
+
+- A file opened from the Explorer of a project on another Mac, or of a project shared with you, now shows the file itself (a shared project's markdown rendered) instead of an empty "No changes" diff, and opens as a diff only when the Explorer marks it changed. A link in a markdown file on another Mac now opens that Mac's file, not the same path on this one
+
 ## 0.125.0 (2026-12-08)
 
 This release lets a Mac that joins a shared project browse its files and read its git history, read only, beside the sessions it already sees. Both Macs need this version, and the owner shares the project again to turn it on.

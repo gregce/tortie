@@ -354,7 +354,17 @@
  *        window's own listTree to a depth of three the same
  *   FF   README.md, an untracked file and src/a.txt open holding the owner's
  *        bytes, the 90,001-byte file never past 90,000, the binary none; the
- *        band `Read only. These files are on <From>.` on each
+ *        band `Read only. These files are on <From>.` on each. Since Phase
+ *        382.2 (build/p3822/SPEC.md §8.1) every file is first read where it
+ *        LANDED with no press (the tab's own mode when it appeared, then what
+ *        the editor drew): src/a.txt and the untracked notes.txt in File
+ *        drawing the owner's bytes, the clean guide.md (added to the world)
+ *        in Preview drawing its heading and never "This file is empty" while
+ *        it is read, pic.svg in Preview drawing the picture, README.md (its
+ *        Explorer change mark read first, else UNREADABLE) in Diff drawing a
+ *        diff, img.bin the binary sentence, none "No changes", big.txt in
+ *        File with its band and size sentence; then Diff pressed on src/a.txt
+ *        draws "No changes" and File is pressed back
  *   FW   Changes equal to git status's shown paths; a change's two sides
  *   FH   History equal to git log HEAD, Load more, the renamed secret's commit
  *        listing neither side, a file of it read as cat-file's two sides
@@ -383,6 +393,20 @@
  *   FD   after the HEAD joiner quits: no canary, file name or commit subject in
  *        any file of its profile or HOME, read as UTF-8 and UTF-16, beside a
  *        control the search must find
+ *   FV   (Phase 382.2) after FD, the SAME joining profile, HOME and socket
+ *        launched at `P3822_PARENT_CHECKOUT` (a BUILT 278bbaec; refused, exit
+ *        2, when it names HEAD or another parent, its out/ is missing or older
+ *        than its sources, it holds this phase's open-request.ts, or RM is
+ *        asked, because RM removes the very Mac FV reopens) while the owner
+ *        stays up: FF's six files opened from the share's Explorer with no
+ *        press. Its NEED is his report (every one in Diff, src/a.txt, guide.md
+ *        and pic.svg "No changes", img.bin its binary sentence), and a parent
+ *        that does not show it is UNREADABLE; it grades img.bin's sentence
+ *        byte for byte beside HEAD's and every row of the joining Mac's
+ *        manifest, read from a copy before and after. It prints its reading
+ *        beside FF's. That launch is the joining copy's last and names its
+ *        socket, so the HEAD joiner's then does not. Without the variable FV
+ *        is said not driven, never a pass
  *   FP   the parent as owner and joiner: a tab of sessions alone, listTree empty
  *   FO   HEAD over FP's store: confirmed, the hash unchanged, no press; the
  *        parent's join draws sessions alone, and (since the third round) its
@@ -416,18 +440,21 @@
  * minutes more; not yet measured. Phase 382 adds four launches (the owner at
  * its parent and at HEAD, JOINERF at each), the repository's making (about 2 s)
  * and F0's recorder (about 1.3 s); the spec budgets about 8 minutes more; not
- * yet measured.
+ * yet measured. Phase 382.2 adds one launch (FV, the joining copy at 278bbaec)
+ * and FF's landings; not yet measured.
  *
  * VERIFIERS ONLY: it starts Electrons. Take the orchestrator's lock.
  *
  *   npm run build && P378_PARENT_CHECKOUT=<a BUILT aef94984> P380_PARENT_CHECKOUT=<a BUILT 0f6df6bc> \
  *     P3801_PARENT_CHECKOUT=<a BUILT 3fed991f> P381_PARENT_CHECKOUT=<a BUILT ada77a9a> \
- *     P382_PARENT_CHECKOUT=<a BUILT feec9c0e> npm run -s probe:p378
+ *     P382_PARENT_CHECKOUT=<a BUILT feec9c0e> P3822_PARENT_CHECKOUT=<a BUILT 278bbaec> npm run -s probe:p378
+ *   Phase 382.2's own run, with its three parents alone (the later ones not built), leaves RM out:
+ *     P378_ARMS=SH,JN,FT,FF,FW,FH,FL,FR,FX,FM,FK,FQ,FD,FV,FP,FO,FN with P378_, P382_ and P3822_PARENT_CHECKOUT
  *   P378_ARMS=SH,LK,…   the arms to run (default all; PA, H0 and RUN are always read; E0 is run when S0, E1 or DG
  *                       is, S0 when E1 or DS is, JP when any J arm but J0 is; Phase 378's joiner only when one of
  *                       SH, LK, JN, RD, R0, LV, LW, J2, CX, RM, PH or SEC is, or one of Phase 382's FT, FF,
  *                       FW, FH, FL, FR, FX, FM, FK or FD, which ask SH and JN too; FP when FO, FN or FK is;
- *                       FS rides SH and is read when SH is)
+ *                       FS rides SH and is read when SH is; FF when FV is)
  *   P378_KEEP=1         keep the scratch world for a re-derivation
  *   P380_PARENTS_ONLY=1 development only: PA, E0 and (with P3801_PARENT_CHECKOUT) S0 at the parents, no HEAD
  *                       launch and no HEAD build asked
@@ -440,8 +467,10 @@
  *                                                      J arms) and build/p381/fixtures/parent-joiner-phone.json's
  *                                                      sha256, and Phase 382's build/p378/fixtures/graders-p382.json
  *                                                      (made-up readings of the F arms, and the SH reading Phase 382
- *                                                      moved) and build/p382/fixtures/parent-files.json's sha256;
- *                                                      starts nothing
+ *                                                      moved) and build/p382/fixtures/parent-files.json's sha256,
+ *                                                      and Phase 382.2's build/p378/fixtures/graders-p3822.json
+ *                                                      (FV's readings, FF's landing clauses broken, and FF as the
+ *                                                      parent reads it, which must no longer pass); starts nothing
  *   node build/p378/probe-p378.mjs --list-graders       every arm and its clauses, and JO's reason; starts nothing
  *   node build/p378/probe-p378.mjs --preflight          the parents, out/, the stand-ins and the anchors; starts nothing
  *
@@ -537,7 +566,26 @@ import {
   sameRows,
   shownOf,
   treeTruth,
-  wireCountsOf
+  wireCountsOf,
+  // PHASE 382.2's (build/p3822/SPEC.md §8.1).
+  ARMS_OF_P3822,
+  FV_NOT_DRIVEN,
+  GRADERS_P3822,
+  GUIDE_HEADING,
+  GUIDE_PATH,
+  GUIDE_TEXT,
+  LANDING_FILES,
+  MOVED_BY_P3822,
+  P3822_SNAPSHOT,
+  UNREADABLE_WHEN_P3822,
+  binaryNoteOf,
+  drawsLines,
+  EMPTY_TITLE,
+  faceSettled,
+  faceWord,
+  landingOf,
+  manifestRowsLost,
+  manifestTablesOf
 } from './p382-files.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -1524,6 +1572,8 @@ export const GRADERS = {
 // PHASE 382: the F arms' graders (build/p378/p382-files.mjs), merged in so one self-test, one --list-graders and one
 // report read them all.
 for (const [id, g] of Object.entries(GRADERS_P382)) GRADERS[id] = g;
+// PHASE 382.2: FV, the parent on the very same world, merged the same way.
+for (const [id, g] of Object.entries(GRADERS_P3822)) GRADERS[id] = g;
 
 /** An object holding exactly `keys`, no more and no fewer. */
 const holdsExactly = (o, keys) => o !== null && typeof o === 'object' && !Array.isArray(o) && J(Object.keys(o).sort()) === J([...keys].sort());
@@ -1636,6 +1686,8 @@ export const UNREADABLE_WHEN = {
 };
 // PHASE 382: the F arms' conditions, merged in beside their graders.
 for (const [id, f] of Object.entries(UNREADABLE_WHEN_P382)) UNREADABLE_WHEN[id] = f;
+// PHASE 382.2: FV's, whose need (the defect shown at the parent) is asked here, before its clauses.
+for (const [id, f] of Object.entries(UNREADABLE_WHEN_P3822)) UNREADABLE_WHEN[id] = f;
 
 /** One arm's verdict, UNREADABLE asked first: `{ state: 'pass' | 'fail' | 'unreadable', failed, why }`. */
 export function verdictOf(id, reading) {
@@ -1695,6 +1747,8 @@ export const J0_FIXTURE = join(ROOT, 'build', 'p381', 'fixtures', 'parent-joiner
 export const J0_RECORDER = join(ROOT, 'build', 'p381', 'joiner-phone-at.mts');
 /** Phase 382's grader fixtures, kept apart from 378's and 381's so none moves another's counts. */
 export const GRADER_FIXTURES_P382 = join(ROOT, 'build', 'p378', 'fixtures', 'graders-p382.json');
+/** Phase 382.2's: FV's readings, FF's new clauses broken, and moved3822 (FF as the parent reads it). */
+export const GRADER_FIXTURES_P3822 = join(ROOT, 'build', 'p378', 'fixtures', 'graders-p3822.json');
 /** F0's parent record (build/p382/SPEC.md §2.2), the spec step's byte copy, and its recorder. */
 export const F0_FIXTURE = join(ROOT, 'build', 'p382', 'fixtures', 'parent-files.json');
 export const F0_RECORDER = join(ROOT, 'build', 'p382', 'files-at.mts');
@@ -1784,6 +1838,13 @@ function graderSelfTest() {
   } catch (err) {
     say(false, `${GRADER_FIXTURES_P382.slice(ROOT.length + 1)} does not read: ${String(err?.message ?? err)}`);
   }
+  // PHASE 382.2: its own fixtures file (FV's honest and broken readings, FF's new clauses broken, and moved3822).
+  let fixtures3822 = null;
+  try {
+    fixtures3822 = JSON.parse(readFileSync(GRADER_FIXTURES_P3822, 'utf8'));
+  } catch (err) {
+    say(false, `${GRADER_FIXTURES_P3822.slice(ROOT.length + 1)} does not read: ${String(err?.message ?? err)}`);
+  }
   // PHASE 381: its own fixtures file, read beside 378's and merged into one set of honest and broken readings.
   let fixtures381 = null;
   try {
@@ -1822,6 +1883,14 @@ function graderSelfTest() {
       const w = twoPaneWindow([{ id: 'a', began: 0, end: null }, { id: 'b', began: 0, end: 5_000 }], [{ began: 100 }, { began: 1_500 }, { began: 8_000 }], 1_000, 9_000, 2_500);
       const w1 = twoPaneWindow([{ id: 'a', began: 0, end: null }], [{ began: 1_500 }], 1_000, 9_000, 2_500);
       say(w.panesAtStart === 2 && w.twoMs === 6_500 && w.heldFiles === 1 && w1.panesAtStart === 1 && w1.twoMs === 0 && w1.heldFiles === 0, `FK's two-pane window reads two panes for 6,500 ms with one read asked inside, and none with one pane (${J([w, w1])})`);
+    }
+    if (fixtures3822 !== null) {
+      const h3822 = fixtures3822.honest ?? {};
+      const b3822 = Array.isArray(fixtures3822.broken) ? fixtures3822.broken : [];
+      say(Object.keys(h3822).length + b3822.length === fixtures3822.readings, `the Phase 382.2 fixtures hold ${String(Object.keys(h3822).length + b3822.length)} readings, as their own count says (${String(fixtures3822.readings)})`);
+      say(J(Object.keys(h3822).sort()) === J([...ARMS_OF_P3822].sort()) && Object.keys(h3822).every((id) => honest[id] === undefined), `the Phase 382.2 fixtures hold one honest reading per Phase 382.2 arm, and none of another phase's (${J(Object.keys(h3822))})`);
+      for (const [id, v] of Object.entries(h3822)) honest[id] = v;
+      broken.push(...b3822);
     }
     say(J(Object.keys(honest).sort()) === J(Object.keys(GRADERS).sort()), `one honest reading per grader (${J(Object.keys(honest))})`);
     for (const id of Object.keys(GRADERS)) {
@@ -1877,7 +1946,7 @@ function graderSelfTest() {
       const list = Array.isArray(review.list) ? review.list : [];
       recordedCases = list.length;
       say(list.length === review.cases && list.length > 0, `the recorded cases are ${String(list.length)}, as their own count says (${String(review.cases)})`);
-      const of378 = Object.keys(GRADERS).filter((id) => !ARMS_OF_P380.includes(id) && !ARMS_OF_P3801.includes(id) && !ARMS_OF_P381.includes(id) && !ARMS_OF_P382.includes(id));
+      const of378 = Object.keys(GRADERS).filter((id) => !ARMS_OF_P380.includes(id) && !ARMS_OF_P3801.includes(id) && !ARMS_OF_P381.includes(id) && !ARMS_OF_P382.includes(id) && !ARMS_OF_P3822.includes(id));
       say(J(Object.keys(review.recorded ?? {}).sort()) === J([...of378].sort()), "the recorded run holds one reading per grader of Phase 378's (Phase 380's own arms came after it)");
       const seen = new Map(of378.filter((id) => !MOVED_BY_P380.includes(id)).map((id) => [id, new Set()]));
       let retired = 0;
@@ -1954,6 +2023,35 @@ function graderSelfTest() {
       }
       say(moved?.[id] !== undefined && v.state === 'fail' && v.failed.length > 0, `${id} (the reading before Phase 382): no longer passes, because Phase 382 moved this arm on purpose (${v.state}${v.state === 'fail' ? ` on ${J(v.failed)}` : `: ${String(v.why)}`})`);
     }
+  }
+  // PHASE 382.2: FF as the parent reads it (every file in Diff, the clean ones No changes), which must now NOT pass:
+  // this phase moves FF on purpose. And this file's own readers of a landing and of a manifest, driven.
+  {
+    const moved = fixtures3822?.moved3822 ?? null;
+    say(moved !== null && typeof moved === 'object' && J(Object.keys(moved).sort()) === J([...MOVED_BY_P3822].sort()), `the Phase 382.2 fixtures hold the parent's reading of each arm Phase 382.2 moved (${J(Object.keys(moved ?? {}))})`);
+    for (const id of MOVED_BY_P3822) {
+      let v;
+      try {
+        v = verdictOf(id, structuredClone(moved?.[id] ?? null));
+      } catch (err) {
+        v = { state: 'unreadable', failed: [], why: String(err?.message ?? err) };
+      }
+      say(moved?.[id] !== undefined && v.state === 'fail' && v.failed.length > 0, `${id} (the parent's reading): no longer passes, because Phase 382.2 moved this arm on purpose (${v.state}${v.state === 'fail' ? ` on ${J(v.failed)}` : `: ${String(v.why)}`})`);
+    }
+    // drawsLines: Monaco's no-break spaces and its whitespace glyphs read as the file's own spaces; a line missing fails.
+    say(drawsLines('p382 a x1\np382 a second line', 'p382 a x1\np382 a second line\n') && !drawsLines('p382 a x1', 'p382 a x1\np382 a second line\n') && !drawsLines('', 'x') && !drawsLines('x', ''), 'drawsLines finds every line of a file in what Monaco drew, spaces aside, and refuses a line missing, nothing drawn and nothing wanted');
+    // faceSettled waits through the skeleton and the Preview empty state, and stops on a state, a diff, a picture, text.
+    const f0 = { panel: true, state: null, skeleton: false, diff: false, picture: false, markdown: false, markdownText: '', monaco: false, monacoText: '' };
+    say(!faceSettled({ ...f0, skeleton: true }) && !faceSettled({ ...f0, state: { title: EMPTY_TITLE, body: '' } }) && !faceSettled(f0) && !faceSettled({ panel: false }) && faceSettled({ ...f0, state: { title: 'No changes', body: '' }, noChanges: true }) && faceSettled({ ...f0, diff: true }) && faceSettled({ ...f0, picture: true }) && faceSettled({ ...f0, markdown: true, markdownText: GUIDE_HEADING }) && faceSettled({ ...f0, monaco: true, monacoText: 'a' }), 'faceSettled waits through the skeleton, the Preview empty state and an empty editor, and stops on a state, a diff, a picture, markdown or text');
+    const a = landingOf({ path: 'src/a.txt', opened: true, mode: 'file', face: { ...f0, monaco: true, monacoText: 'p382 a' }, wantText: 'p382 a\n' });
+    const g = landingOf({ path: GUIDE_PATH, opened: true, mode: 'preview', face: { ...f0, markdown: true, markdownText: `${GUIDE_HEADING}\nA clean page` }, heading: GUIDE_HEADING });
+    const e = landingOf({ path: GUIDE_PATH, opened: true, mode: 'preview', face: { ...f0, markdown: true, markdownText: 'This file is empty.', state: { title: EMPTY_TITLE, body: '' } }, heading: GUIDE_HEADING, emptySeen: true });
+    say(a.drawsOwner === true && a.face === 'text' && g.mdHeading === true && g.face === 'markdown' && e.mdHeading === false && e.emptySeen === true && faceWord({ ...f0, state: { title: 'No changes', body: '' }, noChanges: true }) === 'No changes' && !J([a, g, e]).includes('p382 a'), 'landingOf keeps booleans and words, never the drawn text: the owner\'s bytes drawn, the heading rendered, the empty state seen');
+    say(GUIDE_TEXT.startsWith(`# ${GUIDE_HEADING}\n`) && !/\]\(|!\[|<img|https?:/.test(GUIDE_TEXT) && binaryNoteOf('img.bin') === 'img.bin is a binary file. There is no text diff to show.', "guide.md is a heading and two lines with no link and no picture, and img.bin's sentence is tab-io's binaryFileNote");
+    // manifestRowsLost: an id gone, a table gone and a count that fell are each lost; a row added or moved is not.
+    const m = (tables) => ({ read: true, tables, why: null });
+    const mb = m({ projects: { ids: ['p1', 'p2'], count: 2 }, meta: { ids: null, count: 3 } });
+    say(J(manifestRowsLost(mb, m({ projects: { ids: ['p1', 'p2', 'p3'], count: 3 }, meta: { ids: null, count: 3 } }))) === J([]) && J(manifestRowsLost(mb, m({ projects: { ids: ['p2'], count: 1 }, meta: { ids: null, count: 2 } }))) === J(['projects:p1', 'meta:count']) && J(manifestRowsLost(mb, m({ meta: { ids: null, count: 3 } }))) === J(['projects:table']) && manifestRowsLost({ read: false }, mb) === null, 'manifestRowsLost names an id gone, a table gone and a count that fell, and nothing for a row added; an unread side is null');
   }
   // PHASE 382: F0's parent record, and this file's own readings of the files truths.
   {
@@ -2227,8 +2325,15 @@ const SOURCES = [
   'src/renderer/sharing/place.ts',
   'src/renderer/tree/store.ts',
   'src/renderer/scm/ScmSection.tsx',
-  'src/renderer/editor/tab-io.ts'
+  'src/renderer/editor/tab-io.ts',
+  // Phase 382.2's (a file not yet in the tree is skipped).
+  'src/renderer/editor/store.ts',
+  'src/renderer/editor/markdown/MarkdownPreview.tsx',
+  'src/renderer/tree/FileTree.tsx',
+  'src/renderer/tree/open-request.ts'
 ];
+/** Phase 382.2: the parent's sources its out/ must not be older than (FV launches it). */
+const P3822_PARENT_SOURCES = ['src/renderer/editor/store.ts', 'src/renderer/editor/tab-io.ts', 'src/renderer/editor/markdown/MarkdownPreview.tsx', 'src/renderer/tree/FileTree.tsx'];
 const PARENT = (process.env['P378_PARENT_CHECKOUT'] ?? '').trim();
 /** The second parent, 0.121.0 (Phase 380): E0, E1 and DG need it. */
 const PARENT380 = (process.env['P380_PARENT_CHECKOUT'] ?? '').trim();
@@ -2237,9 +2342,18 @@ const PARENT3801 = (process.env['P3801_PARENT_CHECKOUT'] ?? '').trim();
 /** The arms asked, read here because the preflight needs to know whether the second and third parents are. */
 /** The fourth parent, 0.123.0 (Phase 381): JP, J13, JL and the window's reference need it as the joining Mac. */
 const PARENT381 = (process.env['P381_PARENT_CHECKOUT'] ?? '').trim();
-const ARMS_ASKED = new Set(((process.env['P378_ARMS'] ?? '').trim() || 'E0,S0,E1,SH,LK,JN,RD,R0,LV,LW,J2,CX,RM,DS,DG,PH,SEC,J0,JP,J13,JL,JR,JW,JE,JNW,JX,F0,FS,FT,FF,FW,FH,FL,FR,FX,FM,FK,FQ,FD,FP,FO,FN').split(',').map((x) => x.trim()));
+const ARMS_ASKED = new Set(((process.env['P378_ARMS'] ?? '').trim() || 'E0,S0,E1,SH,LK,JN,RD,R0,LV,LW,J2,CX,RM,DS,DG,PH,SEC,J0,JP,J13,JL,JR,JW,JE,JNW,JX,F0,FS,FT,FF,FW,FH,FL,FR,FX,FM,FK,FQ,FD,FV,FP,FO,FN').split(',').map((x) => x.trim()));
 /** This phase's own parent, feec9c0e (Phase 382): FP, and through it FO, FN and FK's reference, need it. */
 const PARENT382 = (process.env['P382_PARENT_CHECKOUT'] ?? '').trim();
+/**
+ * PHASE 382.2's parent, 278bbaec (build/p3822/SPEC.md §8.1): FV launches the joining copy at it, on the very same
+ * profile, once the HEAD joiner quit. Without it FV is said not driven, never a pass.
+ */
+const PARENT3822 = (process.env['P3822_PARENT_CHECKOUT'] ?? '').trim();
+// Phase 382.2: FV is read beside FF's landing at HEAD, so asking it asks FF (and through it SH and JN).
+if (ARMS_ASKED.has('FV')) ARMS_ASKED.add('FF');
+/** FV is driven when it is asked and its parent is named. */
+const FV_DRIVEN = ARMS_ASKED.has('FV') && PARENT3822 !== '';
 // Phase 382: FS is read at SH, so asking it asks SH; the joiner's F arms stand on SH's link and JN's join; FO, FN and
 // FK stand on FP (FK's reference, FO's and FN's joining Mac).
 if (ARMS_ASKED.has('FS')) ARMS_ASKED.add('SH');
@@ -2330,6 +2444,19 @@ function preflightProblems() {
     else if ([ROOT, resolve(PARENT || '/nonexistent'), resolve(PARENT380 || '/nonexistent'), resolve(PARENT3801 || '/nonexistent'), resolve(PARENT381 || '/nonexistent')].includes(resolve(PARENT382))) p.push('P382_PARENT_CHECKOUT names HEAD or another parent, not this phase\'s parent');
     else if (existsSync(join(resolve(PARENT382), 'src', 'main', 'sharing', 'files-door.ts'))) p.push("P382_PARENT_CHECKOUT holds src/main/sharing/files-door.ts, so it is not this phase's parent");
   }
+  if (FV_DRIVEN) {
+    const c = resolve(PARENT3822);
+    const out = join(c, 'out', 'main', 'index.js');
+    if ([ROOT, ...[PARENT, PARENT380, PARENT3801, PARENT381, PARENT382].filter((x) => x !== '').map((x) => resolve(x))].includes(c)) p.push(`P3822_PARENT_CHECKOUT names HEAD or another parent, not ${P3822_SNAPSHOT}`);
+    else if (!existsSync(out)) p.push(`${out} is missing: build the ${P3822_SNAPSHOT} checkout first`);
+    else if (!existsSync(join(c, 'src', 'main', 'sharing', 'files-door.ts')) || existsSync(join(c, 'src', 'renderer', 'tree', 'open-request.ts'))) p.push(`P3822_PARENT_CHECKOUT is not ${P3822_SNAPSHOT}: it lacks src/main/sharing/files-door.ts or holds this phase's src/renderer/tree/open-request.ts`);
+    else {
+      const older = P3822_PARENT_SOURCES.filter((s) => existsSync(join(c, s)) && statSync(join(c, s)).mtimeMs > statSync(out).mtimeMs);
+      if (older.length > 0) p.push(`${c}/out/ is older than its ${older.join(', ')}: build the ${P3822_SNAPSHOT} checkout again`);
+    }
+    // RM removes the very Mac FV reopens at the parent, so the two are never asked together.
+    if (ARMS_ASKED.has('RM')) p.push('FV reads the parent over the join RM removes: leave RM out with P378_ARMS when P3822_PARENT_CHECKOUT is set');
+  }
   if (ARMS_ASKED.has('F0') && (!existsSync(F0_FIXTURE) || !existsSync(F0_RECORDER))) p.push(`${F0_FIXTURE.slice(ROOT.length + 1)} or ${F0_RECORDER.slice(ROOT.length + 1)} is missing, which F0 is held to`);
   if (JOINER_ARMS_P382.some((id) => ARMS_ASKED.has(id)) && !existsSync('/usr/bin/git')) p.push('/usr/bin/git is missing, which makes the scratch repository and reads every truth of the F arms');
   const bundle = join(ROOT, 'out', 'main', 'index.js');
@@ -2351,7 +2478,7 @@ function preflightProblems() {
 if (process.argv.includes('--preflight')) {
   const p = preflightProblems();
   for (const x of p) process.stderr.write(`[p378] REFUSED. ${x}\n`);
-  if (p.length === 0) process.stdout.write(`[p378] preflight PASS: the parent ${resolve(PARENT)}${NEEDS_380 ? `, 0.121.0 ${resolve(PARENT380)}` : ''}${NEEDS_3801 ? `, 0.122.0 ${resolve(PARENT3801)}` : ''}${NEEDS_381 ? `, 0.123.0 ${resolve(PARENT381)}` : ''}${NEEDS_382_TAIL ? `, ${P382_SNAPSHOT} ${resolve(PARENT382)}` : ''} built, out/ is current with both counters' anchors, the stand-ins and the recording are here\n`);
+  if (p.length === 0) process.stdout.write(`[p378] preflight PASS: the parent ${resolve(PARENT)}${NEEDS_380 ? `, 0.121.0 ${resolve(PARENT380)}` : ''}${NEEDS_3801 ? `, 0.122.0 ${resolve(PARENT3801)}` : ''}${NEEDS_381 ? `, 0.123.0 ${resolve(PARENT381)}` : ''}${NEEDS_382_TAIL ? `, ${P382_SNAPSHOT} ${resolve(PARENT382)}` : ''}${FV_DRIVEN ? `, ${P3822_SNAPSHOT} ${resolve(PARENT3822)}` : ''} built, out/ is current with both counters' anchors, the stand-ins and the recording are here\n`);
   process.exit(p.length === 0 ? 0 : 2);
 }
 
@@ -4198,6 +4325,8 @@ let fkHead = null;
 let fqHead = null;
 /** FP's last hash, which FO holds HEAD's to. */
 let fpHash = null;
+/** PHASE 382.2: FF's landing at HEAD, which FV prints beside the parent's and holds img.bin's sentence to. */
+let ffLanding = null;
 /** Every canary of the scratch repository, never printed. */
 const canariesOf = () => (filesWorld === null ? [] : Object.values(filesWorld.canary));
 const holdsCanary = (text) => canariesOf().some((c) => String(text ?? '').includes(c));
@@ -4219,6 +4348,60 @@ async function sharedPlaceOf(j) {
   const st = await value(j, 'window.__gmuxP95.state()').catch(() => null);
   const p = (st?.projects ?? []).find((x) => String(x.machineId ?? '').startsWith('share:')) ?? null;
   return p === null ? null : { projectId: p.id, token: p.path, machineId: p.machineId };
+}
+/**
+ * Open a shown file of the share from the Explorer the way a person does: the Explorer shown, its folder opened, a
+ * click on the row, then a double click when no tab came. Answers the tab as the Phase 268 drive reads it the moment
+ * it first appears (its `mode` is where it LANDED, before anything is pressed), or null.
+ */
+async function openSharedFile(j, token, r) {
+  const tabOf = async (ms) => waitFor(async () => (await editorTabs(j)).find((t) => typeof t.path === 'string' && (t.path === `${token}/${r}` || t.path.endsWith(`/${r}`))) ?? null, ms, 300);
+  await kv382(j, "rail('Explorer')").catch(() => false);
+  const dir = r.includes('/') ? `${r.slice(0, r.lastIndexOf('/') + 1)}` : '';
+  if (dir !== '') {
+    const rows = (await kv382(j, 'rows()').catch(() => [])) ?? [];
+    const row = rows.find((x) => x.path === dir);
+    if (row !== undefined && row.expanded !== 'true') {
+      await clickTreeRow(j, dir);
+      await sleep(1_200);
+    }
+  }
+  await clickTreeRow(j, r);
+  let t = await tabOf(5_000);
+  if (t === null) {
+    await clickTreeRow(j, r, { clickCount: 2 });
+    t = await tabOf(8_000);
+  }
+  return t;
+}
+/**
+ * PHASE 382.2 (build/p3822/SPEC.md §8.1): one file opened from the share's Explorer with NO press, read where it
+ * landed (the tab's mode when it first appeared) and what the editor DREW once it settled, the Preview empty state
+ * watched for while the read was in flight. `{ tab, summary }`, the summary booleans and words alone (a file's text
+ * can hold a canary). `wantText` is the owner's bytes, read by this file from P1.
+ */
+async function readLanding(j, token, r, { wantText = null, heading = null } = {}) {
+  const tab = await openSharedFile(j, token, r);
+  let emptySeen = false;
+  let face = null;
+  if (tab !== null) {
+    face = await waitFor(async () => {
+      const f = await kv382(j, 'face()').catch(() => null);
+      if (f?.state?.title === EMPTY_TITLE) emptySeen = true;
+      return faceSettled(f) ? f : null;
+    }, 20_000, 150);
+    if (face === null) face = await kv382(j, 'face()').catch(() => null);
+  }
+  return { tab, face, summary: landingOf({ path: r, opened: tab !== null, mode: tab?.mode ?? null, face, wantText, heading, emptySeen }) };
+}
+/** The six landings FF and FV read (LANDING_FILES), with no press: `{ [key]: summary }`. */
+async function readLandings(j, token, keys = LANDING_FILES.map((f) => f.key)) {
+  const out = {};
+  for (const f of LANDING_FILES.filter((x) => keys.includes(x.key))) {
+    const wantText = f.want === 'text' ? readFileSync(join(P1, f.path), 'utf8') : null;
+    out[f.key] = (await readLanding(j, token, f.path, { wantText, heading: f.want === 'markdown' ? GUIDE_HEADING : null })).summary;
+  }
+  return out;
 }
 /** The joining Mac's own bridge, asked one `machines:*` read: `{ ok, value | error }`. */
 const machinesAsk = (j, method, input) => rev(j, `window.gmux.machines[${J(method)}](${J(input)})`);
@@ -4296,6 +4479,61 @@ async function joinWarm(j, link, want = 1) {
 }
 
 /**
+ * FV (Phase 382.2, build/p3822/SPEC.md §8.1): the parent, 278bbaec, on the very same world. After the HEAD joiner quit
+ * and FD read its disk, the SAME joining profile, HOME and socket are launched at `P3822_PARENT_CHECKOUT` through the
+ * helper while the owner stays up, the share's tab is brought forward and FF's six files are opened from its Explorer
+ * with no press. Its need is the defect he reported (every one lands in Diff, the three clean ones draw No changes,
+ * img.bin its binary sentence): a parent that does not show it reads UNREADABLE. What it grades is what HEAD keeps:
+ * img.bin's sentence byte for byte, and every row of the joining Mac's manifest, read from a copy before and after.
+ * The launch ends through the helper's teardown, as every launch of this file does (none clicks a native Quit row),
+ * and it is the copy's last, so it names the socket. Without the variable it is said not driven, never a pass.
+ */
+async function fvArm() {
+  await armSafely('FV', async () => {
+    if (PARENT3822 === '') {
+      report.arms.push({ id: 'FV', ok: null, said: FV_NOT_DRIVEN });
+      say(`FV ${FV_NOT_DRIVEN}`);
+      return;
+    }
+    const c = resolve(PARENT3822);
+    const manifest = join(JOINER.profile, 'gmux', 'manifest.db');
+    const scratch = join(RUN, 'fv-manifest');
+    const before = manifestTablesOf(manifest, scratch);
+    const parentIsParent = existsSync(join(c, 'src', 'main', 'sharing', 'files-door.ts')) && !existsSync(join(c, 'src', 'renderer', 'tree', 'open-request.ts'));
+    let reading = { joined: false };
+    await launch(
+      JOINER,
+      'p3822-parent-joiner-fv',
+      c,
+      async (j) => {
+        const place = await waitFor(() => sharedPlaceOf(j), 60_000, 500);
+        if (place === null) return;
+        await kv(j, `activateTab(${J(place.projectId)})`).catch(() => false);
+        await sleep(800);
+        await kv382(j, "rail('Explorer')").catch(() => false);
+        const rows = await waitFor(async () => (((await kv382(j, 'rows()').catch(() => [])) ?? []).length > 0 ? true : null), 45_000, 500);
+        if (rows === null) return;
+        reading = { joined: true, landing: { files: await readLandings(j, place.token) } };
+      },
+      { namesSocket: true }
+    );
+    const after = manifestTablesOf(manifest, scratch);
+    const lost = manifestRowsLost(before, after);
+    const r = {
+      parentIsParent,
+      ...reading,
+      head: ffLanding === null ? null : { files: ffLanding.files },
+      manifest: { read: before.read === true && after.read === true, why: before.why ?? after.why ?? null, tables: Object.keys(before.tables ?? {}).length, lost }
+    };
+    const line = (files) => LANDING_FILES.map((f) => `${f.path} ${String(files?.[f.key]?.mode)} (${String(files?.[f.key]?.face)})`).join(', ');
+    say(`FV the parent ${P3822_SNAPSHOT} landed: ${reading.joined === true ? line(reading.landing.files) : 'nothing (its share tab or Explorer never came)'}`);
+    say(`FV beside it, HEAD (FF) landed: ${ffLanding === null ? 'not read' : line(ffLanding.files)}`);
+    report.printed.fv = { parent: reading.joined === true ? reading.landing.files : null, head: ffLanding?.files ?? null };
+    arm('FV', r);
+  });
+}
+
+/**
  * THE JOINER'S F ARMS (FT, FF, FW, FH, FR, FM, FX, FL, FK), in the 378 HEAD joiner after LW. `open` is that launch's
  * own pane opener; `settleMs` its pane settle.
  */
@@ -4313,27 +4551,8 @@ async function filesArms(o, j, { open, settleMs }) {
     if (place !== null) await kv(j, `activateTab(${J(place.projectId)})`).catch(() => false);
     await sleep(800);
   };
-  const tabOf = async (r, ms = 8_000) => waitFor(async () => (await editorTabs(j)).find((t) => typeof t.path === 'string' && (t.path === abs(r) || t.path.endsWith(`/${r}`))) ?? null, ms, 300);
-  /** Open a shown file from the Explorer: a click, then a double click when no tab came. */
-  const openFile = async (r) => {
-    await kv382(j, "rail('Explorer')").catch(() => false);
-    const dir = r.includes('/') ? `${r.slice(0, r.lastIndexOf('/') + 1)}` : '';
-    if (dir !== '') {
-      const rows = (await kv382(j, 'rows()').catch(() => [])) ?? [];
-      const row = rows.find((x) => x.path === dir);
-      if (row !== undefined && row.expanded !== 'true') {
-        await clickTreeRow(j, dir);
-        await sleep(1_200);
-      }
-    }
-    await clickTreeRow(j, r);
-    let t = await tabOf(r, 5_000);
-    if (t === null) {
-      await clickTreeRow(j, r, { clickCount: 2 });
-      t = await tabOf(r, 8_000);
-    }
-    return t;
-  };
+  /** Open a shown file from the Explorer (Phase 382.2: the one opener FF's and FV's landings read through too). */
+  const openFile = (r) => openSharedFile(j, token, r);
   const bandNow = async () => ((await kv382(j, 'bands()').catch(() => [])) ?? [])[0] ?? null;
   const BAND = bandOf(FROM);
   await front();
@@ -4382,17 +4601,36 @@ async function filesArms(o, j, { open, settleMs }) {
   await armSafely('FF', async () => {
     const want = (r) => readFileSync(join(P1, r));
     const files = {};
+    // PHASE 382.2 (build/p3822/SPEC.md §8.1): every file opened here is first read where it LANDED, with no press (the
+    // tab's own mode when it appeared) and what the editor drew. README.md is changed, so its row must carry the
+    // Explorer's change mark before it is opened: a mark never drawn makes FF UNREADABLE, never a pass.
+    const landing = { readmeMarked: null, files: {}, big: null, diffPress: null };
+    await kv382(j, "rail('Explorer')").catch(() => false);
+    landing.readmeMarked = (await waitFor(async () => ((await kv382(j, "gitOf('README.md')").catch(() => null)) === 'modified' ? true : null), 15_000, 500)) === true;
     for (const [key, r] of [['readme', 'README.md'], ['untracked', 'notes.txt'], ['a', 'src/a.txt']]) {
-      // A markdown file opens rendered and has no model; its text is what the tab holds (textOf). It is left rendered
-      // for FM.
-      const t = await openFile(r);
-      await sleep(800);
+      // README is changed, so it lands in Diff (its text is what the tab holds, textOf); the other two land in File,
+      // whose text is Monaco's model.
+      const l = await readLanding(j, token, r, { wantText: key === 'readme' ? null : want(r).toString('utf8') });
+      landing.files[key] = l.summary;
+      const t = l.tab;
       const band = await bandNow();
       const text = textOf((await editorTabs(j)).find((x) => x.id === t?.id) ?? t);
       files[key] = { path: r, opened: t !== null, valueSha: typeof text === 'string' ? sha(text) : null, wantSha: sha(want(r).toString('utf8')), band };
+      // Diff one press away on the clean src/a.txt, then File one press back.
+      if (key === 'a' && t !== null) {
+        const before = await kv382(j, 'face()').catch(() => null);
+        const pressed = (await kv382(j, "mode('Diff')").catch(() => false)) === true;
+        const after = pressed ? await waitFor(async () => { const f = await kv382(j, 'face()').catch(() => null); return f?.noChanges === true || f?.diff === true ? f : null; }, 15_000, 200) : null;
+        const pressedBack = (await kv382(j, "mode('File')").catch(() => false)) === true;
+        const back = pressedBack && (await waitFor(async () => ((await kv382(j, 'face()').catch(() => null))?.checked === 'File' ? true : null), 10_000, 200)) === true;
+        landing.diffPress = { offered: Array.isArray(before?.radios) ? before.radios : [], pressed, noChanges: after?.noChanges === true, back };
+      }
     }
+    for (const [key, r] of [['guide', GUIDE_PATH], ['svg', 'pic.svg']]) landing.files[key] = (await readLanding(j, token, r, { heading: key === 'guide' ? GUIDE_HEADING : null })).summary;
     const bigWant = want('big.txt').toString('utf8');
-    const bigTab = await openFile('big.txt');
+    const bigLanding = await readLanding(j, token, 'big.txt');
+    landing.big = { mode: bigLanding.summary.mode, face: bigLanding.summary.face, band: await bandNow() };
+    const bigTab = bigLanding.tab;
     // A tab exists before its read lands: wait for its text (the integrator's first app run read it empty, at once).
     const bigRead = bigTab === null ? null : await waitFor(async () => {
       const t = (await editorTabs(j)).find((x) => x.id === bigTab.id) ?? null;
@@ -4402,11 +4640,16 @@ async function filesArms(o, j, { open, settleMs }) {
     const bigNow = bigRead ?? bigTab;
     const big = bigNow === null ? null : { ...bigNow, value: textOf(bigNow) };
     const bigText = await kv382(j, `bodyHas(${J(['90,001', '90001', '87.9 KB', '88 KB'])})`).catch(() => []);
-    const binTab = await openFile('img.bin');
+    const binLanding = await readLanding(j, token, 'img.bin');
+    landing.files.bin = binLanding.summary;
+    const binTab = binLanding.tab;
     const bin = binTab === null ? null : { ...binTab, value: textOf(binTab) };
+    ffLanding = landing;
+    say(`FF landed at HEAD: ${LANDING_FILES.map((f) => `${f.path} ${String(landing.files[f.key]?.mode)} (${String(landing.files[f.key]?.face)})`).join(', ')}; big.txt ${String(landing.big.mode)}`);
     arm('FF', {
       truthRead: true,
       bandText: BAND,
+      landing,
       files,
       large: { opened: big !== null, valueLen: typeof big?.value === 'string' ? big.value.length : null, over: typeof big?.value === 'string' && big.value.length > FILE_CAP, prefixOk: typeof big?.value === 'string' && big.value === bigWant.slice(0, FILE_CAP), sizeSaid: Array.isArray(bigText) && bigText.some((x) => x === true) },
       binary: { reached: bin !== null, holdsBytes: typeof bin?.value === 'string' && (bin.value.includes('\u0000') || bin.value.includes('p382')) }
@@ -4522,7 +4765,8 @@ async function filesArms(o, j, { open, settleMs }) {
     try {
       await net.call('Network.enable');
       await front();
-      // README drawn rendered, a markdown tab's own default (FF opened it and left it so).
+      // README drawn rendered: it is changed, so it lands in Diff at both builds (Phase 382.2 moves only a clean file's
+      // landing), and its rendered face is one press of the editor's own Preview radio.
       await openFile('README.md');
       await waitFor(async () => ((await kv382(j, "mode('Preview')").catch(() => false)) === true ? true : null), 10_000, 300);
       // Rendered: both links' words drawn (the outside one as inert text, the inside one as a link).
@@ -6239,10 +6483,16 @@ try {
             sec.ps = { processes: ours.length, hits, controls };
           }
         },
-        { namesSocket: true, cold: true }
+        // PHASE 382.2: when FV relaunches this copy at the parent, that launch is the copy's last and names the socket.
+        { namesSocket: !FV_DRIVEN, cold: true }
       );
       // ------------------------------------------------------------ FD (Phase 382): the joiner's disk, once it quit
       if (on('FD')) await armSafely('FD', async () => arm('FD', diskSearch(JOINER)));
+      // ------------------------------------------------------------ FV (Phase 382.2): the parent on the very same world
+      // After FD read the HEAD joiner's disk, the SAME joining profile, HOME and socket launched at 278bbaec while the
+      // owner stays up (two Electrons at most), the share's tab brought forward and FF's six files opened from its
+      // Explorer with no press. Its need is the defect he reported; a manifest copy read before and after it.
+      if (on('FV')) await fvArm();
       }
 
       // ------------------------------------------------------------ PHASE 381, at HEAD's owner

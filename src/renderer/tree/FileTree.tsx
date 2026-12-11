@@ -71,7 +71,9 @@
  * · four verbs are in the menu and the rest are absent (see tree-menu.ts);
  * · Copy Path puts the machine in front of the path;
  * · an open carries the remote reference, so the editor reads both sides from
- *   that machine.
+ *   that machine; since Phase 382.2 it asks for Diff exactly when that
+ *   machine's own change marks say the row changed, as a local row does
+ *   (./open-request.ts).
  *
  * ── PHASE 101, one of those verbs crosses ─────────────────────────────────
  * `remote.writeFolder` is the folder on that machine Tortie may write under,
@@ -129,7 +131,6 @@ import type { GitFileStatus } from '@shared/types';
 import { remoteTreeEmpty as remoteEmptyLine } from '../machines/explorer';
 import { treeStyles } from '../pierre/theme-bridge';
 import { Codicon } from '../icons';
-import { openModeFor } from './decorations';
 import type { TreeDensity } from './density';
 import {
   filterReopenValue,
@@ -138,6 +139,7 @@ import {
 import type { FilterStash } from './filter-guard';
 import { headerDestDir } from './header-actions';
 import { requestOpenFile } from './open-file';
+import { explorerOpenRequest } from './open-request';
 import { fromTextField, rowFromEvent } from './row-events';
 import { useTreeHandle } from './tree-handle';
 import { isUnderLink, toRel } from './tree-paths';
@@ -519,32 +521,21 @@ export function FileTree({
       // it creates the tab. The link row itself is not under a link, so a link
       // to a file keeps its plain door.
       const throughLink = isUnderLink(rel, treeInput.links);
-      requestOpenFile({
-        repoPath: rootPath,
-        relPath: rel,
-        path: rootPath + '/' + rel,
-        // Canonical bus mode: 'file' is the plain-open gesture. A file on
-        // another machine is always opened plain: the diff base would be a
-        // working tree on THIS Mac, which is not where the file is.
-        mode:
-          remote === null && openModeFor(gitState.byPath.get(rel)) === 'diff'
-            ? 'diff'
-            : 'file',
-        source: 'tree',
-        preview: !keep,
-        ...(throughLink ? { throughLink: true as const } : {}),
-        // PHASE 90.3. Its presence is what makes the editor fill both sides
-        // from that machine and treat the tab as read only.
-        ...(remote === null
-          ? {}
-          : {
-              remote: {
-                machineId: remote.machineId,
-                machineLabel: remote.label,
-                repoPath: rootPath
-              }
-            })
-      });
+      // PHASE 382.2. The request is composed in ./open-request.ts by one rule
+      // for every root: a row this tree marks changed asks for Diff, any
+      // other asks for File. A remote tree's marks are that machine's or the
+      // owner's own (Phases 230 and 382), and the editor reads both sides
+      // there, so the rule that lands a local file lands a remote one too.
+      requestOpenFile(
+        explorerOpenRequest({
+          rootPath,
+          rel,
+          keep,
+          throughLink,
+          status: gitState.byPath.get(rel),
+          remote
+        })
+      );
     },
     [rootPath, remote, treeInput, gitState]
   );

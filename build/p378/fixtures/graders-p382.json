@@ -158,6 +158,106 @@
     "FF": {
       "truthRead": true,
       "bandText": "Read only. These files are on p378-owner.",
+      "landing": {
+        "readmeMarked": true,
+        "files": {
+          "readme": {
+            "path": "README.md",
+            "opened": true,
+            "mode": "diff",
+            "face": "diff",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": true,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "untracked": {
+            "path": "notes.txt",
+            "opened": true,
+            "mode": "file",
+            "face": "text",
+            "drawsOwner": true,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "a": {
+            "path": "src/a.txt",
+            "opened": true,
+            "mode": "file",
+            "face": "text",
+            "drawsOwner": true,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "guide": {
+            "path": "guide.md",
+            "opened": true,
+            "mode": "preview",
+            "face": "markdown",
+            "drawsOwner": false,
+            "mdHeading": true,
+            "picture": false,
+            "diff": false,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "svg": {
+            "path": "pic.svg",
+            "opened": true,
+            "mode": "preview",
+            "face": "picture",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": true,
+            "diff": false,
+            "noChanges": false,
+            "state": null,
+            "emptySeen": false
+          },
+          "bin": {
+            "path": "img.bin",
+            "opened": true,
+            "mode": "file",
+            "face": "state: Could not open this file",
+            "drawsOwner": false,
+            "mdHeading": false,
+            "picture": false,
+            "diff": false,
+            "noChanges": false,
+            "state": {
+              "title": "Could not open this file",
+              "body": "img.bin is a binary file. There is no text diff to show."
+            },
+            "emptySeen": false
+          }
+        },
+        "big": {
+          "mode": "file",
+          "face": "text",
+          "band": "Read only. These files are on p378-owner. Showing the first 90,000 of 90,001 bytes."
+        },
+        "diffPress": {
+          "offered": [
+            "File",
+            "Diff"
+          ],
+          "pressed": true,
+          "noChanges": true,
+          "back": true
+        }
+      },
       "files": {
         "readme": {
           "path": "README.md",

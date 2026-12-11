@@ -21,6 +21,12 @@
  * PHASE 382.1 (build/p3821/SPEC.md D3). The tab is told to be a share's by its
  * own `remote` ({@link sharedRemoteOf}), and that fact is handed to the
  * document as `shared`, never left to how its root is spelled.
+ *
+ * PHASE 382.2 (build/p3822/SPEC.md D3). The body is chosen by one pure
+ * function, {@link previewFaceOf}, which draws the opening skeleton while the
+ * tab's read is in flight, so a file not yet read is never called empty. Its
+ * fix round (D10): a document on another machine opens its links on that
+ * machine, through the tab's own `remote`, never as a path on this Mac.
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -50,6 +56,9 @@ export interface MarkdownPreviewProps {
  * PHASE 382 (D27). The open a shared document's link asks for: a path inside
  * the share (`<token>/<relative>`, as ./asset-url.ts answers it) opens THROUGH
  * the share, read only, and anything else opens nothing. Pure, for its test.
+ * Since Phase 382.2's fix round (build/p3822/SPEC.md D10) a document on
+ * another machine asks it too, with that machine's `remote`: a path inside
+ * the folder opens there, and one outside it opens nothing.
  */
 export function sharedLinkRequest(
   absPath: string,
@@ -77,6 +86,30 @@ export function sharedLinkRequest(
 export function sharedRemoteOf(tab: Pick<EditorTab, 'remote'>): OpenFileRemoteRef | null {
   const remote = tab.remote;
   return remote !== undefined && isSharedMachineId(remote.machineId) ? remote : null;
+}
+
+/** What the preview's body draws (Phase 382.2, D3). */
+export type PreviewFace = 'error' | 'skeleton' | 'empty' | 'document';
+
+/**
+ * PHASE 382.2 (build/p3822/SPEC.md D3). The preview's face, asked in this
+ * order: a load error first, then the skeleton while the renderer is not ready
+ * OR the tab's read is still in flight, then the empty state, then the
+ * document. A tab that has not been read yet holds `''`, and before this the
+ * preview said "This file is empty" for as long as the read took, which over
+ * a read from another computer is long enough to be believed. Pure, for its
+ * test; the render reads nothing else to choose its body.
+ */
+export function previewFaceOf(input: {
+  loadError: string | null;
+  ready: boolean;
+  loading: boolean;
+  source: string;
+}): PreviewFace {
+  if (input.loadError !== null) return 'error';
+  if (!input.ready || input.loading) return 'skeleton';
+  if (input.source.trim() === '') return 'empty';
+  return 'document';
 }
 
 export function MarkdownPreview({
@@ -167,12 +200,24 @@ export function MarkdownPreview({
   const repoPath = tab.repoPath;
   // PHASE 382 (D27). The share a shared tab's links open through, or null.
   const shared = sharedRemoteOf(tab);
+  // PHASE 382.2's FIX ROUND (D10). The machine a machine's tab's links open on.
+  const machine = shared === null ? (tab.remote ?? null) : null;
   const onOpenFile = useCallback(
     (absPath: string): void => {
       // PHASE 382 (D27). A shared document's link is answered only inside the
       // share (./asset-url.ts), and opens through it, read only.
       if (shared !== null) {
         const req = sharedLinkRequest(absPath, repoPath, shared);
+        if (req !== null) requestOpenFile(req);
+        return;
+      }
+      // PHASE 382.2's FIX ROUND (build/p3822/SPEC.md D10). A document on
+      // another machine opens its link ON THAT MACHINE, through the tab's own
+      // `remote`, and only inside its folder, by the share's own rule. It
+      // used to open the same path on THIS Mac, as a tab of this Mac that
+      // could be typed into, which is the wrong computer's file.
+      if (machine !== null) {
+        const req = sharedLinkRequest(absPath, repoPath, machine);
         if (req !== null) requestOpenFile(req);
         return;
       }
@@ -190,7 +235,7 @@ export function MarkdownPreview({
         preview: false
       });
     },
-    [repoPath, shared]
+    [repoPath, shared, machine]
   );
 
   // -- scroll region ---------------------------------------------------------
@@ -205,6 +250,7 @@ export function MarkdownPreview({
   }, [tab.id, live]);
 
   const ready = impl !== null && highlightReady;
+  const face = previewFaceOf({ loadError, ready, loading: tab.loading, source });
   // `drawn` is in the revision so the heading ruler re-reads its ticks and
   // re-arms its image decodes as chunks land, not only at first paint.
   const revision = ready ? source.length + langKey.length + drawn : 0;
@@ -223,23 +269,23 @@ export function MarkdownPreview({
           ref={contentRef}
           className="md-content"
           data-md-stream={
-            !ready || loadError !== null || source.trim() === ''
+            face !== 'document'
               ? undefined
               : streamDone
                 ? 'done'
                 : 'streaming'
           }
         >
-          {loadError !== null ? (
+          {face === 'error' ? (
             <div className="ed-state">
               <div className="ed-state-title">
                 The markdown preview failed to load
               </div>
               <div className="ed-state-body">{loadError}</div>
             </div>
-          ) : !ready ? (
+          ) : face === 'skeleton' || impl === null ? (
             <OpeningSkeleton />
-          ) : source.trim() === '' ? (
+          ) : face === 'empty' ? (
             <div className="ed-state">
               <div className="ed-state-title">This file is empty</div>
               <div className="ed-state-body">

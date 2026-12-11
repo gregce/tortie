@@ -221,6 +221,62 @@
         "shown": true,
         "rows": 5,
         "why": null
+      },
+      "editorMode": {
+        "present": true,
+        "pressed": false,
+        "offered": [
+          "File",
+          "Diff"
+        ]
+      },
+      "bigMode": {
+        "present": true,
+        "pressed": false,
+        "offered": [
+          "File",
+          "Diff"
+        ]
+      },
+      "landing": {
+        "a": {
+          "mode": "file",
+          "face": "text",
+          "noChanges": false
+        },
+        "big": {
+          "mode": "file",
+          "face": "text",
+          "noChanges": false
+        }
+      },
+      "notes": {
+        "opened": true,
+        "landing": "file",
+        "face": "text",
+        "drawsNotes": true,
+        "noChangesAtLanding": false,
+        "diffOffered": true,
+        "diffPressed": true,
+        "diffNoChanges": true,
+        "back": true
+      },
+      "reopen": {
+        "closed": true,
+        "marked": true,
+        "opened": true,
+        "landing": "diff",
+        "face": "diff",
+        "diff": true,
+        "noChanges": false
+      },
+      "link": {
+        "previewed": true,
+        "clicked": true,
+        "opened": true,
+        "tabId": "machine:…:a.txt",
+        "onMachine": true,
+        "onThisMac": false
       }
     }
   },

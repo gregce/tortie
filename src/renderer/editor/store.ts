@@ -8,7 +8,10 @@
  * S5 rules implemented here:
  *  - modified files open as DIFF vs HEAD by default (`mode: 'diff'`,
  *    rendered read-only by PierreDiff since Phase 11), untracked/clean open
- *    plain (`mode: 'file'`, Monaco), .md opens rendered (`mode: 'preview'`)
+ *    plain (`mode: 'file'`, Monaco), .md opens rendered (`mode: 'preview'`).
+ *    PHASE 382.2: the same rule for a file on another machine or in a shared
+ *    project, but for a machine's markdown, which lands in File (D9); such a
+ *    tab keeps Diff one press away (`canDiff`)
  *  - single preview tab (italic) reused until the file is edited or the row
  *    is opened for keeps; everything else ACCUMULATES (Phase 12 item 5)
  *  - max 10 tabs, LRU-evicting clean, non-active tabs
@@ -37,7 +40,11 @@
  *    immutable for the same three reasons as history plus one more: the file
  *    is not on this Mac, so a save could only ever write over a different
  *    file. Its identity carries the machine id, so the same path on two
- *    machines is two tabs.
+ *    machines is two tabs. (Phases 101 and 336 made a file inside a project
+ *    open on a confirmed machine an edit surface, saved over there; a shared
+ *    project's file never is.) PHASE 382.2: it LANDS by the request's mode
+ *    and the file's kind, as a worktree tab does, and always offers Diff,
+ *    because the one read brought both sides.
  * `origRelPath` is the path the LEFT side lives at, which differs from
  * `relPath` for a rename. Without it a renamed file diffs against nothing at
  * its new path and renders as a whole-file addition (Phase 11 carried
@@ -150,6 +157,7 @@
 import { create } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
 import { isImagePath, isSvgPath } from '@shared/image-types';
+import { isSharedMachineId } from '@shared/shared-projects';
 import { sharedReadsNothing, useSharedPlaces } from '../sharing/place';
 import {
   isLocalTarget,
@@ -1101,22 +1109,39 @@ export const useEditor = create<EditorState>((set, get) => {
         // the P4 gesture, and it is why the file was clicked. Everything
         // else markdown opens rendered. A history open is ALWAYS a diff:
         // clicking a file in a commit means "what did this commit do to it".
+        //
+        // PHASE 382.2 (build/p3822/SPEC.md D1). A file on another machine or
+        // in a shared project lands by THIS rule too, by the request's own
+        // mode and the file's kind. It used to land in Diff whatever it asked,
+        // so an unchanged file opened from that tree's Explorer drew "No
+        // changes" and never its text. `canDiff` below keeps its remote arm,
+        // so Diff is one press away and needs no read: both sides came from
+        // that machine in the one read.
         mode: navigate
           ? 'file'
           : // PHASE 240. A comparison has exactly one reading and it is the
             // diff, whatever the file's extension would otherwise choose.
-            req.compare !== undefined ||
-              wantsDiff ||
-              commit !== null ||
-              req.remote !== undefined
+            req.compare !== undefined || wantsDiff || commit !== null
             ? 'diff'
             : markdown
-              ? readMarkdownMode()
+              ? // PHASE 382.2's FIX ROUND (build/p3822/SPEC.md D9). A markdown
+                // file on another MACHINE lands in its source: its rendered
+                // view resolves images against this Mac's disk at that
+                // machine's path (build/p3821/SPEC.md D3 keeps it so), which
+                // a person should reach by pressing Preview, as before, and
+                // not be shown by default. A shared project's document draws
+                // no image of this Mac, so it lands by the stored mode.
+                req.remote !== undefined && !isSharedMachineId(req.remote.machineId)
+                ? 'file'
+                : readMarkdownMode()
               : // An SVG opens rendered, like a .md — it is a picture first
                 // and markup second. A raster image has no second view.
                 svg
                 ? 'preview'
-                : image
+                : // A raster image on another machine is not `image` (above),
+                  // so it lands in File and its read answers binary, which
+                  // draws the same sentence the Diff landing drew.
+                  image
                   ? 'image'
                   : 'file',
         canDiff:
@@ -1134,8 +1159,9 @@ export const useEditor = create<EditorState>((set, get) => {
         preview: !keep,
         commit,
         // Phase 73. Present only for a review of a file on another machine.
-        // Every reader treats it the way it treats `commit`: read only, no
-        // save, no watcher refresh, no read of a working tree on this Mac.
+        // No watcher refresh and no read of a working tree on this Mac; read
+        // only unless `tabIsReadOnly` finds it inside a project Tortie writes
+        // in over there (Phase 336), and a shared project's file always.
         ...(req.remote !== undefined ? { remote: req.remote } : {}),
         // PHASE 343. Present only when the Explorer opened this file through a
         // link to a folder. Taken HERE, where the tab is created, and nowhere
