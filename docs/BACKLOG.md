@@ -46476,6 +46476,30 @@ REMOTE ACCESS
 
 **What is NOT in this phase.** A confirmation sheet at Start. Any change to what a press may adopt, to the panel, to the hardened git or to the record. 383 §15's other four questions. The phone.
 
+## Phase 382.2 — "I would have expected the explorer to be able to preview any file, but it only seems to show files with git changes" (operator, 2026-12-10, trying a shared project's files) — Explorer: a file on another Mac or in a shared project opens the way it would on this Mac QUEUED 2026-12-10
+
+**Subject.** `fix(editor): a file opened from another Mac's Explorer shows the file, not an empty diff`
+
+**First body line.** `Phase 382.2: an Explorer open on another machine or a shared project lands in File, Preview or Diff by the rule a local open uses`
+
+**Semver.** Patch: a `### Fixed` item under `## Unreleased`, one sentence, its link added by the follow-up. Not released without his word.
+
+**Tier 2, with the parent measured (he reported it).** A rendered surface with no new state and no new channel. One app run per kind (a shared project through probe:p378's files arms, a project on another machine through probe:p336's loopback machine), and two independent methods: an attack (every way a tab is opened, every file kind, a dirty tab, a file on another machine that is writable since Phase 336) and the parent measured side by side.
+
+**What he saw, and why.** On a joined project's Explorer, a file with no changes opens to "No changes — <name> is identical either side of HEAD", so only a changed file seems to preview. The owner's door sends the whole file (`fileOf` in `src/main/sharing/files-door.ts` answers `head: 'same'`; `sharedReviewFile` in `src/main/sharing/files.ts` hands back equal old and new contents). The editor hides it: `openFile` in `src/renderer/editor/store.ts` sets `mode: 'diff'` for every request carrying `req.remote`, whatever the Explorer asked for (`src/renderer/tree/FileTree.tsx`'s `openRel` already asks `mode: 'file'` for a remote row). A project on one of his other Macs (Phase 73, 90.3) behaves the same way today: `probe:p336`'s R arm has to press the File radio after every Explorer open for this reason. He asked that both be fixed.
+
+**Mechanism.**
+1. An Explorer open of a file on another machine or in a shared project lands by the rule a local Explorer open uses: Diff when the Explorer marks the file changed (where that machine's or share's change marks reach the tree; the spec reads whether they do and, if not, says what the tree knows), otherwise Preview for markdown (`readMarkdownMode()`) and SVG, File for the rest. A raster image keeps whatever it draws today unless the spec shows a better landing with no regression.
+2. Opens that mean "what changed" stay Diff: a file pressed in a machine's or share's Changes list, a file in a commit, a comparison.
+3. `canDiff` stays true on every such tab, so Diff (and its "No changes") is one press away, and every read-only rule of a remote or shared tab is unchanged: a share's tab is never writable, a machine's tab is writable only where Phase 336 lets it.
+4. The first paint of a File or Preview landing shows the file's own bytes, never an empty editor while the read is in flight, and a large shared file keeps its 90,000-byte band and sentence.
+
+**Proof (run, not read).** The parent measured first: an unchanged shared file and an unchanged file on the loopback machine open to "No changes". HEAD: both open to their text (markdown rendered), a changed file to its diff, the Changes list still to a diff, and Diff one press away. probe:p378's files arms beside its recorded parents and probe:p336's R arm move on purpose (no File press needed); the vitest rows that pinned Diff for every remote open (`p101-remote-open.test.ts` among them) move on purpose, each new clause red on its ablation. `npm test`, `gate:sharedfolder`, `conformance:pocket` and `gate:contract` (no channel moves) green.
+
+**Menus.** None move.
+
+**What is NOT in this phase.** Writing to a shared project's files. Change marks for a share's or machine's tree if they do not exist today (the spec says so, and they are a later phase). Any change to the files door, its routes or its caps. The phone.
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47954,3 +47978,4 @@ cycle rather than only the evening it was written.
 - 2026-12-08, **PHASE 383.1 QUEUED — an open copy outside `~/<name>` is used only when the person picks it** (Tier 3), his answer "Press required" to the commit security review of `60d3ec02`: the default adopts only `~/<name>` and Tortie's own clone, as 0.125.0 does; every other copy waits for a press in the Code row's menu.
 - 2026-12-08, **PHASE 383.1 STARTED — an open copy outside `~/<name>` is used only when the person picks it** (`wf_0f4543ca-bea`, keep/scripts/p3831.js; worktree wt-p3831 at `190b90d2`, parent wt-p3831-parent at `190b90d2` (383 as landed), probe:p379's four recorded parents). Spec, two builders (code, probe), integrator, an attack lens (the hostile owner's remote) and a per-row matrix lens, fix once, reverify.
 - 2026-12-08, **PHASE 383.1 LANDED, `fdb24921` — an open copy outside `~/<name>` is used only when the person picks it** (Tier 3; `wf_0f4543ca-bea`; 383's Added item reworded, linked twice). Without a press the default adopts only `~/<name>` and the recorded folder in the project's own name, else clones fresh, as 0.125.0; every other copy waits in the menu. Both lenses approved with no fix round (a hostile-owner harness of ~34 shapes and six hostile edits; a 24-row matrix at HEAD, the parent and 0.125.0); probe:p379 39 of 39; battery fully green. Stated: a share whose name is not a folder name falls back to `~/<remote's name>` with no press, as 0.125.0 does. Unreleased with 383; waits on his word.
+- 2026-12-10, **PHASE 382.2 QUEUED — a file opened from another Mac's Explorer shows the file, not an empty diff** (Tier 2, the parent measured), his report that a shared project's Explorer previews only changed files, and "queue and solve for both": shared projects and projects on his other Macs land in File, Preview or Diff by the rule a local Explorer open uses.
