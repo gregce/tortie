@@ -116,6 +116,7 @@
     "probe:p323": "node build/p323/probe-p323.mjs",
     "probe:p323:harness": "node build/p323/harness-arms.mjs",
     "probe:p326": "node build/harness-socket.mjs --fresh gmux-p326 'export GMUX_CONFIG_ROOT=\"$GMUX_HARNESS_DIR\"; node build/with-scratch-machine.mjs -- node build/p326/probe-p326.mjs'",
+    "probe:p327": "node build/harness-socket.mjs --fresh gmux-p327 'export GMUX_CONFIG_ROOT=\"$GMUX_HARNESS_DIR\"; export SCRATCH_MACHINE_QUIET_SHELL=1; export SCRATCH_MACHINE_SCRATCH_HOME=1; export SCRATCH_MACHINE_NO_OWN_KEYS=1; node build/with-scratch-machine.mjs -- node build/p327/probe-p327.mjs'",
     "probe:p334": "npm run build && node build/harness-socket.mjs --fresh gmux-p334 'node build/p334/probe-p334.mjs'",
     "probe:p336": "node build/harness-socket.mjs --fresh gmux-p336 'export GMUX_CONFIG_ROOT=\"$GMUX_HARNESS_DIR\"; export SCRATCH_MACHINE_QUIET_SHELL=1; export SCRATCH_MACHINE_SCRATCH_HOME=1; if [ \"${P336_FAR:-loopback}\" = real ]; then node build/p336/probe-p336.mjs; else node build/with-scratch-machine.mjs -- node build/p336/probe-p336.mjs; fi'",
     "probe:p336:script": "node build/p336/script-arms.mjs",

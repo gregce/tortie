@@ -144,7 +144,8 @@ export function PrepareResult({
  * Every line and the warning come from main with the result, and the hash they
  * are bound to goes back unchanged, so this surface can neither compose the
  * sheet nor reword it. Main sends a sheet only for a machine that named a
- * version Tortie has not measured, so the block does not exist otherwise.
+ * version Tortie has not measured and an acceptance can hold (Phase 327), so
+ * the block does not exist otherwise.
  */
 export function AcceptVersionSheet({
   result,

@@ -470,6 +470,17 @@
  * page keys' near misses by label, each refused; 103's import rule names the
  * 37. Nothing else moves: no row, shape or format.
  *
+ * PHASE 327 APPENDED 150 (build/p327/SPEC.md D6), as one block at the foot of
+ * this file, after Phase 342's 142 to 149. The acceptance Prepare offers and
+ * what `machines:acceptVersion` takes are ONE predicate,
+ * `machineVersionAcceptable` in src/shared/machines.ts, because a git build's
+ * `next-3.9` was offered a sheet the door then refused. 150a is driven over a
+ * table of raw `-V` and server answers through the shipping parser, the
+ * composer (`acceptSheetFor` in confirm.ts) and the check's reading; 150b holds
+ * every measured version acceptable and the pattern to four spellings, each in
+ * its place; 150c reads the sheet, the door and the mismatch arm asking it;
+ * 150d breaks each of those clauses in an in-memory copy, each red on its own.
+ *
  * 55. `repo-facts` is not a one value read in the catalogue; it names a git verb
  *     other than `rev-parse`; `ALLOWED_GIT_VERBS` is not exactly `ls-files`,
  *     `rev-parse`, `show` and `status`; the script text or the bytes the door
@@ -15734,6 +15745,252 @@ const P337_KEY_NAMES = (() => {
       "no $, 3.4's dollar and 3.2a's padding are undone only behind their rows' quirks, and the far scripts answer " +
       'wrote, made 755, moved, exists and three-field lines under a GNU stat stand-in and under this Mac\'s own, ' +
       'under /bin/sh and /bin/dash.\n'
+  );
+}
+
+// ---------------------------------------------------------------------------
+// PHASE 327, condition 150. The offer and the door ask one question
+// (build/p327/SPEC.md D6).
+// ---------------------------------------------------------------------------
+//
+// A far tmux built from its own git source reports `next-3.9`; Prepare offered
+// a sheet to accept it and the accept door refused it as "not a version Tortie
+// can read", leaving a button that refused again. ONE predicate,
+// `machineVersionAcceptable` in src/shared/machines.ts, now decides both the
+// sheet Prepare offers (`acceptSheetFor` in confirm.ts) and what
+// `machines:acceptVersion` takes. 150a is driven by the probe over a table of
+// RAW `-V` and server answers through the shipping parser; 150b holds the
+// measured list and the three other spellings of the pattern to it; 150c reads
+// the code (comments blanked, by matching braces) so nothing routes around it;
+// 150d breaks each 150c clause in an in-memory copy and requires it red, beside
+// the unedited text as a control. 150a cannot be broken in memory (it drives a
+// module), so it was broken by hand in a clone by the builder and the verifier.
+{
+  const p = data.phase327 ?? null;
+  const fail = (clause, message) => failures.push(`condition 150: 150${clause}: ${message}`);
+  const J = (x) => JSON.stringify(x);
+  const files = productionSources();
+  const codeOf = (file) => files.find((one) => one.file === file)?.code ?? null;
+  const SHARED = 'src/shared/machines.ts';
+  const CONFIRM = 'src/main/machines/confirm.ts';
+  const PREPARE = 'src/main/machines/prepare.ts';
+  const IPC = 'src/main/machines/ipc.ts';
+  const SCHEMA = 'src/main/machines/schema.ts';
+  const CHECK = 'src/main/machines/connection-test.ts';
+  const SPELLING = /new RegExp\(\s*MACHINE_VERSION_PATTERN\s*\)/g;
+  const countOf = (text, re) => (text === null ? 0 : (text.match(new RegExp(re.source, 'g')) ?? []).length);
+
+  /**
+   * The body of one named function, braces included, skipping a return type
+   * written as an object literal (`checkVersionOf`'s is), which the shared
+   * reader would take for the body.
+   */
+  const bodyOfFn = (code, name) => {
+    if (code === null) return null;
+    const m = new RegExp(`\\bfunction\\s+${name}\\s*(?:<[^>]*>)?\\(`).exec(code);
+    if (m === null) return null;
+    const params = closeOf(code, m.index + m[0].length - 1);
+    if (params === -1) return null;
+    let open = code.indexOf('{', params);
+    for (let guard = 0; open !== -1 && guard < 8; guard += 1) {
+      let k = open - 1;
+      while (k > params && /\s/.test(code[k])) k -= 1;
+      if (!':|&<,'.includes(code[k])) break;
+      const close = closeOf(code, open);
+      if (close === -1) return null;
+      open = code.indexOf('{', close + 1);
+    }
+    if (open === -1) return null;
+    const inner = blockAt(code, open);
+    return inner === null ? null : `{${inner}}`;
+  };
+  /** The body of the `handle(ipc, '<channel>', … => { … })` handler. */
+  const handlerOf = (code, channel) => {
+    if (code === null) return null;
+    const m = new RegExp(`handle\\(\\s*ipc,\\s*'${channel}',`).exec(code);
+    if (m === null) return null;
+    const arrow = code.indexOf('=>', m.index);
+    const open = code.indexOf('{', arrow);
+    if (arrow === -1 || open === -1) return null;
+    const inner = blockAt(code, open);
+    return inner === null ? null : `{${inner}}`;
+  };
+  /** Every `if (…) { … }` in a text: its condition and its body, with offsets. */
+  const ifsOf = (code) => {
+    const out = [];
+    for (const m of code.matchAll(/\bif\s*\(/g)) {
+      const open = m.index + m[0].length - 1;
+      const close = closeOf(code, open);
+      if (close === -1) continue;
+      const brace = code.indexOf('{', close);
+      if (brace === -1 || code.slice(close + 1, brace).trim() !== '') continue;
+      const inner = blockAt(code, brace);
+      if (inner === null) continue;
+      out.push({ condition: code.slice(open + 1, close), body: inner, start: brace, end: brace + inner.length + 1 });
+    }
+    return out;
+  };
+  /** Offsets inside `import … ;` statements, which name a constant and draw nothing. */
+  const inImport = (code, at) => {
+    for (const m of code.matchAll(/^import\b/gm)) {
+      const end = code.indexOf(';', m.index);
+      if (at >= m.index && at <= end) return true;
+    }
+    return false;
+  };
+
+  /**
+   * 150b's spellings and 150c's clauses, as one reading over the given texts,
+   * so 150d can ask it again over a copy with one clause broken. Returns the
+   * failures as `[clause, message]` pairs.
+   */
+  const read150 = (src) => {
+    const out = [];
+    const bad = (clause, message) => out.push([clause, message]);
+    // --- 150b. Exactly four spellings of the pattern, each where it belongs.
+    const spelled = src.files.filter((one) => countOf(one.code, SPELLING) > 0).map((one) => `${one.file}:${countOf(one.code, SPELLING)}`);
+    const total = src.files.reduce((n, one) => n + countOf(one.code, SPELLING), 0);
+    if (total !== 4) bad('b', `there are ${total} spellings of new RegExp(MACHINE_VERSION_PATTERN) under src/ (${J(spelled)}); there are exactly four, the predicate's, the schema's VERSION_RE, the Add's door and the check's (D1).`);
+    const placed = [
+      [SHARED, bodyOfFn(src.code(SHARED), 'machineVersionAcceptable'), 'machineVersionAcceptable'],
+      [IPC, bodyOfFn(src.code(IPC), 'acceptedVersionOfAdd'), 'acceptedVersionOfAdd'],
+      [CHECK, bodyOfFn(src.code(CHECK), 'checkVersionOf'), 'checkVersionOf']
+    ];
+    for (const [file, body, name] of placed) {
+      if (body === null) bad('b', `${name} is not found in ${file}.`);
+      else if (countOf(body, SPELLING) !== 1 || countOf(src.code(file), SPELLING) !== 1) {
+        bad('b', `${file} spells the pattern ${countOf(src.code(file), SPELLING)} time(s), ${countOf(body, SPELLING)} inside ${name}; it is once, there.`);
+      }
+    }
+    const schema = src.code(SCHEMA);
+    if (schema === null || countOf(schema, /const VERSION_RE = new RegExp\(MACHINE_VERSION_PATTERN\);/) !== 1 || countOf(schema, SPELLING) !== 1) {
+      bad('b', "schema.ts's VERSION_RE is not built from MACHINE_VERSION_PATTERN alone, once; the load rule that drops a row whole and the predicate must be one test.");
+    }
+    // --- 150c. The code does not route around the predicate.
+    const sheet = bodyOfFn(src.code(CONFIRM), 'acceptSheetFor');
+    if (sheet === null) bad('c-sheet', 'confirm.ts declares no acceptSheetFor, the one composer of an acceptance sheet (D2).');
+    else {
+      const a = sheet.indexOf('machineVersionAcceptable(');
+      const d = sheet.indexOf('describeMachine(');
+      if (a === -1 || d === -1 || a > d) bad('c-sheet', 'acceptSheetFor does not ask machineVersionAcceptable( before it composes with describeMachine( (D2).');
+    }
+    const door = handlerOf(src.code(IPC), 'machines:acceptVersion');
+    if (door === null) bad('c-door', 'the machines:acceptVersion handler is not found in ipc.ts.');
+    else {
+      const a = door.indexOf('machineVersionAcceptable(');
+      const d = door.indexOf('describeMachine(');
+      const w = door.indexOf('setMachineAcceptedVersion(');
+      if (a === -1 || d === -1 || w === -1 || a > d || a > w) {
+        bad('c-door', 'the machines:acceptVersion handler does not ask machineVersionAcceptable( before describeMachine( and setMachineAcceptedVersion( (D4).');
+      }
+      if (/new RegExp\(/.test(door)) bad('c-door', 'the machines:acceptVersion handler builds a pattern of its own; it asks machineVersionAcceptable (D4).');
+    }
+    const prep = src.code(PREPARE);
+    if (prep === null) bad('c-mismatch', `${PREPARE} is not there.`);
+    else {
+      const ifs = ifsOf(prep);
+      const mismatch = ifs.filter((one) => one.body.includes('MACHINE_VERSION_ACCEPT_MISMATCH'));
+      if (mismatch.length !== 1) bad('c-mismatch', `${mismatch.length} if blocks in prepare.ts draw MACHINE_VERSION_ACCEPT_MISMATCH; there is one, the mismatch arm.`);
+      else {
+        const arm = mismatch[0];
+        if (!arm.condition.includes('machineVersionAcceptable(')) {
+          bad('c-mismatch', "the mismatch arm's condition does not ask machineVersionAcceptable(, so a version no acceptance can hold is told to accept it (D3).");
+        }
+        if (!arm.body.includes('acceptSheetFor(')) bad('c-arms', 'the mismatch arm does not draw its sheet through acceptSheetFor( (D2).');
+        for (const m of prep.matchAll(/MACHINE_VERSION_ACCEPT_OFFER/g)) {
+          if (inImport(prep, m.index)) continue;
+          if (m.index < arm.start || m.index > arm.end) {
+            bad('c-offer-place', `prepare.ts names MACHINE_VERSION_ACCEPT_OFFER at line ${lineAt(prep, m.index)}, outside the mismatch arm; the plain arm says the offer only through composeOutcomeCopy's acceptOffered, which is sheet !== null (D3).`);
+          }
+        }
+      }
+      if (prep.includes('describeMachine(')) bad('c-compose', 'prepare.ts calls describeMachine(, so it composes a sheet of its own around acceptSheetFor (D2).');
+      const plain = ifs.filter((one) => one.condition.replace(/\s+/g, ' ').trim() === "gate.kind !== 'measured' && gate.kind !== 'accepted'");
+      if (plain.length !== 1) bad('c-arms', `${plain.length} plain refusal arms in prepare.ts; there is one.`);
+      else {
+        if (!plain[0].body.includes('acceptSheetFor(')) bad('c-arms', 'the plain refusal arm does not compose its sheet through acceptSheetFor( (D2).');
+        if (!/acceptOffered:\s*sheet !== null/.test(plain[0].body)) bad('c-offered', 'the plain refusal arm does not pass acceptOffered: sheet !== null, so the offer can be said with no sheet (D3).');
+      }
+    }
+    return out;
+  };
+
+  const shipped = {
+    files: files.map((one) => ({ file: one.file, code: one.code })),
+    code: codeOf
+  };
+
+  // --- 150a. Driven, over the probe's table of raw answers. ----------------
+  if (p === null) fail('a', 'the probe answered nothing for Phase 327; a missing module is a failure and never a skip.');
+  else {
+    for (const [key, why] of Object.entries(p.loadErrors ?? {})) fail('a', `cannot be judged: ${key}: ${why}.`);
+    const table = Array.isArray(p.table) ? p.table : [];
+    const parsedRows = table.filter((row) => row.parsed !== null);
+    if (parsedRows.length < 40) fail('a', `the driven table holds ${parsedRows.length} parsed rows; it holds at least forty.`);
+    for (const row of parsedRows) {
+      const at = `${J(row.raw)} (${row.shape}, read as ${J(row.parsed)})`;
+      if (row.offered !== row.acceptable) fail('a', `${at}: Prepare's sheet is ${row.offered ? 'offered' : 'not offered'} and the door ${row.acceptable ? 'takes' : 'refuses'} it; they are one answer.`);
+      if (row.acceptable !== row.pattern) fail('a', `${at}: machineVersionAcceptable answers ${row.acceptable} and the schema's whole-string test ${row.pattern}; the predicate is neither wider nor narrower.`);
+      if (row.offered && row.hashAgrees !== true) fail('a', `${at}: the offered sheet's hash is not describeMachine's over the row plus that version.`);
+      if (row.checkAgrees === false) fail('a', `${at}: Add a machine's check reads it ${row.acceptable ? 'as no version' : 'as a version'}; it reads a version exactly when an acceptance can hold it.`);
+    }
+    const one = (raw) => parsedRows.find((row) => row.raw === raw) ?? null;
+    if (one('tmux next-3.9')?.offered !== false) fail('a', 'the table holds no unoffered `tmux next-3.9` row; a one-sided table proves nothing.');
+    if (one('tmux 3.8-rc')?.offered !== true) fail('a', 'the table holds no offered `tmux 3.8-rc` row; a one-sided table proves nothing.');
+    if (p.nullOffered !== false) fail('a', 'acceptSheetFor offers a sheet for a machine that named no version.');
+    const measured = Array.isArray(p.measured) ? p.measured : [];
+    if (measured.length === 0) fail('b', 'the probe read no measured version.');
+    for (const row of measured) {
+      if (row.acceptable !== true) fail('b', `the measured version ${J(row.version)} is not one an acceptance can hold, so the mismatch arm's fall-through could reach a version that starts something (§1.3).`);
+    }
+  }
+
+  // --- 150b and 150c over the shipping text. --------------------------------
+  for (const [clause, message] of read150(shipped)) fail(clause, message);
+
+  // --- 150d. Each clause broken in an in-memory copy, each red on its own. --
+  const ablations = [
+    { owner: 'c-sheet', why: 'the predicate taken out of acceptSheetFor', file: CONFIRM,
+      from: 'if (reported === null || !machineVersionAcceptable(reported)) return null;', to: 'if (reported === null) return null;' },
+    { owner: 'c-door', why: 'the predicate taken out of the accept door', file: IPC,
+      from: 'if (!machineVersionAcceptable(input.version)) {', to: 'if (false) {' },
+    { owner: 'c-mismatch', why: 'the fourth conjunct taken out of the mismatch condition', file: PREPARE,
+      from: "decideRemoteVersionGate(accepted).kind !== 'measured' &&\n    machineVersionAcceptable(gate.version)\n  ) {",
+      to: "decideRemoteVersionGate(accepted).kind !== 'measured'\n  ) {" },
+    { owner: 'c-compose', why: 'a describeMachine( composed back in prepare.ts', file: PREPARE,
+      from: 'const sheet = acceptSheetFor(input.machineId, input.fields, version);',
+      to: 'const sheet = describeMachine(input.machineId, input.fields);' },
+    { owner: 'c-offered', why: 'acceptOffered: true in the plain arm', file: PREPARE,
+      from: 'acceptOffered: sheet !== null', to: 'acceptOffered: true' },
+    { owner: 'c-offer-place', why: 'the offer appended to the plain arm by hand', file: PREPARE,
+      from: 'detail: copy.detail,\n      acceptSheet: sheet,', to: 'detail: `${copy.detail} ${MACHINE_VERSION_ACCEPT_OFFER}`,\n      acceptSheet: sheet,' },
+    { owner: 'b', why: 'a fifth new RegExp(MACHINE_VERSION_PATTERN), in the accept door', file: IPC,
+      from: 'if (!machineVersionAcceptable(input.version)) {',
+      to: 'if (!machineVersionAcceptable(input.version) || !new RegExp(MACHINE_VERSION_PATTERN).test(input.version)) {' }
+  ];
+  const control = read150(shipped);
+  if (control.length !== 0) fail('d', `the unedited text reads ${control.length} failure(s), so no ablation below can be told from it.`);
+  for (const one of ablations) {
+    const original = codeOf(one.file);
+    if (original === null || !original.includes(one.from)) {
+      fail('d', `could not ablate "${one.why}": the text it edits is not in ${one.file}, so this arm proves nothing.`);
+      continue;
+    }
+    const edited = original.replace(one.from, one.to);
+    const copy = {
+      files: shipped.files.map((f) => (f.file === one.file ? { file: f.file, code: edited } : f)),
+      code: (file) => (file === one.file ? edited : codeOf(file))
+    };
+    const owners = read150(copy).map(([clause]) => clause);
+    if (!owners.includes(one.owner)) fail('d', `"${one.why}" read ${J(owners)}; it reads red on 150${one.owner}.`);
+  }
+
+  process.stdout.write(
+    `\nThe offer and the door ask one question (Phase 327): ${p?.table?.filter((row) => row.parsed !== null).length ?? 0} raw ` +
+      'answers driven through the shipping parser, each offered a sheet exactly when machineVersionAcceptable takes it ' +
+      "and the predicate the schema's whole-string test, every offered hash describeMachine's, the check agreeing; every " +
+      'measured version acceptable and the pattern spelled four times, each where it belongs; the sheet, the door and the ' +
+      `mismatch arm asking it, and ${ablations.length} in-memory ablations each red on its own clause beside a green control.\n`
   );
 }
 

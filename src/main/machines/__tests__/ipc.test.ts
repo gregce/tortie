@@ -1330,6 +1330,42 @@ describe('machines:acceptVersion', () => {
     expect(machineRow('pop-os')?.acceptedTmuxVersion).toBeUndefined();
   });
 
+  // PHASE 327. What the door takes did not move; Prepare no longer offers a
+  // sheet for what it refuses. A git build's version and a 33-character one
+  // are refused with an honest hash, and a 32-character one and 3.8-rc are
+  // written as before.
+  for (const version of ['next-3.9', `3${'a'.repeat(32)}`]) {
+    it(`P327-10 refuses ${version.length > 20 ? 'a 33-character version' : version} with an honest hash, writing and spawning nothing`, () => {
+      const sheet = sheetFor(version);
+      expect(() =>
+        call('machines:acceptVersion', {
+          id: 'pop-os',
+          version,
+          hashRead: sheet.hash,
+          linesRead: sheet.lines
+        })
+      ).toThrow(/not a version Tortie can read/);
+      expect(machineRow('pop-os')?.acceptedTmuxVersion).toBeUndefined();
+      expect(spawned).toHaveLength(0);
+      expect(machineSshSpawnCount()).toBe(0);
+    });
+  }
+
+  for (const version of ['3.8-rc', `3${'a'.repeat(31)}`]) {
+    it(`P327-11 writes ${version.length > 20 ? 'a 32-character version' : version} as before`, () => {
+      const sheet = sheetFor(version);
+      const view = call<{ acceptedTmuxVersion: string | null }>('machines:acceptVersion', {
+        id: 'pop-os',
+        version,
+        hashRead: sheet.hash,
+        linesRead: sheet.lines
+      });
+      expect(view.acceptedTmuxVersion).toBe(version);
+      expect(machineRow('pop-os')?.acceptedTmuxVersion).toBe(version);
+      expect(spawned).toHaveLength(0);
+    });
+  }
+
   it('refuses a machine that is not in the file', () => {
     expect(() =>
       call('machines:acceptVersion', {

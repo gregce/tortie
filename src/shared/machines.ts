@@ -9,8 +9,9 @@
  *
  * ## What this file is, and what it is not
  *
- * It is pure data and pure patterns. It imports nothing, because it is compiled
- * into the renderer as well as into main. The hash is taken in main, where
+ * It is pure data and pure patterns, and one pure test of a pattern
+ * ({@link machineVersionAcceptable}, Phase 327). It imports nothing, because it
+ * is compiled into the renderer as well as into main. The hash is taken in main, where
  * `node:crypto` is available, and it lives in src/main/machines/confirm.ts.
  *
  * It is not the machine's runtime state. Nothing here says whether a machine is
@@ -95,15 +96,31 @@ export const MACHINE_HOST_PATTERN =
 export const MACHINE_USER_PATTERN = '^[a-z_][a-z0-9_-]{0,31}$';
 
 /**
- * A version of the program on the other machine, as that machine reports it.
+ * A version of the program on the other machine, as an acceptance can hold it.
  *
- * It is the shape `parseTmuxVersion` already accepts, e.g. 3.7c. It starts with
- * a digit and carries letters, digits, dots, plus signs and hyphens after it.
- * The set is closed so a value from this field can never be read as an option
- * or as a shell word, and Tortie compares it to what the machine reports rather
- * than passing it to anything.
+ * It starts with a digit and carries at most 31 letters, digits, dots, plus
+ * signs and hyphens after it, e.g. 3.7c. The set is closed so a value from this
+ * field can never be read as an option or as a shell word, and Tortie compares
+ * it to what the machine reports rather than passing it to anything.
+ *
+ * PHASE 327. It is NARROWER than what `parseTmuxVersion` returns, which this
+ * comment used to say it was. That function's `-V` arm returns any token after
+ * `tmux `, so a build from tmux's own git source reads `next-3.9`, and its bare
+ * arm has no length bound, so a 33-character version reads whole. Neither can
+ * be accepted. Prepare's offer and the `machines:acceptVersion` door both ask
+ * {@link machineVersionAcceptable}, so an acceptance is offered exactly when
+ * the door will take it.
  */
 export const MACHINE_VERSION_PATTERN = '^[0-9][A-Za-z0-9.+-]{0,31}$';
+
+/**
+ * True when an acceptance can hold this version: the whole string matches
+ * {@link MACHINE_VERSION_PATTERN} (Phase 327). The one question Prepare's offer
+ * and the accept door ask.
+ */
+export function machineVersionAcceptable(version: string): boolean {
+  return new RegExp(MACHINE_VERSION_PATTERN).test(version);
+}
 
 /** The bounds a row and a file are checked against. */
 export const MACHINE_LIMITS = {

@@ -201,8 +201,12 @@ function remotePathField(value: unknown, field: string): string {
  *
  * It is compared against what the machine reports and it reaches no command, so
  * the only question is whether it is a version string at all. The set is closed
- * to the shape `parseTmuxVersion` reads, which leaves no quoting question open
- * and no way for a value here to be read as an option.
+ * to the shape an acceptance can hold, `MACHINE_VERSION_PATTERN`, which leaves
+ * no quoting question open and no way for a value here to be read as an option.
+ * PHASE 327: that shape is NARROWER than what `parseTmuxVersion` returns (a git
+ * build's `next-3.9`, a version of 33 characters or more), and Prepare offers no
+ * acceptance for a version outside it, so no row can be written that this rule
+ * would drop.
  */
 function versionField(value: unknown, field: string): string {
   const text = plainString(value, field, 32);

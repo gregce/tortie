@@ -31,6 +31,10 @@
  *     PHASE 324: that refusal is never asked of a version Tortie has measured,
  *     because measured beats accepted, so a machine accepted at 3.5a that now
  *     reports 3.6b is prepared as any measured machine is.
+ *     PHASE 327: an acceptance is offered, and that refusal asked, only for a
+ *     version an acceptance can hold (`machineVersionAcceptable`), which is
+ *     what the accept door takes. A git build's `next-3.9` gets the plain
+ *     refusal with no offer, no sheet and no button.
  *  5. `ensureRemoteServer`. Boot, PATH capture, options, read back.
  *  5a. PHASE 84. Start the machine's feed, which is what makes its sessions
  *     appear. Before this phase Prepare reported success and started nothing
@@ -157,7 +161,9 @@ import { startMachineFeed } from './remote-sessions';
 // the prepared arm with `void`, so the answer is warm before any create
 // sheet opens and nothing a person waits on waits for it.
 import { scanMachineAgents } from './machine-agents';
-import { describeMachine, type MachineExecutionFields } from './confirm';
+import { acceptSheetFor, type MachineExecutionFields } from './confirm';
+// PHASE 327. The question the accept door asks, asked of the mismatch arm.
+import { machineVersionAcceptable } from '@shared/machines';
 // PHASE 340 (D24). The last Prepare's answer, in memory, for the Settings row.
 import { noteRowSignIn } from './row-facts';
 
@@ -496,33 +502,11 @@ export async function prepareMachineOnce(
   // replaces it.
   noteFarServerVersion(input.machineId, version);
 
-  /**
-   * The sheet a person reads to accept the version this machine reports.
-   *
-   * It is `describeMachine` over the row's own fields with the accepted version
-   * set to what the machine reported, so the hash on it is the hash
-   * `machines:acceptVersion` recomputes before it writes anything. A machine
-   * that named no version gets no sheet, because there is nothing to bind an
-   * acceptance to.
-   */
-  const sheetFor = (
-    reported: string | null
-  ): MachinePrepareResult['acceptSheet'] => {
-    if (reported === null) return null;
-    const summary = describeMachine(input.machineId, {
-      ...input.fields,
-      acceptedTmuxVersion: reported
-    });
-    return {
-      hash: summary.hash,
-      lines: [...summary.lines],
-      warning: summary.warning,
-      // PHASE 101. The row's own write root decides this, and an acceptance
-      // sheet for a machine that already grants saving draws the paragraph
-      // exactly as the ordinary confirm sheet does.
-      writeHonesty: summary.writeHonesty
-    };
-  };
+  // The sheet a person reads to accept the version this machine reports is
+  // composed by `acceptSheetFor` (`./confirm.ts`), which answers null for a
+  // machine that named no version and, since PHASE 327, for a version an
+  // acceptance cannot hold, asking the question the accept door asks. Both arms
+  // below call it, so no arm draws a sheet the door then refuses.
 
   const gate = decideRemoteVersionGate(
     version,
@@ -557,10 +541,21 @@ export async function prepareMachineOnce(
   // Nothing is dropped. The acceptance stays in the row and in the hash, so the
   // person's confirmation stands and a Tortie that has not measured that
   // version still finds it accepted.
+  //
+  // PHASE 327. It is asked ONLY of a version an acceptance can hold. Its words
+  // say "Accept the version it runs now" and its sheet accepts it, and for a
+  // version the accept door refuses (`next-3.9`, which a build from tmux's own
+  // git source prints, or one of 33 characters or more) both were a dead end:
+  // the button was refused "not a version Tortie can read" and stayed. Such a
+  // version falls through to the plain refusal below, which can only refuse it,
+  // because no measured row and no stored acceptance fails the pattern
+  // (condition 150 (b), and the schema drops a row whose value does), and that
+  // arm draws no offer and no sheet for it.
   if (
     gate.kind === 'unmeasured' &&
     accepted !== null &&
-    decideRemoteVersionGate(accepted).kind !== 'measured'
+    decideRemoteVersionGate(accepted).kind !== 'measured' &&
+    machineVersionAcceptable(gate.version)
   ) {
     const copy = composeOutcomeCopy('version-unmeasured', {
       resolvedPath: ctx.remoteTmuxPath,
@@ -578,13 +573,15 @@ export async function prepareMachineOnce(
       alarm: copy.alarm,
       headline: copy.headline,
       detail: `${MACHINE_VERSION_ACCEPT_MISMATCH} ${MACHINE_VERSION_ACCEPT_OFFER}`,
-      acceptSheet: sheetFor(version),
+      acceptSheet: acceptSheetFor(input.machineId, input.fields, version),
       durationMs: Date.now() - startedAt
     };
   }
 
   if (gate.kind !== 'measured' && gate.kind !== 'accepted') {
-    const sheet = sheetFor(version);
+    // PHASE 327. Null for a version an acceptance cannot hold, so the copy
+    // below carries no offer and the row draws no sheet and no button.
+    const sheet = acceptSheetFor(input.machineId, input.fields, version);
     const copy = composeOutcomeCopy('version-unmeasured', {
       resolvedPath: ctx.remoteTmuxPath,
       version,
@@ -595,6 +592,17 @@ export async function prepareMachineOnce(
       `${input.machineId} reports tmux ${version ?? 'nothing at all'} and this ` +
         `release has measured ${supported.join(', ') || 'none'}, so nothing was started`
     );
+    // PHASE 327. Said in the log alone, never drawn: a version was read and
+    // no acceptance was offered for it, with the accepted version beside it
+    // when one is stored, so the log still says what the mismatch arm's line
+    // said for such a machine.
+    if (version !== null && sheet === null) {
+      machinesLog.warn(
+        `${input.machineId} reports tmux ${version}, which an acceptance cannot hold` +
+          `${accepted !== null ? ` (the version accepted for it is ${accepted})` : ''}` +
+          `, so no acceptance was offered`
+      );
+    }
     return {
       ...base,
       version,

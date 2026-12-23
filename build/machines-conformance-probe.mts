@@ -3944,6 +3944,121 @@ const p342 = await (async () => {
   return { loadErrors, options, rows, setUp, asSession, sentences, entry, names, scripts };
 })();
 
+// ---------------------------------------------------------------------------
+// Phase 327, condition 150. The offer and the door ask one question.
+// ---------------------------------------------------------------------------
+//
+// THE MODULES THIS BLOCK LOADS, said here rather than left to be noticed.
+// `src/shared/machines.ts` is pure data and one pure test of a pattern.
+// `confirm.ts` is already loaded above; only its pure `acceptSheetFor` and
+// `describeMachine` are called. `connection-test.ts` is already loaded above;
+// only its pure `checkVersionOf` is called. `../tmux/version.ts` is already
+// loaded above; only its pure `parseTmuxVersion` is called. No command runs,
+// no file is opened for writing and nothing is spawned.
+//
+// THE TABLE IS OF RAW ANSWERS, not of versions: every string is fed through
+// the SHIPPING parser in the shape a machine prints it, the program's `-V`
+// line and the server's bare `#{version}`, because a version the parser
+// returns and the pattern refuses (a git build's `next-3.9`, a version of 33
+// characters or more) is the whole defect (build/p327/SPEC.md §2).
+const p327 = await (async () => {
+  const loadErrors: Record<string, string> = {};
+  const load = optionalLoader(loadErrors);
+  const fnOf = <T>(mod: Record<string, unknown> | null, name: string, key: string): T | null => {
+    if (mod === null) return null;
+    if (typeof mod[name] !== 'function') {
+      loadErrors[`${key}.${name}`] = `${key} exports no function ${name}`;
+      return null;
+    }
+    return mod[name] as T;
+  };
+  const shared = await load('sharedMachines', 'src/shared/machines.ts');
+  const confirmMod = await load('confirm', 'src/main/machines/confirm.ts');
+  const testMod = await load('connection-test', 'src/main/machines/connection-test.ts');
+  const versionMod = await load('version', 'src/main/tmux/version.ts');
+  const acceptable = fnOf<(v: string) => boolean>(shared, 'machineVersionAcceptable', 'sharedMachines');
+  const sheetFor = fnOf<(id: string, f: MachineExecutionFields, v: string | null) => { hash: string; lines: string[] } | null>(
+    confirmMod,
+    'acceptSheetFor',
+    'confirm'
+  );
+  const parse = fnOf<(t: string) => string | null>(versionMod, 'parseTmuxVersion', 'version');
+  const checkVersion = fnOf<(facts: Record<string, unknown>) => { version: string | null }>(
+    testMod,
+    'checkVersionOf',
+    'connection-test'
+  );
+  const pattern = typeof shared?.['MACHINE_VERSION_PATTERN'] === 'string' ? (shared['MACHINE_VERSION_PATTERN'] as string) : null;
+  const measured = TESTED_REMOTE_TMUX_VERSIONS.map((row) => row.version);
+
+  // Research 131's printed strings (its §2.5 matrix and §7), the measured
+  // list, the development lines a git build has printed, the edges of the
+  // pattern's length, and shapes the parser's two arms treat differently.
+  const digitLed = (n: number): string => `3${'a'.repeat(n - 1)}`;
+  const versions = [
+    '3.2a', '3.3a', '3.4', '3.5a', '3.6', '3.6a', '3.6b', '3.7', '3.7b', '3.7c', '3.8-rc', '3.1c', '3.0a',
+    ...measured,
+    'next-3.7', 'next-3.8', 'next-3.9',
+    digitLed(31), digitLed(32), digitLed(33), digitLed(64),
+    '0.0-p327-made-up', '-3.7c', '3.7c;', '3.7c$', 'v3.7c', '3.7c+git'
+  ];
+  // Condition 45's hostile values, read from this probe's own table.
+  const hostile = BAD_ROWS.filter((row) => row.field === 'acceptedTmuxVersion').map(
+    (row) => String((row.row as Record<string, unknown>)['acceptedTmuxVersion'])
+  );
+  const raws: { raw: string; shape: 'program' | 'server' }[] = [
+    ...versions.map((v) => ({ raw: `tmux ${v}`, shape: 'program' as const })),
+    ...versions.map((v) => ({ raw: v, shape: 'server' as const })),
+    ...hostile.map((v) => ({ raw: `tmux ${v}`, shape: 'program' as const })),
+    ...hostile.map((v) => ({ raw: v, shape: 'server' as const })),
+    { raw: 'TMUX 3.7c', shape: 'program' },
+    { raw: 'tmux 3.7c\r', shape: 'program' },
+    { raw: 'tmux 3.7c; rm -rf /', shape: 'program' },
+    { raw: 'tmux $(id)', shape: 'program' },
+    { raw: 'tmux 3.7c\ttab', shape: 'program' }
+  ];
+  const ID327 = 'p327';
+  const table =
+    acceptable === null || sheetFor === null || parse === null || pattern === null
+      ? []
+      : raws.map(({ raw, shape }) => {
+          const parsed = parse(raw);
+          if (parsed === null) return { raw, shape, parsed, acceptable: null, pattern: null, offered: null, hashAgrees: null, checkAgrees: null };
+          const sheet = sheetFor(ID327, BASE, parsed);
+          const ok = acceptable(parsed);
+          const check =
+            shape !== 'program' || checkVersion === null
+              ? null
+              : checkVersion({
+                  user: null,
+                  os: null,
+                  login: 'read',
+                  candidates: [{ source: 'login', path: '/usr/bin/tmux' }],
+                  typedMissing: false,
+                  version: raw,
+                  vskip: null
+                });
+          return {
+            raw,
+            shape,
+            parsed,
+            acceptable: ok,
+            pattern: new RegExp(pattern).test(parsed),
+            offered: sheet !== null,
+            hashAgrees:
+              sheet === null ? null : sheet.hash === describeMachine(ID327, { ...BASE, acceptedTmuxVersion: parsed }).hash,
+            // Add a machine's check: a version exactly when an acceptance can hold it.
+            checkAgrees: check === null ? null : (check.version !== null) === ok
+          };
+        });
+  return {
+    loadErrors,
+    table,
+    nullOffered: sheetFor === null ? null : sheetFor(ID327, BASE, null) !== null,
+    measured: acceptable === null ? [] : measured.map((v) => ({ version: v, acceptable: acceptable(v) }))
+  };
+})();
+
 process.stdout.write(
   JSON.stringify({
     id: ID,
@@ -3955,6 +4070,8 @@ process.stdout.write(
     phase340: p340,
     // Phase 342, conditions 142 to 149.
     phase342: p342,
+    // Phase 327, condition 150.
+    phase327: p327,
     base,
     sameAgain: machineExecutionHash(ID, { ...BASE }),
     fields: fieldRows,

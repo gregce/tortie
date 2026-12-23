@@ -152,6 +152,22 @@ describe('readRemoteTmuxVersion', () => {
     expect(await readRemoteTmuxVersion(CTX)).toEqual({ kind: 'unreadable' });
   });
 
+  /**
+   * PHASE 327. A build from tmux's own git source. Its server answers the bare
+   * `next-3.9`, which the bare arm refuses because it does not start with a
+   * digit, so the program's `-V` is read and its prefix arm takes the token.
+   * Phase 327's reasoning rests on this reading, so it is pinned as it is.
+   */
+  it('P327-9 reads a git build as next-3.9, from the program, beside a server that answered', async () => {
+    verbAnswer = 'next-3.9\n';
+    shellAnswer = 'tmux next-3.9\n';
+    expect(await readRemoteTmuxVersion(CTX)).toEqual({
+      kind: 'version',
+      version: 'next-3.9',
+      from: 'program'
+    });
+  });
+
   it('keeps the unreadable answer for a failure nothing recognises', async () => {
     verbAnswer = NO_SERVER;
     shellAnswer = new Error('something nobody wrote a phrase for');
@@ -219,13 +235,20 @@ describe('prepareMachine', () => {
     );
   });
 
-  it('offers a sheet only for a machine that named a version', () => {
-    const composer = src.slice(
-      src.indexOf('const sheetFor ='),
-      src.indexOf('// PHASE 83. The arm that stops')
-    );
-    expect(composer).toContain("if (reported === null) return null;");
-    expect(composer).toContain('acceptedTmuxVersion: reported');
+  it('P327-7 offers a sheet only through the one composer, in both arms', () => {
+    // PHASE 327. The sheet was composed here (`sheetFor`), for any version
+    // named; it is now `acceptSheetFor` in ./confirm.ts, which asks the accept
+    // door's own question. Both arms call it and nothing here composes one.
+    const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+    expect(code.split('acceptSheetFor(input.machineId, input.fields, version)').length - 1).toBe(2);
+    expect(code).not.toContain('describeMachine(');
+    expect(code).not.toContain('const sheetFor');
+  });
+
+  it('P327-8 asks the mismatch arm only of a version an acceptance can hold', () => {
+    const at = src.indexOf("gate.kind === 'unmeasured' &&");
+    const condition = src.slice(at, src.indexOf(') {', at));
+    expect(condition).toContain('machineVersionAcceptable(gate.version)');
   });
 
   it('composes no argv out of the accepted version', () => {

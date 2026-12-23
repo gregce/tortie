@@ -414,7 +414,9 @@ export interface MachinePrepareResult {
    * machine reports.
    *
    * Set only when the class is `version-unmeasured` and the machine named a
-   * version. A machine that would not name one has nothing to accept, and a
+   * version an acceptance can hold (Phase 327: `machineVersionAcceptable`, the
+   * question the accept door asks). A machine that would not name one has
+   * nothing to accept, and a
    * machine Tortie has measured needs no acceptance. Null on every other
    * outcome.
    *

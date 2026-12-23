@@ -44,7 +44,8 @@ export type MachineChip = keyof typeof CHIP_WORDS;
  * The one next step a row offers, or none.
  *
  *  - `review` opens the agreement panel of a row nobody confirmed as it is.
- *  - `review-version` runs Prepare so Phase 83's acceptance sheet is drawn.
+ *  - `review-version` runs Prepare so Phase 83's acceptance sheet is drawn,
+ *    where one can be (Phase 327).
  *  - `set-up-sign-in` starts the saved check, whose key step is the way in.
  *  - `open-folder` opens the main window's folder sheet on this machine.
  *  - `prepare` is the Prepare call, as it always was.

@@ -1,0 +1,1345 @@
+{
+ "about": "probe:p327 grader fixtures. `honest.parent` and `honest.head` are the two legs of the integrator's real run of probe:p327 (the parent at 5551e4e9, then HEAD, 2026-12-22), their scratch paths, socket and account name rewritten and the history reading made up. Every patch is a [dotted path, value] pair applied to an arm's READING (readingOf), and `needHostile` patches the parent arm itself.",
+ "honest": {
+  "head": {
+   "build": "head",
+   "checkout": "<the HEAD checkout>",
+   "arms": {
+    "C1": {
+     "planted": "0.0-p327-made-up",
+     "pressed": "prepare",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 0.0-p327-made-up. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+     "version": "0.0-p327-made-up",
+     "buttons": 1,
+     "acceptBlocks": 1,
+     "sheetLines": [
+      "Machine: 127.0.0.1",
+      "Signs in as: p327",
+      "Port: 37371",
+      "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+      "Accepts this version of the program, which Tortie has not measured: 0.0-p327-made-up"
+     ],
+     "sheetWarning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "0.0-p327-made-up",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 0.0-p327-made-up. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "sheet": {
+       "hash": "0e84dbfff98e215fafc2c3ff42a40eae25dd72fb276fde85cbd72e2a45ad19a2",
+       "lines": [
+        "Machine: 127.0.0.1",
+        "Signs in as: p327",
+        "Port: 37371",
+        "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+        "Accepts this version of the program, which Tortie has not measured: 0.0-p327-made-up"
+       ],
+       "warning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+       "writeHonesty": null
+      }
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 0.0-p327-made-up. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "step": "review-version",
+      "label": "Review…"
+     }
+    },
+    "C2": {
+     "planted": "3.8-rc",
+     "pressed": "review-version",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 3.8-rc. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+     "version": "3.8-rc",
+     "buttons": 1,
+     "acceptBlocks": 1,
+     "sheetLines": [
+      "Machine: 127.0.0.1",
+      "Signs in as: p327",
+      "Port: 37371",
+      "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+      "Accepts this version of the program, which Tortie has not measured: 3.8-rc"
+     ],
+     "sheetWarning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "3.8-rc",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 3.8-rc. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "sheet": {
+       "hash": "87942c9c61cc3e3cc4e960671c3cfbba60658c1123887c2cef7fa5811cf4dc44",
+       "lines": [
+        "Machine: 127.0.0.1",
+        "Signs in as: p327",
+        "Port: 37371",
+        "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+        "Accepts this version of the program, which Tortie has not measured: 3.8-rc"
+       ],
+       "warning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+       "writeHonesty": null
+      }
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 3.8-rc. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "step": "review-version",
+      "label": "Review…"
+     }
+    },
+    "A": {
+     "planted": "next-3.9",
+     "pressed": "review-version",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.9. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again.",
+     "version": "next-3.9",
+     "buttons": 0,
+     "acceptBlocks": 0,
+     "sheetLines": null,
+     "sheetWarning": null,
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "next-3.9",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.9. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again.",
+      "sheet": null
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}",
+      "-V"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.9. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again.",
+      "step": "review-version",
+      "label": "Review…"
+     },
+     "press": null,
+     "logLine": true
+    },
+    "A8": {
+     "planted": "next-3.8",
+     "pressed": "review-version",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.8. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again.",
+     "version": "next-3.8",
+     "buttons": 0,
+     "acceptBlocks": 0,
+     "sheetLines": null,
+     "sheetWarning": null,
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "next-3.8",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.8. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again.",
+      "sheet": null
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}",
+      "-V"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.8. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again.",
+      "step": "review-version",
+      "label": "Review…"
+     },
+     "press": null,
+     "logLine": true
+    },
+    "A33": {
+     "planted": "3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "pressed": "review-version",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again.",
+     "version": "3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "buttons": 0,
+     "acceptBlocks": 0,
+     "sheetLines": null,
+     "sheetWarning": null,
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again.",
+      "sheet": null
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again.",
+      "step": "review-version",
+      "label": "Review…"
+     },
+     "press": null,
+     "logLine": true
+    },
+    "B": {
+     "planted": "next-3.9",
+     "pressed": "prepare",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.9. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again.",
+     "version": "next-3.9",
+     "buttons": 0,
+     "acceptBlocks": 0,
+     "sheetLines": null,
+     "sheetWarning": null,
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "next-3.9",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.9. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again.",
+      "sheet": null
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}",
+      "-V"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.9. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again.",
+      "step": "review-version",
+      "label": "Review…"
+     },
+     "accept": {
+      "ok": true,
+      "stored": "0.0-p327-made-up"
+     },
+     "press": null,
+     "storedAfter": "0.0-p327-made-up",
+     "whatAccepted": "0.0-p327-made-up",
+     "withdraw": {
+      "label": "Stop trusting this machine",
+      "sublabel": "Also takes back version 0.0-p327-made-up",
+      "enabled": true
+     },
+     "logLine": true
+    },
+    "BC": {
+     "planted": "3.8-rc",
+     "pressed": "review-version",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "This machine runs a different version of the program from the one you accepted, so Tortie will not use it. Nothing was started. Accept the version it runs now, or update the program on that machine. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+     "version": "3.8-rc",
+     "buttons": 1,
+     "acceptBlocks": 1,
+     "sheetLines": [
+      "Machine: 127.0.0.1",
+      "Signs in as: p327",
+      "Port: 37371",
+      "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+      "Accepts this version of the program, which Tortie has not measured: 3.8-rc"
+     ],
+     "sheetWarning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "3.8-rc",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "This machine runs a different version of the program from the one you accepted, so Tortie will not use it. Nothing was started. Accept the version it runs now, or update the program on that machine. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "sheet": {
+       "hash": "87942c9c61cc3e3cc4e960671c3cfbba60658c1123887c2cef7fa5811cf4dc44",
+       "lines": [
+        "Machine: 127.0.0.1",
+        "Signs in as: p327",
+        "Port: 37371",
+        "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+        "Accepts this version of the program, which Tortie has not measured: 3.8-rc"
+       ],
+       "warning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+       "writeHonesty": null
+      }
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. This machine runs a different version of the program from the one you accepted, so Tortie will not use it. Nothing was started. Accept the version it runs now, or update the program on that machine. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "step": "review-version",
+      "label": "Review…"
+     }
+    }
+   },
+   "run": {
+    "hooks": {
+     "ok": true,
+     "prepareHooked": true,
+     "acceptHooked": true,
+     "menuHooked": true,
+     "popupHooked": true,
+     "focusHooked": true,
+     "showHooked": true,
+     "errors": []
+    },
+    "agentsHeld": true,
+    "popups": 0,
+    "menus": 0,
+    "focusAttempts": {
+     "focus": 0,
+     "appFocus": 0,
+     "shownInactive": 1
+    },
+    "accepts": [
+     "0.0-p327-made-up"
+    ],
+    "domMenus": 0
+   }
+  },
+  "parent": {
+   "build": "parent",
+   "checkout": "<the parent checkout at 5551e4e9>",
+   "arms": {
+    "C1": {
+     "planted": "0.0-p327-made-up",
+     "pressed": "prepare",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 0.0-p327-made-up. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+     "version": "0.0-p327-made-up",
+     "buttons": 1,
+     "acceptBlocks": 1,
+     "sheetLines": [
+      "Machine: 127.0.0.1",
+      "Signs in as: p327",
+      "Port: 37371",
+      "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+      "Accepts this version of the program, which Tortie has not measured: 0.0-p327-made-up"
+     ],
+     "sheetWarning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "0.0-p327-made-up",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 0.0-p327-made-up. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "sheet": {
+       "hash": "0e84dbfff98e215fafc2c3ff42a40eae25dd72fb276fde85cbd72e2a45ad19a2",
+       "lines": [
+        "Machine: 127.0.0.1",
+        "Signs in as: p327",
+        "Port: 37371",
+        "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+        "Accepts this version of the program, which Tortie has not measured: 0.0-p327-made-up"
+       ],
+       "warning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+       "writeHonesty": null
+      }
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 0.0-p327-made-up. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "step": "review-version",
+      "label": "Review…"
+     }
+    },
+    "C2": {
+     "planted": "3.8-rc",
+     "pressed": "review-version",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 3.8-rc. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+     "version": "3.8-rc",
+     "buttons": 1,
+     "acceptBlocks": 1,
+     "sheetLines": [
+      "Machine: 127.0.0.1",
+      "Signs in as: p327",
+      "Port: 37371",
+      "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+      "Accepts this version of the program, which Tortie has not measured: 3.8-rc"
+     ],
+     "sheetWarning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "3.8-rc",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 3.8-rc. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "sheet": {
+       "hash": "87942c9c61cc3e3cc4e960671c3cfbba60658c1123887c2cef7fa5811cf4dc44",
+       "lines": [
+        "Machine: 127.0.0.1",
+        "Signs in as: p327",
+        "Port: 37371",
+        "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+        "Accepts this version of the program, which Tortie has not measured: 3.8-rc"
+       ],
+       "warning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+       "writeHonesty": null
+      }
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 3.8-rc. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "step": "review-version",
+      "label": "Review…"
+     }
+    },
+    "A": {
+     "planted": "next-3.9",
+     "pressed": "review-version",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.9. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+     "version": "next-3.9",
+     "buttons": 1,
+     "acceptBlocks": 1,
+     "sheetLines": [
+      "Machine: 127.0.0.1",
+      "Signs in as: p327",
+      "Port: 37371",
+      "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+      "Accepts this version of the program, which Tortie has not measured: next-3.9"
+     ],
+     "sheetWarning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "next-3.9",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.9. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "sheet": {
+       "hash": "5f67125c5e969c95c46ae05125065d4a4b41cd96ea1228083835772196db0f87",
+       "lines": [
+        "Machine: 127.0.0.1",
+        "Signs in as: p327",
+        "Port: 37371",
+        "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+        "Accepts this version of the program, which Tortie has not measured: next-3.9"
+       ],
+       "warning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+       "writeHonesty": null
+      }
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}",
+      "-V"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.9. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "step": "review-version",
+      "label": "Review…"
+     },
+     "press": {
+      "first": {
+       "ok": false,
+       "version": "next-3.9",
+       "error": "{\"code\":\"INVALID_INPUT\",\"message\":\"Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.\"}",
+       "rowError": "Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.",
+       "stored": null,
+       "buttonsAfter": 1
+      },
+      "second": {
+       "ok": false,
+       "version": "next-3.9",
+       "error": "{\"code\":\"INVALID_INPUT\",\"message\":\"Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.\"}",
+       "rowError": "Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.",
+       "stored": null,
+       "buttonsAfter": 1
+      }
+     },
+     "logLine": false
+    },
+    "A8": {
+     "planted": "next-3.8",
+     "pressed": "review-version",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.8. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+     "version": "next-3.8",
+     "buttons": 1,
+     "acceptBlocks": 1,
+     "sheetLines": [
+      "Machine: 127.0.0.1",
+      "Signs in as: p327",
+      "Port: 37371",
+      "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+      "Accepts this version of the program, which Tortie has not measured: next-3.8"
+     ],
+     "sheetWarning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "next-3.8",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.8. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "sheet": {
+       "hash": "b5065185782b7cb3d0958c9563959ae2f19e7eb4797ad380bc9c1f6e1d53c128",
+       "lines": [
+        "Machine: 127.0.0.1",
+        "Signs in as: p327",
+        "Port: 37371",
+        "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+        "Accepts this version of the program, which Tortie has not measured: next-3.8"
+       ],
+       "warning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+       "writeHonesty": null
+      }
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}",
+      "-V"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.8. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "step": "review-version",
+      "label": "Review…"
+     },
+     "press": {
+      "first": {
+       "ok": false,
+       "version": "next-3.8",
+       "error": "{\"code\":\"INVALID_INPUT\",\"message\":\"Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.\"}",
+       "rowError": "Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.",
+       "stored": null,
+       "buttonsAfter": 1
+      },
+      "second": {
+       "ok": false,
+       "version": "next-3.8",
+       "error": "{\"code\":\"INVALID_INPUT\",\"message\":\"Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.\"}",
+       "rowError": "Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.",
+       "stored": null,
+       "buttonsAfter": 1
+      }
+     },
+     "logLine": false
+    },
+    "A33": {
+     "planted": "3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "pressed": "review-version",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+     "version": "3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "buttons": 1,
+     "acceptBlocks": 1,
+     "sheetLines": [
+      "Machine: 127.0.0.1",
+      "Signs in as: p327",
+      "Port: 37371",
+      "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+      "Accepts this version of the program, which Tortie has not measured: 3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     ],
+     "sheetWarning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "sheet": {
+       "hash": "a7a3b62a79c4c52ad5bc3786b4672fb599b09aed04cff455419f07ef4d756c5f",
+       "lines": [
+        "Machine: 127.0.0.1",
+        "Signs in as: p327",
+        "Port: 37371",
+        "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+        "Accepts this version of the program, which Tortie has not measured: 3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx"
+       ],
+       "warning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+       "writeHonesty": null
+      }
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "step": "review-version",
+      "label": "Review…"
+     },
+     "press": {
+      "first": {
+       "ok": false,
+       "version": "3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "error": "{\"code\":\"INVALID_INPUT\",\"message\":\"Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.\"}",
+       "rowError": "Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.",
+       "stored": null,
+       "buttonsAfter": 1
+      },
+      "second": {
+       "ok": false,
+       "version": "3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "error": "{\"code\":\"INVALID_INPUT\",\"message\":\"Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.\"}",
+       "rowError": "Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.",
+       "stored": null,
+       "buttonsAfter": 1
+      }
+     },
+     "logLine": false
+    },
+    "B": {
+     "planted": "next-3.9",
+     "pressed": "prepare",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "This machine runs a different version of the program from the one you accepted, so Tortie will not use it. Nothing was started. Accept the version it runs now, or update the program on that machine. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+     "version": "next-3.9",
+     "buttons": 1,
+     "acceptBlocks": 1,
+     "sheetLines": [
+      "Machine: 127.0.0.1",
+      "Signs in as: p327",
+      "Port: 37371",
+      "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+      "Accepts this version of the program, which Tortie has not measured: next-3.9"
+     ],
+     "sheetWarning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "next-3.9",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "This machine runs a different version of the program from the one you accepted, so Tortie will not use it. Nothing was started. Accept the version it runs now, or update the program on that machine. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "sheet": {
+       "hash": "5f67125c5e969c95c46ae05125065d4a4b41cd96ea1228083835772196db0f87",
+       "lines": [
+        "Machine: 127.0.0.1",
+        "Signs in as: p327",
+        "Port: 37371",
+        "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+        "Accepts this version of the program, which Tortie has not measured: next-3.9"
+       ],
+       "warning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+       "writeHonesty": null
+      }
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}",
+      "-V"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. This machine runs a different version of the program from the one you accepted, so Tortie will not use it. Nothing was started. Accept the version it runs now, or update the program on that machine. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "step": "review-version",
+      "label": "Review…"
+     },
+     "accept": {
+      "ok": true,
+      "stored": "0.0-p327-made-up"
+     },
+     "press": {
+      "first": {
+       "ok": false,
+       "version": "next-3.9",
+       "error": "{\"code\":\"INVALID_INPUT\",\"message\":\"Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.\"}",
+       "rowError": "Tortie did not accept that value for p327-m, because it is not a version Tortie can read. A version looks like 3.7c. Nothing was written and nothing was started.",
+       "stored": "0.0-p327-made-up",
+       "buttonsAfter": 1
+      },
+      "second": null
+     },
+     "storedAfter": "0.0-p327-made-up",
+     "whatAccepted": "0.0-p327-made-up",
+     "withdraw": {
+      "label": "Stop trusting this machine",
+      "sublabel": "Also takes back version 0.0-p327-made-up",
+      "enabled": true
+     },
+     "logLine": false
+    },
+    "BC": {
+     "planted": "3.8-rc",
+     "pressed": "review-version",
+     "class": "version-unmeasured",
+     "headline": "Tortie has not measured the program this machine runs.",
+     "detail": "This machine runs a different version of the program from the one you accepted, so Tortie will not use it. Nothing was started. Accept the version it runs now, or update the program on that machine. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+     "version": "3.8-rc",
+     "buttons": 1,
+     "acceptBlocks": 1,
+     "sheetLines": [
+      "Machine: 127.0.0.1",
+      "Signs in as: p327",
+      "Port: 37371",
+      "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+      "Accepts this version of the program, which Tortie has not measured: 3.8-rc"
+     ],
+     "sheetWarning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+     "answer": {
+      "id": "p327-m",
+      "class": "version-unmeasured",
+      "version": "3.8-rc",
+      "headline": "Tortie has not measured the program this machine runs.",
+      "detail": "This machine runs a different version of the program from the one you accepted, so Tortie will not use it. Nothing was started. Accept the version it runs now, or update the program on that machine. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "sheet": {
+       "hash": "87942c9c61cc3e3cc4e960671c3cfbba60658c1123887c2cef7fa5811cf4dc44",
+       "lines": [
+        "Machine: 127.0.0.1",
+        "Signs in as: p327",
+        "Port: 37371",
+        "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+        "Accepts this version of the program, which Tortie has not measured: 3.8-rc"
+       ],
+       "warning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+       "writeHonesty": null
+      }
+     },
+     "argv": [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}"
+     ],
+     "chip": {
+      "chip": "new-version",
+      "word": "New version",
+      "hover": "Tortie has not measured the program this machine runs. This machine runs a different version of the program from the one you accepted, so Tortie will not use it. Nothing was started. Accept the version it runs now, or update the program on that machine. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+      "step": "review-version",
+      "label": "Review…"
+     }
+    }
+   },
+   "run": {
+    "hooks": {
+     "ok": true,
+     "prepareHooked": true,
+     "acceptHooked": true,
+     "menuHooked": true,
+     "popupHooked": true,
+     "focusHooked": true,
+     "showHooked": true,
+     "errors": []
+    },
+    "agentsHeld": true,
+    "popups": 0,
+    "menus": 0,
+    "focusAttempts": {
+     "focus": 0,
+     "appFocus": 0,
+     "shownInactive": 2
+    },
+    "accepts": [
+     "next-3.9",
+     "next-3.9",
+     "next-3.8",
+     "next-3.8",
+     "3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "0.0-p327-made-up",
+     "next-3.9"
+    ],
+    "domMenus": 0
+   }
+  },
+  "facts": {
+   "offer": "You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again.",
+   "mismatch": "This machine runs a different version of the program from the one you accepted, so Tortie will not use it. Nothing was started. Accept the version it runs now, or update the program on that machine.",
+   "describe": {
+    "C1": {
+     "hash": "0e84dbfff98e215fafc2c3ff42a40eae25dd72fb276fde85cbd72e2a45ad19a2",
+     "lines": [
+      "Machine: 127.0.0.1",
+      "Signs in as: p327",
+      "Port: 37371",
+      "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+      "Accepts this version of the program, which Tortie has not measured: 0.0-p327-made-up"
+     ]
+    },
+    "C2": {
+     "hash": "87942c9c61cc3e3cc4e960671c3cfbba60658c1123887c2cef7fa5811cf4dc44",
+     "lines": [
+      "Machine: 127.0.0.1",
+      "Signs in as: p327",
+      "Port: 37371",
+      "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+      "Accepts this version of the program, which Tortie has not measured: 3.8-rc"
+     ]
+    },
+    "BC": {
+     "hash": "87942c9c61cc3e3cc4e960671c3cfbba60658c1123887c2cef7fa5811cf4dc44",
+     "lines": [
+      "Machine: 127.0.0.1",
+      "Signs in as: p327",
+      "Port: 37371",
+      "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+      "Accepts this version of the program, which Tortie has not measured: 3.8-rc"
+     ]
+    }
+   },
+   "acceptable": {
+    "0.0-p327-made-up": true,
+    "3.8-rc": true,
+    "next-3.9": false,
+    "next-3.8": false,
+    "3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx": false
+   },
+   "top": {
+    "historyBefore": "1000 1700000000 / 2000 1700000000",
+    "historyAfter": "1000 1700000000 / 2000 1700000000",
+    "preflights": [
+     true,
+     true
+    ],
+    "samples": 33,
+    "violations": 0,
+    "violationLines": [],
+    "left": 0,
+    "ended": [],
+    "launchErrors": []
+   }
+  }
+ },
+ "breaks": {
+  "C1": {
+   "both builds read version-unmeasured for the planted version": [
+    [
+     "head.class",
+     "unknown"
+    ]
+   ],
+   "both builds drew one Accept button over a sheet main sent": [
+    [
+     "head.buttons",
+     0
+    ]
+   ],
+   "both details end with the offer": [
+    [
+     "parent.detail",
+     "Nothing was changed on either machine."
+    ]
+   ]
+  },
+  "A": {
+   "HEAD read version-unmeasured for the planted version with the parent's headline": [
+    [
+     "head.headline",
+     "Another headline."
+    ]
+   ],
+   "HEAD drew no Accept button and no sheet, and main sent none": [
+    [
+     "head.buttons",
+     1
+    ]
+   ],
+   "HEAD's detail holds no offer, and with the offer after it is the parent's detail": [
+    [
+     "head.detail",
+     "Something else entirely."
+    ]
+   ],
+   "HEAD's log says no acceptance was offered": [
+    [
+     "head.logLine",
+     false
+    ]
+   ]
+  },
+  "B": {
+   "HEAD drew arm A's plain refusal, with no mismatch sentence": [
+    [
+     "head.detail",
+     "This machine runs a different version of the program from the one you accepted, so Tortie will not use it. Nothing was started. Accept the version it runs now, or update the program on that machine. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again."
+    ]
+   ],
+   "HEAD drew no Accept button and no sheet, and main sent none": [
+    [
+     "head.answer.sheet",
+     {
+      "hash": "x",
+      "lines": [],
+      "warning": "",
+      "writeHonesty": null
+     }
+    ]
+   ],
+   "the acceptance on disk did not move": [
+    [
+     "head.storedAfter",
+     null
+    ]
+   ],
+   "the What panel still draws the accepted version": [
+    [
+     "head.whatAccepted",
+     null
+    ]
+   ],
+   "Withdraw is still offered with the parent's label and sublabel": [
+    [
+     "head.withdraw.sublabel",
+     "Also takes back version 9.9"
+    ]
+   ],
+   "HEAD's log names the withheld offer and the accepted version": [
+    [
+     "head.logLine",
+     false
+    ]
+   ]
+  },
+  "BC": {
+   "both builds drew the mismatch sentence then the offer": [
+    [
+     "head.detail",
+     "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.9. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again."
+    ]
+   ],
+   "both builds drew one Accept button over a sheet main sent": [
+    [
+     "parent.buttons",
+     0
+    ]
+   ]
+  },
+  "SAME": {
+   "the headline, detail, drawn lines and warning are the parent's": [
+    [
+     "pairs.C2.head.sheetWarning",
+     "A warning that moved."
+    ]
+   ],
+   "the sheet's hash, lines, warning and write sentence are the parent's": [
+    [
+     "pairs.BC.head.answer.sheet.writeHonesty",
+     "A sentence that moved."
+    ]
+   ],
+   "each sheet's hash and lines are describeMachine's at HEAD": [
+    [
+     "describe.C1.hash",
+     "0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+   ],
+   "the chip and next step after A and B are the parent's": [
+    [
+     "chips.A.head.label",
+     "Prepare this machine"
+    ]
+   ],
+   "HEAD's hover is the parent's less the offer after A, and arm A's after B": [
+    [
+     "chips.B.head.hover",
+     "Tortie has not measured the program this machine runs. This machine runs a different version of the program from the one you accepted, so Tortie will not use it. Nothing was started. Accept the version it runs now, or update the program on that machine. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again."
+    ]
+   ]
+  },
+  "D": {
+   "every Prepare of A, A8, A33 and B read the version and nothing else, at both builds": [
+    [
+     "windows.A.head",
+     [
+      "-L s -f /dev/null start-server"
+     ]
+    ],
+    [
+     "windows.A.parent",
+     [
+      "-L s -f /dev/null start-server"
+     ]
+    ]
+   ],
+   "the same lines at both builds": [
+    [
+     "windows.A8.head",
+     [
+      "-V"
+     ]
+    ]
+   ],
+   "no accept request at HEAD named a version an acceptance cannot hold": [
+    [
+     "accepts",
+     [
+      {
+       "version": "next-3.9",
+       "acceptable": false
+      }
+     ]
+    ]
+   ]
+  },
+  "RUN": {
+   "no native menu opened at either launch": [
+    [
+     "head.popups",
+     1
+    ]
+   ],
+   "no window took the keyboard at either launch": [
+    [
+     "parent.hooks.focusHooked",
+     false
+    ]
+   ],
+   "every probed agent row resolved nowhere at either launch": [
+    [
+     "head.agentsHeld",
+     false
+    ]
+   ],
+   "the stand-in and the ssh wrapper were the committed bytes at every launch": [
+    [
+     "top.preflights",
+     [
+      true,
+      false
+     ]
+    ]
+   ],
+   "the sampler saw no ssh of the run without -F none": [
+    [
+     "top.violations",
+     1
+    ]
+   ],
+   "his history did not move": [
+    [
+     "top.historyAfter",
+     "moved"
+    ]
+   ],
+   "nothing of the run was left": [
+    [
+     "top.left",
+     1
+    ]
+   ]
+  },
+  "C2": {
+   "both builds read version-unmeasured for the planted version": [
+    [
+     "head.class",
+     "unknown"
+    ]
+   ],
+   "both builds drew one Accept button over a sheet main sent": [
+    [
+     "head.buttons",
+     0
+    ]
+   ],
+   "both details end with the offer": [
+    [
+     "parent.detail",
+     "Nothing was changed on either machine."
+    ]
+   ]
+  },
+  "A8": {
+   "HEAD read version-unmeasured for the planted version with the parent's headline": [
+    [
+     "head.headline",
+     "Another headline."
+    ]
+   ],
+   "HEAD drew no Accept button and no sheet, and main sent none": [
+    [
+     "head.buttons",
+     1
+    ]
+   ],
+   "HEAD's detail holds no offer, and with the offer after it is the parent's detail": [
+    [
+     "head.detail",
+     "Something else entirely."
+    ]
+   ],
+   "HEAD's log says no acceptance was offered": [
+    [
+     "head.logLine",
+     false
+    ]
+   ]
+  },
+  "A33": {
+   "HEAD read version-unmeasured for the planted version with the parent's headline": [
+    [
+     "head.headline",
+     "Another headline."
+    ]
+   ],
+   "HEAD drew no Accept button and no sheet, and main sent none": [
+    [
+     "head.buttons",
+     1
+    ]
+   ],
+   "HEAD's detail holds no offer, and with the offer after it is the parent's detail": [
+    [
+     "head.detail",
+     "Something else entirely."
+    ]
+   ],
+   "HEAD's log says no acceptance was offered": [
+    [
+     "head.logLine",
+     false
+    ]
+   ]
+  }
+ },
+ "hostile": [
+  {
+   "what": "a HEAD that still drew the Accept button and its sheet",
+   "arm": "A",
+   "clause": "HEAD drew no Accept button and no sheet, and main sent none",
+   "patches": [
+    [
+     "head.buttons",
+     1
+    ],
+    [
+     "head.acceptBlocks",
+     1
+    ],
+    [
+     "head.answer.sheet",
+     {
+      "hash": "5f67125c5e969c95c46ae05125065d4a4b41cd96ea1228083835772196db0f87",
+      "lines": [
+       "Machine: 127.0.0.1",
+       "Signs in as: p327",
+       "Port: 37371",
+       "Runs this program on that machine: /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux",
+       "Accepts this version of the program, which Tortie has not measured: next-3.9"
+      ],
+      "warning": "This names a machine Tortie will sign in to as you, and a program it will run there with your files and your credentials.",
+      "writeHonesty": null
+     }
+    ]
+   ]
+  },
+  {
+   "what": "a HEAD whose detail kept the offer",
+   "arm": "A33",
+   "clause": "HEAD's detail holds no offer, and with the offer after it is the parent's detail",
+   "patches": [
+    [
+     "head.detail",
+     "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version 3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again."
+    ]
+   ]
+  },
+  {
+   "what": "a HEAD that drew the mismatch sentence over next-3.9",
+   "arm": "B",
+   "clause": "HEAD drew arm A's plain refusal, with no mismatch sentence",
+   "patches": [
+    [
+     "head.detail",
+     "This machine runs a different version of the program from the one you accepted, so Tortie will not use it. Nothing was started. Accept the version it runs now, or update the program on that machine. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again."
+    ]
+   ]
+  },
+  {
+   "what": "a HEAD whose C1 hash moved",
+   "arm": "SAME",
+   "clause": "each sheet's hash and lines are describeMachine's at HEAD",
+   "patches": [
+    [
+     "pairs.C1.head.answer.sheet.hash",
+     "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    ]
+   ]
+  },
+  {
+   "what": "a HEAD whose C2 offer vanished",
+   "arm": "C2",
+   "clause": "both builds drew one Accept button over a sheet main sent",
+   "patches": [
+    [
+     "head.buttons",
+     0
+    ],
+    [
+     "head.acceptBlocks",
+     0
+    ],
+    [
+     "head.answer.sheet",
+     null
+    ]
+   ]
+  },
+  {
+   "what": "a HEAD that asked the door for next-3.9",
+   "arm": "D",
+   "clause": "no accept request at HEAD named a version an acceptance cannot hold",
+   "patches": [
+    [
+     "accepts",
+     [
+      {
+       "version": "0.0-p327-made-up",
+       "acceptable": true
+      },
+      {
+       "version": "next-3.9",
+       "acceptable": false
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "what": "a HEAD Prepare that sent a set-up verb",
+   "arm": "D",
+   "clause": "every Prepare of A, A8, A33 and B read the version and nothing else, at both builds",
+   "patches": [
+    [
+     "windows.B.head",
+     [
+      "-L gmux-p327-run-1 -f /dev/null display-message -p #{version}",
+      "-V",
+      "-L s -f /dev/null new-session -d"
+     ]
+    ]
+   ]
+  },
+  {
+   "what": "a run with a popup",
+   "arm": "RUN",
+   "clause": "no native menu opened at either launch",
+   "patches": [
+    [
+     "parent.popups",
+     1
+    ]
+   ]
+  }
+ ],
+ "needHostile": [
+  {
+   "what": "no Accept button drawn",
+   "arm": "A",
+   "patches": [
+    [
+     "buttons",
+     0
+    ],
+    [
+     "acceptBlocks",
+     0
+    ]
+   ]
+  },
+  {
+   "what": "a press the door took",
+   "arm": "A8",
+   "patches": [
+    [
+     "press.first.rowError",
+     null
+    ]
+   ]
+  },
+  {
+   "what": "a refused press that wrote anyway",
+   "arm": "A33",
+   "patches": [
+    [
+     "press.first.stored",
+     "3.p327xxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ]
+   ]
+  },
+  {
+   "what": "the button taken away after the refusal",
+   "arm": "A",
+   "patches": [
+    [
+     "press.first.buttonsAfter",
+     0
+    ]
+   ]
+  },
+  {
+   "what": "a second press that was not refused",
+   "arm": "A8",
+   "patches": [
+    [
+     "press.second",
+     null
+    ]
+   ]
+  },
+  {
+   "what": "the plain refusal where the mismatch sentence was",
+   "arm": "B",
+   "patches": [
+    [
+     "detail",
+     "The copy at /private/var/tmp/p327-run/gmux-p327-run-1/p327/far/bin/tmux on this machine reports version next-3.9. Tortie has measured 3.2a, 3.3a, 3.4, 3.5a, 3.6, 3.6a, 3.6b, 3.7b and 3.7c. Tortie will not use a version it has not measured, because an untested one can hang instead of failing, and a hang looks like Tortie freezing on work you care about. Nothing was changed on either machine. Update the program on that machine to a version Tortie has measured, then prepare it again. You can accept this version yourself. Accepting it lets Tortie start sessions on this machine and read them back. Tortie will not open a live connection to a version it has not measured, so it asks this machine for its list on a timer instead. That is slower and it is correct. If the version turns out to be wrong for Tortie, a session may fail to start, and Tortie will say so rather than freeze. This acceptance covers this one version on this one machine. If the program on it is updated to another version Tortie has not measured, Tortie asks you again."
+    ]
+   ]
+  },
+  {
+   "what": "an acceptance that moved on the refused press",
+   "arm": "B",
+   "patches": [
+    [
+     "storedAfter",
+     "next-3.9"
+    ]
+   ]
+  },
+  {
+   "what": "an arm that threw",
+   "arm": "A",
+   "patches": [
+    [
+     "unreadable",
+     "the arm threw"
+    ]
+   ]
+  },
+  {
+   "what": "another version read",
+   "arm": "A33",
+   "patches": [
+    [
+     "version",
+     "3.7c"
+    ],
+    [
+     "answer.version",
+     "3.7c"
+    ]
+   ]
+  }
+ ]
+}

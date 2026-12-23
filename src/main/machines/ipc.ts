@@ -99,7 +99,8 @@ import type { MachineRowV1 } from '@shared/machines';
 import {
   MACHINE_COLORS,
   MACHINE_DEFAULT_COLOR,
-  MACHINE_VERSION_PATTERN
+  MACHINE_VERSION_PATTERN,
+  machineVersionAcceptable
 } from '@shared/machines';
 import type {
   MachineAcceptVersionInput,
@@ -897,7 +898,9 @@ export function registerMachinesIpc(ipc: IpcMain): void {
   //
   //  1. The machine has to be in the file.
   //  2. The version has to be a version. A value that is not refuses HERE, with
-  //     nothing written and nothing started.
+  //     nothing written and nothing started. PHASE 327: "a version" is
+  //     `machineVersionAcceptable`, the question Prepare asks before it offers
+  //     a sheet, so a sheet Prepare drew is never refused here.
   //  3. The hash is recomputed over the row as it is now plus the accepted
   //     version, and compared against the hash the sheet was drawn from. A
   //     mismatch refuses and NOTHING is written.
@@ -911,7 +914,9 @@ export function registerMachinesIpc(ipc: IpcMain): void {
     'machines:acceptVersion',
     (_event, input: MachineAcceptVersionInput): MachineRowView => {
       const row = rowOrThrow(input.id);
-      if (!new RegExp(MACHINE_VERSION_PATTERN).test(input.version)) {
+      // PHASE 327. The question Prepare's offer asks (`acceptSheetFor`), so
+      // only a call no sheet produced can reach this refusal.
+      if (!machineVersionAcceptable(input.version)) {
         throw gmuxError(
           'INVALID_INPUT',
           `Tortie did not accept that value for ${row.id}, because it is not a ` +

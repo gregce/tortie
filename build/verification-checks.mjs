@@ -1506,6 +1506,17 @@ export const CHECKS = [
   // under its /tmp/p3201-<pid>/far/, removed in that harness's finally.
   // `--grader-self-test` grades recorded fixtures and starts nothing.
   remote('probe:p336'),
+  // PHASE 327's app run: a machine whose tmux reports a version an acceptance
+  // cannot hold (next-3.9, or 33 characters) is offered no Accept button the
+  // door then refuses. `remote` and not `electron`: the PARENT first with
+  // P327_PARENT_CHECKOUT, then HEAD, one Electron at a time through
+  // build/electron-run.mjs, each on its own scratch profile inside the loopback
+  // machine with its quiet shell, scratch far home and the run's key alone. The
+  // far tmux is build/p327/stand-in.sh, which answers the version reads and
+  // refuses everything else; every probed agent row is hidden. No model turn
+  // and no token. `--grader-self-test` grades recorded fixtures and starts
+  // nothing.
+  remote('probe:p327'),
   // PHASE 341's app run: New Folder and New File in a project on another
   // machine, pressed in the Explorer with the box open past a machine state
   // push, beside the same press on this Mac. ONE Electron through

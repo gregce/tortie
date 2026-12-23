@@ -121,6 +121,11 @@
  * rather than keeping a second copy of the measured list. That module also
  * holds the read of this Mac's own tmux version, which runs a program, and
  * nothing here calls it.
+ *
+ * PHASE 327 added one more pure import, `machineVersionAcceptable` from
+ * `@shared/machines`, and moved the composer of an acceptance sheet here from
+ * Prepare ({@link acceptSheetFor}), so the sheet Prepare offers and the door
+ * that takes it ask one question and a gate can drive the composer.
  */
 
 import { createHash } from 'node:crypto';
@@ -137,6 +142,9 @@ import { whileReadingConfig } from '../config/confirm';
 // PHASE 324. The one rule that says whether an acceptance still decides
 // anything, asked rather than copied, so the sheet cannot drift from the gate.
 import { decideRemoteVersionGate } from '../tmux/version';
+// PHASE 327. The one question an acceptance sheet and the accept door both ask.
+import { machineVersionAcceptable } from '@shared/machines';
+import type { MachineConfirmSheet } from '@shared/ipc';
 
 import { getLog } from '../log';
 
@@ -480,6 +488,42 @@ export function describeMachine(
     lines,
     warning: MACHINE_CONFIRM_WARNING,
     writeHonesty: writeHonestyOf(fields)
+  };
+}
+
+/**
+ * The sheet a person reads to accept the version a machine reports, or null
+ * (Phase 327; Phase 83 composed it inside Prepare). Pure.
+ *
+ * THE ONE COMPOSER OF AN ACCEPTANCE SHEET. It is {@link describeMachine} over
+ * the row's own fields with the accepted version set to what the machine
+ * reported, so the hash on it is the hash `machines:acceptVersion` recomputes
+ * before it writes anything. A machine that named no version gets no sheet,
+ * because there is nothing to bind an acceptance to, and neither does one that
+ * named a version an acceptance cannot hold (`next-3.9`, which a build from
+ * tmux's own git source prints, or a version of 33 characters or more): it asks
+ * {@link machineVersionAcceptable}, the question the door asks, so no sheet is
+ * offered that the door then refuses. It lives here rather than in Prepare so
+ * `build/machines-conformance-probe.mts` can drive it (condition 150).
+ */
+export function acceptSheetFor(
+  machineId: string,
+  fields: MachineExecutionFields,
+  reported: string | null
+): MachineConfirmSheet | null {
+  if (reported === null || !machineVersionAcceptable(reported)) return null;
+  const summary = describeMachine(machineId, {
+    ...fields,
+    acceptedTmuxVersion: reported
+  });
+  return {
+    hash: summary.hash,
+    lines: [...summary.lines],
+    warning: summary.warning,
+    // PHASE 101. The row's own write root decides this, and an acceptance
+    // sheet for a machine that already grants saving draws the paragraph
+    // exactly as the ordinary confirm sheet does.
+    writeHonesty: summary.writeHonesty
   };
 }
 
