@@ -822,6 +822,9 @@ describe('how it waits, read as text (Phase 289)', () => {
       .replace(/(^|[^:])\/\/[^\n]*/g, '$1');
   const gestures = strip(readFileSync(join(dir, 'open-overview.ts'), 'utf8'));
   const flight = strip(readFileSync(join(dir, 'overview-flight.ts'), 'utf8'));
+  const helper = strip(
+    readFileSync(join(dir, '..', 'app', 'keyboard-return.ts'), 'utf8')
+  );
   const layer = readFileSync(join(dir, 'OverviewLayer.tsx'), 'utf8');
   const app = readFileSync(join(dir, '..', 'app', 'App.tsx'), 'utf8');
 
@@ -832,10 +835,20 @@ describe('how it waits, read as text (Phase 289)', () => {
     const at = flight.indexOf('export function afterOverviewLeavesTheDom');
     expect(at, 'the wait lives beside the flight').toBeGreaterThan(-1);
     const body = flight.slice(at, flight.indexOf('\n}\n', at));
-    expect(body).toContain('new MutationObserver');
     expect(body).not.toContain('setTimeout');
     expect(body).not.toContain('requestAnimationFrame');
     expect(body).not.toMatch(/\bwait\(|frameWithin\(|nextFrame\(/);
+    // MOVED ON PURPOSE in Phase 291: the observer is the one helper's, which
+    // the filled editor's close asks too, and the flight writes none of its own.
+    expect(body).toContain('whenGone(');
+    expect(flight).not.toContain('new MutationObserver');
+    const at2 = helper.indexOf('export function whenGone');
+    expect(at2, 'the one wait lives in the helper').toBeGreaterThan(-1);
+    const waits = helper.slice(at2, helper.indexOf('\n}\n', at2));
+    expect(waits).toContain('new MutationObserver');
+    expect(waits).not.toContain('setTimeout');
+    expect(waits).not.toContain('requestAnimationFrame');
+    expect(waits).not.toMatch(/\bwait\(|frameWithin\(|nextFrame\(/);
   });
 
   it('names the class App.tsx writes and the layer OverviewLayer.tsx draws', () => {

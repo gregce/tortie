@@ -40,7 +40,7 @@ import { useSettingsStore } from '../settings/settings-store';
 // Phase 18. The guard (no file open, or overlay mode) lives inside
 // toggleEditorFill, so the button, Shift+Cmd+B and the menu item cannot drift.
 // PHASE 165: from its own leaf, so the menu reaches it without the panel.
-import { toggleEditorFill } from '../editor/fill';
+import { afterTheEditorFill, toggleEditorFill } from '../editor/fill';
 // Phase 227. The Redline view's four verbs, through the leaf the view installs
 // its handler on, so the menu reaches the view without loading the panel.
 import { runRedlineCommand } from '../editor/redline-commands';
@@ -365,14 +365,18 @@ export function runMenuAction(action: AnyMenuActionWithProjects): void {
       if (!ed.panelOpen) return;
       ed.closeActive();
       // PHASE 260: the strip that emptied is the active project's.
-      if (useEditor.getState().visibleTabs().length === 0) focusTerminal();
+      // PHASE 291: out of editor fill, once the filled editor has left the
+      // work row (../editor/fill.ts).
+      if (useEditor.getState().visibleTabs().length === 0) {
+        afterTheEditorFill(focusTerminal);
+      }
       return;
     }
     case 'toggle-editor': {
       const ed = useEditor.getState();
       const wasOpen = ed.panelOpen;
       ed.togglePanel();
-      if (wasOpen) focusTerminal();
+      if (wasOpen) afterTheEditorFill(focusTerminal);
       return;
     }
     // Phase 227. Edit > Next Change, Previous Change, Rewind Change, Undo
@@ -549,12 +553,15 @@ export function runMenuAction(action: AnyMenuActionWithProjects): void {
     // while the page is open modalLayerOpen() counts it, and the row must
     // still be able to CLOSE the page.
     //
-    // Phase 293. It asks about the session manager ALONE, for that same
-    // reason: under the sheet the page would open beneath it. That ⇧⌘U is
-    // refused under no OTHER layer is a finding this phase reports and does
-    // not rule on.
+    // Phase 293. It asks about the session manager, for that same reason:
+    // under the sheet the page would open beneath it.
+    //
+    // Phase 291. And about every other sheet or palette drawn over the work
+    // (`otherLayerOpen()` and New Session), so the page never opens or closes
+    // out of sight behind one, which left the keyboard on nothing once the
+    // shortcuts sheet closed. The page itself is not among them.
     case 'show-overview':
-      if (sheetOpen) return;
+      if (sheetOpen || s.createOpen || otherLayerOpen()) return;
       void toggleOverview('menu');
       return;
     // Phase 14 Find menu.

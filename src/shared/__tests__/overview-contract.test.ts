@@ -180,8 +180,14 @@ describe('a recorded \u21e7\u2318U per-agent hotkey still wins (Phase 137.1)', (
     // sheet open the order this test has always held is unchanged: the yield
     // is asked first and preventDefault comes after it. The group is optional
     // so the pin reads the same over a tree that has no sheet.
+    //
+    // PHASE 291 widened that one guard to every other sheet or palette over
+    // the work (`s.createOpen || otherLayerOpen()`), so the page cannot close
+    // behind the shortcuts sheet. It is still ONE statement, still ahead of
+    // the yield, and the pin admits the widened form and nothing else.
     const sheetGuard =
-      "(?:if \\((?:s|useApp\\.getState\\(\\))\\.sessionSheet !== null\\)\\s*\\{\\s*" +
+      "(?:if \\((?:s|useApp\\.getState\\(\\))\\.sessionSheet !== null" +
+      '(?: \\|\\| s\\.createOpen \\|\\| otherLayerOpen\\(\\))?\\)\\s*\\{\\s*' +
       'e\\.preventDefault\\(\\);\\s*return;\\s*\\}\\s*)?';
     const branch = new RegExp(
       "toLowerCase\\(\\) === 'u'\\)\\s*\\{\\s*" +

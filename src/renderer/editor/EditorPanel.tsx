@@ -76,7 +76,7 @@ import {
 import { ImageCompare, ImageView } from './image';
 import { HtmlPreview, tabRendersHtml } from './html';
 import { Codicon } from '../icons';
-import { toggleEditorFill } from './fill';
+import { afterTheEditorFill, toggleEditorFill } from './fill';
 import {
   loadEditorWidths,
   renderedEditorWidth,
@@ -179,19 +179,22 @@ function modesAreCompact(panelWidth: number, optionCount: number): boolean {
  * `focus()` is refused; read in the running app on 2026-09-18 as
  * `tookTheKeyboard=false`. It was as inert under the rule this replaced.
  *
- * STATED AND NOT FIXED HERE: ⌘E out of editor fill. The terminal is not
- * drawn while the editor fills the row, so the call below is refused in the
- * same task as `hidePanel()` and the keyboard rests on `body`, identically at
- * this phase's parent. It is Phase 289's defect in a third surface that hides
- * the work, and Phase 289's entry in docs/BACKLOG.md carries the reading.
+ * OUT OF EDITOR FILL (Phase 291). The terminal is not drawn while the editor
+ * fills the row, so a call in the same task as `hidePanel()` was refused and
+ * the keyboard rested on `body`. The body below runs through
+ * `afterTheEditorFill` (./fill.ts), which waits for the filled panel to leave
+ * the row and gives the keyboard back to what held it when the editor was
+ * filled, else to this. With nothing filled it runs in this task, as before.
  */
 function focusTerminal(): void {
-  focusSessionTerminal();
-  const el = document.activeElement;
-  if (el !== null && el.closest('.gmux-terminal-mount') !== null) return;
-  document
-    .querySelector<HTMLElement>('[data-slot="terminal-stack"]')
-    ?.focus();
+  afterTheEditorFill(() => {
+    focusSessionTerminal();
+    const el = document.activeElement;
+    if (el !== null && el.closest('.gmux-terminal-mount') !== null) return;
+    document
+      .querySelector<HTMLElement>('[data-slot="terminal-stack"]')
+      ?.focus();
+  });
 }
 
 // ---------------------------------------------------------------------------

@@ -768,13 +768,21 @@ const HELPER = 'electron-run.mjs';
  * Tailscale stand-in and the DNS stand-in in the probe's process, every probed
  * registry row hidden and `agents:list` read back, one shell and no agent,
  * and the stand-in's children ended by pid in its `finally`.
+ * PHASE 291 RAISED IT BY ONE (201 TO 202), for build/p291/probe-p291.mjs
+ * (`probe:p291`), the keyboard given back by the filled editor's close and the
+ * shortcuts sheet's: TWO Electrons through the helper ONE AT A TIME, the
+ * parent's (`P291_PARENT_CHECKOUT`, required) FIRST, each on a profile, HOME
+ * and ZDOTDIR of its own under the harness folder with HISTFILE=/dev/null and
+ * the socket gmux-p291… named as every launch's `tmuxSocket`, every probed
+ * registry row hidden and `agents:list` read back, one shell and no agent, no
+ * window focus asked through macOS and no native menu opened.
  *
  * RAISE IT WHEN YOU ADD ONE, in the same commit, and that is not optional
  * bookkeeping. Adding a probe cannot turn this gate red, so a floor left where
  * it was is a floor that would let the probe you just added be deleted again in
  * silence, which is the drift this constant replaced a hand list to stop.
  */
-const HELPER_USER_FLOOR = 202;
+const HELPER_USER_FLOOR = 203;
 
 /**
  * This file is not a helper user, and it reads as one to its own scanner.

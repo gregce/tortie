@@ -23,8 +23,18 @@
  * that does nothing is worse than a quiet key.
  */
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState
+} from 'react';
 import { setShortcutSearchClear } from './shortcuts-escape';
+import {
+  giveKeyboardBackFromTheSheet,
+  rememberKeyboardForTheSheet
+} from './shortcuts-keyboard';
 import {
   agentKeymapEntries,
   filterForReading,
@@ -115,6 +125,19 @@ export function ShortcutsOverlay(): React.JSX.Element | null {
     setCursor(0);
   }, [query, open]);
 
+  // Phase 291. Where the keyboard was when the sheet opened, read before the
+  // field below takes it a frame later, and given back there when the sheet
+  // closes, by whichever door: every one of them writes `shortcutsOpen`. A
+  // layout effect's cleanup runs in the commit that takes the sheet out, so
+  // the keyboard is back before anything is typed. ./shortcuts-keyboard.ts.
+  useLayoutEffect(() => {
+    if (!open) return;
+    rememberKeyboardForTheSheet();
+    return () => {
+      giveKeyboardBackFromTheSheet();
+    };
+  }, [open]);
+
   // The search field takes focus on open, so the overlay is typed into rather
   // than scrolled. Focusing the input also engages the Tab trap, which is
   // what keeps the shell behind the scrim unreachable.
@@ -171,7 +194,11 @@ export function ShortcutsOverlay(): React.JSX.Element | null {
     <div
       className="modal-scrim"
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) setOpen(false);
+        if (e.target !== e.currentTarget) return;
+        // Phase 291. The press's own focus step would take the keyboard
+        // back off the place the close has just given it to.
+        e.preventDefault();
+        setOpen(false);
       }}
     >
       <div

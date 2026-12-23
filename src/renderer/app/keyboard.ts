@@ -25,6 +25,9 @@ import { useLayout } from '../state/layout';
 import type { NavDir } from '../state/layout';
 // PHASE 165. From the leaf, so asking the question loads no sheet.
 import { shortcutSearchTookEscape } from './shortcuts-escape';
+// Phase 291's fix round. A leaf that imports nothing: the repeats of a key
+// held through a close that gave the keyboard straight back.
+import { heldKeyRepeat } from './keyboard-return';
 // Phase 90.2. The one state in the create sheet that refuses Escape. The sheet
 // cannot enforce it on its own, because this file's ladder is capture-phase on
 // `window` and stops the event before the sheet's own handler runs.
@@ -73,6 +76,7 @@ import { useSymbols } from '../search/symbols-store';
 import {
   closeSessionManager,
   leaveSessionManagerFor,
+  otherLayerOpen,
   reclaimSessionSheetFocus,
   renameFocusedManageRow,
   sheetIsTopLayer
@@ -105,6 +109,15 @@ export function focusChordSwallowed(): boolean {
 export function useKeyboardMap(): void {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent): void => {
+      // Phase 291's fix round. A key held through a close that gave the
+      // keyboard straight back (the shortcuts sheet) repeats into whatever
+      // took it; held Escape reached the session. One press closes one
+      // layer, so its repeats are swallowed here, first, until a fresh press.
+      if (heldKeyRepeat(e)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
       const s = useApp.getState();
       const meta = e.metaKey && !e.ctrlKey && !e.altKey;
       const inTerminal =
@@ -448,7 +461,12 @@ export function useKeyboardMap(): void {
         // recorded per-agent ⇧⌘U starts no session behind the scrim either.
         // This asks about the sheet and not about `modalLayerOpen()`, which
         // counts the page itself, because the chord must still CLOSE a page.
-        if (s.sessionSheet !== null) {
+        //
+        // Phase 291. The same under every other sheet or palette over the
+        // work (`otherLayerOpen()` and New Session): the page closed behind
+        // the shortcuts sheet, and the sheet's close then had nothing drawn
+        // to give the keyboard to.
+        if (s.sessionSheet !== null || s.createOpen || otherLayerOpen()) {
           e.preventDefault();
           return;
         }

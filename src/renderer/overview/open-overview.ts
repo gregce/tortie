@@ -24,6 +24,9 @@ import { activeFillRegion } from '../app/fill-chord';
 import { focusedSessionRowId } from '../app/shell-actions';
 import { focusTerminal, jumpToSession } from '../app/session-focus';
 import { useSettingsStore } from '../settings/settings-store';
+// Phase 291. The give-back and its question moved to the one leaf the
+// filled editor's close asks too; the fallback here is still the terminal.
+import { giveKeyboardBack, keyboardIsUnclaimed } from '../app/keyboard-return';
 import {
   afterOverviewLeavesTheDom,
   enterOverviewFlight,
@@ -200,18 +203,6 @@ function dropKeyboardReturn(): void {
 }
 
 /**
- * Whether the keyboard is still where the leave left it: on nothing, which
- * the document reports as `body`, or on the layer, which goes in the same
- * React commit as the class. Anywhere else is somewhere the person put it
- * between the leave and the commit, and it is theirs.
- */
-function keyboardIsUnclaimed(): boolean {
-  const active = document.activeElement;
-  if (active === null || active === document.body) return true;
-  return active.closest(LAYER_SELECTOR) !== null;
-}
-
-/**
  * What held the keyboard when the page was asked for, and null when nothing
  * did (Phase 289's fix round).
  *
@@ -257,21 +248,6 @@ function rememberKeyboardAtTheGesture(): void {
 }
 
 /**
- * Give the keyboard to `origin`, and to the visible terminal when `origin`
- * cannot take it: nothing was recorded, it has left the document, or it is
- * not drawn. Whether it took the keyboard is read off the document, because
- * `focus()` on an element that is not drawn is refused without a word.
- * `preventScroll` because a return moves the keyboard and nothing else.
- */
-function giveKeyboardBack(origin: HTMLElement | null): void {
-  if (origin !== null && origin.isConnected) {
-    origin.focus({ preventScroll: true });
-    if (document.activeElement === origin) return;
-  }
-  focusTerminal();
-}
-
-/**
  * The one way out. The keyboard goes back where it was, and to the visible
  * terminal when that place is gone.
  *
@@ -300,15 +276,18 @@ function leaveAndReturnKeyboard(): void {
   leaveOverviewFlight(() => {
     useApp.getState().closeOverview();
   });
-  giveKeyboardBack(origin);
+  giveKeyboardBack(origin, focusTerminal);
   keyboardReturn = afterOverviewLeavesTheDom(() => {
     keyboardReturn = null;
     keyboardOrigin = null;
     // A door that does not come through this file opened the page again.
     // The keyboard is the page's.
     if (useApp.getState().overview !== null) return;
-    if (!keyboardIsUnclaimed()) return;
-    giveKeyboardBack(origin);
+    // The keyboard is still where the leave left it: on nothing, or on the
+    // layer, which goes in the same React commit as the class. Anywhere else
+    // is somewhere the person put it in between, and it is theirs.
+    if (!keyboardIsUnclaimed(LAYER_SELECTOR)) return;
+    giveKeyboardBack(origin, focusTerminal);
   });
   // Nothing is owed: the shell did not carry the class, so the call above
   // was answered in this task.

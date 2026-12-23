@@ -2177,6 +2177,27 @@ export const CHECKS = [
     'probe:p3782',
     `${NEEDS.electron}; a built parent checkout (P3782_PARENT_CHECKOUT) and tmux on PATH for the helper's census; an arm whose input is absent reads UNREADABLE`
   ),
+  // PHASE 291 (build/p291/SPEC.md §8): closing the editor while it fills the
+  // window, or closing the keyboard shortcuts sheet, gives the keyboard back,
+  // and Catch Me Up's shortcut no longer closes the page behind the sheet.
+  // TWO Electrons through build/electron-run.mjs ONE AT A TIME, the parent
+  // first (P291_PARENT_CHECKOUT, a built 5551e4e9, required, refused when it
+  // holds Phase 291's keyboard-return.ts), each on a profile, HOME and ZDOTDIR
+  // of its own with HISTFILE=/dev/null and SHELL=/bin/sh and the harness socket
+  // gmux-p291… named as its tmuxSocket. Every arm is graded on
+  // document.activeElement 500 ms after the closing gesture and on a string
+  // typed with real CDP keys, found by the probe's own capture-pane. A main
+  // preload makes show showInactive and focus, moveTop and app.focus do
+  // nothing, and counts Menu.prototype.popup and opens nothing, so no window
+  // takes his keyboard and no native menu opens; every probed registry row is
+  // hidden through build/hidden-agents.mjs and `agents:list` read back, and the
+  // one session is a shell. P291_BUILDS=parent reads the parent alone.
+  // `--grader-self-test` grades build/p291/fixtures/graders.json; it,
+  // `--preflight` and `--list-graders` start nothing.
+  electron(
+    'probe:p291',
+    `${NEEDS.electron}; a built parent checkout (P291_PARENT_CHECKOUT) and tmux on PATH for the helper's census; an arm whose input is absent reads UNREADABLE`
+  ),
   // PHASE 364 (build/p364/SPEC.md §8): the diagnostic Tortie he will run as his
   // everyday app, beside the normal app it must leave unchanged. Electrons
   // through build/electron-run.mjs ONE AT A TIME and never at once, each launch

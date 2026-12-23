@@ -32,6 +32,7 @@ import {
   nextFrame,
   prefersReducedMotion
 } from '../app/focus-flight';
+import { whenGone } from '../app/keyboard-return';
 
 const SHELL_SELECTOR = '.shell';
 /**
@@ -145,23 +146,18 @@ export function leaveOverviewFlight(close: () => void): void {
  * Under reduced motion that open commits in the same task as the close, React
  * renders the class string it already drew, no write is ever delivered, and a
  * wait nobody cancelled would stay armed until some later close answered it.
+ *
+ * Since Phase 291 the observer itself is `whenGone` in
+ * ../app/keyboard-return.ts, the one wait the filled editor's close asks too.
  */
 export function afterOverviewLeavesTheDom(
   then: () => void
 ): (() => void) | null {
   const shell = document.querySelector<HTMLElement>(SHELL_SELECTOR);
-  if (shell === null || !shell.classList.contains(OPEN_CLASS)) return null;
-  if (typeof MutationObserver !== 'function') return null;
-  let live = true;
-  const observer = new MutationObserver(() => {
-    if (!live || shell.classList.contains(OPEN_CLASS)) return;
-    live = false;
-    observer.disconnect();
-    then();
-  });
-  observer.observe(shell, { attributes: true, attributeFilter: ['class'] });
-  return () => {
-    live = false;
-    observer.disconnect();
-  };
+  if (shell === null) return null;
+  return whenGone(
+    () => shell.classList.contains(OPEN_CLASS),
+    [[shell, { attributes: true, attributeFilter: ['class'] }]],
+    then
+  );
 }

@@ -1,0 +1,4548 @@
+{
+  "about": "probe:p291 grader fixtures (build/p291/probe-p291.mjs --grader-self-test). Each honest reading is { parent, head }: the parent half is the parent measurement at 5551e4e9 as probe:p291 read it on 2026-12-22 (P291_BUILDS=parent), and the HEAD half is modelled from build/p291/SPEC.md §8 (the controls and the stated doors keep the parent reading). Broken readings each go red on the one clause they name, readings that must still pass, and readings missing what an arm needs, which read UNREADABLE. No path, name or host of his is in them.",
+  "readings": 226,
+  "honest": {
+    "K1": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": null,
+          "held": true,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291parentk1"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": null,
+          "held": true,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291headk1"
+      }
+    },
+    "K2": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 1.2,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291parentk2"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 1.2,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291headk2"
+      }
+    },
+    "K3": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 1.7,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291parentk3"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 1.7,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291headk3"
+      }
+    },
+    "K4": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 2.6,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291parentk4"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 2.6,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291headk4"
+      }
+    },
+    "K5": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 0.9,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291parentk5"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 0.9,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291headk5"
+      }
+    },
+    "K6": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "editor",
+          "active": "div.native-edit-context",
+          "tagged": null,
+          "focusMs": null,
+          "held": true,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": true,
+        "needle": "p291parentk6"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "editor",
+          "active": "div.native-edit-context",
+          "tagged": null,
+          "focusMs": null,
+          "held": true,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": true,
+        "needle": "p291headk6"
+      }
+    },
+    "N1": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "editor",
+          "active": "div.native-edit-context",
+          "tagged": null,
+          "focusMs": null,
+          "held": true,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": true
+        },
+        "typed": [],
+        "inBuffer": true,
+        "needle": "p291parentn1"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "editor",
+          "active": "div.native-edit-context",
+          "tagged": null,
+          "focusMs": null,
+          "held": true,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": true
+        },
+        "typed": [],
+        "inBuffer": true,
+        "needle": "p291headn1"
+      }
+    },
+    "N2": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parentn2"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291headn2"
+      }
+    },
+    "N3": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parentn3"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291headn3"
+      }
+    },
+    "N4": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 25,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parentn4"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 25,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291headn4"
+      }
+    },
+    "K7": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 4.1,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291parentk7"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 4.1,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291headk7"
+      }
+    },
+    "K8": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 1.3,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291parentk8"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 1.3,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291headk8"
+      }
+    },
+    "K9": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 224.7,
+          "held": true,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291parentk9"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 224.7,
+          "held": true,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291headk9"
+      }
+    },
+    "S3": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parents3"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 3.4,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291heads3"
+      }
+    },
+    "S4": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parents4"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 3.4,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291heads4"
+      }
+    },
+    "S5": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 25,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parents5"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 3.4,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291heads5"
+      }
+    },
+    "S6": {
+      "parent": {
+        "unread": null,
+        "steps": {
+          "mid": {
+            "region": "body",
+            "active": "body",
+            "tagged": null,
+            "focusMs": null,
+            "held": false,
+            "samples": 24,
+            "overview": true,
+            "sheet": false,
+            "fill": false
+          }
+        },
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 3.1,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291parents6"
+      },
+      "head": {
+        "unread": null,
+        "steps": {
+          "mid": {
+            "region": "layer",
+            "active": "div.overview-layer",
+            "tagged": null,
+            "focusMs": 2.6,
+            "held": false,
+            "samples": 24,
+            "overview": true,
+            "fill": false
+          }
+        },
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 3.4,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291heads6"
+      }
+    },
+    "S1": {
+      "parent": {
+        "unread": null,
+        "steps": {
+          "afterChord": {
+            "region": "sheet",
+            "active": "input.input",
+            "tagged": null,
+            "focusMs": null,
+            "held": false,
+            "samples": 24,
+            "overview": false,
+            "sheet": true,
+            "fill": false
+          },
+          "esc1": {
+            "region": "body",
+            "active": "body",
+            "tagged": null,
+            "focusMs": null,
+            "held": false,
+            "samples": 24,
+            "overview": false,
+            "sheet": false,
+            "fill": false
+          }
+        },
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parents1"
+      },
+      "head": {
+        "unread": null,
+        "steps": {
+          "afterChord": {
+            "region": "sheet",
+            "active": "input.modal-shortcuts-search",
+            "tagged": null,
+            "focusMs": null,
+            "held": false,
+            "samples": 24,
+            "overview": true,
+            "sheet": true,
+            "fill": false
+          },
+          "esc1": {
+            "region": "layer",
+            "active": "div.overview-layer",
+            "tagged": null,
+            "focusMs": 2.6,
+            "held": false,
+            "samples": 24,
+            "overview": true,
+            "sheet": false,
+            "fill": false
+          }
+        },
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 3.4,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291heads1"
+      }
+    },
+    "S2": {
+      "parent": {
+        "unread": null,
+        "steps": {
+          "afterChord": {
+            "region": "sheet",
+            "active": "input.input",
+            "tagged": null,
+            "focusMs": null,
+            "held": false,
+            "samples": 24,
+            "overview": false,
+            "sheet": true,
+            "fill": false
+          },
+          "esc1": {
+            "region": "body",
+            "active": "body",
+            "tagged": null,
+            "focusMs": null,
+            "held": false,
+            "samples": 24,
+            "overview": false,
+            "sheet": false,
+            "fill": false
+          }
+        },
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parents2"
+      },
+      "head": {
+        "unread": null,
+        "steps": {
+          "afterChord": {
+            "region": "sheet",
+            "active": "input.modal-shortcuts-search",
+            "tagged": null,
+            "focusMs": null,
+            "held": false,
+            "samples": 24,
+            "overview": true,
+            "sheet": true,
+            "fill": false
+          },
+          "esc1": {
+            "region": "layer",
+            "active": "div.overview-layer",
+            "tagged": null,
+            "focusMs": 2.6,
+            "held": false,
+            "samples": 24,
+            "overview": true,
+            "sheet": false,
+            "fill": false
+          }
+        },
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 3.4,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291heads2"
+      }
+    },
+    "F1": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": false,
+          "focusMs": null,
+          "held": true,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parentf1"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": true,
+          "focusMs": 3.4,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291headf1"
+      }
+    },
+    "F2": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parentf2"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 3.4,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291headf2"
+      }
+    },
+    "F4": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parentf4"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 3.4,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291headf4"
+      }
+    },
+    "F3": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 25,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parentf3"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 3.4,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291headf3"
+      }
+    },
+    "F5": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parentf5"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 3.4,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291headf5"
+      }
+    },
+    "RUN": {
+      "builds": {
+        "parent": {
+          "popups": 0,
+          "focuses": 0,
+          "moveTop": 0,
+          "appFocus": 0,
+          "electronsLeft": 0
+        },
+        "head": {
+          "popups": 0,
+          "focuses": 0,
+          "moveTop": 0,
+          "appFocus": 0,
+          "electronsLeft": 0
+        }
+      },
+      "serversLeft": 0,
+      "history": {
+        "before": "100 1700000000|20 1700000000",
+        "after": "100 1700000000|20 1700000000"
+      }
+    },
+    "S7": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parents7",
+        "esc": 0
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "terminal",
+          "active": "textarea.xterm-helper-textarea",
+          "tagged": null,
+          "focusMs": 3.4,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [
+          "p291-a"
+        ],
+        "inBuffer": false,
+        "needle": "p291heads7",
+        "esc": 0
+      }
+    },
+    "S8": {
+      "parent": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "body",
+          "active": "body",
+          "tagged": null,
+          "focusMs": null,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": false
+        },
+        "typed": [],
+        "inBuffer": false,
+        "needle": "p291parents8"
+      },
+      "head": {
+        "unread": null,
+        "steps": {},
+        "final": {
+          "region": "editor",
+          "active": "div.native-edit-context",
+          "tagged": null,
+          "focusMs": 2.1,
+          "held": false,
+          "samples": 24,
+          "overview": false,
+          "sheet": false,
+          "fill": true
+        },
+        "typed": [],
+        "inBuffer": true,
+        "needle": "p291heads8"
+      }
+    }
+  },
+  "broken": [
+    {
+      "arm": "K1",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K1",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "K1",
+      "name": "the parent read body, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K1",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "K1",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "K2",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K2",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "K2",
+      "name": "the parent read body, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K2",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "K2",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "K3",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K3",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "K3",
+      "name": "the parent read body, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K3",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "K3",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "K4",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K4",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "K4",
+      "name": "the parent read body, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K4",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "K4",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "K5",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K5",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "K5",
+      "name": "the parent read body, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K5",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "K5",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "K6",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the editor panel"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K6",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in the open file and no pane"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "K6",
+      "name": "the parent read body, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K6",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "K6",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "N1",
+      "name": "HEAD reads somewhere else and types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD no worse than the parent: its reading (the editor panel, typed in the open file and no pane), or the terminal with the string in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "other"
+        },
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "N1",
+      "name": "HEAD reads better than the parent: the terminal, the string in the session",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        },
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-a"
+          ]
+        },
+        {
+          "set": [
+            "head",
+            "inBuffer"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "N1",
+      "name": "the parent read body, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "N1",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "N1",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "N2",
+      "name": "HEAD reads somewhere else and types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD no worse than the parent: its reading (body (nothing), typed nowhere (no pane, not the file)), or the terminal with the string in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "other"
+        },
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "N2",
+      "name": "HEAD reads better than the parent: the terminal, the string in the session",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        },
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-a"
+          ]
+        },
+        {
+          "set": [
+            "head",
+            "inBuffer"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "N2",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "N2",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "N2",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "N3",
+      "name": "HEAD reads somewhere else and types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD no worse than the parent: its reading (body (nothing), typed nowhere (no pane, not the file)), or the terminal with the string in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "other"
+        },
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "N3",
+      "name": "HEAD reads better than the parent: the terminal, the string in the session",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        },
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-a"
+          ]
+        },
+        {
+          "set": [
+            "head",
+            "inBuffer"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "N3",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "N3",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "N3",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "N4",
+      "name": "HEAD reads somewhere else and types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD no worse than the parent: its reading (body (nothing), typed nowhere (no pane, not the file)), or the terminal with the string in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "other"
+        },
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "N4",
+      "name": "HEAD reads better than the parent: the terminal, the string in the session",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        },
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-a"
+          ]
+        },
+        {
+          "set": [
+            "head",
+            "inBuffer"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "N4",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "N4",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "N4",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "K7",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K7",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "K7",
+      "name": "the parent read body, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K7",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "K7",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "K8",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K8",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "K8",
+      "name": "the parent read body, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K8",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "K8",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "K9",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K9",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "K9",
+      "name": "the parent read body, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "K9",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "K9",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S3",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S3",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "S3",
+      "name": "HEAD's focusin at final 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "S3",
+      "name": "HEAD's focusin at final exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "S3",
+      "name": "HEAD's keyboard at final arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S3",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "S3",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "S3",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S4",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S4",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "S4",
+      "name": "HEAD's focusin at final 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "S4",
+      "name": "HEAD's focusin at final exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "S4",
+      "name": "HEAD's keyboard at final arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S4",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "S4",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "S4",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S5",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S5",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "S5",
+      "name": "HEAD's focusin at final 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "S5",
+      "name": "HEAD's focusin at final exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "S5",
+      "name": "HEAD's keyboard at final arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S5",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "S5",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "S5",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S6",
+      "name": "HEAD after mid: region reads \"body\"",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the first Escape: the keyboard in the Catch Me Up page"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "mid",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S6",
+      "name": "HEAD after mid: overview reads false",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the first Escape: the page drawn"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "mid",
+            "overview"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "S6",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S6",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "S6",
+      "name": "HEAD's focusin at mid 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the Catch Me Up page after the first Escape within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "mid",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "S6",
+      "name": "HEAD's focusin at mid exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "mid",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "S6",
+      "name": "HEAD's keyboard at mid arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the Catch Me Up page after the first Escape within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "mid",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S6",
+      "name": "HEAD's focusin at final 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "S6",
+      "name": "HEAD's focusin at final exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "S6",
+      "name": "HEAD's keyboard at final arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S6",
+      "name": "the parent read body, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S6",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "S6",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD after afterChord: overview reads false",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the second Catch Me Up under the sheet: the page drawn"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "afterChord",
+            "overview"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD after afterChord: sheet reads false",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the second Catch Me Up under the sheet: the shortcuts sheet drawn"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "afterChord",
+            "sheet"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD after afterChord: region reads \"body\"",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the second Catch Me Up under the sheet: the keyboard in the shortcuts sheet"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "afterChord",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD after esc1: region reads \"body\"",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the first Escape: the keyboard in the Catch Me Up page"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "esc1",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD after esc1: overview reads false",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the first Escape: the page drawn"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "esc1",
+            "overview"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD after esc1: sheet reads true",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the first Escape: the shortcuts sheet gone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "esc1",
+            "sheet"
+          ],
+          "value": true
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD's focusin at esc1 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the Catch Me Up page after the first Escape within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "esc1",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD's focusin at esc1 exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "esc1",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD's keyboard at esc1 arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the Catch Me Up page after the first Escape within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "esc1",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD's focusin at final 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD's focusin at final exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD's keyboard at final arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "S1",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD after afterChord: overview reads false",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the second Catch Me Up under the sheet: the page drawn"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "afterChord",
+            "overview"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD after afterChord: sheet reads false",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the second Catch Me Up under the sheet: the shortcuts sheet drawn"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "afterChord",
+            "sheet"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD after afterChord: region reads \"body\"",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the second Catch Me Up under the sheet: the keyboard in the shortcuts sheet"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "afterChord",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD after esc1: region reads \"body\"",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the first Escape: the keyboard in the Catch Me Up page"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "esc1",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD after esc1: overview reads false",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the first Escape: the page drawn"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "esc1",
+            "overview"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD after esc1: sheet reads true",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD after the first Escape: the shortcuts sheet gone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "esc1",
+            "sheet"
+          ],
+          "value": true
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD's focusin at esc1 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the Catch Me Up page after the first Escape within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "esc1",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD's focusin at esc1 exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "esc1",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD's keyboard at esc1 arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the Catch Me Up page after the first Escape within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "steps",
+            "esc1",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD's focusin at final 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD's focusin at final exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD's keyboard at final arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "S2",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "F1",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "F1",
+      "name": "HEAD gives the keyboard to another terminal element, not the one that held it",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the very element that held the keyboard when the editor was filled"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "tagged"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "F1",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "F1",
+      "name": "HEAD's focusin at final 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "F1",
+      "name": "HEAD's focusin at final exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "F1",
+      "name": "HEAD's keyboard at final arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "F1",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "F1",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "F1",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "F2",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "F2",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "F2",
+      "name": "HEAD's focusin at final 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "F2",
+      "name": "HEAD's focusin at final exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "F2",
+      "name": "HEAD's keyboard at final arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "F2",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "F2",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "F2",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "F4",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "F4",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "F4",
+      "name": "HEAD's focusin at final 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "F4",
+      "name": "HEAD's focusin at final exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "F4",
+      "name": "HEAD's keyboard at final arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "F4",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "F4",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "F4",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "F3",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "F3",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "F3",
+      "name": "HEAD's focusin at final 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "F3",
+      "name": "HEAD's focusin at final exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "F3",
+      "name": "HEAD's keyboard at final arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "F3",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "F3",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "F3",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "F5",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "F5",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "F5",
+      "name": "HEAD's focusin at final 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "F5",
+      "name": "HEAD's focusin at final exactly 100 ms after the gesture still passes",
+      "expect": "pass",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 100
+        }
+      ]
+    },
+    {
+      "arm": "F5",
+      "name": "HEAD's keyboard at final arrived with no focusin seen",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "F5",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "F5",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    },
+    {
+      "arm": "F5",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "RUN",
+      "name": "one native menu opened at HEAD",
+      "expect": "fail",
+      "mustFail": [
+        "no native menu opened in any build (main counted every Menu.prototype.popup and opened none)"
+      ],
+      "ops": [
+        {
+          "set": [
+            "builds",
+            "head",
+            "popups"
+          ],
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "RUN",
+      "name": "the parent asked app.focus once",
+      "expect": "fail",
+      "mustFail": [
+        "no window focus, no moveTop and no app.focus asked through macOS in any build (main counted each and did nothing)"
+      ],
+      "ops": [
+        {
+          "set": [
+            "builds",
+            "parent",
+            "appFocus"
+          ],
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "RUN",
+      "name": "HEAD asked a window focus once",
+      "expect": "fail",
+      "mustFail": [
+        "no window focus, no moveTop and no app.focus asked through macOS in any build (main counted each and did nothing)"
+      ],
+      "ops": [
+        {
+          "set": [
+            "builds",
+            "head",
+            "focuses"
+          ],
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "RUN",
+      "name": "an Electron of HEAD left running",
+      "expect": "fail",
+      "mustFail": [
+        "no Electron of the run left after its launch ended (processes naming the build’s profile)"
+      ],
+      "ops": [
+        {
+          "set": [
+            "builds",
+            "head",
+            "electronsLeft"
+          ],
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "RUN",
+      "name": "the scratch server left up",
+      "expect": "fail",
+      "mustFail": [
+        "no scratch tmux server left on the harness socket"
+      ],
+      "ops": [
+        {
+          "set": [
+            "serversLeft"
+          ],
+          "value": 1
+        }
+      ]
+    },
+    {
+      "arm": "RUN",
+      "name": "his history moved across the run",
+      "expect": "fail",
+      "mustFail": [
+        "his shell history unmoved across the run (size and modified time)"
+      ],
+      "ops": [
+        {
+          "set": [
+            "history",
+            "after"
+          ],
+          "value": "140 1700000100|20 1700000000"
+        }
+      ]
+    },
+    {
+      "arm": "RUN",
+      "name": "the parent alone, as P291_BUILDS=parent reads it",
+      "expect": "pass",
+      "ops": [
+        {
+          "delete": [
+            "builds",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "RUN",
+      "name": "no build launched",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "builds"
+          ],
+          "value": {}
+        }
+      ]
+    },
+    {
+      "arm": "S7",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the terminal"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S7",
+      "name": "HEAD types into another session",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in p291-a alone"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-b"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "S7",
+      "name": "twelve repeats of the held Escape reached the session (the verify round's reading)",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: 0 Escape bytes of the held key reached the session (this file's own capture-pane)"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "esc"
+          ],
+          "value": 12
+        }
+      ]
+    },
+    {
+      "arm": "S7",
+      "name": "HEAD's focusin at final 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the terminal at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "S7",
+      "name": "the parent sent Escape bytes into the session, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "esc"
+          ],
+          "value": 3
+        }
+      ]
+    },
+    {
+      "arm": "S7",
+      "name": "the parent read terminal, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "terminal"
+        }
+      ]
+    },
+    {
+      "arm": "S7",
+      "name": "HEAD has no count of the Escape bytes",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "delete": [
+            "head",
+            "esc"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "S7",
+      "name": "HEAD was not read",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "arm": "S8",
+      "name": "HEAD's keyboard on body at the end",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD 500 ms after the closing gesture: the keyboard in the editor panel"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "region"
+          ],
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "arm": "S8",
+      "name": "the held Escape unfilled the editor at HEAD",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the editor still fills the window after the held key"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "fill"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "S8",
+      "name": "HEAD typed into the session, not the file",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the string typed with real keys arrived in the open file and no pane"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "typed"
+          ],
+          "value": [
+            "p291-a"
+          ]
+        },
+        {
+          "set": [
+            "head",
+            "inBuffer"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "arm": "S8",
+      "name": "HEAD's focusin at final 160 ms after the gesture",
+      "expect": "fail",
+      "mustFail": [
+        "HEAD: the first focusin into the editor panel at the end within 100 ms of the gesture"
+      ],
+      "ops": [
+        {
+          "set": [
+            "head",
+            "final",
+            "focusMs"
+          ],
+          "value": 160
+        }
+      ]
+    },
+    {
+      "arm": "S8",
+      "name": "the parent read the editor, not its column",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "parent",
+            "final",
+            "region"
+          ],
+          "value": "editor"
+        }
+      ]
+    },
+    {
+      "arm": "S8",
+      "name": "HEAD could not set the arm up",
+      "expect": "unreadable",
+      "ops": [
+        {
+          "set": [
+            "head",
+            "unread"
+          ],
+          "value": "the editor did not fill"
+        }
+      ]
+    }
+  ]
+}
