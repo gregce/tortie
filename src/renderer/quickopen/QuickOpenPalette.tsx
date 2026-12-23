@@ -231,7 +231,15 @@ export function QuickOpenPalette(): React.JSX.Element | null {
 
   return (
     <>
-      <div className="qo-backdrop" onMouseDown={() => store.close()} />
+      <div
+        className="qo-backdrop"
+        onMouseDown={(e) => {
+          // PHASE 291.1. The press's own focus step would take the keyboard
+          // back off the place the close gives it to.
+          e.preventDefault();
+          store.close();
+        }}
+      />
       <div
         className="qo-panel"
         role="dialog"

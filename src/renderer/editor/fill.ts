@@ -28,6 +28,16 @@
  * terminal. The wait is ../app/keyboard-return.ts's one observer, the same
  * one Catch Me Up's leave asks. With nothing filled the close acts in its own
  * task, exactly as it always did.
+ *
+ * TWO MORE CLOSES SINCE PHASE 291.1. The tab strip's pointer closes (the ×
+ * and the middle click) emptied the strip with the keyboard falling to
+ * `body`, where ⌘W gives it to the session: `keyboardAfterPointerClose` is
+ * ⌘W's rule for them, through the panel's own `focusTerminal`, which already
+ * waits out the fill. And the last tab's close takes the panel out of the
+ * document before the panel's own rule can put the layout back, so the
+ * window stayed filled and the next file opened filled:
+ * `leaveFillWhenNoTabIsLeft` is that rule, asked by the door that outlives
+ * the panel (./lazy.tsx). Neither waits, watches or counts anything.
  */
 
 import { editorIsOverlay } from '../state/chrome-geometry';
@@ -124,4 +134,31 @@ export function afterTheEditorFill(then: () => void): void {
   }
   fillOrigin = null;
   then();
+}
+
+/**
+ * After a pointer close of an editor tab (Phase 291.1): when the strip on
+ * screen is now empty and the keyboard is on nothing or inside the panel that
+ * is leaving, the session takes it, as ⌘W on the last tab gives it. A
+ * keyboard anywhere else (the terminal, the sidebar) is left where it is, and
+ * a close that left a tab (one that is not the last, or a dirty one whose
+ * confirmation is now up) gives nothing.
+ */
+export function keyboardAfterPointerClose(focusTerminal: () => void): void {
+  if (useEditor.getState().visibleTabs().length !== 0) return;
+  if (!keyboardIsUnclaimed(PANEL)) return;
+  focusTerminal();
+}
+
+/**
+ * Fill mode cannot outlive the thing it was filling with (Phase 291.1). The
+ * panel keeps that rule for every close it lives through, but the last tab's
+ * close unmounts it first, so its door asks this with whether any tab is left:
+ * with none, the remembered layout comes back. With a tab left it does
+ * nothing, so every path the panel covers is unchanged.
+ */
+export function leaveFillWhenNoTabIsLeft(hasTabs: boolean): void {
+  if (hasTabs) return;
+  const app = useApp.getState();
+  if (app.editorFill !== null) app.exitEditorFill();
 }

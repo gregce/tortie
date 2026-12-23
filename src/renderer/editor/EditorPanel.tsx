@@ -937,7 +937,11 @@ activeTab.error !== null ? (
         ) : null}
 
         <div className="ed-tabs">
-          <EditorTabStrip tabs={tabs} activeId={activeId} />
+          <EditorTabStrip
+            tabs={tabs}
+            activeId={activeId}
+            focusTerminal={focusTerminal}
+          />
           <div className="ed-tabs-actions">
             {activeTab.error === null ? (
               <ModeToggle tab={activeTab} panelWidth={panelWidth} />

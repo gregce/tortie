@@ -87,3 +87,25 @@ export function stripComments(source: string): string {
   }
   return out.join('\n');
 }
+
+/**
+ * The block that starts at `head`, read by matching braces from the first
+ * `{` at or after the end of `head`, `head` included; `''` when `head` is
+ * absent or its braces never close. Phase 291.1's two keyboard rows each
+ * carried a copy of this reader, which the integrator moved here.
+ */
+export function braceBlock(text: string, head: string): string {
+  const at = text.indexOf(head);
+  if (at < 0) return '';
+  const open = text.indexOf('{', at + head.length - 1);
+  if (open < 0) return '';
+  let depth = 0;
+  for (let i = open; i < text.length; i += 1) {
+    if (text[i] === '{') depth += 1;
+    else if (text[i] === '}') {
+      depth -= 1;
+      if (depth === 0) return text.slice(at, i + 1);
+    }
+  }
+  return '';
+}

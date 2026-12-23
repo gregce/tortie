@@ -31,6 +31,7 @@ import { parseSymbolQuery } from './symbol-query';
 import type { SymbolMode } from './symbol-query';
 import type { InstalledGmuxApi } from '@shared/ipc';
 import { gmuxBridge } from '../bridge';
+import { symbolKeyboard } from '../app/layer-keyboard';
 
 export { parseSymbolQuery };
 export type { SymbolMode };
@@ -167,6 +168,9 @@ export const useSymbols = create<SymbolsState>((set, get) => {
       const app = useApp.getState();
       const project = app.activeProject();
       if (project === null) return;
+      // PHASE 291.1. Every door into the palette passes here, and an open that
+      // draws nothing has returned above, so it records nothing.
+      symbolKeyboard.remember();
       // PHASE 90.3. THE CONVERSION SITE. `localPathOf` is null for a project on
       // another machine, so the store is never filled under such a tab: no
       // index is asked for, no build is started and `repoPath` stays null, which
@@ -247,6 +251,9 @@ export const useSymbols = create<SymbolsState>((set, get) => {
       live.epoch += 1;
       stopPolling();
       set({ open: false, hits: [], query: '', error: null, elsewhere: null });
+      // PHASE 291.1. A close that reaches here without `accept` is a decline,
+      // and gives the keyboard back where it was (../app/layer-keyboard.ts).
+      symbolKeyboard.giveBack();
     },
 
     setQuery(query) {
@@ -278,6 +285,8 @@ export const useSymbols = create<SymbolsState>((set, get) => {
       const hit = state.hits[index ?? state.selected];
       const repoPath = state.repoPath;
       if (hit === undefined || repoPath === null) return;
+      // PHASE 291.1. A pick is the palette's own action: it gives nothing.
+      symbolKeyboard.forget();
       get().close();
       requestOpenFile({
         repoPath,

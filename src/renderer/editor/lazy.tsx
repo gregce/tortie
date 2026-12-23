@@ -42,6 +42,9 @@
  *    the wrapper decides. A conditional wrapper in App.tsx would re-key the
  *    terminal region and tear down every pane's WebGL context.
  *  - A rejected fetch is forgotten, so the next open tries again.
+ *  - Since Phase 291.1 this door also keeps the panel's "fill cannot outlive
+ *    what it fills with" rule for the one close the panel does not live
+ *    through, the last tab's (./fill.ts, `leaveFillWhenNoTabIsLeft`).
  *  - The chunk is a file inside the app bundle, so it opens offline.
  *
  * The door is `../lazy/door.ts` and not `React.lazy`, for the 300 ms reason
@@ -54,6 +57,7 @@
 import React, { useEffect } from 'react';
 import { lazyDoor } from '../lazy/door';
 import { useEditor } from './store';
+import { leaveFillWhenNoTabIsLeft } from './fill';
 
 const door = lazyDoor(() => import('./EditorPanel'));
 
@@ -75,6 +79,11 @@ export function EditorPanelLazy(): React.JSX.Element | null {
   useEffect(() => {
     init();
   }, [init]);
+  // PHASE 291.1. The last tab's close unmounts the panel before its own rule
+  // can leave fill, so the door that outlives it puts the layout back.
+  useEffect(() => {
+    leaveFillWhenNoTabIsLeft(hasTabs);
+  }, [hasTabs]);
   const mod = door.use(hasTabs);
   if (mod === null) return null;
   return <mod.EditorPanel />;

@@ -119,7 +119,15 @@ export function SymbolPalette(): React.JSX.Element | null {
 
   return (
     <>
-      <div className="attention-backdrop" onMouseDown={close} />
+      <div
+        className="attention-backdrop"
+        onMouseDown={(e) => {
+          // PHASE 291.1. The press's own focus step would take the keyboard
+          // back off the place the close gives it to.
+          e.preventDefault();
+          close();
+        }}
+      />
       <div
         className="attention-panel symbol-palette"
         role="dialog"

@@ -10,6 +10,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 - Preparing a machine whose tmux was built from its latest source no longer offers an Accept button that is then refused; that machine still needs a released tmux before Tortie will use it ([`85a067ff`](https://github.com/gregce/tortie/commit/85a067ff))
 - Closing the editor after it filled the window, or closing the keyboard shortcuts list, now gives the keyboard back so you can type into your session at once, where before your keys went nowhere until you clicked. Catch Me Up's shortcut no longer closes the page behind the shortcuts list ([`217a3c8c`](https://github.com/gregce/tortie/commit/217a3c8c))
+- Escape out of Go to File or Go to Symbol, cancelling End Session, any other confirmation or New Session, and closing the last editor tab with its × now give the keyboard back where it was, so you can type into your session at once instead of clicking first. Closing the last tab while the editor fills the window now puts your layout back instead of opening the next file filled
 
 ## 0.126.0 (2026-12-11)
 

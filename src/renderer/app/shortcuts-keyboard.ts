@@ -11,34 +11,20 @@
  * because the keyboard is back at once, a key held through the close has
  * its repeats swallowed until a fresh press (`holdKeyRepeats`).
  *
+ * Since Phase 291.1 the record itself is ./layer-keyboard.ts's, which serves
+ * the palettes, the confirmations and New Session with the same rule; these
+ * two verbs are the sheet's instance of it.
+ *
  * It sits beside ./shortcuts-escape.ts for the same reason that leaf exists:
  * the sheet's share of a rule, held where a test can reach it without the
  * sheet.
  */
 
-import {
-  giveKeyboardBack,
-  holdKeyRepeats,
-  keyboardIsUnclaimed
-} from './keyboard-return';
-import { focusTerminal } from './session-focus';
-
-const SHEET_SELECTOR = '.modal-shortcuts';
-
-let sheetOrigin: HTMLElement | null = null;
-/** True from the sheet's open until its close has paid what it owed. */
-let owed = false;
+import { sheetKeyboard } from './layer-keyboard';
 
 /** Called as the sheet opens, before its field takes the keyboard. */
 export function rememberKeyboardForTheSheet(): void {
-  const active = document.activeElement as HTMLElement | null;
-  owed = true;
-  sheetOrigin =
-    active !== null &&
-    active !== document.body &&
-    active.closest(SHEET_SELECTOR) === null
-      ? active
-      : null;
+  sheetKeyboard.remember();
 }
 
 /**
@@ -48,13 +34,5 @@ export function rememberKeyboardForTheSheet(): void {
  * was recorded.
  */
 export function giveKeyboardBackFromTheSheet(): void {
-  if (!owed) return;
-  owed = false;
-  const origin = sheetOrigin;
-  sheetOrigin = null;
-  if (!keyboardIsUnclaimed(SHEET_SELECTOR)) return;
-  // The fix round: the key that closed the sheet may still be down, and its
-  // repeats would act on what takes the keyboard now. One press, one layer.
-  holdKeyRepeats();
-  giveKeyboardBack(origin, focusTerminal);
+  sheetKeyboard.giveBack();
 }

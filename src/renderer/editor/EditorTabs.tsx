@@ -10,6 +10,11 @@
  * Two kinds of tab live here — a working-tree tab and a history tab, the
  * latter wearing its short SHA because otherwise the live file and a commit's
  * version of it read as the same tab twice (DESIGN-SPEC S5C).
+ *
+ * PHASE 291.1. The tab's close button never takes the keyboard when pressed
+ * (it was never a keyboard stop, and it leaves the document a moment later),
+ * and a pointer close that empties the strip gives the keyboard to the
+ * session as ⌘W does (./fill.ts, `keyboardAfterPointerClose`).
  */
 
 import React, { useEffect, useRef } from 'react';
@@ -24,6 +29,7 @@ import { Codicon } from '../icons';
 import { FileIcon } from '../icons/FileIcon';
 import { useEditor } from './store';
 import type { EditorTab } from './store';
+import { keyboardAfterPointerClose } from './fill';
 
 // ---------------------------------------------------------------------------
 // Tab context menu (native — DESIGN.md §3; flat, like every other gmux menu)
@@ -78,15 +84,24 @@ const PREVIEW_HINT = 'Preview — double-click the tab or start editing to keep 
 
 function TabButton({
   tab,
-  active
+  active,
+  focusTerminal
 }: {
   tab: EditorTab;
   active: boolean;
+  focusTerminal: () => void;
 }): React.JSX.Element {
   const activate = useEditor((s) => s.activate);
   const closeTab = useEditor((s) => s.closeTab);
   const pin = useEditor((s) => s.pin);
   const ref = useRef<HTMLDivElement | null>(null);
+
+  // PHASE 291.1. Both pointer closes, the × and the middle click, are one
+  // close: the strip that empties gives the keyboard to the session, as ⌘W.
+  const closeByPointer = (): void => {
+    closeTab(tab.id);
+    keyboardAfterPointerClose(focusTerminal);
+  };
 
   // ⌘⌥→ can land on a tab that scrolled out of sight — bring it back.
   useEffect(() => {
@@ -124,7 +139,7 @@ function TabButton({
       onClick={() => activate(tab.id)}
       onDoubleClick={() => pin(tab.id)}
       onAuxClick={(e) => {
-        if (e.button === 1) closeTab(tab.id);
+        if (e.button === 1) closeByPointer();
       }}
       onContextMenu={(e) => {
         e.preventDefault();
@@ -163,9 +178,11 @@ function TabButton({
         className={`ed-tab-close${tab.dirty ? ' dirty' : ''}`}
         aria-label={tab.dirty ? `Close ${tab.name} — unsaved` : `Close ${tab.name}`}
         tabIndex={-1}
+        // PHASE 291.1. The press keeps the keyboard where it is.
+        onMouseDown={(e) => e.preventDefault()}
         onClick={(e) => {
           e.stopPropagation();
-          closeTab(tab.id);
+          closeByPointer();
         }}
       >
         {/* Dirty tabs wear the dot until hovered, then the × takes its place
@@ -184,10 +201,13 @@ function TabButton({
 
 export function EditorTabStrip({
   tabs,
-  activeId
+  activeId,
+  focusTerminal
 }: {
   tabs: EditorTab[];
   activeId: string | null;
+  /** The panel's own, which waits out editor fill (./EditorPanel.tsx). */
+  focusTerminal: () => void;
 }): React.JSX.Element {
   const listRef = useRef<HTMLDivElement | null>(null);
 
@@ -222,7 +242,12 @@ export function EditorTabStrip({
       aria-label="Open files"
     >
       {tabs.map((tab) => (
-        <TabButton key={tab.id} tab={tab} active={tab.id === activeId} />
+        <TabButton
+          key={tab.id}
+          tab={tab}
+          active={tab.id === activeId}
+          focusTerminal={focusTerminal}
+        />
       ))}
     </div>
   );

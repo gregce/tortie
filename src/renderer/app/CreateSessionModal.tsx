@@ -51,6 +51,11 @@
  *    machine, and that is the one moment in this sheet where closing is
  *    refused. Closing then would throw away the answer to a write that is
  *    happening on somebody's computer. The block draws one sentence saying so.
+ *
+ * PHASE 291.1. The name field takes the keyboard when the sheet opens and
+ * leaves the document with it, so a decline left the keyboard on `body`. A
+ * decline now gives it back where it was when the sheet opened
+ * (./layer-keyboard.ts); Create gives nothing and lands where it did.
  */
 
 import React, {
@@ -120,6 +125,7 @@ import { useSettingsStore } from '../settings/settings-store';
 import { captureAvailableFor, useSpecStoryStatus } from '../state/specstory';
 import { errorPayload, errorText, nextOrdinal, useApp } from '../state/store';
 import { modalKeyDown } from './focus-trap';
+import { createKeyboard } from './layer-keyboard';
 import { Codicon } from '../icons';
 import './create-session-modal.css';
 
@@ -1092,8 +1098,11 @@ export function CreateSessionModal(): React.JSX.Element | null {
       ...(startAnyway ? { startAnyway: true } : {})
     })
       .then((ok) => {
-        if (ok) setOpen(false);
-        else setCreating(false);
+        if (ok) {
+          // Create is the sheet's own action: it gives the keyboard nothing.
+          createKeyboard.forget();
+          setOpen(false);
+        } else setCreating(false);
       })
       .catch((err: unknown) => {
         setCreating(false);
@@ -1208,9 +1217,17 @@ export function CreateSessionModal(): React.JSX.Element | null {
         // to a write that is happening on somebody's computer, and the block
         // has one sentence on screen saying so.
         if (cloneBusy) return;
-        if (e.target === e.currentTarget) setOpen(false);
+        if (e.target === e.currentTarget) {
+          // PHASE 291.1. The press's own focus step would take the keyboard
+          // back off the place the close gives it to.
+          e.preventDefault();
+          setOpen(false);
+        }
       }}
     >
+      {/* PHASE 291.1. First in the tree, so its record is taken before the
+          name field's select() below (./layer-keyboard.ts). */}
+      <SheetKeyboardRecord />
       <div
         className="modal"
         role="dialog"
@@ -1679,4 +1696,27 @@ export function CreateSessionModal(): React.JSX.Element | null {
       </div>
     </div>
   );
+}
+
+/**
+ * PHASE 291.1. Where the keyboard goes when this sheet is declined.
+ *
+ * Mounted while the sheet is drawn, and nothing else. React runs a child's
+ * layout effects before its parent's, so the record is taken before the
+ * sheet's own layout effect hands the name field the keyboard, and the
+ * selection keeps the component's one `useLayoutEffect`. Its cleanup is the
+ * sheet leaving, by any door: a decline (Escape, Cancel, the scrim) gives the
+ * keyboard back where it was, and Create has already called `forget`, so it
+ * gives nothing. It is declared after the sheet on purpose: the name
+ * selection is the file's first layout effect (p261-name-selection.test.tsx
+ * reads it so).
+ */
+function SheetKeyboardRecord(): null {
+  useLayoutEffect(() => {
+    createKeyboard.remember();
+    return () => {
+      createKeyboard.giveBack();
+    };
+  }, []);
+  return null;
 }

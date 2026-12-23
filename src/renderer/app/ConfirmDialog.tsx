@@ -1,16 +1,36 @@
 /**
  * Confirm dialog — S6 modal chrome; destructive confirms use the error fill
  * (DESIGN.md §3 buttons: destructive only inside confirms).
+ *
+ * PHASE 291.1. The dialog's confirm button takes the keyboard, and leaves the
+ * document with the dialog, so every decline (Escape, Cancel, a click on the
+ * scrim) left the keyboard on `body`. A decline did nothing, so it gives the
+ * keyboard back where it was when the dialog opened (./layer-keyboard.ts);
+ * the confirm and alternative buttons give nothing and land where they did.
  */
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { useApp } from '../state/store';
 import { trapTabKey } from './focus-trap';
+import { confirmKeyboard } from './layer-keyboard';
 
 export function ConfirmDialog(): React.JSX.Element | null {
   const confirm = useApp((s) => s.confirm);
   const setConfirm = useApp((s) => s.setConfirm);
   const confirmRef = useRef<HTMLButtonElement | null>(null);
+  // A boolean and never the spec, so a confirmation replaced by another
+  // while one is up stays one record.
+  const showing = confirm !== null;
+
+  // Before the confirm button's focus, which is a frame later; the cleanup
+  // runs once React has taken the dialog out of the document.
+  useLayoutEffect(() => {
+    if (!showing) return;
+    confirmKeyboard.remember();
+    return () => {
+      confirmKeyboard.giveBack();
+    };
+  }, [showing]);
 
   useEffect(() => {
     if (confirm) requestAnimationFrame(() => confirmRef.current?.focus());
@@ -20,12 +40,14 @@ export function ConfirmDialog(): React.JSX.Element | null {
 
   const run = (): void => {
     const { onConfirm } = confirm;
+    confirmKeyboard.forget();
     setConfirm(null);
     onConfirm();
   };
 
   const runAlt = (): void => {
     const { onAlt } = confirm;
+    confirmKeyboard.forget();
     setConfirm(null);
     onAlt?.();
   };
@@ -34,7 +56,12 @@ export function ConfirmDialog(): React.JSX.Element | null {
     <div
       className="modal-scrim"
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) setConfirm(null);
+        if (e.target === e.currentTarget) {
+          // The press's own focus step would take the keyboard back off the
+          // place the close gives it to.
+          e.preventDefault();
+          setConfirm(null);
+        }
       }}
     >
       <div

@@ -2192,11 +2192,16 @@ export const CHECKS = [
   // takes his keyboard and no native menu opens; every probed registry row is
   // hidden through build/hidden-agents.mjs and `agents:list` read back, and the
   // one session is a shell. P291_BUILDS=parent reads the parent alone.
-  // `--grader-self-test` grades build/p291/fixtures/graders.json; it,
-  // `--preflight` and `--list-graders` start nothing.
+  // Since Phase 291.1 (build/p2911/SPEC.md D9) P291_ROUND=291.1 reads that
+  // phase's doors (Go to File, Go to Symbol, End Session… and New Session
+  // declined, the last tab's × and middle click, the fill left behind) against
+  // a built 128b8cb9, Phase 291's build, its 291 arms run as controls; round
+  // 291 is unchanged. `--grader-self-test` grades both rounds,
+  // build/p291/fixtures/graders.json and graders-2911.json; it, `--preflight`
+  // and `--list-graders` start nothing.
   electron(
     'probe:p291',
-    `${NEEDS.electron}; a built parent checkout (P291_PARENT_CHECKOUT) and tmux on PATH for the helper's census; an arm whose input is absent reads UNREADABLE`
+    `${NEEDS.electron}; a built parent checkout (P291_PARENT_CHECKOUT; with P291_ROUND=291.1 a built 128b8cb9) and tmux on PATH for the helper's census; an arm whose input is absent reads UNREADABLE`
   ),
   // PHASE 364 (build/p364/SPEC.md §8): the diagnostic Tortie he will run as his
   // everyday app, beside the normal app it must leave unchanged. Electrons

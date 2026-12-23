@@ -489,12 +489,18 @@ describe('the sheet asks the leaf, read as text (Phase 291)', () => {
     expect(at).toBeGreaterThan(-1);
     const head = ladder.slice(at, ladder.indexOf('const s = useApp.getState();', at));
     expect(head).toMatch(/if \(heldKeyRepeat\(e\)\) \{\s*e\.preventDefault\(\);\s*e\.stopImmediatePropagation\(\);\s*return;\s*\}/);
-    const leaf = strip(readFileSync(join(dir, 'shortcuts-keyboard.ts'), 'utf8'));
-    const unclaimed = leaf.indexOf('if (!keyboardIsUnclaimed(SHEET_SELECTOR)) return;');
+    // Phase 291.1 moved the record into ./layer-keyboard.ts, one factory for
+    // the sheet, the palettes, the confirmations and New Session; the sheet's
+    // leaf is its instance, and the hold's order is read where it now lives.
+    const sheetLeaf = strip(readFileSync(join(dir, 'shortcuts-keyboard.ts'), 'utf8'));
+    expect(sheetLeaf).toContain('sheetKeyboard.giveBack();');
+    const factory = strip(readFileSync(join(dir, 'layer-keyboard.ts'), 'utf8'));
+    const leaf = factory.slice(factory.indexOf('giveBack() {'));
+    const unclaimed = leaf.indexOf('if (!keyboardIsUnclaimed(selector)) return;');
     const hold = leaf.indexOf('holdKeyRepeats();');
     expect(unclaimed).toBeGreaterThan(-1);
     expect(hold).toBeGreaterThan(unclaimed);
-    expect(hold).toBeLessThan(leaf.indexOf('giveKeyboardBack(origin, focusTerminal);'));
+    expect(hold).toBeLessThan(leaf.indexOf('giveKeyboardBack(place, focusTerminal);'));
   });
 
   it("R24 the scrim's press is prevented before it closes the sheet", () => {

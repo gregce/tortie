@@ -65,6 +65,43 @@
  *           macOS (main's own record), his history unmoved, no Electron of the
  *           run and no scratch tmux server left
  *
+ * THE 291.1 ROUND (P291_ROUND=291.1, build/p2911/SPEC.md §8 and D9). The same
+ * world, kit, launch and grading, read against Phase 291.1's parent (a built
+ * 128b8cb9, which IS Phase 291's build). Every 291 arm runs as a CONTROL whose
+ * parent column is its 291 HEAD column (N1 keeps its own), and N2 to N4 are
+ * dropped, because they are this round's QO1, GS1 and TX2. The new arms, each
+ * graded on both readings and the parent required to read its column:
+ *   QO1..QO4  Go to File (⌘P) declined: Escape from the terminal (HEAD the VERY
+ *             textarea), Escape from the file (HEAD the file), a real click on
+ *             the backdrop, Escape HELD with `cat -v` running (0 `^[` at both)
+ *   GS1..GS4  the same four for Go to Symbol (⌘⇧O)
+ *   EC1..EC5  End Session… (sent from main) declined: Escape, a real click on
+ *             Cancel, a real click on the scrim, Escape held, Escape from the
+ *             file
+ *   NS1..NS5  New Session (⌘T) declined the same five ways
+ *   TX1..TX3  the last tab closed by a pointer: its × with the keyboard in the
+ *             terminal (HEAD the VERY textarea, the press no longer takes it),
+ *             its × from the file, a real middle click from the file (HEAD the
+ *             terminal)
+ *   TX4       (a control) two tabs, the active tab's × from the file: the
+ *             parent keeps the keyboard in the editor, now showing the other tab
+ *             (the spec step's XT5 had one tab), and HEAD must read the same
+ *   TX5       the editor filled, the last tab's ×: HEAD the terminal, and the
+ *             sidebar drawn after the close
+ *   FL1       the editor filled, ⌘W on the last tab, typed, then the file opened
+ *             again from ⌘P: HEAD the sidebar back and the file NOT filled; the
+ *             parent the sidebar gone and the file filled (the fill left behind)
+ *   QO5, GS5, NS6, EC6  (`same`) a file picked, a symbol picked, Create, and a
+ *             confirmed End of a second session: HEAD reads exactly the
+ *             parent's region and typed place, whatever they were
+ * Every give-back at HEAD has its first focusin held to 100 ms; a decline is
+ * also required to have closed its surface at HEAD. The arms that close the
+ * last tab while filled run after every arm that needs an unfilled editor, and
+ * NS6 then EC6 run last. Each arm starts with no editor tab open (a put-away
+ * editor brought back first, an unsaved tab closed by Don't Save). The world
+ * gains `p2911other.txt` (TX4's second tab) and `p2911sym.ts`, which holds one
+ * function so GS5 has a symbol to pick; round 291's world is unchanged.
+ *
  * Closing the last tab while the editor fills leaves the fill behind (SPEC
  * §0.1 note 3), so every arm that opens a file unfills when it arrives filled,
  * and F3 and F5 run last. A key is held through CDP `autoRepeat`, so the page
@@ -85,11 +122,15 @@
  * session, `p291-a`, made through `window.__p293` (GMUX_PROBES=1).
  *
  * WHAT IT REFUSES, exit 2, before anything starts: no `gmux-p291-` harness
- * socket; P291_PARENT_CHECKOUT unset, unbuilt, older than its sources, naming
- * this checkout, or holding Phase 291's `src/renderer/app/keyboard-return.ts`
- * (then it is not the parent); this checkout unbuilt, older than its sources,
- * or holding no `keyboard-return.ts` (then HEAD is not Phase 291), unless
- * P291_BUILDS=parent; Electron not unpacked in a checkout it launches; no
+ * socket; a P291_ROUND that is neither `291` nor `291.1`; P291_PARENT_CHECKOUT
+ * unset, unbuilt, older than its sources or naming this checkout; in round 291
+ * a parent holding Phase 291's `src/renderer/app/keyboard-return.ts` (then it
+ * is not the parent) or a HEAD holding none (then HEAD is not Phase 291); in
+ * round 291.1 a parent holding no `keyboard-return.ts` or holding Phase
+ * 291.1's `src/renderer/app/layer-keyboard.ts`, or a HEAD holding no
+ * `layer-keyboard.ts`; HEAD's checks are skipped with P291_BUILDS=parent;
+ * this checkout unbuilt or older than its sources; Electron not unpacked in a
+ * checkout it launches; no
  * `tmux` on this process's PATH (the helper's census runs it); a hidden agent
  * row that resolves (build/hidden-agents.mjs's precheck, then `agents:list`
  * read back: nothing may resolve, so no agent runs and no token is spent).
@@ -111,13 +152,20 @@
  *
  * USAGE.
  *   npm run probe:p291   (P291_PARENT_CHECKOUT=<a built parent>, tmux on PATH)
- *   node build/p291/probe-p291.mjs --grader-self-test   every grader over
- *       build/p291/fixtures/graders.json, every clause red on a broken reading
- *       of its own; starts nothing (run it with node, never through npm run)
- *   node build/p291/probe-p291.mjs --list-graders   starts nothing
+ *   P291_ROUND=291.1 npm run probe:p291   the 291.1 round (a built 128b8cb9)
+ *   node build/p291/probe-p291.mjs --grader-self-test   BOTH rounds' graders,
+ *       round 291's over build/p291/fixtures/graders.json and round 291.1's
+ *       over build/p291/fixtures/graders-2911.json, every clause red on a
+ *       broken reading of its own, and this file's own readers (the round's
+ *       marks, the run order); starts nothing (run it with node, never through
+ *       npm run)
+ *   node build/p291/probe-p291.mjs --list-graders   the round's; starts nothing
  *   node build/p291/probe-p291.mjs --preflight      starts nothing
- * P291_BUILDS (`parent,head`, the default, or `parent`), P291_ARMS (ids, e.g.
- * `F1,S1`), P291_OUT_DIR (the report folder, default out/p291/).
+ * P291_ROUND (`291`, the default, or `291.1`), P291_BUILDS (`parent,head`,
+ * the default, or `parent`), P291_ARMS (ids, e.g. `F1,S1`), P291_OUT_DIR (the
+ * report folder, default out/p291/). The report is `probe-p291.json` in round
+ * 291 and `probe-p291-2911.json` in round 291.1 (`-parent` before `.json` for
+ * the parent measurement alone).
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -149,13 +197,26 @@ const REGION_WORDS = Object.freeze({
   sheet: 'the shortcuts sheet',
   manager: 'the session manager',
   quick: 'a palette',
+  confirm: 'a confirmation',
+  create: 'New Session',
+  sidebar: 'the sidebar',
   other: 'somewhere else'
 });
 const STEP_WORDS = Object.freeze({
   afterChord: 'the second Catch Me Up under the sheet',
   esc1: 'the first Escape',
-  mid: 'the first Escape'
+  mid: 'the first Escape',
+  afterClose: 'the close',
+  reopened: 'the file opened again'
 });
+/** What a step's state key is called in a clause (round 291's two words unchanged). */
+const STATE_WORDS = Object.freeze({ overview: 'the page', sheet: 'the shortcuts sheet', sidebar: 'the sidebar', quick: 'the palette', confirm: 'the confirmation', create: 'New Session' });
+const stateWords = (k, v) => (k === 'fill' ? (v ? 'the file filling the window' : 'the file not filling the window') : `${STATE_WORDS[k] ?? k} ${v ? 'drawn' : 'gone'}`);
+
+/** The round this run reads (SPEC D9): `291`, Phase 291's own, or `291.1`. */
+export const ROUNDS = Object.freeze(['291', '291.1']);
+const ROUND_ASKED = (process.env['P291_ROUND'] ?? '').trim();
+export const ROUND = ROUND_ASKED === '' ? '291' : ROUND_ASKED;
 
 /**
  * Each arm: its door (SPEC §0.1), its kind (`fix` graded on HEAD's own column,
@@ -164,7 +225,7 @@ const STEP_WORDS = Object.freeze({
  * read. `steps` are readings taken before the final one; `timed` names the
  * readings whose give-back is held to 100 ms at HEAD.
  */
-export const ARMS = Object.freeze([
+const ARMS_291 = Object.freeze([
   { id: 'K1', door: 'C1t', kind: 'control', gesture: '⌘E with the keyboard in the terminal, the editor open beside it, no fill', parent: { final: 'terminal', typed: 'session' } },
   { id: 'K2', door: 'C1m', kind: 'control', gesture: 'View → Editor with the keyboard in the file, no fill', parent: { final: 'terminal', typed: 'session' } },
   { id: 'K3', door: 'C2', kind: 'control', gesture: 'Escape from the file, no fill', parent: { final: 'terminal', typed: 'session' } },
@@ -227,19 +288,84 @@ export const ARMS = Object.freeze([
   { id: 'F3', door: 'A2w', kind: 'fix', gesture: '⇧⌘B from the file, ⌘W on the last tab', parent: { final: 'body', typed: 'nowhere' }, head: { final: 'terminal', typed: 'session', timed: ['final'] } },
   { id: 'F5', door: 'A2c', kind: 'fix', gesture: '⇧⌘B from the file, File → Close Editor Tab on the last tab (sent from main)', parent: { final: 'body', typed: 'nowhere' }, head: { final: 'terminal', typed: 'session', timed: ['final'] } }
 ]);
-const ARM = Object.fromEntries(ARMS.map((a) => [a.id, a]));
+/** The arms of round 291.1 (build/p2911/SPEC.md §8), in their run order. */
+const T = (final, typed, extra = {}) => ({ final, typed, ...extra });
+const DECLINED = Object.freeze({ parent: T('body', 'nowhere') });
+const NEW_2911 = Object.freeze([
+  { id: 'QO1', door: 'XQ1', kind: 'fix', taggedWhen: 'the arm began', gesture: 'Go to File (⌘P) from the terminal, then Escape', ...DECLINED, head: T('terminal', 'session', { tagged: true, gone: ['quick'], timed: ['final'] }) },
+  { id: 'QO2', door: 'XQ1f', kind: 'fix', gesture: 'Go to File (⌘P) from the file, then Escape', ...DECLINED, head: T('editor', 'file', { gone: ['quick'], timed: ['final'] }) },
+  { id: 'QO3', door: 'XQ2', kind: 'fix', gesture: 'Go to File (⌘P) from the terminal, then a real click on the backdrop', ...DECLINED, head: T('terminal', 'session', { gone: ['quick'], timed: ['final'] }) },
+  { id: 'QO4', door: 'XQ3', kind: 'fix', gesture: 'Go to File (⌘P) with cat -v running in the session, then Escape held (one press, 12 repeats)', parent: T('body', 'nowhere', { esc: 0 }), head: T('terminal', 'session', { esc: 0, gone: ['quick'], timed: ['final'] }) },
+  { id: 'QO5', door: 'XQ4', kind: 'same', gesture: 'Go to File (⌘P) from the terminal, the file picked with Enter' },
+  { id: 'GS1', door: 'XS1', kind: 'fix', taggedWhen: 'the arm began', gesture: 'Go to Symbol (⌘⇧O) from the terminal, then Escape', ...DECLINED, head: T('terminal', 'session', { tagged: true, gone: ['quick'], timed: ['final'] }) },
+  { id: 'GS2', door: 'XS1f', kind: 'fix', gesture: 'Go to Symbol (⌘⇧O) from the file, then Escape', ...DECLINED, head: T('editor', 'file', { gone: ['quick'], timed: ['final'] }) },
+  { id: 'GS3', door: 'XS2', kind: 'fix', gesture: 'Go to Symbol (⌘⇧O) from the terminal, then a real click on the backdrop', ...DECLINED, head: T('terminal', 'session', { gone: ['quick'], timed: ['final'] }) },
+  { id: 'GS4', door: 'XS3', kind: 'fix', gesture: 'Go to Symbol (⌘⇧O) with cat -v running in the session, then Escape held (one press, 12 repeats)', parent: T('body', 'nowhere', { esc: 0 }), head: T('terminal', 'session', { esc: 0, gone: ['quick'], timed: ['final'] }) },
+  { id: 'EC1', door: 'XC1', kind: 'fix', taggedWhen: 'the arm began', gesture: 'Session → End Session… (sent from main) from the terminal, then Escape', ...DECLINED, head: T('terminal', 'session', { tagged: true, gone: ['confirm'], timed: ['final'] }) },
+  { id: 'EC2', door: 'XC2', kind: 'fix', gesture: 'End Session… from the terminal, then a real click on Cancel', ...DECLINED, head: T('terminal', 'session', { gone: ['confirm'], timed: ['final'] }) },
+  { id: 'EC3', door: 'XC3', kind: 'fix', gesture: 'End Session… from the terminal, then a real click on the scrim', ...DECLINED, head: T('terminal', 'session', { gone: ['confirm'], timed: ['final'] }) },
+  { id: 'EC4', door: 'XC4', kind: 'fix', gesture: 'End Session… with cat -v running in the session, then Escape held (one press, 12 repeats)', parent: T('body', 'nowhere', { esc: 0 }), head: T('terminal', 'session', { esc: 0, gone: ['confirm'], timed: ['final'] }) },
+  { id: 'EC5', door: 'XC1f', kind: 'fix', gesture: 'End Session… from the file, then Escape', ...DECLINED, head: T('editor', 'file', { gone: ['confirm'], timed: ['final'] }) },
+  { id: 'NS1', door: 'XN1', kind: 'fix', taggedWhen: 'the arm began', gesture: 'New Session (⌘T) from the terminal, then Escape', ...DECLINED, head: T('terminal', 'session', { tagged: true, gone: ['create'], timed: ['final'] }) },
+  { id: 'NS2', door: 'XN2', kind: 'fix', gesture: 'New Session (⌘T) from the terminal, then a real click on Cancel', ...DECLINED, head: T('terminal', 'session', { gone: ['create'], timed: ['final'] }) },
+  { id: 'NS3', door: 'XN3', kind: 'fix', gesture: 'New Session (⌘T) from the terminal, then a real click on the scrim', ...DECLINED, head: T('terminal', 'session', { gone: ['create'], timed: ['final'] }) },
+  { id: 'NS4', door: 'XN4', kind: 'fix', gesture: 'New Session (⌘T) with cat -v running in the session, then Escape held (one press, 12 repeats)', parent: T('body', 'nowhere', { esc: 0 }), head: T('terminal', 'session', { esc: 0, gone: ['create'], timed: ['final'] }) },
+  { id: 'NS5', door: 'XN1f', kind: 'fix', gesture: 'New Session (⌘T) from the file, then Escape', ...DECLINED, head: T('editor', 'file', { gone: ['create'], timed: ['final'] }) },
+  { id: 'TX1', door: 'XT1', kind: 'fix', taggedWhen: 'the arm began', gesture: 'the file open, the keyboard in the terminal, a real click on the last tab’s ×', ...DECLINED, head: T('terminal', 'session', { tagged: true }) },
+  { id: 'TX2', door: 'XT2', kind: 'fix', gesture: 'the keyboard in the file, a real click on the last tab’s ×, no fill', ...DECLINED, head: T('terminal', 'session', { timed: ['final'] }) },
+  { id: 'TX3', door: 'XT4', kind: 'fix', gesture: 'the keyboard in the file, a real middle click on the last tab, no fill', ...DECLINED, head: T('terminal', 'session', { timed: ['final'] }) },
+  // TX4 is a CONTROL: with two tabs really open the parent already keeps the keyboard in the editor, which now shows
+  // the other tab (measured by this round's first parent run; the spec step's XT5 had one tab, because a file opened
+  // from Go to File is a preview tab the next open replaces). HEAD must read the same.
+  { id: 'TX4', door: 'XT5', kind: 'control', gesture: 'two tabs, the keyboard in the file, a real click on the active tab’s ×', parent: T('editor', 'file') },
+  { id: 'GS5', door: 'GS5', kind: 'same', gesture: 'Go to Symbol (⌘⇧O) from a source file, a symbol picked with Enter' },
+  { id: 'TX5', door: 'XT3', kind: 'fix', gesture: '⇧⌘B from the file, a real click on the last tab’s ×', parent: T('body', 'nowhere', { steps: { afterClose: { sidebar: false } } }), head: T('terminal', 'session', { steps: { afterClose: { sidebar: true } }, timed: ['final'] }) },
+  {
+    id: 'FL1',
+    door: 'XL1',
+    kind: 'fix',
+    gesture: '⇧⌘B from the file, ⌘W on the last tab, typed, then the file opened again from ⌘P without unfilling',
+    parent: T('terminal', 'session', { steps: { afterClose: { sidebar: false }, reopened: { fill: true } } }),
+    head: T('terminal', 'session', { steps: { afterClose: { sidebar: true }, reopened: { fill: false } }, timed: ['final'] })
+  },
+  { id: 'NS6', door: 'NS6', kind: 'same', gesture: 'New Session (⌘T), Create with Enter' },
+  { id: 'EC6', door: 'XE1', kind: 'same', gesture: 'a second session in front, End Session…, End pressed (the last arm)' }
+]);
+/** Round 291's arms that 291.1 drops, being its own QO1, GS1 and TX2 (SPEC D9). */
+export const DROPPED_IN_2911 = Object.freeze(['N2', 'N3', 'N4']);
+/** The arms that close the last tab while the editor fills: after every arm that needs an unfilled editor (SPEC §8). */
+export const FILL_LEAVING = Object.freeze(['F3', 'F5', 'TX5', 'FL1']);
+/** A 291 arm in round 291.1: a control whose parent column is its 291 HEAD column (a `stated` arm keeps its own). */
+function asControl(a) {
+  if (a.kind === 'fix') {
+    const { head, ...rest } = a;
+    return Object.freeze({ ...rest, kind: 'control', parent: head });
+  }
+  return a.kind === 'stated' ? Object.freeze({ ...a, kind: 'control' }) : a;
+}
+const ARMS_2911 = (() => {
+  const controls = ARMS_291.filter((a) => !DROPPED_IN_2911.includes(a.id)).map(asControl);
+  const leaving = new Set(FILL_LEAVING);
+  const tail = ['NS6', 'EC6'];
+  const fresh = NEW_2911.filter((a) => !leaving.has(a.id) && !tail.includes(a.id));
+  const byId = Object.fromEntries([...controls, ...NEW_2911].map((a) => [a.id, a]));
+  return Object.freeze([...controls.filter((a) => !leaving.has(a.id)), ...fresh, ...FILL_LEAVING.map((id) => byId[id]), ...tail.map((id) => byId[id])]);
+})();
 export const FOCUS_BOUND_MS = 100;
 export const MIN_SAMPLES = 10;
 
 const same = (a, b) => J(a) === J(b);
 /** What a reading of one build says about where the string went. */
 const typedIs = (b, word) => same([...(b?.typed ?? [])].sort(), [...TYPED[word].typed].sort()) && (b?.inBuffer === true) === TYPED[word].inBuffer;
+/** Where a string went, with any session but the world's own named as another, for a `same` arm (a created session's name is the app's). */
+export const typedShape = (b) => ({ typed: [...new Set((b?.typed ?? []).map((n) => (n === SESSION ? SESSION : '(another session)')))].sort(), inBuffer: b?.inBuffer === true });
 
-/** Null when one build's reading holds the expectation (`parent` or a `head` column), else what differs. */
+/** Null when one build's reading holds the expectation (`parent` or a `head` column; null asks only that it was read), else what differs. */
 export function columnProblem(b, col) {
   if (b === null || b === undefined) return 'the build was not read';
   if (typeof b.unread === 'string' && b.unread !== '') return `it could not be set up: ${b.unread}`;
   if (b.final === null || b.final === undefined) return 'no final reading';
+  if (col === null || col === undefined) return null;
   const wrong = [];
   for (const [step, want] of Object.entries(col.steps ?? {})) {
     const got = b.steps?.[step];
@@ -253,8 +379,14 @@ export function columnProblem(b, col) {
   if (!typedIs(b, col.typed)) wrong.push(`the string went to ${J(b.typed)}${b.inBuffer ? ' and the file' : ''}, not ${TYPED[col.typed].words}`);
   if (col.esc !== undefined && b.esc !== col.esc) wrong.push(`${J(b.esc)} Escape bytes reached the session, not ${String(col.esc)}`);
   if (col.fill !== undefined && b.final.fill !== col.fill) wrong.push(`the editor ${b.final.fill ? 'filled' : 'did not fill'} the window at the end`);
+  for (const k of col.gone ?? []) if (b.final[k] !== false) wrong.push(`${STATE_WORDS[k]} still drawn at the end`);
   return wrong.length === 0 ? null : wrong.join('; ');
 }
+
+/** The column an arm's HEAD is graded on (null for `same`, which is graded on the parent's own reading). */
+const headColumn = (a) => (a.kind === 'fix' ? a.head : a.kind === 'same' ? null : a.parent);
+/** The column the parent must read, else UNREADABLE (null for `same`: read and set up, whatever it read). */
+const parentColumn = (a) => (a.kind === 'same' ? null : a.parent);
 
 function armClauses(a) {
   const out = [];
@@ -265,18 +397,24 @@ function armClauses(a) {
     ]);
     return out;
   }
-  const col = a.kind === 'control' ? a.parent : a.head;
+  if (a.kind === 'same') {
+    out.push(['HEAD 500 ms after the closing gesture: the keyboard in the region the parent read', (r) => r.head.final.region === r.parent.final.region]);
+    out.push(['HEAD: the string typed with real keys arrived where the parent’s did (another session named as another)', (r) => same(typedShape(r.head), typedShape(r.parent))]);
+    return out;
+  }
+  const col = headColumn(a);
   for (const [step, want] of Object.entries(col.steps ?? {})) {
     for (const [k, v] of Object.entries(want)) {
-      const words = k === 'region' ? `the keyboard in ${REGION_WORDS[v]}` : `${k === 'overview' ? 'the page' : k === 'sheet' ? 'the shortcuts sheet' : k} ${v ? 'drawn' : 'gone'}`;
+      const words = k === 'region' ? `the keyboard in ${REGION_WORDS[v]}` : stateWords(k, v);
       out.push([`HEAD after ${STEP_WORDS[step]}: ${words}`, (r) => r.head.steps[step][k] === v]);
     }
   }
   out.push([`HEAD 500 ms after the closing gesture: the keyboard in ${REGION_WORDS[col.final]}`, (r) => r.head.final.region === col.final]);
-  if (col.tagged === true) out.push(['HEAD: the very element that held the keyboard when the editor was filled', (r) => r.head.final.tagged === true]);
+  if (col.tagged === true) out.push([`HEAD: the very element that held the keyboard when ${a.taggedWhen ?? 'the editor was filled'}`, (r) => r.head.final.tagged === true]);
   out.push([`HEAD: the string typed with real keys arrived ${TYPED[col.typed].words}`, (r) => typedIs(r.head, col.typed)]);
   if (col.esc !== undefined) out.push([`HEAD: ${String(col.esc)} Escape bytes of the held key reached the session (this file's own capture-pane)`, (r) => r.head.esc === col.esc]);
   if (col.fill !== undefined) out.push([`HEAD: the editor ${col.fill ? 'still fills' : 'no longer fills'} the window after the held key`, (r) => r.head.final.fill === col.fill]);
+  for (const k of col.gone ?? []) out.push([`HEAD: ${STATE_WORDS[k]} gone at the end (the gesture closed it)`, (r) => r.head.final[k] === false]);
   for (const step of col.timed ?? []) {
     const where = step === 'final' ? REGION_WORDS[col.final] : REGION_WORDS[col.steps[step].region];
     out.push([
@@ -298,44 +436,53 @@ const RUN_CLAUSES = Object.freeze([
   ['his shell history unmoved across the run (size and modified time)', (r) => typeof r.history?.before === 'string' && r.history.before === r.history.after]
 ]);
 
-export const GRADERS = Object.freeze({
-  ...Object.fromEntries(ARMS.map((a) => [a.id, { title: `${a.id} (${a.door}) ${a.gesture}`, clauses: armClauses(a) }])),
-  RUN: { title: 'RUN: the run itself', clauses: RUN_CLAUSES }
-});
+/** One round's arms, graders and UNREADABLE rules. Pure. */
+export function roundTable(round) {
+  const arms = round === '291.1' ? ARMS_2911 : ARMS_291;
+  const graders = Object.freeze({
+    ...Object.fromEntries(arms.map((a) => [a.id, { title: `${a.id} (${a.door}) ${a.gesture}`, clauses: armClauses(a) }])),
+    RUN: { title: 'RUN: the run itself', clauses: RUN_CLAUSES }
+  });
+  /** Why a reading is not a verdict, or null. Asked before any clause. */
+  const unreadable = Object.freeze({
+    ...Object.fromEntries(
+      arms.map((a) => [
+        a.id,
+        (r) => {
+          const p = columnProblem(r.parent, parentColumn(a));
+          if (p !== null) return `the parent did not read its column (${p})`;
+          if (r.head === null || r.head === undefined) return 'HEAD was not read';
+          if (typeof r.head.unread === 'string' && r.head.unread !== '') return `HEAD could not be set up: ${r.head.unread}`;
+          if (r.head.final === null || r.head.final === undefined) return 'HEAD has no final reading';
+          const col = headColumn(a);
+          for (const step of Object.keys(col?.steps ?? {})) if (r.head.steps?.[step] === undefined || r.head.steps[step] === null) return `HEAD has no reading after ${STEP_WORDS[step]}`;
+          if (col?.esc !== undefined && typeof r.head.esc !== 'number') return 'HEAD has no count of the Escape bytes in the session';
+          return null;
+        }
+      ])
+    ),
+    RUN: (r) => (r.builds === null || typeof r.builds !== 'object' || Object.keys(r.builds).length === 0 ? 'no build was launched' : null)
+  });
+  return Object.freeze({ round, arms, arm: Object.fromEntries(arms.map((a) => [a.id, a])), graders, unreadable });
+}
+const TABLE = roundTable(ROUND);
+export const ARMS = TABLE.arms;
+const ARM = TABLE.arm;
+export const GRADERS = TABLE.graders;
+export const UNREADABLE_WHEN = TABLE.unreadable;
 
-/** Why a reading is not a verdict, or null. Asked before any clause. */
-export const UNREADABLE_WHEN = Object.freeze({
-  ...Object.fromEntries(
-    ARMS.map((a) => [
-      a.id,
-      (r) => {
-        const p = columnProblem(r.parent, a.parent);
-        if (p !== null) return `the parent did not read its column (${p})`;
-        if (r.head === null || r.head === undefined) return 'HEAD was not read';
-        if (typeof r.head.unread === 'string' && r.head.unread !== '') return `HEAD could not be set up: ${r.head.unread}`;
-        if (r.head.final === null || r.head.final === undefined) return 'HEAD has no final reading';
-        const col = a.kind === 'fix' ? a.head : a.parent;
-        for (const step of Object.keys(col.steps ?? {})) if (r.head.steps?.[step] === undefined || r.head.steps[step] === null) return `HEAD has no reading after ${STEP_WORDS[step]}`;
-        if (col.esc !== undefined && typeof r.head.esc !== 'number') return 'HEAD has no count of the Escape bytes in the session';
-        return null;
-      }
-    ])
-  ),
-  RUN: (r) => (r.builds === null || typeof r.builds !== 'object' || Object.keys(r.builds).length === 0 ? 'no build was launched' : null)
-});
-
-/** One arm's verdict, UNREADABLE asked first: `{ state: 'pass' | 'fail' | 'unreadable', failed, why }`. */
-export function verdictOf(id, reading) {
+/** One arm's verdict in a round (this run's by default), UNREADABLE asked first: `{ state: 'pass' | 'fail' | 'unreadable', failed, why }`. */
+export function verdictOf(id, reading, table = TABLE) {
   if (reading === null || reading === undefined || typeof reading !== 'object') return { state: 'unreadable', failed: [], why: 'there is no reading' };
   let why = null;
   try {
-    why = UNREADABLE_WHEN[id]?.(reading) ?? null;
+    why = table.unreadable[id]?.(reading) ?? null;
   } catch (err) {
     why = `the reading could not be asked whether it is whole (${String(err?.message ?? err)})`;
   }
   if (why !== null) return { state: 'unreadable', failed: [], why };
   const failed = [];
-  for (const [name, predicate] of GRADERS[id].clauses) {
+  for (const [name, predicate] of table.graders[id].clauses) {
     let ok = false;
     try {
       ok = predicate(reading) === true;
@@ -365,7 +512,10 @@ export function exitOf(states, parentOnly) {
 // --grader-self-test and --list-graders: start nothing
 // ---------------------------------------------------------------------------
 
+/** Each round's grader fixtures: round 291's as Phase 291 committed them, round 291.1's beside them. */
 export const GRADER_FIXTURES = join(ROOT, 'build', 'p291', 'fixtures', 'graders.json');
+export const GRADER_FIXTURES_2911 = join(ROOT, 'build', 'p291', 'fixtures', 'graders-2911.json');
+const FIXTURES_OF = Object.freeze({ '291': GRADER_FIXTURES, '291.1': GRADER_FIXTURES_2911 });
 
 /** Apply a broken fixture's ops (`set` a path array to a value, `delete` it) to a copy of a reading. */
 export function applyOps(reading, ops) {
@@ -381,72 +531,163 @@ export function applyOps(reading, ops) {
   return reading;
 }
 
+/** Each round's own new module (SPEC D9): round 291's parent holds neither, round 291.1's parent holds 291's and not its own. */
+export const PHASE_MARKS = Object.freeze({ '291': 'src/renderer/app/keyboard-return.ts', '291.1': 'src/renderer/app/layer-keyboard.ts' });
+/**
+ * Why the two checkouts are not the round's parent and HEAD, or []. `has(role, path)` says whether `role`'s
+ * checkout holds `path`; `asked` names the checkouts to ask (a parent not named, or a HEAD not launched, is not). Pure.
+ */
+export function markProblems(round, has, asked, parentDir = 'the parent') {
+  if (!ROUNDS.includes(round)) return [`P291_ROUND is ${J(round)}: it is "291" (the default) or "291.1"`];
+  const p = [];
+  const mine = PHASE_MARKS['291'];
+  const next = PHASE_MARKS['291.1'];
+  if (round === '291') {
+    if (asked.parent && has('parent', mine)) p.push(`${parentDir} holds ${mine}, Phase 291's own module, so it is not the parent`);
+    if (asked.head && !has('head', mine)) p.push(`this checkout holds no ${mine}, so HEAD is not Phase 291's build (P291_BUILDS=parent reads the parent alone)`);
+  } else {
+    if (asked.parent && !has('parent', mine)) p.push(`${parentDir} holds no ${mine}, so it is not Phase 291's build, which is round 291.1's parent`);
+    if (asked.parent && has('parent', next)) p.push(`${parentDir} holds ${next}, Phase 291.1's own module, so it is not the parent`);
+    if (asked.head && !has('head', next)) p.push(`this checkout holds no ${next}, so HEAD is not Phase 291.1's build (P291_BUILDS=parent reads the parent alone)`);
+  }
+  return p;
+}
+
+/** Why a round's arm list is not in the order SPEC §8 asks, or []. Pure. */
+export function orderProblems(arms) {
+  const ids = arms.map((a) => a.id);
+  const p = [];
+  const tail = ids.slice(-2);
+  if (ids.includes('NS6') || ids.includes('EC6')) {
+    if (!same(tail, ['NS6', 'EC6'])) p.push(`the arms that create a session do not run last, NS6 then EC6 (the last two are ${J(tail)})`);
+  }
+  const leaving = ids.map((id, i) => [id, i]).filter(([id]) => FILL_LEAVING.includes(id)).map(([, i]) => i);
+  const firstLeaving = leaving.length === 0 ? ids.length : Math.min(...leaving);
+  const late = ids.slice(firstLeaving).filter((id) => !FILL_LEAVING.includes(id) && id !== 'NS6' && id !== 'EC6');
+  if (late.length > 0) p.push(`${J(late)} run after an arm that closes the last tab while the editor fills, which leaves the fill behind at the parent`);
+  return p;
+}
+
+/** Round 291's arms, by id in their order, as Phase 291 committed them: round 291's path must not move. */
+const ROUND_291_IDS = Object.freeze(['K1', 'K2', 'K3', 'K4', 'K5', 'K6', 'N1', 'N2', 'N3', 'N4', 'K7', 'K8', 'K9', 'S3', 'S4', 'S5', 'S6', 'S1', 'S2', 'S7', 'S8', 'F1', 'F2', 'F4', 'F3', 'F5']);
+
+/** One round's fixtures through its graders; returns the clause count. */
+function selfTestRound(table, file, check) {
+  const tag = `round ${table.round}:`;
+  let fixtures = null;
+  try {
+    fixtures = JSON.parse(readFileSync(file, 'utf8'));
+  } catch (err) {
+    check(false, `${tag} ${file.slice(ROOT.length + 1)} does not read: ${String(err?.message ?? err)}`);
+    return 0;
+  }
+  const { graders, unreadable, arms } = table;
+  let clauses = 0;
+  const honest = fixtures.honest ?? {};
+  const broken = Array.isArray(fixtures.broken) ? fixtures.broken : [];
+  check(Object.keys(honest).length + broken.length === fixtures.readings, `${tag} the fixtures hold ${String(Object.keys(honest).length + broken.length)} readings, as their own count says (${String(fixtures.readings)})`);
+  check(same(Object.keys(honest).sort(), Object.keys(graders).sort()), `${tag} one honest reading per grader (${String(Object.keys(honest).length)} of ${String(Object.keys(graders).length)})`);
+  for (const id of Object.keys(graders)) {
+    const v = verdictOf(id, structuredClone(honest[id]), table);
+    check(v.state === 'pass', `${tag} ${id}'s honest reading passes${v.state === 'pass' ? '' : ` (it read ${v.state}: ${J(v.failed)} ${v.why ?? ''})`}`);
+  }
+  const sole = new Map(Object.keys(graders).map((id) => [id, new Set()]));
+  const unreadableSeen = new Set();
+  for (const c of broken) {
+    if (graders[c.arm] === undefined) {
+      check(false, `${tag} the broken reading "${String(c.name)}" names ${J(c.arm)}, which is no arm`);
+      continue;
+    }
+    const unknown = (c.mustFail ?? []).filter((name) => !graders[c.arm].clauses.some(([cl]) => cl === name));
+    if (unknown.length > 0) {
+      check(false, `${tag} ${c.arm} "${c.name}" names ${J(unknown)}, which no clause of its grader is`);
+      continue;
+    }
+    let v;
+    try {
+      v = verdictOf(c.arm, applyOps(structuredClone(honest[c.arm]), c.ops ?? []), table);
+    } catch (err) {
+      check(false, `${tag} ${c.arm} "${c.name}" could not be applied: ${String(err?.message ?? err)}`);
+      continue;
+    }
+    const want = J([...(c.mustFail ?? [])].sort());
+    const got = J([...v.failed].sort());
+    const right = c.expect === 'fail' ? v.state === 'fail' && want === got : v.state === c.expect;
+    check(right, `${tag} ${c.arm} answers ${String(c.expect).toUpperCase()}${c.expect === 'fail' ? ` on exactly ${want}` : ''} for: ${c.name}${right ? '' : ` (it read ${v.state}: ${got} ${v.why ?? ''})`}`);
+    if (right && c.expect === 'fail' && (c.mustFail ?? []).length === 1) sole.get(c.arm).add(c.mustFail[0]);
+    if (right && c.expect === 'unreadable') unreadableSeen.add(c.arm);
+  }
+  for (const [id, g] of Object.entries(graders)) {
+    for (const [name] of g.clauses) {
+      clauses += 1;
+      check(sole.get(id).has(name), `${tag} ${id}: "${name}" goes red on a broken reading of its own`);
+    }
+  }
+  for (const id of Object.keys(unreadable)) check(unreadableSeen.has(id), `${tag} ${id}: a reading missing what its clauses need reads UNREADABLE, never a pass or a failure`);
+  // The parent measurement alone: each honest parent half reads its column.
+  for (const a of arms) check(columnProblem(honest[a.id]?.parent, parentColumn(a)) === null, `${tag} ${a.id}: the honest parent half reads the parent's column (${a.door})`);
+  return clauses;
+}
+
 function graderSelfTest() {
   let failures = 0;
   const check = (ok, text) => {
     if (!ok) failures += 1;
     process.stdout.write(`${ok ? 'ok  ' : 'FAIL'} ${text}\n`);
   };
-  let fixtures = null;
-  try {
-    fixtures = JSON.parse(readFileSync(GRADER_FIXTURES, 'utf8'));
-  } catch (err) {
-    check(false, `build/p291/fixtures/graders.json does not read: ${String(err?.message ?? err)}`);
-  }
-  let clauses = 0;
-  if (fixtures !== null) {
-    const honest = fixtures.honest ?? {};
-    const broken = Array.isArray(fixtures.broken) ? fixtures.broken : [];
-    check(Object.keys(honest).length + broken.length === fixtures.readings, `the fixtures hold ${String(Object.keys(honest).length + broken.length)} readings, as their own count says (${String(fixtures.readings)})`);
-    check(same(Object.keys(honest).sort(), Object.keys(GRADERS).sort()), `one honest reading per grader (${String(Object.keys(honest).length)} of ${String(Object.keys(GRADERS).length)})`);
-    for (const id of Object.keys(GRADERS)) {
-      const v = verdictOf(id, structuredClone(honest[id]));
-      check(v.state === 'pass', `${id}'s honest reading passes${v.state === 'pass' ? '' : ` (it read ${v.state}: ${J(v.failed)} ${v.why ?? ''})`}`);
-    }
-    const sole = new Map(Object.keys(GRADERS).map((id) => [id, new Set()]));
-    const unreadableSeen = new Set();
-    for (const c of broken) {
-      if (GRADERS[c.arm] === undefined) {
-        check(false, `the broken reading "${String(c.name)}" names ${J(c.arm)}, which is no arm`);
-        continue;
-      }
-      const unknown = (c.mustFail ?? []).filter((name) => !GRADERS[c.arm].clauses.some(([cl]) => cl === name));
-      if (unknown.length > 0) {
-        check(false, `${c.arm} "${c.name}" names ${J(unknown)}, which no clause of its grader is`);
-        continue;
-      }
-      let v;
-      try {
-        v = verdictOf(c.arm, applyOps(structuredClone(honest[c.arm]), c.ops ?? []));
-      } catch (err) {
-        check(false, `${c.arm} "${c.name}" could not be applied: ${String(err?.message ?? err)}`);
-        continue;
-      }
-      const want = J([...(c.mustFail ?? [])].sort());
-      const got = J([...v.failed].sort());
-      const right = c.expect === 'fail' ? v.state === 'fail' && want === got : v.state === c.expect;
-      check(right, `${c.arm} answers ${String(c.expect).toUpperCase()}${c.expect === 'fail' ? ` on exactly ${want}` : ''} for: ${c.name}${right ? '' : ` (it read ${v.state}: ${got} ${v.why ?? ''})`}`);
-      if (right && c.expect === 'fail' && (c.mustFail ?? []).length === 1) sole.get(c.arm).add(c.mustFail[0]);
-      if (right && c.expect === 'unreadable') unreadableSeen.add(c.arm);
-    }
-    for (const [id, g] of Object.entries(GRADERS)) {
-      for (const [name] of g.clauses) {
-        clauses += 1;
-        check(sole.get(id).has(name), `${id}: "${name}" goes red on a broken reading of its own`);
-      }
-    }
-    for (const id of Object.keys(UNREADABLE_WHEN)) check(unreadableSeen.has(id), `${id}: a reading missing what its clauses need reads UNREADABLE, never a pass or a failure`);
-    // The parent measurement alone: each honest parent half reads its column.
-    for (const a of ARMS) check(columnProblem(honest[a.id]?.parent, a.parent) === null, `${a.id}: the honest parent half reads the parent's column (${a.door})`);
+  const counts = [];
+  for (const round of ROUNDS) {
+    const table = roundTable(round);
+    counts.push(`round ${round} ${String(Object.keys(table.graders).length)} graders and ${String(selfTestRound(table, FIXTURES_OF[round], check))} clauses`);
   }
   // THIS FILE'S OWN READERS, over made-up inputs.
+  const t291 = roundTable('291');
+  const t2911 = roundTable('291.1');
+  check(same(t291.arms.map((a) => a.id), ROUND_291_IDS), "round 291's arms are Phase 291's 26, in their order (its path does not move)");
+  check(same([...DROPPED_IN_2911], ['N2', 'N3', 'N4']) && ['N2', 'N3', 'N4'].every((id) => t2911.arm[id] === undefined) && ROUND_291_IDS.filter((id) => !['N2', 'N3', 'N4'].includes(id)).every((id) => t2911.arm[id] !== undefined), "round 291.1 holds every 291 arm but N2, N3 and N4, which are its QO1, GS1 and TX2");
+  check(
+    ROUND_291_IDS.filter((id) => !DROPPED_IN_2911.includes(id)).every((id) => {
+      const was = t291.arm[id];
+      const now = t2911.arm[id];
+      return now.kind === 'control' && same(now.parent, was.kind === 'fix' ? was.head : was.parent);
+    }),
+    "every 291 arm in round 291.1 is a control whose parent column is its 291 HEAD column (N1 and the K arms their own)"
+  );
+  check(orderProblems(t2911.arms).length === 0 && orderProblems(t291.arms).length === 0, `both rounds run in SPEC §8's order${orderProblems(t2911.arms).length === 0 ? '' : ` (${orderProblems(t2911.arms).join('; ')})`}`);
+  {
+    const swapped = [...t2911.arms];
+    const i = swapped.findIndex((a) => a.id === 'TX5');
+    const j = swapped.findIndex((a) => a.id === 'QO1');
+    [swapped[i], swapped[j]] = [swapped[j], swapped[i]];
+    const last = [...t2911.arms.slice(0, -2), t2911.arm.EC6, t2911.arm.NS6];
+    check(orderProblems(swapped).length === 1 && orderProblems(last).length === 1, 'the order reader is red on an arm after a fill-leaving one, and on EC6 before NS6');
+  }
+  {
+    const BOTH = { parent: true, head: true };
+    const NO_HEAD = { parent: true, head: false };
+    const holds = (set) => (role, path) => set.includes(`${role}:${path}`);
+    const kr = PHASE_MARKS['291'];
+    const lk = PHASE_MARKS['291.1'];
+    check(markProblems('291', holds([`head:${kr}`]), BOTH).length === 0 && markProblems('291', holds([`parent:${kr}`, `head:${kr}`]), BOTH).length === 1 && markProblems('291', holds([]), BOTH).length === 1 && markProblems('291', holds([]), NO_HEAD).length === 0, "round 291's marks: a parent holding keyboard-return.ts or a HEAD holding none is refused, HEAD's only when it is launched");
+    check(
+      markProblems('291.1', holds([`parent:${kr}`, `head:${kr}`, `head:${lk}`]), BOTH).length === 0 &&
+        markProblems('291.1', holds([`head:${kr}`, `head:${lk}`]), BOTH).length === 1 &&
+        markProblems('291.1', holds([`parent:${kr}`, `parent:${lk}`, `head:${lk}`]), BOTH).length === 1 &&
+        markProblems('291.1', holds([`parent:${kr}`, `head:${kr}`]), BOTH).length === 1 &&
+        markProblems('291.1', holds([`parent:${kr}`]), NO_HEAD).length === 0,
+      "round 291.1's marks: a parent holding no keyboard-return.ts, a parent holding layer-keyboard.ts, or a launched HEAD holding no layer-keyboard.ts is refused"
+    );
+    check(markProblems('292', holds([]), BOTH).length === 1 && markProblems('', holds([]), NO_HEAD).length === 1, 'a round that is neither 291 nor 291.1 is refused');
+  }
+  check(same(typedShape({ typed: ['p291-c', SESSION], inBuffer: false }), { typed: ['(another session)', SESSION].sort(), inBuffer: false }) && same(typedShape({ typed: ['x'] }), typedShape({ typed: ['y'] })) && !same(typedShape({ typed: [] }), typedShape({ typed: [], inBuffer: true })), "a `same` arm's reading names any session but the world's own as another, and the file apart");
+  check(columnProblem({ unread: null, final: { region: 'other' }, typed: [] }, null) === null && columnProblem({ unread: 'x', final: null }, null) !== null, 'a `same` parent half is asked only that it was read and set up');
   check(samplesFinding('F1', 'head', 'final', { samples: 9 }) !== null && samplesFinding('F1', 'head', 'final', { samples: 10 }) === null && samplesFinding('F1', 'head', 'final', null) === null, 'a window of 9 samples is a finding, 10 is not, and no reading is none');
   check(exitOf(['pass', 'pass'], false) === 0 && exitOf(['pass', 'unreadable'], false) === 2 && exitOf(['unreadable', 'fail'], false) === 1, 'the exit: all green 0, an UNREADABLE with no failure 2, a failure 1');
   check(exitOf(['shown', 'shown'], true) === 0 && exitOf(['shown', 'unreadable'], true) === 2, 'the parent measurement alone exits 0 only when every arm read its parent column');
   check(typedIs({ typed: [SESSION], inBuffer: false }, 'session') && !typedIs({ typed: [SESSION, 'p291-b'], inBuffer: false }, 'session') && !typedIs({ typed: [SESSION], inBuffer: true }, 'session') && typedIs({ typed: [], inBuffer: true }, 'file'), 'a string in the session alone is "the session"; one also in another pane or in the file is not');
-  check(columnProblem({ unread: 'the editor did not fill', final: null }, ARM.F1.parent)?.includes('could not be set up') === true && columnProblem(null, ARM.F1.parent) === 'the build was not read', 'a build that could not be set up, or was not read, never reads its column');
+  check(columnProblem({ unread: 'the editor did not fill', final: null }, t291.arm.F1.parent)?.includes('could not be set up') === true && columnProblem(null, t291.arm.F1.parent) === 'the build was not read', 'a build that could not be set up, or was not read, never reads its column');
   check(applyOps({ a: { b: 1 } }, [{ set: ['a', 'b'], value: 2 }]).a.b === 2 && applyOps({ a: { b: 1 } }, [{ delete: ['a', 'b'] }]).a.b === undefined, 'the fixture ops set and delete by a path');
-  process.stdout.write(failures === 0 ? `${TAG} grader self-test PASS: ${String(Object.keys(GRADERS).length)} graders, ${String(clauses)} clauses, each shown red on a broken reading of its own, every arm's UNREADABLE shown, and this file's own readers.\n` : `${TAG} grader self-test FAIL: ${String(failures)}.\n`);
+  process.stdout.write(failures === 0 ? `${TAG} grader self-test PASS: ${counts.join(', ')}, each clause shown red on a broken reading of its own, every arm's UNREADABLE shown, and this file's own readers.\n` : `${TAG} grader self-test FAIL: ${String(failures)}.\n`);
   return failures === 0;
 }
 
@@ -464,7 +705,7 @@ if (process.argv.includes('--list-graders')) {
 // ---------------------------------------------------------------------------
 
 /** The files a reading is made of (SPEC §11.1); out/ older than any that exists is refused. */
-const SOURCES = Object.freeze([
+const SOURCES_291 = Object.freeze([
   'src/renderer/app/keyboard-return.ts',
   'src/renderer/app/shortcuts-keyboard.ts',
   'src/renderer/app/keyboard.ts',
@@ -475,8 +716,24 @@ const SOURCES = Object.freeze([
   'src/renderer/editor/fill.ts',
   'src/renderer/editor/EditorPanel.tsx'
 ]);
-/** Phase 291's own new module: the parent must not hold it and HEAD must. */
-const PHASE_MARK = 'src/renderer/app/keyboard-return.ts';
+/** Round 291.1's add the files Phase 291.1 changes (build/p2911/SPEC.md §4). */
+const SOURCES =
+  ROUND === '291.1'
+    ? Object.freeze([
+        ...SOURCES_291,
+        'src/renderer/app/layer-keyboard.ts',
+        'src/renderer/quickopen/store.ts',
+        'src/renderer/quickopen/QuickOpenPalette.tsx',
+        'src/renderer/search/symbols-store.ts',
+        'src/renderer/search/SymbolPalette.tsx',
+        'src/renderer/app/ConfirmDialog.tsx',
+        'src/renderer/app/CreateSessionModal.tsx',
+        'src/renderer/editor/EditorTabs.tsx',
+        'src/renderer/editor/lazy.tsx'
+      ])
+    : SOURCES_291;
+/** The commit each round's parent is. */
+const PARENT_COMMIT = Object.freeze({ '291': '5551e4e9', '291.1': '128b8cb9' });
 const BUILT = Object.freeze(['out/main/index.js', 'out/renderer/index.html']);
 const ELECTRON_APP = join('node_modules', 'electron', 'dist', 'Electron.app');
 const PARENT = (process.env['P291_PARENT_CHECKOUT'] ?? '').trim();
@@ -511,18 +768,15 @@ function checkoutProblems(dir, role) {
 
 function preflightProblems() {
   const p = [];
+  if (!ROUNDS.includes(ROUND)) return markProblems(ROUND, () => false, { parent: false, head: false });
   if (!BUILDS.every((b) => b === 'parent' || b === 'head') || !BUILDS.includes('parent')) p.push(`P291_BUILDS is ${J(BUILDS)}: it is "parent,head" or "parent", and the parent is always read first`);
-  if (PARENT === '') p.push('P291_PARENT_CHECKOUT is not set. The parent (5551e4e9, built) is the run’s reference: every arm needs its column read there');
-  else {
-    const parent = resolve(PARENT);
-    if (parent === ROOT) p.push('P291_PARENT_CHECKOUT is this checkout, so the parent would be HEAD');
-    if (existsSync(join(parent, PHASE_MARK))) p.push(`${parent} holds ${PHASE_MARK}, Phase 291's own module, so it is not the parent`);
-    p.push(...checkoutProblems(parent, 'parent'));
-  }
-  if (BUILDS.includes('head')) {
-    if (!existsSync(join(ROOT, PHASE_MARK))) p.push(`this checkout holds no ${PHASE_MARK}, so HEAD is not Phase 291's build (P291_BUILDS=parent reads the parent alone)`);
-    p.push(...checkoutProblems(ROOT, 'HEAD checkout'));
-  }
+  const parent = PARENT === '' ? null : resolve(PARENT);
+  if (parent === null) p.push(`P291_PARENT_CHECKOUT is not set. The parent (${PARENT_COMMIT[ROUND]}, built) is the run’s reference: every arm needs its column read there`);
+  else if (parent === ROOT) p.push('P291_PARENT_CHECKOUT is this checkout, so the parent would be HEAD');
+  const dirOf = { parent, head: ROOT };
+  p.push(...markProblems(ROUND, (role, path) => existsSync(join(dirOf[role], path)), { parent: parent !== null && parent !== ROOT, head: BUILDS.includes('head') }, parent ?? 'the parent'));
+  if (parent !== null) p.push(...checkoutProblems(parent, 'parent'));
+  if (BUILDS.includes('head')) p.push(...checkoutProblems(ROOT, 'HEAD checkout'));
   if (tmuxOnPath() === null) p.push("no tmux on this process's PATH, and build/electron-run.mjs's census runs it around every launch");
   if (!existsSync('/usr/bin/git')) p.push('/usr/bin/git is missing, which makes the scratch project');
   return p;
@@ -531,7 +785,7 @@ function preflightProblems() {
 if (process.argv.includes('--preflight')) {
   const p = preflightProblems();
   for (const x of p) process.stderr.write(`${TAG} REFUSED. ${x}\n`);
-  if (p.length === 0) process.stdout.write(`${TAG} preflight PASS: builds ${BUILDS.join(' then ')}, the parent ${resolve(PARENT)} is built and current, tmux is on PATH\n`);
+  if (p.length === 0) process.stdout.write(`${TAG} preflight PASS: round ${ROUND}, builds ${BUILDS.join(' then ')}, the parent ${resolve(PARENT)} is built and current, tmux is on PATH\n`);
   process.exit(p.length === 0 ? 0 : 2);
 }
 
@@ -628,6 +882,32 @@ if (process.type === 'browser') {
 }
 `;
 
+/** Round 291.1's additions to the kit (SPEC §8): the surfaces it closes as regions and state, and the points it clicks. */
+const KIT_2911 = ROUND === '291.1';
+const KIT_REGIONS = KIT_2911
+  ? String.raw`
+    if (el.closest('.symbol-palette')) return 'quick';
+    if (el.closest('[role="alertdialog"]')) return 'confirm';
+    if (el.closest('.modal[aria-label="New session"]')) return 'create';
+    if (el.closest('[data-slot="sidebar"]')) return 'sidebar';`
+  : '';
+const KIT_QUICK = KIT_2911 ? String.raw`q('.qo-panel') !== null || q('.symbol-palette') !== null` : String.raw`q('.qo-panel') !== null`;
+const KIT_STATE = KIT_2911
+  ? String.raw`
+    confirm: q('[role="alertdialog"]') !== null,
+    create: q('.modal[aria-label="New session"]') !== null,
+    sidebar: q('[data-slot="sidebar"]') !== null,
+    tabs: document.querySelectorAll('.ed-tab').length,
+    panel: q('.ed-panel') !== null,`
+  : '';
+const KIT_POINTS = KIT_2911
+  ? String.raw`
+  kb.cancelPoint = () => point(q('[role="alertdialog"] .modal-actions .btn-secondary:not(.modal-action-alt)') || q('.modal[aria-label="New session"] .modal-actions .btn-secondary'), false);
+  kb.confirmPoint = () => point(q('[role="alertdialog"] .btn-destructive') || q('[role="alertdialog"] .btn-primary'), false);
+  kb.backdropPoint = () => { const el = q('.qo-backdrop') || q('.attention-backdrop'); if (el === null) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.left + 8), y: Math.round(r.bottom - 8) }; };
+  kb.symbolRows = () => document.querySelectorAll('.symbol-palette .symbol-row').length;
+  kb.sessionRows = () => document.querySelectorAll('.gmux-terminal-mount').length;`
+  : '';
 /** The page kit: readings by region, the focusin recorder and the sampler, and the points to click. */
 const KIT = String.raw`(() => {
   if (window.__p291kb) return true;
@@ -643,7 +923,7 @@ const KIT = String.raw`(() => {
     if (el.closest('.modal-shortcuts')) return 'sheet';
     if (el.closest('.overview-layer')) return 'layer';
     if (el.closest('.session-sheet')) return 'manager';
-    if (el.closest('.qo-panel')) return 'quick';
+    if (el.closest('.qo-panel')) return 'quick';${KIT_REGIONS}
     if (el.closest('.gmux-terminal-mount')) return 'terminal';
     if (el.closest('.ed-panel')) return 'editor';
     return 'other';
@@ -652,7 +932,7 @@ const KIT = String.raw`(() => {
     overview: q('.overview-layer') !== null && ((q('.shell') || {}).className || '').includes('overview-open'),
     sheet: q('.modal-shortcuts') !== null,
     manager: q('.modal.session-sheet') !== null,
-    quick: q('.qo-panel') !== null,
+    quick: ${KIT_QUICK},${KIT_STATE}
     dialogs: document.querySelectorAll('[role="dialog"]').length,
     fill: q('.ed-panel.ed-fill') !== null,
     monaco: q('.ed-panel .monaco-editor') !== null
@@ -703,7 +983,7 @@ const KIT = String.raw`(() => {
   kb.scrimPoint = () => point(q('.modal-scrim'), true);
   kb.tabPoint = () => point(q('.ed-tab.active .ed-tab-name') || q('.ed-tab.active'), false);
   kb.tabClosePoint = () => point(q('.ed-tab.active .ed-tab-close'), false);
-  kb.buffer = () => { const v = q('.ed-panel .monaco-editor .view-lines'); return v === null ? null : v.textContent; };
+  kb.buffer = () => { const v = q('.ed-panel .monaco-editor .view-lines'); return v === null ? null : v.textContent; };${KIT_POINTS}
   return true;
 })()`;
 
@@ -720,7 +1000,8 @@ const KEYS = Object.freeze({
   escape: ['Escape', 'Escape', 27, 0],
   save: ['s', 'KeyS', 83, META],
   focusmode: ['Enter', 'Enter', 13, META | SHIFT],
-  enter: ['Enter', 'Enter', 13, 0]
+  enter: ['Enter', 'Enter', 13, 0],
+  t: ['t', 'KeyT', 84, META]
 });
 
 /** One build's launch: every arm, in ARMS' order, read twice. */
@@ -739,6 +1020,11 @@ async function readBuild(build, checkout) {
     if (r.status !== 0) throw new Error(`git ${a.join(' ')}: ${String(r.stderr)}`);
   };
   writeFileSync(join(PROJECT, 'p291notes.txt'), 'first line\n', 'utf8');
+  if (ROUND === '291.1') {
+    // TX4's second tab, and GS5's one symbol (SPEC §8).
+    writeFileSync(join(PROJECT, 'p2911other.txt'), 'other line\n', 'utf8');
+    writeFileSync(join(PROJECT, 'p2911sym.ts'), 'export function p2911target(n: number): number {\n  return n + 1;\n}\n', 'utf8');
+  }
   git('init', '-q');
   git('-c', 'user.name=p', '-c', 'user.email=p@example.invalid', 'add', '.');
   git('-c', 'user.name=p', '-c', 'user.email=p@example.invalid', 'commit', '-q', '-m', 'one');
@@ -750,7 +1036,9 @@ async function readBuild(build, checkout) {
   if (!pre.ok) refuse(`${build}: a hidden agent row would resolve (${pre.said})`);
   writeHiddenAgents(PROFILE, PREFIX, IDS);
 
-  const tmux = (args) => spawnSync(TMUX, ['-L', SOCKET, ...args], { encoding: 'utf8', timeout: 15_000 });
+  // `-u`: with no UTF-8 locale (a run under `env -i`) tmux writes a format's tab as `_`, and panesShowing would
+  // then read no pane at all, so every string would read "nowhere" (the 291.1 round's first parent run).
+  const tmux = (args) => spawnSync(TMUX, ['-u', '-L', SOCKET, ...args], { encoding: 'utf8', timeout: 15_000 });
   const panesShowing = (needle) => {
     const out = [];
     for (const line of String(tmux(['list-panes', '-a', '-F', '#{session_name}\t#{pane_id}']).stdout ?? '').split('\n')) {
@@ -762,6 +1050,7 @@ async function readBuild(build, checkout) {
   };
   const clearPanes = () => {
     for (const id of String(tmux(['list-panes', '-a', '-F', '#{pane_id}']).stdout ?? '').split('\n').map((s) => s.trim()).filter(Boolean)) {
+      if (ROUND === '291.1') tmux(['send-keys', '-t', id, 'C-c']);
       tmux(['send-keys', '-t', id, 'C-u']);
       tmux(['send-keys', '-t', id, 'C-l']);
     }
@@ -898,20 +1187,48 @@ async function readBuild(build, checkout) {
             await cdp.call('Input.dispatchKeyEvent', { type: 'keyUp', ...base }, 5_000);
           }
         };
-        const clickAt = async (p) => {
-          const base = { x: p.x, y: p.y, button: 'left', clickCount: 1 };
+        const clickAt = async (p, button = 'left', clicks = 1) => {
           await cdp.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: p.x, y: p.y }, 5_000);
-          await cdp.call('Input.dispatchMouseEvent', { type: 'mousePressed', ...base }, 5_000);
-          await cdp.call('Input.dispatchMouseEvent', { type: 'mouseReleased', ...base }, 5_000);
+          for (let n = 1; n <= clicks; n += 1) {
+            const base = { x: p.x, y: p.y, button, clickCount: n };
+            await cdp.call('Input.dispatchMouseEvent', { type: 'mousePressed', ...base }, 5_000);
+            await cdp.call('Input.dispatchMouseEvent', { type: 'mouseReleased', ...base }, 5_000);
+          }
         };
         const menu = (id) => mev(`globalThis.__p291.menuAction(${J(id)})`);
         const isPage = (r) => r.overview;
 
+        /**
+         * Round 291.1: every editor tab closed by main's own Close Editor Tab row, so each arm starts with none. A tab
+         * an earlier arm left unsaved asks to be saved; it is closed by Don't Save and counted on the next arm's reading.
+         */
+        let discarded = 0;
+        const noTabs = async () => {
+          // An editor put away (Escape, ⌘E) draws no strip and Close Editor Tab does nothing while it is away, so
+          // its tabs are brought back into view first; a panel that draws nothing then has no tab to close.
+          if (!(await read()).panel) {
+            await menu('toggle-editor');
+            await sleep(500);
+          }
+          for (let i = 0; i < 8; i += 1) {
+            const r = await read();
+            if (r.confirm) {
+              const alt = await cdpEval(cdp, "(() => { const b = document.querySelector('[role=\"alertdialog\"] .modal-action-alt'); if (b === null) return false; b.click(); return true; })()", 5_000);
+              if (alt === true) discarded += 1;
+              else await press('escape');
+              await sleep(400);
+              continue;
+            }
+            if (!(r.tabs > 0)) return;
+            await menu('close-editor-tab');
+            await sleep(400);
+          }
+        };
         // A neutral start: no layer, no fill, the keyboard in the terminal, every line cleared.
         const neutral = async () => {
           for (let i = 0; i < 4; i += 1) {
             const r = await read();
-            if (!(r.sheet || r.overview || r.manager || r.quick || r.dialogs > 0)) break;
+            if (!(r.sheet || r.overview || r.manager || r.quick || r.confirm || r.create || r.dialogs > 0)) break;
             await press('escape');
             await sleep(400);
           }
@@ -919,6 +1236,7 @@ async function readBuild(build, checkout) {
             await press('fill');
             await sleep(400);
           }
+          if (ROUND === '291.1') await noTabs();
           await mev('globalThis.__p291.closeOthers()');
           await kb('untag()');
           await kb('holdTerminal()');
@@ -926,11 +1244,11 @@ async function readBuild(build, checkout) {
           clearPanes();
           await sleep(300);
         };
-        /** Open the file through ⌘P, unfill it when it arrives filled, and put the keyboard in its text. */
-        const openFile = async () => {
+        /** Open a file (p291notes.txt unless named) through ⌘P, unfill it when it arrives filled, and put the keyboard in its text. */
+        const openFile = async (name = 'p291notes') => {
           await press('p');
           if ((await waitFor((r) => r.quick, 3_000)) === null) return 'Quick Open did not open';
-          await typeText('p291notes');
+          await typeText(name);
           await sleep(900);
           await press('enter');
           if ((await waitFor((r) => r.monaco && !r.quick, 8_000)) === null) return 'the file did not open';
@@ -979,6 +1297,12 @@ async function readBuild(build, checkout) {
           const buf = await kb('buffer()').catch(() => null);
           b.inBuffer = typeof buf === 'string' && buf.includes(b.needle);
           if (b.inBuffer) {
+            if (ROUND === '291.1') {
+              // The file holds the keyboard now; the Escape below puts an unfilled editor away, after which a ⌘S
+              // reaches the terminal and the tab stays dirty (QO5 at the parent).
+              await press('save');
+              await sleep(900);
+            }
             await press('escape');
             await sleep(200);
             const pt = await kb('monacoPoint()');
@@ -1106,8 +1430,203 @@ async function readBuild(build, checkout) {
           },
           F4: async (b) => (await openFile()) ?? (await fill()) ?? ((b.final = await closing(() => menu('toggle-editor'), true)), null),
           F3: async (b) => (await openFile()) ?? (await fill()) ?? ((b.final = await closing(() => press('w'))), null),
-          F5: async (b) => (await openFile()) ?? (await fill()) ?? ((b.final = await closing(() => menu('close-editor-tab'), true)), null)
+          F5: async (b) => (await openFile()) ?? (await fill()) ?? ((b.final = await closing(() => menu('close-editor-tab'), true)), null),
+          // ---- round 291.1 (build/p2911/SPEC.md §8) ----
+          QO1: async (b) => decline(b, () => palette('p'), 'escape'),
+          QO2: async (b) => (await openFile()) ?? (await decline(b, () => palette('p'), 'escape')),
+          QO3: async (b) => decline(b, () => palette('p'), 'backdropPoint()'),
+          QO4: async (b) => heldDecline(b, () => palette('p')),
+          QO5: async (b) => {
+            const bad = await palette('p');
+            if (bad) return bad;
+            await typeText('p291notes');
+            await sleep(900);
+            b.final = await closing(() => press('enter'));
+            await sleep(600);
+            b.after = await read();
+            return b.after.tabs > 0 ? null : 'the picked file did not open';
+          },
+          GS1: async (b) => decline(b, () => palette('symbol'), 'escape'),
+          GS2: async (b) => (await openFile()) ?? (await decline(b, () => palette('symbol'), 'escape')),
+          GS3: async (b) => decline(b, () => palette('symbol'), 'backdropPoint()'),
+          GS4: async (b) => heldDecline(b, () => palette('symbol')),
+          EC1: async (b) => decline(b, openEnd, 'escape'),
+          EC2: async (b) => decline(b, openEnd, 'cancelPoint()'),
+          EC3: async (b) => decline(b, openEnd, 'scrimPoint()'),
+          EC4: async (b) => heldDecline(b, openEnd),
+          EC5: async (b) => (await openFile()) ?? (await decline(b, openEnd, 'escape')),
+          NS1: async (b) => decline(b, openNew, 'escape'),
+          NS2: async (b) => decline(b, openNew, 'cancelPoint()'),
+          NS3: async (b) => decline(b, openNew, 'scrimPoint()'),
+          NS4: async (b) => heldDecline(b, openNew),
+          NS5: async (b) => (await openFile()) ?? (await decline(b, openNew, 'escape')),
+          TX1: async (b) => {
+            const bad = await openFile();
+            if (bad) return bad;
+            if (!(await kb('holdTerminal()'))) return 'the terminal would not take the keyboard';
+            await sleep(200);
+            b.origin = await kb('tag()');
+            const pt = await kb('tabClosePoint()');
+            if (pt === null) return 'no close button on the tab';
+            b.final = await closing(() => clickAt(pt));
+            return null;
+          },
+          TX2: async (b) => {
+            const bad = await openFile();
+            if (bad) return bad;
+            const pt = await kb('tabClosePoint()');
+            if (pt === null) return 'no close button on the tab';
+            b.final = await closing(() => clickAt(pt));
+            return null;
+          },
+          TX3: async (b) => {
+            const bad = await openFile();
+            if (bad) return bad;
+            const pt = await kb('tabPoint()');
+            if (pt === null) return 'no tab to click';
+            b.final = await closing(() => clickAt(pt, 'middle'));
+            return null;
+          },
+          TX4: async (b) => {
+            const first = await openFile('p2911other');
+            if (first) return first;
+            // A file opened from Go to File is a preview tab, which the next open replaces: a double click on its tab keeps it.
+            const tp = await kb('tabPoint()');
+            if (tp === null) return 'no tab to keep';
+            await clickAt(tp, 'left', 2);
+            await sleep(400);
+            const bad = await openFile();
+            if (bad) return bad;
+            b.before = await read();
+            if (b.before.tabs !== 2) return `two tabs did not stay open (${String(b.before.tabs)})`;
+            const pt = await kb('tabClosePoint()');
+            if (pt === null) return 'no close button on the tab';
+            b.final = await closing(() => clickAt(pt));
+            return null;
+          },
+          GS5: async (b) => {
+            const bad = await openFile('p2911sym');
+            if (bad) return bad;
+            const open = await palette('symbol');
+            if (open) return open;
+            const until = Date.now() + 20_000;
+            while ((await kb('symbolRows()')) === 0 && Date.now() < until) await sleep(250);
+            if ((await kb('symbolRows()')) === 0) return 'Go to Symbol found no symbol in p2911sym.ts, so there was nothing to pick';
+            await sleep(300);
+            b.opened = await read();
+            b.final = await closing(() => press('enter'));
+            return null;
+          },
+          TX5: async (b) => {
+            const bad = (await openFile()) ?? (await fill());
+            if (bad) return bad;
+            const pt = await kb('tabClosePoint()');
+            if (pt === null) return 'no close button on the tab';
+            b.final = await closing(() => clickAt(pt));
+            b.steps.afterClose = await read();
+            return null;
+          },
+          FL1: async (b) => {
+            const bad = (await openFile()) ?? (await fill());
+            if (bad) return bad;
+            b.final = await closing(() => press('w'));
+            b.steps.afterClose = await read();
+            // Typed now, where the close left the keyboard; then the file opened again WITHOUT unfilling.
+            await typeAndLook(b, 'FL1');
+            const open = await palette('p');
+            if (open) return `after the close: ${open}`;
+            await typeText('p291notes');
+            await sleep(900);
+            await press('enter');
+            if ((await waitFor((r) => r.monaco && !r.quick, 8_000)) === null) return 'the file did not open again';
+            await sleep(600);
+            b.steps.reopened = await read();
+            return null;
+          },
+          NS6: async (b) => {
+            const before = sessionCount();
+            const bad = await openNew();
+            if (bad) return bad;
+            b.opened = await read();
+            b.final = await closing(async () => {
+              await press('enter');
+              await waitFor((r) => !r.create, 15_000);
+            });
+            b.after = await read();
+            if (b.after.create) return 'Create did not close New Session';
+            b.created = sessionCount() - before;
+            return b.created === 1 ? null : `Create made ${String(b.created)} sessions, not one`;
+          },
+          EC6: async (b) => {
+            await cdpEval(cdp, `window.__p293.createSession(${J({ path: PROJECT, name: 'p2911-b' })})`, 30_000);
+            await sleep(2500);
+            if (!(await kb('holdTerminal()'))) return 'the terminal would not take the keyboard';
+            b.before = await read();
+            const bad = await openEnd();
+            if (bad) return bad;
+            const pt = await kb('confirmPoint()');
+            if (pt === null) return 'no End button';
+            b.final = await closing(() => clickAt(pt));
+            await sleep(1500);
+            b.later = await read();
+            return null;
+          }
         };
+        /** Round 291.1: Go to File (`p`) or Go to Symbol (`symbol`) opened by its key. */
+        async function palette(key) {
+          await press(key);
+          return (await waitFor((r) => r.quick, 4_000)) === null ? `${key === 'p' ? 'Go to File' : 'Go to Symbol'} did not open` : null;
+        }
+        /** End Session… as its row sends it from main, its confirmation drawn. */
+        async function openEnd() {
+          await menu('end-session');
+          return (await waitFor((r) => r.confirm, 4_000)) === null ? 'the End Session confirmation did not open' : null;
+        }
+        /** New Session by ⌘T, its sheet drawn. */
+        async function openNew() {
+          await press('t');
+          return (await waitFor((r) => r.create, 5_000)) === null ? 'New Session did not open' : null;
+        }
+        /** The sessions on the harness socket, by this file's own tmux. */
+        function sessionCount() {
+          return String(tmux(['list-sessions', '-F', '#{session_id}']).stdout ?? '').split('\n').filter((l) => l.trim() !== '').length;
+        }
+        /**
+         * A surface opened from where the keyboard is (tagged), drawn with its own control holding the
+         * keyboard, then declined: `how` is 'escape' or the kit's point to click (Cancel, the scrim, the backdrop).
+         */
+        async function decline(b, open, how) {
+          b.origin = await kb('tag()');
+          const bad = await open();
+          if (bad) return bad;
+          await sleep(400);
+          b.opened = await read();
+          let gesture = () => press('escape');
+          if (how !== 'escape') {
+            const pt = await kb(how);
+            if (pt === null) return `nothing to click (${how})`;
+            gesture = () => clickAt(pt);
+          }
+          b.final = await closing(gesture);
+          return null;
+        }
+        /** `cat -v` in the session, the surface opened, Escape held through it: the Escape bytes the tty echoed counted. */
+        async function heldDecline(b, open) {
+          tmux(['send-keys', '-t', `=${SESSION}:`, '-l', 'cat -v']);
+          tmux(['send-keys', '-t', `=${SESSION}:`, 'Enter']);
+          await sleep(700);
+          if (!(await kb('holdTerminal()'))) return 'the terminal would not take the keyboard';
+          b.origin = await kb('tag()');
+          const bad = await open();
+          if (bad) return bad;
+          await sleep(400);
+          b.opened = await read();
+          b.final = await closing(() => holdKey('escape', 12));
+          b.esc = escapesInSession();
+          tmux(['send-keys', '-t', `=${SESSION}:`, 'C-c']);
+          await sleep(500);
+          return typeof b.esc === 'number' ? null : 'the session could not be read for its Escape bytes';
+        }
         /** Where the keyboard was on the page when ⌘/ was pressed (the place the sheet's close gives it back to); printed, never graded. */
         async function kept(b) {
           b.beforeSheet = (await read()).region;
@@ -1134,18 +1653,31 @@ async function readBuild(build, checkout) {
           try {
             await neutral();
             b.start = await read();
+            if (discarded > 0) {
+              b.discarded = discarded;
+              discarded = 0;
+            }
             if (b.start.region !== 'terminal') b.unread = `the arm could not start with the keyboard in the terminal (${b.start.region})`;
+            else if (ROUND === '291.1' && b.start.tabs > 0) b.unread = `the arm could not start with no editor tab open (${String(b.start.tabs)})`;
             else {
               const why = await DRIVE[a.id](b);
               if (typeof why === 'string') b.unread = why;
               else if (b.final === null) b.unread = 'no final reading was taken';
-              else await typeAndLook(b, a.id);
+              else if (b.needle === undefined) await typeAndLook(b, a.id);
             }
           } catch (err) {
             b.unread = `the drive threw: ${String(err?.message ?? err)}`;
           }
           const f = b.final;
           say(`${build} ${a.id} (${a.door}): ${b.unread !== null ? `UNREADABLE here: ${b.unread}` : `keyboard ${f.region} (${f.active}), first focusin ${f.focusMs === null ? 'none' : `${String(f.focusMs)} ms`}, ${String(f.samples)} samples, typed into ${J(b.typed)}${b.inBuffer ? ' and the file' : ''}${typeof b.esc === 'number' ? `, ${String(b.esc)} Escape bytes in the session` : ''}${f?.fill === true ? ', the editor filling' : ''}${b.beforeSheet !== undefined ? `; on the page before ⌘/ the keyboard was in ${b.beforeSheet}` : ''}${Object.keys(b.steps).length > 0 ? `; steps ${J(Object.fromEntries(Object.entries(b.steps).map(([k, v]) => [k, { region: v.region, overview: v.overview, sheet: v.sheet, focusMs: v.focusMs }])))}` : ''}`}`);
+          if (ROUND === '291.1') {
+            // What round 291.1's arms read around the gesture, printed and never graded but through `steps`.
+            const brief = (v) => (v !== null && typeof v === 'object' ? { region: v.region, active: v.active, quick: v.quick, confirm: v.confirm, create: v.create, sidebar: v.sidebar, fill: v.fill, tabs: v.tabs } : v);
+            const xs = {};
+            for (const k of ['origin', 'opened', 'before', 'after', 'later', 'created', 'discarded']) if (b[k] !== undefined) xs[k] = brief(b[k]);
+            for (const [k, v] of Object.entries(b.steps)) if (k === 'afterClose' || k === 'reopened') xs[k] = brief(v);
+            if (Object.keys(xs).length > 0) say(`${build} ${a.id} also ${J(xs)}`);
+          }
         }
         result.rec = JSON.parse((await mev('globalThis.__p291.read()')) ?? 'null');
         say(`${build}: main counted ${String(result.rec?.shows)} show (each as showInactive), ${String(result.rec?.focuses)} focus, ${String(result.rec?.moveTop)} moveTop, ${String(result.rec?.appFocus)} app.focus (each did nothing), ${String(result.rec?.popups)} native popups (none opened)`);
@@ -1172,10 +1704,10 @@ async function readBuild(build, checkout) {
 }
 
 // THE RUN ITSELF: the parent first, then HEAD, one at a time.
-const report = { socket: SOCKET, builds: {}, arms: {}, verdicts: {}, findings: [], historyBefore: HISTORY_BEFORE, load: [load()] };
+const report = { round: ROUND, socket: SOCKET, builds: {}, arms: {}, verdicts: {}, findings: [], historyBefore: HISTORY_BEFORE, load: [load()] };
 let code = 2;
 try {
-  say(`builds ${BUILDS.join(' then ')}, arms ${RUN_ARMS.map((a) => a.id).join(' ')}, load ${load()}, history ${HISTORY_BEFORE}`);
+  say(`round ${ROUND}, builds ${BUILDS.join(' then ')}, arms ${RUN_ARMS.map((a) => a.id).join(' ')}, load ${load()}, history ${HISTORY_BEFORE}`);
   report.builds.parent = await readBuild('parent', resolve(PARENT));
   if (BUILDS.includes('head')) report.builds.head = await readBuild('head', ROOT);
 } catch (err) {
@@ -1202,10 +1734,11 @@ for (const a of RUN_ARMS) {
     }
   }
   if (PARENT_ONLY) {
-    const p = columnProblem(reading.parent, a.parent);
+    const col = parentColumn(a);
+    const p = columnProblem(reading.parent, col);
     report.verdicts[a.id] = { state: p === null ? 'shown' : 'unreadable', why: p };
     states.push(p === null ? 'shown' : 'unreadable');
-    say(`PARENT ${a.id} (${a.door}, ${a.kind}): ${p === null ? `read its column (${REGION_WORDS[a.parent.final]}, typed ${TYPED[a.parent.typed].words})${a.kind === 'fix' ? ': the defect shown at the parent' : ''}` : `UNREADABLE: ${p}`}`);
+    say(`PARENT ${a.id} (${a.door}, ${a.kind}): ${p === null ? `${col === null ? `read and set up (${REGION_WORDS[reading.parent.final.region] ?? reading.parent.final.region}, typed ${J(typedShape(reading.parent))}): the reference HEAD must equal` : `read its column (${REGION_WORDS[col.final]}, typed ${TYPED[col.typed].words})${a.kind === 'fix' ? ': the defect shown at the parent' : ''}`}` : `UNREADABLE: ${p}`}`);
   } else {
     const v = verdictOf(a.id, reading);
     report.verdicts[a.id] = v;
@@ -1227,7 +1760,7 @@ for (const a of RUN_ARMS) {
 for (const f of report.findings) say(`FINDING (not a verdict): ${f}`);
 if (report.error !== undefined) states.push('unreadable');
 code = exitOf(states, PARENT_ONLY);
-const OUT = join(OUT_DIR, `probe-p291${PARENT_ONLY ? '-parent' : ''}.json`);
+const OUT = join(OUT_DIR, `probe-p291${ROUND === '291.1' ? '-2911' : ''}${PARENT_ONLY ? '-parent' : ''}.json`);
 writeFileSync(OUT, `${J(report, null, 2)}\n`, 'utf8');
 say(`wrote ${OUT}; history ${report.historyBefore} → ${String(report.historyAfter)}; load ${report.load.join(' → ')}; ${PARENT_ONLY ? 'THE PARENT MEASUREMENT ALONE, no verdict on HEAD; ' : ''}exit ${String(code)}`);
 process.exit(code);

@@ -52,6 +52,7 @@ import type { OpenFileSelection } from '../state/open-file';
 import { parseQuickOpen } from './parse';
 import { noteOpened, recentKeys } from './recents';
 import { gmuxBridge } from '../bridge';
+import { quickOpenKeyboard } from '../app/layer-keyboard';
 
 /** Rows rendered. VS Code shows the same number; beyond it, refine the query. */
 const RENDER_LIMIT = 50;
@@ -406,6 +407,10 @@ export const useQuickOpen = create<QuickOpenState>((set, get) => {
     elsewhereRead: null,
 
     openPalette() {
+      // PHASE 291.1. Taken here, at the gesture, because the input's
+      // `autoFocus` takes the keyboard before any effect of the palette's own
+      // and the palette is lazy: every door into it passes this action.
+      quickOpenKeyboard.remember();
       // PHASE 99. Read once, at open. A tab whose folder is on another machine
       // now has a root like any other, so `warm` and the query below both run.
       // What this decides is which sentence goes above the rows.
@@ -443,6 +448,11 @@ export const useQuickOpen = create<QuickOpenState>((set, get) => {
         elsewhere: null,
         elsewhereRead: null
       });
+      // PHASE 291.1. A close that reaches here without `accept` is a decline,
+      // and gives the keyboard back where it was. The palette is still in the
+      // document (this write has not rendered) and hides nothing, so the place
+      // takes it in this task and the palette leaves with nothing on it.
+      quickOpenKeyboard.giveBack();
     },
 
     setQuery(next) {
@@ -514,6 +524,8 @@ export const useQuickOpen = create<QuickOpenState>((set, get) => {
       if (parsed.mode === 'goto-line') {
         const tab = useEditor.getState().activeTab();
         if (tab === null || selection === undefined) return;
+        // PHASE 291.1. A pick is the palette's own action: it gives nothing.
+        quickOpenKeyboard.forget();
         get().close();
         requestOpenFile({
           repoPath: tab.repoPath,
@@ -535,6 +547,7 @@ export const useQuickOpen = create<QuickOpenState>((set, get) => {
 
       const hit = hits[selected];
       if (hit === undefined) return;
+      quickOpenKeyboard.forget();
       get().close();
       // Recorded here as well as by the bus listener so the ordering is
       // right even if this open lands on an already-open tab.
