@@ -46500,6 +46500,53 @@ REMOTE ACCESS
 
 **What is NOT in this phase.** Writing to a shared project's files. Change marks for a share's or machine's tree if they do not exist today (the spec says so, and they are a later phase). Any change to the files door, its routes or its caps. The phone.
 
+
+## Phase 291.1 — the rest of the doors that leave the keyboard on nothing: Escape out of Quick Open, Go to Symbol, the End Session confirm and New Session, the last editor tab's close button, and the fill left behind by closing the last tab (his word, 2026-12-23: "ok fix 291 and then cut a release")
+
+**Subject.** `fix(keyboard): every close that returns to the work gives the keyboard back`
+
+**First body line.** `Phase 291.1: the doors 291 stated, closed`
+
+**Semver.** Patch. Escape out of ⌘P or ⌘⇧O, Escape or Cancel on the End Session confirm, Escape or Cancel on New Session, and the
+× on the last editor tab each leave you able to type into your session at once. Today each leaves the keyboard on nothing until you
+click. Closing the last tab while the editor fills the window no longer leaves the next file opening filled.
+
+**Tier 2, and the parent measurement is mandatory.** Rendered surfaces and no new state; the defect 286, 289 and 291 closed, in five
+more doors, so its methods are theirs: the parent measured, and an attack on the doors the builder did not drive.
+
+**Charter.** Phase 291's stated limits (build/p291/SPEC.md §12, §15 Q1 and Q3, and its fix round's two added doors), measured at
+`5551e4e9` by its spec step and its verifier at both builds, and his word of 2026-12-23. Read Phase 291's entry and its SPEC whole.
+
+### The mechanism, written with the files it names (re-read each at the start: these are the paths, not line numbers)
+
+- `src/renderer/app/keyboard-return.ts` (Phase 291): the one wait helper, `whenGone`, `giveKeyboardBack(origin, fallback)`,
+  `keyboardIsUnclaimed`, and the key-repeat hold (`holdKeyRepeats`, `heldKeyRepeat`). Every door here uses it; no second observer,
+  no timer with a number, no frame.
+- Quick Open and Go to Symbol: `src/renderer/quickopen/QuickOpenPalette.tsx` and `lazy.tsx`, opened from `src/renderer/app/App.tsx`.
+- The End Session confirm: `src/renderer/app/ConfirmDialog.tsx`, raised from `src/renderer/app/session-actions.tsx`.
+- New Session: `src/renderer/app/CreateSessionModal.tsx` (`createOpen` in the store).
+- The last tab's ×: `src/renderer/editor/EditorTabs.tsx`; the fill left behind: `src/renderer/editor/fill.ts` and the unmount in
+  `src/renderer/editor/lazy.tsx` (`EditorPanelLazy`), which drops the panel before it can exit fill.
+- Each door records where the keyboard was when its surface opened and, once the surface has left the DOM, gives it back there, else
+  to the terminal, as 289's and 291's do. A confirm that ENDS the session the keyboard was in falls back to `focusTerminal()`'s own
+  rule. A held Escape's repeats stop at the close, as 291's fix round ruled.
+
+### The proof, run rather than read
+
+- A probe of this phase (`probe:p2911`, or `probe:p291` extended; the spec decides and names which), parent then HEAD in one run:
+  each door at the parent leaves `document.activeElement` on body with a string typed by real keys arriving in no session; at HEAD
+  the place it came from, with the string arriving there alone. Every 291 arm still passes at HEAD. Every close that already gave the
+  keyboard back at the parent reads the same.
+- Escape held on each door counted under `cat -v` at both builds: never more bytes at HEAD than at the parent.
+- Unit rows beside `p291-*.test.ts`, each red at the parent and red on its own ablation.
+
+### What is NOT in this phase
+
+- ⌘E pressed inside the file's text: Monaco's own Use Selection for Find, and it stays that way.
+- Any change to what a surface does, says or offers, its menus, or `focusTerminal()`'s own rule.
+- The ended outlined pane (his ruling) and the other live split taking the keyboard when the outlined one ends under a layer.
+- Any phone, door or contract change: gate:onlyadd and gate:contract byte for byte.
+
 ## THE RUNNING LOG. APPEND HERE, NEWEST LAST. `tail` THIS FILE TO SEE WHERE THE QUEUE IS
 
 The operator asked for this on 2026-08-21, in his words, because the end of this file had drifted
@@ -47985,3 +48032,4 @@ cycle rather than only the evening it was written.
 - 2026-12-22, **PHASES 291 AND 327 STARTED, on his word ("ok lets get those shipped")**: 291, closing the filled editor or the shortcuts sheet gives the keyboard back (keep/scripts/p291.js; worktree wt-p291 at `5551e4e9`, parent wt-p291-parent at `5551e4e9`, a new probe:p291), and 327, a tmux version acceptance is offered only when the door will take it (keep/scripts/p327.js; worktree wt-p327 at `5551e4e9`, parent wt-p327-parent at `5551e4e9`, a new probe:p327 on the loopback machine). Each: spec (the parent measured), two builders (code, probe), integrator, a Tier 2 verifier, fix once, reverify. Both entries were written in September; each spec re-reads every line it names.
 - 2026-12-22, **PHASE 327 LANDED, a tmux version acceptance is offered only when the door will take it, `85a067ff`, unreleased** (`wf_d6b21c89-86d`). Preparing a machine whose tmux was built from git (`next-3.9`) or reports a digit-led version of 33 characters or more now draws the plain refusal with no Accept button; at the parent it offered a sheet the door then refused, six dead ends measured through the shipping functions. One predicate (`machineVersionAcceptable`) for the offer and the door, one sheet composer (`acceptSheetFor`), conformance:machines condition 150 (74 answers, 7 ablations), a new probe:p327 on the loopback machine (parent four dead ends, HEAD every arm). Tier 2 verifier approved first time (its own 38-answer table, its own app run, three hostile plants), so no fix round. His to rule (SPEC §15 Q1): with an acceptance stored, the plain refusal also drops the true "runs a different version" sentence; the row's accepted line still says it. probe:execplane not run (it reads his server beyond list-sessions).
 - 2026-12-23, **PHASE 291 LANDED, closing the filled editor or the shortcuts sheet gives the keyboard back, `217a3c8c`, unreleased** (`wf_cbf60082-8a3`). After ⇧⌘B fills the window, ⌘E, ⌘W on the last tab, View → Editor or Close Editor Tab now give the keyboard back to where it was, else the terminal; the ⌘/ sheet's close (Escape, ⌘/, the scrim) gives it back too; ⇧⌘U under the sheet, New Session or another layer no longer closes the page behind it. At the parent every one of those left the keyboard on body with typed keys lost. One wait helper (`keyboard-return.ts`) that Phase 289's leave now uses; a new probe:p291 (parent then HEAD, ~190 s); HELPER_USER_FLOOR 203 (327 took 202). Tier 2 verifier needs_work (major: holding Escape on the sheet sent its repeats into the session, 12 of 12 ESC bytes vs 0 at the parent), fixed once (key repeats held after a give-back until the next fresh press), reverify approved with its own probe (Escape held over Catch Me Up: 11 ESC bytes at the parent, 0 here) and three ablations. smoke:t1 6/6. Stated: Escape out of ⌘P, ⌘⇧O, the End Session confirm and New Session, and the last tab's ×, still leave the keyboard on body at both builds; closing the last tab while filled leaves the fill behind (SPEC §15 Q1, Q3). probe:sessionfocus and probe:p284 not run (one names -L gmux, the other takes his keyboard).
+- 2026-12-23, **PHASE 291.1 STARTED, on his word ("ok fix 291 and then cut a release")**: the rest of the doors that leave the keyboard on nothing (Escape out of ⌘P, ⌘⇧O, the End Session confirm and New Session; the last tab's ×; the fill left behind by closing the last tab). keep/scripts/p2911.js; worktree wt-p2911 and parent wt-p2911-parent at `88862ce0`. Spec (the parent measured), two builders (code, probe), integrator, a Tier 2 verifier, fix once, reverify. Then 0.127.0 (291, 291.1, 327), on the same word.
