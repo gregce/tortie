@@ -8,7 +8,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 
 ### Fixed
 
-- Preparing a machine whose tmux was built from its latest source no longer offers an Accept button that is then refused; that machine still needs a released tmux before Tortie will use it.
+- Preparing a machine whose tmux was built from its latest source no longer offers an Accept button that is then refused; that machine still needs a released tmux before Tortie will use it ([`85a067ff`](https://github.com/gregce/tortie/commit/85a067ff))
 
 ## 0.126.0 (2026-12-11)
 
