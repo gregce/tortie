@@ -9,7 +9,7 @@ The operator set the style on 2026-08-23 by rewriting every entry, and it binds 
 ### Fixed
 
 - Preparing a machine whose tmux was built from its latest source no longer offers an Accept button that is then refused; that machine still needs a released tmux before Tortie will use it ([`85a067ff`](https://github.com/gregce/tortie/commit/85a067ff))
-- Closing the editor after it filled the window, or closing the keyboard shortcuts list, now gives the keyboard back so you can type into your session at once, where before your keys went nowhere until you clicked. Catch Me Up's shortcut no longer closes the page behind the shortcuts list
+- Closing the editor after it filled the window, or closing the keyboard shortcuts list, now gives the keyboard back so you can type into your session at once, where before your keys went nowhere until you clicked. Catch Me Up's shortcut no longer closes the page behind the shortcuts list ([`217a3c8c`](https://github.com/gregce/tortie/commit/217a3c8c))
 
 ## 0.126.0 (2026-12-11)
 
